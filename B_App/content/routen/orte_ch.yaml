@@ -1,0 +1,68 @@
+# Mreža točaka Schweiz: svih 26 kantona, više točaka u ZH, BE, GR, TI, VD, VS.
+# land = kratica kantona. Nazivi njemački, uz izvorni gdje je uobičajen (Freiburg/Fribourg).
+
+verbotene_verbindungen:
+  - [zermatt, locarno]
+
+orte:
+  # ZH
+  - { id: zuerich, name: "Zürich", land: ZH, lat: 47.377, lon: 8.54, einwohner_tsd: 420, typ: grossstadt }
+  - { id: winterthur, name: "Winterthur", land: ZH, lat: 47.5, lon: 8.724, einwohner_tsd: 120, typ: grossstadt }
+  # BE
+  - { id: bern, name: "Bern", land: BE, lat: 46.948, lon: 7.447, einwohner_tsd: 135, typ: grossstadt }
+  - { id: biel, name: "Biel/Bienne", land: BE, lat: 47.137, lon: 7.247, einwohner_tsd: 55, typ: stadt }
+  - { id: interlaken, name: "Interlaken", land: BE, lat: 46.686, lon: 7.863, einwohner_tsd: 6, typ: natur }
+  # LU
+  - { id: luzern, name: "Luzern", land: LU, lat: 47.05, lon: 8.309, einwohner_tsd: 83, typ: stadt }
+  # UR
+  - { id: andermatt, name: "Andermatt (Gotthard)", land: UR, lat: 46.634, lon: 8.594, einwohner_tsd: 1, typ: natur }
+  # SZ
+  - { id: schwyz, name: "Schwyz", land: SZ, lat: 47.021, lon: 8.653, einwohner_tsd: 15, typ: stadt }
+  # OW
+  - { id: engelberg, name: "Engelberg (Titlis)", land: OW, lat: 46.821, lon: 8.401, einwohner_tsd: 4, typ: natur }
+  # NW
+  - { id: stans, name: "Stans", land: NW, lat: 46.958, lon: 8.366, einwohner_tsd: 8, typ: stadt }
+  # GL
+  - { id: glarus, name: "Glarus", land: GL, lat: 47.04, lon: 9.068, einwohner_tsd: 13, typ: stadt }
+  # ZG
+  - { id: zug, name: "Zug", land: ZG, lat: 47.166, lon: 8.515, einwohner_tsd: 31, typ: stadt }
+  # FR
+  - { id: fribourg, name: "Freiburg/Fribourg", land: FR, lat: 46.806, lon: 7.162, einwohner_tsd: 38, typ: stadt }
+  # SO
+  - { id: solothurn, name: "Solothurn", land: SO, lat: 47.208, lon: 7.537, einwohner_tsd: 17, typ: stadt }
+  # BS
+  - { id: basel, name: "Basel", land: BS, lat: 47.56, lon: 7.588, einwohner_tsd: 175, typ: grossstadt }
+  # BL
+  - { id: liestal, name: "Liestal", land: BL, lat: 47.484, lon: 7.734, einwohner_tsd: 15, typ: stadt }
+  # SH
+  - { id: schaffhausen, name: "Schaffhausen (Rheinfall)", land: SH, lat: 47.696, lon: 8.635, einwohner_tsd: 37, typ: stadt }
+  # AR
+  - { id: herisau, name: "Herisau", land: AR, lat: 47.386, lon: 9.279, einwohner_tsd: 16, typ: stadt }
+  # AI
+  - { id: appenzell, name: "Appenzell", land: AI, lat: 47.331, lon: 9.409, einwohner_tsd: 6, typ: natur }
+  # SG
+  - { id: st_gallen, name: "St. Gallen", land: SG, lat: 47.424, lon: 9.377, einwohner_tsd: 76, typ: stadt }
+  # GR
+  - { id: chur, name: "Chur", land: GR, lat: 46.849, lon: 9.531, einwohner_tsd: 38, typ: stadt }
+  - { id: davos, name: "Davos", land: GR, lat: 46.802, lon: 9.836, einwohner_tsd: 11, typ: natur }
+  - { id: st_moritz, name: "St. Moritz", land: GR, lat: 46.498, lon: 9.839, einwohner_tsd: 5, typ: natur }
+  # AG
+  - { id: aarau, name: "Aarau", land: AG, lat: 47.393, lon: 8.044, einwohner_tsd: 22, typ: stadt }
+  # TG
+  - { id: kreuzlingen, name: "Kreuzlingen (Bodensee)", land: TG, lat: 47.65, lon: 9.175, einwohner_tsd: 23, typ: stadt }
+  # TI
+  - { id: lugano, name: "Lugano", land: TI, lat: 46.004, lon: 8.951, einwohner_tsd: 63, typ: stadt }
+  - { id: bellinzona, name: "Bellinzona", land: TI, lat: 46.192, lon: 9.017, einwohner_tsd: 44, typ: stadt }
+  - { id: locarno, name: "Locarno (Lago Maggiore)", land: TI, lat: 46.17, lon: 8.795, einwohner_tsd: 16, typ: natur }
+  # VD
+  - { id: lausanne, name: "Lausanne", land: VD, lat: 46.52, lon: 6.633, einwohner_tsd: 140, typ: grossstadt }
+  - { id: montreux, name: "Montreux", land: VD, lat: 46.433, lon: 6.911, einwohner_tsd: 27, typ: natur }
+  # VS
+  - { id: sion, name: "Sitten/Sion", land: VS, lat: 46.233, lon: 7.36, einwohner_tsd: 35, typ: stadt }
+  - { id: zermatt, name: "Zermatt (Matterhorn)", land: VS, lat: 46.02, lon: 7.749, einwohner_tsd: 6, typ: natur }
+  # NE
+  - { id: neuchatel, name: "Neuenburg/Neuchâtel", land: NE, lat: 46.992, lon: 6.931, einwohner_tsd: 45, typ: stadt }
+  # GE
+  - { id: genf, name: "Genf", land: GE, lat: 46.204, lon: 6.143, einwohner_tsd: 205, typ: grossstadt }
+  # JU
+  - { id: delemont, name: "Delémont", land: JU, lat: 47.366, lon: 7.345, einwohner_tsd: 13, typ: stadt }

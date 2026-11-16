@@ -1,0 +1,45 @@
+# Mreža točaka Österreich: svih 9 Bundesländer, više točaka u većim zemljama (NÖ, Tirol).
+# typ: metropole | grossstadt | stadt | natur. Format isti kao orte.yaml (DE).
+
+verbotene_verbindungen: []
+
+orte:
+  # Wien
+  - { id: wien, name: "Wien", land: W, lat: 48.208, lon: 16.373, einwohner_tsd: 2000, typ: metropole }
+  # Niederösterreich
+  - { id: st_poelten, name: "St. Pölten", land: NOE, lat: 48.204, lon: 15.626, einwohner_tsd: 56, typ: stadt }
+  - { id: wiener_neustadt, name: "Wiener Neustadt", land: NOE, lat: 47.815, lon: 16.243, einwohner_tsd: 47, typ: stadt }
+  - { id: krems, name: "Krems (Wachau)", land: NOE, lat: 48.41, lon: 15.61, einwohner_tsd: 25, typ: natur }
+  - { id: zwettl, name: "Zwettl", land: NOE, lat: 48.604, lon: 15.169, einwohner_tsd: 11, typ: stadt }
+  - { id: semmering, name: "Semmering", land: NOE, lat: 47.635, lon: 15.83, einwohner_tsd: 1, typ: natur }
+  # Oberösterreich
+  - { id: linz, name: "Linz", land: OOE, lat: 48.306, lon: 14.286, einwohner_tsd: 210, typ: grossstadt }
+  - { id: steyr, name: "Steyr", land: OOE, lat: 48.042, lon: 14.421, einwohner_tsd: 38, typ: stadt }
+  - { id: hallstatt, name: "Hallstatt", land: OOE, lat: 47.562, lon: 13.649, einwohner_tsd: 1, typ: natur }
+  - { id: braunau, name: "Braunau am Inn", land: OOE, lat: 48.258, lon: 13.034, einwohner_tsd: 17, typ: stadt }
+  # Salzburg
+  - { id: salzburg, name: "Salzburg", land: S, lat: 47.8, lon: 13.044, einwohner_tsd: 155, typ: grossstadt }
+  - { id: zell_am_see, name: "Zell am See", land: S, lat: 47.323, lon: 12.796, einwohner_tsd: 10, typ: natur }
+  - { id: bad_gastein, name: "Bad Gastein", land: S, lat: 47.115, lon: 13.134, einwohner_tsd: 4, typ: natur }
+  # Tirol
+  - { id: innsbruck, name: "Innsbruck", land: T, lat: 47.269, lon: 11.404, einwohner_tsd: 130, typ: grossstadt }
+  - { id: kufstein, name: "Kufstein", land: T, lat: 47.583, lon: 12.17, einwohner_tsd: 20, typ: stadt }
+  - { id: kitzbuehel, name: "Kitzbühel", land: T, lat: 47.446, lon: 12.392, einwohner_tsd: 8, typ: natur }
+  - { id: lienz, name: "Lienz", land: T, lat: 46.829, lon: 12.769, einwohner_tsd: 12, typ: stadt }
+  - { id: st_anton, name: "St. Anton am Arlberg", land: T, lat: 47.128, lon: 10.264, einwohner_tsd: 3, typ: natur }
+  # Vorarlberg
+  - { id: bregenz, name: "Bregenz", land: V, lat: 47.503, lon: 9.747, einwohner_tsd: 30, typ: stadt }
+  - { id: feldkirch, name: "Feldkirch", land: V, lat: 47.237, lon: 9.598, einwohner_tsd: 35, typ: stadt }
+  # Kärnten
+  - { id: klagenfurt, name: "Klagenfurt", land: K, lat: 46.624, lon: 14.308, einwohner_tsd: 102, typ: grossstadt }
+  - { id: villach, name: "Villach", land: K, lat: 46.611, lon: 13.855, einwohner_tsd: 64, typ: stadt }
+  - { id: heiligenblut, name: "Heiligenblut (Großglockner)", land: K, lat: 47.04, lon: 12.843, einwohner_tsd: 1, typ: natur }
+  # Steiermark
+  - { id: graz, name: "Graz", land: ST, lat: 47.071, lon: 15.439, einwohner_tsd: 300, typ: grossstadt }
+  - { id: leoben, name: "Leoben", land: ST, lat: 47.381, lon: 15.094, einwohner_tsd: 25, typ: stadt }
+  - { id: schladming, name: "Schladming", land: ST, lat: 47.394, lon: 13.687, einwohner_tsd: 7, typ: natur }
+  - { id: leibnitz, name: "Leibnitz", land: ST, lat: 46.781, lon: 15.539, einwohner_tsd: 13, typ: stadt }
+  # Burgenland
+  - { id: eisenstadt, name: "Eisenstadt", land: B, lat: 47.846, lon: 16.527, einwohner_tsd: 15, typ: stadt }
+  - { id: neusiedl, name: "Neusiedl am See", land: B, lat: 47.948, lon: 16.843, einwohner_tsd: 9, typ: natur }
+  - { id: oberwart, name: "Oberwart", land: B, lat: 47.289, lon: 16.207, einwohner_tsd: 8, typ: stadt }

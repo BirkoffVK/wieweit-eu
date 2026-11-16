@@ -1,0 +1,114 @@
+id: de_sh_fle_05
+code: DE-SH-FLE-05
+ort: flensburg
+frage: "Nenne einen Verkehrsverstoß, für den es Punkte in Flensburg gibt"
+grenzen: "Verstöße, die ins Fahreignungsregister beim Kraftfahrt-Bundesamt in Flensburg eingetragen werden."
+bereich: route
+basis: routenfrage
+typ: geschlossen
+routen: [de]
+quelle: "llm"
+stand: "2026-11-16"
+antworten:
+  - id: zu-schnell-fahren
+    name: "Zu schnell fahren"
+    aliase: ["Geschwindigkeitsüberschreitung", "Raserei"]
+    schaetzung: 0.05
+    seltenheit_start: 0.05
+  - id: rote-ampel-ueberfahren
+    name: "Rote Ampel überfahren"
+    aliase: ["Rotlichtverstoß"]
+    schaetzung: 0.2
+    seltenheit_start: 0.2
+  - id: handy-am-steuer
+    name: "Handy am Steuer"
+    aliase: []
+    schaetzung: 0.28
+    seltenheit_start: 0.28
+  - id: alkohol-am-steuer
+    name: "Alkohol am Steuer"
+    aliase: ["Trunkenheit am Steuer"]
+    schaetzung: 0.35
+    seltenheit_start: 0.35
+  - id: zu-dichtes-auffahren
+    name: "Zu dichtes Auffahren"
+    aliase: ["Abstand nicht eingehalten", "Drängeln"]
+    schaetzung: 0.4
+    seltenheit_start: 0.4
+  - id: vorfahrt-missachtet
+    name: "Vorfahrt missachtet"
+    aliase: []
+    schaetzung: 0.45
+    seltenheit_start: 0.45
+  - id: ueberholverbot-missachtet
+    name: "Überholverbot missachtet"
+    aliase: ["Verbotenes Überholen"]
+    schaetzung: 0.5
+    seltenheit_start: 0.5
+  - id: drogen-am-steuer
+    name: "Drogen am Steuer"
+    aliase: []
+    schaetzung: 0.54
+    seltenheit_start: 0.54
+  - id: unfallflucht
+    name: "Unfallflucht"
+    aliase: ["Fahrerflucht"]
+    schaetzung: 0.59
+    seltenheit_start: 0.59
+  - id: rettungsgasse-nicht-gebildet
+    name: "Rettungsgasse nicht gebildet"
+    aliase: []
+    schaetzung: 0.62
+    seltenheit_start: 0.62
+    jackpot: true
+  - id: fahren-ohne-fuehrerschein
+    name: "Fahren ohne Führerschein"
+    aliase: ["Fahren ohne Fahrerlaubnis"]
+    schaetzung: 0.66
+    seltenheit_start: 0.66
+  - id: noetigung
+    name: "Nötigung"
+    aliase: []
+    schaetzung: 0.7
+    seltenheit_start: 0.7
+  - id: stoppschild-missachtet
+    name: "Stoppschild missachtet"
+    aliase: []
+    schaetzung: 0.73
+    seltenheit_start: 0.73
+  - id: falsch-ueberholen
+    name: "Falsch Überholen"
+    aliase: ["Rechts überholen"]
+    schaetzung: 0.77
+    seltenheit_start: 0.77
+  - id: wenden-auf-der-autobahn
+    name: "Wenden auf der Autobahn"
+    aliase: []
+    schaetzung: 0.8
+    seltenheit_start: 0.8
+    jackpot: true
+  - id: falschfahrer
+    name: "Falschfahrer"
+    aliase: ["Geisterfahrer"]
+    schaetzung: 0.83
+    seltenheit_start: 0.83
+  - id: bahnuebergang-bei-geschlossener-schranke
+    name: "Bahnübergang bei geschlossener Schranke"
+    aliase: []
+    schaetzung: 0.86
+    seltenheit_start: 0.86
+  - id: illegales-autorennen
+    name: "Illegales Autorennen"
+    aliase: []
+    schaetzung: 0.89
+    seltenheit_start: 0.89
+  - id: sonntagsfahrverbot-missachtet
+    name: "Sonntagsfahrverbot missachtet"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+  - id: fussgaengerueberweg-missachtet
+    name: "Fußgängerüberweg missachtet"
+    aliase: ["Zebrastreifen missachtet"]
+    schaetzung: 0.95
+    seltenheit_start: 0.95

@@ -1,0 +1,342 @@
+id: berufe
+frage: "Nenne einen Beruf"
+grenzen: "Berufe und Tätigkeiten, mit denen man Geld verdient. Männliche oder weibliche Form."
+bereich: alltag
+basis: berufe
+typ: geschlossen
+routen: [de, at, ch]
+quelle: "llm"
+stand: "2026-11-16"
+antworten:
+  - id: arzt
+    name: "Arzt"
+    aliase: ["Ärztin"]
+    schaetzung: 0.05
+    seltenheit_start: 0.05
+  - id: lehrer
+    name: "Lehrer"
+    aliase: ["Lehrerin"]
+    schaetzung: 0.12
+    seltenheit_start: 0.12
+  - id: polizist
+    name: "Polizist"
+    aliase: ["Polizistin"]
+    schaetzung: 0.16
+    seltenheit_start: 0.16
+  - id: feuerwehrmann
+    name: "Feuerwehrmann"
+    aliase: ["Feuerwehrfrau"]
+    schaetzung: 0.19
+    seltenheit_start: 0.19
+  - id: baecker
+    name: "Bäcker"
+    aliase: ["Bäckerin"]
+    schaetzung: 0.22
+    seltenheit_start: 0.22
+  - id: koch
+    name: "Koch"
+    aliase: ["Köchin"]
+    schaetzung: 0.24
+    seltenheit_start: 0.24
+  - id: pilot
+    name: "Pilot"
+    aliase: ["Pilotin"]
+    schaetzung: 0.27
+    seltenheit_start: 0.27
+  - id: friseur
+    name: "Friseur"
+    aliase: ["Friseurin", "Coiffeur"]
+    schaetzung: 0.29
+    seltenheit_start: 0.29
+  - id: krankenschwester
+    name: "Krankenschwester"
+    aliase: ["Krankenpfleger", "Pflegekraft"]
+    schaetzung: 0.31
+    seltenheit_start: 0.31
+  - id: anwalt
+    name: "Anwalt"
+    aliase: ["Anwältin", "Rechtsanwalt"]
+    schaetzung: 0.33
+    seltenheit_start: 0.33
+  - id: ingenieur
+    name: "Ingenieur"
+    aliase: ["Ingenieurin"]
+    schaetzung: 0.35
+    seltenheit_start: 0.35
+  - id: tischler
+    name: "Tischler"
+    aliase: ["Schreiner", "Schreinerin"]
+    schaetzung: 0.36
+    seltenheit_start: 0.36
+  - id: elektriker
+    name: "Elektriker"
+    aliase: ["Elektrikerin"]
+    schaetzung: 0.38
+    seltenheit_start: 0.38
+  - id: mechaniker
+    name: "Mechaniker"
+    aliase: ["Mechanikerin", "Kfz-Mechatroniker"]
+    schaetzung: 0.4
+    seltenheit_start: 0.4
+  - id: verkaeufer
+    name: "Verkäufer"
+    aliase: ["Verkäuferin"]
+    schaetzung: 0.41
+    seltenheit_start: 0.41
+  - id: maurer
+    name: "Maurer"
+    aliase: []
+    schaetzung: 0.43
+    seltenheit_start: 0.43
+  - id: metzger
+    name: "Metzger"
+    aliase: ["Fleischer", "Fleischhauer"]
+    schaetzung: 0.44
+    seltenheit_start: 0.44
+  - id: bauer
+    name: "Bauer"
+    aliase: ["Landwirt", "Bäuerin"]
+    schaetzung: 0.46
+    seltenheit_start: 0.46
+  - id: gaertner
+    name: "Gärtner"
+    aliase: ["Gärtnerin"]
+    schaetzung: 0.47
+    seltenheit_start: 0.47
+  - id: programmierer
+    name: "Programmierer"
+    aliase: ["Programmiererin", "Softwareentwickler"]
+    schaetzung: 0.48
+    seltenheit_start: 0.48
+  - id: architekt
+    name: "Architekt"
+    aliase: ["Architektin"]
+    schaetzung: 0.5
+    seltenheit_start: 0.5
+  - id: zahnarzt
+    name: "Zahnarzt"
+    aliase: ["Zahnärztin"]
+    schaetzung: 0.51
+    seltenheit_start: 0.51
+  - id: tierarzt
+    name: "Tierarzt"
+    aliase: ["Tierärztin"]
+    schaetzung: 0.52
+    seltenheit_start: 0.52
+  - id: busfahrer
+    name: "Busfahrer"
+    aliase: ["Busfahrerin"]
+    schaetzung: 0.54
+    seltenheit_start: 0.54
+  - id: postbote
+    name: "Postbote"
+    aliase: ["Briefträger"]
+    schaetzung: 0.55
+    seltenheit_start: 0.55
+  - id: kellner
+    name: "Kellner"
+    aliase: ["Kellnerin"]
+    schaetzung: 0.56
+    seltenheit_start: 0.56
+  - id: journalist
+    name: "Journalist"
+    aliase: ["Journalistin"]
+    schaetzung: 0.57
+    seltenheit_start: 0.57
+  - id: schauspieler
+    name: "Schauspieler"
+    aliase: ["Schauspielerin"]
+    schaetzung: 0.59
+    seltenheit_start: 0.59
+  - id: saenger
+    name: "Sänger"
+    aliase: ["Sängerin"]
+    schaetzung: 0.6
+    seltenheit_start: 0.6
+  - id: maler
+    name: "Maler"
+    aliase: ["Malerin"]
+    schaetzung: 0.61
+    seltenheit_start: 0.61
+  - id: richter
+    name: "Richter"
+    aliase: ["Richterin"]
+    schaetzung: 0.62
+    seltenheit_start: 0.62
+  - id: apotheker
+    name: "Apotheker"
+    aliase: ["Apothekerin"]
+    schaetzung: 0.63
+    seltenheit_start: 0.63
+  - id: erzieher
+    name: "Erzieher"
+    aliase: ["Erzieherin"]
+    schaetzung: 0.64
+    seltenheit_start: 0.64
+  - id: soldat
+    name: "Soldat"
+    aliase: ["Soldatin"]
+    schaetzung: 0.65
+    seltenheit_start: 0.65
+  - id: dachdecker
+    name: "Dachdecker"
+    aliase: []
+    schaetzung: 0.67
+    seltenheit_start: 0.67
+  - id: klempner
+    name: "Klempner"
+    aliase: ["Installateur", "Sanitär"]
+    schaetzung: 0.68
+    seltenheit_start: 0.68
+  - id: schneider
+    name: "Schneider"
+    aliase: ["Schneiderin"]
+    schaetzung: 0.69
+    seltenheit_start: 0.69
+  - id: fotograf
+    name: "Fotograf"
+    aliase: ["Fotografin"]
+    schaetzung: 0.7
+    seltenheit_start: 0.7
+  - id: steuerberater
+    name: "Steuerberater"
+    aliase: []
+    schaetzung: 0.71
+    seltenheit_start: 0.71
+  - id: bankkaufmann
+    name: "Bankkaufmann"
+    aliase: ["Bankkauffrau"]
+    schaetzung: 0.72
+    seltenheit_start: 0.72
+  - id: buchhalter
+    name: "Buchhalter"
+    aliase: []
+    schaetzung: 0.73
+    seltenheit_start: 0.73
+  - id: hebamme
+    name: "Hebamme"
+    aliase: []
+    schaetzung: 0.74
+    seltenheit_start: 0.74
+  - id: physiotherapeut
+    name: "Physiotherapeut"
+    aliase: []
+    schaetzung: 0.75
+    seltenheit_start: 0.75
+  - id: psychologe
+    name: "Psychologe"
+    aliase: []
+    schaetzung: 0.76
+    seltenheit_start: 0.76
+  - id: pfarrer
+    name: "Pfarrer"
+    aliase: ["Priester"]
+    schaetzung: 0.77
+    seltenheit_start: 0.77
+  - id: taxifahrer
+    name: "Taxifahrer"
+    aliase: []
+    schaetzung: 0.78
+    seltenheit_start: 0.78
+  - id: lokfuehrer
+    name: "Lokführer"
+    aliase: []
+    schaetzung: 0.79
+    seltenheit_start: 0.79
+  - id: schornsteinfeger
+    name: "Schornsteinfeger"
+    aliase: ["Kaminfeger", "Rauchfangkehrer"]
+    schaetzung: 0.8
+    seltenheit_start: 0.8
+  - id: uhrmacher
+    name: "Uhrmacher"
+    aliase: []
+    schaetzung: 0.81
+    seltenheit_start: 0.81
+  - id: goldschmied
+    name: "Goldschmied"
+    aliase: []
+    schaetzung: 0.82
+    seltenheit_start: 0.82
+  - id: optiker
+    name: "Optiker"
+    aliase: []
+    schaetzung: 0.83
+    seltenheit_start: 0.83
+  - id: dolmetscher
+    name: "Dolmetscher"
+    aliase: ["Übersetzer"]
+    schaetzung: 0.84
+    seltenheit_start: 0.84
+  - id: hoergeraeteakustiker
+    name: "Hörgeräteakustiker"
+    aliase: []
+    schaetzung: 0.84
+    seltenheit_start: 0.84
+  - id: bibliothekar
+    name: "Bibliothekar"
+    aliase: []
+    schaetzung: 0.85
+    seltenheit_start: 0.85
+  - id: astronaut
+    name: "Astronaut"
+    aliase: []
+    schaetzung: 0.86
+    seltenheit_start: 0.86
+    jackpot: true
+  - id: detektiv
+    name: "Detektiv"
+    aliase: []
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+  - id: zauberer
+    name: "Zauberer"
+    aliase: []
+    schaetzung: 0.88
+    seltenheit_start: 0.88
+  - id: influencer
+    name: "Influencer"
+    aliase: []
+    schaetzung: 0.89
+    seltenheit_start: 0.89
+  - id: notar
+    name: "Notar"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+  - id: foerster
+    name: "Förster"
+    aliase: []
+    schaetzung: 0.91
+    seltenheit_start: 0.91
+  - id: fischer
+    name: "Fischer"
+    aliase: []
+    schaetzung: 0.92
+    seltenheit_start: 0.92
+  - id: imker
+    name: "Imker"
+    aliase: []
+    schaetzung: 0.92
+    seltenheit_start: 0.92
+  - id: winzer
+    name: "Winzer"
+    aliase: []
+    schaetzung: 0.93
+    seltenheit_start: 0.93
+  - id: hufschmied
+    name: "Hufschmied"
+    aliase: []
+    schaetzung: 0.94
+    seltenheit_start: 0.94
+  - id: konditor
+    name: "Konditor"
+    aliase: []
+    schaetzung: 0.95
+    seltenheit_start: 0.95
+  - id: bestatter
+    name: "Bestatter"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+    jackpot: true

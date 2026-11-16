@@ -1,0 +1,56 @@
+id: ruegen_zugspitze
+name: "Von Rügen zur Zugspitze"
+land: de
+start: ruegen
+ziel: garmisch
+ziel_km: 1000
+real_km_ca: 906   # zračne udaljenosti; cestom ~20 % više
+farbe: "#6a1b9a"
+thema: meer-gipfel
+# km = kilometri u igri od starta. Oba kraka raskrižja vrijede isto, pa izbor ne mijenja rezultat.
+abschnitte:
+  - typ: strecke
+    orte:
+      - { id: ruegen, km: 0 }
+      - { id: neubrandenburg, km: 106 }
+      - { id: berlin, km: 234 }
+      - { id: potsdam, km: 264 }
+  - typ: weiche
+    bei: potsdam
+    frage: "Hinter Potsdam: auf Luthers Spuren oder über Magdeburg?"
+    optionen:
+      - name: "Über Wittenberg"
+        orte:
+          - { id: potsdam, km: 264 }
+          - { id: wittenberg, km: 359 }
+          - { id: leipzig, km: 449 }
+      - name: "Über Magdeburg und Halle"
+        orte:
+          - { id: potsdam, km: 264 }
+          - { id: magdeburg, km: 354 }
+          - { id: halle, km: 421 }
+          - { id: leipzig, km: 449 }
+  - typ: strecke
+    orte:
+      - { id: leipzig, km: 449 }
+      - { id: jena, km: 528 }
+      - { id: bayreuth, km: 649 }
+      - { id: nuernberg, km: 721 }
+  - typ: weiche
+    bei: nuernberg
+    frage: "Ab Nürnberg: über Ingolstadt oder durch die Oberpfalz?"
+    optionen:
+      - name: "Über Ingolstadt"
+        orte:
+          - { id: nuernberg, km: 721 }
+          - { id: ingolstadt, km: 822 }
+          - { id: muenchen, km: 912 }
+      - name: "Über Regensburg"
+        orte:
+          - { id: nuernberg, km: 721 }
+          - { id: regensburg, km: 809 }
+          - { id: muenchen, km: 912 }
+  - typ: strecke
+    orte:
+      - { id: muenchen, km: 912 }
+      - { id: garmisch, km: 1000 }

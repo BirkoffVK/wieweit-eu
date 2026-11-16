@@ -1,0 +1,452 @@
+id: sternbilder
+frage: "Nenne ein Sternbild"
+grenzen: "Die 88 offiziellen Sternbilder der Internationalen Astronomischen Union (deutsche oder lateinische Namen). Der Große Wagen zählt als Großer Bär."
+bereich: wissenschaft
+basis: weltraum
+typ: geschlossen
+routen: [de, at, ch]
+quelle: "llm"
+stand: "2026-11-16"
+antworten:
+  - id: grosser-baer
+    name: "Großer Bär"
+    aliase: ["Großer Wagen", "Ursa Major"]
+    schaetzung: 0.05
+    seltenheit_start: 0.05
+  - id: kleiner-baer
+    name: "Kleiner Bär"
+    aliase: ["Kleiner Wagen", "Ursa Minor"]
+    schaetzung: 0.11
+    seltenheit_start: 0.11
+  - id: orion
+    name: "Orion"
+    aliase: []
+    schaetzung: 0.14
+    seltenheit_start: 0.14
+  - id: kassiopeia
+    name: "Kassiopeia"
+    aliase: ["Cassiopeia"]
+    schaetzung: 0.17
+    seltenheit_start: 0.17
+  - id: loewe
+    name: "Löwe"
+    aliase: ["Leo"]
+    schaetzung: 0.19
+    seltenheit_start: 0.19
+  - id: skorpion
+    name: "Skorpion"
+    aliase: ["Scorpius"]
+    schaetzung: 0.21
+    seltenheit_start: 0.21
+  - id: schwan
+    name: "Schwan"
+    aliase: ["Cygnus"]
+    schaetzung: 0.23
+    seltenheit_start: 0.23
+  - id: stier
+    name: "Stier"
+    aliase: ["Taurus"]
+    schaetzung: 0.25
+    seltenheit_start: 0.25
+  - id: zwillinge
+    name: "Zwillinge"
+    aliase: ["Gemini"]
+    schaetzung: 0.26
+    seltenheit_start: 0.26
+  - id: jungfrau
+    name: "Jungfrau"
+    aliase: ["Virgo"]
+    schaetzung: 0.28
+    seltenheit_start: 0.28
+  - id: widder
+    name: "Widder"
+    aliase: ["Aries"]
+    schaetzung: 0.3
+    seltenheit_start: 0.3
+  - id: krebs
+    name: "Krebs"
+    aliase: ["Cancer"]
+    schaetzung: 0.31
+    seltenheit_start: 0.31
+  - id: waage
+    name: "Waage"
+    aliase: ["Libra"]
+    schaetzung: 0.32
+    seltenheit_start: 0.32
+  - id: schuetze
+    name: "Schütze"
+    aliase: ["Sagittarius"]
+    schaetzung: 0.34
+    seltenheit_start: 0.34
+  - id: steinbock
+    name: "Steinbock"
+    aliase: ["Capricornus"]
+    schaetzung: 0.35
+    seltenheit_start: 0.35
+  - id: wassermann
+    name: "Wassermann"
+    aliase: ["Aquarius"]
+    schaetzung: 0.36
+    seltenheit_start: 0.36
+  - id: fische
+    name: "Fische"
+    aliase: ["Pisces"]
+    schaetzung: 0.38
+    seltenheit_start: 0.38
+  - id: kreuz-des-suedens
+    name: "Kreuz des Südens"
+    aliase: ["Crux"]
+    schaetzung: 0.39
+    seltenheit_start: 0.39
+  - id: pegasus
+    name: "Pegasus"
+    aliase: []
+    schaetzung: 0.4
+    seltenheit_start: 0.4
+  - id: andromeda
+    name: "Andromeda"
+    aliase: []
+    schaetzung: 0.41
+    seltenheit_start: 0.41
+  - id: leier
+    name: "Leier"
+    aliase: ["Lyra"]
+    schaetzung: 0.42
+    seltenheit_start: 0.42
+  - id: adler
+    name: "Adler"
+    aliase: ["Aquila"]
+    schaetzung: 0.43
+    seltenheit_start: 0.43
+  - id: drache
+    name: "Drache"
+    aliase: ["Draco"]
+    schaetzung: 0.44
+    seltenheit_start: 0.44
+  - id: herkules
+    name: "Herkules"
+    aliase: ["Hercules"]
+    schaetzung: 0.46
+    seltenheit_start: 0.46
+  - id: perseus
+    name: "Perseus"
+    aliase: []
+    schaetzung: 0.47
+    seltenheit_start: 0.47
+  - id: fuhrmann
+    name: "Fuhrmann"
+    aliase: ["Auriga"]
+    schaetzung: 0.48
+    seltenheit_start: 0.48
+  - id: grosser-hund
+    name: "Großer Hund"
+    aliase: ["Canis Major"]
+    schaetzung: 0.49
+    seltenheit_start: 0.49
+  - id: kleiner-hund
+    name: "Kleiner Hund"
+    aliase: ["Canis Minor"]
+    schaetzung: 0.5
+    seltenheit_start: 0.5
+  - id: baerenhueter
+    name: "Bärenhüter"
+    aliase: ["Bootes"]
+    schaetzung: 0.51
+    seltenheit_start: 0.51
+  - id: delfin
+    name: "Delfin"
+    aliase: ["Delphinus"]
+    schaetzung: 0.52
+    seltenheit_start: 0.52
+  - id: einhorn
+    name: "Einhorn"
+    aliase: ["Monoceros"]
+    schaetzung: 0.53
+    seltenheit_start: 0.53
+  - id: hase
+    name: "Hase"
+    aliase: ["Lepus"]
+    schaetzung: 0.53
+    seltenheit_start: 0.53
+  - id: wasserschlange
+    name: "Wasserschlange"
+    aliase: ["Hydra"]
+    schaetzung: 0.54
+    seltenheit_start: 0.54
+  - id: zentaur
+    name: "Zentaur"
+    aliase: ["Centaurus"]
+    schaetzung: 0.55
+    seltenheit_start: 0.55
+  - id: pfeil
+    name: "Pfeil"
+    aliase: ["Sagitta"]
+    schaetzung: 0.56
+    seltenheit_start: 0.56
+  - id: noerdliche-krone
+    name: "Nördliche Krone"
+    aliase: ["Corona Borealis"]
+    schaetzung: 0.57
+    seltenheit_start: 0.57
+  - id: kepheus
+    name: "Kepheus"
+    aliase: ["Cepheus"]
+    schaetzung: 0.58
+    seltenheit_start: 0.58
+  - id: schlangentraeger
+    name: "Schlangenträger"
+    aliase: ["Ophiuchus"]
+    schaetzung: 0.59
+    seltenheit_start: 0.59
+  - id: walfisch
+    name: "Walfisch"
+    aliase: ["Cetus"]
+    schaetzung: 0.6
+    seltenheit_start: 0.6
+  - id: eridanus
+    name: "Eridanus"
+    aliase: []
+    schaetzung: 0.61
+    seltenheit_start: 0.61
+  - id: giraffe
+    name: "Giraffe"
+    aliase: ["Camelopardalis"]
+    schaetzung: 0.61
+    seltenheit_start: 0.61
+    jackpot: true
+  - id: luchs
+    name: "Luchs"
+    aliase: ["Lynx"]
+    schaetzung: 0.62
+    seltenheit_start: 0.62
+  - id: rabe
+    name: "Rabe"
+    aliase: ["Corvus"]
+    schaetzung: 0.63
+    seltenheit_start: 0.63
+  - id: becher
+    name: "Becher"
+    aliase: ["Crater"]
+    schaetzung: 0.64
+    seltenheit_start: 0.64
+  - id: fuechschen
+    name: "Füchschen"
+    aliase: ["Vulpecula"]
+    schaetzung: 0.65
+    seltenheit_start: 0.65
+  - id: dreieck
+    name: "Dreieck"
+    aliase: ["Triangulum"]
+    schaetzung: 0.66
+    seltenheit_start: 0.66
+  - id: eidechse
+    name: "Eidechse"
+    aliase: ["Lacerta"]
+    schaetzung: 0.66
+    seltenheit_start: 0.66
+  - id: schild
+    name: "Schild"
+    aliase: ["Scutum"]
+    schaetzung: 0.67
+    seltenheit_start: 0.67
+  - id: schlange
+    name: "Schlange"
+    aliase: ["Serpens"]
+    schaetzung: 0.68
+    seltenheit_start: 0.68
+  - id: jagdhunde
+    name: "Jagdhunde"
+    aliase: ["Canes Venatici"]
+    schaetzung: 0.69
+    seltenheit_start: 0.69
+  - id: haar-der-berenike
+    name: "Haar der Berenike"
+    aliase: ["Coma Berenices"]
+    schaetzung: 0.7
+    seltenheit_start: 0.7
+  - id: kleiner-loewe
+    name: "Kleiner Löwe"
+    aliase: ["Leo Minor"]
+    schaetzung: 0.7
+    seltenheit_start: 0.7
+  - id: fuellen
+    name: "Füllen"
+    aliase: ["Equuleus"]
+    schaetzung: 0.71
+    seltenheit_start: 0.71
+  - id: suedliche-krone
+    name: "Südliche Krone"
+    aliase: ["Corona Australis"]
+    schaetzung: 0.72
+    seltenheit_start: 0.72
+  - id: altar
+    name: "Altar"
+    aliase: ["Ara"]
+    schaetzung: 0.73
+    seltenheit_start: 0.73
+  - id: wolf
+    name: "Wolf"
+    aliase: ["Lupus"]
+    schaetzung: 0.73
+    seltenheit_start: 0.73
+  - id: kranich
+    name: "Kranich"
+    aliase: ["Grus"]
+    schaetzung: 0.74
+    seltenheit_start: 0.74
+  - id: pfau
+    name: "Pfau"
+    aliase: ["Pavo"]
+    schaetzung: 0.75
+    seltenheit_start: 0.75
+  - id: phoenix
+    name: "Phönix"
+    aliase: ["Phoenix"]
+    schaetzung: 0.76
+    seltenheit_start: 0.76
+  - id: tukan
+    name: "Tukan"
+    aliase: ["Tucana"]
+    schaetzung: 0.76
+    seltenheit_start: 0.76
+  - id: paradiesvogel
+    name: "Paradiesvogel"
+    aliase: ["Apus"]
+    schaetzung: 0.77
+    seltenheit_start: 0.77
+  - id: chamaeleon
+    name: "Chamäleon"
+    aliase: ["Chamaeleon"]
+    schaetzung: 0.78
+    seltenheit_start: 0.78
+    jackpot: true
+  - id: fliegender-fisch
+    name: "Fliegender Fisch"
+    aliase: ["Volans"]
+    schaetzung: 0.78
+    seltenheit_start: 0.78
+  - id: schwertfisch
+    name: "Schwertfisch"
+    aliase: ["Dorado"]
+    schaetzung: 0.79
+    seltenheit_start: 0.79
+  - id: kiel-des-schiffs
+    name: "Kiel des Schiffs"
+    aliase: ["Carina"]
+    schaetzung: 0.8
+    seltenheit_start: 0.8
+  - id: achterdeck-des-schiffs
+    name: "Achterdeck des Schiffs"
+    aliase: ["Puppis"]
+    schaetzung: 0.81
+    seltenheit_start: 0.81
+  - id: segel-des-schiffs
+    name: "Segel des Schiffs"
+    aliase: ["Vela"]
+    schaetzung: 0.81
+    seltenheit_start: 0.81
+  - id: schiffskompass
+    name: "Schiffskompass"
+    aliase: ["Pyxis"]
+    schaetzung: 0.82
+    seltenheit_start: 0.82
+  - id: luftpumpe
+    name: "Luftpumpe"
+    aliase: ["Antlia"]
+    schaetzung: 0.83
+    seltenheit_start: 0.83
+  - id: sextant
+    name: "Sextant"
+    aliase: ["Sextans"]
+    schaetzung: 0.83
+    seltenheit_start: 0.83
+  - id: bildhauer
+    name: "Bildhauer"
+    aliase: ["Sculptor"]
+    schaetzung: 0.84
+    seltenheit_start: 0.84
+  - id: chemischer-ofen
+    name: "Chemischer Ofen"
+    aliase: ["Fornax"]
+    schaetzung: 0.85
+    seltenheit_start: 0.85
+  - id: grabstichel
+    name: "Grabstichel"
+    aliase: ["Caelum"]
+    schaetzung: 0.85
+    seltenheit_start: 0.85
+  - id: pendeluhr
+    name: "Pendeluhr"
+    aliase: ["Horologium"]
+    schaetzung: 0.86
+    seltenheit_start: 0.86
+  - id: maler
+    name: "Maler"
+    aliase: ["Pictor"]
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+  - id: netz
+    name: "Netz"
+    aliase: ["Reticulum"]
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+  - id: tafelberg
+    name: "Tafelberg"
+    aliase: ["Mensa"]
+    schaetzung: 0.88
+    seltenheit_start: 0.88
+  - id: oktant
+    name: "Oktant"
+    aliase: ["Octans"]
+    schaetzung: 0.89
+    seltenheit_start: 0.89
+  - id: zirkel
+    name: "Zirkel"
+    aliase: ["Circinus"]
+    schaetzung: 0.89
+    seltenheit_start: 0.89
+  - id: winkelmass
+    name: "Winkelmaß"
+    aliase: ["Norma"]
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+  - id: fernrohr
+    name: "Fernrohr"
+    aliase: ["Telescopium"]
+    schaetzung: 0.91
+    seltenheit_start: 0.91
+  - id: mikroskop
+    name: "Mikroskop"
+    aliase: ["Microscopium"]
+    schaetzung: 0.91
+    seltenheit_start: 0.91
+  - id: indianer
+    name: "Indianer"
+    aliase: ["Indus"]
+    schaetzung: 0.92
+    seltenheit_start: 0.92
+  - id: suedlicher-fisch
+    name: "Südlicher Fisch"
+    aliase: ["Piscis Austrinus"]
+    schaetzung: 0.92
+    seltenheit_start: 0.92
+  - id: suedliches-dreieck
+    name: "Südliches Dreieck"
+    aliase: ["Triangulum Australe"]
+    schaetzung: 0.93
+    seltenheit_start: 0.93
+  - id: kleine-wasserschlange
+    name: "Kleine Wasserschlange"
+    aliase: ["Hydrus"]
+    schaetzung: 0.94
+    seltenheit_start: 0.94
+  - id: taube
+    name: "Taube"
+    aliase: ["Columba"]
+    schaetzung: 0.94
+    seltenheit_start: 0.94
+  - id: fliege
+    name: "Fliege"
+    aliase: ["Musca"]
+    schaetzung: 0.95
+    seltenheit_start: 0.95

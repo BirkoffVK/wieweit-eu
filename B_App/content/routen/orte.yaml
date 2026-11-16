@@ -1,0 +1,110 @@
+# Mreža točaka za rute. Svaki Bundesland ima barem jednu točku; Bayern i BW najviše (površina).
+# Rute se slažu kao putovi kroz ovu mrežu; raskrižja su točke s više nastavaka.
+# typ: metropole (>1 Mio.) | grossstadt (>100.000) | stadt | natur (turistička/ikonska točka)
+# einwohner_tsd: zaokruženo, samo za veličinu na karti i oznaku metropole.
+
+verbotene_verbindungen:   # veze preko mora/ušća Labe: iz SH prema jugu samo preko Hamburga ili Lübecka
+  - [sylt, bremerhaven]
+  - [flensburg, bremerhaven]
+  - [kiel, bremerhaven]
+  - [sylt, oldenburg]
+  - [flensburg, bremen]
+
+orte:
+  # Bayern
+  - { id: muenchen, name: "München", land: BY, lat: 48.137, lon: 11.575, einwohner_tsd: 1510, typ: metropole }
+  - { id: nuernberg, name: "Nürnberg", land: BY, lat: 49.452, lon: 11.077, einwohner_tsd: 525, typ: grossstadt }
+  - { id: augsburg, name: "Augsburg", land: BY, lat: 48.371, lon: 10.898, einwohner_tsd: 300, typ: grossstadt }
+  - { id: regensburg, name: "Regensburg", land: BY, lat: 49.013, lon: 12.102, einwohner_tsd: 155, typ: grossstadt }
+  - { id: wuerzburg, name: "Würzburg", land: BY, lat: 49.792, lon: 9.953, einwohner_tsd: 128, typ: grossstadt }
+  - { id: ingolstadt, name: "Ingolstadt", land: BY, lat: 48.766, lon: 11.426, einwohner_tsd: 140, typ: grossstadt }
+  - { id: bamberg, name: "Bamberg", land: BY, lat: 49.892, lon: 10.89, einwohner_tsd: 78, typ: stadt }
+  - { id: bayreuth, name: "Bayreuth", land: BY, lat: 49.946, lon: 11.578, einwohner_tsd: 74, typ: stadt }
+  - { id: passau, name: "Passau", land: BY, lat: 48.566, lon: 13.431, einwohner_tsd: 53, typ: stadt }
+  - { id: bad_fuessing, name: "Bad Füssing", land: BY, lat: 48.351, lon: 13.312, einwohner_tsd: 7, typ: natur }
+  - { id: berchtesgaden, name: "Berchtesgaden", land: BY, lat: 47.631, lon: 13.002, einwohner_tsd: 8, typ: natur }
+  - { id: garmisch, name: "Garmisch-Partenkirchen", land: BY, lat: 47.492, lon: 11.096, einwohner_tsd: 27, typ: natur }
+  - { id: fuessen, name: "Füssen", land: BY, lat: 47.57, lon: 10.7, einwohner_tsd: 15, typ: natur }
+  - { id: lindau, name: "Lindau", land: BY, lat: 47.546, lon: 9.684, einwohner_tsd: 26, typ: natur }
+  # Baden-Württemberg
+  - { id: stuttgart, name: "Stuttgart", land: BW, lat: 48.776, lon: 9.183, einwohner_tsd: 630, typ: grossstadt }
+  - { id: mannheim, name: "Mannheim", land: BW, lat: 49.487, lon: 8.466, einwohner_tsd: 315, typ: grossstadt }
+  - { id: karlsruhe, name: "Karlsruhe", land: BW, lat: 49.007, lon: 8.404, einwohner_tsd: 305, typ: grossstadt }
+  - { id: freiburg, name: "Freiburg im Breisgau", land: BW, lat: 47.999, lon: 7.842, einwohner_tsd: 235, typ: grossstadt }
+  - { id: heidelberg, name: "Heidelberg", land: BW, lat: 49.399, lon: 8.672, einwohner_tsd: 160, typ: grossstadt }
+  - { id: heilbronn, name: "Heilbronn", land: BW, lat: 49.142, lon: 9.219, einwohner_tsd: 128, typ: grossstadt }
+  - { id: ulm, name: "Ulm", land: BW, lat: 48.401, lon: 9.987, einwohner_tsd: 128, typ: grossstadt }
+  - { id: tuebingen, name: "Tübingen", land: BW, lat: 48.521, lon: 9.057, einwohner_tsd: 92, typ: stadt }
+  - { id: konstanz, name: "Konstanz", land: BW, lat: 47.66, lon: 9.175, einwohner_tsd: 85, typ: stadt }
+  - { id: goeppingen, name: "Göppingen", land: BW, lat: 48.703, lon: 9.652, einwohner_tsd: 59, typ: stadt }
+  - { id: baden_baden, name: "Baden-Baden", land: BW, lat: 48.762, lon: 8.24, einwohner_tsd: 57, typ: natur }
+  # Nordrhein-Westfalen
+  - { id: koeln, name: "Köln", land: NW, lat: 50.938, lon: 6.96, einwohner_tsd: 1080, typ: metropole }
+  - { id: duesseldorf, name: "Düsseldorf", land: NW, lat: 51.227, lon: 6.773, einwohner_tsd: 630, typ: grossstadt }
+  - { id: dortmund, name: "Dortmund", land: NW, lat: 51.514, lon: 7.468, einwohner_tsd: 590, typ: grossstadt }
+  - { id: essen, name: "Essen", land: NW, lat: 51.456, lon: 7.012, einwohner_tsd: 580, typ: grossstadt }
+  - { id: bonn, name: "Bonn", land: NW, lat: 50.737, lon: 7.098, einwohner_tsd: 335, typ: grossstadt }
+  - { id: bielefeld, name: "Bielefeld", land: NW, lat: 52.021, lon: 8.532, einwohner_tsd: 335, typ: grossstadt }
+  - { id: muenster, name: "Münster", land: NW, lat: 51.961, lon: 7.626, einwohner_tsd: 320, typ: grossstadt }
+  - { id: aachen, name: "Aachen", land: NW, lat: 50.776, lon: 6.084, einwohner_tsd: 250, typ: grossstadt }
+  - { id: paderborn, name: "Paderborn", land: NW, lat: 51.718, lon: 8.757, einwohner_tsd: 155, typ: grossstadt }
+  - { id: siegen, name: "Siegen", land: NW, lat: 50.875, lon: 8.024, einwohner_tsd: 100, typ: grossstadt }
+  # Niedersachsen
+  - { id: hannover, name: "Hannover", land: NI, lat: 52.375, lon: 9.732, einwohner_tsd: 545, typ: grossstadt }
+  - { id: braunschweig, name: "Braunschweig", land: NI, lat: 52.269, lon: 10.521, einwohner_tsd: 250, typ: grossstadt }
+  - { id: oldenburg, name: "Oldenburg", land: NI, lat: 53.143, lon: 8.214, einwohner_tsd: 170, typ: grossstadt }
+  - { id: osnabrueck, name: "Osnabrück", land: NI, lat: 52.279, lon: 8.047, einwohner_tsd: 165, typ: grossstadt }
+  - { id: goettingen, name: "Göttingen", land: NI, lat: 51.541, lon: 9.916, einwohner_tsd: 118, typ: grossstadt }
+  - { id: lueneburg, name: "Lüneburg", land: NI, lat: 53.252, lon: 10.414, einwohner_tsd: 78, typ: stadt }
+  - { id: emden, name: "Emden", land: NI, lat: 53.367, lon: 7.206, einwohner_tsd: 50, typ: stadt }
+  - { id: goslar, name: "Goslar", land: NI, lat: 51.906, lon: 10.428, einwohner_tsd: 50, typ: natur }
+  # Hessen
+  - { id: frankfurt, name: "Frankfurt am Main", land: HE, lat: 50.11, lon: 8.682, einwohner_tsd: 775, typ: grossstadt }
+  - { id: wiesbaden, name: "Wiesbaden", land: HE, lat: 50.083, lon: 8.24, einwohner_tsd: 285, typ: grossstadt }
+  - { id: kassel, name: "Kassel", land: HE, lat: 51.312, lon: 9.48, einwohner_tsd: 205, typ: grossstadt }
+  - { id: marburg, name: "Marburg", land: HE, lat: 50.809, lon: 8.771, einwohner_tsd: 77, typ: stadt }
+  - { id: fulda, name: "Fulda", land: HE, lat: 50.551, lon: 9.675, einwohner_tsd: 70, typ: stadt }
+  # Sachsen
+  - { id: leipzig, name: "Leipzig", land: SN, lat: 51.34, lon: 12.375, einwohner_tsd: 620, typ: grossstadt }
+  - { id: dresden, name: "Dresden", land: SN, lat: 51.05, lon: 13.738, einwohner_tsd: 565, typ: grossstadt }
+  - { id: chemnitz, name: "Chemnitz", land: SN, lat: 50.833, lon: 12.924, einwohner_tsd: 250, typ: grossstadt }
+  - { id: zwickau, name: "Zwickau", land: SN, lat: 50.718, lon: 12.496, einwohner_tsd: 87, typ: stadt }
+  - { id: goerlitz, name: "Görlitz", land: SN, lat: 51.155, lon: 14.988, einwohner_tsd: 56, typ: stadt }
+  # Rheinland-Pfalz
+  - { id: mainz, name: "Mainz", land: RP, lat: 49.993, lon: 8.247, einwohner_tsd: 220, typ: grossstadt }
+  - { id: koblenz, name: "Koblenz", land: RP, lat: 50.356, lon: 7.594, einwohner_tsd: 115, typ: grossstadt }
+  - { id: trier, name: "Trier", land: RP, lat: 49.75, lon: 6.637, einwohner_tsd: 112, typ: grossstadt }
+  - { id: kaiserslautern, name: "Kaiserslautern", land: RP, lat: 49.444, lon: 7.769, einwohner_tsd: 100, typ: grossstadt }
+  # Schleswig-Holstein
+  - { id: kiel, name: "Kiel", land: SH, lat: 54.323, lon: 10.123, einwohner_tsd: 248, typ: grossstadt }
+  - { id: luebeck, name: "Lübeck", land: SH, lat: 53.866, lon: 10.686, einwohner_tsd: 218, typ: grossstadt }
+  - { id: flensburg, name: "Flensburg", land: SH, lat: 54.784, lon: 9.437, einwohner_tsd: 92, typ: stadt }
+  - { id: sylt, name: "Sylt", land: SH, lat: 54.907, lon: 8.31, einwohner_tsd: 9, typ: natur }
+  # Mecklenburg-Vorpommern
+  - { id: rostock, name: "Rostock", land: MV, lat: 54.092, lon: 12.099, einwohner_tsd: 210, typ: grossstadt }
+  - { id: schwerin, name: "Schwerin", land: MV, lat: 53.635, lon: 11.401, einwohner_tsd: 98, typ: stadt }
+  - { id: neubrandenburg, name: "Neubrandenburg", land: MV, lat: 53.557, lon: 13.261, einwohner_tsd: 63, typ: stadt }
+  - { id: ruegen, name: "Rügen", land: MV, lat: 54.4, lon: 13.61, einwohner_tsd: 60, typ: natur }
+  # Brandenburg
+  - { id: potsdam, name: "Potsdam", land: BB, lat: 52.391, lon: 13.064, einwohner_tsd: 185, typ: grossstadt }
+  - { id: cottbus, name: "Cottbus", land: BB, lat: 51.757, lon: 14.334, einwohner_tsd: 99, typ: stadt }
+  - { id: frankfurt_oder, name: "Frankfurt (Oder)", land: BB, lat: 52.347, lon: 14.55, einwohner_tsd: 57, typ: stadt }
+  - { id: neuruppin, name: "Neuruppin", land: BB, lat: 52.924, lon: 12.802, einwohner_tsd: 32, typ: stadt }
+  # Sachsen-Anhalt
+  - { id: magdeburg, name: "Magdeburg", land: ST, lat: 52.131, lon: 11.64, einwohner_tsd: 240, typ: grossstadt }
+  - { id: halle, name: "Halle (Saale)", land: ST, lat: 51.483, lon: 11.97, einwohner_tsd: 240, typ: grossstadt }
+  - { id: wittenberg, name: "Lutherstadt Wittenberg", land: ST, lat: 51.866, lon: 12.646, einwohner_tsd: 45, typ: stadt }
+  - { id: wernigerode, name: "Wernigerode", land: ST, lat: 51.835, lon: 10.785, einwohner_tsd: 32, typ: natur }
+  # Thüringen
+  - { id: erfurt, name: "Erfurt", land: TH, lat: 50.978, lon: 11.029, einwohner_tsd: 215, typ: grossstadt }
+  - { id: jena, name: "Jena", land: TH, lat: 50.927, lon: 11.587, einwohner_tsd: 110, typ: grossstadt }
+  - { id: eisenach, name: "Eisenach", land: TH, lat: 50.975, lon: 10.32, einwohner_tsd: 42, typ: natur }
+  # Berlin
+  - { id: berlin, name: "Berlin", land: BE, lat: 52.52, lon: 13.405, einwohner_tsd: 3700, typ: metropole }
+  # Hamburg
+  - { id: hamburg, name: "Hamburg", land: HH, lat: 53.551, lon: 9.994, einwohner_tsd: 1850, typ: metropole }
+  # Bremen
+  - { id: bremen, name: "Bremen", land: HB, lat: 53.079, lon: 8.802, einwohner_tsd: 570, typ: grossstadt }
+  - { id: bremerhaven, name: "Bremerhaven", land: HB, lat: 53.54, lon: 8.581, einwohner_tsd: 115, typ: grossstadt }
+  # Saarland
+  - { id: saarbruecken, name: "Saarbrücken", land: SL, lat: 49.24, lon: 6.997, einwohner_tsd: 180, typ: grossstadt }

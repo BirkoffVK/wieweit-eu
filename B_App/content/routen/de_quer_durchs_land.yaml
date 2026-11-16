@@ -1,0 +1,60 @@
+id: quer_durchs_land
+name: "Einmal quer durchs Land"
+land: de
+start: aachen
+ziel: goerlitz
+ziel_km: 1000
+real_km_ca: 863   # zračne udaljenosti; cestom ~20 % više
+farbe: "#c62828"
+thema: west-ost
+# km = kilometri u igri od starta. Oba kraka raskrižja vrijede isto, pa izbor ne mijenja rezultat.
+abschnitte:
+  - typ: strecke
+    orte:
+      - { id: aachen, km: 0 }
+      - { id: koeln, km: 74 }
+      - { id: duesseldorf, km: 114 }
+      - { id: essen, km: 150 }
+      - { id: dortmund, km: 187 }
+  - typ: weiche
+    bei: dortmund
+    frage: "Raus aus dem Pott: Münsterland oder Teutoburger Wald?"
+    optionen:
+      - name: "Durchs Münsterland"
+        orte:
+          - { id: dortmund, km: 187 }
+          - { id: muenster, km: 247 }
+          - { id: osnabrueck, km: 301 }
+          - { id: hannover, km: 437 }
+      - name: "Am Teutoburger Wald"
+        orte:
+          - { id: dortmund, km: 187 }
+          - { id: paderborn, km: 291 }
+          - { id: bielefeld, km: 333 }
+          - { id: hannover, km: 437 }
+  - typ: strecke
+    orte:
+      - { id: hannover, km: 437 }
+      - { id: braunschweig, km: 500 }
+      - { id: magdeburg, km: 590 }
+  - typ: weiche
+    bei: magdeburg
+    frage: "Hinter Magdeburg: Hauptstadt oder Messestadt?"
+    optionen:
+      - name: "Über Berlin"
+        orte:
+          - { id: magdeburg, km: 590 }
+          - { id: potsdam, km: 687 }
+          - { id: berlin, km: 713 }
+          - { id: cottbus, km: 813 }
+          - { id: dresden, km: 898 }
+      - name: "Über Leipzig"
+        orte:
+          - { id: magdeburg, km: 590 }
+          - { id: halle, km: 702 }
+          - { id: leipzig, km: 750 }
+          - { id: dresden, km: 898 }
+  - typ: strecke
+    orte:
+      - { id: dresden, km: 898 }
+      - { id: goerlitz, km: 1000 }

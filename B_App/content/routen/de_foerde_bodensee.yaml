@@ -1,0 +1,69 @@
+id: foerde_bodensee
+name: "Von der Förde zum Bodensee"
+land: de
+start: flensburg
+ziel: lindau
+ziel_km: 1000
+real_km_ca: 981   # zračne udaljenosti; cestom ~20 % više
+farbe: "#1565c0"
+thema: nord-sued
+# km = kilometri u igri od starta. Oba kraka raskrižja vrijede isto, pa izbor ne mijenja rezultat.
+abschnitte:
+  - typ: strecke
+    orte:
+      - { id: flensburg, km: 0 }
+      - { id: kiel, km: 69 }
+      - { id: hamburg, km: 157 }
+  - typ: weiche
+    bei: hamburg
+    frage: "Hinter Hamburg: durch die Heide oder über Bremen?"
+    optionen:
+      - name: "Durch die Lüneburger Heide"
+        orte:
+          - { id: hamburg, km: 157 }
+          - { id: lueneburg, km: 208 }
+          - { id: hannover, km: 334 }
+      - name: "Über Bremen"
+        orte:
+          - { id: hamburg, km: 157 }
+          - { id: bremen, km: 243 }
+          - { id: hannover, km: 334 }
+  - typ: strecke
+    orte:
+      - { id: hannover, km: 334 }
+      - { id: goettingen, km: 429 }
+      - { id: kassel, km: 469 }
+      - { id: marburg, km: 546 }
+      - { id: frankfurt, km: 625 }
+  - typ: weiche
+    bei: frankfurt
+    frage: "Ab Frankfurt: Bergstraße oder Frankenwein?"
+    optionen:
+      - name: "Über die Bergstraße"
+        orte:
+          - { id: frankfurt, km: 625 }
+          - { id: heidelberg, km: 724 }
+          - { id: stuttgart, km: 822 }
+      - name: "Durch Franken"
+        orte:
+          - { id: frankfurt, km: 625 }
+          - { id: wuerzburg, km: 709 }
+          - { id: heilbronn, km: 787 }
+          - { id: stuttgart, km: 822 }
+  - typ: strecke
+    orte:
+      - { id: stuttgart, km: 822 }
+      - { id: goeppingen, km: 858 }
+      - { id: ulm, km: 900 }
+      - { id: lindau, km: 1000 }
+  # Bonus-dionica iza cilja (samo s jackpot odgovorima): Lindau → Alpe → Lugano
+  - typ: strecke
+    bonus: true
+    orte:
+      - { id: lindau, km: 1000 }
+      - { id: bregenz, km: 1010 }
+      - { id: feldkirch, km: 1045 }
+      - { id: chur, km: 1095 }
+      - { id: davos, km: 1135 }
+      - { id: st_moritz, km: 1180 }
+      - { id: lugano, km: 1260 }

@@ -20,7 +20,24 @@ Dnevna web-igra za njemačko govorno područje (Njemačka, Austrija, Švicarska)
 | Domena .de | wieweit.de je zauzeta (privatna testna stranica „Hallo Welt"); bez akcije, ponuda tek ako igra uspije | 16. 11. 2026 |
 | Domena .ch | wieweit.ch, kupljena na INWX-u, preusmjerava se na .com | 16. 11. 2026 |
 | Žig i naziv | Provjera čista: nema registriranog „Wie weit"/„Wieweit" ni postojeće igre ili aplikacije s tim imenom (vidi 7.) | 16. 11. 2026 |
-| Tim | Kresimir: razvoj. Sin: možda sadržaj na njemačkom (još otvoreno) | otvoreno |
+| Pravila igre | 8 pitanja; 30 s po pitanju + 5 s čitanja; neograničeno pokušaja dok traje vrijeme; promašaj = 0 km | 16. 11. 2026 |
+| Vozila | 7 razina: zu Fuß 15 · Fahrrad 30 · Bus 50 · Auto 70 · Zug 90 · Schnellzug 110 · Flugzeug 125 km (ne „ICE“: marka DB-a); cilj 1.000 km (8 × Flugzeug); detalji u `B_App/content/regeln.yaml` | 16. 11. 2026 |
+| Rute | Više ruta po Njemačkoj s raskrižjima; svaki dan druga ruta (grafički drugačije); svi istog dana voze istu rutu | 16. 11. 2026 |
+| Pitanje s rute | Svaki dan nasumično zamjenjuje jedno od 8 pitanja | 16. 11. 2026 |
+| Mreža točaka | 81 točka, svaki Bundesland barem jedna (Bayern 14, BW 11, NRW 10); `B_App/content/routen/orte.yaml` | 16. 11. 2026 |
+| Mreže AT i CH | AT 30 točaka (svih 9 Bundesländer), CH 35 točaka (svih 26 kantona); kraće rute, km vozila skaliraju se s ciljem rute | 16. 11. 2026 |
+| Prve rute DE | Flensburg → Lindau, Bad Füssing → Sylt, Aachen → Görlitz, Rügen → Zugspitze; 1.000 km u igri, po 2 raskrižja (oba kraka vrijede isto km); `B_App/content/routen/de_*.yaml` | 16. 11. 2026 |
+| Pitanja s rute | 5 po točki; šifre LAND-REGIJA-KRATICA-NN (npr. DE-SH-FLE-01); mape po zemlji/regiji/točki u `B_App/content/routenfragen/`; pilot SH, HH, HB = 35 pitanja | 16. 11. 2026 |
+| Dva načina dnevno | **Hinfahrt** (rijedak odgovor = više km, kao Dokle) i **Rückfahrt** (čest odgovor = više km, kao Familien-Duell), ista ruta unatrag; svaki ima svoj set od 8 pitanja; pitanja za Rückfahrt kreiramo posebno (`modus` u YAML); statistika odvojeno po načinu; cilj: 2× vrijeme na stranici i prikazi reklama | 16. 11. 2026 |
+| Monetizacija | Cilj, ali ne za start: sponzorirano vozilo, reklame (Hin- i Rückfahrt = 2× prikaza), plaćena verzija; detalji u 7. | 16. 11. 2026 |
+| SEO | Od prvog deploya sve što tražilicama treba: meta i OpenGraph tagovi, schema.org, sitemap, hreflang DE/AT/CH, indeksirane stranice dana; detalji u 5. | 16. 11. 2026 |
+| Prototip 1 | Next.js u `B_App/web`, ruta Flensburg → Lindau, 14 dana, samo Hinfahrt; radi lokalno i na mobitelu u kućnoj mreži (`npm run mobil`). Na web (wieweit.com) se zasad ne diže ni u kojem slučaju | 16. 11. 2026 |
+| Jackpot i radar | 🚀 Rakete +175 km za 2 ručno odabrana odgovora po kategoriji (točni, ali neočekivani/duhoviti); može se proći cilj (bonus-dionica Lindau → Alpe → Lugano); radar iznad 1.250 km (≥ 6 jackpotova) = −50 km; sve u `regeln.yaml` | 16. 11. 2026 |
+| Popisi odgovora | Velike kategorije trebaju 200–500 odgovora (Dokle: 485 marki automobila, 1.048 za kupaonicu); dugi rep bez procjene dobiva visoku rijetkost; prioritet prije novih pitanja | 16. 11. 2026 |
+| Karta u prototipu | Manja mjesta uz rutu (GeoNames, CC BY 4.0), dionice obojene po vozilu, putokaz sa sljedeća 3 grada, kamera prati / cijela ruta; početna stranica drugačija nakon odigrane partije (kraj puta + odbrojavanje) | 16. 11. 2026 |
+| Koncept 2 (Bahn) | Željeznica umjesto cesta; karta = Netzplan cijele mreže; svaki dan 3 polazne i 3 krajnje stanice, igrač bira svoj par (Von/Nach); Hinfahrt kroz mrežu, završava u najbližem gradu (posjećen); Rückfahrt kreće odande s novim pitanjima (čest odgovor vozi dalje) prema polaznoj; tko se vrati = Meister; na kraju Fahrstrecke + Reisebericht od odgovora, glasanje za najbolju priču dana. Detalji u 4. | 16. 11. 2026 |
+| Prototip 2 | Koncept 2 u `B_App/web`: Fahrkarte Von/Nach (3 × 3 po danu), Netzplan cijele DE mreže (81 stanica, 153 veze), Hinfahrt → Endstation → Rückfahrt (1 − rijetkost) → Streckenmeister, Tagesbilanz s Fahrstrecke i Reiseberichtom; 7 dana; svijetla tema osnovna + tamna (prekidač) | 16. 11. 2026 |
+| Tim | Kresimir + Claude (razvoj i sadržaj); ChatGPT po potrebi kao druga provjera činjenica | 16. 11. 2026 |
 
 **Odbačeni nazivi:** wohinheute.eu (zauzeta, a „Wohin heute?" zvuči kao vodič za izlaske), kilometerfresser.eu (koristi je motoristička zajednica od 2006.).
 
@@ -61,6 +78,43 @@ Dnevna web-igra za njemačko govorno područje (Njemačka, Austrija, Švicarska)
 - **Sadržaj koji nastaje sam:** „Biser dana" (najsmješniji krivi odgovori, npr. 1.038 ljudi je upisalo „Kanada" kao saveznu državu SAD-a), „Glas naroda" (top 3 i „Sjetio se samo jedan").
 - **Problemi:** infrastruktura je na dan lansiranja zapela.
 
+### Lekcije iz changeloga (dokle.eu/ceste, prvih 15 dana)
+
+Dokle? je u prvih 15 dana (1.–16. 11. 2026) objavio 44 promjene. Što preuzimamo:
+
+**Prepoznavanje odgovora (najviše posla nakon lansiranja)**
+- Približno napisan duži naziv → „Meinst du X?" (D3). Gumb **Nein** / Esc šalje točno upisano (D12).
+- Jedna riječ („Müller") → ponudi najčešći odgovor s tom riječi (D13).
+- Dvosmisleno ime (otac/sin, dva grada istog imena) → zamoli dopunu, ne „nema odgovora" (D11).
+- Za mjesta jedan službeni izvor (kod njih popis naselja 2021.), da granica bude jasna (D4).
+- Opis pitanja vizualno istaknut; igrači ga inače ne čitaju, a on sužava što vrijedi (D10).
+- Odbijeni pokušaji u zasebnoj kartici, s razlogom odbijanja (D8, D12).
+
+**Bodovanje i ruta**
+- Rijetkost se ne smije mijenjati od prvih igrača dana: početna procjena vrijedi dok nema dovoljno odgovora (D1).
+- Duljinu rute kalibrirati prema maksimumu: kod njih su svi prijevozi morali dobiti +20 %, da 8 najbržih stigne do cilja (D1).
+- Cilj tek kad je stvarno dosegnut; ispod toga zadnje mjesto i koliko fali (D12).
+- „Radar": nemoguće visok rezultat (kod njih > 1.800 km od 1.200) = kazna (D13).
+- Naknadno priznat odgovor preračunava se svugdje, i u ligama (D13), bez zastoja igre (D14).
+
+**Tijek pitanja i mobitel**
+- Štoperica po pitanju, uz **5 s za čitanje** prije starta (bilo 3 s) (D8). → otvorena odluka za nas.
+- S otvorenom tipkovnicom pitanje, opis i polje vidljivi bez skrolanja (D8).
+- Pošalji radi na prvi dodir, ne zapinje kad mreža zakaže, igra sama pokušava ponovno (D7, D13).
+
+**Prijava i infrastruktura**
+- **Google prijava ne radi u preglednicima unutar aplikacija (Instagram, Messenger)** → prijava bez skočnog prozora (D4). Za nas kritično zbog TikToka i Instagrama.
+- Navala u ponoć: 7. dan vlastiti server, 9. dan brži sustav za start i provjeru (D7, D9). Test opterećenja prije lansiranja je obavezan.
+- Zvuk: jedan zvuk odjednom, bez playera na zaključanom ekranu iPhonea (D9, D12).
+
+**Društveno i zarada**
+- Glas naroda od 1. dana, Biser dana s glasanjem od 7. dana.
+- Prijave „fali odgovor" vezane uz račun; status na profilu; ponovno slanje s poveznicom na dokaz (D7).
+- Lige: reset tablica, postavke, poruke („putokaz"), reakcije, zastavica uz odgovor s druge rute (D7–D15).
+- **Dokle Više?** (D8): ponovna igra, arhiva, statistika, vlastito vozilo, druge karte (Italija, **Njemačka**, Nepal).
+- **Sponzorirano vozilo** (D15): avion je bio „Croatia Airlines", sada ga do 1. 12. zamjenjuje „HT optika". Model zarade bez pretplate i reklama, zanimljiv za DACH.
+- Regionalne verzije 10. dan; u ligama se broji prva odigrana država (D10).
+
 ### Lekcija
 
 Kod je gotov za 1–2 tjedna. Stalni posao su svakodnevni popisi odgovora i moderacija. Autorova prava prednost bila je distribucija, jer je već imao veliku TikTok publiku.
@@ -77,6 +131,23 @@ Kod je gotov za 1–2 tjedna. Stalni posao su svakodnevni popisi odgovora i mode
 ---
 
 ## 4. Igra
+
+### Koncept 2: Bahn-Netz (odluka 16. 11. 2026)
+
+Zamjenjuje jednu fiksnu rutu dnevno. Osnovni princip ostaje: rjeđi odgovor vozi dalje.
+
+- **Tema:** željeznica (Bahn), ne autoceste. Karta je Netzplan (shema linija kao S-/U-Bahn plan) cijele mreže DE/AT/CH, vizualni jezik dabrory loga (točke i crte).
+- **Početna stranica = tražilica voznog reda:** polja **Von** i **Nach**. Svaki dan zadajemo **3 polazne i 3 krajnje stanice**; svaki igrač bira svoj par (9 kombinacija). Ponuda je ista za sve igrače tog dana.
+- **Hinfahrt:** put ide kroz mrežu od Von prema Nach (najkraći put kroz mrežu, raskrižja mogu ponuditi izbor). Ovisno o km igrač završava u **gradu najbližem toj udaljenosti**; taj grad je posjetio (žig/zbirka).
+- **Rückfahrt:** kreće **tamo gdje je Hinfahrt stala**, s **novim pitanjima obrnutog učinka** (najčešći odgovor vozi najdalje). Cilj je vratiti se na polaznu stanicu.
+- **Meister:** tko se u Rückfahrtu vrati do polazne stanice, prešao je dionicu u oba smjera („Streckenmeister Göppingen–Hamburg“).
+- **Kraj dana:** svi prođeni gradovi spajaju se u jednu **Fahrstrecke**, uz **Reisebericht** – kratku priču složenu od igračevih odgovora. Igrači glasaju za **najbolju priču dana** (namjerno drugačije od Dokleova „Biser dana“, koji glasa za krive odgovore).
+
+Otvoreno za razradu:
+- Kalibracija po paru: svaki par ima drugu duljinu; km vozila skaliraju se prema duljini puta (8 × najbrže = cilj), a usporedba igrača u % puta ili po paru.
+- Rückfahrt: fiksni km po vozilu (tko je daleko otišao, ima dalek put natrag – napetost) ili skaliranje prema Hinfahrtu.
+- Pitanje s rute: iz polazne stanice, grada u kojem se stoji ili grada kroz koji se prolazi.
+
 
 ### Rute
 
@@ -175,6 +246,19 @@ Plaćanje digitalnog sadržaja u store aplikacijama ide preko Googlea i Applea (
 
 ---
 
+
+### SEO (od prvog deploya)
+
+Jeftino je napraviti odmah, skupo naknadno. Igra se dijeli i traži („Wie weit Rätsel heute“, „tägliches Quiz“), pa tražilice i pregledi linkova moraju raditi od prvog dana:
+- Statički ili server-renderiran HTML (Next.js SSG/SSR): naslov, opis i pravila vidljivi bez JavaScripta.
+- `<title>`, meta description i canonical za svaku stranicu; `lang="de"` i hreflang `de-DE`, `de-AT`, `de-CH` za `/de`, `/at`, `/ch`.
+- OpenGraph i Twitter Card (slika rute, naslov, opis), da link u WhatsAppu, Instagramu i Facebooku izgleda dobro.
+- schema.org (JSON-LD): `WebApplication`/`VideoGame`, `Organization` (dabrory.games), `FAQPage` za pravila.
+- `sitemap.xml`, `robots.txt`, favicon i web manifest (PWA).
+- Indeksirane stranice dana i arhive („Wie weit? vom 16. 11. 2026“) i stranice ruta i gradova (lokalni tekstovi iz `texte_de.yaml`). Odgovori dana tek nakon isteka dana, da se ne spojla.
+- Brzina (Core Web Vitals): mala karta (webp), bez teških skripti.
+- Google Search Console i Bing Webmaster Tools odmah nakon prvog deploya; preusmjeravanja .eu/.at/.ch → .com ostaju 301.
+
 ## 6. Sadržaj i moderacija
 
 Trajni posao, otprilike 30–60 minuta dnevno. Zato se alat za pregled gradi prije same igre.
@@ -188,7 +272,7 @@ Trajni posao, otprilike 30–60 minuta dnevno. Zato se alat za pregled gradi pri
 
 **Prijave igrača („Fehlt was?"):** LLM sortira prijave u tri hrpe (vjerojatno točno, glupost, nejasno). Čovjek potvrđuje prvu hrpu skupno i ručno gleda samo nejasne. Nakon odobrenja bodovi se automatski preračunaju.
 
-**Uloga sina (ako se uključi):** provjera kategorija i formulacija na izvornom njemačkom, humor (tekstovi za gradove, „Biser dana"), pregled u admin alatu, osjećaj Gen Z za ono što se dijeli.
+**Pregled sadržaja:** Kresimir i Claude; za provjeru činjenica po potrebi i ChatGPT. Popis otvorenih provjera: `B_App/content/PRUEFEN.md`.
 
 ---
 
@@ -199,6 +283,18 @@ Trajni posao, otprilike 30–60 minuta dnevno. Zato se alat za pregled gradi pri
 - Bez analitike s kolačićima (Cloudflare Web Analytics) nema cookie bannera.
 - Plaćanje na webu: Paddle ili Lemon Squeezy kao Merchant of Record (sami obračunavaju PDV za EU i Švicarsku).
 - Rute kao putanje: `/de`, `/at`, `/ch`, `/dach`.
+
+### Monetizacija (cilj, ne za start)
+
+Prvo igra i navika igrača, zarada kad promet postoji. Modeli, od najvrjednijeg:
+
+1. **Sponzorirano vozilo** (uzor Dokle: od 16. 11. do 1. 12. 2026 najbrže vozilo je „HT optika“ umjesto Croatia Airlinesa, bez linka, logo vozi po karti). Marka plaća paušal za razdoblje i postaje dio igre: vidi je svaki igrač, kod najboljih odgovora i na podijeljenim rezultatima. Doseg mjerimo sami (partije, prikazi vozila). Primjer: „Diese Woche fliegst du mit …“.
+2. **Reklame:** Hinfahrt i Rückfahrt daju dvostruko više posjeta i prikaza. Reklame ne smiju smetati igri (ne za vrijeme štoperice).
+3. **Plaćena verzija** (uzor „Dokle Više?“): vlastito vozilo s vlastitom slikom, statistika, arhiva, lige; za vrijeme sponzorske kampanje pretplatnici zadržavaju svoje vozilo.
+
+Pravila za DACH:
+- Plaćeni sadržaj označiti („Anzeige“, „präsentiert von“), inače prijeti Abmahnung (UWG).
+- Tuđe marke i logotipe samo uz ugovor. Šala s logom kao kod Dokle u Njemačkoj je rizična. Zato vozila imaju neutralna imena (Schnellzug umjesto ICE); prava marka dolazi tek kao sponzor.
 
 ### Provjera žiga „Wie weit"
 
@@ -228,7 +324,7 @@ Zaključak: zeleno svjetlo za „Wie weit?". Ovo je vlastita procjena, a ne prav
 
 ```mermaid
 flowchart LR
-    P0["0 · Odluke<br/>naziv i domena ✓<br/>trasa DE rute<br/>uloga sina"] --> P1["1 · Prototip DE<br/>1–2 vikenda<br/>14 dana ručnih pitanja<br/>test: obitelj, prijatelji"]
+    P0["0 · Odluke<br/>naziv i domena ✓<br/>mreža i rute DE ✓<br/>pravila igre ✓"] --> P1["1 · Prototip DE<br/>1–2 vikenda<br/>14 dana ručnih pitanja<br/>test: obitelj, prijatelji"]
     P1 --> G1{"Je li zabavno?"}
     G1 -- da --> P2["2 · Alat za sadržaj<br/>admin i LLM pipeline<br/>moderacija prijava<br/>rezerva 30+ dana"]
     P2 --> P3["3 · Lansiranje DE<br/>web i PWA<br/>lige po Bundeslandu<br/>kartica za dijeljenje"]
@@ -250,23 +346,38 @@ Grube procjene (part-time uz Claude Code): igriv MVP 1–2 vikenda; robustna val
 - [ ] wieweit.ch (kupljena na INWX-u): Cloudflare zona, nameserveri kiki/west u INWX-u, nakon aktivacije Redirect Rule „wieweit.ch to wieweit.com"
 - [x] Provjera žiga „Wie weit": čisto, 16. 11. 2026 (vidi 7.)
 - [ ] Odrediti trasu njemačke rute (početak, glavni gradovi, kraj kod Bodenskog jezera)
-- [ ] Razgovarati sa sinom o ulozi; ako pristane, neka složi prvih 14 dana kategorija
+- [x] Tekstovi i lokalni pozdravi za 51 grad na 4 DE rute (`B_App/content/routen/texte_de.yaml`)
 - [x] Kostur `B_App` (content/kategorien, plan/de, routen, tools, web) i `CLAUDE.md` s pravilima; sažetak ostaje u A_Doku
 - [x] `tools/wikidata_kategorie.py`: Bundesländer DE/AT i Kantone CH s Wikidate, pregledi de.wikipedia, početna rijetkost
-- [ ] Pokrenuti skriptu lokalno (`python tools/wikidata_kategorie.py --alle`) i pregledati rezultate
+- [x] Wikidata skripta pokrenuta (model baza → varijante): 21 kategorija (Bundesländer, Kantone, elementi, zemlje, glavni gradovi)
+- [x] `content/ideen.md`: 8 područja × 8 izvora, 271 ideja za kategorije
+- [x] 94 kurirane kategorije za prototip (`quelle: llm`); ukupno 115 kategorija, 14+ po području za DE rutu = 14 dana
+- [ ] Ručni pregled prema `B_App/content/PRUEFEN.md`
 - [ ] `git init` u B_App (VS Code)
 - [ ] Prototip DE
+
+### Stanje 16. 11. 2026 (kraj dana) – sljedeće
+- [x] Prototip Koncept 2 u `B_App/web` (Fahrkarte, Netzplan, Hin/Rück, Meister, Fahrtenbuch, Reisebericht, svi odgovori s km, teme)
+- [x] 235 pitanja s rute, 115 kategorija s jackpotovima, engleski aliasi za zemlje i glavne gradove
+- [ ] Pitanja za Rückfahrt (7 dana × 8; najčešći odgovor ne smije biti očit)
+- [ ] Proširiti popise odgovora velikih kategorija na 200–500
+- [ ] Kalibracija Rückfahrta i Streckenmeistera nakon igranja
+- [ ] Pregled jackpotova i `B_App/content/PRUEFEN.md` (Kresimir)
+- [ ] Netzplan kao shema linija (45°); mreže AT i CH
+- [ ] Preostala pitanja s rute (NW, RP, SL, ostatak BW/BY, AT, CH)
+- [ ] Pravna kontrolna lista (poglavlje 7)
+- [ ] Git commit (od kostura ništa nije commitano)
 
 ## 10. Otvorena pitanja
 
 - [ ] Točne trase ruta DE, AT i CH i točke spajanja
 - [ ] Jesu li druge rute i DACH tura besplatne ili dio plaćenog dodatka
 - [ ] Omjer zajedničkih i lokalnih kategorija po ruti
-- [ ] Broj pokušaja po kategoriji
 - [ ] Koliko sati tjedno je realno za projekt
 - [ ] Kako doći do prvih 1.000 igrača (TikTok, Instagram, lokalni mediji)
 - [ ] Prag za provjeru „Ima li stalnih igrača?"
 - [ ] Next.js ili lagan HTML/JS za web klijent
+- [ ] Sponzorirano vozilo kao model zarade
 
 ---
 
@@ -281,4 +392,5 @@ Grube procjene (part-time uz Claude Code): igriv MVP 1–2 vikenda; robustna val
 - [BKG – Nutzungsbedingungen VG250](https://sgx.geodatenzentrum.de/web_public/gdz/lizenz/deu/nutzungsbedingungen_vg250.pdf)
 - [OpenFreeMap](https://openfreemap.org)
 - [Protomaps – Cloud Storage for PMTiles](https://docs.protomaps.com/pmtiles/cloud-storage)
+- [Dokle? – Stanje na cestama (changelog)](https://dokle.eu/ceste)
 - [Projektni koncept (online dokument)](https://claude.ai/artifact/SoUSs5vojPtufgLdTN3kwX)

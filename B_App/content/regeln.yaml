@@ -1,0 +1,44 @@
+# Pravila igre "Wie weit?" – odluke od 16. 11. 2026.
+# Igra (web/) čita ove vrijednosti; ne pisati ih ručno u kod.
+
+fragen_pro_tag: 8
+zeit_pro_frage_s: 30        # štoperica po pitanju
+lesezeit_s: 5               # vrijeme za čitanje pitanja i granica prije starta štoperice
+versuche: unbegrenzt        # pokušava se dok se ne pogodi valjan odgovor ili istekne vrijeme
+fehlversuch_km: 0           # ništa pogođeno / isteklo vrijeme: stoji
+routenfrage: zufaellig_ersetzt_eine_kategorie   # pitanje s rute dana zamjenjuje nasumično jedno od 8 pitanja
+
+# Dva načina dnevno, svaki sa svojim setom od 8 pitanja (+ svoje pitanje s rute).
+# hinfahrt: rijedak odgovor vozi brže (seltenheit). rueckfahrt: čest odgovor vozi brže (1 - seltenheit), ruta unatrag.
+# Statistika odgovora vodi se odvojeno po načinu (u Hinfahrtu igrači namjerno izbjegavaju česte odgovore).
+modi:
+  - { id: hinfahrt,   name: "Hinfahrt",   wertung: selten,  richtung: vorwaerts }
+  - { id: rueckfahrt, name: "Rückfahrt", wertung: haeufig, richtung: rueckwaerts }
+
+# Kalibracija (lekcija iz Dokle?): 8 × najbrže vozilo = točno do cilja.
+# ziel_km je zadani cilj (DE). Svaka ruta smije imati svoj ziel_km (AT i CH su kraće);
+# tada se km svih vozila množe s ruta.ziel_km / 1000. Princip isti, samo manje kilometara.
+ziel_km: 1000
+max_km_pro_partie: 1000     # = ziel_km rute; više od ovoga je nemoguće → "Radar" (kazna, ne cilj)
+
+# Vozilo prema rijetkosti odgovora (seltenheit 0 = svi to kažu, 1 = nitko).
+# Prototip koristi seltenheit_start; kasnije udio igrača koji su dali isti odgovor.
+fahrzeuge:
+  - { id: zu_fuss,    name: "zu Fuß",     emoji: "🚶", ab_seltenheit: 0.00, km: 15,  farbe: "#8A949A" }
+  - { id: fahrrad,    name: "Fahrrad",    emoji: "🚲", ab_seltenheit: 0.15, km: 30,  farbe: "#3FAD6A" }
+  - { id: bus,        name: "Bus",        emoji: "🚌", ab_seltenheit: 0.30, km: 50,  farbe: "#2A8DB0" }
+  - { id: auto,       name: "Auto",       emoji: "🚗", ab_seltenheit: 0.45, km: 70,  farbe: "#E8743B" }
+  - { id: zug,        name: "Zug",        emoji: "🚆", ab_seltenheit: 0.60, km: 90,  farbe: "#D64545" }
+  - { id: schnellzug, name: "Schnellzug", emoji: "🚄", ab_seltenheit: 0.75, km: 110, farbe: "#9B5DE5" }   # ne "ICE": zaštićena marka DB-a
+  - { id: flugzeug,   name: "Flugzeug",   emoji: "✈️", ab_seltenheit: 0.90, km: 125, farbe: "#F4B41E" }
+
+# Jackpot: po 2 ručno odabrana odgovora po kategoriji (u YAML-u `jackpot: true`), neovisno o rijetkosti.
+# Vrijedi više od Flugzeuga, pa se može proći cilj (ruta ima bonus-dionicu iza cilja).
+jackpot: { id: rakete, name: "Rakete", emoji: "🚀", km: 175, farbe: "#FF4FA3" }
+
+# Radar: tko u partiji skupi više od radar_ab_km, ne priznaje mu se rezultat nego dobiva radar_km.
+# 1.250 km znači barem 6 jackpotova od 8: bez dojave izvana praktički nemoguće.
+radar_ab_km: 1250
+radar_km: -50
+
+# Lokalne boje po ruti (kasnije): npr. S-Bahn, Postauto (ch), Seilbahn u Alpama.

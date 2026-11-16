@@ -1,0 +1,204 @@
+# Šifrarnik točaka za pitanja s rute.
+# code = LAND-REGIJA-KRATICA  (npr. DE-SH-FLE = Njemačka, Schleswig-Holstein, Flensburg)
+# pitanje = code + redni broj: DE-SH-FLE-01 … DE-SH-FLE-05
+# ordner = mapa u content/routenfragen/ gdje leže pitanja te točke
+# ukupno točaka: 146 (DE 81, AT 30, CH 35)
+
+orte:
+  # DE · Bayern
+  - { code: DE-BY-MUC, ort: muenchen, name: "München", ordner: "DE/BY_Bayern/MUC_Muenchen", fragen: 0 }
+  - { code: DE-BY-NUE, ort: nuernberg, name: "Nürnberg", ordner: "DE/BY_Bayern/NUE_Nuernberg", fragen: 0 }
+  - { code: DE-BY-AUG, ort: augsburg, name: "Augsburg", ordner: "DE/BY_Bayern/AUG_Augsburg", fragen: 0 }
+  - { code: DE-BY-REG, ort: regensburg, name: "Regensburg", ordner: "DE/BY_Bayern/REG_Regensburg", fragen: 0 }
+  - { code: DE-BY-WUE, ort: wuerzburg, name: "Würzburg", ordner: "DE/BY_Bayern/WUE_Wuerzburg", fragen: 5 }
+  - { code: DE-BY-ING, ort: ingolstadt, name: "Ingolstadt", ordner: "DE/BY_Bayern/ING_Ingolstadt", fragen: 0 }
+  - { code: DE-BY-BAM, ort: bamberg, name: "Bamberg", ordner: "DE/BY_Bayern/BAM_Bamberg", fragen: 0 }
+  - { code: DE-BY-BAY, ort: bayreuth, name: "Bayreuth", ordner: "DE/BY_Bayern/BAY_Bayreuth", fragen: 0 }
+  - { code: DE-BY-PAS, ort: passau, name: "Passau", ordner: "DE/BY_Bayern/PAS_Passau", fragen: 0 }
+  - { code: DE-BY-BFU, ort: bad_fuessing, name: "Bad Füssing", ordner: "DE/BY_Bayern/BFU_Bad_Fuessing", fragen: 0 }
+  - { code: DE-BY-BGD, ort: berchtesgaden, name: "Berchtesgaden", ordner: "DE/BY_Bayern/BGD_Berchtesgaden", fragen: 0 }
+  - { code: DE-BY-GAP, ort: garmisch, name: "Garmisch-Partenkirchen", ordner: "DE/BY_Bayern/GAP_Garmisch-Partenkirchen", fragen: 0 }
+  - { code: DE-BY-FUE, ort: fuessen, name: "Füssen", ordner: "DE/BY_Bayern/FUE_Fuessen", fragen: 0 }
+  - { code: DE-BY-LIN, ort: lindau, name: "Lindau", ordner: "DE/BY_Bayern/LIN_Lindau", fragen: 5 }
+  # DE · Baden-Württemberg
+  - { code: DE-BW-STU, ort: stuttgart, name: "Stuttgart", ordner: "DE/BW_Baden-Wuerttemberg/STU_Stuttgart", fragen: 5 }
+  - { code: DE-BW-MAN, ort: mannheim, name: "Mannheim", ordner: "DE/BW_Baden-Wuerttemberg/MAN_Mannheim", fragen: 0 }
+  - { code: DE-BW-KAR, ort: karlsruhe, name: "Karlsruhe", ordner: "DE/BW_Baden-Wuerttemberg/KAR_Karlsruhe", fragen: 0 }
+  - { code: DE-BW-FRB, ort: freiburg, name: "Freiburg im Breisgau", ordner: "DE/BW_Baden-Wuerttemberg/FRB_Freiburg_im_Breisgau", fragen: 0 }
+  - { code: DE-BW-HDB, ort: heidelberg, name: "Heidelberg", ordner: "DE/BW_Baden-Wuerttemberg/HDB_Heidelberg", fragen: 5 }
+  - { code: DE-BW-HNB, ort: heilbronn, name: "Heilbronn", ordner: "DE/BW_Baden-Wuerttemberg/HNB_Heilbronn", fragen: 5 }
+  - { code: DE-BW-ULM, ort: ulm, name: "Ulm", ordner: "DE/BW_Baden-Wuerttemberg/ULM_Ulm", fragen: 5 }
+  - { code: DE-BW-TUE, ort: tuebingen, name: "Tübingen", ordner: "DE/BW_Baden-Wuerttemberg/TUE_Tuebingen", fragen: 0 }
+  - { code: DE-BW-KON, ort: konstanz, name: "Konstanz", ordner: "DE/BW_Baden-Wuerttemberg/KON_Konstanz", fragen: 0 }
+  - { code: DE-BW-GPP, ort: goeppingen, name: "Göppingen", ordner: "DE/BW_Baden-Wuerttemberg/GPP_Goeppingen", fragen: 5 }
+  - { code: DE-BW-BAB, ort: baden_baden, name: "Baden-Baden", ordner: "DE/BW_Baden-Wuerttemberg/BAB_Baden-Baden", fragen: 0 }
+  # DE · Nordrhein-Westfalen
+  - { code: DE-NW-KOE, ort: koeln, name: "Köln", ordner: "DE/NW_Nordrhein-Westfalen/KOE_Koeln", fragen: 0 }
+  - { code: DE-NW-DUE, ort: duesseldorf, name: "Düsseldorf", ordner: "DE/NW_Nordrhein-Westfalen/DUE_Duesseldorf", fragen: 0 }
+  - { code: DE-NW-DOR, ort: dortmund, name: "Dortmund", ordner: "DE/NW_Nordrhein-Westfalen/DOR_Dortmund", fragen: 0 }
+  - { code: DE-NW-ESS, ort: essen, name: "Essen", ordner: "DE/NW_Nordrhein-Westfalen/ESS_Essen", fragen: 0 }
+  - { code: DE-NW-BON, ort: bonn, name: "Bonn", ordner: "DE/NW_Nordrhein-Westfalen/BON_Bonn", fragen: 0 }
+  - { code: DE-NW-BIE, ort: bielefeld, name: "Bielefeld", ordner: "DE/NW_Nordrhein-Westfalen/BIE_Bielefeld", fragen: 0 }
+  - { code: DE-NW-MST, ort: muenster, name: "Münster", ordner: "DE/NW_Nordrhein-Westfalen/MST_Muenster", fragen: 0 }
+  - { code: DE-NW-AAC, ort: aachen, name: "Aachen", ordner: "DE/NW_Nordrhein-Westfalen/AAC_Aachen", fragen: 0 }
+  - { code: DE-NW-PAD, ort: paderborn, name: "Paderborn", ordner: "DE/NW_Nordrhein-Westfalen/PAD_Paderborn", fragen: 0 }
+  - { code: DE-NW-SIE, ort: siegen, name: "Siegen", ordner: "DE/NW_Nordrhein-Westfalen/SIE_Siegen", fragen: 0 }
+  # DE · Niedersachsen
+  - { code: DE-NI-HAN, ort: hannover, name: "Hannover", ordner: "DE/NI_Niedersachsen/HAN_Hannover", fragen: 5 }
+  - { code: DE-NI-BRA, ort: braunschweig, name: "Braunschweig", ordner: "DE/NI_Niedersachsen/BRA_Braunschweig", fragen: 5 }
+  - { code: DE-NI-OLD, ort: oldenburg, name: "Oldenburg", ordner: "DE/NI_Niedersachsen/OLD_Oldenburg", fragen: 5 }
+  - { code: DE-NI-OSN, ort: osnabrueck, name: "Osnabrück", ordner: "DE/NI_Niedersachsen/OSN_Osnabrueck", fragen: 5 }
+  - { code: DE-NI-GTG, ort: goettingen, name: "Göttingen", ordner: "DE/NI_Niedersachsen/GTG_Goettingen", fragen: 5 }
+  - { code: DE-NI-LNB, ort: lueneburg, name: "Lüneburg", ordner: "DE/NI_Niedersachsen/LNB_Lueneburg", fragen: 5 }
+  - { code: DE-NI-EMD, ort: emden, name: "Emden", ordner: "DE/NI_Niedersachsen/EMD_Emden", fragen: 5 }
+  - { code: DE-NI-GOS, ort: goslar, name: "Goslar", ordner: "DE/NI_Niedersachsen/GOS_Goslar", fragen: 0 }
+  # DE · Hessen
+  - { code: DE-HE-FRA, ort: frankfurt, name: "Frankfurt am Main", ordner: "DE/HE_Hessen/FRA_Frankfurt_am_Main", fragen: 5 }
+  - { code: DE-HE-WIE, ort: wiesbaden, name: "Wiesbaden", ordner: "DE/HE_Hessen/WIE_Wiesbaden", fragen: 5 }
+  - { code: DE-HE-KAS, ort: kassel, name: "Kassel", ordner: "DE/HE_Hessen/KAS_Kassel", fragen: 5 }
+  - { code: DE-HE-MAR, ort: marburg, name: "Marburg", ordner: "DE/HE_Hessen/MAR_Marburg", fragen: 5 }
+  - { code: DE-HE-FUL, ort: fulda, name: "Fulda", ordner: "DE/HE_Hessen/FUL_Fulda", fragen: 5 }
+  # DE · Sachsen
+  - { code: DE-SN-LEI, ort: leipzig, name: "Leipzig", ordner: "DE/SN_Sachsen/LEI_Leipzig", fragen: 5 }
+  - { code: DE-SN-DRE, ort: dresden, name: "Dresden", ordner: "DE/SN_Sachsen/DRE_Dresden", fragen: 5 }
+  - { code: DE-SN-CHE, ort: chemnitz, name: "Chemnitz", ordner: "DE/SN_Sachsen/CHE_Chemnitz", fragen: 5 }
+  - { code: DE-SN-ZWI, ort: zwickau, name: "Zwickau", ordner: "DE/SN_Sachsen/ZWI_Zwickau", fragen: 5 }
+  - { code: DE-SN-GRL, ort: goerlitz, name: "Görlitz", ordner: "DE/SN_Sachsen/GRL_Goerlitz", fragen: 5 }
+  # DE · Rheinland-Pfalz
+  - { code: DE-RP-MAI, ort: mainz, name: "Mainz", ordner: "DE/RP_Rheinland-Pfalz/MAI_Mainz", fragen: 0 }
+  - { code: DE-RP-KOB, ort: koblenz, name: "Koblenz", ordner: "DE/RP_Rheinland-Pfalz/KOB_Koblenz", fragen: 0 }
+  - { code: DE-RP-TRI, ort: trier, name: "Trier", ordner: "DE/RP_Rheinland-Pfalz/TRI_Trier", fragen: 0 }
+  - { code: DE-RP-KAI, ort: kaiserslautern, name: "Kaiserslautern", ordner: "DE/RP_Rheinland-Pfalz/KAI_Kaiserslautern", fragen: 0 }
+  # DE · Schleswig-Holstein
+  - { code: DE-SH-KIE, ort: kiel, name: "Kiel", ordner: "DE/SH_Schleswig-Holstein/KIE_Kiel", fragen: 5 }
+  - { code: DE-SH-LBK, ort: luebeck, name: "Lübeck", ordner: "DE/SH_Schleswig-Holstein/LBK_Luebeck", fragen: 5 }
+  - { code: DE-SH-FLE, ort: flensburg, name: "Flensburg", ordner: "DE/SH_Schleswig-Holstein/FLE_Flensburg", fragen: 5 }
+  - { code: DE-SH-SYL, ort: sylt, name: "Sylt", ordner: "DE/SH_Schleswig-Holstein/SYL_Sylt", fragen: 5 }
+  # DE · Mecklenburg-Vorpommern
+  - { code: DE-MV-ROS, ort: rostock, name: "Rostock", ordner: "DE/MV_Mecklenburg-Vorpommern/ROS_Rostock", fragen: 5 }
+  - { code: DE-MV-SCH, ort: schwerin, name: "Schwerin", ordner: "DE/MV_Mecklenburg-Vorpommern/SCH_Schwerin", fragen: 5 }
+  - { code: DE-MV-NBB, ort: neubrandenburg, name: "Neubrandenburg", ordner: "DE/MV_Mecklenburg-Vorpommern/NBB_Neubrandenburg", fragen: 5 }
+  - { code: DE-MV-RUE, ort: ruegen, name: "Rügen", ordner: "DE/MV_Mecklenburg-Vorpommern/RUE_Ruegen", fragen: 5 }
+  # DE · Brandenburg
+  - { code: DE-BB-POT, ort: potsdam, name: "Potsdam", ordner: "DE/BB_Brandenburg/POT_Potsdam", fragen: 5 }
+  - { code: DE-BB-COT, ort: cottbus, name: "Cottbus", ordner: "DE/BB_Brandenburg/COT_Cottbus", fragen: 5 }
+  - { code: DE-BB-FFO, ort: frankfurt_oder, name: "Frankfurt (Oder)", ordner: "DE/BB_Brandenburg/FFO_Frankfurt", fragen: 5 }
+  - { code: DE-BB-NRP, ort: neuruppin, name: "Neuruppin", ordner: "DE/BB_Brandenburg/NRP_Neuruppin", fragen: 5 }
+  # DE · Sachsen-Anhalt
+  - { code: DE-ST-MAG, ort: magdeburg, name: "Magdeburg", ordner: "DE/ST_Sachsen-Anhalt/MAG_Magdeburg", fragen: 5 }
+  - { code: DE-ST-HAL, ort: halle, name: "Halle (Saale)", ordner: "DE/ST_Sachsen-Anhalt/HAL_Halle", fragen: 5 }
+  - { code: DE-ST-WIT, ort: wittenberg, name: "Lutherstadt Wittenberg", ordner: "DE/ST_Sachsen-Anhalt/WIT_Lutherstadt_Wittenberg", fragen: 5 }
+  - { code: DE-ST-WER, ort: wernigerode, name: "Wernigerode", ordner: "DE/ST_Sachsen-Anhalt/WER_Wernigerode", fragen: 5 }
+  # DE · Thüringen
+  - { code: DE-TH-ERF, ort: erfurt, name: "Erfurt", ordner: "DE/TH_Thueringen/ERF_Erfurt", fragen: 5 }
+  - { code: DE-TH-JEN, ort: jena, name: "Jena", ordner: "DE/TH_Thueringen/JEN_Jena", fragen: 5 }
+  - { code: DE-TH-EIS, ort: eisenach, name: "Eisenach", ordner: "DE/TH_Thueringen/EIS_Eisenach", fragen: 5 }
+  # DE · Berlin
+  - { code: DE-BE-BER, ort: berlin, name: "Berlin", ordner: "DE/BE_Berlin/BER_Berlin", fragen: 5 }
+  # DE · Hamburg
+  - { code: DE-HH-HAM, ort: hamburg, name: "Hamburg", ordner: "DE/HH_Hamburg/HAM_Hamburg", fragen: 5 }
+  # DE · Bremen
+  - { code: DE-HB-BRE, ort: bremen, name: "Bremen", ordner: "DE/HB_Bremen/BRE_Bremen", fragen: 5 }
+  - { code: DE-HB-BHV, ort: bremerhaven, name: "Bremerhaven", ordner: "DE/HB_Bremen/BHV_Bremerhaven", fragen: 5 }
+  # DE · Saarland
+  - { code: DE-SL-SAA, ort: saarbruecken, name: "Saarbrücken", ordner: "DE/SL_Saarland/SAA_Saarbruecken", fragen: 0 }
+  # AT · Wien
+  - { code: AT-W-WIE, ort: wien, name: "Wien", ordner: "AT/W_Wien/WIE_Wien", fragen: 0 }
+  # AT · Niederösterreich
+  - { code: AT-NOE-SPO, ort: st_poelten, name: "St. Pölten", ordner: "AT/NOE_Niederoesterreich/SPO_St_Poelten", fragen: 0 }
+  - { code: AT-NOE-WIN, ort: wiener_neustadt, name: "Wiener Neustadt", ordner: "AT/NOE_Niederoesterreich/WIN_Wiener_Neustadt", fragen: 0 }
+  - { code: AT-NOE-KRE, ort: krems, name: "Krems (Wachau)", ordner: "AT/NOE_Niederoesterreich/KRE_Krems", fragen: 0 }
+  - { code: AT-NOE-ZWE, ort: zwettl, name: "Zwettl", ordner: "AT/NOE_Niederoesterreich/ZWE_Zwettl", fragen: 0 }
+  - { code: AT-NOE-SEM, ort: semmering, name: "Semmering", ordner: "AT/NOE_Niederoesterreich/SEM_Semmering", fragen: 0 }
+  # AT · Oberösterreich
+  - { code: AT-OOE-LIN, ort: linz, name: "Linz", ordner: "AT/OOE_Oberoesterreich/LIN_Linz", fragen: 0 }
+  - { code: AT-OOE-STE, ort: steyr, name: "Steyr", ordner: "AT/OOE_Oberoesterreich/STE_Steyr", fragen: 0 }
+  - { code: AT-OOE-HAL, ort: hallstatt, name: "Hallstatt", ordner: "AT/OOE_Oberoesterreich/HAL_Hallstatt", fragen: 0 }
+  - { code: AT-OOE-BRA, ort: braunau, name: "Braunau am Inn", ordner: "AT/OOE_Oberoesterreich/BRA_Braunau_am_Inn", fragen: 0 }
+  # AT · Salzburg
+  - { code: AT-S-SAL, ort: salzburg, name: "Salzburg", ordner: "AT/S_Salzburg/SAL_Salzburg", fragen: 0 }
+  - { code: AT-S-ZEL, ort: zell_am_see, name: "Zell am See", ordner: "AT/S_Salzburg/ZEL_Zell_am_See", fragen: 0 }
+  - { code: AT-S-BGA, ort: bad_gastein, name: "Bad Gastein", ordner: "AT/S_Salzburg/BGA_Bad_Gastein", fragen: 0 }
+  # AT · Tirol
+  - { code: AT-T-INN, ort: innsbruck, name: "Innsbruck", ordner: "AT/T_Tirol/INN_Innsbruck", fragen: 0 }
+  - { code: AT-T-KUF, ort: kufstein, name: "Kufstein", ordner: "AT/T_Tirol/KUF_Kufstein", fragen: 0 }
+  - { code: AT-T-KIT, ort: kitzbuehel, name: "Kitzbühel", ordner: "AT/T_Tirol/KIT_Kitzbuehel", fragen: 0 }
+  - { code: AT-T-LIE, ort: lienz, name: "Lienz", ordner: "AT/T_Tirol/LIE_Lienz", fragen: 0 }
+  - { code: AT-T-SAN, ort: st_anton, name: "St. Anton am Arlberg", ordner: "AT/T_Tirol/SAN_St_Anton_am_Arlberg", fragen: 0 }
+  # AT · Vorarlberg
+  - { code: AT-V-BRE, ort: bregenz, name: "Bregenz", ordner: "AT/V_Vorarlberg/BRE_Bregenz", fragen: 0 }
+  - { code: AT-V-FEL, ort: feldkirch, name: "Feldkirch", ordner: "AT/V_Vorarlberg/FEL_Feldkirch", fragen: 0 }
+  # AT · Kärnten
+  - { code: AT-K-KLA, ort: klagenfurt, name: "Klagenfurt", ordner: "AT/K_Kaernten/KLA_Klagenfurt", fragen: 0 }
+  - { code: AT-K-VIL, ort: villach, name: "Villach", ordner: "AT/K_Kaernten/VIL_Villach", fragen: 0 }
+  - { code: AT-K-HEI, ort: heiligenblut, name: "Heiligenblut (Großglockner)", ordner: "AT/K_Kaernten/HEI_Heiligenblut", fragen: 0 }
+  # AT · Steiermark
+  - { code: AT-ST-GRA, ort: graz, name: "Graz", ordner: "AT/ST_Steiermark/GRA_Graz", fragen: 0 }
+  - { code: AT-ST-LEO, ort: leoben, name: "Leoben", ordner: "AT/ST_Steiermark/LEO_Leoben", fragen: 0 }
+  - { code: AT-ST-SCH, ort: schladming, name: "Schladming", ordner: "AT/ST_Steiermark/SCH_Schladming", fragen: 0 }
+  - { code: AT-ST-LEI, ort: leibnitz, name: "Leibnitz", ordner: "AT/ST_Steiermark/LEI_Leibnitz", fragen: 0 }
+  # AT · Burgenland
+  - { code: AT-B-EIS, ort: eisenstadt, name: "Eisenstadt", ordner: "AT/B_Burgenland/EIS_Eisenstadt", fragen: 0 }
+  - { code: AT-B-NEA, ort: neusiedl, name: "Neusiedl am See", ordner: "AT/B_Burgenland/NEA_Neusiedl_am_See", fragen: 0 }
+  - { code: AT-B-OBE, ort: oberwart, name: "Oberwart", ordner: "AT/B_Burgenland/OBE_Oberwart", fragen: 0 }
+  # CH · Zürich
+  - { code: CH-ZH-ZUE, ort: zuerich, name: "Zürich", ordner: "CH/ZH_Zuerich/ZUE_Zuerich", fragen: 0 }
+  - { code: CH-ZH-WIN, ort: winterthur, name: "Winterthur", ordner: "CH/ZH_Zuerich/WIN_Winterthur", fragen: 0 }
+  # CH · Bern
+  - { code: CH-BE-BER, ort: bern, name: "Bern", ordner: "CH/BE_Bern/BER_Bern", fragen: 0 }
+  - { code: CH-BE-BIE, ort: biel, name: "Biel/Bienne", ordner: "CH/BE_Bern/BIE_Biel-Bienne", fragen: 0 }
+  - { code: CH-BE-INT, ort: interlaken, name: "Interlaken", ordner: "CH/BE_Bern/INT_Interlaken", fragen: 0 }
+  # CH · Luzern
+  - { code: CH-LU-LUZ, ort: luzern, name: "Luzern", ordner: "CH/LU_Luzern/LUZ_Luzern", fragen: 0 }
+  # CH · Uri
+  - { code: CH-UR-AND, ort: andermatt, name: "Andermatt (Gotthard)", ordner: "CH/UR_Uri/AND_Andermatt", fragen: 0 }
+  # CH · Schwyz
+  - { code: CH-SZ-SWZ, ort: schwyz, name: "Schwyz", ordner: "CH/SZ_Schwyz/SWZ_Schwyz", fragen: 0 }
+  # CH · Obwalden
+  - { code: CH-OW-ENG, ort: engelberg, name: "Engelberg (Titlis)", ordner: "CH/OW_Obwalden/ENG_Engelberg", fragen: 0 }
+  # CH · Nidwalden
+  - { code: CH-NW-STA, ort: stans, name: "Stans", ordner: "CH/NW_Nidwalden/STA_Stans", fragen: 0 }
+  # CH · Glarus
+  - { code: CH-GL-GLA, ort: glarus, name: "Glarus", ordner: "CH/GL_Glarus/GLA_Glarus", fragen: 0 }
+  # CH · Zug
+  - { code: CH-ZG-ZUG, ort: zug, name: "Zug", ordner: "CH/ZG_Zug/ZUG_Zug", fragen: 0 }
+  # CH · Freiburg
+  - { code: CH-FR-FRE, ort: fribourg, name: "Freiburg/Fribourg", ordner: "CH/FR_Freiburg/FRE_Freiburg-Fribourg", fragen: 0 }
+  # CH · Solothurn
+  - { code: CH-SO-SOL, ort: solothurn, name: "Solothurn", ordner: "CH/SO_Solothurn/SOL_Solothurn", fragen: 0 }
+  # CH · Basel-Stadt
+  - { code: CH-BS-BAS, ort: basel, name: "Basel", ordner: "CH/BS_Basel-Stadt/BAS_Basel", fragen: 0 }
+  # CH · Basel-Landschaft
+  - { code: CH-BL-LIE, ort: liestal, name: "Liestal", ordner: "CH/BL_Basel-Landschaft/LIE_Liestal", fragen: 0 }
+  # CH · Schaffhausen
+  - { code: CH-SH-SHA, ort: schaffhausen, name: "Schaffhausen (Rheinfall)", ordner: "CH/SH_Schaffhausen/SHA_Schaffhausen", fragen: 0 }
+  # CH · Appenzell Ausserrhoden
+  - { code: CH-AR-HER, ort: herisau, name: "Herisau", ordner: "CH/AR_Appenzell_Ausserrhoden/HER_Herisau", fragen: 0 }
+  # CH · Appenzell Innerrhoden
+  - { code: CH-AI-APP, ort: appenzell, name: "Appenzell", ordner: "CH/AI_Appenzell_Innerrhoden/APP_Appenzell", fragen: 0 }
+  # CH · St. Gallen
+  - { code: CH-SG-SGA, ort: st_gallen, name: "St. Gallen", ordner: "CH/SG_St_Gallen/SGA_St_Gallen", fragen: 0 }
+  # CH · Graubünden
+  - { code: CH-GR-CHU, ort: chur, name: "Chur", ordner: "CH/GR_Graubuenden/CHU_Chur", fragen: 0 }
+  - { code: CH-GR-DAV, ort: davos, name: "Davos", ordner: "CH/GR_Graubuenden/DAV_Davos", fragen: 0 }
+  - { code: CH-GR-SMO, ort: st_moritz, name: "St. Moritz", ordner: "CH/GR_Graubuenden/SMO_St_Moritz", fragen: 0 }
+  # CH · Aargau
+  - { code: CH-AG-AAR, ort: aarau, name: "Aarau", ordner: "CH/AG_Aargau/AAR_Aarau", fragen: 0 }
+  # CH · Thurgau
+  - { code: CH-TG-KRE, ort: kreuzlingen, name: "Kreuzlingen (Bodensee)", ordner: "CH/TG_Thurgau/KRE_Kreuzlingen", fragen: 0 }
+  # CH · Tessin
+  - { code: CH-TI-LUG, ort: lugano, name: "Lugano", ordner: "CH/TI_Tessin/LUG_Lugano", fragen: 0 }
+  - { code: CH-TI-BEL, ort: bellinzona, name: "Bellinzona", ordner: "CH/TI_Tessin/BEL_Bellinzona", fragen: 0 }
+  - { code: CH-TI-LOC, ort: locarno, name: "Locarno (Lago Maggiore)", ordner: "CH/TI_Tessin/LOC_Locarno", fragen: 0 }
+  # CH · Waadt
+  - { code: CH-VD-LAU, ort: lausanne, name: "Lausanne", ordner: "CH/VD_Waadt/LAU_Lausanne", fragen: 0 }
+  - { code: CH-VD-MON, ort: montreux, name: "Montreux", ordner: "CH/VD_Waadt/MON_Montreux", fragen: 0 }
+  # CH · Wallis
+  - { code: CH-VS-SIT, ort: sion, name: "Sitten/Sion", ordner: "CH/VS_Wallis/SIT_Sitten-Sion", fragen: 0 }
+  - { code: CH-VS-ZER, ort: zermatt, name: "Zermatt (Matterhorn)", ordner: "CH/VS_Wallis/ZER_Zermatt", fragen: 0 }
+  # CH · Neuenburg
+  - { code: CH-NE-NEU, ort: neuchatel, name: "Neuenburg/Neuchâtel", ordner: "CH/NE_Neuenburg/NEU_Neuenburg-Neuchatel", fragen: 0 }
+  # CH · Genf
+  - { code: CH-GE-GEN, ort: genf, name: "Genf", ordner: "CH/GE_Genf/GEN_Genf", fragen: 0 }
+  # CH · Jura
+  - { code: CH-JU-DEL, ort: delemont, name: "Delémont", ordner: "CH/JU_Jura/DEL_Delemont", fragen: 0 }

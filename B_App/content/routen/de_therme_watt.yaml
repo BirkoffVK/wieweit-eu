@@ -1,0 +1,58 @@
+id: therme_watt
+name: "Von der Therme ins Watt"
+land: de
+start: bad_fuessing
+ziel: sylt
+ziel_km: 1000
+real_km_ca: 993   # zračne udaljenosti; cestom ~20 % više
+farbe: "#2e7d32"
+thema: suedost-nordwest
+# km = kilometri u igri od starta. Oba kraka raskrižja vrijede isto, pa izbor ne mijenja rezultat.
+abschnitte:
+  - typ: strecke
+    orte:
+      - { id: bad_fuessing, km: 0 }
+      - { id: passau, km: 26 }
+      - { id: regensburg, km: 136 }
+  - typ: weiche
+    bei: regensburg
+    frage: "Bei Regensburg: Franken oder Fichtelgebirge?"
+    optionen:
+      - name: "Über Nürnberg und Bamberg"
+        orte:
+          - { id: regensburg, km: 136 }
+          - { id: nuernberg, km: 225 }
+          - { id: bamberg, km: 276 }
+          - { id: erfurt, km: 397 }
+      - name: "Über Bayreuth und Jena"
+        orte:
+          - { id: regensburg, km: 136 }
+          - { id: bayreuth, km: 247 }
+          - { id: jena, km: 357 }
+          - { id: erfurt, km: 397 }
+  - typ: strecke
+    orte:
+      - { id: erfurt, km: 397 }
+      - { id: wernigerode, km: 495 }
+  - typ: weiche
+    bei: wernigerode
+    frage: "Vom Brocken: Richtung Elbe oder Richtung Weser?"
+    optionen:
+      - name: "Über Magdeburg und Lüneburg"
+        orte:
+          - { id: wernigerode, km: 495 }
+          - { id: magdeburg, km: 566 }
+          - { id: lueneburg, km: 725 }
+          - { id: hamburg, km: 771 }
+      - name: "Über Hannover und Bremen"
+        orte:
+          - { id: wernigerode, km: 495 }
+          - { id: hannover, km: 584 }
+          - { id: bremen, km: 680 }
+          - { id: hamburg, km: 771 }
+  - typ: strecke
+    orte:
+      - { id: hamburg, km: 771 }
+      - { id: kiel, km: 858 }
+      - { id: flensburg, km: 926 }
+      - { id: sylt, km: 1000 }
