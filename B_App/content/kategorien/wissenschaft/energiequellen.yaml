@@ -1,0 +1,178 @@
+id: energiequellen
+frage: "Nenne eine Energiequelle"
+grenzen: "Quellen und Träger von Energie zur Strom- und Wärmeerzeugung."
+bereich: wissenschaft
+schwierigkeit: mittel         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
+basis: energie
+typ: geschlossen
+routen: [de, at, ch]
+quelle: "llm"
+stand: "2026-11-17"
+antworten:
+  - id: sonne
+    name: "Sonne"
+    aliase: ["Solarenergie", "Sonnenenergie"]
+    schaetzung: 0.05
+    seltenheit_start: 0.05
+  - id: wind
+    name: "Wind"
+    aliase: ["Windkraft", "Windenergie"]
+    schaetzung: 0.16
+    seltenheit_start: 0.16
+  - id: wasser
+    name: "Wasser"
+    aliase: ["Wasserkraft"]
+    schaetzung: 0.22
+    seltenheit_start: 0.22
+  - id: kohle
+    name: "Kohle"
+    aliase: ["Steinkohle"]
+    schaetzung: 0.27
+    seltenheit_start: 0.27
+  - id: braunkohle
+    name: "Braunkohle"
+    aliase: []
+    schaetzung: 0.31
+    seltenheit_start: 0.31
+  - id: atomkraft
+    name: "Atomkraft"
+    aliase: ["Kernkraft", "Kernenergie", "Atomenergie"]
+    schaetzung: 0.35
+    seltenheit_start: 0.35
+  - id: erdgas
+    name: "Erdgas"
+    aliase: ["Gas"]
+    schaetzung: 0.38
+    seltenheit_start: 0.38
+  - id: erdoel
+    name: "Erdöl"
+    aliase: ["Öl"]
+    schaetzung: 0.41
+    seltenheit_start: 0.41
+  - id: biomasse
+    name: "Biomasse"
+    aliase: []
+    schaetzung: 0.44
+    seltenheit_start: 0.44
+  - id: biogas
+    name: "Biogas"
+    aliase: []
+    schaetzung: 0.47
+    seltenheit_start: 0.47
+  - id: holz
+    name: "Holz"
+    aliase: []
+    schaetzung: 0.5
+    seltenheit_start: 0.5
+  - id: erdwaerme
+    name: "Erdwärme"
+    aliase: ["Geothermie"]
+    schaetzung: 0.52
+    seltenheit_start: 0.52
+  - id: gezeiten
+    name: "Gezeiten"
+    aliase: ["Gezeitenkraft"]
+    schaetzung: 0.55
+    seltenheit_start: 0.55
+    jackpot: true
+  - id: wellenenergie
+    name: "Wellenenergie"
+    aliase: ["Wellenkraft"]
+    schaetzung: 0.57
+    seltenheit_start: 0.57
+  - id: wasserstoff
+    name: "Wasserstoff"
+    aliase: []
+    schaetzung: 0.6
+    seltenheit_start: 0.6
+  - id: kernfusion
+    name: "Kernfusion"
+    aliase: ["Fusion"]
+    schaetzung: 0.62
+    seltenheit_start: 0.62
+  - id: batterie
+    name: "Batterie"
+    aliase: ["Akku"]
+    schaetzung: 0.64
+    seltenheit_start: 0.64
+  - id: strom
+    name: "Strom"
+    aliase: []
+    schaetzung: 0.67
+    seltenheit_start: 0.67
+  - id: benzin
+    name: "Benzin"
+    aliase: []
+    schaetzung: 0.69
+    seltenheit_start: 0.69
+  - id: diesel
+    name: "Diesel"
+    aliase: []
+    schaetzung: 0.71
+    seltenheit_start: 0.71
+  - id: pellets
+    name: "Pellets"
+    aliase: ["Holzpellets"]
+    schaetzung: 0.73
+    seltenheit_start: 0.73
+  - id: torf
+    name: "Torf"
+    aliase: []
+    schaetzung: 0.75
+    seltenheit_start: 0.75
+    jackpot: true
+  - id: uran
+    name: "Uran"
+    aliase: []
+    schaetzung: 0.77
+    seltenheit_start: 0.77
+  - id: muskelkraft
+    name: "Muskelkraft"
+    aliase: []
+    schaetzung: 0.79
+    seltenheit_start: 0.79
+  - id: muell
+    name: "Müll"
+    aliase: ["Müllverbrennung"]
+    schaetzung: 0.81
+    seltenheit_start: 0.81
+  - id: abwaerme
+    name: "Abwärme"
+    aliase: []
+    schaetzung: 0.83
+    seltenheit_start: 0.83
+  - id: photovoltaik
+    name: "Photovoltaik"
+    aliase: []
+    schaetzung: 0.84
+    seltenheit_start: 0.84
+  - id: solarthermie
+    name: "Solarthermie"
+    aliase: []
+    schaetzung: 0.86
+    seltenheit_start: 0.86
+  - id: brennstoffzelle
+    name: "Brennstoffzelle"
+    aliase: []
+    schaetzung: 0.88
+    seltenheit_start: 0.88
+  - id: methan
+    name: "Methan"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+  - id: ethanol
+    name: "Ethanol"
+    aliase: ["Bioethanol"]
+    schaetzung: 0.92
+    seltenheit_start: 0.92
+  - id: rapsoel
+    name: "Rapsöl"
+    aliase: ["Biodiesel"]
+    schaetzung: 0.93
+    seltenheit_start: 0.93
+  - id: dampf
+    name: "Dampf"
+    aliase: ["Dampfkraft"]
+    schaetzung: 0.95
+    seltenheit_start: 0.95

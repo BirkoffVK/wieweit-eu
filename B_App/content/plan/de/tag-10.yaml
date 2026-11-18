@@ -1,0 +1,59 @@
+# Tag 10 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Aachen – Lübeck: 714 km über Trier, Osnabrück
+#   Aachen – München: 729 km über Dortmund, Karlsruhe
+#   Lübeck – München: 960 km über Potsdam, Görlitz
+format: 2
+tag: 10
+netz: de
+stationen:
+  - aachen
+  - luebeck
+  - muenchen
+trassen:
+  aachen>luebeck:
+    ueber: [trier, osnabrueck]
+    km: 714
+    ids: [aachen, trier, koblenz, siegen, dortmund, muenster, osnabrueck, bremen, hamburg, luebeck]
+  luebeck>aachen:
+    ueber: [osnabrueck, trier]
+    km: 714
+    ids: [luebeck, hamburg, bremen, osnabrueck, muenster, dortmund, siegen, koblenz, trier, aachen]
+  aachen>muenchen:
+    ueber: [dortmund, karlsruhe]
+    km: 729
+    ids: [aachen, duesseldorf, essen, dortmund, siegen, koblenz, wiesbaden, mainz, mannheim, heidelberg, karlsruhe, stuttgart, goeppingen, ulm, augsburg, muenchen]
+  muenchen>aachen:
+    ueber: [karlsruhe, dortmund]
+    km: 729
+    ids: [muenchen, augsburg, ulm, goeppingen, stuttgart, karlsruhe, heidelberg, mannheim, mainz, wiesbaden, koblenz, siegen, dortmund, essen, duesseldorf, aachen]
+  luebeck>muenchen:
+    ueber: [potsdam, goerlitz]
+    km: 960
+    ids: [luebeck, schwerin, neuruppin, potsdam, berlin, cottbus, goerlitz, dresden, chemnitz, zwickau, bayreuth, nuernberg, ingolstadt, muenchen]
+  muenchen>luebeck:
+    ueber: [goerlitz, potsdam]
+    km: 960
+    ids: [muenchen, ingolstadt, nuernberg, bayreuth, zwickau, chemnitz, dresden, goerlitz, cottbus, berlin, potsdam, neuruppin, schwerin, luebeck]
+hinfahrt:
+  - kaese
+  - staedte_ch
+  - maerchen_gegenstaende
+  - primzahlen_100
+  - sportarten_alle
+  - offen_gelb
+  - giftpflanzen
+  - sportmarken
+rueckfahrt:
+  - getraenke_alkoholfrei
+  - voegel_de
+  - krankheiten
+  - offen_stadt
+  - staedte_usa
+  - gemaelde
+  - cl_sieger
+  - modemarken
+routenfrage:
+  ersetzt_platz: 6
+  rueck_ersetzt_platz: 6

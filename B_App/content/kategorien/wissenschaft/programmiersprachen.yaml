@@ -2,6 +2,7 @@ id: programmiersprachen
 frage: "Nenne eine Programmiersprache"
 grenzen: "Programmier- und Skriptsprachen. Auszeichnungssprachen wie HTML oder CSS zählen nicht."
 bereich: wissenschaft
+schwierigkeit: schwer         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
 basis: technik
 typ: geschlossen
 routen: [de, at, ch]
@@ -209,6 +210,12 @@ antworten:
     aliase: []
     schaetzung: 0.9
     seltenheit_start: 0.9
+  - id: brainfuck
+    name: "Brainfuck"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+    jackpot: true
   - id: smalltalk
     name: "Smalltalk"
     aliase: []
@@ -229,9 +236,3 @@ antworten:
     aliase: []
     schaetzung: 0.95
     seltenheit_start: 0.95
-  - id: brainfuck
-    name: "Brainfuck"
-    aliase: []
-    schaetzung: 0.9
-    seltenheit_start: 0.9
-    jackpot: true

@@ -1,0 +1,48 @@
+id: kontinente
+frage: "Nenne einen Kontinent"
+grenzen: "Die sieben Kontinente (Australien und Ozeanien zählen als einer)."
+bereich: geografie
+schwierigkeit: leicht         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
+basis: kontinente
+typ: geschlossen
+kurzliste: true            # kratki zatvoreni popis: barem jedan dnevno (smiješni krivi odgovori)
+routen: [de, at, ch]
+quelle: "llm"
+stand: "2026-11-17"
+antworten:
+  - id: europa
+    name: "Europa"
+    aliase: []
+    schaetzung: 0.05
+    seltenheit_start: 0.05
+  - id: afrika
+    name: "Afrika"
+    aliase: []
+    schaetzung: 0.36
+    seltenheit_start: 0.36
+  - id: asien
+    name: "Asien"
+    aliase: []
+    schaetzung: 0.52
+    seltenheit_start: 0.52
+  - id: nordamerika
+    name: "Nordamerika"
+    aliase: []
+    schaetzung: 0.64
+    seltenheit_start: 0.64
+  - id: suedamerika
+    name: "Südamerika"
+    aliase: []
+    schaetzung: 0.76
+    seltenheit_start: 0.76
+  - id: australien
+    name: "Australien"
+    aliase: ["Ozeanien", "Australien und Ozeanien"]
+    schaetzung: 0.86
+    seltenheit_start: 0.86
+  - id: antarktis
+    name: "Antarktis"
+    aliase: ["Antarktika"]
+    schaetzung: 0.95
+    seltenheit_start: 0.95
+    jackpot: true

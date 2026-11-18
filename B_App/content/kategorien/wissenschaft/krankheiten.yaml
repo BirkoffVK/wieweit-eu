@@ -1,0 +1,383 @@
+id: krankheiten
+frage: "Nenne eine Krankheit"
+grenzen: "Krankheiten und Erkrankungen – von der Erkältung bis zur Kinderkrankheit."
+bereich: wissenschaft
+schwierigkeit: leicht         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
+basis: medizin
+typ: geschlossen
+routen: [de, at, ch]
+quelle: "llm"
+stand: "2026-11-17"
+antworten:
+  - id: grippe
+    name: "Grippe"
+    aliase: ["Influenza"]
+    schaetzung: 0.05
+    seltenheit_start: 0.05
+  - id: erkaeltung
+    name: "Erkältung"
+    aliase: ["Schnupfen"]
+    schaetzung: 0.12
+    seltenheit_start: 0.12
+  - id: corona
+    name: "Corona"
+    aliase: ["Covid-19", "Covid"]
+    schaetzung: 0.15
+    seltenheit_start: 0.15
+  - id: masern
+    name: "Masern"
+    aliase: []
+    schaetzung: 0.18
+    seltenheit_start: 0.18
+  - id: windpocken
+    name: "Windpocken"
+    aliase: []
+    schaetzung: 0.21
+    seltenheit_start: 0.21
+  - id: krebs
+    name: "Krebs"
+    aliase: []
+    schaetzung: 0.23
+    seltenheit_start: 0.23
+  - id: diabetes
+    name: "Diabetes"
+    aliase: ["Zuckerkrankheit"]
+    schaetzung: 0.25
+    seltenheit_start: 0.25
+  - id: mumps
+    name: "Mumps"
+    aliase: []
+    schaetzung: 0.27
+    seltenheit_start: 0.27
+  - id: roeteln
+    name: "Röteln"
+    aliase: []
+    schaetzung: 0.29
+    seltenheit_start: 0.29
+  - id: scharlach
+    name: "Scharlach"
+    aliase: []
+    schaetzung: 0.31
+    seltenheit_start: 0.31
+  - id: keuchhusten
+    name: "Keuchhusten"
+    aliase: []
+    schaetzung: 0.32
+    seltenheit_start: 0.32
+  - id: bronchitis
+    name: "Bronchitis"
+    aliase: []
+    schaetzung: 0.34
+    seltenheit_start: 0.34
+  - id: lungenentzuendung
+    name: "Lungenentzündung"
+    aliase: []
+    schaetzung: 0.35
+    seltenheit_start: 0.35
+  - id: angina
+    name: "Angina"
+    aliase: ["Mandelentzündung"]
+    schaetzung: 0.37
+    seltenheit_start: 0.37
+  - id: mittelohrentzuendung
+    name: "Mittelohrentzündung"
+    aliase: []
+    schaetzung: 0.38
+    seltenheit_start: 0.38
+  - id: migraene
+    name: "Migräne"
+    aliase: []
+    schaetzung: 0.4
+    seltenheit_start: 0.4
+  - id: asthma
+    name: "Asthma"
+    aliase: []
+    schaetzung: 0.41
+    seltenheit_start: 0.41
+  - id: allergie
+    name: "Allergie"
+    aliase: ["Heuschnupfen"]
+    schaetzung: 0.43
+    seltenheit_start: 0.43
+  - id: magen-darm-grippe
+    name: "Magen-Darm-Grippe"
+    aliase: ["Magen-Darm"]
+    schaetzung: 0.44
+    seltenheit_start: 0.44
+  - id: blinddarmentzuendung
+    name: "Blinddarmentzündung"
+    aliase: []
+    schaetzung: 0.45
+    seltenheit_start: 0.45
+  - id: malaria
+    name: "Malaria"
+    aliase: []
+    schaetzung: 0.46
+    seltenheit_start: 0.46
+  - id: tuberkulose
+    name: "Tuberkulose"
+    aliase: []
+    schaetzung: 0.48
+    seltenheit_start: 0.48
+  - id: pest
+    name: "Pest"
+    aliase: []
+    schaetzung: 0.49
+    seltenheit_start: 0.49
+  - id: cholera
+    name: "Cholera"
+    aliase: []
+    schaetzung: 0.5
+    seltenheit_start: 0.5
+  - id: pocken
+    name: "Pocken"
+    aliase: []
+    schaetzung: 0.51
+    seltenheit_start: 0.51
+  - id: ebola
+    name: "Ebola"
+    aliase: []
+    schaetzung: 0.52
+    seltenheit_start: 0.52
+  - id: aids
+    name: "Aids"
+    aliase: ["HIV"]
+    schaetzung: 0.53
+    seltenheit_start: 0.53
+  - id: hepatitis
+    name: "Hepatitis"
+    aliase: ["Gelbsucht"]
+    schaetzung: 0.55
+    seltenheit_start: 0.55
+  - id: tetanus
+    name: "Tetanus"
+    aliase: ["Wundstarrkrampf"]
+    schaetzung: 0.56
+    seltenheit_start: 0.56
+  - id: tollwut
+    name: "Tollwut"
+    aliase: []
+    schaetzung: 0.57
+    seltenheit_start: 0.57
+  - id: borreliose
+    name: "Borreliose"
+    aliase: []
+    schaetzung: 0.58
+    seltenheit_start: 0.58
+  - id: fsme
+    name: "FSME"
+    aliase: []
+    schaetzung: 0.59
+    seltenheit_start: 0.59
+  - id: herzinfarkt
+    name: "Herzinfarkt"
+    aliase: []
+    schaetzung: 0.6
+    seltenheit_start: 0.6
+  - id: schlaganfall
+    name: "Schlaganfall"
+    aliase: []
+    schaetzung: 0.61
+    seltenheit_start: 0.61
+  - id: bluthochdruck
+    name: "Bluthochdruck"
+    aliase: []
+    schaetzung: 0.62
+    seltenheit_start: 0.62
+  - id: alzheimer
+    name: "Alzheimer"
+    aliase: []
+    schaetzung: 0.63
+    seltenheit_start: 0.63
+  - id: demenz
+    name: "Demenz"
+    aliase: []
+    schaetzung: 0.64
+    seltenheit_start: 0.64
+  - id: parkinson
+    name: "Parkinson"
+    aliase: []
+    schaetzung: 0.65
+    seltenheit_start: 0.65
+  - id: multiple-sklerose
+    name: "Multiple Sklerose"
+    aliase: ["MS"]
+    schaetzung: 0.66
+    seltenheit_start: 0.66
+  - id: rheuma
+    name: "Rheuma"
+    aliase: []
+    schaetzung: 0.67
+    seltenheit_start: 0.67
+  - id: arthrose
+    name: "Arthrose"
+    aliase: []
+    schaetzung: 0.68
+    seltenheit_start: 0.68
+  - id: gicht
+    name: "Gicht"
+    aliase: []
+    schaetzung: 0.69
+    seltenheit_start: 0.69
+  - id: osteoporose
+    name: "Osteoporose"
+    aliase: []
+    schaetzung: 0.7
+    seltenheit_start: 0.7
+  - id: bandscheibenvorfall
+    name: "Bandscheibenvorfall"
+    aliase: []
+    schaetzung: 0.71
+    seltenheit_start: 0.71
+  - id: hexenschuss
+    name: "Hexenschuss"
+    aliase: []
+    schaetzung: 0.71
+    seltenheit_start: 0.71
+  - id: bindehautentzuendung
+    name: "Bindehautentzündung"
+    aliase: []
+    schaetzung: 0.72
+    seltenheit_start: 0.72
+  - id: fieber
+    name: "Fieber"
+    aliase: []
+    schaetzung: 0.73
+    seltenheit_start: 0.73
+  - id: durchfall
+    name: "Durchfall"
+    aliase: []
+    schaetzung: 0.74
+    seltenheit_start: 0.74
+  - id: blasenentzuendung
+    name: "Blasenentzündung"
+    aliase: []
+    schaetzung: 0.75
+    seltenheit_start: 0.75
+  - id: nierensteine
+    name: "Nierensteine"
+    aliase: []
+    schaetzung: 0.76
+    seltenheit_start: 0.76
+  - id: gallensteine
+    name: "Gallensteine"
+    aliase: []
+    schaetzung: 0.77
+    seltenheit_start: 0.77
+  - id: neurodermitis
+    name: "Neurodermitis"
+    aliase: []
+    schaetzung: 0.78
+    seltenheit_start: 0.78
+  - id: schuppenflechte
+    name: "Schuppenflechte"
+    aliase: []
+    schaetzung: 0.78
+    seltenheit_start: 0.78
+  - id: akne
+    name: "Akne"
+    aliase: []
+    schaetzung: 0.79
+    seltenheit_start: 0.79
+  - id: kinderlaehmung
+    name: "Kinderlähmung"
+    aliase: ["Polio"]
+    schaetzung: 0.8
+    seltenheit_start: 0.8
+  - id: diphtherie
+    name: "Diphtherie"
+    aliase: []
+    schaetzung: 0.81
+    seltenheit_start: 0.81
+  - id: hand-fuss-mund-krankheit
+    name: "Hand-Fuß-Mund-Krankheit"
+    aliase: []
+    schaetzung: 0.82
+    seltenheit_start: 0.82
+  - id: ringelroeteln
+    name: "Ringelröteln"
+    aliase: []
+    schaetzung: 0.83
+    seltenheit_start: 0.83
+  - id: drei-tage-fieber
+    name: "Drei-Tage-Fieber"
+    aliase: []
+    schaetzung: 0.83
+    seltenheit_start: 0.83
+    jackpot: true
+  - id: pfeiffersches-druesenfieber
+    name: "Pfeiffersches Drüsenfieber"
+    aliase: []
+    schaetzung: 0.84
+    seltenheit_start: 0.84
+  - id: lepra
+    name: "Lepra"
+    aliase: []
+    schaetzung: 0.85
+    seltenheit_start: 0.85
+  - id: typhus
+    name: "Typhus"
+    aliase: []
+    schaetzung: 0.86
+    seltenheit_start: 0.86
+  - id: gelbfieber
+    name: "Gelbfieber"
+    aliase: []
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+  - id: dengue-fieber
+    name: "Dengue-Fieber"
+    aliase: []
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+  - id: zika
+    name: "Zika"
+    aliase: []
+    schaetzung: 0.88
+    seltenheit_start: 0.88
+  - id: sonnenstich
+    name: "Sonnenstich"
+    aliase: []
+    schaetzung: 0.89
+    seltenheit_start: 0.89
+  - id: guertelrose
+    name: "Gürtelrose"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+  - id: herpes
+    name: "Herpes"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+  - id: kropf
+    name: "Kropf"
+    aliase: []
+    schaetzung: 0.91
+    seltenheit_start: 0.91
+    jackpot: true
+  - id: anaemie
+    name: "Anämie"
+    aliase: ["Blutarmut"]
+    schaetzung: 0.92
+    seltenheit_start: 0.92
+  - id: thrombose
+    name: "Thrombose"
+    aliase: []
+    schaetzung: 0.93
+    seltenheit_start: 0.93
+  - id: krampfadern
+    name: "Krampfadern"
+    aliase: []
+    schaetzung: 0.94
+    seltenheit_start: 0.94
+  - id: zoeliakie
+    name: "Zöliakie"
+    aliase: []
+    schaetzung: 0.94
+    seltenheit_start: 0.94
+  - id: laktoseintoleranz
+    name: "Laktoseintoleranz"
+    aliase: []
+    schaetzung: 0.95
+    seltenheit_start: 0.95

@@ -3,13 +3,14 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Wie weit? – das tägliche Bahn-Quiz",
-  description: "Hin- und Rückfahrt mit acht Fragen. Je seltener deine Antwort, desto weiter kommst du – und zurück zählt das Gegenteil.",
+  description: "Hin- und Rückfahrt mit je acht Fragen. Je seltener deine Antwort, desto weiter fährt dein Zug – und desto mehr Fläche eroberst du.",
   robots: { index: false, follow: false }, // prototip: ne indeksirati
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover", // safe-area za donju navigaciju na mobitelu
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#F5F6F3" },
     { media: "(prefers-color-scheme: dark)", color: "#0A0A0A" },

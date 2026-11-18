@@ -2,6 +2,7 @@ id: offen_ausrede
 frage: "Nenne eine Ausrede fürs Zuspätkommen"
 grenzen: "Gründe oder Ausreden, die Menschen nennen, wenn sie zu spät kommen."
 bereich: offen
+schwierigkeit: leicht         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
 basis: alltagshumor
 typ: offen
 routen: [de, at, ch]
@@ -16,232 +17,502 @@ antworten:
   - id: zug-verpasst
     name: "Zug verpasst"
     aliase: ["Bahn"]
-    schaetzung: 0.14
-    seltenheit_start: 0.14
+    schaetzung: 0.11
+    seltenheit_start: 0.11
   - id: verschlafen
     name: "Verschlafen"
     aliase: []
-    schaetzung: 0.19
-    seltenheit_start: 0.19
+    schaetzung: 0.14
+    seltenheit_start: 0.14
   - id: wecker
     name: "Wecker"
     aliase: ["Wecker nicht gehört"]
-    schaetzung: 0.23
-    seltenheit_start: 0.23
+    schaetzung: 0.16
+    seltenheit_start: 0.16
   - id: bus-verpasst
     name: "Bus verpasst"
     aliase: []
-    schaetzung: 0.26
-    seltenheit_start: 0.26
+    schaetzung: 0.18
+    seltenheit_start: 0.18
   - id: verspaetung
     name: "Verspätung"
     aliase: ["Bahnverspätung"]
-    schaetzung: 0.29
-    seltenheit_start: 0.29
+    schaetzung: 0.2
+    seltenheit_start: 0.2
   - id: schluessel-gesucht
     name: "Schlüssel gesucht"
     aliase: ["Schlüssel vergessen"]
-    schaetzung: 0.32
-    seltenheit_start: 0.32
+    schaetzung: 0.22
+    seltenheit_start: 0.22
   - id: kind-krank
     name: "Kind krank"
     aliase: []
-    schaetzung: 0.35
-    seltenheit_start: 0.35
+    schaetzung: 0.23
+    seltenheit_start: 0.23
   - id: autopanne
     name: "Autopanne"
     aliase: ["Auto springt nicht an"]
-    schaetzung: 0.37
-    seltenheit_start: 0.37
+    schaetzung: 0.25
+    seltenheit_start: 0.25
   - id: arzttermin
     name: "Arzttermin"
     aliase: []
-    schaetzung: 0.4
-    seltenheit_start: 0.4
+    schaetzung: 0.26
+    seltenheit_start: 0.26
   - id: unfall
     name: "Unfall"
     aliase: []
-    schaetzung: 0.42
-    seltenheit_start: 0.42
+    schaetzung: 0.28
+    seltenheit_start: 0.28
   - id: baustelle
     name: "Baustelle"
     aliase: []
-    schaetzung: 0.44
-    seltenheit_start: 0.44
+    schaetzung: 0.29
+    seltenheit_start: 0.29
   - id: parkplatzsuche
     name: "Parkplatzsuche"
     aliase: []
-    schaetzung: 0.46
-    seltenheit_start: 0.46
+    schaetzung: 0.3
+    seltenheit_start: 0.3
   - id: platter-reifen
     name: "Platter Reifen"
     aliase: []
-    schaetzung: 0.48
-    seltenheit_start: 0.48
+    schaetzung: 0.31
+    seltenheit_start: 0.31
   - id: hund
     name: "Hund"
     aliase: []
-    schaetzung: 0.5
-    seltenheit_start: 0.5
+    schaetzung: 0.33
+    seltenheit_start: 0.33
   - id: handy-akku-leer
     name: "Handy-Akku leer"
     aliase: []
-    schaetzung: 0.52
-    seltenheit_start: 0.52
+    schaetzung: 0.34
+    seltenheit_start: 0.34
   - id: wetter
     name: "Wetter"
     aliase: ["Glatteis", "Schnee"]
-    schaetzung: 0.54
-    seltenheit_start: 0.54
+    schaetzung: 0.35
+    seltenheit_start: 0.35
   - id: umleitung
     name: "Umleitung"
     aliase: []
-    schaetzung: 0.56
-    seltenheit_start: 0.56
+    schaetzung: 0.36
+    seltenheit_start: 0.36
   - id: streik
     name: "Streik"
     aliase: []
-    schaetzung: 0.58
-    seltenheit_start: 0.58
+    schaetzung: 0.37
+    seltenheit_start: 0.37
   - id: oma
     name: "Oma"
     aliase: []
-    schaetzung: 0.59
-    seltenheit_start: 0.59
+    schaetzung: 0.38
+    seltenheit_start: 0.38
   - id: navi
     name: "Navi"
     aliase: []
-    schaetzung: 0.61
-    seltenheit_start: 0.61
+    schaetzung: 0.39
+    seltenheit_start: 0.39
   - id: tram
     name: "Tram"
     aliase: []
-    schaetzung: 0.63
-    seltenheit_start: 0.63
+    schaetzung: 0.4
+    seltenheit_start: 0.4
   - id: fahrrad-kaputt
     name: "Fahrrad kaputt"
     aliase: []
-    schaetzung: 0.64
-    seltenheit_start: 0.64
+    schaetzung: 0.41
+    seltenheit_start: 0.41
   - id: kaffee-verschuettet
     name: "Kaffee verschüttet"
     aliase: []
-    schaetzung: 0.66
-    seltenheit_start: 0.66
+    schaetzung: 0.42
+    seltenheit_start: 0.42
   - id: toilette
     name: "Toilette"
     aliase: []
-    schaetzung: 0.68
-    seltenheit_start: 0.68
+    schaetzung: 0.43
+    seltenheit_start: 0.43
   - id: paket-angenommen
     name: "Paket angenommen"
     aliase: []
-    schaetzung: 0.69
-    seltenheit_start: 0.69
+    schaetzung: 0.44
+    seltenheit_start: 0.44
   - id: nachbar
     name: "Nachbar"
     aliase: []
-    schaetzung: 0.71
-    seltenheit_start: 0.71
+    schaetzung: 0.45
+    seltenheit_start: 0.45
   - id: telefonat
     name: "Telefonat"
     aliase: []
-    schaetzung: 0.72
-    seltenheit_start: 0.72
+    schaetzung: 0.46
+    seltenheit_start: 0.46
   - id: uhr-falsch
     name: "Uhr falsch"
     aliase: []
-    schaetzung: 0.75
-    seltenheit_start: 0.75
+    schaetzung: 0.47
+    seltenheit_start: 0.47
   - id: sommerzeit
     name: "Sommerzeit"
     aliase: []
-    schaetzung: 0.77
-    seltenheit_start: 0.77
+    schaetzung: 0.48
+    seltenheit_start: 0.48
   - id: hausaufgaben-vergessen
     name: "Hausaufgaben vergessen"
     aliase: []
-    schaetzung: 0.78
-    seltenheit_start: 0.78
+    schaetzung: 0.49
+    seltenheit_start: 0.49
   - id: schuhe-nicht-gefunden
     name: "Schuhe nicht gefunden"
     aliase: []
-    schaetzung: 0.79
-    seltenheit_start: 0.79
+    schaetzung: 0.5
+    seltenheit_start: 0.5
   - id: kontaktlinsen
     name: "Kontaktlinsen"
     aliase: []
-    schaetzung: 0.81
-    seltenheit_start: 0.81
+    schaetzung: 0.5
+    seltenheit_start: 0.5
   - id: schranke
     name: "Schranke"
     aliase: []
-    schaetzung: 0.82
-    seltenheit_start: 0.82
+    schaetzung: 0.51
+    seltenheit_start: 0.51
   - id: kuh-auf-der-strasse
     name: "Kuh auf der Straße"
     aliase: ["Kühe"]
-    schaetzung: 0.83
-    seltenheit_start: 0.83
+    schaetzung: 0.52
+    seltenheit_start: 0.52
   - id: traktor
     name: "Traktor"
     aliase: []
-    schaetzung: 0.85
-    seltenheit_start: 0.85
+    schaetzung: 0.53
+    seltenheit_start: 0.53
   - id: polizeikontrolle
     name: "Polizeikontrolle"
     aliase: []
-    schaetzung: 0.86
-    seltenheit_start: 0.86
+    schaetzung: 0.54
+    seltenheit_start: 0.54
   - id: tanken
     name: "Tanken"
     aliase: []
-    schaetzung: 0.87
-    seltenheit_start: 0.87
+    schaetzung: 0.55
+    seltenheit_start: 0.55
   - id: brille-vergessen
     name: "Brille vergessen"
     aliase: []
-    schaetzung: 0.89
-    seltenheit_start: 0.89
+    schaetzung: 0.55
+    seltenheit_start: 0.55
   - id: zahnarzt
     name: "Zahnarzt"
     aliase: []
-    schaetzung: 0.9
-    seltenheit_start: 0.9
+    schaetzung: 0.56
+    seltenheit_start: 0.56
   - id: zeitzone
     name: "Zeitzone"
     aliase: []
-    schaetzung: 0.9
-    seltenheit_start: 0.9
+    schaetzung: 0.57
+    seltenheit_start: 0.57
   - id: vergessen
     name: "Vergessen"
     aliase: []
-    schaetzung: 0.91
-    seltenheit_start: 0.91
+    schaetzung: 0.58
+    seltenheit_start: 0.58
   - id: termin-verwechselt
     name: "Termin verwechselt"
     aliase: []
-    schaetzung: 0.93
-    seltenheit_start: 0.93
+    schaetzung: 0.58
+    seltenheit_start: 0.58
   - id: falscher-zug
     name: "Falscher Zug"
     aliase: []
-    schaetzung: 0.94
-    seltenheit_start: 0.94
+    schaetzung: 0.59
+    seltenheit_start: 0.59
   - id: aliens
     name: "Aliens"
     aliase: []
-    schaetzung: 0.95
-    seltenheit_start: 0.95
+    schaetzung: 0.6
+    seltenheit_start: 0.6
   - id: zeitumstellung
     name: "Zeitumstellung"
     aliase: []
-    schaetzung: 0.9
-    seltenheit_start: 0.9
+    schaetzung: 0.61
+    seltenheit_start: 0.61
     jackpot: true
   - id: kuehe_auf_der_strasse
     name: "Kühe auf der Straße"
     aliase: []
+    schaetzung: 0.61
+    seltenheit_start: 0.61
+    jackpot: true
+  - id: stromausfall
+    name: "Stromausfall"
+    aliase: []
+    schaetzung: 0.62
+    seltenheit_start: 0.62
+  - id: wasserrohrbruch
+    name: "Wasserrohrbruch"
+    aliase: []
+    schaetzung: 0.63
+    seltenheit_start: 0.63
+  - id: handy-verloren
+    name: "Handy verloren"
+    aliase: []
+    schaetzung: 0.64
+    seltenheit_start: 0.64
+  - id: geldbeutel-vergessen
+    name: "Geldbeutel vergessen"
+    aliase: []
+    schaetzung: 0.64
+    seltenheit_start: 0.64
+  - id: falsche-adresse
+    name: "Falsche Adresse"
+    aliase: []
+    schaetzung: 0.65
+    seltenheit_start: 0.65
+  - id: zugausfall
+    name: "Zugausfall"
+    aliase: ["Zug ausgefallen"]
+    schaetzung: 0.66
+    seltenheit_start: 0.66
+  - id: signalstoerung
+    name: "Signalstörung"
+    aliase: []
+    schaetzung: 0.66
+    seltenheit_start: 0.66
+  - id: personen-im-gleis
+    name: "Personen im Gleis"
+    aliase: []
+    schaetzung: 0.67
+    seltenheit_start: 0.67
+  - id: weichenstoerung
+    name: "Weichenstörung"
+    aliase: []
+    schaetzung: 0.68
+    seltenheit_start: 0.68
+  - id: schienenersatzverkehr
+    name: "Schienenersatzverkehr"
+    aliase: []
+    schaetzung: 0.69
+    seltenheit_start: 0.69
+  - id: tuer-klemmte
+    name: "Tür klemmte"
+    aliase: []
+    schaetzung: 0.69
+    seltenheit_start: 0.69
+  - id: aufzug-steckengeblieben
+    name: "Aufzug steckengeblieben"
+    aliase: ["Aufzug"]
+    schaetzung: 0.7
+    seltenheit_start: 0.7
+  - id: katze-weggelaufen
+    name: "Katze weggelaufen"
+    aliase: ["Katze"]
+    schaetzung: 0.71
+    seltenheit_start: 0.71
+  - id: babysitter
+    name: "Babysitter"
+    aliase: []
+    schaetzung: 0.71
+    seltenheit_start: 0.71
+  - id: kita
+    name: "Kita"
+    aliase: ["Kindergarten"]
+    schaetzung: 0.72
+    seltenheit_start: 0.72
+  - id: chef-hat-aufgehalten
+    name: "Chef hat aufgehalten"
+    aliase: ["Chef"]
+    schaetzung: 0.73
+    seltenheit_start: 0.73
+  - id: meeting
+    name: "Meeting"
+    aliase: ["Besprechung"]
+    schaetzung: 0.73
+    seltenheit_start: 0.73
+  - id: kunde
+    name: "Kunde"
+    aliase: []
+    schaetzung: 0.74
+    seltenheit_start: 0.74
+  - id: kopfschmerzen
+    name: "Kopfschmerzen"
+    aliase: []
+    schaetzung: 0.75
+    seltenheit_start: 0.75
+  - id: uebelkeit
+    name: "Übelkeit"
+    aliase: []
+    schaetzung: 0.75
+    seltenheit_start: 0.75
+  - id: migraene
+    name: "Migräne"
+    aliase: []
+    schaetzung: 0.76
+    seltenheit_start: 0.76
+  - id: bauchschmerzen
+    name: "Bauchschmerzen"
+    aliase: []
+    schaetzung: 0.76
+    seltenheit_start: 0.76
+  - id: hexenschuss
+    name: "Hexenschuss"
+    aliase: []
+    schaetzung: 0.77
+    seltenheit_start: 0.77
+  - id: notfall
+    name: "Notfall"
+    aliase: []
+    schaetzung: 0.78
+    seltenheit_start: 0.78
+  - id: familie
+    name: "Familie"
+    aliase: ["Familienangelegenheit"]
+    schaetzung: 0.78
+    seltenheit_start: 0.78
+  - id: beerdigung
+    name: "Beerdigung"
+    aliase: []
+    schaetzung: 0.79
+    seltenheit_start: 0.79
+  - id: feueralarm
+    name: "Feueralarm"
+    aliase: []
+    schaetzung: 0.8
+    seltenheit_start: 0.8
+  - id: bombenentschaerfung
+    name: "Bombenentschärfung"
+    aliase: []
+    schaetzung: 0.8
+    seltenheit_start: 0.8
+  - id: demo
+    name: "Demo"
+    aliase: ["Demonstration"]
+    schaetzung: 0.81
+    seltenheit_start: 0.81
+  - id: strassensperrung
+    name: "Straßensperrung"
+    aliase: ["Marathon"]
+    schaetzung: 0.81
+    seltenheit_start: 0.81
+  - id: geblitzt
+    name: "Geblitzt"
+    aliase: ["Radarfalle"]
+    schaetzung: 0.82
+    seltenheit_start: 0.82
+  - id: abgeschleppt
+    name: "Abgeschleppt"
+    aliase: []
+    schaetzung: 0.83
+    seltenheit_start: 0.83
+  - id: fahrkarte-vergessen
+    name: "Fahrkarte vergessen"
+    aliase: ["Ticket vergessen"]
+    schaetzung: 0.83
+    seltenheit_start: 0.83
+  - id: fahrkartenautomat-kaputt
+    name: "Fahrkartenautomat kaputt"
+    aliase: ["Ticketautomat"]
+    schaetzung: 0.84
+    seltenheit_start: 0.84
+  - id: rolltreppe-kaputt
+    name: "Rolltreppe kaputt"
+    aliase: []
+    schaetzung: 0.84
+    seltenheit_start: 0.84
+  - id: hochwasser
+    name: "Hochwasser"
+    aliase: ["Überschwemmung"]
+    schaetzung: 0.85
+    seltenheit_start: 0.85
+  - id: sturm
+    name: "Sturm"
+    aliase: []
+    schaetzung: 0.85
+    seltenheit_start: 0.85
+  - id: nebel
+    name: "Nebel"
+    aliase: []
+    schaetzung: 0.86
+    seltenheit_start: 0.86
+  - id: baum-auf-der-strasse
+    name: "Baum auf der Straße"
+    aliase: []
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+  - id: schafherde
+    name: "Schafherde"
+    aliase: ["Schafe"]
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+  - id: wildwechsel
+    name: "Wildwechsel"
+    aliase: ["Reh"]
+    schaetzung: 0.88
+    seltenheit_start: 0.88
+  - id: enten-ueber-die-strasse
+    name: "Enten über die Straße"
+    aliase: ["Enten"]
+    schaetzung: 0.88
+    seltenheit_start: 0.88
+  - id: handwerker
+    name: "Handwerker"
+    aliase: []
+    schaetzung: 0.89
+    seltenheit_start: 0.89
+  - id: schornsteinfeger
+    name: "Schornsteinfeger"
+    aliase: []
+    schaetzung: 0.89
+    seltenheit_start: 0.89
+  - id: postbote
+    name: "Postbote"
+    aliase: []
     schaetzung: 0.9
     seltenheit_start: 0.9
-    jackpot: true
+  - id: nichts-zum-anziehen
+    name: "Nichts zum Anziehen"
+    aliase: ["Outfit"]
+    schaetzung: 0.91
+    seltenheit_start: 0.91
+  - id: fleck-auf-dem-hemd
+    name: "Fleck auf dem Hemd"
+    aliase: []
+    schaetzung: 0.91
+    seltenheit_start: 0.91
+  - id: schlange-beim-baecker
+    name: "Schlange beim Bäcker"
+    aliase: ["Bäcker"]
+    schaetzung: 0.92
+    seltenheit_start: 0.92
+  - id: rote-welle
+    name: "Rote Welle"
+    aliase: ["Ampeln"]
+    schaetzung: 0.92
+    seltenheit_start: 0.92
+  - id: zeit-vergessen
+    name: "Zeit vergessen"
+    aliase: []
+    schaetzung: 0.93
+    seltenheit_start: 0.93
+  - id: akademisches-viertel
+    name: "Akademisches Viertel"
+    aliase: []
+    schaetzung: 0.93
+    seltenheit_start: 0.93
+  - id: fussballspiel
+    name: "Fußballspiel"
+    aliase: []
+    schaetzung: 0.94
+    seltenheit_start: 0.94
+  - id: zeitreise
+    name: "Zeitreise"
+    aliase: []
+    schaetzung: 0.94
+    seltenheit_start: 0.94
+  - id: ich-war-puenktlich
+    name: "Ich war pünktlich"
+    aliase: []
+    schaetzung: 0.95
+    seltenheit_start: 0.95

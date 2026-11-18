@@ -1,0 +1,538 @@
+id: offen_kalt
+frage: "Nenne etwas, das kalt ist"
+grenzen: "Dinge, Orte, Getränke und Speisen, die kalt sind."
+bereich: offen
+schwierigkeit: leicht         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
+basis: temperatur
+typ: offen
+routen: [de, at, ch]
+quelle: "llm"
+stand: "2026-11-17"
+antworten:
+  - id: eis
+    name: "Eis"
+    aliase: ["Speiseeis"]
+    schaetzung: 0.05
+    seltenheit_start: 0.05
+  - id: schnee
+    name: "Schnee"
+    aliase: []
+    schaetzung: 0.11
+    seltenheit_start: 0.11
+  - id: eiswuerfel
+    name: "Eiswürfel"
+    aliase: []
+    schaetzung: 0.13
+    seltenheit_start: 0.13
+  - id: kuehlschrank
+    name: "Kühlschrank"
+    aliase: []
+    schaetzung: 0.16
+    seltenheit_start: 0.16
+  - id: gefrierfach
+    name: "Gefrierfach"
+    aliase: ["Gefriertruhe", "Tiefkühltruhe"]
+    schaetzung: 0.18
+    seltenheit_start: 0.18
+  - id: winter
+    name: "Winter"
+    aliase: []
+    schaetzung: 0.2
+    seltenheit_start: 0.2
+  - id: antarktis
+    name: "Antarktis"
+    aliase: ["Südpol"]
+    schaetzung: 0.21
+    seltenheit_start: 0.21
+  - id: arktis
+    name: "Arktis"
+    aliase: ["Nordpol"]
+    schaetzung: 0.23
+    seltenheit_start: 0.23
+  - id: gletscher
+    name: "Gletscher"
+    aliase: []
+    schaetzung: 0.24
+    seltenheit_start: 0.24
+  - id: eisberg
+    name: "Eisberg"
+    aliase: []
+    schaetzung: 0.26
+    seltenheit_start: 0.26
+  - id: eiszapfen
+    name: "Eiszapfen"
+    aliase: []
+    schaetzung: 0.27
+    seltenheit_start: 0.27
+  - id: hagel
+    name: "Hagel"
+    aliase: []
+    schaetzung: 0.28
+    seltenheit_start: 0.28
+  - id: frost
+    name: "Frost"
+    aliase: []
+    schaetzung: 0.3
+    seltenheit_start: 0.3
+  - id: raureif
+    name: "Raureif"
+    aliase: []
+    schaetzung: 0.31
+    seltenheit_start: 0.31
+  - id: kaltes-wasser
+    name: "Kaltes Wasser"
+    aliase: ["Leitungswasser"]
+    schaetzung: 0.32
+    seltenheit_start: 0.32
+  - id: bier
+    name: "Bier"
+    aliase: []
+    schaetzung: 0.33
+    seltenheit_start: 0.33
+  - id: limonade
+    name: "Limonade"
+    aliase: ["Limo"]
+    schaetzung: 0.34
+    seltenheit_start: 0.34
+  - id: cola
+    name: "Cola"
+    aliase: []
+    schaetzung: 0.35
+    seltenheit_start: 0.35
+  - id: eistee
+    name: "Eistee"
+    aliase: []
+    schaetzung: 0.36
+    seltenheit_start: 0.36
+  - id: eiskaffee
+    name: "Eiskaffee"
+    aliase: []
+    schaetzung: 0.37
+    seltenheit_start: 0.37
+  - id: smoothie
+    name: "Smoothie"
+    aliase: []
+    schaetzung: 0.38
+    seltenheit_start: 0.38
+  - id: milchshake
+    name: "Milchshake"
+    aliase: []
+    schaetzung: 0.39
+    seltenheit_start: 0.39
+  - id: gazpacho
+    name: "Gazpacho"
+    aliase: []
+    schaetzung: 0.4
+    seltenheit_start: 0.4
+  - id: kalte-fuesse
+    name: "Kalte Füße"
+    aliase: ["Füße"]
+    schaetzung: 0.41
+    seltenheit_start: 0.41
+  - id: kalte-haende
+    name: "Kalte Hände"
+    aliase: ["Hände"]
+    schaetzung: 0.42
+    seltenheit_start: 0.42
+  - id: nase
+    name: "Nase"
+    aliase: []
+    schaetzung: 0.43
+    seltenheit_start: 0.43
+  - id: ohren
+    name: "Ohren"
+    aliase: []
+    schaetzung: 0.44
+    seltenheit_start: 0.44
+  - id: metall
+    name: "Metall"
+    aliase: []
+    schaetzung: 0.45
+    seltenheit_start: 0.45
+  - id: stein
+    name: "Stein"
+    aliase: []
+    schaetzung: 0.46
+    seltenheit_start: 0.46
+  - id: fliesen
+    name: "Fliesen"
+    aliase: ["Fliesenboden"]
+    schaetzung: 0.47
+    seltenheit_start: 0.47
+  - id: keller
+    name: "Keller"
+    aliase: []
+    schaetzung: 0.48
+    seltenheit_start: 0.48
+  - id: hoehle
+    name: "Höhle"
+    aliase: []
+    schaetzung: 0.49
+    seltenheit_start: 0.49
+  - id: berggipfel
+    name: "Berggipfel"
+    aliase: ["Berge"]
+    schaetzung: 0.49
+    seltenheit_start: 0.49
+  - id: sibirien
+    name: "Sibirien"
+    aliase: []
+    schaetzung: 0.5
+    seltenheit_start: 0.5
+  - id: groenland
+    name: "Grönland"
+    aliase: []
+    schaetzung: 0.51
+    seltenheit_start: 0.51
+  - id: alaska
+    name: "Alaska"
+    aliase: []
+    schaetzung: 0.52
+    seltenheit_start: 0.52
+  - id: weltraum
+    name: "Weltraum"
+    aliase: []
+    schaetzung: 0.53
+    seltenheit_start: 0.53
+  - id: mond
+    name: "Mond"
+    aliase: []
+    schaetzung: 0.53
+    seltenheit_start: 0.53
+  - id: pluto
+    name: "Pluto"
+    aliase: []
+    schaetzung: 0.54
+    seltenheit_start: 0.54
+  - id: nacht
+    name: "Nacht"
+    aliase: []
+    schaetzung: 0.55
+    seltenheit_start: 0.55
+  - id: wind
+    name: "Wind"
+    aliase: ["Eiswind"]
+    schaetzung: 0.56
+    seltenheit_start: 0.56
+  - id: nordsee
+    name: "Nordsee"
+    aliase: ["Meer"]
+    schaetzung: 0.56
+    seltenheit_start: 0.56
+  - id: ostsee
+    name: "Ostsee"
+    aliase: []
+    schaetzung: 0.57
+    seltenheit_start: 0.57
+  - id: badesee
+    name: "Badesee"
+    aliase: []
+    schaetzung: 0.58
+    seltenheit_start: 0.58
+  - id: dusche
+    name: "Dusche"
+    aliase: ["Kalte Dusche"]
+    schaetzung: 0.59
+    seltenheit_start: 0.59
+  - id: eisbaden
+    name: "Eisbaden"
+    aliase: ["Eisbad"]
+    schaetzung: 0.59
+    seltenheit_start: 0.59
+  - id: kuehlpack
+    name: "Kühlpack"
+    aliase: ["Kühlakku"]
+    schaetzung: 0.6
+    seltenheit_start: 0.6
+  - id: eisspray
+    name: "Eisspray"
+    aliase: ["Kältespray"]
+    schaetzung: 0.61
+    seltenheit_start: 0.61
+  - id: pfefferminz
+    name: "Pfefferminz"
+    aliase: ["Minze"]
+    schaetzung: 0.62
+    seltenheit_start: 0.62
+  - id: gurke
+    name: "Gurke"
+    aliase: []
+    schaetzung: 0.62
+    seltenheit_start: 0.62
+  - id: wassermelone
+    name: "Wassermelone"
+    aliase: []
+    schaetzung: 0.63
+    seltenheit_start: 0.63
+  - id: joghurt
+    name: "Joghurt"
+    aliase: []
+    schaetzung: 0.64
+    seltenheit_start: 0.64
+  - id: quark
+    name: "Quark"
+    aliase: []
+    schaetzung: 0.64
+    seltenheit_start: 0.64
+  - id: butter
+    name: "Butter"
+    aliase: []
+    schaetzung: 0.65
+    seltenheit_start: 0.65
+  - id: pudding
+    name: "Pudding"
+    aliase: []
+    schaetzung: 0.66
+    seltenheit_start: 0.66
+  - id: goetterspeise
+    name: "Götterspeise"
+    aliase: ["Wackelpudding"]
+    schaetzung: 0.66
+    seltenheit_start: 0.66
+  - id: kaltschale
+    name: "Kaltschale"
+    aliase: []
+    schaetzung: 0.67
+    seltenheit_start: 0.67
+  - id: sushi
+    name: "Sushi"
+    aliase: []
+    schaetzung: 0.68
+    seltenheit_start: 0.68
+  - id: kartoffelsalat
+    name: "Kartoffelsalat"
+    aliase: []
+    schaetzung: 0.68
+    seltenheit_start: 0.68
+  - id: nudelsalat
+    name: "Nudelsalat"
+    aliase: []
+    schaetzung: 0.69
+    seltenheit_start: 0.69
+  - id: aufschnitt
+    name: "Aufschnitt"
+    aliase: []
+    schaetzung: 0.7
+    seltenheit_start: 0.7
+  - id: kalter-hund
+    name: "Kalter Hund"
+    aliase: []
+    schaetzung: 0.7
+    seltenheit_start: 0.7
+    jackpot: true
+  - id: tiramisu
+    name: "Tiramisu"
+    aliase: []
+    schaetzung: 0.71
+    seltenheit_start: 0.71
+  - id: sorbet
+    name: "Sorbet"
+    aliase: []
+    schaetzung: 0.72
+    seltenheit_start: 0.72
+  - id: eis-am-stiel
+    name: "Eis am Stiel"
+    aliase: []
+    schaetzung: 0.72
+    seltenheit_start: 0.72
+  - id: slush
+    name: "Slush"
+    aliase: ["Slush-Eis"]
+    schaetzung: 0.73
+    seltenheit_start: 0.73
+  - id: frozen-yogurt
+    name: "Frozen Yogurt"
+    aliase: []
+    schaetzung: 0.74
+    seltenheit_start: 0.74
+  - id: klimaanlage
+    name: "Klimaanlage"
+    aliase: []
+    schaetzung: 0.74
+    seltenheit_start: 0.74
+  - id: ventilator
+    name: "Ventilator"
+    aliase: []
+    schaetzung: 0.75
+    seltenheit_start: 0.75
+  - id: kuehltruhe
+    name: "Kühltruhe"
+    aliase: []
+    schaetzung: 0.75
+    seltenheit_start: 0.75
+  - id: kuehlhaus
+    name: "Kühlhaus"
+    aliase: []
+    schaetzung: 0.76
+    seltenheit_start: 0.76
+  - id: eishalle
+    name: "Eishalle"
+    aliase: ["Eisstadion"]
+    schaetzung: 0.77
+    seltenheit_start: 0.77
+  - id: schlittschuhbahn
+    name: "Schlittschuhbahn"
+    aliase: ["Eisbahn"]
+    schaetzung: 0.77
+    seltenheit_start: 0.77
+  - id: iglu
+    name: "Iglu"
+    aliase: []
+    schaetzung: 0.78
+    seltenheit_start: 0.78
+  - id: schneemann
+    name: "Schneemann"
+    aliase: []
+    schaetzung: 0.78
+    seltenheit_start: 0.78
+  - id: pinguin
+    name: "Pinguin"
+    aliase: []
+    schaetzung: 0.79
+    seltenheit_start: 0.79
+  - id: eisbaer
+    name: "Eisbär"
+    aliase: []
+    schaetzung: 0.8
+    seltenheit_start: 0.8
+  - id: fisch
+    name: "Fisch"
+    aliase: []
+    schaetzung: 0.8
+    seltenheit_start: 0.8
+  - id: frosch
+    name: "Frosch"
+    aliase: []
+    schaetzung: 0.81
+    seltenheit_start: 0.81
+  - id: schlange
+    name: "Schlange"
+    aliase: []
+    schaetzung: 0.81
+    seltenheit_start: 0.81
+  - id: kaltblueter
+    name: "Kaltblüter"
+    aliase: []
+    schaetzung: 0.82
+    seltenheit_start: 0.82
+  - id: leiche
+    name: "Leiche"
+    aliase: []
+    schaetzung: 0.82
+    seltenheit_start: 0.82
+  - id: kaltfront
+    name: "Kaltfront"
+    aliase: []
+    schaetzung: 0.83
+    seltenheit_start: 0.83
+  - id: kaltes-herz
+    name: "Kaltes Herz"
+    aliase: []
+    schaetzung: 0.84
+    seltenheit_start: 0.84
+  - id: kalte-schulter
+    name: "Kalte Schulter"
+    aliase: []
+    schaetzung: 0.84
+    seltenheit_start: 0.84
+    jackpot: true
+  - id: blick
+    name: "Blick"
+    aliase: []
+    schaetzung: 0.85
+    seltenheit_start: 0.85
+  - id: stiefmutter
+    name: "Stiefmutter"
+    aliase: []
+    schaetzung: 0.85
+    seltenheit_start: 0.85
+  - id: schneekoenigin
+    name: "Schneekönigin"
+    aliase: []
+    schaetzung: 0.86
+    seltenheit_start: 0.86
+  - id: elsa
+    name: "Elsa"
+    aliase: []
+    schaetzung: 0.86
+    seltenheit_start: 0.86
+  - id: stethoskop
+    name: "Stethoskop"
+    aliase: []
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+  - id: toilettenbrille
+    name: "Toilettenbrille"
+    aliase: ["Klobrille"]
+    schaetzung: 0.88
+    seltenheit_start: 0.88
+  - id: autositz
+    name: "Autositz"
+    aliase: []
+    schaetzung: 0.88
+    seltenheit_start: 0.88
+  - id: fensterscheibe
+    name: "Fensterscheibe"
+    aliase: []
+    schaetzung: 0.89
+    seltenheit_start: 0.89
+  - id: laternenpfahl
+    name: "Laternenpfahl"
+    aliase: []
+    schaetzung: 0.89
+    seltenheit_start: 0.89
+  - id: loeffel
+    name: "Löffel"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+  - id: kaltes-buffet
+    name: "Kaltes Buffet"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+  - id: kalter-kaffee
+    name: "Kalter Kaffee"
+    aliase: []
+    schaetzung: 0.91
+    seltenheit_start: 0.91
+  - id: kalter-schweiss
+    name: "Kalter Schweiß"
+    aliase: []
+    schaetzung: 0.91
+    seltenheit_start: 0.91
+  - id: kalter-krieg
+    name: "Kalter Krieg"
+    aliase: []
+    schaetzung: 0.92
+    seltenheit_start: 0.92
+  - id: eisschrank
+    name: "Eisschrank"
+    aliase: []
+    schaetzung: 0.92
+    seltenheit_start: 0.92
+  - id: kaeltekammer
+    name: "Kältekammer"
+    aliase: []
+    schaetzung: 0.93
+    seltenheit_start: 0.93
+  - id: schneeflocke
+    name: "Schneeflocke"
+    aliase: []
+    schaetzung: 0.93
+    seltenheit_start: 0.93
+  - id: polarnacht
+    name: "Polarnacht"
+    aliase: []
+    schaetzung: 0.94
+    seltenheit_start: 0.94
+  - id: kaeltewelle
+    name: "Kältewelle"
+    aliase: []
+    schaetzung: 0.94
+    seltenheit_start: 0.94
+  - id: gaensehaut
+    name: "Gänsehaut"
+    aliase: []
+    schaetzung: 0.95
+    seltenheit_start: 0.95

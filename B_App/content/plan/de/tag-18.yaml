@@ -1,0 +1,59 @@
+# Tag 18 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Görlitz – Göppingen: 705 km über Jena, Heidelberg
+#   Görlitz – Oldenburg: 700 km über Kassel, Bremen
+#   Göppingen – Oldenburg: 786 km über Leipzig, Lutherstadt Wittenberg
+format: 2
+tag: 18
+netz: de
+stationen:
+  - goerlitz
+  - goeppingen
+  - oldenburg
+trassen:
+  goerlitz>goeppingen:
+    ueber: [jena, heidelberg]
+    km: 705
+    ids: [goerlitz, dresden, chemnitz, zwickau, jena, bayreuth, bamberg, wuerzburg, heidelberg, heilbronn, stuttgart, goeppingen]
+  goeppingen>goerlitz:
+    ueber: [heidelberg, jena]
+    km: 705
+    ids: [goeppingen, stuttgart, heilbronn, heidelberg, wuerzburg, bamberg, bayreuth, jena, zwickau, chemnitz, dresden, goerlitz]
+  goerlitz>oldenburg:
+    ueber: [kassel, bremen]
+    km: 700
+    ids: [goerlitz, dresden, chemnitz, zwickau, jena, erfurt, eisenach, kassel, paderborn, bielefeld, osnabrueck, bremen, oldenburg]
+  oldenburg>goerlitz:
+    ueber: [bremen, kassel]
+    km: 700
+    ids: [oldenburg, bremen, osnabrueck, bielefeld, paderborn, kassel, eisenach, erfurt, jena, zwickau, chemnitz, dresden, goerlitz]
+  goeppingen>oldenburg:
+    ueber: [leipzig, wittenberg]
+    km: 786
+    ids: [goeppingen, nuernberg, bayreuth, zwickau, leipzig, wittenberg, magdeburg, braunschweig, hannover, bremen, oldenburg]
+  oldenburg>goeppingen:
+    ueber: [wittenberg, leipzig]
+    km: 786
+    ids: [oldenburg, bremen, hannover, braunschweig, magdeburg, wittenberg, leipzig, zwickau, bayreuth, nuernberg, goeppingen]
+hinfahrt:
+  - supermarktketten
+  - hauptstaedte_afrika
+  - salatsorten
+  - apps
+  - kinderbuecher
+  - fussball_positionen
+  - tiere_australien
+  - offen_weiss
+rueckfahrt:
+  - raubtiere
+  - mittelmeerinseln
+  - disney_filme
+  - offen_zugfahrt
+  - teesorten
+  - fussballer_de
+  - portemonnaie
+  - organe
+routenfrage:
+  ersetzt_platz: 5
+  rueck_ersetzt_platz: 3

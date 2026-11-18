@@ -1,0 +1,8 @@
+# Supabase CLI – samo postavke koje koristimo (projekt wieweit-dev, ref fjbgvvpywfjjprdkdnxv).
+project_id = "wieweit"
+
+# Edge Function „fahrt“: igrač šalje vlastiti JWT (i anonimni), a funkcija ga sama provjerava (getClaims) za svaku akciju.
+# Sprint 03e: platforma JWT više ne provjerava (verify_jwt = false), jer automatski posao (pg_cron) nema JWT nego
+# tajni ključ u zaglavlju x-wieweit-cron (WIEWEIT_CRON_SECRET). Bez valjanog JWT-a ili ključa funkcija vraća 401/403.
+[functions.fahrt]
+verify_jwt = false

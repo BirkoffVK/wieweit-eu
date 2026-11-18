@@ -1,36 +1,59 @@
-# Tag 5 – generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene.
-# km kroz mrežu: Leipzig: Essen 422, Sylt 534, Emden 453 | Neubrandenburg: Essen 551, Sylt 423, Emden 483 | Ulm: Essen 452, Sylt 891, Emden 698
+# Tag 5 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Neubrandenburg – Trier: 786 km über Siegen, Aachen
+#   Neubrandenburg – Berchtesgaden: 965 km über Halle (Saale), Fulda
+#   Trier – Berchtesgaden: 808 km über Kassel
+format: 2
 tag: 5
 netz: de
-von:
-  - leipzig
+stationen:
   - neubrandenburg
-  - ulm
-nach:
-  - essen
-  - sylt
-  - emden
+  - trier
+  - berchtesgaden
+trassen:
+  neubrandenburg>trier:
+    ueber: [siegen, aachen]
+    km: 786
+    ids: [neubrandenburg, neuruppin, magdeburg, wernigerode, goslar, goettingen, kassel, marburg, siegen, bonn, koeln, aachen, trier]
+  trier>neubrandenburg:
+    ueber: [aachen, siegen]
+    km: 786
+    ids: [trier, aachen, koeln, bonn, siegen, marburg, kassel, goettingen, goslar, wernigerode, magdeburg, neuruppin, neubrandenburg]
+  neubrandenburg>berchtesgaden:
+    ueber: [halle, fulda]
+    km: 965
+    ids: [neubrandenburg, neuruppin, potsdam, wittenberg, halle, jena, erfurt, eisenach, fulda, wuerzburg, bamberg, nuernberg, ingolstadt, muenchen, berchtesgaden]
+  berchtesgaden>neubrandenburg:
+    ueber: [fulda, halle]
+    km: 965
+    ids: [berchtesgaden, muenchen, ingolstadt, nuernberg, bamberg, wuerzburg, fulda, eisenach, erfurt, jena, halle, wittenberg, potsdam, neuruppin, neubrandenburg]
+  trier>berchtesgaden:
+    ueber: [kassel]
+    km: 808
+    ids: [trier, koblenz, siegen, marburg, kassel, eisenach, bamberg, nuernberg, ingolstadt, muenchen, berchtesgaden]
+  berchtesgaden>trier:
+    ueber: [kassel]
+    km: 808
+    ids: [berchtesgaden, muenchen, ingolstadt, nuernberg, bamberg, eisenach, kassel, marburg, siegen, koblenz, trier]
 hinfahrt:
-  - offen_gelb
-  - laender_suedamerika
-  - organe
-  - tv_serien_de
-  - supermarktketten
-  - cocktails
-  - leichtathletik
-  - haustiere
+  - fussball_strafen
+  - teichtiere
+  - waehrungen
+  - erfindungen_modern
+  - blasinstrumente
+  - staedte_usa
+  - offen_nervt
+  - schokolade
 rueckfahrt:
-  - elemente_gas
-  - offen_kuehlschrank
-  - hauptstaedte_asien
-  - saeugetiere_afrika
-  - moebel
-  - sportarten_wasser
-  - beeren
-  - schlaginstrumente
+  - fruehstueck
+  - beatles_songs
+  - fussballer_welt
+  - gartengeraete
+  - knochen
+  - sehenswuerdigkeiten_de
+  - offen_bahnhof
+  - zimmerpflanzen
 routenfrage:
-  ersetzt_platz: 7
-  je_von:
-    leipzig: DE-SN-LEI-03
-    neubrandenburg: DE-MV-NBB-01
-    ulm: DE-BW-ULM-04
+  ersetzt_platz: 6
+  rueck_ersetzt_platz: 3

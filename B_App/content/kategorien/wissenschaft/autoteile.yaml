@@ -1,0 +1,378 @@
+id: autoteile
+frage: "Nenne ein Teil eines Autos"
+grenzen: "Bauteile und Ausstattung eines Autos."
+bereich: wissenschaft
+schwierigkeit: leicht         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
+basis: auto
+typ: geschlossen
+routen: [de, at, ch]
+quelle: "llm"
+stand: "2026-11-17"
+antworten:
+  - id: reifen
+    name: "Reifen"
+    aliase: []
+    schaetzung: 0.05
+    seltenheit_start: 0.05
+  - id: lenkrad
+    name: "Lenkrad"
+    aliase: []
+    schaetzung: 0.12
+    seltenheit_start: 0.12
+  - id: motor
+    name: "Motor"
+    aliase: []
+    schaetzung: 0.15
+    seltenheit_start: 0.15
+  - id: bremse
+    name: "Bremse"
+    aliase: []
+    schaetzung: 0.18
+    seltenheit_start: 0.18
+  - id: tuer
+    name: "Tür"
+    aliase: []
+    schaetzung: 0.21
+    seltenheit_start: 0.21
+  - id: sitz
+    name: "Sitz"
+    aliase: []
+    schaetzung: 0.23
+    seltenheit_start: 0.23
+  - id: kofferraum
+    name: "Kofferraum"
+    aliase: []
+    schaetzung: 0.25
+    seltenheit_start: 0.25
+  - id: scheinwerfer
+    name: "Scheinwerfer"
+    aliase: []
+    schaetzung: 0.27
+    seltenheit_start: 0.27
+  - id: spiegel
+    name: "Spiegel"
+    aliase: ["Rückspiegel", "Außenspiegel"]
+    schaetzung: 0.29
+    seltenheit_start: 0.29
+  - id: windschutzscheibe
+    name: "Windschutzscheibe"
+    aliase: ["Scheibe"]
+    schaetzung: 0.31
+    seltenheit_start: 0.31
+  - id: scheibenwischer
+    name: "Scheibenwischer"
+    aliase: []
+    schaetzung: 0.33
+    seltenheit_start: 0.33
+  - id: kupplung
+    name: "Kupplung"
+    aliase: []
+    schaetzung: 0.34
+    seltenheit_start: 0.34
+  - id: gaspedal
+    name: "Gaspedal"
+    aliase: []
+    schaetzung: 0.36
+    seltenheit_start: 0.36
+  - id: batterie
+    name: "Batterie"
+    aliase: []
+    schaetzung: 0.37
+    seltenheit_start: 0.37
+  - id: auspuff
+    name: "Auspuff"
+    aliase: []
+    schaetzung: 0.39
+    seltenheit_start: 0.39
+  - id: tank
+    name: "Tank"
+    aliase: []
+    schaetzung: 0.4
+    seltenheit_start: 0.4
+  - id: hupe
+    name: "Hupe"
+    aliase: []
+    schaetzung: 0.42
+    seltenheit_start: 0.42
+  - id: airbag
+    name: "Airbag"
+    aliase: []
+    schaetzung: 0.43
+    seltenheit_start: 0.43
+  - id: sicherheitsgurt
+    name: "Sicherheitsgurt"
+    aliase: ["Gurt"]
+    schaetzung: 0.44
+    seltenheit_start: 0.44
+  - id: felge
+    name: "Felge"
+    aliase: []
+    schaetzung: 0.45
+    seltenheit_start: 0.45
+  - id: lenkung
+    name: "Lenkung"
+    aliase: []
+    schaetzung: 0.47
+    seltenheit_start: 0.47
+  - id: getriebe
+    name: "Getriebe"
+    aliase: []
+    schaetzung: 0.48
+    seltenheit_start: 0.48
+  - id: schaltknueppel
+    name: "Schaltknüppel"
+    aliase: ["Schalthebel"]
+    schaetzung: 0.49
+    seltenheit_start: 0.49
+  - id: handbremse
+    name: "Handbremse"
+    aliase: []
+    schaetzung: 0.5
+    seltenheit_start: 0.5
+  - id: motorhaube
+    name: "Motorhaube"
+    aliase: []
+    schaetzung: 0.52
+    seltenheit_start: 0.52
+  - id: stossstange
+    name: "Stoßstange"
+    aliase: []
+    schaetzung: 0.53
+    seltenheit_start: 0.53
+  - id: kotfluegel
+    name: "Kotflügel"
+    aliase: []
+    schaetzung: 0.54
+    seltenheit_start: 0.54
+  - id: kuehler
+    name: "Kühler"
+    aliase: []
+    schaetzung: 0.55
+    seltenheit_start: 0.55
+  - id: lichtmaschine
+    name: "Lichtmaschine"
+    aliase: []
+    schaetzung: 0.56
+    seltenheit_start: 0.56
+  - id: zuendkerze
+    name: "Zündkerze"
+    aliase: []
+    schaetzung: 0.57
+    seltenheit_start: 0.57
+  - id: keilriemen
+    name: "Keilriemen"
+    aliase: []
+    schaetzung: 0.58
+    seltenheit_start: 0.58
+  - id: zahnriemen
+    name: "Zahnriemen"
+    aliase: []
+    schaetzung: 0.59
+    seltenheit_start: 0.59
+  - id: oelfilter
+    name: "Ölfilter"
+    aliase: []
+    schaetzung: 0.6
+    seltenheit_start: 0.6
+  - id: luftfilter
+    name: "Luftfilter"
+    aliase: []
+    schaetzung: 0.61
+    seltenheit_start: 0.61
+  - id: katalysator
+    name: "Katalysator"
+    aliase: []
+    schaetzung: 0.62
+    seltenheit_start: 0.62
+  - id: stossdaempfer
+    name: "Stoßdämpfer"
+    aliase: []
+    schaetzung: 0.63
+    seltenheit_start: 0.63
+  - id: achse
+    name: "Achse"
+    aliase: []
+    schaetzung: 0.64
+    seltenheit_start: 0.64
+  - id: radkappe
+    name: "Radkappe"
+    aliase: []
+    schaetzung: 0.65
+    seltenheit_start: 0.65
+  - id: nummernschild
+    name: "Nummernschild"
+    aliase: ["Kennzeichen"]
+    schaetzung: 0.66
+    seltenheit_start: 0.66
+  - id: tacho
+    name: "Tacho"
+    aliase: ["Tachometer"]
+    schaetzung: 0.67
+    seltenheit_start: 0.67
+  - id: armaturenbrett
+    name: "Armaturenbrett"
+    aliase: []
+    schaetzung: 0.68
+    seltenheit_start: 0.68
+  - id: handschuhfach
+    name: "Handschuhfach"
+    aliase: []
+    schaetzung: 0.69
+    seltenheit_start: 0.69
+  - id: navi
+    name: "Navi"
+    aliase: ["Navigationsgerät"]
+    schaetzung: 0.7
+    seltenheit_start: 0.7
+  - id: radio
+    name: "Radio"
+    aliase: []
+    schaetzung: 0.71
+    seltenheit_start: 0.71
+  - id: klimaanlage
+    name: "Klimaanlage"
+    aliase: []
+    schaetzung: 0.72
+    seltenheit_start: 0.72
+  - id: heizung
+    name: "Heizung"
+    aliase: []
+    schaetzung: 0.73
+    seltenheit_start: 0.73
+  - id: blinker
+    name: "Blinker"
+    aliase: []
+    schaetzung: 0.74
+    seltenheit_start: 0.74
+  - id: ruecklicht
+    name: "Rücklicht"
+    aliase: []
+    schaetzung: 0.75
+    seltenheit_start: 0.75
+  - id: bremslicht
+    name: "Bremslicht"
+    aliase: []
+    schaetzung: 0.76
+    seltenheit_start: 0.76
+  - id: nebelscheinwerfer
+    name: "Nebelscheinwerfer"
+    aliase: []
+    schaetzung: 0.76
+    seltenheit_start: 0.76
+  - id: antenne
+    name: "Antenne"
+    aliase: []
+    schaetzung: 0.77
+    seltenheit_start: 0.77
+  - id: dachgepaecktraeger
+    name: "Dachgepäckträger"
+    aliase: []
+    schaetzung: 0.78
+    seltenheit_start: 0.78
+  - id: anhaengerkupplung
+    name: "Anhängerkupplung"
+    aliase: []
+    schaetzung: 0.79
+    seltenheit_start: 0.79
+  - id: ersatzrad
+    name: "Ersatzrad"
+    aliase: ["Reserverad"]
+    schaetzung: 0.8
+    seltenheit_start: 0.8
+  - id: wagenheber
+    name: "Wagenheber"
+    aliase: []
+    schaetzung: 0.81
+    seltenheit_start: 0.81
+  - id: warndreieck
+    name: "Warndreieck"
+    aliase: []
+    schaetzung: 0.82
+    seltenheit_start: 0.82
+  - id: verbandskasten
+    name: "Verbandskasten"
+    aliase: []
+    schaetzung: 0.82
+    seltenheit_start: 0.82
+  - id: kopfstuetze
+    name: "Kopfstütze"
+    aliase: []
+    schaetzung: 0.83
+    seltenheit_start: 0.83
+  - id: sonnenblende
+    name: "Sonnenblende"
+    aliase: []
+    schaetzung: 0.84
+    seltenheit_start: 0.84
+  - id: zigarettenanzuender
+    name: "Zigarettenanzünder"
+    aliase: []
+    schaetzung: 0.85
+    seltenheit_start: 0.85
+  - id: innenspiegel
+    name: "Innenspiegel"
+    aliase: []
+    schaetzung: 0.86
+    seltenheit_start: 0.86
+  - id: tankdeckel
+    name: "Tankdeckel"
+    aliase: []
+    schaetzung: 0.86
+    seltenheit_start: 0.86
+  - id: schiebedach
+    name: "Schiebedach"
+    aliase: []
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+  - id: kurbelwelle
+    name: "Kurbelwelle"
+    aliase: []
+    schaetzung: 0.88
+    seltenheit_start: 0.88
+  - id: nockenwelle
+    name: "Nockenwelle"
+    aliase: []
+    schaetzung: 0.89
+    seltenheit_start: 0.89
+    jackpot: true
+  - id: kolben
+    name: "Kolben"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+  - id: zylinder
+    name: "Zylinder"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+  - id: turbolader
+    name: "Turbolader"
+    aliase: []
+    schaetzung: 0.91
+    seltenheit_start: 0.91
+  - id: differenzial
+    name: "Differenzial"
+    aliase: []
+    schaetzung: 0.92
+    seltenheit_start: 0.92
+  - id: einspritzduese
+    name: "Einspritzdüse"
+    aliase: []
+    schaetzung: 0.93
+    seltenheit_start: 0.93
+  - id: anlasser
+    name: "Anlasser"
+    aliase: []
+    schaetzung: 0.93
+    seltenheit_start: 0.93
+  - id: lambdasonde
+    name: "Lambdasonde"
+    aliase: []
+    schaetzung: 0.94
+    seltenheit_start: 0.94
+    jackpot: true
+  - id: partikelfilter
+    name: "Partikelfilter"
+    aliase: []
+    schaetzung: 0.95
+    seltenheit_start: 0.95

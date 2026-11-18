@@ -1,36 +1,59 @@
-# Tag 3 – generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene.
-# km kroz mrežu: Hamburg: Passau 687, Tübingen 622, Aachen 426 | Magdeburg: Passau 516, Tübingen 514, Aachen 456 | Rügen: Passau 803, Tübingen 803, Aachen 681
+# Tag 3 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Bonn – Sylt: 756 km über Paderborn, Kassel
+#   Bonn – Dresden: 707 km über Erfurt, Magdeburg
+#   Sylt – Dresden: 837 km über Kassel
+format: 2
 tag: 3
 netz: de
-von:
-  - hamburg
-  - magdeburg
-  - ruegen
-nach:
-  - passau
-  - tuebingen
-  - aachen
+stationen:
+  - bonn
+  - sylt
+  - dresden
+trassen:
+  bonn>sylt:
+    ueber: [paderborn, kassel]
+    km: 756
+    ids: [bonn, siegen, paderborn, kassel, goettingen, goslar, braunschweig, lueneburg, hamburg, kiel, flensburg, sylt]
+  sylt>bonn:
+    ueber: [kassel, paderborn]
+    km: 756
+    ids: [sylt, flensburg, kiel, hamburg, lueneburg, braunschweig, goslar, goettingen, kassel, paderborn, siegen, bonn]
+  bonn>dresden:
+    ueber: [erfurt, magdeburg]
+    km: 707
+    ids: [bonn, siegen, marburg, fulda, eisenach, erfurt, wernigerode, magdeburg, halle, leipzig, chemnitz, dresden]
+  dresden>bonn:
+    ueber: [magdeburg, erfurt]
+    km: 707
+    ids: [dresden, chemnitz, leipzig, halle, magdeburg, wernigerode, erfurt, eisenach, fulda, marburg, siegen, bonn]
+  sylt>dresden:
+    ueber: [kassel]
+    km: 837
+    ids: [sylt, flensburg, kiel, hamburg, lueneburg, braunschweig, goslar, goettingen, kassel, eisenach, erfurt, jena, zwickau, chemnitz, dresden]
+  dresden>sylt:
+    ueber: [kassel]
+    km: 837
+    ids: [dresden, chemnitz, zwickau, jena, erfurt, eisenach, kassel, goettingen, goslar, braunschweig, lueneburg, hamburg, kiel, flensburg, sylt]
 hinfahrt:
-  - offen_kinderzimmer
-  - hauptstaedte_suedamerika
-  - koerperteile
-  - nagetiere
-  - grimm_maerchen
-  - biersorten
-  - sportarten_schlaeger
-  - modemarken
+  - trendsport
+  - flagge_de
+  - greifvoegel
+  - inseln_de
+  - hausmittel
+  - offen_badezimmer
+  - salatsorten
+  - schiller_werke
 rueckfahrt:
-  - offen_rot
-  - brotsorten
-  - blasinstrumente
-  - elemente_alle
-  - laender_donau
-  - kuechengeraete
-  - zimmerpflanzen
-  - bundesliga_vereine
+  - offen_ausrede
+  - energiequellen
+  - kopfbedeckungen
+  - laender_afrika
+  - polartiere
+  - beeren
+  - opern
+  - sportereignisse
 routenfrage:
-  ersetzt_platz: 4
-  je_von:
-    hamburg: DE-HH-HAM-05
-    magdeburg: DE-ST-MAG-02
-    ruegen: DE-MV-RUE-04
+  ersetzt_platz: 7
+  rueck_ersetzt_platz: 2

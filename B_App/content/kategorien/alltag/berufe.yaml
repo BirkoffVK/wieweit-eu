@@ -2,6 +2,7 @@ id: berufe
 frage: "Nenne einen Beruf"
 grenzen: "Berufe und Tätigkeiten, mit denen man Geld verdient. Männliche oder weibliche Form."
 bereich: alltag
+schwierigkeit: leicht         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
 basis: berufe
 typ: geschlossen
 routen: [de, at, ch]
@@ -304,6 +305,12 @@ antworten:
     aliase: []
     schaetzung: 0.9
     seltenheit_start: 0.9
+  - id: bestatter
+    name: "Bestatter"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+    jackpot: true
   - id: foerster
     name: "Förster"
     aliase: []
@@ -334,9 +341,3 @@ antworten:
     aliase: []
     schaetzung: 0.95
     seltenheit_start: 0.95
-  - id: bestatter
-    name: "Bestatter"
-    aliase: []
-    schaetzung: 0.9
-    seltenheit_start: 0.9
-    jackpot: true

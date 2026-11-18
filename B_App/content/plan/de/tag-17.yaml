@@ -1,0 +1,59 @@
+# Tag 17 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Aachen – Berchtesgaden: 718 km über Ingolstadt
+#   Aachen – Lutherstadt Wittenberg: 732 km über Hamburg
+#   Berchtesgaden – Lutherstadt Wittenberg: 827 km über Cottbus, Berlin
+format: 2
+tag: 17
+netz: de
+stationen:
+  - aachen
+  - berchtesgaden
+  - wittenberg
+trassen:
+  aachen>berchtesgaden:
+    ueber: [ingolstadt]
+    km: 718
+    ids: [aachen, koeln, bonn, koblenz, wiesbaden, frankfurt, wuerzburg, bamberg, nuernberg, ingolstadt, muenchen, berchtesgaden]
+  berchtesgaden>aachen:
+    ueber: [ingolstadt]
+    km: 718
+    ids: [berchtesgaden, muenchen, ingolstadt, nuernberg, bamberg, wuerzburg, frankfurt, wiesbaden, koblenz, bonn, koeln, aachen]
+  aachen>wittenberg:
+    ueber: [hamburg]
+    km: 732
+    ids: [aachen, duesseldorf, essen, dortmund, muenster, osnabrueck, bremen, hamburg, lueneburg, braunschweig, magdeburg, wittenberg]
+  wittenberg>aachen:
+    ueber: [hamburg]
+    km: 732
+    ids: [wittenberg, magdeburg, braunschweig, lueneburg, hamburg, bremen, osnabrueck, muenster, dortmund, essen, duesseldorf, aachen]
+  berchtesgaden>wittenberg:
+    ueber: [cottbus, berlin]
+    km: 827
+    ids: [berchtesgaden, muenchen, ingolstadt, nuernberg, bayreuth, zwickau, chemnitz, dresden, cottbus, berlin, potsdam, wittenberg]
+  wittenberg>berchtesgaden:
+    ueber: [berlin, cottbus]
+    km: 827
+    ids: [wittenberg, potsdam, berlin, cottbus, dresden, chemnitz, zwickau, bayreuth, nuernberg, ingolstadt, muenchen, berchtesgaden]
+hinfahrt:
+  - flugtiere
+  - sportarten_winter
+  - vornamen_m
+  - offen_supermarkt
+  - staedte_ost
+  - masseinheiten
+  - streichinstrumente
+  - kartoffelsorten
+rueckfahrt:
+  - fussballer_welt
+  - tv_shows
+  - uhrenmarken
+  - pilze
+  - gewuerze
+  - offen_urlaub_vergessen
+  - organe
+  - seen_dach
+routenfrage:
+  ersetzt_platz: 1
+  rueck_ersetzt_platz: 7

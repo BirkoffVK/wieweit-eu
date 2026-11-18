@@ -1,0 +1,59 @@
+# Tag 13 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Görlitz – Tübingen: 791 km über Marburg
+#   Görlitz – Bremen: 724 km über Potsdam, Rostock
+#   Tübingen – Bremen: 778 km über Fulda, Halle (Saale)
+format: 2
+tag: 13
+netz: de
+stationen:
+  - goerlitz
+  - tuebingen
+  - bremen
+trassen:
+  goerlitz>tuebingen:
+    ueber: [marburg]
+    km: 791
+    ids: [goerlitz, dresden, chemnitz, zwickau, jena, erfurt, eisenach, fulda, marburg, frankfurt, wiesbaden, mainz, mannheim, heidelberg, heilbronn, stuttgart, tuebingen]
+  tuebingen>goerlitz:
+    ueber: [marburg]
+    km: 791
+    ids: [tuebingen, stuttgart, heilbronn, heidelberg, mannheim, mainz, wiesbaden, frankfurt, marburg, fulda, eisenach, erfurt, jena, zwickau, chemnitz, dresden, goerlitz]
+  goerlitz>bremen:
+    ueber: [potsdam, rostock]
+    km: 724
+    ids: [goerlitz, cottbus, berlin, potsdam, neuruppin, neubrandenburg, rostock, schwerin, luebeck, hamburg, bremen]
+  bremen>goerlitz:
+    ueber: [rostock, potsdam]
+    km: 724
+    ids: [bremen, hamburg, luebeck, schwerin, rostock, neubrandenburg, neuruppin, potsdam, berlin, cottbus, goerlitz]
+  tuebingen>bremen:
+    ueber: [fulda, halle]
+    km: 778
+    ids: [tuebingen, stuttgart, heilbronn, wuerzburg, fulda, eisenach, erfurt, jena, halle, magdeburg, braunschweig, hannover, bremen]
+  bremen>tuebingen:
+    ueber: [halle, fulda]
+    km: 778
+    ids: [bremen, hannover, braunschweig, magdeburg, halle, jena, erfurt, eisenach, fulda, wuerzburg, heilbronn, stuttgart, tuebingen]
+hinfahrt:
+  - superhelden
+  - edelsteine
+  - baumarkt_moebelhaus
+  - sprung_sportarten
+  - offen_hochzeit
+  - millionenstaedte
+  - salatsorten
+  - zootiere
+rueckfahrt:
+  - zeitungen
+  - weltall
+  - big_five
+  - wm_kader_2014
+  - putzzeug
+  - staedte_bw
+  - nudelgerichte
+  - offen_winter
+routenfrage:
+  ersetzt_platz: 7
+  rueck_ersetzt_platz: 6

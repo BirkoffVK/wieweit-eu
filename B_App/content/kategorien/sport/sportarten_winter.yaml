@@ -2,6 +2,7 @@ id: sportarten_winter
 frage: "Nenne eine Wintersportart"
 grenzen: "Sportarten, die auf Schnee oder Eis ausgeübt werden."
 bereich: sport
+schwierigkeit: leicht         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
 basis: sportarten
 typ: geschlossen
 routen: [de, at, ch]
@@ -16,132 +17,237 @@ antworten:
   - id: snowboarden
     name: "Snowboarden"
     aliase: ["Snowboard"]
-    schaetzung: 0.18
-    seltenheit_start: 0.18
+    schaetzung: 0.14
+    seltenheit_start: 0.14
   - id: eishockey
     name: "Eishockey"
     aliase: []
-    schaetzung: 0.24
-    seltenheit_start: 0.24
+    schaetzung: 0.19
+    seltenheit_start: 0.19
   - id: eiskunstlauf
     name: "Eiskunstlauf"
     aliase: []
-    schaetzung: 0.3
-    seltenheit_start: 0.3
+    schaetzung: 0.22
+    seltenheit_start: 0.22
   - id: schlittschuhlaufen
     name: "Schlittschuhlaufen"
     aliase: ["Eislaufen"]
-    schaetzung: 0.34
-    seltenheit_start: 0.34
+    schaetzung: 0.26
+    seltenheit_start: 0.26
   - id: skispringen
     name: "Skispringen"
     aliase: []
-    schaetzung: 0.38
-    seltenheit_start: 0.38
+    schaetzung: 0.28
+    seltenheit_start: 0.28
   - id: langlauf
     name: "Langlauf"
     aliase: ["Skilanglauf"]
-    schaetzung: 0.42
-    seltenheit_start: 0.42
+    schaetzung: 0.31
+    seltenheit_start: 0.31
   - id: biathlon
     name: "Biathlon"
     aliase: []
-    schaetzung: 0.46
-    seltenheit_start: 0.46
+    schaetzung: 0.34
+    seltenheit_start: 0.34
   - id: rodeln
     name: "Rodeln"
     aliase: []
-    schaetzung: 0.49
-    seltenheit_start: 0.49
+    schaetzung: 0.36
+    seltenheit_start: 0.36
   - id: bob
     name: "Bob"
     aliase: ["Bobfahren"]
-    schaetzung: 0.53
-    seltenheit_start: 0.53
+    schaetzung: 0.38
+    seltenheit_start: 0.38
   - id: curling
     name: "Curling"
     aliase: []
-    schaetzung: 0.56
-    seltenheit_start: 0.56
+    schaetzung: 0.41
+    seltenheit_start: 0.41
     jackpot: true
   - id: eisschnelllauf
     name: "Eisschnelllauf"
     aliase: []
-    schaetzung: 0.59
-    seltenheit_start: 0.59
+    schaetzung: 0.43
+    seltenheit_start: 0.43
   - id: skeleton
     name: "Skeleton"
     aliase: []
-    schaetzung: 0.62
-    seltenheit_start: 0.62
+    schaetzung: 0.45
+    seltenheit_start: 0.45
     jackpot: true
   - id: nordische-kombination
     name: "Nordische Kombination"
     aliase: []
-    schaetzung: 0.64
-    seltenheit_start: 0.64
+    schaetzung: 0.47
+    seltenheit_start: 0.47
   - id: rennrodeln
     name: "Rennrodeln"
     aliase: []
-    schaetzung: 0.67
-    seltenheit_start: 0.67
+    schaetzung: 0.49
+    seltenheit_start: 0.49
   - id: freestyle-skiing
     name: "Freestyle-Skiing"
     aliase: []
-    schaetzung: 0.7
-    seltenheit_start: 0.7
+    schaetzung: 0.5
+    seltenheit_start: 0.5
   - id: skicross
     name: "Skicross"
     aliase: []
-    schaetzung: 0.72
-    seltenheit_start: 0.72
+    schaetzung: 0.52
+    seltenheit_start: 0.52
   - id: skitouren
     name: "Skitouren"
     aliase: ["Skibergsteigen"]
-    schaetzung: 0.75
-    seltenheit_start: 0.75
+    schaetzung: 0.54
+    seltenheit_start: 0.54
   - id: shorttrack
     name: "Shorttrack"
     aliase: []
-    schaetzung: 0.77
-    seltenheit_start: 0.77
+    schaetzung: 0.56
+    seltenheit_start: 0.56
   - id: eisstockschiessen
     name: "Eisstockschießen"
     aliase: []
-    schaetzung: 0.8
-    seltenheit_start: 0.8
+    schaetzung: 0.57
+    seltenheit_start: 0.57
   - id: snowkiten
     name: "Snowkiten"
     aliase: []
-    schaetzung: 0.82
-    seltenheit_start: 0.82
+    schaetzung: 0.59
+    seltenheit_start: 0.59
   - id: schneeschuhwandern
     name: "Schneeschuhwandern"
     aliase: []
-    schaetzung: 0.84
-    seltenheit_start: 0.84
+    schaetzung: 0.61
+    seltenheit_start: 0.61
   - id: telemark
     name: "Telemark"
     aliase: []
-    schaetzung: 0.86
-    seltenheit_start: 0.86
+    schaetzung: 0.62
+    seltenheit_start: 0.62
   - id: eisklettern
     name: "Eisklettern"
     aliase: []
-    schaetzung: 0.89
-    seltenheit_start: 0.89
+    schaetzung: 0.64
+    seltenheit_start: 0.64
   - id: hundeschlittenrennen
     name: "Hundeschlittenrennen"
     aliase: []
-    schaetzung: 0.91
-    seltenheit_start: 0.91
+    schaetzung: 0.65
+    seltenheit_start: 0.65
   - id: skijoering
     name: "Skijöring"
     aliase: []
-    schaetzung: 0.93
-    seltenheit_start: 0.93
+    schaetzung: 0.67
+    seltenheit_start: 0.67
   - id: bandy
     name: "Bandy"
+    aliase: []
+    schaetzung: 0.68
+    seltenheit_start: 0.68
+  - id: abfahrtslauf
+    name: "Abfahrtslauf"
+    aliase: ["Abfahrt"]
+    schaetzung: 0.7
+    seltenheit_start: 0.7
+  - id: slalom
+    name: "Slalom"
+    aliase: []
+    schaetzung: 0.71
+    seltenheit_start: 0.71
+  - id: riesenslalom
+    name: "Riesenslalom"
+    aliase: []
+    schaetzung: 0.72
+    seltenheit_start: 0.72
+  - id: super-g
+    name: "Super-G"
+    aliase: []
+    schaetzung: 0.74
+    seltenheit_start: 0.74
+  - id: eistanz
+    name: "Eistanz"
+    aliase: []
+    schaetzung: 0.75
+    seltenheit_start: 0.75
+  - id: paarlauf
+    name: "Paarlauf"
+    aliase: []
+    schaetzung: 0.76
+    seltenheit_start: 0.76
+  - id: snowboardcross
+    name: "Snowboardcross"
+    aliase: []
+    schaetzung: 0.78
+    seltenheit_start: 0.78
+  - id: halfpipe
+    name: "Halfpipe"
+    aliase: []
+    schaetzung: 0.79
+    seltenheit_start: 0.79
+  - id: buckelpiste
+    name: "Buckelpiste"
+    aliase: []
+    schaetzung: 0.8
+    seltenheit_start: 0.8
+  - id: big-air
+    name: "Big Air"
+    aliase: []
+    schaetzung: 0.82
+    seltenheit_start: 0.82
+  - id: slopestyle
+    name: "Slopestyle"
+    aliase: []
+    schaetzung: 0.83
+    seltenheit_start: 0.83
+  - id: eisfischen
+    name: "Eisfischen"
+    aliase: []
+    schaetzung: 0.84
+    seltenheit_start: 0.84
+  - id: eisspeedway
+    name: "Eisspeedway"
+    aliase: []
+    schaetzung: 0.85
+    seltenheit_start: 0.85
+  - id: airboarding
+    name: "Airboarding"
+    aliase: []
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+  - id: snowtubing
+    name: "Snowtubing"
+    aliase: []
+    schaetzung: 0.88
+    seltenheit_start: 0.88
+  - id: skibob
+    name: "Skibob"
+    aliase: []
+    schaetzung: 0.89
+    seltenheit_start: 0.89
+  - id: naturbahnrodeln
+    name: "Naturbahnrodeln"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+  - id: hornschlittenrennen
+    name: "Hornschlittenrennen"
+    aliase: []
+    schaetzung: 0.92
+    seltenheit_start: 0.92
+  - id: eissegeln
+    name: "Eissegeln"
+    aliase: []
+    schaetzung: 0.93
+    seltenheit_start: 0.93
+  - id: ringette
+    name: "Ringette"
+    aliase: []
+    schaetzung: 0.94
+    seltenheit_start: 0.94
+  - id: schneeballschlacht
+    name: "Schneeballschlacht"
     aliase: []
     schaetzung: 0.95
     seltenheit_start: 0.95

@@ -2,6 +2,7 @@ id: offen_handtasche
 frage: "Nenne etwas, das man in einer Handtasche findet"
 grenzen: "Dinge, die typischerweise in einer Handtasche mitgetragen werden."
 bereich: offen
+schwierigkeit: leicht         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
 basis: unterwegs
 typ: offen
 routen: [de, at, ch]
@@ -15,223 +16,513 @@ antworten:
     seltenheit_start: 0.05
   - id: schluessel
     name: "Schlüssel"
-    aliase: []
-    schaetzung: 0.14
-    seltenheit_start: 0.14
+    aliase: ["Autoschlüssel", "Haustürschlüssel"]
+    schaetzung: 0.11
+    seltenheit_start: 0.11
   - id: handy
     name: "Handy"
     aliase: ["Smartphone"]
-    schaetzung: 0.19
-    seltenheit_start: 0.19
+    schaetzung: 0.14
+    seltenheit_start: 0.14
   - id: lippenstift
     name: "Lippenstift"
     aliase: []
-    schaetzung: 0.23
-    seltenheit_start: 0.23
+    schaetzung: 0.16
+    seltenheit_start: 0.16
   - id: taschentuecher
     name: "Taschentücher"
     aliase: []
-    schaetzung: 0.27
-    seltenheit_start: 0.27
+    schaetzung: 0.18
+    seltenheit_start: 0.18
   - id: kaugummi
     name: "Kaugummi"
     aliase: []
-    schaetzung: 0.3
-    seltenheit_start: 0.3
+    schaetzung: 0.2
+    seltenheit_start: 0.2
   - id: spiegel
     name: "Spiegel"
     aliase: ["Taschenspiegel"]
-    schaetzung: 0.33
-    seltenheit_start: 0.33
+    schaetzung: 0.21
+    seltenheit_start: 0.21
   - id: kamm
     name: "Kamm"
     aliase: ["Haarbürste"]
-    schaetzung: 0.35
-    seltenheit_start: 0.35
+    schaetzung: 0.23
+    seltenheit_start: 0.23
   - id: sonnenbrille
     name: "Sonnenbrille"
     aliase: []
-    schaetzung: 0.38
-    seltenheit_start: 0.38
+    schaetzung: 0.25
+    seltenheit_start: 0.25
   - id: kopfhoerer
     name: "Kopfhörer"
     aliase: []
-    schaetzung: 0.4
-    seltenheit_start: 0.4
+    schaetzung: 0.26
+    seltenheit_start: 0.26
   - id: haargummi
     name: "Haargummi"
     aliase: []
-    schaetzung: 0.43
-    seltenheit_start: 0.43
+    schaetzung: 0.27
+    seltenheit_start: 0.27
     jackpot: true
   - id: lipgloss
     name: "Lipgloss"
     aliase: []
-    schaetzung: 0.45
-    seltenheit_start: 0.45
+    schaetzung: 0.29
+    seltenheit_start: 0.29
   - id: labello
     name: "Labello"
     aliase: ["Lippenpflege"]
-    schaetzung: 0.47
-    seltenheit_start: 0.47
+    schaetzung: 0.3
+    seltenheit_start: 0.3
   - id: parfuem
     name: "Parfüm"
     aliase: []
-    schaetzung: 0.49
-    seltenheit_start: 0.49
+    schaetzung: 0.31
+    seltenheit_start: 0.31
   - id: kugelschreiber
     name: "Kugelschreiber"
     aliase: ["Kuli"]
-    schaetzung: 0.51
-    seltenheit_start: 0.51
+    schaetzung: 0.32
+    seltenheit_start: 0.32
   - id: notizbuch
     name: "Notizbuch"
     aliase: []
-    schaetzung: 0.53
-    seltenheit_start: 0.53
+    schaetzung: 0.33
+    seltenheit_start: 0.33
   - id: kalender
     name: "Kalender"
     aliase: []
-    schaetzung: 0.55
-    seltenheit_start: 0.55
+    schaetzung: 0.35
+    seltenheit_start: 0.35
   - id: brille
     name: "Brille"
     aliase: []
-    schaetzung: 0.57
-    seltenheit_start: 0.57
+    schaetzung: 0.36
+    seltenheit_start: 0.36
   - id: make-up
     name: "Make-up"
     aliase: ["Schminke"]
-    schaetzung: 0.58
-    seltenheit_start: 0.58
+    schaetzung: 0.37
+    seltenheit_start: 0.37
   - id: handcreme
     name: "Handcreme"
     aliase: []
-    schaetzung: 0.6
-    seltenheit_start: 0.6
+    schaetzung: 0.38
+    seltenheit_start: 0.38
   - id: wasserflasche
     name: "Wasserflasche"
     aliase: []
-    schaetzung: 0.62
-    seltenheit_start: 0.62
+    schaetzung: 0.39
+    seltenheit_start: 0.39
   - id: snack
     name: "Snack"
     aliase: []
-    schaetzung: 0.64
-    seltenheit_start: 0.64
+    schaetzung: 0.4
+    seltenheit_start: 0.4
   - id: desinfektionsmittel
     name: "Desinfektionsmittel"
     aliase: []
-    schaetzung: 0.65
-    seltenheit_start: 0.65
+    schaetzung: 0.41
+    seltenheit_start: 0.41
   - id: powerbank
     name: "Powerbank"
     aliase: []
-    schaetzung: 0.67
-    seltenheit_start: 0.67
+    schaetzung: 0.42
+    seltenheit_start: 0.42
   - id: ladekabel
     name: "Ladekabel"
     aliase: []
-    schaetzung: 0.68
-    seltenheit_start: 0.68
+    schaetzung: 0.43
+    seltenheit_start: 0.43
   - id: tampons
     name: "Tampons"
     aliase: []
-    schaetzung: 0.7
-    seltenheit_start: 0.7
+    schaetzung: 0.44
+    seltenheit_start: 0.44
   - id: pflaster
     name: "Pflaster"
     aliase: []
-    schaetzung: 0.72
-    seltenheit_start: 0.72
+    schaetzung: 0.45
+    seltenheit_start: 0.45
   - id: kopfschmerztabletten
     name: "Kopfschmerztabletten"
     aliase: ["Tabletten"]
-    schaetzung: 0.73
-    seltenheit_start: 0.73
+    schaetzung: 0.46
+    seltenheit_start: 0.46
   - id: bonbons
     name: "Bonbons"
     aliase: []
-    schaetzung: 0.75
-    seltenheit_start: 0.75
+    schaetzung: 0.46
+    seltenheit_start: 0.46
   - id: ausweis
     name: "Ausweis"
     aliase: []
-    schaetzung: 0.76
-    seltenheit_start: 0.76
+    schaetzung: 0.47
+    seltenheit_start: 0.47
   - id: fuehrerschein
     name: "Führerschein"
     aliase: []
-    schaetzung: 0.78
-    seltenheit_start: 0.78
+    schaetzung: 0.48
+    seltenheit_start: 0.48
   - id: kreditkarte
     name: "Kreditkarte"
     aliase: []
-    schaetzung: 0.79
-    seltenheit_start: 0.79
+    schaetzung: 0.49
+    seltenheit_start: 0.49
   - id: kassenzettel
     name: "Kassenzettel"
     aliase: ["Quittungen"]
-    schaetzung: 0.8
-    seltenheit_start: 0.8
+    schaetzung: 0.5
+    seltenheit_start: 0.5
   - id: regenschirm
     name: "Regenschirm"
     aliase: []
-    schaetzung: 0.82
-    seltenheit_start: 0.82
+    schaetzung: 0.51
+    seltenheit_start: 0.51
   - id: maske
     name: "Maske"
     aliase: []
-    schaetzung: 0.83
-    seltenheit_start: 0.83
+    schaetzung: 0.52
+    seltenheit_start: 0.52
   - id: einkaufszettel
     name: "Einkaufszettel"
     aliase: []
-    schaetzung: 0.85
-    seltenheit_start: 0.85
+    schaetzung: 0.52
+    seltenheit_start: 0.52
   - id: feuerzeug
     name: "Feuerzeug"
     aliase: []
-    schaetzung: 0.86
-    seltenheit_start: 0.86
+    schaetzung: 0.53
+    seltenheit_start: 0.53
   - id: zigaretten
     name: "Zigaretten"
     aliase: []
-    schaetzung: 0.87
-    seltenheit_start: 0.87
+    schaetzung: 0.54
+    seltenheit_start: 0.54
   - id: puder
     name: "Puder"
     aliase: []
-    schaetzung: 0.89
-    seltenheit_start: 0.89
+    schaetzung: 0.55
+    seltenheit_start: 0.55
   - id: nagelfeile
     name: "Nagelfeile"
     aliase: []
-    schaetzung: 0.9
-    seltenheit_start: 0.9
+    schaetzung: 0.56
+    seltenheit_start: 0.56
   - id: haarspange
     name: "Haarspange"
     aliase: []
-    schaetzung: 0.91
-    seltenheit_start: 0.91
+    schaetzung: 0.56
+    seltenheit_start: 0.56
   - id: kondome
     name: "Kondome"
     aliase: []
-    schaetzung: 0.92
-    seltenheit_start: 0.92
+    schaetzung: 0.57
+    seltenheit_start: 0.57
   - id: buecher
     name: "Bücher"
     aliase: ["Buch"]
-    schaetzung: 0.94
-    seltenheit_start: 0.94
+    schaetzung: 0.58
+    seltenheit_start: 0.58
   - id: muell
     name: "Müll"
     aliase: ["Krümel"]
-    schaetzung: 0.95
-    seltenheit_start: 0.95
+    schaetzung: 0.59
+    seltenheit_start: 0.59
   - id: pfefferspray
     name: "Pfefferspray"
     aliase: []
+    schaetzung: 0.59
+    seltenheit_start: 0.59
+    jackpot: true
+  - id: wimperntusche
+    name: "Wimperntusche"
+    aliase: ["Mascara"]
+    schaetzung: 0.6
+    seltenheit_start: 0.6
+  - id: kajal
+    name: "Kajal"
+    aliase: []
+    schaetzung: 0.61
+    seltenheit_start: 0.61
+  - id: rouge
+    name: "Rouge"
+    aliase: []
+    schaetzung: 0.62
+    seltenheit_start: 0.62
+  - id: concealer
+    name: "Concealer"
+    aliase: ["Abdeckstift"]
+    schaetzung: 0.62
+    seltenheit_start: 0.62
+  - id: nagellack
+    name: "Nagellack"
+    aliase: []
+    schaetzung: 0.63
+    seltenheit_start: 0.63
+  - id: deo
+    name: "Deo"
+    aliase: []
+    schaetzung: 0.64
+    seltenheit_start: 0.64
+  - id: haarspray
+    name: "Haarspray"
+    aliase: []
+    schaetzung: 0.64
+    seltenheit_start: 0.64
+  - id: feuchttuecher
+    name: "Feuchttücher"
+    aliase: []
+    schaetzung: 0.65
+    seltenheit_start: 0.65
+  - id: slipeinlagen
+    name: "Slipeinlagen"
+    aliase: ["Binden"]
+    schaetzung: 0.66
+    seltenheit_start: 0.66
+  - id: medikamente
+    name: "Medikamente"
+    aliase: []
+    schaetzung: 0.66
+    seltenheit_start: 0.66
+  - id: traubenzucker
+    name: "Traubenzucker"
+    aliase: []
+    schaetzung: 0.67
+    seltenheit_start: 0.67
+  - id: kekse
+    name: "Kekse"
+    aliase: []
+    schaetzung: 0.68
+    seltenheit_start: 0.68
+  - id: muesliriegel
+    name: "Müsliriegel"
+    aliase: []
+    schaetzung: 0.68
+    seltenheit_start: 0.68
+  - id: apfel
+    name: "Apfel"
+    aliase: []
+    schaetzung: 0.69
+    seltenheit_start: 0.69
+  - id: schokolade
+    name: "Schokolade"
+    aliase: []
+    schaetzung: 0.7
+    seltenheit_start: 0.7
+  - id: gummibaerchen
+    name: "Gummibärchen"
+    aliase: []
+    schaetzung: 0.7
+    seltenheit_start: 0.7
+  - id: pfefferminz
+    name: "Pfefferminz"
+    aliase: []
+    schaetzung: 0.71
+    seltenheit_start: 0.71
+  - id: thermobecher
+    name: "Thermobecher"
+    aliase: ["Kaffeebecher"]
+    schaetzung: 0.72
+    seltenheit_start: 0.72
+  - id: brotdose
+    name: "Brotdose"
+    aliase: []
+    schaetzung: 0.72
+    seltenheit_start: 0.72
+  - id: stoffbeutel
+    name: "Stoffbeutel"
+    aliase: ["Jutebeutel", "Einkaufstasche"]
+    schaetzung: 0.73
+    seltenheit_start: 0.73
+  - id: plastiktuete
+    name: "Plastiktüte"
+    aliase: []
+    schaetzung: 0.74
+    seltenheit_start: 0.74
+  - id: strumpfhose
+    name: "Strumpfhose"
+    aliase: []
+    schaetzung: 0.74
+    seltenheit_start: 0.74
+  - id: schal
+    name: "Schal"
+    aliase: []
+    schaetzung: 0.75
+    seltenheit_start: 0.75
+  - id: handschuhe
+    name: "Handschuhe"
+    aliase: []
+    schaetzung: 0.76
+    seltenheit_start: 0.76
+  - id: muetze
+    name: "Mütze"
+    aliase: []
+    schaetzung: 0.76
+    seltenheit_start: 0.76
+  - id: sonnencreme
+    name: "Sonnencreme"
+    aliase: []
+    schaetzung: 0.77
+    seltenheit_start: 0.77
+  - id: faecher
+    name: "Fächer"
+    aliase: []
+    schaetzung: 0.77
+    seltenheit_start: 0.77
+  - id: usb-stick
+    name: "USB-Stick"
+    aliase: []
+    schaetzung: 0.78
+    seltenheit_start: 0.78
+  - id: tablet
+    name: "Tablet"
+    aliase: ["Laptop"]
+    schaetzung: 0.79
+    seltenheit_start: 0.79
+  - id: e-reader
+    name: "E-Reader"
+    aliase: ["Kindle"]
+    schaetzung: 0.79
+    seltenheit_start: 0.79
+  - id: zeitschrift
+    name: "Zeitschrift"
+    aliase: []
+    schaetzung: 0.8
+    seltenheit_start: 0.8
+  - id: visitenkarten
+    name: "Visitenkarten"
+    aliase: []
+    schaetzung: 0.8
+    seltenheit_start: 0.8
+  - id: fotos
+    name: "Fotos"
+    aliase: []
+    schaetzung: 0.81
+    seltenheit_start: 0.81
+  - id: fahrkarte
+    name: "Fahrkarte"
+    aliase: ["Ticket"]
+    schaetzung: 0.82
+    seltenheit_start: 0.82
+  - id: monatskarte
+    name: "Monatskarte"
+    aliase: ["Bahncard"]
+    schaetzung: 0.82
+    seltenheit_start: 0.82
+  - id: krankenkassenkarte
+    name: "Krankenkassenkarte"
+    aliase: ["Gesundheitskarte"]
+    schaetzung: 0.83
+    seltenheit_start: 0.83
+  - id: kundenkarten
+    name: "Kundenkarten"
+    aliase: ["Payback"]
+    schaetzung: 0.83
+    seltenheit_start: 0.83
+  - id: gutscheine
+    name: "Gutscheine"
+    aliase: []
+    schaetzung: 0.84
+    seltenheit_start: 0.84
+  - id: briefmarken
+    name: "Briefmarken"
+    aliase: []
+    schaetzung: 0.85
+    seltenheit_start: 0.85
+  - id: briefe
+    name: "Briefe"
+    aliase: []
+    schaetzung: 0.85
+    seltenheit_start: 0.85
+  - id: rechnungen
+    name: "Rechnungen"
+    aliase: []
+    schaetzung: 0.86
+    seltenheit_start: 0.86
+  - id: schmuck
+    name: "Schmuck"
+    aliase: []
+    schaetzung: 0.86
+    seltenheit_start: 0.86
+  - id: uhr
+    name: "Uhr"
+    aliase: []
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+  - id: ohrringe
+    name: "Ohrringe"
+    aliase: []
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+  - id: ring
+    name: "Ring"
+    aliase: []
+    schaetzung: 0.88
+    seltenheit_start: 0.88
+  - id: sicherheitsnadel
+    name: "Sicherheitsnadel"
+    aliase: []
+    schaetzung: 0.88
+    seltenheit_start: 0.88
+  - id: taschenmesser
+    name: "Taschenmesser"
+    aliase: []
+    schaetzung: 0.89
+    seltenheit_start: 0.89
+  - id: schluesselanhaenger
+    name: "Schlüsselanhänger"
+    aliase: []
     schaetzung: 0.9
     seltenheit_start: 0.9
-    jackpot: true
+  - id: einkaufswagenchip
+    name: "Einkaufswagenchip"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+  - id: kleingeld
+    name: "Kleingeld"
+    aliase: ["Münzen"]
+    schaetzung: 0.91
+    seltenheit_start: 0.91
+  - id: bargeld
+    name: "Bargeld"
+    aliase: ["Geldscheine"]
+    schaetzung: 0.91
+    seltenheit_start: 0.91
+  - id: taschenlampe
+    name: "Taschenlampe"
+    aliase: []
+    schaetzung: 0.92
+    seltenheit_start: 0.92
+  - id: streichhoelzer
+    name: "Streichhölzer"
+    aliase: []
+    schaetzung: 0.92
+    seltenheit_start: 0.92
+  - id: schnuller
+    name: "Schnuller"
+    aliase: []
+    schaetzung: 0.93
+    seltenheit_start: 0.93
+  - id: windel
+    name: "Windel"
+    aliase: []
+    schaetzung: 0.93
+    seltenheit_start: 0.93
+  - id: hundeleckerli
+    name: "Hundeleckerli"
+    aliase: []
+    schaetzung: 0.94
+    seltenheit_start: 0.94
+  - id: kotbeutel
+    name: "Kotbeutel"
+    aliase: []
+    schaetzung: 0.94
+    seltenheit_start: 0.94
+  - id: sand
+    name: "Sand"
+    aliase: []
+    schaetzung: 0.95
+    seltenheit_start: 0.95

@@ -1,0 +1,104 @@
+id: feiertage_de
+frage: "Nenne einen gesetzlichen Feiertag in Deutschland"
+grenzen: "Bundesweite und regionale gesetzliche Feiertage in Deutschland."
+bereich: alltag
+schwierigkeit: mittel         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
+basis: feste
+typ: geschlossen
+komplett: true             # popis je potpun (zatvoren skup) – pruefen ne traži 30+
+routen: [de, at, ch]
+quelle: "llm"
+stand: "2026-11-17"
+antworten:
+  - id: weihnachten
+    name: "Weihnachten"
+    aliase: ["Erster Weihnachtstag", "1. Weihnachtstag"]
+    schaetzung: 0.05
+    seltenheit_start: 0.05
+  - id: neujahr
+    name: "Neujahr"
+    aliase: []
+    schaetzung: 0.21
+    seltenheit_start: 0.21
+  - id: ostermontag
+    name: "Ostermontag"
+    aliase: []
+    schaetzung: 0.29
+    seltenheit_start: 0.29
+  - id: karfreitag
+    name: "Karfreitag"
+    aliase: []
+    schaetzung: 0.36
+    seltenheit_start: 0.36
+  - id: tag-der-deutschen-einheit
+    name: "Tag der Deutschen Einheit"
+    aliase: ["3. Oktober"]
+    schaetzung: 0.42
+    seltenheit_start: 0.42
+  - id: tag-der-arbeit
+    name: "Tag der Arbeit"
+    aliase: ["1. Mai", "Maifeiertag"]
+    schaetzung: 0.47
+    seltenheit_start: 0.47
+  - id: christi-himmelfahrt
+    name: "Christi Himmelfahrt"
+    aliase: ["Himmelfahrt", "Vatertag"]
+    schaetzung: 0.52
+    seltenheit_start: 0.52
+  - id: pfingstmontag
+    name: "Pfingstmontag"
+    aliase: []
+    schaetzung: 0.56
+    seltenheit_start: 0.56
+  - id: zweiter-weihnachtstag
+    name: "Zweiter Weihnachtstag"
+    aliase: ["2. Weihnachtstag", "Stephanstag"]
+    schaetzung: 0.6
+    seltenheit_start: 0.6
+  - id: fronleichnam
+    name: "Fronleichnam"
+    aliase: []
+    schaetzung: 0.64
+    seltenheit_start: 0.64
+  - id: allerheiligen
+    name: "Allerheiligen"
+    aliase: []
+    schaetzung: 0.68
+    seltenheit_start: 0.68
+  - id: heilige-drei-koenige
+    name: "Heilige Drei Könige"
+    aliase: ["Dreikönigstag"]
+    schaetzung: 0.72
+    seltenheit_start: 0.72
+  - id: reformationstag
+    name: "Reformationstag"
+    aliase: []
+    schaetzung: 0.76
+    seltenheit_start: 0.76
+  - id: mariae-himmelfahrt
+    name: "Mariä Himmelfahrt"
+    aliase: []
+    schaetzung: 0.79
+    seltenheit_start: 0.79
+  - id: buss-und-bettag
+    name: "Buß- und Bettag"
+    aliase: []
+    schaetzung: 0.82
+    seltenheit_start: 0.82
+  - id: internationaler-frauentag
+    name: "Internationaler Frauentag"
+    aliase: ["Frauentag"]
+    schaetzung: 0.86
+    seltenheit_start: 0.86
+  - id: weltkindertag
+    name: "Weltkindertag"
+    aliase: []
+    schaetzung: 0.89
+    seltenheit_start: 0.89
+    jackpot: true
+  - id: augsburger-hohes-friedensfest
+    name: "Augsburger Hohes Friedensfest"
+    aliase: ["Friedensfest"]
+    schaetzung: 0.92
+    seltenheit_start: 0.92
+    jackpot: true

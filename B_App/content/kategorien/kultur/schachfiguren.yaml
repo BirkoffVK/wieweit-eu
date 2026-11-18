@@ -1,0 +1,43 @@
+id: schachfiguren
+frage: "Nenne eine Schachfigur"
+grenzen: "Die sechs Figuren im Schach."
+bereich: kultur
+schwierigkeit: leicht         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
+basis: spiele
+typ: geschlossen
+kurzliste: true            # kratki zatvoreni popis: barem jedan dnevno (smiješni krivi odgovori)
+routen: [de, at, ch]
+quelle: "llm"
+stand: "2026-11-17"
+antworten:
+  - id: koenig
+    name: "König"
+    aliase: []
+    schaetzung: 0.05
+    seltenheit_start: 0.05
+  - id: dame
+    name: "Dame"
+    aliase: ["Königin"]
+    schaetzung: 0.39
+    seltenheit_start: 0.39
+  - id: turm
+    name: "Turm"
+    aliase: []
+    schaetzung: 0.57
+    seltenheit_start: 0.57
+  - id: springer
+    name: "Springer"
+    aliase: ["Pferd", "Pferdchen"]
+    schaetzung: 0.71
+    seltenheit_start: 0.71
+  - id: laeufer
+    name: "Läufer"
+    aliase: []
+    schaetzung: 0.84
+    seltenheit_start: 0.84
+    jackpot: true
+  - id: bauer
+    name: "Bauer"
+    aliase: []
+    schaetzung: 0.95
+    seltenheit_start: 0.95

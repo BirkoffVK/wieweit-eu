@@ -1,0 +1,53 @@
+id: himmelsrichtungen
+frage: "Nenne eine Himmelsrichtung"
+grenzen: "Die vier Haupt- und vier Nebenhimmelsrichtungen."
+bereich: geografie
+schwierigkeit: leicht         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
+basis: richtungen
+typ: geschlossen
+kurzliste: true            # kratki zatvoreni popis: barem jedan dnevno (smiješni krivi odgovori)
+routen: [de, at, ch]
+quelle: "llm"
+stand: "2026-11-17"
+antworten:
+  - id: norden
+    name: "Norden"
+    aliase: ["Nord"]
+    schaetzung: 0.05
+    seltenheit_start: 0.05
+  - id: sueden
+    name: "Süden"
+    aliase: ["Süd"]
+    schaetzung: 0.33
+    seltenheit_start: 0.33
+  - id: osten
+    name: "Osten"
+    aliase: ["Ost"]
+    schaetzung: 0.47
+    seltenheit_start: 0.47
+  - id: westen
+    name: "Westen"
+    aliase: ["West"]
+    schaetzung: 0.59
+    seltenheit_start: 0.59
+  - id: nordosten
+    name: "Nordosten"
+    aliase: ["Nordost"]
+    schaetzung: 0.69
+    seltenheit_start: 0.69
+  - id: nordwesten
+    name: "Nordwesten"
+    aliase: ["Nordwest"]
+    schaetzung: 0.79
+    seltenheit_start: 0.79
+  - id: suedosten
+    name: "Südosten"
+    aliase: ["Südost"]
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+  - id: suedwesten
+    name: "Südwesten"
+    aliase: ["Südwest"]
+    schaetzung: 0.95
+    seltenheit_start: 0.95
+    jackpot: true

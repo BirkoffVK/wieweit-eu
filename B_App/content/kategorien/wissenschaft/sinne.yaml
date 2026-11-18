@@ -1,0 +1,53 @@
+id: sinne
+frage: "Nenne einen Sinn des Menschen"
+grenzen: "Die Sinne des Menschen – die klassischen fünf und weitere wie der Gleichgewichtssinn."
+bereich: wissenschaft
+schwierigkeit: leicht         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
+basis: koerper
+typ: geschlossen
+kurzliste: true            # kratki zatvoreni popis: barem jedan dnevno (smiješni krivi odgovori)
+routen: [de, at, ch]
+quelle: "llm"
+stand: "2026-11-17"
+antworten:
+  - id: sehen
+    name: "Sehen"
+    aliase: ["Sehsinn"]
+    schaetzung: 0.05
+    seltenheit_start: 0.05
+  - id: hoeren
+    name: "Hören"
+    aliase: ["Gehör", "Hörsinn"]
+    schaetzung: 0.33
+    seltenheit_start: 0.33
+  - id: riechen
+    name: "Riechen"
+    aliase: ["Geruchssinn", "Geruch"]
+    schaetzung: 0.47
+    seltenheit_start: 0.47
+  - id: schmecken
+    name: "Schmecken"
+    aliase: ["Geschmackssinn", "Geschmack"]
+    schaetzung: 0.59
+    seltenheit_start: 0.59
+  - id: tasten
+    name: "Tasten"
+    aliase: ["Fühlen", "Tastsinn"]
+    schaetzung: 0.69
+    seltenheit_start: 0.69
+  - id: gleichgewichtssinn
+    name: "Gleichgewichtssinn"
+    aliase: ["Gleichgewicht"]
+    schaetzung: 0.79
+    seltenheit_start: 0.79
+  - id: temperatursinn
+    name: "Temperatursinn"
+    aliase: []
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+    jackpot: true
+  - id: schmerzempfinden
+    name: "Schmerzempfinden"
+    aliase: ["Schmerzsinn"]
+    schaetzung: 0.95
+    seltenheit_start: 0.95

@@ -1,0 +1,48 @@
+id: wochentage
+frage: "Nenne einen Wochentag"
+grenzen: "Die sieben Tage der Woche."
+bereich: alltag
+schwierigkeit: leicht         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
+basis: kalender
+typ: geschlossen
+kurzliste: true            # kratki zatvoreni popis: barem jedan dnevno (smiješni krivi odgovori)
+routen: [de, at, ch]
+quelle: "llm"
+stand: "2026-11-17"
+antworten:
+  - id: montag
+    name: "Montag"
+    aliase: []
+    schaetzung: 0.05
+    seltenheit_start: 0.05
+  - id: freitag
+    name: "Freitag"
+    aliase: []
+    schaetzung: 0.36
+    seltenheit_start: 0.36
+  - id: sonntag
+    name: "Sonntag"
+    aliase: []
+    schaetzung: 0.52
+    seltenheit_start: 0.52
+  - id: samstag
+    name: "Samstag"
+    aliase: ["Sonnabend"]
+    schaetzung: 0.64
+    seltenheit_start: 0.64
+  - id: mittwoch
+    name: "Mittwoch"
+    aliase: []
+    schaetzung: 0.76
+    seltenheit_start: 0.76
+  - id: dienstag
+    name: "Dienstag"
+    aliase: []
+    schaetzung: 0.86
+    seltenheit_start: 0.86
+  - id: donnerstag
+    name: "Donnerstag"
+    aliase: []
+    schaetzung: 0.95
+    seltenheit_start: 0.95
+    jackpot: true

@@ -1,0 +1,59 @@
+# Tag 19 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Passau – Rügen: 934 km über München, Bamberg
+#   Passau – Dortmund: 763 km über Heilbronn, Köln
+#   Rügen – Dortmund: 796 km über Osnabrück, Marburg
+format: 2
+tag: 19
+netz: de
+stationen:
+  - passau
+  - ruegen
+  - dortmund
+trassen:
+  passau>ruegen:
+    ueber: [muenchen, bamberg]
+    km: 934
+    ids: [passau, bad_fuessing, muenchen, ingolstadt, nuernberg, bamberg, erfurt, wernigerode, magdeburg, neuruppin, neubrandenburg, ruegen]
+  ruegen>passau:
+    ueber: [bamberg, muenchen]
+    km: 934
+    ids: [ruegen, neubrandenburg, neuruppin, magdeburg, wernigerode, erfurt, bamberg, nuernberg, ingolstadt, muenchen, bad_fuessing, passau]
+  passau>dortmund:
+    ueber: [heilbronn, koeln]
+    km: 763
+    ids: [passau, bad_fuessing, muenchen, augsburg, ulm, goeppingen, stuttgart, heilbronn, heidelberg, mannheim, mainz, wiesbaden, koblenz, bonn, koeln, duesseldorf, essen, dortmund]
+  dortmund>passau:
+    ueber: [koeln, heilbronn]
+    km: 763
+    ids: [dortmund, essen, duesseldorf, koeln, bonn, koblenz, wiesbaden, mainz, mannheim, heidelberg, heilbronn, stuttgart, goeppingen, ulm, augsburg, muenchen, bad_fuessing, passau]
+  ruegen>dortmund:
+    ueber: [osnabrueck, marburg]
+    km: 796
+    ids: [ruegen, rostock, schwerin, luebeck, hamburg, bremen, osnabrueck, bielefeld, paderborn, marburg, siegen, dortmund]
+  dortmund>ruegen:
+    ueber: [marburg, osnabrueck]
+    km: 796
+    ids: [dortmund, siegen, marburg, paderborn, bielefeld, osnabrueck, bremen, hamburg, luebeck, schwerin, rostock, ruegen]
+hinfahrt:
+  - biersorten
+  - saenger_international
+  - offen_rot
+  - hauptstaedte_asien
+  - katzenrassen
+  - blutgruppen
+  - zu_zweit
+  - kuechengeraete
+rueckfahrt:
+  - fitnessstudio
+  - offen_urlaub_machen
+  - verkehrsmittel
+  - tierkinder
+  - vulkane
+  - disney_filme
+  - huelsenfruechte
+  - grundrechenarten
+routenfrage:
+  ersetzt_platz: 5
+  rueck_ersetzt_platz: 7

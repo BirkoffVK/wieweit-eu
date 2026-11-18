@@ -1,36 +1,59 @@
-# Tag 2 – generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene.
-# km kroz mrežu: Emden: Koblenz 412, Berchtesgaden 836, Göppingen 656 | Dresden: Koblenz 490, Berchtesgaden 540, Göppingen 402 | Flensburg: Koblenz 576, Berchtesgaden 914, Göppingen 776
+# Tag 2 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Cottbus – Heidelberg: 730 km über Fulda, Siegen
+#   Cottbus – Flensburg: 712 km über Chemnitz, Lüneburg
+#   Heidelberg – Flensburg: 808 km über Magdeburg
+format: 2
 tag: 2
 netz: de
-von:
-  - emden
-  - dresden
+stationen:
+  - cottbus
+  - heidelberg
   - flensburg
-nach:
-  - koblenz
-  - berchtesgaden
-  - goeppingen
+trassen:
+  cottbus>heidelberg:
+    ueber: [fulda, siegen]
+    km: 730
+    ids: [cottbus, wittenberg, halle, jena, erfurt, eisenach, fulda, marburg, siegen, koblenz, wiesbaden, mainz, mannheim, heidelberg]
+  heidelberg>cottbus:
+    ueber: [siegen, fulda]
+    km: 730
+    ids: [heidelberg, mannheim, mainz, wiesbaden, koblenz, siegen, marburg, fulda, eisenach, erfurt, jena, halle, wittenberg, cottbus]
+  cottbus>flensburg:
+    ueber: [chemnitz, lueneburg]
+    km: 712
+    ids: [cottbus, dresden, chemnitz, leipzig, halle, magdeburg, braunschweig, lueneburg, hamburg, kiel, flensburg]
+  flensburg>cottbus:
+    ueber: [lueneburg, chemnitz]
+    km: 712
+    ids: [flensburg, kiel, hamburg, lueneburg, braunschweig, magdeburg, halle, leipzig, chemnitz, dresden, cottbus]
+  heidelberg>flensburg:
+    ueber: [magdeburg]
+    km: 808
+    ids: [heidelberg, wuerzburg, bamberg, erfurt, wernigerode, magdeburg, schwerin, luebeck, kiel, flensburg]
+  flensburg>heidelberg:
+    ueber: [magdeburg]
+    km: 808
+    ids: [flensburg, kiel, luebeck, schwerin, magdeburg, wernigerode, erfurt, bamberg, wuerzburg, heidelberg]
 hinfahrt:
-  - laender_nachbarn_de
-  - gerichte_de
-  - offen_nervt
-  - greifvoegel
-  - primzahlen_100
-  - wm_kader_2014
-  - weihnachtsbraeuche
-  - verkehrsmittel
+  - festtage
+  - modemarken
+  - koerperteile
+  - staedte_italien
+  - bauernhoftiere
+  - kartoffelgerichte
+  - f1_strecken
+  - offen_suess
 rueckfahrt:
-  - bundeslaender_de
-  - offen_camping
-  - exotische_fruechte
-  - handwerksberufe
-  - saeugetiere
+  - schwimmstile
+  - taenze
   - sternbilder
-  - sportarten_winter
-  - brettspiele
+  - offen_kalt
+  - grossstaedte_de
+  - weihnachtsgebaeck
+  - meerestiere
+  - fluggesellschaften
 routenfrage:
-  ersetzt_platz: 1
-  je_von:
-    emden: DE-NI-EMD-04
-    dresden: DE-SN-DRE-01
-    flensburg: DE-SH-FLE-03
+  ersetzt_platz: 2
+  rueck_ersetzt_platz: 4

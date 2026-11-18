@@ -1,0 +1,533 @@
+id: offen_volksfest
+frage: "Nenne etwas, das man auf dem Oktoberfest oder einem Volksfest sieht"
+grenzen: "Dinge, Speisen, Fahrgeschäfte und Menschen auf dem Oktoberfest, Cannstatter Wasen oder einem anderen Volksfest."
+bereich: offen
+schwierigkeit: leicht         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
+basis: feste
+typ: offen
+routen: [de, at, ch]
+quelle: "llm"
+stand: "2026-11-17"
+antworten:
+  - id: bierzelt
+    name: "Bierzelt"
+    aliase: ["Festzelt"]
+    schaetzung: 0.05
+    seltenheit_start: 0.05
+  - id: bier
+    name: "Bier"
+    aliase: ["Maß"]
+    schaetzung: 0.11
+    seltenheit_start: 0.11
+  - id: brezel
+    name: "Brezel"
+    aliase: ["Brez'n"]
+    schaetzung: 0.13
+    seltenheit_start: 0.13
+  - id: dirndl
+    name: "Dirndl"
+    aliase: []
+    schaetzung: 0.16
+    seltenheit_start: 0.16
+  - id: lederhose
+    name: "Lederhose"
+    aliase: []
+    schaetzung: 0.18
+    seltenheit_start: 0.18
+  - id: riesenrad
+    name: "Riesenrad"
+    aliase: []
+    schaetzung: 0.2
+    seltenheit_start: 0.2
+  - id: achterbahn
+    name: "Achterbahn"
+    aliase: []
+    schaetzung: 0.21
+    seltenheit_start: 0.21
+  - id: karussell
+    name: "Karussell"
+    aliase: []
+    schaetzung: 0.23
+    seltenheit_start: 0.23
+  - id: hendl
+    name: "Hendl"
+    aliase: ["Brathähnchen"]
+    schaetzung: 0.24
+    seltenheit_start: 0.24
+  - id: lebkuchenherz
+    name: "Lebkuchenherz"
+    aliase: []
+    schaetzung: 0.26
+    seltenheit_start: 0.26
+  - id: blasmusik
+    name: "Blasmusik"
+    aliase: ["Blaskapelle"]
+    schaetzung: 0.27
+    seltenheit_start: 0.27
+  - id: schausteller
+    name: "Schausteller"
+    aliase: []
+    schaetzung: 0.29
+    seltenheit_start: 0.29
+  - id: autoscooter
+    name: "Autoscooter"
+    aliase: []
+    schaetzung: 0.3
+    seltenheit_start: 0.3
+  - id: geisterbahn
+    name: "Geisterbahn"
+    aliase: []
+    schaetzung: 0.31
+    seltenheit_start: 0.31
+  - id: gebrannte-mandeln
+    name: "Gebrannte Mandeln"
+    aliase: []
+    schaetzung: 0.32
+    seltenheit_start: 0.32
+  - id: zuckerwatte
+    name: "Zuckerwatte"
+    aliase: []
+    schaetzung: 0.33
+    seltenheit_start: 0.33
+  - id: bratwurst
+    name: "Bratwurst"
+    aliase: []
+    schaetzung: 0.34
+    seltenheit_start: 0.34
+  - id: schweinshaxe
+    name: "Schweinshaxe"
+    aliase: ["Haxe"]
+    schaetzung: 0.36
+    seltenheit_start: 0.36
+  - id: weisswurst
+    name: "Weißwurst"
+    aliase: []
+    schaetzung: 0.37
+    seltenheit_start: 0.37
+  - id: obatzda
+    name: "Obatzda"
+    aliase: []
+    schaetzung: 0.38
+    seltenheit_start: 0.38
+  - id: steckerlfisch
+    name: "Steckerlfisch"
+    aliase: []
+    schaetzung: 0.39
+    seltenheit_start: 0.39
+  - id: radi
+    name: "Radi"
+    aliase: []
+    schaetzung: 0.4
+    seltenheit_start: 0.4
+  - id: kellnerin
+    name: "Kellnerin"
+    aliase: ["Bedienung"]
+    schaetzung: 0.41
+    seltenheit_start: 0.41
+  - id: masskrug
+    name: "Maßkrug"
+    aliase: []
+    schaetzung: 0.42
+    seltenheit_start: 0.42
+  - id: prost
+    name: "Prost"
+    aliase: ["Ein Prosit"]
+    schaetzung: 0.43
+    seltenheit_start: 0.43
+  - id: schunkeln
+    name: "Schunkeln"
+    aliase: []
+    schaetzung: 0.43
+    seltenheit_start: 0.43
+  - id: tische
+    name: "Tische"
+    aliase: ["Bierbänke"]
+    schaetzung: 0.44
+    seltenheit_start: 0.44
+  - id: touristen
+    name: "Touristen"
+    aliase: []
+    schaetzung: 0.45
+    seltenheit_start: 0.45
+  - id: betrunkene
+    name: "Betrunkene"
+    aliase: []
+    schaetzung: 0.46
+    seltenheit_start: 0.46
+  - id: sanitaeter
+    name: "Sanitäter"
+    aliase: []
+    schaetzung: 0.47
+    seltenheit_start: 0.47
+  - id: polizei
+    name: "Polizei"
+    aliase: []
+    schaetzung: 0.48
+    seltenheit_start: 0.48
+  - id: security
+    name: "Security"
+    aliase: ["Ordner"]
+    schaetzung: 0.49
+    seltenheit_start: 0.49
+  - id: toiletten
+    name: "Toiletten"
+    aliase: []
+    schaetzung: 0.5
+    seltenheit_start: 0.5
+  - id: warteschlange
+    name: "Warteschlange"
+    aliase: []
+    schaetzung: 0.5
+    seltenheit_start: 0.5
+  - id: kettenkarussell
+    name: "Kettenkarussell"
+    aliase: []
+    schaetzung: 0.51
+    seltenheit_start: 0.51
+  - id: wildwasserbahn
+    name: "Wildwasserbahn"
+    aliase: []
+    schaetzung: 0.52
+    seltenheit_start: 0.52
+  - id: freefall-tower
+    name: "Freefall-Tower"
+    aliase: []
+    schaetzung: 0.53
+    seltenheit_start: 0.53
+  - id: schiffschaukel
+    name: "Schiffschaukel"
+    aliase: []
+    schaetzung: 0.54
+    seltenheit_start: 0.54
+  - id: losbude
+    name: "Losbude"
+    aliase: []
+    schaetzung: 0.54
+    seltenheit_start: 0.54
+  - id: schiessbude
+    name: "Schießbude"
+    aliase: []
+    schaetzung: 0.55
+    seltenheit_start: 0.55
+  - id: teufelsrad
+    name: "Teufelsrad"
+    aliase: []
+    schaetzung: 0.56
+    seltenheit_start: 0.56
+    jackpot: true
+  - id: krinoline
+    name: "Krinoline"
+    aliase: []
+    schaetzung: 0.57
+    seltenheit_start: 0.57
+  - id: hau-den-lukas
+    name: "Hau den Lukas"
+    aliase: []
+    schaetzung: 0.58
+    seltenheit_start: 0.58
+  - id: feuerwerk
+    name: "Feuerwerk"
+    aliase: []
+    schaetzung: 0.58
+    seltenheit_start: 0.58
+  - id: umzug
+    name: "Umzug"
+    aliase: ["Trachtenumzug"]
+    schaetzung: 0.59
+    seltenheit_start: 0.59
+  - id: festwagen
+    name: "Festwagen"
+    aliase: []
+    schaetzung: 0.6
+    seltenheit_start: 0.6
+  - id: brauereipferde
+    name: "Brauereipferde"
+    aliase: ["Pferdegespann"]
+    schaetzung: 0.6
+    seltenheit_start: 0.6
+  - id: fahnen
+    name: "Fahnen"
+    aliase: []
+    schaetzung: 0.61
+    seltenheit_start: 0.61
+  - id: lichter
+    name: "Lichter"
+    aliase: []
+    schaetzung: 0.62
+    seltenheit_start: 0.62
+  - id: musik
+    name: "Musik"
+    aliase: []
+    schaetzung: 0.63
+    seltenheit_start: 0.63
+  - id: hits
+    name: "Hits"
+    aliase: ["Partyschlager"]
+    schaetzung: 0.63
+    seltenheit_start: 0.63
+  - id: tanzen-auf-baenken
+    name: "Tanzen auf Bänken"
+    aliase: []
+    schaetzung: 0.64
+    seltenheit_start: 0.64
+  - id: hut
+    name: "Hut"
+    aliase: ["Trachtenhut"]
+    schaetzung: 0.65
+    seltenheit_start: 0.65
+  - id: gamsbart
+    name: "Gamsbart"
+    aliase: []
+    schaetzung: 0.65
+    seltenheit_start: 0.65
+  - id: trachten
+    name: "Trachten"
+    aliase: []
+    schaetzung: 0.66
+    seltenheit_start: 0.66
+  - id: wiesn
+    name: "Wiesn"
+    aliase: []
+    schaetzung: 0.67
+    seltenheit_start: 0.67
+  - id: theresienwiese
+    name: "Theresienwiese"
+    aliase: []
+    schaetzung: 0.67
+    seltenheit_start: 0.67
+  - id: anstich
+    name: "Anstich"
+    aliase: ["O'zapft is"]
+    schaetzung: 0.68
+    seltenheit_start: 0.68
+  - id: oberbuergermeister
+    name: "Oberbürgermeister"
+    aliase: []
+    schaetzung: 0.69
+    seltenheit_start: 0.69
+  - id: fassbier
+    name: "Fassbier"
+    aliase: ["Fass"]
+    schaetzung: 0.69
+    seltenheit_start: 0.69
+  - id: radler
+    name: "Radler"
+    aliase: []
+    schaetzung: 0.7
+    seltenheit_start: 0.7
+  - id: limo
+    name: "Limo"
+    aliase: []
+    schaetzung: 0.71
+    seltenheit_start: 0.71
+  - id: champignons
+    name: "Champignons"
+    aliase: []
+    schaetzung: 0.71
+    seltenheit_start: 0.71
+  - id: crepes
+    name: "Crêpes"
+    aliase: []
+    schaetzung: 0.72
+    seltenheit_start: 0.72
+  - id: pommes
+    name: "Pommes"
+    aliase: []
+    schaetzung: 0.73
+    seltenheit_start: 0.73
+  - id: schokofruechte
+    name: "Schokofrüchte"
+    aliase: []
+    schaetzung: 0.73
+    seltenheit_start: 0.73
+  - id: paradiesaepfel
+    name: "Paradiesäpfel"
+    aliase: ["Liebesäpfel"]
+    schaetzung: 0.74
+    seltenheit_start: 0.74
+  - id: popcorn
+    name: "Popcorn"
+    aliase: []
+    schaetzung: 0.75
+    seltenheit_start: 0.75
+  - id: kaesespaetzle
+    name: "Käsespätzle"
+    aliase: []
+    schaetzung: 0.75
+    seltenheit_start: 0.75
+  - id: kaiserschmarrn
+    name: "Kaiserschmarrn"
+    aliase: []
+    schaetzung: 0.76
+    seltenheit_start: 0.76
+  - id: ochsenbraten
+    name: "Ochsenbraten"
+    aliase: ["Ochse am Spieß"]
+    schaetzung: 0.76
+    seltenheit_start: 0.76
+  - id: fischsemmel
+    name: "Fischsemmel"
+    aliase: []
+    schaetzung: 0.77
+    seltenheit_start: 0.77
+  - id: souvenirs
+    name: "Souvenirs"
+    aliase: []
+    schaetzung: 0.78
+    seltenheit_start: 0.78
+  - id: plueschtiere
+    name: "Plüschtiere"
+    aliase: []
+    schaetzung: 0.78
+    seltenheit_start: 0.78
+  - id: luftballons
+    name: "Luftballons"
+    aliase: []
+    schaetzung: 0.79
+    seltenheit_start: 0.79
+  - id: kinder
+    name: "Kinder"
+    aliase: []
+    schaetzung: 0.79
+    seltenheit_start: 0.79
+  - id: familien
+    name: "Familien"
+    aliase: []
+    schaetzung: 0.8
+    seltenheit_start: 0.8
+  - id: rentner
+    name: "Rentner"
+    aliase: []
+    schaetzung: 0.81
+    seltenheit_start: 0.81
+  - id: trachtenschuhe
+    name: "Trachtenschuhe"
+    aliase: ["Haferlschuhe"]
+    schaetzung: 0.81
+    seltenheit_start: 0.81
+  - id: kniestruempfe
+    name: "Kniestrümpfe"
+    aliase: ["Loferl"]
+    schaetzung: 0.82
+    seltenheit_start: 0.82
+  - id: schuerze
+    name: "Schürze"
+    aliase: ["Dirndlschürze"]
+    schaetzung: 0.82
+    seltenheit_start: 0.82
+  - id: schleife
+    name: "Schleife"
+    aliase: []
+    schaetzung: 0.83
+    seltenheit_start: 0.83
+  - id: gedraenge
+    name: "Gedränge"
+    aliase: []
+    schaetzung: 0.83
+    seltenheit_start: 0.83
+  - id: laerm
+    name: "Lärm"
+    aliase: []
+    schaetzung: 0.84
+    seltenheit_start: 0.84
+  - id: regenschirm
+    name: "Regenschirm"
+    aliase: []
+    schaetzung: 0.85
+    seltenheit_start: 0.85
+  - id: taxis
+    name: "Taxis"
+    aliase: []
+    schaetzung: 0.85
+    seltenheit_start: 0.85
+  - id: u-bahn
+    name: "U-Bahn"
+    aliase: []
+    schaetzung: 0.86
+    seltenheit_start: 0.86
+  - id: bierleichen
+    name: "Bierleichen"
+    aliase: []
+    schaetzung: 0.86
+    seltenheit_start: 0.86
+  - id: verlorene-sachen
+    name: "Verlorene Sachen"
+    aliase: ["Fundbüro"]
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+  - id: zeltreservierung
+    name: "Zeltreservierung"
+    aliase: ["Reservierung"]
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+  - id: baendchen
+    name: "Bändchen"
+    aliase: []
+    schaetzung: 0.88
+    seltenheit_start: 0.88
+  - id: wiesnhit
+    name: "Wiesnhit"
+    aliase: []
+    schaetzung: 0.89
+    seltenheit_start: 0.89
+  - id: bierkoenigin
+    name: "Bierkönigin"
+    aliase: []
+    schaetzung: 0.89
+    seltenheit_start: 0.89
+  - id: boellerschuetzen
+    name: "Böllerschützen"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+    jackpot: true
+  - id: masskrugstemmen
+    name: "Maßkrugstemmen"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+  - id: trachtenkapelle
+    name: "Trachtenkapelle"
+    aliase: []
+    schaetzung: 0.91
+    seltenheit_start: 0.91
+  - id: lebkuchenstand
+    name: "Lebkuchenstand"
+    aliase: []
+    schaetzung: 0.91
+    seltenheit_start: 0.91
+  - id: zeltwirt
+    name: "Zeltwirt"
+    aliase: ["Wiesnwirt"]
+    schaetzung: 0.92
+    seltenheit_start: 0.92
+  - id: achterbahnwagen
+    name: "Achterbahnwagen"
+    aliase: []
+    schaetzung: 0.92
+    seltenheit_start: 0.92
+  - id: musikexpress
+    name: "Musikexpress"
+    aliase: []
+    schaetzung: 0.93
+    seltenheit_start: 0.93
+  - id: schwanenkarussell
+    name: "Schwanenkarussell"
+    aliase: []
+    schaetzung: 0.93
+    seltenheit_start: 0.93
+  - id: bierdeckel
+    name: "Bierdeckel"
+    aliase: []
+    schaetzung: 0.94
+    seltenheit_start: 0.94
+  - id: gaudi
+    name: "Gaudi"
+    aliase: []
+    schaetzung: 0.94
+    seltenheit_start: 0.94
+  - id: kirmes
+    name: "Kirmes"
+    aliase: []
+    schaetzung: 0.95
+    seltenheit_start: 0.95

@@ -1,0 +1,523 @@
+id: offen_laut
+frage: "Nenne etwas, das laut ist"
+grenzen: "Dinge, Tiere, Menschen und Situationen, die viel Lärm machen."
+bereich: offen
+schwierigkeit: leicht         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
+basis: geraeusche
+typ: offen
+routen: [de, at, ch]
+quelle: "llm"
+stand: "2026-11-17"
+antworten:
+  - id: flugzeug
+    name: "Flugzeug"
+    aliase: []
+    schaetzung: 0.05
+    seltenheit_start: 0.05
+  - id: presslufthammer
+    name: "Presslufthammer"
+    aliase: []
+    schaetzung: 0.11
+    seltenheit_start: 0.11
+  - id: motorrad
+    name: "Motorrad"
+    aliase: []
+    schaetzung: 0.14
+    seltenheit_start: 0.14
+  - id: feuerwerk
+    name: "Feuerwerk"
+    aliase: ["Böller"]
+    schaetzung: 0.16
+    seltenheit_start: 0.16
+  - id: sirene
+    name: "Sirene"
+    aliase: ["Martinshorn"]
+    schaetzung: 0.18
+    seltenheit_start: 0.18
+  - id: baustelle
+    name: "Baustelle"
+    aliase: []
+    schaetzung: 0.2
+    seltenheit_start: 0.2
+  - id: rockkonzert
+    name: "Rockkonzert"
+    aliase: ["Konzert"]
+    schaetzung: 0.21
+    seltenheit_start: 0.21
+  - id: disco
+    name: "Disco"
+    aliase: ["Club"]
+    schaetzung: 0.23
+    seltenheit_start: 0.23
+  - id: gewitter
+    name: "Gewitter"
+    aliase: ["Donner"]
+    schaetzung: 0.25
+    seltenheit_start: 0.25
+  - id: wecker
+    name: "Wecker"
+    aliase: []
+    schaetzung: 0.26
+    seltenheit_start: 0.26
+  - id: baby
+    name: "Baby"
+    aliase: ["Babygeschrei"]
+    schaetzung: 0.27
+    seltenheit_start: 0.27
+  - id: kinder
+    name: "Kinder"
+    aliase: []
+    schaetzung: 0.29
+    seltenheit_start: 0.29
+  - id: hund
+    name: "Hund"
+    aliase: ["Bellen"]
+    schaetzung: 0.3
+    seltenheit_start: 0.3
+  - id: rasenmaeher
+    name: "Rasenmäher"
+    aliase: []
+    schaetzung: 0.31
+    seltenheit_start: 0.31
+  - id: laubblaeser
+    name: "Laubbläser"
+    aliase: []
+    schaetzung: 0.32
+    seltenheit_start: 0.32
+  - id: bohrmaschine
+    name: "Bohrmaschine"
+    aliase: []
+    schaetzung: 0.33
+    seltenheit_start: 0.33
+  - id: staubsauger
+    name: "Staubsauger"
+    aliase: []
+    schaetzung: 0.35
+    seltenheit_start: 0.35
+  - id: zug
+    name: "Zug"
+    aliase: []
+    schaetzung: 0.36
+    seltenheit_start: 0.36
+  - id: lkw
+    name: "Lkw"
+    aliase: []
+    schaetzung: 0.37
+    seltenheit_start: 0.37
+  - id: hupe
+    name: "Hupe"
+    aliase: []
+    schaetzung: 0.38
+    seltenheit_start: 0.38
+  - id: autoalarm
+    name: "Autoalarm"
+    aliase: ["Alarmanlage"]
+    schaetzung: 0.39
+    seltenheit_start: 0.39
+  - id: feueralarm
+    name: "Feueralarm"
+    aliase: ["Rauchmelder"]
+    schaetzung: 0.4
+    seltenheit_start: 0.4
+  - id: trompete
+    name: "Trompete"
+    aliase: []
+    schaetzung: 0.41
+    seltenheit_start: 0.41
+  - id: schlagzeug
+    name: "Schlagzeug"
+    aliase: []
+    schaetzung: 0.42
+    seltenheit_start: 0.42
+  - id: lautsprecher
+    name: "Lautsprecher"
+    aliase: ["Boxen"]
+    schaetzung: 0.43
+    seltenheit_start: 0.43
+  - id: musik
+    name: "Musik"
+    aliase: []
+    schaetzung: 0.44
+    seltenheit_start: 0.44
+  - id: party
+    name: "Party"
+    aliase: []
+    schaetzung: 0.45
+    seltenheit_start: 0.45
+  - id: fussballstadion
+    name: "Fußballstadion"
+    aliase: ["Stadion"]
+    schaetzung: 0.46
+    seltenheit_start: 0.46
+  - id: fans
+    name: "Fans"
+    aliase: []
+    schaetzung: 0.46
+    seltenheit_start: 0.46
+  - id: vuvuzela
+    name: "Vuvuzela"
+    aliase: []
+    schaetzung: 0.47
+    seltenheit_start: 0.47
+  - id: trillerpfeife
+    name: "Trillerpfeife"
+    aliase: ["Pfeife"]
+    schaetzung: 0.48
+    seltenheit_start: 0.48
+  - id: glocken
+    name: "Glocken"
+    aliase: ["Kirchenglocken"]
+    schaetzung: 0.49
+    seltenheit_start: 0.49
+  - id: hahn
+    name: "Hahn"
+    aliase: []
+    schaetzung: 0.5
+    seltenheit_start: 0.5
+  - id: esel
+    name: "Esel"
+    aliase: []
+    schaetzung: 0.51
+    seltenheit_start: 0.51
+  - id: kuh
+    name: "Kuh"
+    aliase: []
+    schaetzung: 0.52
+    seltenheit_start: 0.52
+  - id: nachbarn
+    name: "Nachbarn"
+    aliase: []
+    schaetzung: 0.52
+    seltenheit_start: 0.52
+  - id: schnarchen
+    name: "Schnarchen"
+    aliase: []
+    schaetzung: 0.53
+    seltenheit_start: 0.53
+  - id: streit
+    name: "Streit"
+    aliase: []
+    schaetzung: 0.54
+    seltenheit_start: 0.54
+  - id: schreien
+    name: "Schreien"
+    aliase: []
+    schaetzung: 0.55
+    seltenheit_start: 0.55
+  - id: lachen
+    name: "Lachen"
+    aliase: []
+    schaetzung: 0.56
+    seltenheit_start: 0.56
+  - id: klatschen
+    name: "Klatschen"
+    aliase: ["Applaus"]
+    schaetzung: 0.56
+    seltenheit_start: 0.56
+  - id: gong
+    name: "Gong"
+    aliase: []
+    schaetzung: 0.57
+    seltenheit_start: 0.57
+  - id: kanone
+    name: "Kanone"
+    aliase: []
+    schaetzung: 0.58
+    seltenheit_start: 0.58
+  - id: schuss
+    name: "Schuss"
+    aliase: ["Gewehr"]
+    schaetzung: 0.59
+    seltenheit_start: 0.59
+  - id: explosion
+    name: "Explosion"
+    aliase: []
+    schaetzung: 0.59
+    seltenheit_start: 0.59
+  - id: rakete
+    name: "Rakete"
+    aliase: []
+    schaetzung: 0.6
+    seltenheit_start: 0.6
+  - id: hubschrauber
+    name: "Hubschrauber"
+    aliase: []
+    schaetzung: 0.61
+    seltenheit_start: 0.61
+  - id: formel-1
+    name: "Formel 1"
+    aliase: ["Rennwagen"]
+    schaetzung: 0.62
+    seltenheit_start: 0.62
+  - id: kettensaege
+    name: "Kettensäge"
+    aliase: []
+    schaetzung: 0.62
+    seltenheit_start: 0.62
+  - id: mixer
+    name: "Mixer"
+    aliase: []
+    schaetzung: 0.63
+    seltenheit_start: 0.63
+  - id: foehn
+    name: "Föhn"
+    aliase: ["Haartrockner"]
+    schaetzung: 0.64
+    seltenheit_start: 0.64
+  - id: schleudern
+    name: "Schleudern"
+    aliase: ["Waschmaschine"]
+    schaetzung: 0.64
+    seltenheit_start: 0.64
+  - id: klospuelung
+    name: "Klospülung"
+    aliase: []
+    schaetzung: 0.65
+    seltenheit_start: 0.65
+  - id: tuer-knallen
+    name: "Tür knallen"
+    aliase: ["Türknallen"]
+    schaetzung: 0.66
+    seltenheit_start: 0.66
+  - id: schulhof
+    name: "Schulhof"
+    aliase: []
+    schaetzung: 0.66
+    seltenheit_start: 0.66
+  - id: klassenzimmer
+    name: "Klassenzimmer"
+    aliase: []
+    schaetzung: 0.67
+    seltenheit_start: 0.67
+  - id: kindergarten
+    name: "Kindergarten"
+    aliase: []
+    schaetzung: 0.68
+    seltenheit_start: 0.68
+  - id: kneipe
+    name: "Kneipe"
+    aliase: []
+    schaetzung: 0.68
+    seltenheit_start: 0.68
+  - id: oktoberfest
+    name: "Oktoberfest"
+    aliase: ["Bierzelt"]
+    schaetzung: 0.69
+    seltenheit_start: 0.69
+  - id: volksfest
+    name: "Volksfest"
+    aliase: ["Kirmes"]
+    schaetzung: 0.7
+    seltenheit_start: 0.7
+  - id: achterbahn
+    name: "Achterbahn"
+    aliase: []
+    schaetzung: 0.7
+    seltenheit_start: 0.7
+  - id: karneval
+    name: "Karneval"
+    aliase: ["Fasching"]
+    schaetzung: 0.71
+    seltenheit_start: 0.71
+  - id: silvester
+    name: "Silvester"
+    aliase: []
+    schaetzung: 0.72
+    seltenheit_start: 0.72
+  - id: hochzeit
+    name: "Hochzeit"
+    aliase: ["Autokorso"]
+    schaetzung: 0.72
+    seltenheit_start: 0.72
+  - id: autobahn
+    name: "Autobahn"
+    aliase: []
+    schaetzung: 0.73
+    seltenheit_start: 0.73
+  - id: strassenverkehr
+    name: "Straßenverkehr"
+    aliase: ["Verkehr"]
+    schaetzung: 0.74
+    seltenheit_start: 0.74
+  - id: grossstadt
+    name: "Großstadt"
+    aliase: []
+    schaetzung: 0.74
+    seltenheit_start: 0.74
+  - id: strassenbahn
+    name: "Straßenbahn"
+    aliase: []
+    schaetzung: 0.75
+    seltenheit_start: 0.75
+  - id: u-bahn
+    name: "U-Bahn"
+    aliase: []
+    schaetzung: 0.76
+    seltenheit_start: 0.76
+  - id: bremsen
+    name: "Bremsen"
+    aliase: ["Quietschen"]
+    schaetzung: 0.76
+    seltenheit_start: 0.76
+  - id: kreide-auf-der-tafel
+    name: "Kreide auf der Tafel"
+    aliase: []
+    schaetzung: 0.77
+    seltenheit_start: 0.77
+  - id: dudelsack
+    name: "Dudelsack"
+    aliase: []
+    schaetzung: 0.77
+    seltenheit_start: 0.77
+    jackpot: true
+  - id: orchester
+    name: "Orchester"
+    aliase: []
+    schaetzung: 0.78
+    seltenheit_start: 0.78
+  - id: blaskapelle
+    name: "Blaskapelle"
+    aliase: []
+    schaetzung: 0.79
+    seltenheit_start: 0.79
+  - id: chor
+    name: "Chor"
+    aliase: []
+    schaetzung: 0.79
+    seltenheit_start: 0.79
+  - id: e-gitarre
+    name: "E-Gitarre"
+    aliase: []
+    schaetzung: 0.8
+    seltenheit_start: 0.8
+  - id: megafon
+    name: "Megafon"
+    aliase: []
+    schaetzung: 0.8
+    seltenheit_start: 0.8
+  - id: rueckkopplung
+    name: "Rückkopplung"
+    aliase: ["Mikrofon"]
+    schaetzung: 0.81
+    seltenheit_start: 0.81
+    jackpot: true
+  - id: brandung
+    name: "Brandung"
+    aliase: ["Meer"]
+    schaetzung: 0.82
+    seltenheit_start: 0.82
+  - id: wasserfall
+    name: "Wasserfall"
+    aliase: []
+    schaetzung: 0.82
+    seltenheit_start: 0.82
+  - id: sturm
+    name: "Sturm"
+    aliase: ["Wind"]
+    schaetzung: 0.83
+    seltenheit_start: 0.83
+  - id: hagel
+    name: "Hagel"
+    aliase: []
+    schaetzung: 0.83
+    seltenheit_start: 0.83
+  - id: lawine
+    name: "Lawine"
+    aliase: []
+    schaetzung: 0.84
+    seltenheit_start: 0.84
+  - id: vulkan
+    name: "Vulkan"
+    aliase: []
+    schaetzung: 0.85
+    seltenheit_start: 0.85
+  - id: elefant
+    name: "Elefant"
+    aliase: ["Trompeten"]
+    schaetzung: 0.85
+    seltenheit_start: 0.85
+  - id: loewe
+    name: "Löwe"
+    aliase: ["Brüllen"]
+    schaetzung: 0.86
+    seltenheit_start: 0.86
+  - id: affen
+    name: "Affen"
+    aliase: []
+    schaetzung: 0.86
+    seltenheit_start: 0.86
+  - id: papagei
+    name: "Papagei"
+    aliase: []
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+  - id: moewen
+    name: "Möwen"
+    aliase: []
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+  - id: froesche
+    name: "Frösche"
+    aliase: []
+    schaetzung: 0.88
+    seltenheit_start: 0.88
+  - id: grillen
+    name: "Grillen"
+    aliase: []
+    schaetzung: 0.88
+    seltenheit_start: 0.88
+  - id: fernseher
+    name: "Fernseher"
+    aliase: []
+    schaetzung: 0.89
+    seltenheit_start: 0.89
+  - id: telefon
+    name: "Telefon"
+    aliase: ["Klingeln"]
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+  - id: tuerklingel
+    name: "Türklingel"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+  - id: schulglocke
+    name: "Schulglocke"
+    aliase: []
+    schaetzung: 0.91
+    seltenheit_start: 0.91
+  - id: kaffeemaschine
+    name: "Kaffeemaschine"
+    aliase: ["Mahlwerk"]
+    schaetzung: 0.91
+    seltenheit_start: 0.91
+  - id: kirmesmusik
+    name: "Kirmesmusik"
+    aliase: ["Schlager"]
+    schaetzung: 0.92
+    seltenheit_start: 0.92
+  - id: fussballfans-im-zug
+    name: "Fußballfans im Zug"
+    aliase: ["Grölen"]
+    schaetzung: 0.92
+    seltenheit_start: 0.92
+  - id: kuehe-mit-glocken
+    name: "Kühe mit Glocken"
+    aliase: ["Kuhglocken"]
+    schaetzung: 0.93
+    seltenheit_start: 0.93
+  - id: geburtstagsfeier
+    name: "Geburtstagsfeier"
+    aliase: []
+    schaetzung: 0.93
+    seltenheit_start: 0.93
+  - id: holzhacken
+    name: "Holzhacken"
+    aliase: ["Axt"]
+    schaetzung: 0.94
+    seltenheit_start: 0.94
+  - id: autorennen
+    name: "Autorennen"
+    aliase: []
+    schaetzung: 0.95
+    seltenheit_start: 0.95

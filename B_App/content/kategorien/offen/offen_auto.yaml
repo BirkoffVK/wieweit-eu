@@ -1,0 +1,523 @@
+id: offen_auto
+frage: "Nenne etwas, das man in einem Auto findet"
+grenzen: "Teile, Zubehör und Dinge im Innenraum und Kofferraum eines Autos."
+bereich: offen
+schwierigkeit: leicht         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
+basis: auto
+typ: offen
+routen: [de, at, ch]
+quelle: "llm"
+stand: "2026-11-17"
+antworten:
+  - id: lenkrad
+    name: "Lenkrad"
+    aliase: []
+    schaetzung: 0.05
+    seltenheit_start: 0.05
+  - id: sitze
+    name: "Sitze"
+    aliase: ["Sitz"]
+    schaetzung: 0.11
+    seltenheit_start: 0.11
+  - id: sicherheitsgurt
+    name: "Sicherheitsgurt"
+    aliase: ["Gurt"]
+    schaetzung: 0.14
+    seltenheit_start: 0.14
+  - id: radio
+    name: "Radio"
+    aliase: []
+    schaetzung: 0.16
+    seltenheit_start: 0.16
+  - id: navi
+    name: "Navi"
+    aliase: ["Navigationsgerät"]
+    schaetzung: 0.18
+    seltenheit_start: 0.18
+  - id: spiegel
+    name: "Spiegel"
+    aliase: ["Rückspiegel"]
+    schaetzung: 0.2
+    seltenheit_start: 0.2
+  - id: handschuhfach
+    name: "Handschuhfach"
+    aliase: []
+    schaetzung: 0.22
+    seltenheit_start: 0.22
+  - id: kofferraum
+    name: "Kofferraum"
+    aliase: []
+    schaetzung: 0.23
+    seltenheit_start: 0.23
+  - id: ersatzrad
+    name: "Ersatzrad"
+    aliase: ["Reserverad"]
+    schaetzung: 0.25
+    seltenheit_start: 0.25
+  - id: warndreieck
+    name: "Warndreieck"
+    aliase: []
+    schaetzung: 0.26
+    seltenheit_start: 0.26
+  - id: verbandskasten
+    name: "Verbandskasten"
+    aliase: ["Erste-Hilfe-Kasten"]
+    schaetzung: 0.27
+    seltenheit_start: 0.27
+  - id: warnweste
+    name: "Warnweste"
+    aliase: []
+    schaetzung: 0.29
+    seltenheit_start: 0.29
+  - id: wagenheber
+    name: "Wagenheber"
+    aliase: []
+    schaetzung: 0.3
+    seltenheit_start: 0.3
+  - id: tacho
+    name: "Tacho"
+    aliase: []
+    schaetzung: 0.31
+    seltenheit_start: 0.31
+  - id: gaspedal
+    name: "Gaspedal"
+    aliase: []
+    schaetzung: 0.32
+    seltenheit_start: 0.32
+  - id: bremspedal
+    name: "Bremspedal"
+    aliase: ["Bremse"]
+    schaetzung: 0.34
+    seltenheit_start: 0.34
+  - id: kupplung
+    name: "Kupplung"
+    aliase: []
+    schaetzung: 0.35
+    seltenheit_start: 0.35
+  - id: schaltknueppel
+    name: "Schaltknüppel"
+    aliase: ["Gangschaltung"]
+    schaetzung: 0.36
+    seltenheit_start: 0.36
+  - id: handbremse
+    name: "Handbremse"
+    aliase: []
+    schaetzung: 0.37
+    seltenheit_start: 0.37
+  - id: blinker
+    name: "Blinker"
+    aliase: []
+    schaetzung: 0.38
+    seltenheit_start: 0.38
+  - id: hupe
+    name: "Hupe"
+    aliase: []
+    schaetzung: 0.39
+    seltenheit_start: 0.39
+  - id: scheibenwischer
+    name: "Scheibenwischer"
+    aliase: []
+    schaetzung: 0.4
+    seltenheit_start: 0.4
+  - id: airbag
+    name: "Airbag"
+    aliase: []
+    schaetzung: 0.41
+    seltenheit_start: 0.41
+  - id: klimaanlage
+    name: "Klimaanlage"
+    aliase: []
+    schaetzung: 0.42
+    seltenheit_start: 0.42
+  - id: heizung
+    name: "Heizung"
+    aliase: []
+    schaetzung: 0.43
+    seltenheit_start: 0.43
+  - id: sonnenblende
+    name: "Sonnenblende"
+    aliase: []
+    schaetzung: 0.44
+    seltenheit_start: 0.44
+  - id: kopfstuetze
+    name: "Kopfstütze"
+    aliase: []
+    schaetzung: 0.45
+    seltenheit_start: 0.45
+  - id: fussmatten
+    name: "Fußmatten"
+    aliase: []
+    schaetzung: 0.46
+    seltenheit_start: 0.46
+  - id: getraenkehalter
+    name: "Getränkehalter"
+    aliase: ["Becherhalter"]
+    schaetzung: 0.47
+    seltenheit_start: 0.47
+  - id: aschenbecher
+    name: "Aschenbecher"
+    aliase: []
+    schaetzung: 0.48
+    seltenheit_start: 0.48
+  - id: zigarettenanzuender
+    name: "Zigarettenanzünder"
+    aliase: []
+    schaetzung: 0.48
+    seltenheit_start: 0.48
+  - id: ladekabel
+    name: "Ladekabel"
+    aliase: []
+    schaetzung: 0.49
+    seltenheit_start: 0.49
+  - id: usb-anschluss
+    name: "USB-Anschluss"
+    aliase: []
+    schaetzung: 0.5
+    seltenheit_start: 0.5
+  - id: handyhalterung
+    name: "Handyhalterung"
+    aliase: []
+    schaetzung: 0.51
+    seltenheit_start: 0.51
+  - id: parkscheibe
+    name: "Parkscheibe"
+    aliase: []
+    schaetzung: 0.52
+    seltenheit_start: 0.52
+  - id: eiskratzer
+    name: "Eiskratzer"
+    aliase: []
+    schaetzung: 0.53
+    seltenheit_start: 0.53
+  - id: taschentuecher
+    name: "Taschentücher"
+    aliase: []
+    schaetzung: 0.53
+    seltenheit_start: 0.53
+  - id: sonnenbrille
+    name: "Sonnenbrille"
+    aliase: []
+    schaetzung: 0.54
+    seltenheit_start: 0.54
+  - id: kaugummi
+    name: "Kaugummi"
+    aliase: []
+    schaetzung: 0.55
+    seltenheit_start: 0.55
+  - id: snacks
+    name: "Snacks"
+    aliase: []
+    schaetzung: 0.56
+    seltenheit_start: 0.56
+  - id: muell
+    name: "Müll"
+    aliase: []
+    schaetzung: 0.57
+    seltenheit_start: 0.57
+  - id: kruemel
+    name: "Krümel"
+    aliase: []
+    schaetzung: 0.57
+    seltenheit_start: 0.57
+  - id: wasserflasche
+    name: "Wasserflasche"
+    aliase: []
+    schaetzung: 0.58
+    seltenheit_start: 0.58
+  - id: kindersitz
+    name: "Kindersitz"
+    aliase: []
+    schaetzung: 0.59
+    seltenheit_start: 0.59
+  - id: spielzeug
+    name: "Spielzeug"
+    aliase: []
+    schaetzung: 0.6
+    seltenheit_start: 0.6
+  - id: hund
+    name: "Hund"
+    aliase: []
+    schaetzung: 0.6
+    seltenheit_start: 0.6
+  - id: regenschirm
+    name: "Regenschirm"
+    aliase: []
+    schaetzung: 0.61
+    seltenheit_start: 0.61
+  - id: decke
+    name: "Decke"
+    aliase: []
+    schaetzung: 0.62
+    seltenheit_start: 0.62
+  - id: einkaeufe
+    name: "Einkäufe"
+    aliase: ["Einkaufstüten"]
+    schaetzung: 0.63
+    seltenheit_start: 0.63
+  - id: koffer
+    name: "Koffer"
+    aliase: ["Gepäck"]
+    schaetzung: 0.63
+    seltenheit_start: 0.63
+  - id: duftbaum
+    name: "Duftbaum"
+    aliase: []
+    schaetzung: 0.64
+    seltenheit_start: 0.64
+  - id: kopfhoerer
+    name: "Kopfhörer"
+    aliase: []
+    schaetzung: 0.65
+    seltenheit_start: 0.65
+  - id: cds
+    name: "CDs"
+    aliase: []
+    schaetzung: 0.65
+    seltenheit_start: 0.65
+  - id: fahrzeugpapiere
+    name: "Fahrzeugpapiere"
+    aliase: ["Fahrzeugschein"]
+    schaetzung: 0.66
+    seltenheit_start: 0.66
+  - id: fuehrerschein
+    name: "Führerschein"
+    aliase: []
+    schaetzung: 0.67
+    seltenheit_start: 0.67
+  - id: tankkarte
+    name: "Tankkarte"
+    aliase: []
+    schaetzung: 0.67
+    seltenheit_start: 0.67
+  - id: kleingeld
+    name: "Kleingeld"
+    aliase: ["Münzen"]
+    schaetzung: 0.68
+    seltenheit_start: 0.68
+  - id: ersatzschluessel
+    name: "Ersatzschlüssel"
+    aliase: []
+    schaetzung: 0.69
+    seltenheit_start: 0.69
+  - id: taschenlampe
+    name: "Taschenlampe"
+    aliase: []
+    schaetzung: 0.7
+    seltenheit_start: 0.7
+  - id: starthilfekabel
+    name: "Starthilfekabel"
+    aliase: []
+    schaetzung: 0.7
+    seltenheit_start: 0.7
+  - id: abschleppseil
+    name: "Abschleppseil"
+    aliase: []
+    schaetzung: 0.71
+    seltenheit_start: 0.71
+  - id: luftpumpe
+    name: "Luftpumpe"
+    aliase: []
+    schaetzung: 0.72
+    seltenheit_start: 0.72
+  - id: reifendruckpruefer
+    name: "Reifendruckprüfer"
+    aliase: []
+    schaetzung: 0.72
+    seltenheit_start: 0.72
+  - id: werkzeug
+    name: "Werkzeug"
+    aliase: []
+    schaetzung: 0.73
+    seltenheit_start: 0.73
+  - id: frostschutzmittel
+    name: "Frostschutzmittel"
+    aliase: []
+    schaetzung: 0.73
+    seltenheit_start: 0.73
+  - id: scheibenwischwasser
+    name: "Scheibenwischwasser"
+    aliase: []
+    schaetzung: 0.74
+    seltenheit_start: 0.74
+  - id: motoroel
+    name: "Motoröl"
+    aliase: []
+    schaetzung: 0.75
+    seltenheit_start: 0.75
+  - id: feuerloescher
+    name: "Feuerlöscher"
+    aliase: []
+    schaetzung: 0.75
+    seltenheit_start: 0.75
+  - id: dachtraeger
+    name: "Dachträger"
+    aliase: []
+    schaetzung: 0.76
+    seltenheit_start: 0.76
+  - id: fahrradtraeger
+    name: "Fahrradträger"
+    aliase: []
+    schaetzung: 0.77
+    seltenheit_start: 0.77
+  - id: anhaengerkupplung
+    name: "Anhängerkupplung"
+    aliase: []
+    schaetzung: 0.77
+    seltenheit_start: 0.77
+  - id: rueckfahrkamera
+    name: "Rückfahrkamera"
+    aliase: []
+    schaetzung: 0.78
+    seltenheit_start: 0.78
+  - id: bildschirm
+    name: "Bildschirm"
+    aliase: ["Display"]
+    schaetzung: 0.78
+    seltenheit_start: 0.78
+  - id: tempomat
+    name: "Tempomat"
+    aliase: []
+    schaetzung: 0.79
+    seltenheit_start: 0.79
+  - id: sitzheizung
+    name: "Sitzheizung"
+    aliase: []
+    schaetzung: 0.8
+    seltenheit_start: 0.8
+  - id: schiebedach
+    name: "Schiebedach"
+    aliase: []
+    schaetzung: 0.8
+    seltenheit_start: 0.8
+  - id: fensterheber
+    name: "Fensterheber"
+    aliase: []
+    schaetzung: 0.81
+    seltenheit_start: 0.81
+  - id: tuergriff
+    name: "Türgriff"
+    aliase: []
+    schaetzung: 0.81
+    seltenheit_start: 0.81
+  - id: innenbeleuchtung
+    name: "Innenbeleuchtung"
+    aliase: []
+    schaetzung: 0.82
+    seltenheit_start: 0.82
+  - id: mittelkonsole
+    name: "Mittelkonsole"
+    aliase: []
+    schaetzung: 0.83
+    seltenheit_start: 0.83
+  - id: armlehne
+    name: "Armlehne"
+    aliase: []
+    schaetzung: 0.83
+    seltenheit_start: 0.83
+  - id: lautsprecher
+    name: "Lautsprecher"
+    aliase: []
+    schaetzung: 0.84
+    seltenheit_start: 0.84
+  - id: antenne
+    name: "Antenne"
+    aliase: []
+    schaetzung: 0.84
+    seltenheit_start: 0.84
+  - id: lueftung
+    name: "Lüftung"
+    aliase: []
+    schaetzung: 0.85
+    seltenheit_start: 0.85
+  - id: thermometer
+    name: "Thermometer"
+    aliase: []
+    schaetzung: 0.86
+    seltenheit_start: 0.86
+  - id: uhr
+    name: "Uhr"
+    aliase: []
+    schaetzung: 0.86
+    seltenheit_start: 0.86
+  - id: tankanzeige
+    name: "Tankanzeige"
+    aliase: []
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+  - id: kilometerzaehler
+    name: "Kilometerzähler"
+    aliase: []
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+  - id: vignette
+    name: "Vignette"
+    aliase: []
+    schaetzung: 0.88
+    seltenheit_start: 0.88
+  - id: mautbox
+    name: "Mautbox"
+    aliase: []
+    schaetzung: 0.88
+    seltenheit_start: 0.88
+  - id: dashcam
+    name: "Dashcam"
+    aliase: []
+    schaetzung: 0.89
+    seltenheit_start: 0.89
+    jackpot: true
+  - id: kotztuete
+    name: "Kotztüte"
+    aliase: ["Spucktüte"]
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+  - id: kekse
+    name: "Kekse"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+  - id: hundebox
+    name: "Hundebox"
+    aliase: []
+    schaetzung: 0.91
+    seltenheit_start: 0.91
+    jackpot: true
+  - id: gummistiefel
+    name: "Gummistiefel"
+    aliase: []
+    schaetzung: 0.91
+    seltenheit_start: 0.91
+  - id: jacke
+    name: "Jacke"
+    aliase: []
+    schaetzung: 0.92
+    seltenheit_start: 0.92
+  - id: picknickdecke
+    name: "Picknickdecke"
+    aliase: []
+    schaetzung: 0.92
+    seltenheit_start: 0.92
+  - id: sonnenschutz
+    name: "Sonnenschutz"
+    aliase: []
+    schaetzung: 0.93
+    seltenheit_start: 0.93
+  - id: tankdeckel
+    name: "Tankdeckel"
+    aliase: []
+    schaetzung: 0.93
+    seltenheit_start: 0.93
+  - id: ruecksitzbank
+    name: "Rücksitzbank"
+    aliase: ["Rückbank"]
+    schaetzung: 0.94
+    seltenheit_start: 0.94
+  - id: sonnenrollo
+    name: "Sonnenrollo"
+    aliase: []
+    schaetzung: 0.94
+    seltenheit_start: 0.94
+  - id: notfallhammer
+    name: "Notfallhammer"
+    aliase: []
+    schaetzung: 0.95
+    seltenheit_start: 0.95

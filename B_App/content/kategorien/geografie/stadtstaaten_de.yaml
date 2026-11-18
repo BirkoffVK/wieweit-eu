@@ -1,0 +1,28 @@
+id: stadtstaaten_de
+frage: "Nenne einen deutschen Stadtstaat"
+grenzen: "Die drei Bundesländer, die aus einer Stadt bestehen."
+bereich: geografie
+schwierigkeit: mittel         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
+basis: bundeslaender_de
+typ: geschlossen
+kurzliste: true            # kratki zatvoreni popis: barem jedan dnevno (smiješni krivi odgovori)
+routen: [de, at, ch]
+quelle: "llm"
+stand: "2026-11-17"
+antworten:
+  - id: berlin
+    name: "Berlin"
+    aliase: []
+    schaetzung: 0.05
+    seltenheit_start: 0.05
+  - id: hamburg
+    name: "Hamburg"
+    aliase: []
+    schaetzung: 0.64
+    seltenheit_start: 0.64
+  - id: bremen
+    name: "Bremen"
+    aliase: ["Freie Hansestadt Bremen"]
+    schaetzung: 0.95
+    seltenheit_start: 0.95
+    jackpot: true

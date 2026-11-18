@@ -1,0 +1,113 @@
+id: fussball_positionen
+frage: "Nenne eine Position im Fußball"
+grenzen: "Positionen und Rollen der Spieler auf dem Platz."
+bereich: sport
+schwierigkeit: leicht         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
+basis: fussball
+typ: geschlossen
+kurzliste: true            # kratki zatvoreni popis: barem jedan dnevno (smiješni krivi odgovori)
+routen: [de, at, ch]
+quelle: "llm"
+stand: "2026-11-17"
+antworten:
+  - id: torwart
+    name: "Torwart"
+    aliase: ["Torhüter", "Keeper"]
+    schaetzung: 0.05
+    seltenheit_start: 0.05
+  - id: stuermer
+    name: "Stürmer"
+    aliase: []
+    schaetzung: 0.2
+    seltenheit_start: 0.2
+  - id: verteidiger
+    name: "Verteidiger"
+    aliase: ["Abwehrspieler"]
+    schaetzung: 0.28
+    seltenheit_start: 0.28
+  - id: mittelfeldspieler
+    name: "Mittelfeldspieler"
+    aliase: ["Mittelfeld"]
+    schaetzung: 0.35
+    seltenheit_start: 0.35
+  - id: innenverteidiger
+    name: "Innenverteidiger"
+    aliase: []
+    schaetzung: 0.4
+    seltenheit_start: 0.4
+  - id: aussenverteidiger
+    name: "Außenverteidiger"
+    aliase: []
+    schaetzung: 0.45
+    seltenheit_start: 0.45
+  - id: mittelstuermer
+    name: "Mittelstürmer"
+    aliase: []
+    schaetzung: 0.5
+    seltenheit_start: 0.5
+  - id: libero
+    name: "Libero"
+    aliase: []
+    schaetzung: 0.54
+    seltenheit_start: 0.54
+  - id: sechser
+    name: "Sechser"
+    aliase: ["Defensives Mittelfeld"]
+    schaetzung: 0.59
+    seltenheit_start: 0.59
+  - id: zehner
+    name: "Zehner"
+    aliase: ["Offensives Mittelfeld", "Spielmacher"]
+    schaetzung: 0.62
+    seltenheit_start: 0.62
+  - id: rechtsaussen
+    name: "Rechtsaußen"
+    aliase: []
+    schaetzung: 0.66
+    seltenheit_start: 0.66
+  - id: linksaussen
+    name: "Linksaußen"
+    aliase: []
+    schaetzung: 0.7
+    seltenheit_start: 0.7
+  - id: fluegelspieler
+    name: "Flügelspieler"
+    aliase: ["Außenstürmer"]
+    schaetzung: 0.73
+    seltenheit_start: 0.73
+  - id: achter
+    name: "Achter"
+    aliase: []
+    schaetzung: 0.77
+    seltenheit_start: 0.77
+  - id: neun
+    name: "Neun"
+    aliase: ["Neuner"]
+    schaetzung: 0.8
+    seltenheit_start: 0.8
+  - id: kapitaen
+    name: "Kapitän"
+    aliase: []
+    schaetzung: 0.83
+    seltenheit_start: 0.83
+  - id: joker
+    name: "Joker"
+    aliase: []
+    schaetzung: 0.86
+    seltenheit_start: 0.86
+  - id: falsche-neun
+    name: "Falsche Neun"
+    aliase: []
+    schaetzung: 0.89
+    seltenheit_start: 0.89
+  - id: manndecker
+    name: "Manndecker"
+    aliase: []
+    schaetzung: 0.92
+    seltenheit_start: 0.92
+  - id: vorstopper
+    name: "Vorstopper"
+    aliase: []
+    schaetzung: 0.95
+    seltenheit_start: 0.95
+    jackpot: true

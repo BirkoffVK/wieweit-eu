@@ -1,0 +1,58 @@
+id: schwimmstile
+frage: "Nenne einen Schwimmstil"
+grenzen: "Schwimmstile und Wettkampfarten im Schwimmen."
+bereich: sport
+schwierigkeit: mittel         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
+basis: schwimmen
+typ: geschlossen
+kurzliste: true            # kratki zatvoreni popis: barem jedan dnevno (smiješni krivi odgovori)
+routen: [de, at, ch]
+quelle: "llm"
+stand: "2026-11-17"
+antworten:
+  - id: brustschwimmen
+    name: "Brustschwimmen"
+    aliase: ["Brust"]
+    schaetzung: 0.05
+    seltenheit_start: 0.05
+  - id: kraul
+    name: "Kraul"
+    aliase: ["Kraulen", "Freistil"]
+    schaetzung: 0.31
+    seltenheit_start: 0.31
+  - id: rueckenschwimmen
+    name: "Rückenschwimmen"
+    aliase: ["Rücken"]
+    schaetzung: 0.44
+    seltenheit_start: 0.44
+  - id: schmetterling
+    name: "Schmetterling"
+    aliase: ["Delfin", "Butterfly"]
+    schaetzung: 0.55
+    seltenheit_start: 0.55
+  - id: lagen
+    name: "Lagen"
+    aliase: ["Lagenschwimmen"]
+    schaetzung: 0.64
+    seltenheit_start: 0.64
+  - id: hundepaddeln
+    name: "Hundepaddeln"
+    aliase: []
+    schaetzung: 0.73
+    seltenheit_start: 0.73
+  - id: seitenschwimmen
+    name: "Seitenschwimmen"
+    aliase: []
+    schaetzung: 0.81
+    seltenheit_start: 0.81
+    jackpot: true
+  - id: tauchen
+    name: "Tauchen"
+    aliase: []
+    schaetzung: 0.88
+    seltenheit_start: 0.88
+  - id: staffel
+    name: "Staffel"
+    aliase: []
+    schaetzung: 0.95
+    seltenheit_start: 0.95

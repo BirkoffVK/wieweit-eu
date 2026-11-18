@@ -29,6 +29,13 @@
   --k-text-rand: #FFFFFF;
   --ich: #F4B41E;
   --ich-rand: #14191B;
+  /* tarifne zone (polja) */
+  --z0: #EAF2EF; --z1: #F3EEE2; --z2: #E6EEF4; --z3: #F2E9EC; --z4: #EDEFE3;
+  --z-rand: #FFFFFF;
+  --z-hin: #7FC1D6;
+  --z-rueck: #F7D27A;
+  --z-frueher: #D3E4E9;
+  --z-moeglich-rand: #1C6E8C;
   color-scheme: light;
 }
 [data-theme="dunkel"] {
@@ -52,6 +59,12 @@
   --k-text-rand: #0A0A0A;
   --ich: #F4B41E;
   --ich-rand: #FFF6DC;
+  --z0: #13242B; --z1: #1A2226; --z2: #112029; --z3: #1B2028; --z4: #172624;
+  --z-rand: #0B1316;
+  --z-hin: #1F6E87;
+  --z-rueck: #8A6A1C;
+  --z-frueher: #1A3540;
+  --z-moeglich-rand: #2A8DB0;
   color-scheme: dark;
 }
 
@@ -62,11 +75,19 @@ button, input, select { font: inherit; color: inherit; }
 
 .seite { max-width: 560px; margin: 0 auto; padding: 12px 16px 32px; min-height: 100dvh; display: flex; flex-direction: column; gap: 0; }
 .kopf { display: flex; justify-content: space-between; align-items: center; padding: 4px 0 10px; }
-.marke { font-weight: 700; font-size: 1.35rem; letter-spacing: -0.01em; }
+/* naziv se nikad ne prelama: na uskom zaslonu se smanjuje (18. 11. 2026) */
+.marke { font: inherit; font-weight: 700; font-size: clamp(1.05rem, 5vw, 1.35rem); letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; white-space: nowrap; flex: none; background: none; border: 0; padding: 0; color: inherit; cursor: pointer; }
+.marke-logo { height: 1.2em; width: auto; flex: none; }
 .gelb { color: var(--gelb); }
-.kopf-info { display: flex; gap: 12px; color: var(--leise); font-size: 0.9rem; align-items: center; }
+.kopf-info { display: flex; gap: 12px; color: var(--leise); font-size: 0.9rem; align-items: center; white-space: nowrap; flex: none; }
 .kopf-info .km { color: var(--gelb-text); font-weight: 600; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
 .thema { background: var(--flaeche); border: 1px solid var(--linie); border-radius: 999px; width: 34px; height: 34px; cursor: pointer; font-size: 0.95rem; }
+.konto-knopf { position: relative; display: inline-flex; align-items: center; justify-content: center; padding: 0; flex: none; }
+.konto-knopf .konto-figur { filter: grayscale(1); opacity: 0.55; }
+.konto-knopf.an { border-color: #3FAD6A; }
+.konto-knopf.an .konto-figur { filter: none; opacity: 1; }
+.konto-haken { position: absolute; right: -4px; bottom: -4px; width: 16px; height: 16px; border-radius: 50%; background: #3FAD6A; color: #fff; font-size: 10px; line-height: 16px; font-weight: 700; text-align: center; }
+@media (max-width: 420px) { .kopf-info { gap: 8px; } }
 .leise { color: var(--leise); }
 .klein { font-size: 0.82rem; }
 
@@ -77,8 +98,15 @@ button, input, select { font: inherit; color: inherit; }
 .k-nachbar { fill: var(--k-nachbar); stroke: var(--k-nachbar-rand); stroke-width: 1; }
 .k-land { fill: var(--k-land); stroke: var(--k-land-rand); stroke-width: 1; }
 .k-see { fill: var(--k-see); }
+.k-feld { stroke: var(--z-rand); stroke-linejoin: round; transition: fill 0.35s ease; }
+.k-feld.z0 { fill: var(--z0); } .k-feld.z1 { fill: var(--z1); } .k-feld.z2 { fill: var(--z2); } .k-feld.z3 { fill: var(--z3); } .k-feld.z4 { fill: var(--z4); }
+.k-feld.frueher { fill: var(--z-frueher); }
+.k-feld.hin { fill: var(--z-hin); }
+.k-feld.rueck { fill: var(--z-rueck); }
+.k-feld.moeglich { stroke: var(--z-moeglich-rand); stroke-dasharray: 5 4; }
 .k-gleis { stroke: var(--k-gleis); stroke-linecap: round; }
 .k-route { fill: none; stroke: var(--k-route); stroke-linecap: round; stroke-linejoin: round; opacity: 0.9; }
+.k-route.rueck { stroke: var(--gelb-text); opacity: 0.75; stroke-dasharray: 2 10; }
 .k-seg { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .k-st circle { fill: var(--k-st-fuell); stroke: var(--k-gleis); }
 .k-st.auf circle { stroke: var(--k-route); }
@@ -148,6 +176,12 @@ h3 { font-size: 1.05rem; margin: 0 0 4px; }
 .eingabe input:focus { outline: 2px solid var(--teal-hell); }
 .meldung { margin: 0; color: var(--rot); }
 .versuche { margin: 0; color: var(--leise); font-size: 0.88rem; }
+/* 03d: status vlastitih neprepoznatih upisa u Fahrtenbuchu */
+.pruefung { list-style: none; margin: 0 0 8px; padding: 0; font-size: 0.88rem; }
+.pruefung li { padding: 1px 0; }
+.pruefung .offen { color: #8a6d00; }
+.pruefung .anerkannt { color: #2e8b57; }
+.pruefung .abgelehnt { color: #9a3b3b; }
 .vorschlag p { margin: 0 0 10px; font-size: 1.1rem; }
 
 /* ---------- vožnja ---------- */
@@ -184,8 +218,6 @@ h3 { font-size: 1.05rem; margin: 0 0 4px; }
 .fs-halt:not(:last-child)::after { content: ""; position: absolute; right: -14px; top: 50%; width: 14px; border-top: 3px solid var(--teal); }
 .fs-halt.rueck { border-color: var(--teal); }
 .fs-wende { font-weight: 700; color: var(--teal); margin-right: 10px; }
-.reisebericht { background: var(--flaeche); border: 1px solid var(--linie); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; font-style: italic; box-shadow: var(--schatten); }
-.reisebericht .leise { font-style: normal; }
 .teilen { background: var(--flaeche); border: 1px solid var(--linie); border-radius: 12px; padding: 12px; white-space: pre-wrap; font-family: inherit; margin: 4px 0; }
 .abstand { margin-top: 10px; }
 .auswertung { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
@@ -220,8 +252,174 @@ h3 { font-size: 1.05rem; margin: 0 0 4px; }
 .fahrtenbuch li.rueck::before { border-color: var(--gelb); }
 .fb-emoji { font-size: 1.15rem; grid-row: span 2; align-self: center; }
 .fb-ort { font-weight: 600; }
-.fb-km { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--gelb-text); }
+.fb-km { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--gelb-text); text-align: right; }
+.fb-km small { display: block; color: var(--teal); font-weight: 600; font-size: 0.78rem; }
+.flaeche-zeile { display: flex; gap: 6px 14px; flex-wrap: wrap; font-size: 0.9rem; }
+.flaeche-zeile b { font-variant-numeric: tabular-nums; }
+.gesamt-de { background: var(--flaeche-2); border-radius: 10px; padding: 8px 12px; font-size: 0.9rem; }
 .fb-info { grid-column: 2 / -1; color: var(--leise); font-size: 0.82rem; }
 .fb-start .fb-info { grid-column: 2 / -1; }
 .fahrtenbuch li.fb-wende { display: block; margin: 4px 0; padding: 4px 10px; background: var(--flaeche-2); border-radius: 8px; font-weight: 600; color: var(--teal); font-size: 0.88rem; }
 .fahrtenbuch li.fb-wende::before { border-color: var(--teal); background: var(--teal); top: 10px; }
+
+/* ---------- broj pitanja, zaključan Rückfahrt ---------- */
+.zaehler { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.zaehler-nr { font-size: 0.95rem; color: var(--leise); font-weight: 600; letter-spacing: 0.02em; }
+.zaehler-nr b { color: var(--tinte); font-size: 1.35rem; }
+.zaehler-punkte { display: flex; gap: 5px; }
+.zaehler-punkte span { width: 12px; height: 12px; border-radius: 50%; background: var(--flaeche-2); border: 2px solid var(--linie); }
+.zaehler-punkte span.jetzt { border-color: var(--gelb); background: var(--flaeche); box-shadow: 0 0 0 2px #F4B41E55; }
+.zaehler.rueck .zaehler-punkte span.jetzt { border-color: var(--teal); box-shadow: 0 0 0 2px #1C6E8C44; }
+.fahrt-kopf .zaehler { margin-bottom: 6px; }
+.rueck-sperre { display: flex; flex-direction: column; gap: 8px; }
+.rueck-sperre p { margin: 0; background: var(--flaeche-2); border-radius: 10px; padding: 8px 12px; font-size: 0.92rem; }
+
+/* ---------- navigacija (mobitel: traka dolje, računalo: u zaglavlju) ---------- */
+.navi { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; justify-content: space-around; background: var(--flaeche); border-top: 1px solid var(--linie); padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); box-shadow: 0 -2px 12px rgba(20, 25, 27, 0.06); }
+.navi button { flex: 1; background: none; border: 0; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 2px; color: var(--leise); font-size: 0.68rem; font-weight: 600; cursor: pointer; border-radius: 10px; }
+.navi-emoji { font-size: 1.3rem; line-height: 1.1; }
+.navi button.an { color: var(--tinte); background: var(--flaeche-2); }
+.navi.versteckt { display: none; }
+.seite { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+
+/* ---------- mala karta iznad pitanja (mobitel) ---------- */
+.mini-karte { margin: 0 0 10px; }
+.mini-karte .karte { aspect-ratio: auto; height: 150px; max-height: none; transition: height 0.2s ease; }
+@media (pointer: coarse) {
+  .mini-karte.klein .karte { height: 72px; }
+}
+
+/* ---------- prikazi: Karte, Statistik, Mehr ---------- */
+.ansicht-titel { margin: 4px 0 0; font-size: 1.4rem; }
+.land-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.land-liste li { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 3rem; gap: 10px; align-items: center; font-size: 0.9rem; }
+.land-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.land-balken { height: 8px; background: var(--flaeche-2); border-radius: 4px; overflow: hidden; }
+.land-balken span { display: block; height: 100%; background: var(--z-hin); }
+.land-zahl { text-align: right; font-variant-numeric: tabular-nums; color: var(--leise); }
+.stat-kacheln { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.stat-kacheln div { background: var(--flaeche); border: 1px solid var(--linie); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; align-items: center; box-shadow: var(--schatten); }
+.stat-kacheln b { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.stat-kacheln span { color: var(--leise); font-size: 0.78rem; }
+.tage-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.tage-liste li { background: var(--flaeche); border: 1px solid var(--linie); border-radius: 12px; padding: 8px 12px; display: grid; grid-template-columns: 1fr auto; gap: 0 10px; }
+.tl-datum { color: var(--leise); font-size: 0.8rem; }
+.tl-strecke { font-weight: 600; grid-column: 1; }
+.tl-wert { grid-column: 2; grid-row: 1 / span 2; align-self: center; text-align: right; font-variant-numeric: tabular-nums; }
+.tl-info { grid-column: 1 / -1; color: var(--leise); font-size: 0.8rem; }
+.aenderungen { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 0.92rem; }
+.mehr-zeile { justify-content: space-between; align-items: center; }
+
+/* ---------- široki ekran: navigacija gore, karta lijevo, sadržaj desno ---------- */
+@media (min-width: 900px) {
+  .seite { max-width: 1180px; padding-bottom: 32px; }
+  .kopf { position: sticky; top: 0; z-index: 20; background: var(--bg); gap: 16px; }
+  .navi { position: static; z-index: auto; flex: 1; justify-content: center; gap: 4px; background: none; border: 0; box-shadow: none; padding: 0; }
+  .navi button { flex: 0 0 auto; flex-direction: row; gap: 6px; font-size: 0.9rem; padding: 6px 12px; }
+  .navi-emoji { font-size: 1.05rem; }
+  .navi.versteckt { display: flex; visibility: hidden; }
+}
+/* široki ekran, ali malo mjesta u zaglavlju (navigacija gore): sve se malo smanji umjesto prelamanja */
+@media (min-width: 900px) and (max-width: 1150px) {
+  .kopf { gap: 10px; }
+  .marke { font-size: 1.15rem; }
+  .navi button { padding: 6px 8px; font-size: 0.84rem; gap: 4px; }
+  .kopf-info { gap: 8px; }
+}
+@media (min-width: 900px) {
+  .seite:not(.ohne-karte) > :not(.kopf):not(.karte-rahmen) { margin-left: calc(50% + 14px); }
+  .seite > .karte-rahmen {
+    position: fixed;
+    top: 72px;
+    left: calc((100vw - min(100vw, 1180px)) / 2 + 16px);
+    width: calc((min(100vw, 1180px) - 32px) / 2 - 14px);
+    z-index: 5;
+  }
+  .seite > .karte-rahmen .karte,
+  .mini-karte .karte { aspect-ratio: 3 / 4; height: auto; max-height: calc(100dvh - 90px); }
+  .mini-karte { margin: 0; }
+  .seite.ohne-karte { max-width: 760px; }
+}
+
+/* ---------- animacije: vozilo, osvajanje polja, Replay ---------- */
+.k-fahrzeug text { pointer-events: none; }
+.k-fahrzeug .k-ich { fill: var(--flaeche); stroke: var(--ich); }
+.k-feld.hin, .k-feld.rueck { animation: feld-ein 0.9s ease-out; }
+@keyframes feld-ein {
+  0% { fill: var(--gelb); }
+  35% { fill: var(--gelb); }
+}
+.k-replay { position: absolute; left: 10px; bottom: 10px; background: var(--tinte); color: var(--bg); border: 0; border-radius: 10px; padding: 7px 14px; font-weight: 600; font-size: 0.9rem; cursor: pointer; box-shadow: var(--schatten); }
+.k-replay.an { background: var(--rot); color: #fff; }
+@media (prefers-reduced-motion: reduce) {
+  .k-feld.hin, .k-feld.rueck { animation: none; }
+}
+
+/* ---------- prepoznavanje: priznato uz ispravak ---------- */
+.korrektur { margin: 4px 0 0; font-size: 0.88rem; color: var(--teal); }
+
+/* Tagesdreieck (Sprint 01): 3 ravnopravne stanice → polazište, zatim jedan od dva cilja */
+.k-dreieck { fill: none; stroke: var(--k-route); stroke-opacity: 0.35; stroke-dasharray: 2 7; stroke-linecap: round; stroke-linejoin: round; }
+.fahrkarte.dreieck-wahl { display: flex; flex-direction: column; gap: 8px; }
+.fahrkarte.dreieck-wahl::after { display: none; }
+.fahrkarte.dreieck-wahl .fk-kopf { padding-bottom: 4px; border-bottom: 2px dashed var(--linie); }
+.dw-schritt { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--leise); margin-top: 4px; }
+.dw-schritt.aus { opacity: 0.5; }
+.dw-nr { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--tinte); color: var(--flaeche); font-size: 0.75rem; }
+.dw-reihe { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.dw-reihe.zwei { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dw-bhf { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 64px; padding: 8px 6px; background: var(--flaeche-2); border: 2px solid var(--linie); border-radius: 12px; font-weight: 600; font-size: 0.95rem; line-height: 1.15; text-align: center; color: var(--tinte); cursor: pointer; overflow-wrap: anywhere; }
+.dw-bhf small { font-weight: 500; color: var(--leise); font-size: 0.78rem; }
+.dw-bhf:hover { border-color: var(--tinte); }
+.dw-bhf:focus-visible { outline: 3px solid var(--gelb); outline-offset: 2px; }
+.dw-bhf.an { background: var(--gelb); border-color: var(--tinte); color: #0A0A0A; }
+.dw-bhf.an small { color: #0A0A0A; }
+.dw-punkt { width: 12px; height: 12px; border-radius: 50%; border: 3px solid #2E9E5B; background: var(--k-st-fuell); }
+.dw-bhf.ziel .dw-punkt { border-color: var(--rot); }
+.dw-bhf.an .dw-punkt { background: var(--tinte); border-color: var(--tinte); }
+.dw-hinweis { grid-column: 1 / -1; margin: 0; padding: 6px 0; }
+.dw-richtung { font-weight: 700; font-size: 1.05rem; color: var(--tinte); margin-bottom: 2px; }
+.strecke-heute { margin-top: 12px; }
+.strecke-heute summary { cursor: pointer; font-weight: 600; }
+.strecke-heute ul { margin: 6px 0 0; padding-left: 18px; }
+
+/* Sprint 02c: stanje spremanja na serveru */
+.speicher-hinweis { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 10px 0; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--linie); background: var(--flaeche); font-size: 0.92rem; }
+.speicher-hinweis.ok { border-color: #3FAD6A; }
+.speicher-hinweis.fehler { border-color: #D64545; }
+.speicher-hinweis.spass { border-style: dashed; }
+.speicher-hinweis .knopf { padding: 6px 12px; }
+
+/* Fahrtenbuch kao jedna lista: redak se otvara i pokazuje pitanje i sve odgovore */
+.fahrtenbuch li.fb-frage { display: block; }
+.fb-frage > details > summary { display: grid; grid-template-columns: 2rem 1fr auto; column-gap: 8px; cursor: pointer; list-style: none; }
+.fb-frage > details > summary::-webkit-details-marker { display: none; }
+.fb-frage .fb-ort::after { content: " ▸"; color: var(--leise); font-weight: 400; font-size: 0.8em; }
+.fb-frage > details[open] .fb-ort::after { content: " ▾"; }
+.fb-frage .fb-info b { color: var(--text, inherit); font-weight: 600; }
+.fb-frage-text { grid-column: 2 / -1; color: var(--leise); font-size: 0.82rem; font-style: italic; }
+.fb-frage .details { padding: 6px 0 6px 2.5rem; }
+
+/* Sprint 02: račun (e-pošta s kodom) */
+.konto-box { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--linie); background: var(--flaeche); }
+.konto-box.kompakt { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; font-size: 0.92rem; }
+.konto-box p { margin: 0; }
+.konto-ok { color: #3FAD6A; font-weight: 600; }
+.konto-hinweis-hg { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(20, 25, 27, 0.45); }
+.konto-hinweis { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 14px; padding: 18px; border-radius: 16px; background: var(--flaeche); border: 1px solid var(--linie); box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25); }
+.konto-hinweis p { margin: 0; line-height: 1.45; }
+/* Fahrgast (02e) */
+.fg-name { margin: 0; font-size: 1.3rem; font-weight: 700; overflow-wrap: anywhere; }
+.fg-feld { display: flex; flex-direction: column; gap: 6px; }
+.fg-feld > span { font-size: 0.85rem; font-weight: 600; color: var(--leise); }
+.fg-feld select, .fg-ort select, .fg-ort input { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--linie); background: var(--flaeche-2); color: inherit; font-size: 1rem; }
+.fg-ort { display: flex; gap: 8px; }
+.fg-ort input { flex: 1; min-width: 0; }
+.fg-treffer { list-style: none; margin: 0; padding: 0; border: 1px solid var(--linie); border-radius: 12px; overflow: hidden; }
+.fg-treffer button { width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 10px 12px; border: 0; border-bottom: 1px solid var(--linie); background: var(--flaeche); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.fg-treffer li:last-child button { border-bottom: 0; }
+.fg-treffer .leise { font-size: 0.82rem; white-space: nowrap; }
+.fg-loeschen { display: flex; flex-direction: column; gap: 8px; }
+.fg-rot { background: var(--rot); border-color: var(--rot); color: #fff; }
+.konto-links { gap: 8px; flex-wrap: wrap; }
+.konto-links .knopf { padding: 6px 12px; font-size: 0.88rem; }

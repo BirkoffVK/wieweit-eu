@@ -1,0 +1,28 @@
+id: flagge_de
+frage: "Nenne eine Farbe der deutschen Flagge"
+grenzen: "Die drei Farben der Bundesflagge."
+bereich: alltag
+schwierigkeit: leicht         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
+basis: farben
+typ: geschlossen
+kurzliste: true            # kratki zatvoreni popis: barem jedan dnevno (smiješni krivi odgovori)
+routen: [de, at, ch]
+quelle: "llm"
+stand: "2026-11-17"
+antworten:
+  - id: schwarz
+    name: "Schwarz"
+    aliase: []
+    schaetzung: 0.05
+    seltenheit_start: 0.05
+  - id: rot
+    name: "Rot"
+    aliase: []
+    schaetzung: 0.64
+    seltenheit_start: 0.64
+  - id: gold
+    name: "Gold"
+    aliase: ["Gelb"]
+    schaetzung: 0.95
+    seltenheit_start: 0.95
+    jackpot: true

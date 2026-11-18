@@ -1,0 +1,33 @@
+id: jahreszeiten
+frage: "Nenne eine Jahreszeit"
+grenzen: "Die vier Jahreszeiten."
+bereich: natur
+schwierigkeit: leicht         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
+basis: kalender
+typ: geschlossen
+kurzliste: true            # kratki zatvoreni popis: barem jedan dnevno (smiješni krivi odgovori)
+routen: [de, at, ch]
+quelle: "llm"
+stand: "2026-11-17"
+antworten:
+  - id: sommer
+    name: "Sommer"
+    aliase: []
+    schaetzung: 0.05
+    seltenheit_start: 0.05
+  - id: winter
+    name: "Winter"
+    aliase: []
+    schaetzung: 0.52
+    seltenheit_start: 0.52
+  - id: fruehling
+    name: "Frühling"
+    aliase: ["Frühjahr", "Lenz"]
+    schaetzung: 0.76
+    seltenheit_start: 0.76
+  - id: herbst
+    name: "Herbst"
+    aliase: []
+    schaetzung: 0.95
+    seltenheit_start: 0.95
+    jackpot: true

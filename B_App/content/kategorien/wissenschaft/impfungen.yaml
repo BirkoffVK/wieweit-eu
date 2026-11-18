@@ -1,0 +1,173 @@
+id: impfungen
+frage: "Nenne eine Krankheit, gegen die man impfen kann"
+grenzen: "Krankheiten, gegen die es eine zugelassene Impfung gibt."
+bereich: wissenschaft
+schwierigkeit: schwer         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
+basis: medizin
+typ: geschlossen
+routen: [de, at, ch]
+quelle: "llm"
+stand: "2026-11-17"
+antworten:
+  - id: grippe
+    name: "Grippe"
+    aliase: ["Influenza"]
+    schaetzung: 0.05
+    seltenheit_start: 0.05
+  - id: masern
+    name: "Masern"
+    aliase: []
+    schaetzung: 0.16
+    seltenheit_start: 0.16
+  - id: corona
+    name: "Corona"
+    aliase: ["Covid-19", "Covid"]
+    schaetzung: 0.22
+    seltenheit_start: 0.22
+  - id: tetanus
+    name: "Tetanus"
+    aliase: ["Wundstarrkrampf"]
+    schaetzung: 0.27
+    seltenheit_start: 0.27
+  - id: polio
+    name: "Polio"
+    aliase: ["Kinderlähmung"]
+    schaetzung: 0.31
+    seltenheit_start: 0.31
+  - id: mumps
+    name: "Mumps"
+    aliase: []
+    schaetzung: 0.35
+    seltenheit_start: 0.35
+  - id: roeteln
+    name: "Röteln"
+    aliase: []
+    schaetzung: 0.39
+    seltenheit_start: 0.39
+  - id: windpocken
+    name: "Windpocken"
+    aliase: []
+    schaetzung: 0.42
+    seltenheit_start: 0.42
+  - id: keuchhusten
+    name: "Keuchhusten"
+    aliase: []
+    schaetzung: 0.45
+    seltenheit_start: 0.45
+  - id: diphtherie
+    name: "Diphtherie"
+    aliase: []
+    schaetzung: 0.48
+    seltenheit_start: 0.48
+  - id: hepatitis-b
+    name: "Hepatitis B"
+    aliase: []
+    schaetzung: 0.51
+    seltenheit_start: 0.51
+  - id: hepatitis-a
+    name: "Hepatitis A"
+    aliase: []
+    schaetzung: 0.53
+    seltenheit_start: 0.53
+  - id: fsme
+    name: "FSME"
+    aliase: ["Zecken"]
+    schaetzung: 0.56
+    seltenheit_start: 0.56
+  - id: tollwut
+    name: "Tollwut"
+    aliase: []
+    schaetzung: 0.58
+    seltenheit_start: 0.58
+  - id: gelbfieber
+    name: "Gelbfieber"
+    aliase: []
+    schaetzung: 0.61
+    seltenheit_start: 0.61
+  - id: typhus
+    name: "Typhus"
+    aliase: []
+    schaetzung: 0.63
+    seltenheit_start: 0.63
+  - id: cholera
+    name: "Cholera"
+    aliase: []
+    schaetzung: 0.66
+    seltenheit_start: 0.66
+  - id: pneumokokken
+    name: "Pneumokokken"
+    aliase: ["Lungenentzündung"]
+    schaetzung: 0.68
+    seltenheit_start: 0.68
+  - id: meningokokken
+    name: "Meningokokken"
+    aliase: ["Hirnhautentzündung"]
+    schaetzung: 0.7
+    seltenheit_start: 0.7
+  - id: hpv
+    name: "HPV"
+    aliase: ["Gebärmutterhalskrebs"]
+    schaetzung: 0.72
+    seltenheit_start: 0.72
+  - id: rotaviren
+    name: "Rotaviren"
+    aliase: ["Rotavirus"]
+    schaetzung: 0.74
+    seltenheit_start: 0.74
+  - id: guertelrose
+    name: "Gürtelrose"
+    aliase: []
+    schaetzung: 0.76
+    seltenheit_start: 0.76
+  - id: tuberkulose
+    name: "Tuberkulose"
+    aliase: []
+    schaetzung: 0.78
+    seltenheit_start: 0.78
+  - id: japanische-enzephalitis
+    name: "Japanische Enzephalitis"
+    aliase: []
+    schaetzung: 0.8
+    seltenheit_start: 0.8
+    jackpot: true
+  - id: pocken
+    name: "Pocken"
+    aliase: []
+    schaetzung: 0.82
+    seltenheit_start: 0.82
+  - id: dengue-fieber
+    name: "Dengue-Fieber"
+    aliase: []
+    schaetzung: 0.84
+    seltenheit_start: 0.84
+  - id: rsv
+    name: "RSV"
+    aliase: []
+    schaetzung: 0.86
+    seltenheit_start: 0.86
+  - id: hib
+    name: "Hib"
+    aliase: ["Haemophilus influenzae"]
+    schaetzung: 0.88
+    seltenheit_start: 0.88
+  - id: mpox
+    name: "Mpox"
+    aliase: ["Affenpocken"]
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+  - id: malaria
+    name: "Malaria"
+    aliase: []
+    schaetzung: 0.91
+    seltenheit_start: 0.91
+  - id: ebola
+    name: "Ebola"
+    aliase: []
+    schaetzung: 0.93
+    seltenheit_start: 0.93
+  - id: milzbrand
+    name: "Milzbrand"
+    aliase: []
+    schaetzung: 0.95
+    seltenheit_start: 0.95
+    jackpot: true

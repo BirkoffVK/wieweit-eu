@@ -2,6 +2,7 @@ id: blasinstrumente
 frage: "Nenne ein Blasinstrument"
 grenzen: "Instrumente, bei denen der Ton durch Blasen erzeugt wird (Holz- und Blechbläser)."
 bereich: kultur
+schwierigkeit: mittel         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
 basis: musikinstrumente
 typ: geschlossen
 routen: [de, at, ch]
@@ -139,6 +140,12 @@ antworten:
     aliase: []
     schaetzung: 0.89
     seltenheit_start: 0.89
+  - id: vuvuzela
+    name: "Vuvuzela"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+    jackpot: true
   - id: schalmei
     name: "Schalmei"
     aliase: []
@@ -154,9 +161,3 @@ antworten:
     aliase: []
     schaetzung: 0.95
     seltenheit_start: 0.95
-  - id: vuvuzela
-    name: "Vuvuzela"
-    aliase: []
-    schaetzung: 0.9
-    seltenheit_start: 0.9
-    jackpot: true

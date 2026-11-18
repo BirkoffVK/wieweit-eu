@@ -1,0 +1,533 @@
+id: offen_bahnhof
+frage: "Nenne etwas, das man an einem Bahnhof findet"
+grenzen: "Dinge, Einrichtungen und Menschen, die man an einem Bahnhof antrifft."
+bereich: offen
+schwierigkeit: leicht         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
+basis: bahn
+typ: offen
+routen: [de, at, ch]
+quelle: "llm"
+stand: "2026-11-17"
+antworten:
+  - id: zug
+    name: "Zug"
+    aliase: []
+    schaetzung: 0.05
+    seltenheit_start: 0.05
+  - id: gleis
+    name: "Gleis"
+    aliase: ["Gleise"]
+    schaetzung: 0.11
+    seltenheit_start: 0.11
+  - id: bahnsteig
+    name: "Bahnsteig"
+    aliase: []
+    schaetzung: 0.13
+    seltenheit_start: 0.13
+  - id: fahrkartenautomat
+    name: "Fahrkartenautomat"
+    aliase: ["Ticketautomat"]
+    schaetzung: 0.16
+    seltenheit_start: 0.16
+  - id: anzeigetafel
+    name: "Anzeigetafel"
+    aliase: []
+    schaetzung: 0.18
+    seltenheit_start: 0.18
+  - id: uhr
+    name: "Uhr"
+    aliase: ["Bahnhofsuhr"]
+    schaetzung: 0.2
+    seltenheit_start: 0.2
+  - id: schaffner
+    name: "Schaffner"
+    aliase: ["Zugbegleiter"]
+    schaetzung: 0.21
+    seltenheit_start: 0.21
+  - id: lokfuehrer
+    name: "Lokführer"
+    aliase: []
+    schaetzung: 0.23
+    seltenheit_start: 0.23
+  - id: reisende
+    name: "Reisende"
+    aliase: ["Fahrgäste"]
+    schaetzung: 0.24
+    seltenheit_start: 0.24
+  - id: koffer
+    name: "Koffer"
+    aliase: []
+    schaetzung: 0.26
+    seltenheit_start: 0.26
+  - id: baenke
+    name: "Bänke"
+    aliase: ["Sitzbank"]
+    schaetzung: 0.27
+    seltenheit_start: 0.27
+  - id: kiosk
+    name: "Kiosk"
+    aliase: []
+    schaetzung: 0.29
+    seltenheit_start: 0.29
+  - id: baeckerei
+    name: "Bäckerei"
+    aliase: []
+    schaetzung: 0.3
+    seltenheit_start: 0.3
+  - id: cafe
+    name: "Café"
+    aliase: []
+    schaetzung: 0.31
+    seltenheit_start: 0.31
+  - id: imbiss
+    name: "Imbiss"
+    aliase: ["Snackbar"]
+    schaetzung: 0.32
+    seltenheit_start: 0.32
+  - id: fahrplan
+    name: "Fahrplan"
+    aliase: []
+    schaetzung: 0.33
+    seltenheit_start: 0.33
+  - id: durchsage
+    name: "Durchsage"
+    aliase: ["Lautsprecher"]
+    schaetzung: 0.34
+    seltenheit_start: 0.34
+  - id: verspaetung
+    name: "Verspätung"
+    aliase: []
+    schaetzung: 0.36
+    seltenheit_start: 0.36
+  - id: toiletten
+    name: "Toiletten"
+    aliase: ["WC"]
+    schaetzung: 0.37
+    seltenheit_start: 0.37
+  - id: schliessfaecher
+    name: "Schließfächer"
+    aliase: []
+    schaetzung: 0.38
+    seltenheit_start: 0.38
+  - id: reisezentrum
+    name: "Reisezentrum"
+    aliase: ["Fahrkartenschalter"]
+    schaetzung: 0.39
+    seltenheit_start: 0.39
+  - id: wartesaal
+    name: "Wartesaal"
+    aliase: ["Wartebereich"]
+    schaetzung: 0.4
+    seltenheit_start: 0.4
+  - id: rolltreppe
+    name: "Rolltreppe"
+    aliase: []
+    schaetzung: 0.41
+    seltenheit_start: 0.41
+  - id: aufzug
+    name: "Aufzug"
+    aliase: []
+    schaetzung: 0.42
+    seltenheit_start: 0.42
+  - id: treppe
+    name: "Treppe"
+    aliase: []
+    schaetzung: 0.43
+    seltenheit_start: 0.43
+  - id: unterfuehrung
+    name: "Unterführung"
+    aliase: []
+    schaetzung: 0.43
+    seltenheit_start: 0.43
+  - id: fussgaengerbruecke
+    name: "Fußgängerbrücke"
+    aliase: []
+    schaetzung: 0.44
+    seltenheit_start: 0.44
+  - id: gepaeckwagen
+    name: "Gepäckwagen"
+    aliase: []
+    schaetzung: 0.45
+    seltenheit_start: 0.45
+  - id: tauben
+    name: "Tauben"
+    aliase: []
+    schaetzung: 0.46
+    seltenheit_start: 0.46
+  - id: polizei
+    name: "Polizei"
+    aliase: ["Bundespolizei"]
+    schaetzung: 0.47
+    seltenheit_start: 0.47
+  - id: sicherheitsdienst
+    name: "Sicherheitsdienst"
+    aliase: []
+    schaetzung: 0.48
+    seltenheit_start: 0.48
+  - id: bahnhofsmission
+    name: "Bahnhofsmission"
+    aliase: []
+    schaetzung: 0.49
+    seltenheit_start: 0.49
+    jackpot: true
+  - id: zeitungen
+    name: "Zeitungen"
+    aliase: []
+    schaetzung: 0.5
+    seltenheit_start: 0.5
+  - id: buchhandlung
+    name: "Buchhandlung"
+    aliase: []
+    schaetzung: 0.5
+    seltenheit_start: 0.5
+  - id: blumenladen
+    name: "Blumenladen"
+    aliase: []
+    schaetzung: 0.51
+    seltenheit_start: 0.51
+  - id: apotheke
+    name: "Apotheke"
+    aliase: []
+    schaetzung: 0.52
+    seltenheit_start: 0.52
+  - id: supermarkt
+    name: "Supermarkt"
+    aliase: []
+    schaetzung: 0.53
+    seltenheit_start: 0.53
+  - id: fastfood
+    name: "Fastfood"
+    aliase: ["McDonald's"]
+    schaetzung: 0.54
+    seltenheit_start: 0.54
+  - id: doener
+    name: "Döner"
+    aliase: []
+    schaetzung: 0.54
+    seltenheit_start: 0.54
+  - id: brezel
+    name: "Brezel"
+    aliase: []
+    schaetzung: 0.55
+    seltenheit_start: 0.55
+  - id: kaffee
+    name: "Kaffee"
+    aliase: []
+    schaetzung: 0.56
+    seltenheit_start: 0.56
+  - id: taxi
+    name: "Taxi"
+    aliase: ["Taxistand"]
+    schaetzung: 0.57
+    seltenheit_start: 0.57
+  - id: bushaltestelle
+    name: "Bushaltestelle"
+    aliase: []
+    schaetzung: 0.58
+    seltenheit_start: 0.58
+  - id: fahrradstaender
+    name: "Fahrradständer"
+    aliase: ["Fahrräder"]
+    schaetzung: 0.58
+    seltenheit_start: 0.58
+  - id: parkhaus
+    name: "Parkhaus"
+    aliase: []
+    schaetzung: 0.59
+    seltenheit_start: 0.59
+  - id: strassenbahn
+    name: "Straßenbahn"
+    aliase: ["Tram"]
+    schaetzung: 0.6
+    seltenheit_start: 0.6
+  - id: s-bahn
+    name: "S-Bahn"
+    aliase: []
+    schaetzung: 0.6
+    seltenheit_start: 0.6
+  - id: u-bahn
+    name: "U-Bahn"
+    aliase: []
+    schaetzung: 0.61
+    seltenheit_start: 0.61
+  - id: ice
+    name: "ICE"
+    aliase: []
+    schaetzung: 0.62
+    seltenheit_start: 0.62
+  - id: regionalzug
+    name: "Regionalzug"
+    aliase: ["Regionalbahn"]
+    schaetzung: 0.63
+    seltenheit_start: 0.63
+  - id: gueterzug
+    name: "Güterzug"
+    aliase: []
+    schaetzung: 0.63
+    seltenheit_start: 0.63
+  - id: lok
+    name: "Lok"
+    aliase: ["Lokomotive"]
+    schaetzung: 0.64
+    seltenheit_start: 0.64
+  - id: waggon
+    name: "Waggon"
+    aliase: []
+    schaetzung: 0.65
+    seltenheit_start: 0.65
+  - id: oberleitung
+    name: "Oberleitung"
+    aliase: []
+    schaetzung: 0.65
+    seltenheit_start: 0.65
+  - id: signal
+    name: "Signal"
+    aliase: []
+    schaetzung: 0.66
+    seltenheit_start: 0.66
+  - id: weiche
+    name: "Weiche"
+    aliase: []
+    schaetzung: 0.67
+    seltenheit_start: 0.67
+  - id: prellbock
+    name: "Prellbock"
+    aliase: []
+    schaetzung: 0.67
+    seltenheit_start: 0.67
+    jackpot: true
+  - id: bahnsteigkante
+    name: "Bahnsteigkante"
+    aliase: []
+    schaetzung: 0.68
+    seltenheit_start: 0.68
+  - id: weisse-linie
+    name: "Weiße Linie"
+    aliase: ["Sicherheitslinie"]
+    schaetzung: 0.69
+    seltenheit_start: 0.69
+  - id: muelleimer
+    name: "Mülleimer"
+    aliase: []
+    schaetzung: 0.69
+    seltenheit_start: 0.69
+  - id: raucherbereich
+    name: "Raucherbereich"
+    aliase: ["Raucherzone"]
+    schaetzung: 0.7
+    seltenheit_start: 0.7
+  - id: wagenstandsanzeiger
+    name: "Wagenstandsanzeiger"
+    aliase: []
+    schaetzung: 0.71
+    seltenheit_start: 0.71
+  - id: gleisnummer
+    name: "Gleisnummer"
+    aliase: []
+    schaetzung: 0.71
+    seltenheit_start: 0.71
+  - id: bahnhofshalle
+    name: "Bahnhofshalle"
+    aliase: []
+    schaetzung: 0.72
+    seltenheit_start: 0.72
+  - id: gepaeck
+    name: "Gepäck"
+    aliase: []
+    schaetzung: 0.73
+    seltenheit_start: 0.73
+  - id: rucksack
+    name: "Rucksack"
+    aliase: []
+    schaetzung: 0.73
+    seltenheit_start: 0.73
+  - id: pendler
+    name: "Pendler"
+    aliase: []
+    schaetzung: 0.74
+    seltenheit_start: 0.74
+  - id: touristen
+    name: "Touristen"
+    aliase: []
+    schaetzung: 0.75
+    seltenheit_start: 0.75
+  - id: obdachlose
+    name: "Obdachlose"
+    aliase: []
+    schaetzung: 0.75
+    seltenheit_start: 0.75
+  - id: musiker
+    name: "Musiker"
+    aliase: ["Straßenmusiker"]
+    schaetzung: 0.76
+    seltenheit_start: 0.76
+  - id: abschied
+    name: "Abschied"
+    aliase: []
+    schaetzung: 0.76
+    seltenheit_start: 0.76
+  - id: umarmung
+    name: "Umarmung"
+    aliase: []
+    schaetzung: 0.77
+    seltenheit_start: 0.77
+  - id: hektik
+    name: "Hektik"
+    aliase: []
+    schaetzung: 0.78
+    seltenheit_start: 0.78
+  - id: schienenersatzverkehr
+    name: "Schienenersatzverkehr"
+    aliase: []
+    schaetzung: 0.78
+    seltenheit_start: 0.78
+  - id: streik
+    name: "Streik"
+    aliase: []
+    schaetzung: 0.79
+    seltenheit_start: 0.79
+  - id: zugausfall
+    name: "Zugausfall"
+    aliase: []
+    schaetzung: 0.79
+    seltenheit_start: 0.79
+  - id: gleisaenderung
+    name: "Gleisänderung"
+    aliase: []
+    schaetzung: 0.8
+    seltenheit_start: 0.8
+  - id: bahnhofsvorsteher
+    name: "Bahnhofsvorsteher"
+    aliase: []
+    schaetzung: 0.81
+    seltenheit_start: 0.81
+  - id: schranke
+    name: "Schranke"
+    aliase: []
+    schaetzung: 0.81
+    seltenheit_start: 0.81
+  - id: stellwerk
+    name: "Stellwerk"
+    aliase: []
+    schaetzung: 0.82
+    seltenheit_start: 0.82
+  - id: wartehaeuschen
+    name: "Wartehäuschen"
+    aliase: []
+    schaetzung: 0.82
+    seltenheit_start: 0.82
+  - id: fahrkarte
+    name: "Fahrkarte"
+    aliase: ["Ticket"]
+    schaetzung: 0.83
+    seltenheit_start: 0.83
+  - id: bahncard
+    name: "Bahncard"
+    aliase: []
+    schaetzung: 0.83
+    seltenheit_start: 0.83
+  - id: reservierung
+    name: "Reservierung"
+    aliase: []
+    schaetzung: 0.84
+    seltenheit_start: 0.84
+  - id: handy-ticket
+    name: "Handy-Ticket"
+    aliase: []
+    schaetzung: 0.85
+    seltenheit_start: 0.85
+  - id: steckdose
+    name: "Steckdose"
+    aliase: []
+    schaetzung: 0.85
+    seltenheit_start: 0.85
+  - id: wlan
+    name: "WLAN"
+    aliase: []
+    schaetzung: 0.86
+    seltenheit_start: 0.86
+  - id: infopoint
+    name: "Infopoint"
+    aliase: ["Information"]
+    schaetzung: 0.86
+    seltenheit_start: 0.86
+  - id: fundbuero
+    name: "Fundbüro"
+    aliase: []
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+  - id: geldautomat
+    name: "Geldautomat"
+    aliase: []
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+  - id: lounge
+    name: "Lounge"
+    aliase: ["DB Lounge"]
+    schaetzung: 0.88
+    seltenheit_start: 0.88
+  - id: videoueberwachung
+    name: "Videoüberwachung"
+    aliase: ["Kamera"]
+    schaetzung: 0.89
+    seltenheit_start: 0.89
+  - id: notrufsaeule
+    name: "Notrufsäule"
+    aliase: []
+    schaetzung: 0.89
+    seltenheit_start: 0.89
+  - id: feuerloescher
+    name: "Feuerlöscher"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+  - id: stadtplan
+    name: "Stadtplan"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+  - id: werbung
+    name: "Werbung"
+    aliase: ["Plakate"]
+    schaetzung: 0.91
+    seltenheit_start: 0.91
+  - id: bahnhofsbuchhandlung
+    name: "Bahnhofsbuchhandlung"
+    aliase: []
+    schaetzung: 0.91
+    seltenheit_start: 0.91
+  - id: currywurst
+    name: "Currywurst"
+    aliase: []
+    schaetzung: 0.92
+    seltenheit_start: 0.92
+  - id: broetchen
+    name: "Brötchen"
+    aliase: []
+    schaetzung: 0.92
+    seltenheit_start: 0.92
+  - id: getraenkeautomat
+    name: "Getränkeautomat"
+    aliase: []
+    schaetzung: 0.93
+    seltenheit_start: 0.93
+  - id: snackautomat
+    name: "Snackautomat"
+    aliase: []
+    schaetzung: 0.93
+    seltenheit_start: 0.93
+  - id: reisegruppe
+    name: "Reisegruppe"
+    aliase: []
+    schaetzung: 0.94
+    seltenheit_start: 0.94
+  - id: kinderwagen
+    name: "Kinderwagen"
+    aliase: []
+    schaetzung: 0.94
+    seltenheit_start: 0.94
+  - id: hund
+    name: "Hund"
+    aliase: []
+    schaetzung: 0.95
+    seltenheit_start: 0.95

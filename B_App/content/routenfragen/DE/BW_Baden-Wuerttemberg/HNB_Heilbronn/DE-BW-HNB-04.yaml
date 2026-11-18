@@ -1,102 +1,272 @@
 id: de_bw_hnb_04
 code: DE-BW-HNB-04
 ort: heilbronn
-frage: "Nenne ein Werk von Heinrich von Kleist"
-grenzen: "Dramen, Erzählungen und Schriften von Heinrich von Kleist. Sein „Käthchen von Heilbronn“ spielt hier."
+frage: "Nenne eine Rebsorte"
+grenzen: "Weiß- und Rotweinsorten (Traubensorten). Rund um Heilbronn wächst viel Wein, z. B. Trollinger und Lemberger."
 bereich: route
 basis: routenfrage
 typ: geschlossen
 routen: [de]
 quelle: "llm"
-stand: "2026-11-16"
+stand: "2026-11-17"
 antworten:
-  - id: das-kaethchen-von-heilbronn
-    name: "Das Käthchen von Heilbronn"
-    aliase: ["Käthchen"]
+  - id: riesling
+    name: "Riesling"
+    aliase: []
     schaetzung: 0.05
     seltenheit_start: 0.05
-  - id: der-zerbrochne-krug
-    name: "Der zerbrochne Krug"
-    aliase: ["Der zerbrochene Krug"]
+  - id: merlot
+    name: "Merlot"
+    aliase: []
+    schaetzung: 0.14
+    seltenheit_start: 0.14
+  - id: chardonnay
+    name: "Chardonnay"
+    aliase: []
+    schaetzung: 0.18
+    seltenheit_start: 0.18
+  - id: spaetburgunder
+    name: "Spätburgunder"
+    aliase: ["Pinot Noir"]
     schaetzung: 0.21
     seltenheit_start: 0.21
-  - id: michael-kohlhaas
-    name: "Michael Kohlhaas"
-    aliase: []
+  - id: mueller-thurgau
+    name: "Müller-Thurgau"
+    aliase: ["Rivaner"]
+    schaetzung: 0.25
+    seltenheit_start: 0.25
+  - id: grauburgunder
+    name: "Grauburgunder"
+    aliase: ["Pinot Grigio", "Pinot Gris"]
+    schaetzung: 0.27
+    seltenheit_start: 0.27
+  - id: weissburgunder
+    name: "Weißburgunder"
+    aliase: ["Pinot Blanc"]
     schaetzung: 0.3
     seltenheit_start: 0.3
-  - id: prinz-friedrich-von-homburg
-    name: "Prinz Friedrich von Homburg"
-    aliase: ["Der Prinz von Homburg"]
+  - id: sauvignon-blanc
+    name: "Sauvignon Blanc"
+    aliase: []
+    schaetzung: 0.32
+    seltenheit_start: 0.32
+  - id: cabernet-sauvignon
+    name: "Cabernet Sauvignon"
+    aliase: []
+    schaetzung: 0.35
+    seltenheit_start: 0.35
+  - id: dornfelder
+    name: "Dornfelder"
+    aliase: []
     schaetzung: 0.37
     seltenheit_start: 0.37
-  - id: penthesilea
-    name: "Penthesilea"
+  - id: silvaner
+    name: "Silvaner"
     aliase: []
+    schaetzung: 0.39
+    seltenheit_start: 0.39
+  - id: trollinger
+    name: "Trollinger"
+    aliase: []
+    schaetzung: 0.41
+    seltenheit_start: 0.41
+  - id: lemberger
+    name: "Lemberger"
+    aliase: ["Blaufränkisch"]
     schaetzung: 0.43
     seltenheit_start: 0.43
-  - id: amphitryon
-    name: "Amphitryon"
+  - id: gewuerztraminer
+    name: "Gewürztraminer"
+    aliase: []
+    schaetzung: 0.45
+    seltenheit_start: 0.45
+  - id: syrah
+    name: "Syrah"
+    aliase: ["Shiraz"]
+    schaetzung: 0.46
+    seltenheit_start: 0.46
+  - id: gruener-veltliner
+    name: "Grüner Veltliner"
     aliase: []
     schaetzung: 0.48
     seltenheit_start: 0.48
-  - id: die-marquise-von-o
-    name: "Die Marquise von O."
-    aliase: ["Marquise von O"]
+  - id: zweigelt
+    name: "Zweigelt"
+    aliase: []
+    schaetzung: 0.5
+    seltenheit_start: 0.5
+  - id: portugieser
+    name: "Portugieser"
+    aliase: []
+    schaetzung: 0.52
+    seltenheit_start: 0.52
+  - id: muskateller
+    name: "Muskateller"
+    aliase: []
     schaetzung: 0.53
     seltenheit_start: 0.53
-  - id: das-erdbeben-in-chili
-    name: "Das Erdbeben in Chili"
+  - id: kerner
+    name: "Kerner"
+    aliase: []
+    schaetzung: 0.55
+    seltenheit_start: 0.55
+  - id: scheurebe
+    name: "Scheurebe"
+    aliase: []
+    schaetzung: 0.56
+    seltenheit_start: 0.56
+  - id: bacchus
+    name: "Bacchus"
     aliase: []
     schaetzung: 0.58
     seltenheit_start: 0.58
-  - id: die-hermannsschlacht
-    name: "Die Hermannsschlacht"
+  - id: gutedel
+    name: "Gutedel"
+    aliase: ["Chasselas"]
+    schaetzung: 0.59
+    seltenheit_start: 0.59
+  - id: tempranillo
+    name: "Tempranillo"
+    aliase: []
+    schaetzung: 0.61
+    seltenheit_start: 0.61
+  - id: sangiovese
+    name: "Sangiovese"
     aliase: []
     schaetzung: 0.62
     seltenheit_start: 0.62
-  - id: robert-guiskard
-    name: "Robert Guiskard"
+  - id: primitivo
+    name: "Primitivo"
+    aliase: ["Zinfandel"]
+    schaetzung: 0.64
+    seltenheit_start: 0.64
+  - id: malbec
+    name: "Malbec"
     aliase: []
+    schaetzung: 0.65
+    seltenheit_start: 0.65
+  - id: grenache
+    name: "Grenache"
+    aliase: ["Garnacha"]
     schaetzung: 0.66
     seltenheit_start: 0.66
-  - id: die-familie-schroffenstein
-    name: "Die Familie Schroffenstein"
+  - id: pinot-meunier
+    name: "Pinot Meunier"
+    aliase: ["Schwarzriesling"]
+    schaetzung: 0.68
+    seltenheit_start: 0.68
+  - id: regent
+    name: "Regent"
+    aliase: []
+    schaetzung: 0.69
+    seltenheit_start: 0.69
+  - id: acolon
+    name: "Acolon"
     aliase: []
     schaetzung: 0.7
     seltenheit_start: 0.7
-  - id: die-verlobung-in-st-domingo
-    name: "Die Verlobung in St. Domingo"
+  - id: dolcetto
+    name: "Dolcetto"
+    aliase: []
+    schaetzung: 0.72
+    seltenheit_start: 0.72
+  - id: nebbiolo
+    name: "Nebbiolo"
+    aliase: []
+    schaetzung: 0.73
+    seltenheit_start: 0.73
+  - id: barbera
+    name: "Barbera"
     aliase: []
     schaetzung: 0.74
     seltenheit_start: 0.74
-  - id: der-findling
-    name: "Der Findling"
+  - id: cabernet-franc
+    name: "Cabernet Franc"
+    aliase: []
+    schaetzung: 0.76
+    seltenheit_start: 0.76
+  - id: gamay
+    name: "Gamay"
+    aliase: []
+    schaetzung: 0.77
+    seltenheit_start: 0.77
+  - id: elbling
+    name: "Elbling"
     aliase: []
     schaetzung: 0.78
     seltenheit_start: 0.78
-  - id: der-zweikampf
-    name: "Der Zweikampf"
+  - id: auxerrois
+    name: "Auxerrois"
+    aliase: []
+    schaetzung: 0.79
+    seltenheit_start: 0.79
+  - id: muskat-trollinger
+    name: "Muskat-Trollinger"
+    aliase: []
+    schaetzung: 0.8
+    seltenheit_start: 0.8
+  - id: ortega
+    name: "Ortega"
     aliase: []
     schaetzung: 0.82
     seltenheit_start: 0.82
-  - id: das-bettelweib-von-locarno
-    name: "Das Bettelweib von Locarno"
+  - id: huxelrebe
+    name: "Huxelrebe"
+    aliase: []
+    schaetzung: 0.83
+    seltenheit_start: 0.83
+  - id: sankt-laurent
+    name: "Sankt Laurent"
+    aliase: []
+    schaetzung: 0.84
+    seltenheit_start: 0.84
+  - id: cabernet-dorsa
+    name: "Cabernet Dorsa"
     aliase: []
     schaetzung: 0.85
     seltenheit_start: 0.85
-  - id: die-heilige-caecilie
-    name: "Die heilige Cäcilie"
+  - id: solaris
+    name: "Solaris"
+    aliase: []
+    schaetzung: 0.86
+    seltenheit_start: 0.86
+  - id: johanniter
+    name: "Johanniter"
+    aliase: []
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+  - id: roter-veltliner
+    name: "Roter Veltliner"
     aliase: []
     schaetzung: 0.88
     seltenheit_start: 0.88
-  - id: ueber-das-marionettentheater
-    name: "Über das Marionettentheater"
+  - id: welschriesling
+    name: "Welschriesling"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+  - id: viognier
+    name: "Viognier"
+    aliase: []
+    schaetzung: 0.91
+    seltenheit_start: 0.91
+  - id: carmenere
+    name: "Carmenère"
     aliase: []
     schaetzung: 0.92
     seltenheit_start: 0.92
-  - id: ueber-die-allmaehliche-verfertigung-der-gedanken-beim-reden
-    name: "Über die allmähliche Verfertigung der Gedanken beim Reden"
+  - id: albarino
+    name: "Albariño"
+    aliase: []
+    schaetzung: 0.93
+    seltenheit_start: 0.93
+  - id: lagrein
+    name: "Lagrein"
+    aliase: []
+    schaetzung: 0.94
+    seltenheit_start: 0.94
+  - id: vernatsch
+    name: "Vernatsch"
     aliase: []
     schaetzung: 0.95
     seltenheit_start: 0.95

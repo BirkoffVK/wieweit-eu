@@ -2,6 +2,7 @@ id: offen_rot
 frage: "Nenne etwas, das typischerweise rot ist"
 grenzen: "Dinge, Lebewesen oder Lebensmittel, die normalerweise rot sind."
 bereich: offen
+schwierigkeit: leicht         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
 basis: farben
 typ: offen
 routen: [de, at, ch]
@@ -16,242 +17,507 @@ antworten:
   - id: tomate
     name: "Tomate"
     aliase: []
-    schaetzung: 0.14
-    seltenheit_start: 0.14
+    schaetzung: 0.11
+    seltenheit_start: 0.11
   - id: feuerwehrauto
     name: "Feuerwehrauto"
     aliase: []
-    schaetzung: 0.18
-    seltenheit_start: 0.18
+    schaetzung: 0.14
+    seltenheit_start: 0.14
   - id: blut
     name: "Blut"
     aliase: []
-    schaetzung: 0.22
-    seltenheit_start: 0.22
+    schaetzung: 0.16
+    seltenheit_start: 0.16
   - id: rose
     name: "Rose"
     aliase: []
-    schaetzung: 0.25
-    seltenheit_start: 0.25
+    schaetzung: 0.18
+    seltenheit_start: 0.18
   - id: kirsche
     name: "Kirsche"
     aliase: []
-    schaetzung: 0.28
-    seltenheit_start: 0.28
+    schaetzung: 0.2
+    seltenheit_start: 0.2
   - id: ampel
     name: "Ampel"
     aliase: []
-    schaetzung: 0.31
-    seltenheit_start: 0.31
+    schaetzung: 0.22
+    seltenheit_start: 0.22
   - id: apfel
     name: "Apfel"
     aliase: []
-    schaetzung: 0.33
-    seltenheit_start: 0.33
+    schaetzung: 0.23
+    seltenheit_start: 0.23
   - id: liebe
     name: "Liebe"
     aliase: ["Herz"]
-    schaetzung: 0.36
-    seltenheit_start: 0.36
+    schaetzung: 0.25
+    seltenheit_start: 0.25
   - id: marienkaefer
     name: "Marienkäfer"
     aliase: []
-    schaetzung: 0.38
-    seltenheit_start: 0.38
+    schaetzung: 0.26
+    seltenheit_start: 0.26
   - id: feuer
     name: "Feuer"
     aliase: []
-    schaetzung: 0.4
-    seltenheit_start: 0.4
+    schaetzung: 0.27
+    seltenheit_start: 0.27
   - id: lippenstift
     name: "Lippenstift"
     aliase: []
-    schaetzung: 0.42
-    seltenheit_start: 0.42
+    schaetzung: 0.29
+    seltenheit_start: 0.29
   - id: stoppschild
     name: "Stoppschild"
     aliase: []
-    schaetzung: 0.44
-    seltenheit_start: 0.44
+    schaetzung: 0.3
+    seltenheit_start: 0.3
   - id: paprika
     name: "Paprika"
     aliase: []
-    schaetzung: 0.46
-    seltenheit_start: 0.46
+    schaetzung: 0.31
+    seltenheit_start: 0.31
   - id: himbeere
     name: "Himbeere"
     aliase: []
-    schaetzung: 0.48
-    seltenheit_start: 0.48
+    schaetzung: 0.32
+    seltenheit_start: 0.32
   - id: wein
     name: "Wein"
     aliase: ["Rotwein"]
-    schaetzung: 0.5
-    seltenheit_start: 0.5
+    schaetzung: 0.34
+    seltenheit_start: 0.34
   - id: mohn
     name: "Mohn"
     aliase: ["Klatschmohn"]
-    schaetzung: 0.52
-    seltenheit_start: 0.52
+    schaetzung: 0.35
+    seltenheit_start: 0.35
   - id: rote-karte
     name: "Rote Karte"
     aliase: []
-    schaetzung: 0.53
-    seltenheit_start: 0.53
+    schaetzung: 0.36
+    seltenheit_start: 0.36
   - id: nikolaus
     name: "Nikolaus"
     aliase: ["Weihnachtsmann"]
-    schaetzung: 0.55
-    seltenheit_start: 0.55
+    schaetzung: 0.37
+    seltenheit_start: 0.37
   - id: briefkasten
     name: "Briefkasten"
     aliase: []
-    schaetzung: 0.57
-    seltenheit_start: 0.57
+    schaetzung: 0.38
+    seltenheit_start: 0.38
   - id: coca-cola
     name: "Coca-Cola"
     aliase: ["Cola-Dose"]
-    schaetzung: 0.58
-    seltenheit_start: 0.58
+    schaetzung: 0.39
+    seltenheit_start: 0.39
   - id: ketchup
     name: "Ketchup"
     aliase: []
-    schaetzung: 0.6
-    seltenheit_start: 0.6
+    schaetzung: 0.4
+    seltenheit_start: 0.4
   - id: chili
     name: "Chili"
     aliase: []
-    schaetzung: 0.61
-    seltenheit_start: 0.61
+    schaetzung: 0.41
+    seltenheit_start: 0.41
   - id: radieschen
     name: "Radieschen"
     aliase: []
-    schaetzung: 0.63
-    seltenheit_start: 0.63
+    schaetzung: 0.42
+    seltenheit_start: 0.42
   - id: rote-bete
     name: "Rote Bete"
     aliase: []
-    schaetzung: 0.64
-    seltenheit_start: 0.64
+    schaetzung: 0.43
+    seltenheit_start: 0.43
   - id: johannisbeere
     name: "Johannisbeere"
     aliase: []
-    schaetzung: 0.66
-    seltenheit_start: 0.66
+    schaetzung: 0.44
+    seltenheit_start: 0.44
   - id: hummer
     name: "Hummer"
     aliase: []
-    schaetzung: 0.67
-    seltenheit_start: 0.67
+    schaetzung: 0.45
+    seltenheit_start: 0.45
   - id: krebs
     name: "Krebs"
     aliase: []
-    schaetzung: 0.69
-    seltenheit_start: 0.69
+    schaetzung: 0.46
+    seltenheit_start: 0.46
   - id: flamingo
     name: "Flamingo"
     aliase: []
-    schaetzung: 0.7
-    seltenheit_start: 0.7
+    schaetzung: 0.47
+    seltenheit_start: 0.47
   - id: fliegenpilz
     name: "Fliegenpilz"
     aliase: []
-    schaetzung: 0.7
-    seltenheit_start: 0.7
+    schaetzung: 0.48
+    seltenheit_start: 0.48
     jackpot: true
   - id: feuerloescher
     name: "Feuerlöscher"
     aliase: []
-    schaetzung: 0.72
-    seltenheit_start: 0.72
+    schaetzung: 0.48
+    seltenheit_start: 0.48
   - id: sonnenuntergang
     name: "Sonnenuntergang"
-    aliase: []
-    schaetzung: 0.73
-    seltenheit_start: 0.73
+    aliase: ["Abendrot", "Morgenrot"]
+    schaetzung: 0.49
+    seltenheit_start: 0.49
   - id: mars
     name: "Mars"
     aliase: []
-    schaetzung: 0.74
-    seltenheit_start: 0.74
+    schaetzung: 0.5
+    seltenheit_start: 0.5
   - id: ferrari
     name: "Ferrari"
     aliase: []
-    schaetzung: 0.76
-    seltenheit_start: 0.76
+    schaetzung: 0.51
+    seltenheit_start: 0.51
   - id: teppich
     name: "Teppich"
     aliase: ["Roter Teppich"]
-    schaetzung: 0.77
-    seltenheit_start: 0.77
+    schaetzung: 0.52
+    seltenheit_start: 0.52
     jackpot: true
   - id: rotkehlchen
     name: "Rotkehlchen"
     aliase: []
-    schaetzung: 0.78
-    seltenheit_start: 0.78
+    schaetzung: 0.53
+    seltenheit_start: 0.53
   - id: rubin
     name: "Rubin"
     aliase: []
-    schaetzung: 0.81
-    seltenheit_start: 0.81
+    schaetzung: 0.53
+    seltenheit_start: 0.53
   - id: wassermelone
     name: "Wassermelone"
     aliase: []
-    schaetzung: 0.82
-    seltenheit_start: 0.82
+    schaetzung: 0.54
+    seltenheit_start: 0.54
   - id: granatapfel
     name: "Granatapfel"
     aliase: []
-    schaetzung: 0.83
-    seltenheit_start: 0.83
+    schaetzung: 0.55
+    seltenheit_start: 0.55
   - id: lava
     name: "Lava"
     aliase: []
-    schaetzung: 0.84
-    seltenheit_start: 0.84
+    schaetzung: 0.56
+    seltenheit_start: 0.56
   - id: fuchs
     name: "Fuchs"
     aliase: []
-    schaetzung: 0.86
-    seltenheit_start: 0.86
+    schaetzung: 0.57
+    seltenheit_start: 0.57
   - id: eichhoernchen
     name: "Eichhörnchen"
     aliase: []
-    schaetzung: 0.87
-    seltenheit_start: 0.87
+    schaetzung: 0.57
+    seltenheit_start: 0.57
   - id: telefonzelle
     name: "Telefonzelle"
     aliase: []
-    schaetzung: 0.88
-    seltenheit_start: 0.88
+    schaetzung: 0.58
+    seltenheit_start: 0.58
   - id: doppeldeckerbus
     name: "Doppeldeckerbus"
     aliase: []
-    schaetzung: 0.89
-    seltenheit_start: 0.89
+    schaetzung: 0.59
+    seltenheit_start: 0.59
   - id: clownsnase
     name: "Clownsnase"
     aliase: []
-    schaetzung: 0.9
-    seltenheit_start: 0.9
+    schaetzung: 0.6
+    seltenheit_start: 0.6
   - id: weihnachtsstern
     name: "Weihnachtsstern"
     aliase: []
-    schaetzung: 0.92
-    seltenheit_start: 0.92
+    schaetzung: 0.6
+    seltenheit_start: 0.6
   - id: kardinal
     name: "Kardinal"
     aliase: []
-    schaetzung: 0.93
-    seltenheit_start: 0.93
+    schaetzung: 0.61
+    seltenheit_start: 0.61
   - id: backstein
     name: "Backstein"
     aliase: ["Ziegel"]
-    schaetzung: 0.94
-    seltenheit_start: 0.94
+    schaetzung: 0.62
+    seltenheit_start: 0.62
   - id: lippen
     name: "Lippen"
+    aliase: []
+    schaetzung: 0.63
+    seltenheit_start: 0.63
+  - id: tulpe
+    name: "Tulpe"
+    aliase: []
+    schaetzung: 0.63
+    seltenheit_start: 0.63
+  - id: geranie
+    name: "Geranie"
+    aliase: []
+    schaetzung: 0.64
+    seltenheit_start: 0.64
+  - id: hagebutte
+    name: "Hagebutte"
+    aliase: []
+    schaetzung: 0.65
+    seltenheit_start: 0.65
+  - id: vogelbeere
+    name: "Vogelbeere"
+    aliase: []
+    schaetzung: 0.65
+    seltenheit_start: 0.65
+  - id: preiselbeere
+    name: "Preiselbeere"
+    aliase: ["Cranberry"]
+    schaetzung: 0.66
+    seltenheit_start: 0.66
+  - id: blutorange
+    name: "Blutorange"
+    aliase: []
+    schaetzung: 0.67
+    seltenheit_start: 0.67
+  - id: rhabarber
+    name: "Rhabarber"
+    aliase: []
+    schaetzung: 0.67
+    seltenheit_start: 0.67
+  - id: rohes-fleisch
+    name: "Rohes Fleisch"
+    aliase: ["Fleisch", "Steak"]
+    schaetzung: 0.68
+    seltenheit_start: 0.68
+  - id: salami
+    name: "Salami"
+    aliase: []
+    schaetzung: 0.69
+    seltenheit_start: 0.69
+  - id: grenadine
+    name: "Grenadine"
+    aliase: []
+    schaetzung: 0.7
+    seltenheit_start: 0.7
+  - id: kirschsaft
+    name: "Kirschsaft"
+    aliase: []
+    schaetzung: 0.7
+    seltenheit_start: 0.7
+  - id: erdbeermarmelade
+    name: "Erdbeermarmelade"
+    aliase: []
+    schaetzung: 0.71
+    seltenheit_start: 0.71
+  - id: rote-gruetze
+    name: "Rote Grütze"
+    aliase: []
+    schaetzung: 0.72
+    seltenheit_start: 0.72
+  - id: tabasco
+    name: "Tabasco"
+    aliase: []
+    schaetzung: 0.72
+    seltenheit_start: 0.72
+  - id: paprikapulver
+    name: "Paprikapulver"
+    aliase: []
+    schaetzung: 0.73
+    seltenheit_start: 0.73
+  - id: dachziegel
+    name: "Dachziegel"
+    aliase: ["Dach"]
+    schaetzung: 0.73
+    seltenheit_start: 0.73
+  - id: brandmelder
+    name: "Brandmelder"
+    aliase: ["Feuermelder"]
+    schaetzung: 0.74
+    seltenheit_start: 0.74
+  - id: notfallknopf
+    name: "Notfallknopf"
+    aliase: ["Alarmknopf"]
+    schaetzung: 0.75
+    seltenheit_start: 0.75
+  - id: rotes-kreuz
+    name: "Rotes Kreuz"
+    aliase: []
+    schaetzung: 0.75
+    seltenheit_start: 0.75
+  - id: schweizer-flagge
+    name: "Schweizer Flagge"
+    aliase: []
+    schaetzung: 0.76
+    seltenheit_start: 0.76
+  - id: sonnenbrand
+    name: "Sonnenbrand"
+    aliase: []
+    schaetzung: 0.77
+    seltenheit_start: 0.77
+  - id: pickel
+    name: "Pickel"
+    aliase: []
+    schaetzung: 0.77
+    seltenheit_start: 0.77
+  - id: wunde
+    name: "Wunde"
+    aliase: []
+    schaetzung: 0.78
+    seltenheit_start: 0.78
+  - id: zunge
+    name: "Zunge"
+    aliase: []
+    schaetzung: 0.78
+    seltenheit_start: 0.78
+  - id: rote-wangen
+    name: "Rote Wangen"
+    aliase: ["Erröten"]
+    schaetzung: 0.79
+    seltenheit_start: 0.79
+  - id: rote-augen
+    name: "Rote Augen"
+    aliase: []
+    schaetzung: 0.8
+    seltenheit_start: 0.8
+  - id: rote-haare
+    name: "Rote Haare"
+    aliase: []
+    schaetzung: 0.8
+    seltenheit_start: 0.8
+  - id: rotkaeppchen
+    name: "Rotkäppchen"
+    aliase: []
+    schaetzung: 0.81
+    seltenheit_start: 0.81
+  - id: rudolph
+    name: "Rudolph"
+    aliase: ["Rudolph das Rentier"]
+    schaetzung: 0.81
+    seltenheit_start: 0.81
+  - id: spider-man
+    name: "Spider-Man"
+    aliase: []
+    schaetzung: 0.82
+    seltenheit_start: 0.82
+  - id: fc-bayern
+    name: "FC Bayern"
+    aliase: ["Bayern München"]
+    schaetzung: 0.83
+    seltenheit_start: 0.83
+  - id: rotstift
+    name: "Rotstift"
+    aliase: ["Korrekturstift"]
+    schaetzung: 0.83
+    seltenheit_start: 0.83
+  - id: grablicht
+    name: "Grablicht"
+    aliase: ["Grabkerze"]
+    schaetzung: 0.84
+    seltenheit_start: 0.84
+  - id: christbaumkugel
+    name: "Christbaumkugel"
+    aliase: ["Weihnachtskugel"]
+    schaetzung: 0.84
+    seltenheit_start: 0.84
+  - id: valentinstag
+    name: "Valentinstag"
+    aliase: []
+    schaetzung: 0.85
+    seltenheit_start: 0.85
+  - id: rotlicht
+    name: "Rotlicht"
+    aliase: ["Rote Laterne"]
+    schaetzung: 0.86
+    seltenheit_start: 0.86
+  - id: glut
+    name: "Glut"
+    aliase: []
+    schaetzung: 0.86
+    seltenheit_start: 0.86
+  - id: granat
+    name: "Granat"
+    aliase: []
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+  - id: koralle
+    name: "Koralle"
+    aliase: []
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+  - id: ahornblatt
+    name: "Ahornblatt"
+    aliase: ["Herbstlaub"]
+    schaetzung: 0.88
+    seltenheit_start: 0.88
+  - id: dompfaff
+    name: "Dompfaff"
+    aliase: ["Gimpel"]
+    schaetzung: 0.88
+    seltenheit_start: 0.88
+  - id: rotbarsch
+    name: "Rotbarsch"
+    aliase: []
+    schaetzung: 0.89
+    seltenheit_start: 0.89
+  - id: rote-ameisen
+    name: "Rote Ameisen"
+    aliase: ["Ameisen"]
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+  - id: feuerwanze
+    name: "Feuerwanze"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+  - id: tomatensosse
+    name: "Tomatensoße"
+    aliase: ["Tomatensauce"]
+    schaetzung: 0.91
+    seltenheit_start: 0.91
+  - id: erdbeereis
+    name: "Erdbeereis"
+    aliase: []
+    schaetzung: 0.91
+    seltenheit_start: 0.91
+  - id: wackelpudding
+    name: "Wackelpudding"
+    aliase: []
+    schaetzung: 0.92
+    seltenheit_start: 0.92
+  - id: campari
+    name: "Campari"
+    aliase: []
+    schaetzung: 0.92
+    seltenheit_start: 0.92
+  - id: nagellack
+    name: "Nagellack"
+    aliase: []
+    schaetzung: 0.93
+    seltenheit_start: 0.93
+  - id: verbotsschild
+    name: "Verbotsschild"
+    aliase: []
+    schaetzung: 0.93
+    seltenheit_start: 0.93
+  - id: hydrant
+    name: "Hydrant"
+    aliase: []
+    schaetzung: 0.94
+    seltenheit_start: 0.94
+  - id: liebesapfel
+    name: "Liebesapfel"
+    aliase: ["Paradiesapfel"]
+    schaetzung: 0.94
+    seltenheit_start: 0.94
+  - id: zuckerstange
+    name: "Zuckerstange"
     aliase: []
     schaetzung: 0.95
     seltenheit_start: 0.95

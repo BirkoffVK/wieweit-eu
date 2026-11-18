@@ -2,6 +2,7 @@ id: eissorten
 frage: "Nenne eine Eissorte"
 grenzen: "Geschmacksrichtungen von Speiseeis, wie man sie in der Eisdiele bekommt."
 bereich: essen
+schwierigkeit: leicht         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
 basis: suesses
 typ: geschlossen
 routen: [de, at, ch]
@@ -179,6 +180,12 @@ antworten:
     aliase: []
     schaetzung: 0.9
     seltenheit_start: 0.9
+  - id: spaghettieis
+    name: "Spaghettieis"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+    jackpot: true
   - id: cheesecake
     name: "Cheesecake"
     aliase: []
@@ -194,9 +201,3 @@ antworten:
     aliase: []
     schaetzung: 0.95
     seltenheit_start: 0.95
-  - id: spaghettieis
-    name: "Spaghettieis"
-    aliase: []
-    schaetzung: 0.9
-    seltenheit_start: 0.9
-    jackpot: true

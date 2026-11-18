@@ -1,0 +1,59 @@
+# Tag 16 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Karlsruhe – Görlitz: 805 km über Braunschweig
+#   Karlsruhe – Bremerhaven: 824 km über Frankfurt am Main, Bamberg
+#   Görlitz – Bremerhaven: 791 km über Kassel, Hamburg
+format: 2
+tag: 16
+netz: de
+stationen:
+  - karlsruhe
+  - goerlitz
+  - bremerhaven
+trassen:
+  karlsruhe>goerlitz:
+    ueber: [braunschweig]
+    km: 805
+    ids: [karlsruhe, heidelberg, mannheim, mainz, wiesbaden, frankfurt, marburg, kassel, goettingen, goslar, braunschweig, magdeburg, wittenberg, cottbus, goerlitz]
+  goerlitz>karlsruhe:
+    ueber: [braunschweig]
+    km: 805
+    ids: [goerlitz, cottbus, wittenberg, magdeburg, braunschweig, goslar, goettingen, kassel, marburg, frankfurt, wiesbaden, mainz, mannheim, heidelberg, karlsruhe]
+  karlsruhe>bremerhaven:
+    ueber: [frankfurt, bamberg]
+    km: 824
+    ids: [karlsruhe, heidelberg, mannheim, mainz, wiesbaden, frankfurt, wuerzburg, bamberg, eisenach, kassel, paderborn, bielefeld, osnabrueck, oldenburg, bremerhaven]
+  bremerhaven>karlsruhe:
+    ueber: [bamberg, frankfurt]
+    km: 824
+    ids: [bremerhaven, oldenburg, osnabrueck, bielefeld, paderborn, kassel, eisenach, bamberg, wuerzburg, frankfurt, wiesbaden, mainz, mannheim, heidelberg, karlsruhe]
+  goerlitz>bremerhaven:
+    ueber: [kassel, hamburg]
+    km: 791
+    ids: [goerlitz, dresden, chemnitz, zwickau, jena, erfurt, eisenach, kassel, goettingen, goslar, braunschweig, lueneburg, hamburg, bremerhaven]
+  bremerhaven>goerlitz:
+    ueber: [hamburg, kassel]
+    km: 791
+    ids: [bremerhaven, hamburg, lueneburg, braunschweig, goslar, goettingen, kassel, eisenach, erfurt, jena, zwickau, chemnitz, dresden, goerlitz]
+hinfahrt:
+  - offen_volksfest
+  - sportgeraete
+  - whisky
+  - voegel_flugunfaehig
+  - energiequellen
+  - raeume
+  - seen_dach
+  - comicfiguren
+rueckfahrt:
+  - werkzeuge
+  - monde
+  - vierbeiner
+  - salatsorten
+  - tennis_begriffe
+  - offen_handtasche
+  - musikinstrumente
+  - laender_inselstaat
+routenfrage:
+  ersetzt_platz: 7
+  rueck_ersetzt_platz: 4

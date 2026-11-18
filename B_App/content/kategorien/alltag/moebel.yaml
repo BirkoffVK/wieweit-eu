@@ -2,6 +2,7 @@ id: moebel
 frage: "Nenne ein Möbelstück"
 grenzen: "Möbel für Wohnung, Büro oder Garten."
 bereich: alltag
+schwierigkeit: leicht         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
 basis: haushalt
 typ: geschlossen
 routen: [de, at, ch]
@@ -204,6 +205,12 @@ antworten:
     aliase: []
     schaetzung: 0.9
     seltenheit_start: 0.9
+  - id: wasserbett
+    name: "Wasserbett"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+    jackpot: true
   - id: wandschrank
     name: "Wandschrank"
     aliase: []
@@ -224,9 +231,3 @@ antworten:
     aliase: []
     schaetzung: 0.95
     seltenheit_start: 0.95
-  - id: wasserbett
-    name: "Wasserbett"
-    aliase: []
-    schaetzung: 0.9
-    seltenheit_start: 0.9
-    jackpot: true

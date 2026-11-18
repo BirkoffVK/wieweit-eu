@@ -1,0 +1,313 @@
+id: getraenke_alkoholfrei
+frage: "Nenne ein Getränk ohne Alkohol"
+grenzen: "Alkoholfreie Getränke, kalt oder warm. Marken zählen, wenn man sie als Getränk kennt (Cola, Fanta …)."
+bereich: essen
+schwierigkeit: leicht         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
+basis: getraenke
+typ: geschlossen
+routen: [de, at, ch]
+quelle: "llm"
+stand: "2026-11-17"
+antworten:
+  - id: wasser
+    name: "Wasser"
+    aliase: ["Mineralwasser"]
+    schaetzung: 0.05
+    seltenheit_start: 0.05
+  - id: kaffee
+    name: "Kaffee"
+    aliase: []
+    schaetzung: 0.13
+    seltenheit_start: 0.13
+  - id: tee
+    name: "Tee"
+    aliase: []
+    schaetzung: 0.17
+    seltenheit_start: 0.17
+  - id: cola
+    name: "Cola"
+    aliase: []
+    schaetzung: 0.2
+    seltenheit_start: 0.2
+  - id: apfelsaft
+    name: "Apfelsaft"
+    aliase: []
+    schaetzung: 0.23
+    seltenheit_start: 0.23
+  - id: orangensaft
+    name: "Orangensaft"
+    aliase: ["O-Saft"]
+    schaetzung: 0.25
+    seltenheit_start: 0.25
+  - id: milch
+    name: "Milch"
+    aliase: []
+    schaetzung: 0.28
+    seltenheit_start: 0.28
+  - id: limonade
+    name: "Limonade"
+    aliase: ["Limo"]
+    schaetzung: 0.3
+    seltenheit_start: 0.3
+  - id: apfelschorle
+    name: "Apfelschorle"
+    aliase: ["Schorle"]
+    schaetzung: 0.32
+    seltenheit_start: 0.32
+  - id: kakao
+    name: "Kakao"
+    aliase: ["Heiße Schokolade"]
+    schaetzung: 0.34
+    seltenheit_start: 0.34
+  - id: eistee
+    name: "Eistee"
+    aliase: []
+    schaetzung: 0.36
+    seltenheit_start: 0.36
+  - id: fanta
+    name: "Fanta"
+    aliase: []
+    schaetzung: 0.38
+    seltenheit_start: 0.38
+  - id: sprite
+    name: "Sprite"
+    aliase: []
+    schaetzung: 0.4
+    seltenheit_start: 0.4
+  - id: spezi
+    name: "Spezi"
+    aliase: ["Mezzo Mix"]
+    schaetzung: 0.41
+    seltenheit_start: 0.41
+  - id: traubensaft
+    name: "Traubensaft"
+    aliase: []
+    schaetzung: 0.43
+    seltenheit_start: 0.43
+  - id: smoothie
+    name: "Smoothie"
+    aliase: []
+    schaetzung: 0.45
+    seltenheit_start: 0.45
+  - id: milchshake
+    name: "Milchshake"
+    aliase: []
+    schaetzung: 0.46
+    seltenheit_start: 0.46
+  - id: energydrink
+    name: "Energydrink"
+    aliase: ["Red Bull"]
+    schaetzung: 0.48
+    seltenheit_start: 0.48
+  - id: bionade
+    name: "Bionade"
+    aliase: []
+    schaetzung: 0.49
+    seltenheit_start: 0.49
+  - id: ginger-ale
+    name: "Ginger Ale"
+    aliase: []
+    schaetzung: 0.51
+    seltenheit_start: 0.51
+  - id: tonic-water
+    name: "Tonic Water"
+    aliase: []
+    schaetzung: 0.52
+    seltenheit_start: 0.52
+  - id: bitter-lemon
+    name: "Bitter Lemon"
+    aliase: []
+    schaetzung: 0.53
+    seltenheit_start: 0.53
+  - id: malzbier
+    name: "Malzbier"
+    aliase: []
+    schaetzung: 0.55
+    seltenheit_start: 0.55
+  - id: kirschsaft
+    name: "Kirschsaft"
+    aliase: []
+    schaetzung: 0.56
+    seltenheit_start: 0.56
+  - id: johannisbeersaft
+    name: "Johannisbeersaft"
+    aliase: []
+    schaetzung: 0.57
+    seltenheit_start: 0.57
+  - id: multivitaminsaft
+    name: "Multivitaminsaft"
+    aliase: []
+    schaetzung: 0.59
+    seltenheit_start: 0.59
+  - id: tomatensaft
+    name: "Tomatensaft"
+    aliase: []
+    schaetzung: 0.6
+    seltenheit_start: 0.6
+  - id: karottensaft
+    name: "Karottensaft"
+    aliase: []
+    schaetzung: 0.61
+    seltenheit_start: 0.61
+  - id: ananassaft
+    name: "Ananassaft"
+    aliase: []
+    schaetzung: 0.63
+    seltenheit_start: 0.63
+  - id: maracujasaft
+    name: "Maracujasaft"
+    aliase: []
+    schaetzung: 0.64
+    seltenheit_start: 0.64
+  - id: mangosaft
+    name: "Mangosaft"
+    aliase: []
+    schaetzung: 0.65
+    seltenheit_start: 0.65
+  - id: holunderbluetensirup
+    name: "Holunderblütensirup"
+    aliase: ["Holundersirup"]
+    schaetzung: 0.66
+    seltenheit_start: 0.66
+  - id: sirup
+    name: "Sirup"
+    aliase: []
+    schaetzung: 0.67
+    seltenheit_start: 0.67
+  - id: kraeutertee
+    name: "Kräutertee"
+    aliase: []
+    schaetzung: 0.69
+    seltenheit_start: 0.69
+  - id: pfefferminztee
+    name: "Pfefferminztee"
+    aliase: []
+    schaetzung: 0.7
+    seltenheit_start: 0.7
+  - id: kamillentee
+    name: "Kamillentee"
+    aliase: []
+    schaetzung: 0.71
+    seltenheit_start: 0.71
+  - id: fruechtetee
+    name: "Früchtetee"
+    aliase: []
+    schaetzung: 0.72
+    seltenheit_start: 0.72
+  - id: gruener-tee
+    name: "Grüner Tee"
+    aliase: []
+    schaetzung: 0.73
+    seltenheit_start: 0.73
+  - id: chai
+    name: "Chai"
+    aliase: []
+    schaetzung: 0.74
+    seltenheit_start: 0.74
+  - id: matetee
+    name: "Matetee"
+    aliase: ["Mate"]
+    schaetzung: 0.75
+    seltenheit_start: 0.75
+  - id: club-mate
+    name: "Club-Mate"
+    aliase: []
+    schaetzung: 0.76
+    seltenheit_start: 0.76
+  - id: kombucha
+    name: "Kombucha"
+    aliase: []
+    schaetzung: 0.77
+    seltenheit_start: 0.77
+  - id: ayran
+    name: "Ayran"
+    aliase: []
+    schaetzung: 0.78
+    seltenheit_start: 0.78
+  - id: buttermilch
+    name: "Buttermilch"
+    aliase: []
+    schaetzung: 0.79
+    seltenheit_start: 0.79
+  - id: kefir
+    name: "Kefir"
+    aliase: []
+    schaetzung: 0.8
+    seltenheit_start: 0.8
+  - id: latte-macchiato
+    name: "Latte macchiato"
+    aliase: []
+    schaetzung: 0.81
+    seltenheit_start: 0.81
+  - id: cappuccino
+    name: "Cappuccino"
+    aliase: []
+    schaetzung: 0.83
+    seltenheit_start: 0.83
+  - id: espresso
+    name: "Espresso"
+    aliase: []
+    schaetzung: 0.84
+    seltenheit_start: 0.84
+  - id: kinderpunsch
+    name: "Kinderpunsch"
+    aliase: []
+    schaetzung: 0.85
+    seltenheit_start: 0.85
+    jackpot: true
+  - id: alkoholfreies-bier
+    name: "Alkoholfreies Bier"
+    aliase: []
+    schaetzung: 0.86
+    seltenheit_start: 0.86
+  - id: rhabarberschorle
+    name: "Rhabarberschorle"
+    aliase: []
+    schaetzung: 0.86
+    seltenheit_start: 0.86
+  - id: almdudler
+    name: "Almdudler"
+    aliase: []
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+  - id: rivella
+    name: "Rivella"
+    aliase: []
+    schaetzung: 0.88
+    seltenheit_start: 0.88
+    jackpot: true
+  - id: zitronenlimonade
+    name: "Zitronenlimonade"
+    aliase: []
+    schaetzung: 0.89
+    seltenheit_start: 0.89
+  - id: wasser-mit-geschmack
+    name: "Wasser mit Geschmack"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+  - id: kokoswasser
+    name: "Kokoswasser"
+    aliase: []
+    schaetzung: 0.91
+    seltenheit_start: 0.91
+  - id: isostar
+    name: "Isostar"
+    aliase: ["Sportgetränk"]
+    schaetzung: 0.92
+    seltenheit_start: 0.92
+  - id: sprudel
+    name: "Sprudel"
+    aliase: []
+    schaetzung: 0.93
+    seltenheit_start: 0.93
+  - id: leitungswasser
+    name: "Leitungswasser"
+    aliase: []
+    schaetzung: 0.94
+    seltenheit_start: 0.94
+  - id: eiskaffee
+    name: "Eiskaffee"
+    aliase: []
+    schaetzung: 0.95
+    seltenheit_start: 0.95

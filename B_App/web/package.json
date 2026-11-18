@@ -10,9 +10,13 @@
     "prebuild": "node scripts/build-data.mjs",
     "build": "next build",
     "mobil": "next dev -H 0.0.0.0",
-    "premobil": "node scripts/build-data.mjs"
+    "premobil": "node scripts/build-data.mjs",
+    "pruefen": "node scripts/pruefen.mjs",
+    "supabase:tage": "node scripts/supabase-tage.mjs",
+    "supabase:sync": "node scripts/supabase-sync.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.119.0",
     "js-yaml": "^5.5.0",
     "next": "^16.4.6",
     "react": "^19.3.1",

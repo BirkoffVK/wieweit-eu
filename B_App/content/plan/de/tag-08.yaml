@@ -1,0 +1,59 @@
+# Tag 8 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Neuruppin – Köln: 716 km über Rostock
+#   Neuruppin – München: 730 km über Ulm
+#   Köln – München: 717 km über Koblenz, Paderborn
+format: 2
+tag: 8
+netz: de
+stationen:
+  - neuruppin
+  - koeln
+  - muenchen
+trassen:
+  neuruppin>koeln:
+    ueber: [rostock]
+    km: 716
+    ids: [neuruppin, neubrandenburg, rostock, schwerin, lueneburg, hannover, paderborn, dortmund, essen, duesseldorf, koeln]
+  koeln>neuruppin:
+    ueber: [rostock]
+    km: 716
+    ids: [koeln, duesseldorf, essen, dortmund, paderborn, hannover, lueneburg, schwerin, rostock, neubrandenburg, neuruppin]
+  neuruppin>muenchen:
+    ueber: [ulm]
+    km: 730
+    ids: [neuruppin, potsdam, wittenberg, halle, jena, bayreuth, nuernberg, goeppingen, ulm, augsburg, muenchen]
+  muenchen>neuruppin:
+    ueber: [ulm]
+    km: 730
+    ids: [muenchen, augsburg, ulm, goeppingen, nuernberg, bayreuth, jena, halle, wittenberg, potsdam, neuruppin]
+  koeln>muenchen:
+    ueber: [koblenz, paderborn]
+    km: 717
+    ids: [koeln, bonn, koblenz, siegen, paderborn, kassel, eisenach, bamberg, nuernberg, ingolstadt, muenchen]
+  muenchen>koeln:
+    ueber: [paderborn, koblenz]
+    km: 717
+    ids: [muenchen, ingolstadt, nuernberg, bamberg, eisenach, kassel, paderborn, siegen, koblenz, bonn, koeln]
+hinfahrt:
+  - musikgenres
+  - laender_deutschsprachig
+  - offen_kalt
+  - weinregionen_welt
+  - blumen
+  - kosmetikmarken
+  - sprung_sportarten
+  - koerperteile_doppelt
+rueckfahrt:
+  - kinderspiele
+  - grillgut
+  - berufe_krankenhaus
+  - urlaubsinseln
+  - offen_gruen
+  - skispringer
+  - elemente_alle
+  - eier_tiere
+routenfrage:
+  ersetzt_platz: 7
+  rueck_ersetzt_platz: 3

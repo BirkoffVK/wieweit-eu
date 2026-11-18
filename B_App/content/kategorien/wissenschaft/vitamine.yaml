@@ -1,0 +1,78 @@
+id: vitamine
+frage: "Nenne ein Vitamin"
+grenzen: "Vitamine (Buchstabe oder Name)."
+bereich: wissenschaft
+schwierigkeit: mittel         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
+basis: medizin
+typ: geschlossen
+kurzliste: true            # kratki zatvoreni popis: barem jedan dnevno (smiješni krivi odgovori)
+routen: [de, at, ch]
+quelle: "llm"
+stand: "2026-11-17"
+antworten:
+  - id: vitamin-c
+    name: "Vitamin C"
+    aliase: ["C"]
+    schaetzung: 0.05
+    seltenheit_start: 0.05
+  - id: vitamin-d
+    name: "Vitamin D"
+    aliase: ["D"]
+    schaetzung: 0.25
+    seltenheit_start: 0.25
+  - id: vitamin-a
+    name: "Vitamin A"
+    aliase: ["A"]
+    schaetzung: 0.36
+    seltenheit_start: 0.36
+  - id: vitamin-b12
+    name: "Vitamin B12"
+    aliase: ["B12"]
+    schaetzung: 0.44
+    seltenheit_start: 0.44
+  - id: vitamin-e
+    name: "Vitamin E"
+    aliase: ["E"]
+    schaetzung: 0.52
+    seltenheit_start: 0.52
+  - id: vitamin-k
+    name: "Vitamin K"
+    aliase: ["K"]
+    schaetzung: 0.58
+    seltenheit_start: 0.58
+  - id: vitamin-b6
+    name: "Vitamin B6"
+    aliase: ["B6"]
+    schaetzung: 0.64
+    seltenheit_start: 0.64
+  - id: vitamin-b1
+    name: "Vitamin B1"
+    aliase: ["B1", "Thiamin"]
+    schaetzung: 0.7
+    seltenheit_start: 0.7
+  - id: vitamin-b2
+    name: "Vitamin B2"
+    aliase: ["B2", "Riboflavin"]
+    schaetzung: 0.76
+    seltenheit_start: 0.76
+  - id: vitamin-b3
+    name: "Vitamin B3"
+    aliase: ["B3", "Niacin"]
+    schaetzung: 0.81
+    seltenheit_start: 0.81
+  - id: vitamin-b5
+    name: "Vitamin B5"
+    aliase: ["B5", "Pantothensäure"]
+    schaetzung: 0.86
+    seltenheit_start: 0.86
+  - id: folsaeure
+    name: "Folsäure"
+    aliase: ["Vitamin B9", "B9"]
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+  - id: biotin
+    name: "Biotin"
+    aliase: ["Vitamin B7", "B7", "Vitamin H"]
+    schaetzung: 0.95
+    seltenheit_start: 0.95
+    jackpot: true

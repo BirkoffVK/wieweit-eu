@@ -1,0 +1,533 @@
+id: offen_hochzeit
+frage: "Nenne etwas, das man auf einer Hochzeit sieht"
+grenzen: "Dinge, Bräuche und Menschen, die man auf einer Hochzeit antrifft."
+bereich: offen
+schwierigkeit: leicht         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
+basis: feste
+typ: offen
+routen: [de, at, ch]
+quelle: "llm"
+stand: "2026-11-17"
+antworten:
+  - id: braut
+    name: "Braut"
+    aliase: []
+    schaetzung: 0.05
+    seltenheit_start: 0.05
+  - id: braeutigam
+    name: "Bräutigam"
+    aliase: []
+    schaetzung: 0.11
+    seltenheit_start: 0.11
+  - id: brautkleid
+    name: "Brautkleid"
+    aliase: []
+    schaetzung: 0.13
+    seltenheit_start: 0.13
+  - id: ringe
+    name: "Ringe"
+    aliase: ["Eheringe"]
+    schaetzung: 0.16
+    seltenheit_start: 0.16
+  - id: torte
+    name: "Torte"
+    aliase: ["Hochzeitstorte"]
+    schaetzung: 0.18
+    seltenheit_start: 0.18
+  - id: blumen
+    name: "Blumen"
+    aliase: []
+    schaetzung: 0.2
+    seltenheit_start: 0.2
+  - id: brautstrauss
+    name: "Brautstrauß"
+    aliase: []
+    schaetzung: 0.21
+    seltenheit_start: 0.21
+  - id: gaeste
+    name: "Gäste"
+    aliase: []
+    schaetzung: 0.23
+    seltenheit_start: 0.23
+  - id: trauzeugen
+    name: "Trauzeugen"
+    aliase: []
+    schaetzung: 0.24
+    seltenheit_start: 0.24
+  - id: kirche
+    name: "Kirche"
+    aliase: []
+    schaetzung: 0.26
+    seltenheit_start: 0.26
+  - id: standesamt
+    name: "Standesamt"
+    aliase: ["Standesbeamter"]
+    schaetzung: 0.27
+    seltenheit_start: 0.27
+  - id: pfarrer
+    name: "Pfarrer"
+    aliase: ["Priester"]
+    schaetzung: 0.29
+    seltenheit_start: 0.29
+  - id: fotograf
+    name: "Fotograf"
+    aliase: []
+    schaetzung: 0.3
+    seltenheit_start: 0.3
+  - id: musik
+    name: "Musik"
+    aliase: ["Band", "DJ"]
+    schaetzung: 0.31
+    seltenheit_start: 0.31
+  - id: tanzen
+    name: "Tanzen"
+    aliase: ["Hochzeitstanz", "Eröffnungstanz"]
+    schaetzung: 0.32
+    seltenheit_start: 0.32
+  - id: sekt
+    name: "Sekt"
+    aliase: ["Champagner"]
+    schaetzung: 0.33
+    seltenheit_start: 0.33
+  - id: wein
+    name: "Wein"
+    aliase: []
+    schaetzung: 0.34
+    seltenheit_start: 0.34
+  - id: essen
+    name: "Essen"
+    aliase: ["Buffet", "Hochzeitsessen"]
+    schaetzung: 0.36
+    seltenheit_start: 0.36
+  - id: reden
+    name: "Reden"
+    aliase: ["Rede"]
+    schaetzung: 0.37
+    seltenheit_start: 0.37
+  - id: anzug
+    name: "Anzug"
+    aliase: []
+    schaetzung: 0.38
+    seltenheit_start: 0.38
+  - id: schleier
+    name: "Schleier"
+    aliase: []
+    schaetzung: 0.39
+    seltenheit_start: 0.39
+  - id: traenen
+    name: "Tränen"
+    aliase: []
+    schaetzung: 0.4
+    seltenheit_start: 0.4
+  - id: kuss
+    name: "Kuss"
+    aliase: []
+    schaetzung: 0.41
+    seltenheit_start: 0.41
+  - id: ja-wort
+    name: "Ja-Wort"
+    aliase: ["Ja"]
+    schaetzung: 0.42
+    seltenheit_start: 0.42
+  - id: geschenke
+    name: "Geschenke"
+    aliase: []
+    schaetzung: 0.43
+    seltenheit_start: 0.43
+  - id: brautjungfern
+    name: "Brautjungfern"
+    aliase: []
+    schaetzung: 0.43
+    seltenheit_start: 0.43
+  - id: blumenkinder
+    name: "Blumenkinder"
+    aliase: []
+    schaetzung: 0.44
+    seltenheit_start: 0.44
+  - id: reis
+    name: "Reis"
+    aliase: ["Reiswerfen"]
+    schaetzung: 0.45
+    seltenheit_start: 0.45
+  - id: konfetti
+    name: "Konfetti"
+    aliase: []
+    schaetzung: 0.46
+    seltenheit_start: 0.46
+  - id: luftballons
+    name: "Luftballons"
+    aliase: []
+    schaetzung: 0.47
+    seltenheit_start: 0.47
+  - id: tauben
+    name: "Tauben"
+    aliase: []
+    schaetzung: 0.48
+    seltenheit_start: 0.48
+  - id: hochzeitsauto
+    name: "Hochzeitsauto"
+    aliase: ["Brautauto"]
+    schaetzung: 0.49
+    seltenheit_start: 0.49
+  - id: dosen-am-auto
+    name: "Dosen am Auto"
+    aliase: []
+    schaetzung: 0.5
+    seltenheit_start: 0.5
+  - id: gaestebuch
+    name: "Gästebuch"
+    aliase: []
+    schaetzung: 0.5
+    seltenheit_start: 0.5
+  - id: fotobox
+    name: "Fotobox"
+    aliase: []
+    schaetzung: 0.51
+    seltenheit_start: 0.51
+  - id: tischdeko
+    name: "Tischdeko"
+    aliase: ["Dekoration"]
+    schaetzung: 0.52
+    seltenheit_start: 0.52
+  - id: kerzen
+    name: "Kerzen"
+    aliase: []
+    schaetzung: 0.53
+    seltenheit_start: 0.53
+  - id: namenskaertchen
+    name: "Namenskärtchen"
+    aliase: ["Tischkarten"]
+    schaetzung: 0.54
+    seltenheit_start: 0.54
+  - id: menuekarte
+    name: "Menükarte"
+    aliase: []
+    schaetzung: 0.54
+    seltenheit_start: 0.54
+  - id: einladung
+    name: "Einladung"
+    aliase: []
+    schaetzung: 0.55
+    seltenheit_start: 0.55
+  - id: brautvater
+    name: "Brautvater"
+    aliase: []
+    schaetzung: 0.56
+    seltenheit_start: 0.56
+  - id: brautmutter
+    name: "Brautmutter"
+    aliase: []
+    schaetzung: 0.57
+    seltenheit_start: 0.57
+  - id: schwiegereltern
+    name: "Schwiegereltern"
+    aliase: []
+    schaetzung: 0.58
+    seltenheit_start: 0.58
+  - id: oma
+    name: "Oma"
+    aliase: ["Großeltern"]
+    schaetzung: 0.58
+    seltenheit_start: 0.58
+  - id: kinder
+    name: "Kinder"
+    aliase: []
+    schaetzung: 0.59
+    seltenheit_start: 0.59
+  - id: hochzeitsspiele
+    name: "Hochzeitsspiele"
+    aliase: []
+    schaetzung: 0.6
+    seltenheit_start: 0.6
+  - id: baumstamm-saegen
+    name: "Baumstamm sägen"
+    aliase: []
+    schaetzung: 0.6
+    seltenheit_start: 0.6
+    jackpot: true
+  - id: brautentfuehrung
+    name: "Brautentführung"
+    aliase: []
+    schaetzung: 0.61
+    seltenheit_start: 0.61
+  - id: strumpfband
+    name: "Strumpfband"
+    aliase: []
+    schaetzung: 0.62
+    seltenheit_start: 0.62
+  - id: brautstrausswerfen
+    name: "Brautstraußwerfen"
+    aliase: []
+    schaetzung: 0.63
+    seltenheit_start: 0.63
+  - id: mitternachtssnack
+    name: "Mitternachtssnack"
+    aliase: []
+    schaetzung: 0.63
+    seltenheit_start: 0.63
+  - id: bier
+    name: "Bier"
+    aliase: []
+    schaetzung: 0.64
+    seltenheit_start: 0.64
+  - id: schnaps
+    name: "Schnaps"
+    aliase: []
+    schaetzung: 0.65
+    seltenheit_start: 0.65
+  - id: kaffee-und-kuchen
+    name: "Kaffee und Kuchen"
+    aliase: []
+    schaetzung: 0.65
+    seltenheit_start: 0.65
+  - id: polterabend
+    name: "Polterabend"
+    aliase: []
+    schaetzung: 0.66
+    seltenheit_start: 0.66
+  - id: junggesellenabschied
+    name: "Junggesellenabschied"
+    aliase: []
+    schaetzung: 0.67
+    seltenheit_start: 0.67
+  - id: fliege
+    name: "Fliege"
+    aliase: []
+    schaetzung: 0.67
+    seltenheit_start: 0.67
+  - id: krawatte
+    name: "Krawatte"
+    aliase: []
+    schaetzung: 0.68
+    seltenheit_start: 0.68
+  - id: anstecker
+    name: "Anstecker"
+    aliase: ["Ansteckblume"]
+    schaetzung: 0.69
+    seltenheit_start: 0.69
+  - id: hut
+    name: "Hut"
+    aliase: []
+    schaetzung: 0.69
+    seltenheit_start: 0.69
+  - id: abendkleid
+    name: "Abendkleid"
+    aliase: []
+    schaetzung: 0.7
+    seltenheit_start: 0.7
+  - id: high-heels
+    name: "High Heels"
+    aliase: []
+    schaetzung: 0.71
+    seltenheit_start: 0.71
+  - id: hochzeitsplaner
+    name: "Hochzeitsplaner"
+    aliase: []
+    schaetzung: 0.71
+    seltenheit_start: 0.71
+  - id: trauringkissen
+    name: "Trauringkissen"
+    aliase: []
+    schaetzung: 0.72
+    seltenheit_start: 0.72
+  - id: altar
+    name: "Altar"
+    aliase: []
+    schaetzung: 0.73
+    seltenheit_start: 0.73
+  - id: orgel
+    name: "Orgel"
+    aliase: []
+    schaetzung: 0.73
+    seltenheit_start: 0.73
+  - id: ave-maria
+    name: "Ave Maria"
+    aliase: []
+    schaetzung: 0.74
+    seltenheit_start: 0.74
+  - id: hochzeitsmarsch
+    name: "Hochzeitsmarsch"
+    aliase: []
+    schaetzung: 0.75
+    seltenheit_start: 0.75
+  - id: unterschrift
+    name: "Unterschrift"
+    aliase: []
+    schaetzung: 0.75
+    seltenheit_start: 0.75
+  - id: stammbuch
+    name: "Stammbuch"
+    aliase: []
+    schaetzung: 0.76
+    seltenheit_start: 0.76
+  - id: hochzeitsreise
+    name: "Hochzeitsreise"
+    aliase: ["Flitterwochen"]
+    schaetzung: 0.76
+    seltenheit_start: 0.76
+  - id: spalier
+    name: "Spalier"
+    aliase: []
+    schaetzung: 0.77
+    seltenheit_start: 0.77
+    jackpot: true
+  - id: herzen
+    name: "Herzen"
+    aliase: []
+    schaetzung: 0.78
+    seltenheit_start: 0.78
+  - id: rosen
+    name: "Rosen"
+    aliase: []
+    schaetzung: 0.78
+    seltenheit_start: 0.78
+  - id: seifenblasen
+    name: "Seifenblasen"
+    aliase: []
+    schaetzung: 0.79
+    seltenheit_start: 0.79
+  - id: wunderkerzen
+    name: "Wunderkerzen"
+    aliase: []
+    schaetzung: 0.79
+    seltenheit_start: 0.79
+  - id: feuerwerk
+    name: "Feuerwerk"
+    aliase: []
+    schaetzung: 0.8
+    seltenheit_start: 0.8
+  - id: gastgeschenke
+    name: "Gastgeschenke"
+    aliase: []
+    schaetzung: 0.81
+    seltenheit_start: 0.81
+  - id: candybar
+    name: "Candybar"
+    aliase: ["Sweet Table"]
+    schaetzung: 0.81
+    seltenheit_start: 0.81
+  - id: videograf
+    name: "Videograf"
+    aliase: []
+    schaetzung: 0.82
+    seltenheit_start: 0.82
+  - id: drohne
+    name: "Drohne"
+    aliase: []
+    schaetzung: 0.82
+    seltenheit_start: 0.82
+  - id: kameras
+    name: "Kameras"
+    aliase: ["Handys"]
+    schaetzung: 0.83
+    seltenheit_start: 0.83
+  - id: smoking
+    name: "Smoking"
+    aliase: []
+    schaetzung: 0.83
+    seltenheit_start: 0.83
+  - id: weste
+    name: "Weste"
+    aliase: []
+    schaetzung: 0.84
+    seltenheit_start: 0.84
+  - id: lichterketten
+    name: "Lichterketten"
+    aliase: []
+    schaetzung: 0.85
+    seltenheit_start: 0.85
+  - id: zelt
+    name: "Zelt"
+    aliase: []
+    schaetzung: 0.85
+    seltenheit_start: 0.85
+  - id: scheune
+    name: "Scheune"
+    aliase: []
+    schaetzung: 0.86
+    seltenheit_start: 0.86
+  - id: schloss
+    name: "Schloss"
+    aliase: []
+    schaetzung: 0.86
+    seltenheit_start: 0.86
+  - id: garten
+    name: "Garten"
+    aliase: []
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+  - id: festsaal
+    name: "Festsaal"
+    aliase: ["Saal"]
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+  - id: kellner
+    name: "Kellner"
+    aliase: []
+    schaetzung: 0.88
+    seltenheit_start: 0.88
+  - id: tischnachbarn
+    name: "Tischnachbarn"
+    aliase: []
+    schaetzung: 0.89
+    seltenheit_start: 0.89
+  - id: onkel
+    name: "Onkel"
+    aliase: []
+    schaetzung: 0.89
+    seltenheit_start: 0.89
+  - id: tante
+    name: "Tante"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+  - id: cousins
+    name: "Cousins"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+  - id: kater-am-naechsten-tag
+    name: "Kater am nächsten Tag"
+    aliase: []
+    schaetzung: 0.91
+    seltenheit_start: 0.91
+  - id: hochzeitsfotos
+    name: "Hochzeitsfotos"
+    aliase: []
+    schaetzung: 0.91
+    seltenheit_start: 0.91
+  - id: geldgeschenk
+    name: "Geldgeschenk"
+    aliase: ["Geld"]
+    schaetzung: 0.92
+    seltenheit_start: 0.92
+  - id: umschlag
+    name: "Umschlag"
+    aliase: []
+    schaetzung: 0.92
+    seltenheit_start: 0.92
+  - id: glueckwunschkarten
+    name: "Glückwunschkarten"
+    aliase: []
+    schaetzung: 0.93
+    seltenheit_start: 0.93
+  - id: brautschuhe
+    name: "Brautschuhe"
+    aliase: []
+    schaetzung: 0.93
+    seltenheit_start: 0.93
+  - id: haarschmuck
+    name: "Haarschmuck"
+    aliase: []
+    schaetzung: 0.94
+    seltenheit_start: 0.94
+  - id: make-up
+    name: "Make-up"
+    aliase: []
+    schaetzung: 0.94
+    seltenheit_start: 0.94
+  - id: friseur
+    name: "Friseur"
+    aliase: []
+    schaetzung: 0.95
+    seltenheit_start: 0.95

@@ -1,0 +1,59 @@
+# Tag 12 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Trier – Sylt: 844 km über Wiesbaden, Lübeck
+#   Trier – Chemnitz: 741 km über Ingolstadt
+#   Sylt – Chemnitz: 856 km über Bamberg
+format: 2
+tag: 12
+netz: de
+stationen:
+  - trier
+  - sylt
+  - chemnitz
+trassen:
+  trier>sylt:
+    ueber: [wiesbaden, luebeck]
+    km: 844
+    ids: [trier, koblenz, wiesbaden, frankfurt, marburg, paderborn, hannover, lueneburg, luebeck, kiel, flensburg, sylt]
+  sylt>trier:
+    ueber: [luebeck, wiesbaden]
+    km: 844
+    ids: [sylt, flensburg, kiel, luebeck, lueneburg, hannover, paderborn, marburg, frankfurt, wiesbaden, koblenz, trier]
+  trier>chemnitz:
+    ueber: [ingolstadt]
+    km: 741
+    ids: [trier, saarbruecken, kaiserslautern, karlsruhe, stuttgart, goeppingen, ulm, augsburg, ingolstadt, nuernberg, bayreuth, zwickau, chemnitz]
+  chemnitz>trier:
+    ueber: [ingolstadt]
+    km: 741
+    ids: [chemnitz, zwickau, bayreuth, nuernberg, ingolstadt, augsburg, ulm, goeppingen, stuttgart, karlsruhe, kaiserslautern, saarbruecken, trier]
+  sylt>chemnitz:
+    ueber: [bamberg]
+    km: 856
+    ids: [sylt, flensburg, kiel, hamburg, lueneburg, braunschweig, goslar, wernigerode, erfurt, bamberg, bayreuth, zwickau, chemnitz]
+  chemnitz>sylt:
+    ueber: [bamberg]
+    km: 856
+    ids: [chemnitz, zwickau, bayreuth, bamberg, erfurt, wernigerode, goslar, braunschweig, lueneburg, hamburg, kiel, flensburg, sylt]
+hinfahrt:
+  - exotische_fruechte
+  - planeten
+  - f1_fahrer
+  - fische
+  - offen_schwimmbad
+  - fluesse_de
+  - laeden_alt
+  - kinderbuecher
+rueckfahrt:
+  - suppen
+  - offen_weihnachten
+  - videospielreihen
+  - zugvoegel
+  - staedte_iberien
+  - sportarten_wasser
+  - elektrogeraete
+  - berufe
+routenfrage:
+  ersetzt_platz: 8
+  rueck_ersetzt_platz: 1

@@ -1,0 +1,53 @@
+id: kartenfarben
+frage: "Nenne eine Farbe im Kartenspiel"
+grenzen: "Die Farben des französischen Blatts (Herz, Karo …) und des deutschen Blatts (Eichel, Schellen …)."
+bereich: kultur
+schwierigkeit: leicht         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
+basis: spiele
+typ: geschlossen
+kurzliste: true            # kratki zatvoreni popis: barem jedan dnevno (smiješni krivi odgovori)
+routen: [de, at, ch]
+quelle: "llm"
+stand: "2026-11-17"
+antworten:
+  - id: herz
+    name: "Herz"
+    aliase: []
+    schaetzung: 0.05
+    seltenheit_start: 0.05
+  - id: pik
+    name: "Pik"
+    aliase: []
+    schaetzung: 0.33
+    seltenheit_start: 0.33
+  - id: kreuz
+    name: "Kreuz"
+    aliase: ["Treff"]
+    schaetzung: 0.47
+    seltenheit_start: 0.47
+  - id: karo
+    name: "Karo"
+    aliase: []
+    schaetzung: 0.59
+    seltenheit_start: 0.59
+  - id: eichel
+    name: "Eichel"
+    aliase: []
+    schaetzung: 0.69
+    seltenheit_start: 0.69
+  - id: schellen
+    name: "Schellen"
+    aliase: []
+    schaetzung: 0.79
+    seltenheit_start: 0.79
+    jackpot: true
+  - id: gruen
+    name: "Grün"
+    aliase: ["Laub", "Blatt"]
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+  - id: rot
+    name: "Rot"
+    aliase: []
+    schaetzung: 0.95
+    seltenheit_start: 0.95

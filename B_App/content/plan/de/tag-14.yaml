@@ -1,0 +1,59 @@
+# Tag 14 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Passau – Siegen: 709 km über Augsburg, Bonn
+#   Passau – Rügen: 834 km über Chemnitz
+#   Siegen – Rügen: 814 km über Dortmund, Halle (Saale)
+format: 2
+tag: 14
+netz: de
+stationen:
+  - passau
+  - siegen
+  - ruegen
+trassen:
+  passau>siegen:
+    ueber: [augsburg, bonn]
+    km: 709
+    ids: [passau, bad_fuessing, muenchen, augsburg, ulm, goeppingen, stuttgart, heilbronn, heidelberg, mannheim, mainz, wiesbaden, koblenz, bonn, siegen]
+  siegen>passau:
+    ueber: [bonn, augsburg]
+    km: 709
+    ids: [siegen, bonn, koblenz, wiesbaden, mainz, mannheim, heidelberg, heilbronn, stuttgart, goeppingen, ulm, augsburg, muenchen, bad_fuessing, passau]
+  passau>ruegen:
+    ueber: [chemnitz]
+    km: 834
+    ids: [passau, regensburg, nuernberg, bayreuth, zwickau, chemnitz, leipzig, wittenberg, potsdam, neuruppin, neubrandenburg, ruegen]
+  ruegen>passau:
+    ueber: [chemnitz]
+    km: 834
+    ids: [ruegen, neubrandenburg, neuruppin, potsdam, wittenberg, leipzig, chemnitz, zwickau, bayreuth, nuernberg, regensburg, passau]
+  siegen>ruegen:
+    ueber: [dortmund, halle]
+    km: 814
+    ids: [siegen, dortmund, paderborn, kassel, goettingen, goslar, wernigerode, halle, wittenberg, potsdam, neuruppin, neubrandenburg, ruegen]
+  ruegen>siegen:
+    ueber: [halle, dortmund]
+    km: 814
+    ids: [ruegen, neubrandenburg, neuruppin, potsdam, wittenberg, halle, wernigerode, goslar, goettingen, kassel, paderborn, dortmund, siegen]
+hinfahrt:
+  - suppen
+  - beatles
+  - fussball_begriffe
+  - gebirge
+  - haiarten
+  - werkstoffe
+  - offen_gelb
+  - automarken_de
+rueckfahrt:
+  - radsportler
+  - drogerie_einkauf
+  - affenarten
+  - social_media
+  - seen_dach
+  - alkoholische_getraenke
+  - offen_kino
+  - volksfeste
+routenfrage:
+  ersetzt_platz: 4
+  rueck_ersetzt_platz: 5

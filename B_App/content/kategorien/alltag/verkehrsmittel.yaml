@@ -2,6 +2,7 @@ id: verkehrsmittel
 frage: "Nenne ein Verkehrsmittel"
 grenzen: "Fahrzeuge oder Mittel, mit denen Menschen von A nach B reisen."
 bereich: alltag
+schwierigkeit: leicht         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
 basis: verkehr
 typ: geschlossen
 routen: [de, at, ch]
@@ -213,6 +214,18 @@ antworten:
     aliase: []
     schaetzung: 0.9
     seltenheit_start: 0.9
+  - id: tretboot
+    name: "Tretboot"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+    jackpot: true
+  - id: draisine
+    name: "Draisine"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+    jackpot: true
   - id: raumschiff
     name: "Raumschiff"
     aliase: []
@@ -233,15 +246,3 @@ antworten:
     aliase: ["Transrapid"]
     schaetzung: 0.95
     seltenheit_start: 0.95
-  - id: tretboot
-    name: "Tretboot"
-    aliase: []
-    schaetzung: 0.9
-    seltenheit_start: 0.9
-    jackpot: true
-  - id: draisine
-    name: "Draisine"
-    aliase: []
-    schaetzung: 0.9
-    seltenheit_start: 0.9
-    jackpot: true

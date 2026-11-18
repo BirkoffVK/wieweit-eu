@@ -2,6 +2,7 @@ id: kleidungsstuecke
 frage: "Nenne ein Kleidungsstück"
 grenzen: "Dinge, die man am Körper trägt. Schmuck und Taschen zählen nicht."
 bereich: alltag
+schwierigkeit: leicht         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
 basis: kleidung
 typ: geschlossen
 routen: [de, at, ch]
@@ -259,6 +260,12 @@ antworten:
     aliase: []
     schaetzung: 0.9
     seltenheit_start: 0.9
+  - id: kilt
+    name: "Kilt"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+    jackpot: true
   - id: kittel
     name: "Kittel"
     aliase: []
@@ -284,9 +291,3 @@ antworten:
     aliase: []
     schaetzung: 0.95
     seltenheit_start: 0.95
-  - id: kilt
-    name: "Kilt"
-    aliase: []
-    schaetzung: 0.9
-    seltenheit_start: 0.9
-    jackpot: true

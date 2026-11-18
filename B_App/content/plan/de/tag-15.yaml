@@ -1,0 +1,59 @@
+# Tag 15 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Lindau – Essen: 721 km über Bamberg, Koblenz
+#   Lindau – Berlin: 850 km über Braunschweig
+#   Essen – Berlin: 703 km über Hannover, Erfurt
+format: 2
+tag: 15
+netz: de
+stationen:
+  - lindau
+  - essen
+  - berlin
+trassen:
+  lindau>essen:
+    ueber: [bamberg, koblenz]
+    km: 721
+    ids: [lindau, ulm, goeppingen, nuernberg, bamberg, wuerzburg, frankfurt, wiesbaden, koblenz, bonn, koeln, duesseldorf, essen]
+  essen>lindau:
+    ueber: [koblenz, bamberg]
+    km: 721
+    ids: [essen, duesseldorf, koeln, bonn, koblenz, wiesbaden, frankfurt, wuerzburg, bamberg, nuernberg, goeppingen, ulm, lindau]
+  lindau>berlin:
+    ueber: [braunschweig]
+    km: 850
+    ids: [lindau, konstanz, tuebingen, stuttgart, heilbronn, wuerzburg, fulda, kassel, goettingen, goslar, braunschweig, magdeburg, wittenberg, potsdam, berlin]
+  berlin>lindau:
+    ueber: [braunschweig]
+    km: 850
+    ids: [berlin, potsdam, wittenberg, magdeburg, braunschweig, goslar, goettingen, kassel, fulda, wuerzburg, heilbronn, stuttgart, tuebingen, konstanz, lindau]
+  essen>berlin:
+    ueber: [hannover, erfurt]
+    km: 703
+    ids: [essen, dortmund, paderborn, hannover, braunschweig, goslar, wernigerode, erfurt, jena, halle, wittenberg, potsdam, berlin]
+  berlin>essen:
+    ueber: [erfurt, hannover]
+    km: 703
+    ids: [berlin, potsdam, wittenberg, halle, jena, erfurt, wernigerode, goslar, braunschweig, hannover, paderborn, dortmund, essen]
+hinfahrt:
+  - hollywood_stars
+  - fahrradteile
+  - hoerner_geweih
+  - elektronikmarken
+  - sportarten_ball
+  - laender_aequator
+  - offen_keller
+  - obstsorten
+rueckfahrt:
+  - fussball_ausruestung
+  - offen_geraeusch_nacht
+  - wale_delfine
+  - erfindungen
+  - spielzeug
+  - italienische_gerichte
+  - fluesse_europa
+  - gemaelde
+routenfrage:
+  ersetzt_platz: 3
+  rueck_ersetzt_platz: 8

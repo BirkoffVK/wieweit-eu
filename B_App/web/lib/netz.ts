@@ -5,7 +5,14 @@ export function stationMap(netz: Netz): Record<string, Station> {
   return Object.fromEntries(netz.orte.map((o) => [o.id, o]));
 }
 
-export function pfadFinden(netz: Netz, von: string, nach: string): PfadPunkt[] {
+// najkraći put kroz mrežu; kosten = težina veze za traženje (npr. kazne za Rückfahrt),
+// km u rezultatu su uvijek stvarni km duž puta
+export function pfadFinden(
+  netz: Netz,
+  von: string,
+  nach: string,
+  kosten: (a: string, b: string, km: number) => number = (_a, _b, km) => km
+): PfadPunkt[] {
   const st = stationMap(netz);
   const nb: Record<string, [string, number][]> = {};
   for (const o of netz.orte) nb[o.id] = [];
@@ -22,15 +29,32 @@ export function pfadFinden(netz: Netz, von: string, nach: string): PfadPunkt[] {
     if (u === null || u === nach) break;
     offen.delete(u);
     for (const [v, km] of nb[u]) {
-      if (dist[u] + km < (dist[v] ?? Infinity)) {
-        dist[v] = dist[u] + km;
+      const w = dist[u] + kosten(u, v, km);
+      if (w < (dist[v] ?? Infinity)) {
+        dist[v] = w;
         vor[v] = u;
       }
     }
   }
   const ids: string[] = [nach];
   while (ids[0] !== von) ids.unshift(vor[ids[0]]);
-  return ids.map((id) => ({ ...st[id], km: dist[id] }));
+  let km = 0;
+  return ids.map((id, i) => {
+    if (i) km += nb[ids[i - 1]].find(([x]) => x === id)![1];
+    return { ...st[id], km };
+  });
+}
+
+// trasa iz plana (popis stanica redom) → točke s km duž puta
+export function pfadAusIds(netz: Netz, ids: string[]): PfadPunkt[] {
+  const st = stationMap(netz);
+  const km: Record<string, number> = {};
+  for (const [a, b, k] of netz.kanten) km[a + "|" + b] = km[b + "|" + a] = k;
+  let summe = 0;
+  return ids.map((id, i) => {
+    if (i) summe += km[ids[i - 1] + "|" + id] ?? Math.hypot(st[id].x - st[ids[i - 1]].x, st[id].y - st[ids[i - 1]].y);
+    return { ...st[id], km: summe };
+  });
 }
 
 export function position(p: { km: number; x: number; y: number }[], km: number): { x: number; y: number } {
@@ -103,11 +127,11 @@ export function voraus(p: PfadPunkt[], km: number, rueck: boolean, n = 3): PfadP
   return rueck ? p.filter((s) => s.km < km - 0.5).reverse().slice(0, n) : p.filter((s) => s.km > km + 0.5).slice(0, n);
 }
 
-export function fahrzeugFuer(a: Antwort, R: Regeln, rueck: boolean): Fahrzeug {
-  if (!rueck && a.j) return R.jackpot;
-  const s = rueck ? 1 - a.s : a.s; // Rückfahrt: čest odgovor vozi najdalje
+// Hin i Rück imaju istu logiku (odluka 17. 11.): rjeđi odgovor vozi dalje, jackpot = Rakete
+export function fahrzeugFuer(a: Antwort, R: Regeln): Fahrzeug {
+  if (a.j) return R.jackpot;
   let f = R.fahrzeuge[0];
-  for (const x of R.fahrzeuge) if (s >= (x.ab_seltenheit ?? 0)) f = x;
+  for (const x of R.fahrzeuge) if (a.s >= (x.ab_seltenheit ?? 0)) f = x;
   return f;
 }
 

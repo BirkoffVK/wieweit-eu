@@ -1,0 +1,44 @@
+id: beatles
+frage: "Nenne ein Mitglied der Beatles"
+grenzen: "Die vier bekannten Beatles (frühere Mitglieder wie Pete Best oder Stuart Sutcliffe zählen auch)."
+bereich: kultur
+schwierigkeit: mittel         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
+basis: musik
+typ: geschlossen
+kurzliste: true            # kratki zatvoreni popis: barem jedan dnevno (smiješni krivi odgovori)
+routen: [de, at, ch]
+quelle: "llm"
+stand: "2026-11-17"
+antworten:
+  - id: john-lennon
+    name: "John Lennon"
+    aliase: ["Lennon"]
+    schaetzung: 0.05
+    seltenheit_start: 0.05
+  - id: paul-mccartney
+    name: "Paul McCartney"
+    aliase: ["McCartney"]
+    schaetzung: 0.39
+    seltenheit_start: 0.39
+  - id: ringo-starr
+    name: "Ringo Starr"
+    aliase: ["Ringo"]
+    schaetzung: 0.57
+    seltenheit_start: 0.57
+  - id: george-harrison
+    name: "George Harrison"
+    aliase: ["Harrison"]
+    schaetzung: 0.71
+    seltenheit_start: 0.71
+  - id: pete-best
+    name: "Pete Best"
+    aliase: []
+    schaetzung: 0.84
+    seltenheit_start: 0.84
+    jackpot: true
+  - id: stuart-sutcliffe
+    name: "Stuart Sutcliffe"
+    aliase: ["Sutcliffe"]
+    schaetzung: 0.95
+    seltenheit_start: 0.95
+    jackpot: true

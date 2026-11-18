@@ -1,0 +1,53 @@
+id: blutgruppen
+frage: "Nenne eine Blutgruppe"
+grenzen: "Die Blutgruppen des AB0-Systems (auch mit Rhesusfaktor)."
+bereich: wissenschaft
+schwierigkeit: mittel         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
+basis: medizin
+typ: geschlossen
+kurzliste: true            # kratki zatvoreni popis: barem jedan dnevno (smiješni krivi odgovori)
+routen: [de, at, ch]
+quelle: "llm"
+stand: "2026-11-17"
+antworten:
+  - id: a
+    name: "A"
+    aliase: ["A positiv"]
+    schaetzung: 0.05
+    seltenheit_start: 0.05
+  - id: 0
+    name: "0"
+    aliase: ["Null", "0 positiv"]
+    schaetzung: 0.33
+    seltenheit_start: 0.33
+  - id: b
+    name: "B"
+    aliase: ["B positiv"]
+    schaetzung: 0.47
+    seltenheit_start: 0.47
+  - id: ab
+    name: "AB"
+    aliase: ["AB positiv"]
+    schaetzung: 0.59
+    seltenheit_start: 0.59
+  - id: a-negativ
+    name: "A negativ"
+    aliase: []
+    schaetzung: 0.69
+    seltenheit_start: 0.69
+  - id: 0-negativ
+    name: "0 negativ"
+    aliase: ["Null negativ"]
+    schaetzung: 0.79
+    seltenheit_start: 0.79
+  - id: b-negativ
+    name: "B negativ"
+    aliase: []
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+  - id: ab-negativ
+    name: "AB negativ"
+    aliase: []
+    schaetzung: 0.95
+    seltenheit_start: 0.95
+    jackpot: true

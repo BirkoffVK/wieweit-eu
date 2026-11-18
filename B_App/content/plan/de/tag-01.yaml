@@ -1,36 +1,59 @@
-# Tag 1 – generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene.
-# km kroz mrežu: Görlitz: Düsseldorf 631, Saarbrücken 640, Konstanz 634 | Halle (Saale): Düsseldorf 432, Saarbrücken 479, Konstanz 519 | Schwerin: Düsseldorf 439, Saarbrücken 615, Konstanz 753
+# Tag 1 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Berchtesgaden – Rügen: 920 km über Augsburg
+#   Berchtesgaden – Essen: 784 km über Regensburg, Göttingen
+#   Rügen – Essen: 765 km über Halle (Saale)
+format: 2
 tag: 1
 netz: de
-von:
-  - goerlitz
-  - halle
-  - schwerin
-nach:
-  - duesseldorf
-  - saarbruecken
-  - konstanz
+stationen:
+  - berchtesgaden
+  - ruegen
+  - essen
+trassen:
+  berchtesgaden>ruegen:
+    ueber: [augsburg]
+    km: 920
+    ids: [berchtesgaden, muenchen, augsburg, ingolstadt, nuernberg, bayreuth, jena, halle, wittenberg, potsdam, neuruppin, neubrandenburg, ruegen]
+  ruegen>berchtesgaden:
+    ueber: [augsburg]
+    km: 920
+    ids: [ruegen, neubrandenburg, neuruppin, potsdam, wittenberg, halle, jena, bayreuth, nuernberg, ingolstadt, augsburg, muenchen, berchtesgaden]
+  berchtesgaden>essen:
+    ueber: [regensburg, goettingen]
+    km: 784
+    ids: [berchtesgaden, bad_fuessing, passau, regensburg, nuernberg, bamberg, eisenach, goettingen, kassel, paderborn, dortmund, essen]
+  essen>berchtesgaden:
+    ueber: [goettingen, regensburg]
+    km: 784
+    ids: [essen, dortmund, paderborn, kassel, goettingen, eisenach, bamberg, nuernberg, regensburg, passau, bad_fuessing, berchtesgaden]
+  ruegen>essen:
+    ueber: [halle]
+    km: 765
+    ids: [ruegen, neubrandenburg, neuruppin, potsdam, wittenberg, halle, wernigerode, goslar, goettingen, kassel, paderborn, dortmund, essen]
+  essen>ruegen:
+    ueber: [halle]
+    km: 765
+    ids: [essen, dortmund, paderborn, kassel, goettingen, goslar, wernigerode, halle, wittenberg, potsdam, neuruppin, neubrandenburg, ruegen]
 hinfahrt:
-  - muskeln
-  - offen_handtasche
-  - streichinstrumente
-  - laender_afrika
-  - baeume
-  - kuchen_torten
+  - schlaginstrumente
+  - winterschlaf
   - f1_weltmeister
-  - fastfood_ketten
+  - moebel
+  - eissorten
+  - offen_rund
+  - muskeln
+  - hauptstaedte_europa
 rueckfahrt:
-  - sportarten_olympisch
-  - gartengeraete
-  - gemuese
-  - james_bond_filme
-  - hauptstaedte_afrika
-  - offen_keller
-  - elemente_metall
-  - raubtiere
+  - sportler_de
+  - tiere_australien
+  - pflanzenteile
+  - feiertage_de
+  - offen_buero
+  - apfelsorten
+  - berge
+  - grimm_maerchen
 routenfrage:
-  ersetzt_platz: 8
-  je_von:
-    goerlitz: DE-SN-GRL-01
-    halle: DE-ST-HAL-05
-    schwerin: DE-MV-SCH-01
+  ersetzt_platz: 7
+  rueck_ersetzt_platz: 2

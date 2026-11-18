@@ -1,0 +1,518 @@
+id: offen_urlaub_machen
+frage: "Nenne etwas, das man im Urlaub macht"
+grenzen: "Aktivitäten im Urlaub – am Strand, in den Bergen, in der Stadt."
+bereich: offen
+schwierigkeit: leicht         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
+basis: urlaub
+typ: offen
+routen: [de, at, ch]
+quelle: "llm"
+stand: "2026-11-17"
+antworten:
+  - id: schwimmen
+    name: "Schwimmen"
+    aliase: ["Baden"]
+    schaetzung: 0.05
+    seltenheit_start: 0.05
+  - id: sonnen
+    name: "Sonnen"
+    aliase: ["Sonnenbaden"]
+    schaetzung: 0.11
+    seltenheit_start: 0.11
+  - id: schlafen
+    name: "Schlafen"
+    aliase: ["Ausschlafen"]
+    schaetzung: 0.14
+    seltenheit_start: 0.14
+  - id: essen-gehen
+    name: "Essen gehen"
+    aliase: ["Essen"]
+    schaetzung: 0.16
+    seltenheit_start: 0.16
+  - id: wandern
+    name: "Wandern"
+    aliase: []
+    schaetzung: 0.18
+    seltenheit_start: 0.18
+  - id: sightseeing
+    name: "Sightseeing"
+    aliase: ["Sehenswürdigkeiten besichtigen"]
+    schaetzung: 0.2
+    seltenheit_start: 0.2
+  - id: lesen
+    name: "Lesen"
+    aliase: []
+    schaetzung: 0.22
+    seltenheit_start: 0.22
+  - id: fotografieren
+    name: "Fotografieren"
+    aliase: ["Fotos machen"]
+    schaetzung: 0.23
+    seltenheit_start: 0.23
+  - id: shoppen
+    name: "Shoppen"
+    aliase: ["Einkaufen"]
+    schaetzung: 0.25
+    seltenheit_start: 0.25
+  - id: faulenzen
+    name: "Faulenzen"
+    aliase: ["Entspannen"]
+    schaetzung: 0.26
+    seltenheit_start: 0.26
+  - id: tauchen
+    name: "Tauchen"
+    aliase: []
+    schaetzung: 0.28
+    seltenheit_start: 0.28
+  - id: schnorcheln
+    name: "Schnorcheln"
+    aliase: []
+    schaetzung: 0.29
+    seltenheit_start: 0.29
+  - id: surfen
+    name: "Surfen"
+    aliase: []
+    schaetzung: 0.3
+    seltenheit_start: 0.3
+  - id: segeln
+    name: "Segeln"
+    aliase: []
+    schaetzung: 0.31
+    seltenheit_start: 0.31
+  - id: radfahren
+    name: "Radfahren"
+    aliase: ["Fahrrad fahren"]
+    schaetzung: 0.33
+    seltenheit_start: 0.33
+  - id: skifahren
+    name: "Skifahren"
+    aliase: []
+    schaetzung: 0.34
+    seltenheit_start: 0.34
+  - id: museum-besuchen
+    name: "Museum besuchen"
+    aliase: ["Museum"]
+    schaetzung: 0.35
+    seltenheit_start: 0.35
+  - id: stadtbummel
+    name: "Stadtbummel"
+    aliase: ["Bummeln"]
+    schaetzung: 0.36
+    seltenheit_start: 0.36
+  - id: eis-essen
+    name: "Eis essen"
+    aliase: []
+    schaetzung: 0.37
+    seltenheit_start: 0.37
+  - id: cocktails-trinken
+    name: "Cocktails trinken"
+    aliase: ["Cocktail"]
+    schaetzung: 0.38
+    seltenheit_start: 0.38
+  - id: feiern
+    name: "Feiern"
+    aliase: ["Party"]
+    schaetzung: 0.39
+    seltenheit_start: 0.39
+  - id: tanzen
+    name: "Tanzen"
+    aliase: []
+    schaetzung: 0.4
+    seltenheit_start: 0.4
+  - id: grillen
+    name: "Grillen"
+    aliase: []
+    schaetzung: 0.41
+    seltenheit_start: 0.41
+  - id: campen
+    name: "Campen"
+    aliase: ["Zelten"]
+    schaetzung: 0.42
+    seltenheit_start: 0.42
+  - id: ausfluege
+    name: "Ausflüge"
+    aliase: ["Ausflug"]
+    schaetzung: 0.43
+    seltenheit_start: 0.43
+  - id: bootsfahrt
+    name: "Bootsfahrt"
+    aliase: ["Boot fahren"]
+    schaetzung: 0.44
+    seltenheit_start: 0.44
+  - id: strandspaziergang
+    name: "Strandspaziergang"
+    aliase: ["Spazierengehen"]
+    schaetzung: 0.45
+    seltenheit_start: 0.45
+  - id: sandburg-bauen
+    name: "Sandburg bauen"
+    aliase: []
+    schaetzung: 0.46
+    seltenheit_start: 0.46
+  - id: muscheln-sammeln
+    name: "Muscheln sammeln"
+    aliase: []
+    schaetzung: 0.47
+    seltenheit_start: 0.47
+  - id: postkarten-schreiben
+    name: "Postkarten schreiben"
+    aliase: ["Postkarte"]
+    schaetzung: 0.48
+    seltenheit_start: 0.48
+  - id: souvenirs-kaufen
+    name: "Souvenirs kaufen"
+    aliase: ["Souvenirs"]
+    schaetzung: 0.49
+    seltenheit_start: 0.49
+  - id: kartenspielen
+    name: "Kartenspielen"
+    aliase: ["Karten spielen"]
+    schaetzung: 0.5
+    seltenheit_start: 0.5
+  - id: minigolf
+    name: "Minigolf"
+    aliase: []
+    schaetzung: 0.5
+    seltenheit_start: 0.5
+  - id: volleyball
+    name: "Volleyball"
+    aliase: ["Beachvolleyball"]
+    schaetzung: 0.51
+    seltenheit_start: 0.51
+  - id: tennis
+    name: "Tennis"
+    aliase: []
+    schaetzung: 0.52
+    seltenheit_start: 0.52
+  - id: golf
+    name: "Golf"
+    aliase: []
+    schaetzung: 0.53
+    seltenheit_start: 0.53
+  - id: reiten
+    name: "Reiten"
+    aliase: []
+    schaetzung: 0.54
+    seltenheit_start: 0.54
+  - id: klettern
+    name: "Klettern"
+    aliase: []
+    schaetzung: 0.55
+    seltenheit_start: 0.55
+  - id: kanufahren
+    name: "Kanufahren"
+    aliase: ["Kanu"]
+    schaetzung: 0.55
+    seltenheit_start: 0.55
+  - id: rafting
+    name: "Rafting"
+    aliase: []
+    schaetzung: 0.56
+    seltenheit_start: 0.56
+  - id: paragliding
+    name: "Paragliding"
+    aliase: []
+    schaetzung: 0.57
+    seltenheit_start: 0.57
+  - id: fallschirmspringen
+    name: "Fallschirmspringen"
+    aliase: []
+    schaetzung: 0.58
+    seltenheit_start: 0.58
+  - id: wellness
+    name: "Wellness"
+    aliase: ["Spa"]
+    schaetzung: 0.58
+    seltenheit_start: 0.58
+  - id: sauna
+    name: "Sauna"
+    aliase: []
+    schaetzung: 0.59
+    seltenheit_start: 0.59
+  - id: massage
+    name: "Massage"
+    aliase: []
+    schaetzung: 0.6
+    seltenheit_start: 0.6
+  - id: yoga
+    name: "Yoga"
+    aliase: []
+    schaetzung: 0.61
+    seltenheit_start: 0.61
+  - id: joggen
+    name: "Joggen"
+    aliase: []
+    schaetzung: 0.61
+    seltenheit_start: 0.61
+  - id: angeln
+    name: "Angeln"
+    aliase: []
+    schaetzung: 0.62
+    seltenheit_start: 0.62
+  - id: freizeitpark
+    name: "Freizeitpark"
+    aliase: []
+    schaetzung: 0.63
+    seltenheit_start: 0.63
+  - id: zoo-besuchen
+    name: "Zoo besuchen"
+    aliase: ["Zoo"]
+    schaetzung: 0.64
+    seltenheit_start: 0.64
+  - id: konzert
+    name: "Konzert"
+    aliase: []
+    schaetzung: 0.64
+    seltenheit_start: 0.64
+  - id: theater
+    name: "Theater"
+    aliase: []
+    schaetzung: 0.65
+    seltenheit_start: 0.65
+  - id: kirche-besichtigen
+    name: "Kirche besichtigen"
+    aliase: ["Kirchen"]
+    schaetzung: 0.66
+    seltenheit_start: 0.66
+  - id: burg-besichtigen
+    name: "Burg besichtigen"
+    aliase: ["Burgen"]
+    schaetzung: 0.66
+    seltenheit_start: 0.66
+  - id: kochkurs
+    name: "Kochkurs"
+    aliase: []
+    schaetzung: 0.67
+    seltenheit_start: 0.67
+  - id: wein-probieren
+    name: "Wein probieren"
+    aliase: ["Weinprobe"]
+    schaetzung: 0.68
+    seltenheit_start: 0.68
+  - id: lokale-spezialitaeten-probieren
+    name: "Lokale Spezialitäten probieren"
+    aliase: []
+    schaetzung: 0.69
+    seltenheit_start: 0.69
+  - id: sprache-lernen
+    name: "Sprache lernen"
+    aliase: []
+    schaetzung: 0.69
+    seltenheit_start: 0.69
+  - id: leute-kennenlernen
+    name: "Leute kennenlernen"
+    aliase: []
+    schaetzung: 0.7
+    seltenheit_start: 0.7
+  - id: urlaubsflirt
+    name: "Urlaubsflirt"
+    aliase: ["Flirten"]
+    schaetzung: 0.71
+    seltenheit_start: 0.71
+  - id: tagebuch-schreiben
+    name: "Tagebuch schreiben"
+    aliase: []
+    schaetzung: 0.71
+    seltenheit_start: 0.71
+  - id: sonnenuntergang-anschauen
+    name: "Sonnenuntergang anschauen"
+    aliase: []
+    schaetzung: 0.72
+    seltenheit_start: 0.72
+  - id: sterne-beobachten
+    name: "Sterne beobachten"
+    aliase: []
+    schaetzung: 0.73
+    seltenheit_start: 0.73
+  - id: mietwagen-fahren
+    name: "Mietwagen fahren"
+    aliase: ["Roadtrip"]
+    schaetzung: 0.73
+    seltenheit_start: 0.73
+  - id: zug-fahren
+    name: "Zug fahren"
+    aliase: []
+    schaetzung: 0.74
+    seltenheit_start: 0.74
+  - id: fliegen
+    name: "Fliegen"
+    aliase: []
+    schaetzung: 0.75
+    seltenheit_start: 0.75
+  - id: kreuzfahrt
+    name: "Kreuzfahrt"
+    aliase: []
+    schaetzung: 0.75
+    seltenheit_start: 0.75
+  - id: inselhopping
+    name: "Inselhopping"
+    aliase: []
+    schaetzung: 0.76
+    seltenheit_start: 0.76
+  - id: hotel-animation
+    name: "Hotel-Animation"
+    aliase: ["Animation"]
+    schaetzung: 0.76
+    seltenheit_start: 0.76
+  - id: am-pool-liegen
+    name: "Am Pool liegen"
+    aliase: ["Pool"]
+    schaetzung: 0.77
+    seltenheit_start: 0.77
+  - id: buffet
+    name: "Buffet"
+    aliase: []
+    schaetzung: 0.78
+    seltenheit_start: 0.78
+  - id: fruehstuecken
+    name: "Frühstücken"
+    aliase: []
+    schaetzung: 0.78
+    seltenheit_start: 0.78
+  - id: brunchen
+    name: "Brunchen"
+    aliase: []
+    schaetzung: 0.79
+    seltenheit_start: 0.79
+  - id: nichts-tun
+    name: "Nichts tun"
+    aliase: []
+    schaetzung: 0.8
+    seltenheit_start: 0.8
+  - id: handy-ausschalten
+    name: "Handy ausschalten"
+    aliase: []
+    schaetzung: 0.8
+    seltenheit_start: 0.8
+  - id: abschalten
+    name: "Abschalten"
+    aliase: []
+    schaetzung: 0.81
+    seltenheit_start: 0.81
+  - id: erholen
+    name: "Erholen"
+    aliase: []
+    schaetzung: 0.81
+    seltenheit_start: 0.81
+  - id: selfies-machen
+    name: "Selfies machen"
+    aliase: ["Selfie"]
+    schaetzung: 0.82
+    seltenheit_start: 0.82
+  - id: instagram-posten
+    name: "Instagram posten"
+    aliase: []
+    schaetzung: 0.83
+    seltenheit_start: 0.83
+  - id: videos-drehen
+    name: "Videos drehen"
+    aliase: []
+    schaetzung: 0.83
+    seltenheit_start: 0.83
+  - id: wasserski
+    name: "Wasserski"
+    aliase: []
+    schaetzung: 0.84
+    seltenheit_start: 0.84
+  - id: jetski
+    name: "Jetski"
+    aliase: []
+    schaetzung: 0.84
+    seltenheit_start: 0.84
+  - id: tretboot-fahren
+    name: "Tretboot fahren"
+    aliase: ["Tretboot"]
+    schaetzung: 0.85
+    seltenheit_start: 0.85
+  - id: bananenboot
+    name: "Bananenboot"
+    aliase: []
+    schaetzung: 0.85
+    seltenheit_start: 0.85
+  - id: parasailing
+    name: "Parasailing"
+    aliase: []
+    schaetzung: 0.86
+    seltenheit_start: 0.86
+  - id: stand-up-paddling
+    name: "Stand-up-Paddling"
+    aliase: ["SUP"]
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+  - id: schlittenfahren
+    name: "Schlittenfahren"
+    aliase: []
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+  - id: snowboarden
+    name: "Snowboarden"
+    aliase: []
+    schaetzung: 0.88
+    seltenheit_start: 0.88
+  - id: thermalbad
+    name: "Thermalbad"
+    aliase: []
+    schaetzung: 0.88
+    seltenheit_start: 0.88
+  - id: markt-besuchen
+    name: "Markt besuchen"
+    aliase: ["Wochenmarkt"]
+    schaetzung: 0.89
+    seltenheit_start: 0.89
+  - id: flohmarkt
+    name: "Flohmarkt"
+    aliase: []
+    schaetzung: 0.89
+    seltenheit_start: 0.89
+  - id: strandbar
+    name: "Strandbar"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+  - id: picknick
+    name: "Picknick"
+    aliase: []
+    schaetzung: 0.91
+    seltenheit_start: 0.91
+  - id: weinberge-besuchen
+    name: "Weinberge besuchen"
+    aliase: []
+    schaetzung: 0.91
+    seltenheit_start: 0.91
+  - id: wasserpark
+    name: "Wasserpark"
+    aliase: ["Aquapark"]
+    schaetzung: 0.92
+    seltenheit_start: 0.92
+  - id: hoehlen-besichtigen
+    name: "Höhlen besichtigen"
+    aliase: []
+    schaetzung: 0.92
+    seltenheit_start: 0.92
+  - id: wal-beobachten
+    name: "Wal beobachten"
+    aliase: ["Whale Watching"]
+    schaetzung: 0.93
+    seltenheit_start: 0.93
+    jackpot: true
+  - id: safari
+    name: "Safari"
+    aliase: []
+    schaetzung: 0.93
+    seltenheit_start: 0.93
+  - id: sonnenbrand-bekommen
+    name: "Sonnenbrand bekommen"
+    aliase: ["Sonnenbrand"]
+    schaetzung: 0.94
+    seltenheit_start: 0.94
+  - id: streiten
+    name: "Streiten"
+    aliase: []
+    schaetzung: 0.94
+    seltenheit_start: 0.94
+  - id: heimweh
+    name: "Heimweh"
+    aliase: []
+    schaetzung: 0.95
+    seltenheit_start: 0.95
+    jackpot: true

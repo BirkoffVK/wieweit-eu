@@ -1,0 +1,713 @@
+id: offen_supermarkt
+frage: "Nenne etwas, das man im Supermarkt kauft"
+grenzen: "Lebensmittel, Getränke und andere Produkte aus dem Supermarkt."
+bereich: offen
+schwierigkeit: leicht         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
+basis: laeden
+typ: offen
+routen: [de, at, ch]
+quelle: "llm"
+stand: "2026-11-17"
+antworten:
+  - id: milch
+    name: "Milch"
+    aliase: []
+    schaetzung: 0.05
+    seltenheit_start: 0.05
+  - id: brot
+    name: "Brot"
+    aliase: []
+    schaetzung: 0.1
+    seltenheit_start: 0.1
+  - id: butter
+    name: "Butter"
+    aliase: []
+    schaetzung: 0.12
+    seltenheit_start: 0.12
+  - id: eier
+    name: "Eier"
+    aliase: []
+    schaetzung: 0.14
+    seltenheit_start: 0.14
+  - id: kaese
+    name: "Käse"
+    aliase: []
+    schaetzung: 0.16
+    seltenheit_start: 0.16
+  - id: obst
+    name: "Obst"
+    aliase: []
+    schaetzung: 0.17
+    seltenheit_start: 0.17
+  - id: gemuese
+    name: "Gemüse"
+    aliase: []
+    schaetzung: 0.19
+    seltenheit_start: 0.19
+  - id: wurst
+    name: "Wurst"
+    aliase: []
+    schaetzung: 0.2
+    seltenheit_start: 0.2
+  - id: nudeln
+    name: "Nudeln"
+    aliase: []
+    schaetzung: 0.21
+    seltenheit_start: 0.21
+  - id: reis
+    name: "Reis"
+    aliase: []
+    schaetzung: 0.22
+    seltenheit_start: 0.22
+  - id: kartoffeln
+    name: "Kartoffeln"
+    aliase: []
+    schaetzung: 0.24
+    seltenheit_start: 0.24
+  - id: aepfel
+    name: "Äpfel"
+    aliase: []
+    schaetzung: 0.25
+    seltenheit_start: 0.25
+  - id: bananen
+    name: "Bananen"
+    aliase: []
+    schaetzung: 0.26
+    seltenheit_start: 0.26
+  - id: tomaten
+    name: "Tomaten"
+    aliase: []
+    schaetzung: 0.27
+    seltenheit_start: 0.27
+  - id: joghurt
+    name: "Joghurt"
+    aliase: []
+    schaetzung: 0.28
+    seltenheit_start: 0.28
+  - id: wasser
+    name: "Wasser"
+    aliase: []
+    schaetzung: 0.29
+    seltenheit_start: 0.29
+  - id: bier
+    name: "Bier"
+    aliase: []
+    schaetzung: 0.3
+    seltenheit_start: 0.3
+  - id: wein
+    name: "Wein"
+    aliase: []
+    schaetzung: 0.31
+    seltenheit_start: 0.31
+  - id: kaffee
+    name: "Kaffee"
+    aliase: []
+    schaetzung: 0.31
+    seltenheit_start: 0.31
+  - id: tee
+    name: "Tee"
+    aliase: []
+    schaetzung: 0.32
+    seltenheit_start: 0.32
+  - id: zucker
+    name: "Zucker"
+    aliase: []
+    schaetzung: 0.33
+    seltenheit_start: 0.33
+  - id: mehl
+    name: "Mehl"
+    aliase: []
+    schaetzung: 0.34
+    seltenheit_start: 0.34
+  - id: salz
+    name: "Salz"
+    aliase: []
+    schaetzung: 0.35
+    seltenheit_start: 0.35
+  - id: toilettenpapier
+    name: "Toilettenpapier"
+    aliase: ["Klopapier"]
+    schaetzung: 0.36
+    seltenheit_start: 0.36
+  - id: schokolade
+    name: "Schokolade"
+    aliase: []
+    schaetzung: 0.36
+    seltenheit_start: 0.36
+  - id: chips
+    name: "Chips"
+    aliase: []
+    schaetzung: 0.37
+    seltenheit_start: 0.37
+  - id: fleisch
+    name: "Fleisch"
+    aliase: []
+    schaetzung: 0.38
+    seltenheit_start: 0.38
+  - id: haehnchen
+    name: "Hähnchen"
+    aliase: []
+    schaetzung: 0.39
+    seltenheit_start: 0.39
+  - id: hackfleisch
+    name: "Hackfleisch"
+    aliase: []
+    schaetzung: 0.39
+    seltenheit_start: 0.39
+  - id: fisch
+    name: "Fisch"
+    aliase: []
+    schaetzung: 0.4
+    seltenheit_start: 0.4
+  - id: saft
+    name: "Saft"
+    aliase: []
+    schaetzung: 0.41
+    seltenheit_start: 0.41
+  - id: cola
+    name: "Cola"
+    aliase: []
+    schaetzung: 0.42
+    seltenheit_start: 0.42
+  - id: muesli
+    name: "Müsli"
+    aliase: []
+    schaetzung: 0.42
+    seltenheit_start: 0.42
+  - id: cornflakes
+    name: "Cornflakes"
+    aliase: []
+    schaetzung: 0.43
+    seltenheit_start: 0.43
+  - id: marmelade
+    name: "Marmelade"
+    aliase: []
+    schaetzung: 0.44
+    seltenheit_start: 0.44
+  - id: honig
+    name: "Honig"
+    aliase: []
+    schaetzung: 0.44
+    seltenheit_start: 0.44
+  - id: nutella
+    name: "Nutella"
+    aliase: []
+    schaetzung: 0.45
+    seltenheit_start: 0.45
+  - id: zwiebeln
+    name: "Zwiebeln"
+    aliase: []
+    schaetzung: 0.46
+    seltenheit_start: 0.46
+  - id: knoblauch
+    name: "Knoblauch"
+    aliase: []
+    schaetzung: 0.46
+    seltenheit_start: 0.46
+  - id: salat
+    name: "Salat"
+    aliase: []
+    schaetzung: 0.47
+    seltenheit_start: 0.47
+  - id: gurken
+    name: "Gurken"
+    aliase: []
+    schaetzung: 0.48
+    seltenheit_start: 0.48
+  - id: paprika
+    name: "Paprika"
+    aliase: []
+    schaetzung: 0.48
+    seltenheit_start: 0.48
+  - id: karotten
+    name: "Karotten"
+    aliase: ["Möhren"]
+    schaetzung: 0.49
+    seltenheit_start: 0.49
+  - id: zitronen
+    name: "Zitronen"
+    aliase: []
+    schaetzung: 0.5
+    seltenheit_start: 0.5
+  - id: orangen
+    name: "Orangen"
+    aliase: []
+    schaetzung: 0.5
+    seltenheit_start: 0.5
+  - id: trauben
+    name: "Trauben"
+    aliase: []
+    schaetzung: 0.51
+    seltenheit_start: 0.51
+  - id: erdbeeren
+    name: "Erdbeeren"
+    aliase: []
+    schaetzung: 0.51
+    seltenheit_start: 0.51
+  - id: broetchen
+    name: "Brötchen"
+    aliase: []
+    schaetzung: 0.52
+    seltenheit_start: 0.52
+  - id: toast
+    name: "Toast"
+    aliase: []
+    schaetzung: 0.53
+    seltenheit_start: 0.53
+  - id: quark
+    name: "Quark"
+    aliase: []
+    schaetzung: 0.53
+    seltenheit_start: 0.53
+  - id: sahne
+    name: "Sahne"
+    aliase: []
+    schaetzung: 0.54
+    seltenheit_start: 0.54
+  - id: frischkaese
+    name: "Frischkäse"
+    aliase: []
+    schaetzung: 0.54
+    seltenheit_start: 0.54
+  - id: mozzarella
+    name: "Mozzarella"
+    aliase: []
+    schaetzung: 0.55
+    seltenheit_start: 0.55
+  - id: pizza
+    name: "Pizza"
+    aliase: ["Tiefkühlpizza"]
+    schaetzung: 0.55
+    seltenheit_start: 0.55
+  - id: eis
+    name: "Eis"
+    aliase: []
+    schaetzung: 0.56
+    seltenheit_start: 0.56
+  - id: pommes
+    name: "Pommes"
+    aliase: []
+    schaetzung: 0.57
+    seltenheit_start: 0.57
+  - id: fischstaebchen
+    name: "Fischstäbchen"
+    aliase: []
+    schaetzung: 0.57
+    seltenheit_start: 0.57
+  - id: ketchup
+    name: "Ketchup"
+    aliase: []
+    schaetzung: 0.58
+    seltenheit_start: 0.58
+  - id: senf
+    name: "Senf"
+    aliase: []
+    schaetzung: 0.58
+    seltenheit_start: 0.58
+  - id: mayonnaise
+    name: "Mayonnaise"
+    aliase: []
+    schaetzung: 0.59
+    seltenheit_start: 0.59
+  - id: oel
+    name: "Öl"
+    aliase: ["Olivenöl"]
+    schaetzung: 0.59
+    seltenheit_start: 0.59
+  - id: essig
+    name: "Essig"
+    aliase: []
+    schaetzung: 0.6
+    seltenheit_start: 0.6
+  - id: pfeffer
+    name: "Pfeffer"
+    aliase: []
+    schaetzung: 0.6
+    seltenheit_start: 0.6
+  - id: gewuerze
+    name: "Gewürze"
+    aliase: []
+    schaetzung: 0.61
+    seltenheit_start: 0.61
+  - id: konserven
+    name: "Konserven"
+    aliase: ["Dosen"]
+    schaetzung: 0.62
+    seltenheit_start: 0.62
+  - id: ravioli
+    name: "Ravioli"
+    aliase: []
+    schaetzung: 0.62
+    seltenheit_start: 0.62
+  - id: thunfisch
+    name: "Thunfisch"
+    aliase: []
+    schaetzung: 0.63
+    seltenheit_start: 0.63
+  - id: mais
+    name: "Mais"
+    aliase: []
+    schaetzung: 0.63
+    seltenheit_start: 0.63
+  - id: bohnen
+    name: "Bohnen"
+    aliase: []
+    schaetzung: 0.64
+    seltenheit_start: 0.64
+  - id: linsen
+    name: "Linsen"
+    aliase: []
+    schaetzung: 0.64
+    seltenheit_start: 0.64
+  - id: suppe
+    name: "Suppe"
+    aliase: []
+    schaetzung: 0.65
+    seltenheit_start: 0.65
+  - id: kekse
+    name: "Kekse"
+    aliase: []
+    schaetzung: 0.65
+    seltenheit_start: 0.65
+  - id: gummibaerchen
+    name: "Gummibärchen"
+    aliase: []
+    schaetzung: 0.66
+    seltenheit_start: 0.66
+  - id: kaugummi
+    name: "Kaugummi"
+    aliase: []
+    schaetzung: 0.66
+    seltenheit_start: 0.66
+  - id: bonbons
+    name: "Bonbons"
+    aliase: []
+    schaetzung: 0.67
+    seltenheit_start: 0.67
+  - id: kuchen
+    name: "Kuchen"
+    aliase: []
+    schaetzung: 0.67
+    seltenheit_start: 0.67
+  - id: shampoo
+    name: "Shampoo"
+    aliase: []
+    schaetzung: 0.68
+    seltenheit_start: 0.68
+  - id: zahnpasta
+    name: "Zahnpasta"
+    aliase: []
+    schaetzung: 0.68
+    seltenheit_start: 0.68
+  - id: duschgel
+    name: "Duschgel"
+    aliase: []
+    schaetzung: 0.69
+    seltenheit_start: 0.69
+  - id: seife
+    name: "Seife"
+    aliase: []
+    schaetzung: 0.69
+    seltenheit_start: 0.69
+  - id: waschmittel
+    name: "Waschmittel"
+    aliase: []
+    schaetzung: 0.7
+    seltenheit_start: 0.7
+  - id: spuelmittel
+    name: "Spülmittel"
+    aliase: []
+    schaetzung: 0.7
+    seltenheit_start: 0.7
+  - id: muellbeutel
+    name: "Müllbeutel"
+    aliase: []
+    schaetzung: 0.71
+    seltenheit_start: 0.71
+  - id: kuechenrolle
+    name: "Küchenrolle"
+    aliase: []
+    schaetzung: 0.71
+    seltenheit_start: 0.71
+  - id: taschentuecher
+    name: "Taschentücher"
+    aliase: []
+    schaetzung: 0.72
+    seltenheit_start: 0.72
+  - id: windeln
+    name: "Windeln"
+    aliase: []
+    schaetzung: 0.72
+    seltenheit_start: 0.72
+  - id: batterien
+    name: "Batterien"
+    aliase: []
+    schaetzung: 0.72
+    seltenheit_start: 0.72
+  - id: blumen
+    name: "Blumen"
+    aliase: []
+    schaetzung: 0.73
+    seltenheit_start: 0.73
+  - id: zeitschrift
+    name: "Zeitschrift"
+    aliase: ["Zeitung"]
+    schaetzung: 0.73
+    seltenheit_start: 0.73
+  - id: zigaretten
+    name: "Zigaretten"
+    aliase: []
+    schaetzung: 0.74
+    seltenheit_start: 0.74
+  - id: katzenfutter
+    name: "Katzenfutter"
+    aliase: ["Hundefutter", "Tierfutter"]
+    schaetzung: 0.74
+    seltenheit_start: 0.74
+  - id: grillkohle
+    name: "Grillkohle"
+    aliase: []
+    schaetzung: 0.75
+    seltenheit_start: 0.75
+  - id: kerzen
+    name: "Kerzen"
+    aliase: []
+    schaetzung: 0.75
+    seltenheit_start: 0.75
+  - id: servietten
+    name: "Servietten"
+    aliase: []
+    schaetzung: 0.76
+    seltenheit_start: 0.76
+  - id: alufolie
+    name: "Alufolie"
+    aliase: []
+    schaetzung: 0.76
+    seltenheit_start: 0.76
+  - id: backpapier
+    name: "Backpapier"
+    aliase: []
+    schaetzung: 0.77
+    seltenheit_start: 0.77
+  - id: sekt
+    name: "Sekt"
+    aliase: []
+    schaetzung: 0.77
+    seltenheit_start: 0.77
+  - id: schnaps
+    name: "Schnaps"
+    aliase: []
+    schaetzung: 0.78
+    seltenheit_start: 0.78
+  - id: limonade
+    name: "Limonade"
+    aliase: []
+    schaetzung: 0.78
+    seltenheit_start: 0.78
+  - id: energydrink
+    name: "Energydrink"
+    aliase: []
+    schaetzung: 0.78
+    seltenheit_start: 0.78
+  - id: pfand
+    name: "Pfand"
+    aliase: ["Pfandflaschen"]
+    schaetzung: 0.79
+    seltenheit_start: 0.79
+  - id: tuete
+    name: "Tüte"
+    aliase: ["Einkaufstüte"]
+    schaetzung: 0.79
+    seltenheit_start: 0.79
+  - id: avocado
+    name: "Avocado"
+    aliase: []
+    schaetzung: 0.8
+    seltenheit_start: 0.8
+  - id: brokkoli
+    name: "Brokkoli"
+    aliase: []
+    schaetzung: 0.8
+    seltenheit_start: 0.8
+  - id: pilze
+    name: "Pilze"
+    aliase: []
+    schaetzung: 0.81
+    seltenheit_start: 0.81
+  - id: lauch
+    name: "Lauch"
+    aliase: []
+    schaetzung: 0.81
+    seltenheit_start: 0.81
+  - id: spinat
+    name: "Spinat"
+    aliase: []
+    schaetzung: 0.81
+    seltenheit_start: 0.81
+  - id: kiwi
+    name: "Kiwi"
+    aliase: []
+    schaetzung: 0.82
+    seltenheit_start: 0.82
+  - id: mango
+    name: "Mango"
+    aliase: []
+    schaetzung: 0.82
+    seltenheit_start: 0.82
+  - id: ananas
+    name: "Ananas"
+    aliase: []
+    schaetzung: 0.83
+    seltenheit_start: 0.83
+  - id: melone
+    name: "Melone"
+    aliase: []
+    schaetzung: 0.83
+    seltenheit_start: 0.83
+  - id: nuesse
+    name: "Nüsse"
+    aliase: []
+    schaetzung: 0.84
+    seltenheit_start: 0.84
+  - id: rosinen
+    name: "Rosinen"
+    aliase: []
+    schaetzung: 0.84
+    seltenheit_start: 0.84
+  - id: haferflocken
+    name: "Haferflocken"
+    aliase: []
+    schaetzung: 0.84
+    seltenheit_start: 0.84
+  - id: backpulver
+    name: "Backpulver"
+    aliase: []
+    schaetzung: 0.85
+    seltenheit_start: 0.85
+  - id: hefe
+    name: "Hefe"
+    aliase: []
+    schaetzung: 0.85
+    seltenheit_start: 0.85
+  - id: vanillezucker
+    name: "Vanillezucker"
+    aliase: []
+    schaetzung: 0.86
+    seltenheit_start: 0.86
+  - id: puddingpulver
+    name: "Puddingpulver"
+    aliase: []
+    schaetzung: 0.86
+    seltenheit_start: 0.86
+  - id: tofu
+    name: "Tofu"
+    aliase: []
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+  - id: hummus
+    name: "Hummus"
+    aliase: []
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+  - id: lachs
+    name: "Lachs"
+    aliase: []
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+  - id: garnelen
+    name: "Garnelen"
+    aliase: []
+    schaetzung: 0.88
+    seltenheit_start: 0.88
+  - id: salami
+    name: "Salami"
+    aliase: []
+    schaetzung: 0.88
+    seltenheit_start: 0.88
+  - id: schinken
+    name: "Schinken"
+    aliase: []
+    schaetzung: 0.89
+    seltenheit_start: 0.89
+  - id: wuerstchen
+    name: "Würstchen"
+    aliase: []
+    schaetzung: 0.89
+    seltenheit_start: 0.89
+  - id: speck
+    name: "Speck"
+    aliase: []
+    schaetzung: 0.89
+    seltenheit_start: 0.89
+  - id: leberwurst
+    name: "Leberwurst"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+  - id: aufbackbroetchen
+    name: "Aufbackbrötchen"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+  - id: croissants
+    name: "Croissants"
+    aliase: []
+    schaetzung: 0.91
+    seltenheit_start: 0.91
+  - id: brezeln
+    name: "Brezeln"
+    aliase: []
+    schaetzung: 0.91
+    seltenheit_start: 0.91
+  - id: babynahrung
+    name: "Babynahrung"
+    aliase: []
+    schaetzung: 0.91
+    seltenheit_start: 0.91
+  - id: geschenkkarte
+    name: "Geschenkkarte"
+    aliase: ["Gutschein"]
+    schaetzung: 0.92
+    seltenheit_start: 0.92
+  - id: grillfleisch
+    name: "Grillfleisch"
+    aliase: []
+    schaetzung: 0.92
+    seltenheit_start: 0.92
+  - id: grillsosse
+    name: "Grillsoße"
+    aliase: []
+    schaetzung: 0.93
+    seltenheit_start: 0.93
+  - id: eiswuerfel
+    name: "Eiswürfel"
+    aliase: []
+    schaetzung: 0.93
+    seltenheit_start: 0.93
+  - id: gluehwein
+    name: "Glühwein"
+    aliase: []
+    schaetzung: 0.93
+    seltenheit_start: 0.93
+    jackpot: true
+  - id: lebkuchen
+    name: "Lebkuchen"
+    aliase: []
+    schaetzung: 0.94
+    seltenheit_start: 0.94
+  - id: ostereier
+    name: "Ostereier"
+    aliase: []
+    schaetzung: 0.94
+    seltenheit_start: 0.94
+  - id: spargel
+    name: "Spargel"
+    aliase: []
+    schaetzung: 0.95
+    seltenheit_start: 0.95
+  - id: kuerbis
+    name: "Kürbis"
+    aliase: []
+    schaetzung: 0.95
+    seltenheit_start: 0.95
+    jackpot: true

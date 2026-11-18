@@ -2,6 +2,7 @@ id: automarken
 frage: "Nenne eine Automarke"
 grenzen: "Marken für Personenkraftwagen, aktuelle und ehemalige. Keine reinen Lkw- oder Motorradmarken."
 bereich: alltag
+schwierigkeit: leicht         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
 basis: automarken
 typ: geschlossen
 routen: [de, at, ch]
@@ -329,6 +330,12 @@ antworten:
     aliase: []
     schaetzung: 0.9
     seltenheit_start: 0.9
+  - id: delorean
+    name: "DeLorean"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+    jackpot: true
   - id: rivian
     name: "Rivian"
     aliase: []
@@ -359,9 +366,3 @@ antworten:
     aliase: ["KGM"]
     schaetzung: 0.95
     seltenheit_start: 0.95
-  - id: delorean
-    name: "DeLorean"
-    aliase: []
-    schaetzung: 0.9
-    seltenheit_start: 0.9
-    jackpot: true

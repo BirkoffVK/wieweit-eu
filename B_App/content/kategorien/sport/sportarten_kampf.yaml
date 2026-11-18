@@ -2,6 +2,7 @@ id: sportarten_kampf
 frage: "Nenne eine Kampfsportart"
 grenzen: "Kampfsportarten und Kampfkünste."
 bereich: sport
+schwierigkeit: mittel         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
 basis: sportarten
 typ: geschlossen
 routen: [de, at, ch]
@@ -16,132 +17,222 @@ antworten:
   - id: karate
     name: "Karate"
     aliase: []
-    schaetzung: 0.18
-    seltenheit_start: 0.18
+    schaetzung: 0.14
+    seltenheit_start: 0.14
   - id: judo
     name: "Judo"
     aliase: []
-    schaetzung: 0.24
-    seltenheit_start: 0.24
+    schaetzung: 0.19
+    seltenheit_start: 0.19
   - id: taekwondo
     name: "Taekwondo"
     aliase: []
-    schaetzung: 0.3
-    seltenheit_start: 0.3
+    schaetzung: 0.23
+    seltenheit_start: 0.23
   - id: kickboxen
     name: "Kickboxen"
     aliase: []
-    schaetzung: 0.34
-    seltenheit_start: 0.34
+    schaetzung: 0.26
+    seltenheit_start: 0.26
   - id: ringen
     name: "Ringen"
     aliase: []
-    schaetzung: 0.38
-    seltenheit_start: 0.38
+    schaetzung: 0.29
+    seltenheit_start: 0.29
   - id: kung-fu
     name: "Kung Fu"
     aliase: []
-    schaetzung: 0.42
-    seltenheit_start: 0.42
+    schaetzung: 0.32
+    seltenheit_start: 0.32
   - id: mma
     name: "MMA"
     aliase: ["Mixed Martial Arts"]
-    schaetzung: 0.46
-    seltenheit_start: 0.46
+    schaetzung: 0.35
+    seltenheit_start: 0.35
   - id: fechten
     name: "Fechten"
     aliase: []
-    schaetzung: 0.49
-    seltenheit_start: 0.49
+    schaetzung: 0.37
+    seltenheit_start: 0.37
   - id: aikido
     name: "Aikido"
     aliase: []
-    schaetzung: 0.53
-    seltenheit_start: 0.53
+    schaetzung: 0.4
+    seltenheit_start: 0.4
   - id: jiu-jitsu
     name: "Jiu-Jitsu"
     aliase: ["Ju-Jutsu"]
-    schaetzung: 0.56
-    seltenheit_start: 0.56
+    schaetzung: 0.42
+    seltenheit_start: 0.42
   - id: brazilian-jiu-jitsu
     name: "Brazilian Jiu-Jitsu"
     aliase: ["BJJ"]
-    schaetzung: 0.59
-    seltenheit_start: 0.59
+    schaetzung: 0.44
+    seltenheit_start: 0.44
   - id: muay-thai
     name: "Muay Thai"
     aliase: ["Thaiboxen"]
-    schaetzung: 0.62
-    seltenheit_start: 0.62
+    schaetzung: 0.46
+    seltenheit_start: 0.46
   - id: sumo
     name: "Sumo"
     aliase: []
-    schaetzung: 0.64
-    seltenheit_start: 0.64
+    schaetzung: 0.48
+    seltenheit_start: 0.48
     jackpot: true
   - id: krav-maga
     name: "Krav Maga"
     aliase: []
-    schaetzung: 0.67
-    seltenheit_start: 0.67
+    schaetzung: 0.5
+    seltenheit_start: 0.5
   - id: wing-chun
     name: "Wing Chun"
     aliase: []
-    schaetzung: 0.7
-    seltenheit_start: 0.7
+    schaetzung: 0.52
+    seltenheit_start: 0.52
   - id: capoeira
     name: "Capoeira"
     aliase: []
-    schaetzung: 0.72
-    seltenheit_start: 0.72
+    schaetzung: 0.54
+    seltenheit_start: 0.54
     jackpot: true
   - id: kendo
     name: "Kendo"
     aliase: []
-    schaetzung: 0.75
-    seltenheit_start: 0.75
+    schaetzung: 0.56
+    seltenheit_start: 0.56
   - id: sambo
     name: "Sambo"
     aliase: []
-    schaetzung: 0.77
-    seltenheit_start: 0.77
+    schaetzung: 0.58
+    seltenheit_start: 0.58
   - id: kyokushin
     name: "Kyokushin"
     aliase: []
-    schaetzung: 0.8
-    seltenheit_start: 0.8
+    schaetzung: 0.59
+    seltenheit_start: 0.59
   - id: schwingen
     name: "Schwingen"
     aliase: []
-    schaetzung: 0.82
-    seltenheit_start: 0.82
+    schaetzung: 0.61
+    seltenheit_start: 0.61
   - id: hapkido
     name: "Hapkido"
     aliase: []
-    schaetzung: 0.84
-    seltenheit_start: 0.84
+    schaetzung: 0.63
+    seltenheit_start: 0.63
   - id: tai-chi
     name: "Tai Chi"
     aliase: []
-    schaetzung: 0.86
-    seltenheit_start: 0.86
+    schaetzung: 0.64
+    seltenheit_start: 0.64
   - id: wrestling
     name: "Wrestling"
     aliase: []
-    schaetzung: 0.89
-    seltenheit_start: 0.89
+    schaetzung: 0.66
+    seltenheit_start: 0.66
   - id: savate
     name: "Savate"
     aliase: []
-    schaetzung: 0.91
-    seltenheit_start: 0.91
+    schaetzung: 0.68
+    seltenheit_start: 0.68
   - id: escrima
     name: "Escrima"
     aliase: []
-    schaetzung: 0.93
-    seltenheit_start: 0.93
+    schaetzung: 0.69
+    seltenheit_start: 0.69
   - id: silat
     name: "Silat"
+    aliase: []
+    schaetzung: 0.71
+    seltenheit_start: 0.71
+  - id: kobudo
+    name: "Kobudo"
+    aliase: []
+    schaetzung: 0.72
+    seltenheit_start: 0.72
+  - id: kyudo
+    name: "Kyudo"
+    aliase: []
+    schaetzung: 0.74
+    seltenheit_start: 0.74
+  - id: iaido
+    name: "Iaido"
+    aliase: []
+    schaetzung: 0.75
+    seltenheit_start: 0.75
+  - id: systema
+    name: "Systema"
+    aliase: []
+    schaetzung: 0.77
+    seltenheit_start: 0.77
+  - id: jeet-kune-do
+    name: "Jeet Kune Do"
+    aliase: []
+    schaetzung: 0.78
+    seltenheit_start: 0.78
+  - id: kalaripayattu
+    name: "Kalaripayattu"
+    aliase: []
+    schaetzung: 0.79
+    seltenheit_start: 0.79
+  - id: pankration
+    name: "Pankration"
+    aliase: []
+    schaetzung: 0.81
+    seltenheit_start: 0.81
+  - id: glima
+    name: "Glima"
+    aliase: []
+    schaetzung: 0.82
+    seltenheit_start: 0.82
+  - id: historisches-fechten
+    name: "Historisches Fechten"
+    aliase: ["Schwertkampf"]
+    schaetzung: 0.83
+    seltenheit_start: 0.83
+  - id: luta-livre
+    name: "Luta Livre"
+    aliase: []
+    schaetzung: 0.85
+    seltenheit_start: 0.85
+  - id: grappling
+    name: "Grappling"
+    aliase: []
+    schaetzung: 0.86
+    seltenheit_start: 0.86
+  - id: bokator
+    name: "Bokator"
+    aliase: []
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+  - id: lethwei
+    name: "Lethwei"
+    aliase: []
+    schaetzung: 0.89
+    seltenheit_start: 0.89
+  - id: kenpo
+    name: "Kenpo"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+  - id: sanda
+    name: "Sanda"
+    aliase: ["Sanshou"]
+    schaetzung: 0.91
+    seltenheit_start: 0.91
+  - id: wushu
+    name: "Wushu"
+    aliase: []
+    schaetzung: 0.93
+    seltenheit_start: 0.93
+  - id: selbstverteidigung
+    name: "Selbstverteidigung"
+    aliase: []
+    schaetzung: 0.94
+    seltenheit_start: 0.94
+  - id: ninjutsu
+    name: "Ninjutsu"
     aliase: []
     schaetzung: 0.95
     seltenheit_start: 0.95

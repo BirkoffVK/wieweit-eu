@@ -1,36 +1,59 @@
-# Tag 7 – generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene.
-# km kroz mrežu: Lüneburg: Konstanz 675, Aachen 431, Berchtesgaden 717 | Chemnitz: Konstanz 484, Aachen 533, Berchtesgaden 478 | Frankfurt (Oder): Konstanz 702, Aachen 703, Berchtesgaden 696
+# Tag 7 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Görlitz – Kiel: 703 km über Potsdam, Halle (Saale)
+#   Görlitz – Freiburg im Breisgau: 925 km über Braunschweig
+#   Kiel – Freiburg im Breisgau: 957 km über Bremen, Bamberg
+format: 2
 tag: 7
 netz: de
-von:
-  - lueneburg
-  - chemnitz
-  - frankfurt_oder
-nach:
-  - konstanz
-  - aachen
-  - berchtesgaden
+stationen:
+  - goerlitz
+  - kiel
+  - freiburg
+trassen:
+  goerlitz>kiel:
+    ueber: [potsdam, halle]
+    km: 703
+    ids: [goerlitz, cottbus, berlin, potsdam, wittenberg, halle, magdeburg, schwerin, luebeck, kiel]
+  kiel>goerlitz:
+    ueber: [halle, potsdam]
+    km: 703
+    ids: [kiel, luebeck, schwerin, magdeburg, halle, wittenberg, potsdam, berlin, cottbus, goerlitz]
+  goerlitz>freiburg:
+    ueber: [braunschweig]
+    km: 925
+    ids: [goerlitz, cottbus, wittenberg, magdeburg, braunschweig, goslar, goettingen, kassel, marburg, frankfurt, wiesbaden, mainz, mannheim, heidelberg, karlsruhe, baden_baden, freiburg]
+  freiburg>goerlitz:
+    ueber: [braunschweig]
+    km: 925
+    ids: [freiburg, baden_baden, karlsruhe, heidelberg, mannheim, mainz, wiesbaden, frankfurt, marburg, kassel, goettingen, goslar, braunschweig, magdeburg, wittenberg, cottbus, goerlitz]
+  kiel>freiburg:
+    ueber: [bremen, bamberg]
+    km: 957
+    ids: [kiel, hamburg, bremen, hannover, braunschweig, goslar, wernigerode, erfurt, bamberg, wuerzburg, heilbronn, stuttgart, tuebingen, freiburg]
+  freiburg>kiel:
+    ueber: [bamberg, bremen]
+    km: 957
+    ids: [freiburg, tuebingen, stuttgart, heilbronn, wuerzburg, bamberg, erfurt, wernigerode, goslar, braunschweig, hannover, bremen, hamburg, kiel]
 hinfahrt:
-  - blumen
-  - wm_kader_1990
-  - drogeriemarken
-  - elemente_symbol1
-  - maerchenfiguren
-  - offen_badezimmer
-  - obstsorten
-  - laender_inselstaat
+  - golf_begriffe
+  - brotsorten
+  - handwerksberufe
+  - bundeslaender_de
+  - offen_volksfest
+  - geometrische_formen
+  - schmetterlinge
+  - komiker
 rueckfahrt:
-  - werkzeuge
-  - knochen
-  - offen_urlaub_vergessen
-  - voegel_de
-  - hauptstaedte_eu
-  - musikinstrumente
-  - turngeraete
-  - weihnachtsgebaeck
+  - schulfaecher
+  - muster_tiere
+  - offen_handschuhfach
+  - staedte_frankreich
+  - obstsorten
+  - autoteile
+  - tennisspieler
+  - shakespeare_werke
 routenfrage:
-  ersetzt_platz: 7
-  je_von:
-    lueneburg: DE-NI-LNB-04
-    chemnitz: DE-SN-CHE-03
-    frankfurt_oder: DE-BB-FFO-01
+  ersetzt_platz: 5
+  rueck_ersetzt_platz: 5

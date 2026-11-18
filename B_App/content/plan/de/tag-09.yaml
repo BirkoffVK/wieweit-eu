@@ -1,0 +1,59 @@
+# Tag 9 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Leipzig – Sylt: 714 km über Bremerhaven
+#   Leipzig – Konstanz: 718 km über Magdeburg, Erfurt
+#   Sylt – Konstanz: 950 km über Lübeck
+format: 2
+tag: 9
+netz: de
+stationen:
+  - leipzig
+  - sylt
+  - konstanz
+trassen:
+  leipzig>sylt:
+    ueber: [bremerhaven]
+    km: 714
+    ids: [leipzig, halle, magdeburg, braunschweig, hannover, bremen, bremerhaven, hamburg, kiel, flensburg, sylt]
+  sylt>leipzig:
+    ueber: [bremerhaven]
+    km: 714
+    ids: [sylt, flensburg, kiel, hamburg, bremerhaven, bremen, hannover, braunschweig, magdeburg, halle, leipzig]
+  leipzig>konstanz:
+    ueber: [magdeburg, erfurt]
+    km: 718
+    ids: [leipzig, halle, magdeburg, wernigerode, erfurt, bamberg, wuerzburg, heilbronn, stuttgart, tuebingen, konstanz]
+  konstanz>leipzig:
+    ueber: [erfurt, magdeburg]
+    km: 718
+    ids: [konstanz, tuebingen, stuttgart, heilbronn, wuerzburg, bamberg, erfurt, wernigerode, magdeburg, halle, leipzig]
+  sylt>konstanz:
+    ueber: [luebeck]
+    km: 950
+    ids: [sylt, flensburg, kiel, luebeck, lueneburg, braunschweig, goslar, goettingen, kassel, fulda, wuerzburg, heilbronn, stuttgart, tuebingen, konstanz]
+  konstanz>sylt:
+    ueber: [luebeck]
+    km: 950
+    ids: [konstanz, tuebingen, stuttgart, heilbronn, wuerzburg, fulda, kassel, goettingen, goslar, braunschweig, lueneburg, luebeck, kiel, flensburg, sylt]
+hinfahrt:
+  - urlaubslaender
+  - bundesliga_vereine
+  - messgeraete
+  - offen_krankenhaus
+  - wochentage
+  - pferderassen
+  - nachtisch
+  - goethe_werke
+rueckfahrt:
+  - berufe_krankenhaus
+  - offen_kuehlschrank
+  - saeugetiere_afrika
+  - nudelsorten
+  - erfinder
+  - staedte_bayern
+  - kinofilme
+  - leichtathletik
+routenfrage:
+  ersetzt_platz: 1
+  rueck_ersetzt_platz: 8

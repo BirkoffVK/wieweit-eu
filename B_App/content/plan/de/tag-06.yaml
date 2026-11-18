@@ -1,36 +1,59 @@
-# Tag 6 – generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene.
-# km kroz mrežu: Marburg: Konstanz 412, Görlitz 475, Passau 474 | Sylt: Konstanz 945, Görlitz 628, Passau 914 | Lübeck: Konstanz 746, Görlitz 424, Passau 715
+# Tag 6 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Frankfurt (Oder) – Konstanz: 787 km über Würzburg, Göppingen
+#   Frankfurt (Oder) – Münster: 769 km über Magdeburg, Lübeck
+#   Konstanz – Münster: 735 km über Göppingen, Erfurt
+format: 2
 tag: 6
 netz: de
-von:
-  - marburg
-  - sylt
-  - luebeck
-nach:
+stationen:
+  - frankfurt_oder
   - konstanz
-  - goerlitz
-  - passau
+  - muenster
+trassen:
+  frankfurt_oder>konstanz:
+    ueber: [wuerzburg, goeppingen]
+    km: 787
+    ids: [frankfurt_oder, cottbus, dresden, chemnitz, zwickau, bayreuth, bamberg, wuerzburg, heilbronn, stuttgart, goeppingen, ulm, konstanz]
+  konstanz>frankfurt_oder:
+    ueber: [goeppingen, wuerzburg]
+    km: 787
+    ids: [konstanz, ulm, goeppingen, stuttgart, heilbronn, wuerzburg, bamberg, bayreuth, zwickau, chemnitz, dresden, cottbus, frankfurt_oder]
+  frankfurt_oder>muenster:
+    ueber: [magdeburg, luebeck]
+    km: 769
+    ids: [frankfurt_oder, berlin, potsdam, wittenberg, magdeburg, schwerin, luebeck, hamburg, bremen, osnabrueck, muenster]
+  muenster>frankfurt_oder:
+    ueber: [luebeck, magdeburg]
+    km: 769
+    ids: [muenster, osnabrueck, bremen, hamburg, luebeck, schwerin, magdeburg, wittenberg, potsdam, berlin, frankfurt_oder]
+  konstanz>muenster:
+    ueber: [goeppingen, erfurt]
+    km: 735
+    ids: [konstanz, ulm, goeppingen, nuernberg, bamberg, erfurt, eisenach, kassel, paderborn, bielefeld, muenster]
+  muenster>konstanz:
+    ueber: [erfurt, goeppingen]
+    km: 735
+    ids: [muenster, bielefeld, paderborn, kassel, eisenach, erfurt, bamberg, nuernberg, goeppingen, ulm, konstanz]
 hinfahrt:
-  - social_media
-  - volksfeste
-  - meeressaeuger
-  - berufe
-  - grossstaedte_de
-  - olympia_sommer_orte
-  - offen_ausrede
-  - nudelsorten
+  - wm_kader_1990
+  - offen_schule
+  - laender_nachbarn_de
+  - hunderassen
+  - elemente_metall
+  - gemuese
+  - kinderlieder
+  - biermarken
 rueckfahrt:
-  - videospielreihen
-  - laender_europa
-  - offen_handschuhfach
-  - huelsenfruechte
-  - voegel_flugunfaehig
-  - automarken
-  - geometrische_formen
-  - sportarten_ball
+  - verkehrszeichen
+  - offen_camping
+  - automarken_alt
+  - fluesse_europa
+  - sportarten_schlaeger
+  - weihnachtsmarkt
+  - schlager
+  - saeugetiere_heimisch
 routenfrage:
   ersetzt_platz: 5
-  je_von:
-    marburg: DE-HE-MAR-05
-    sylt: DE-SH-SYL-01
-    luebeck: DE-SH-LBK-03
+  rueck_ersetzt_platz: 4

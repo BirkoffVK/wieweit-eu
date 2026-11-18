@@ -1,0 +1,53 @@
+id: fussball_weltmeister
+frage: "Nenne ein Land, das schon Fußball-Weltmeister war"
+grenzen: "Länder mit mindestens einem WM-Titel der Männer (8 Stück, Stand nach der WM 2026)."
+bereich: sport
+schwierigkeit: mittel         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
+basis: fussball_wm
+typ: geschlossen
+kurzliste: true            # kratki zatvoreni popis: barem jedan dnevno (smiješni krivi odgovori)
+routen: [de, at, ch]
+quelle: "llm"
+stand: "2026-11-17"
+antworten:
+  - id: brasilien
+    name: "Brasilien"
+    aliase: []
+    schaetzung: 0.05
+    seltenheit_start: 0.05
+  - id: deutschland
+    name: "Deutschland"
+    aliase: ["BRD", "Westdeutschland"]
+    schaetzung: 0.33
+    seltenheit_start: 0.33
+  - id: italien
+    name: "Italien"
+    aliase: []
+    schaetzung: 0.47
+    seltenheit_start: 0.47
+  - id: argentinien
+    name: "Argentinien"
+    aliase: []
+    schaetzung: 0.59
+    seltenheit_start: 0.59
+  - id: frankreich
+    name: "Frankreich"
+    aliase: []
+    schaetzung: 0.69
+    seltenheit_start: 0.69
+  - id: spanien
+    name: "Spanien"
+    aliase: []
+    schaetzung: 0.79
+    seltenheit_start: 0.79
+  - id: england
+    name: "England"
+    aliase: []
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+  - id: uruguay
+    name: "Uruguay"
+    aliase: []
+    schaetzung: 0.95
+    seltenheit_start: 0.95
+    jackpot: true

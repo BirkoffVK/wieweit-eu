@@ -2,6 +2,7 @@ id: videospielreihen
 frage: "Nenne eine Videospielreihe"
 grenzen: "Videospielreihen mit mindestens zwei Hauptteilen. Einzelne Spiele ohne Reihe zählen nicht."
 bereich: kultur
+schwierigkeit: mittel         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
 basis: spiele
 typ: geschlossen
 routen: [de, at, ch]
@@ -309,6 +310,12 @@ antworten:
     aliase: []
     schaetzung: 0.9
     seltenheit_start: 0.9
+  - id: moorhuhn
+    name: "Moorhuhn"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+    jackpot: true
   - id: farming-simulator
     name: "Farming Simulator"
     aliase: ["Landwirtschafts-Simulator"]
@@ -339,9 +346,3 @@ antworten:
     aliase: []
     schaetzung: 0.95
     seltenheit_start: 0.95
-  - id: moorhuhn
-    name: "Moorhuhn"
-    aliase: []
-    schaetzung: 0.9
-    seltenheit_start: 0.9
-    jackpot: true

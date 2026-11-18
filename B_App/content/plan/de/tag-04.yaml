@@ -1,36 +1,59 @@
-# Tag 4 – generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene.
-# km kroz mrežu: Cottbus: Emden 537, Flensburg 474, Berchtesgaden 629 | Wiesbaden: Emden 461, Flensburg 615, Berchtesgaden 496 | Erfurt: Emden 431, Flensburg 471, Berchtesgaden 443
+# Tag 4 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Frankfurt (Oder) – Emden: 701 km über Neubrandenburg
+#   Frankfurt (Oder) – Stuttgart: 750 km über Wiesbaden
+#   Emden – Stuttgart: 831 km über Halle (Saale)
+format: 2
 tag: 4
 netz: de
-von:
-  - cottbus
-  - wiesbaden
-  - erfurt
-nach:
+stationen:
+  - frankfurt_oder
   - emden
-  - flensburg
-  - berchtesgaden
+  - stuttgart
+trassen:
+  frankfurt_oder>emden:
+    ueber: [neubrandenburg]
+    km: 701
+    ids: [frankfurt_oder, berlin, neuruppin, neubrandenburg, rostock, schwerin, luebeck, hamburg, bremen, oldenburg, emden]
+  emden>frankfurt_oder:
+    ueber: [neubrandenburg]
+    km: 701
+    ids: [emden, oldenburg, bremen, hamburg, luebeck, schwerin, rostock, neubrandenburg, neuruppin, berlin, frankfurt_oder]
+  frankfurt_oder>stuttgart:
+    ueber: [wiesbaden]
+    km: 750
+    ids: [frankfurt_oder, berlin, potsdam, wittenberg, halle, jena, erfurt, eisenach, fulda, frankfurt, wiesbaden, mainz, mannheim, heidelberg, heilbronn, stuttgart]
+  stuttgart>frankfurt_oder:
+    ueber: [wiesbaden]
+    km: 750
+    ids: [stuttgart, heilbronn, heidelberg, mannheim, mainz, wiesbaden, frankfurt, fulda, eisenach, erfurt, jena, halle, wittenberg, potsdam, berlin, frankfurt_oder]
+  emden>stuttgart:
+    ueber: [halle]
+    km: 831
+    ids: [emden, oldenburg, bremen, hannover, braunschweig, magdeburg, halle, jena, bayreuth, nuernberg, goeppingen, stuttgart]
+  stuttgart>emden:
+    ueber: [halle]
+    km: 831
+    ids: [stuttgart, goeppingen, nuernberg, bayreuth, jena, halle, magdeburg, braunschweig, hannover, bremen, oldenburg, emden]
 hinfahrt:
-  - saeugetiere_heimisch
-  - programmiersprachen
-  - kartenspiele
-  - fussball_begriffe
-  - eissorten
-  - hauptstaedte_europa
-  - automarken_de
-  - offen_strand
+  - farben
+  - tv_serien_de
+  - offen_wohnzimmer
+  - laender_donau
+  - kaffeespezialitaeten
+  - sportunterricht
+  - gesicht
+  - insekten
 rueckfahrt:
-  - wurstsorten
-  - planeten
-  - kraeuter
-  - sportarten_kampf
-  - sternzeichen
-  - kleidungsstuecke
-  - offen_geraeusch_nacht
-  - laender_asien
+  - brotaufstriche
+  - offen_auto
+  - ski_begriffe
+  - rhein_nebenfluesse
+  - weihnachtsbraeuche
+  - regenwaldtiere
+  - sportmarken
+  - laborgeraete
 routenfrage:
-  ersetzt_platz: 7
-  je_von:
-    cottbus: DE-BB-COT-05
-    wiesbaden: DE-HE-WIE-01
-    erfurt: DE-TH-ERF-03
+  ersetzt_platz: 6
+  rueck_ersetzt_platz: 7

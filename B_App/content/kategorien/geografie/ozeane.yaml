@@ -1,0 +1,38 @@
+id: ozeane
+frage: "Nenne einen Ozean"
+grenzen: "Die fünf Ozeane der Erde. Meere wie Nordsee oder Mittelmeer zählen nicht."
+bereich: geografie
+schwierigkeit: leicht         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
+basis: meere
+typ: geschlossen
+kurzliste: true            # kratki zatvoreni popis: barem jedan dnevno (smiješni krivi odgovori)
+routen: [de, at, ch]
+quelle: "llm"
+stand: "2026-11-17"
+antworten:
+  - id: atlantik
+    name: "Atlantik"
+    aliase: ["Atlantischer Ozean"]
+    schaetzung: 0.05
+    seltenheit_start: 0.05
+  - id: pazifik
+    name: "Pazifik"
+    aliase: ["Pazifischer Ozean", "Stiller Ozean"]
+    schaetzung: 0.44
+    seltenheit_start: 0.44
+  - id: indischer-ozean
+    name: "Indischer Ozean"
+    aliase: ["Indik"]
+    schaetzung: 0.64
+    seltenheit_start: 0.64
+  - id: arktischer-ozean
+    name: "Arktischer Ozean"
+    aliase: ["Nordpolarmeer", "Arktis"]
+    schaetzung: 0.81
+    seltenheit_start: 0.81
+  - id: suedlicher-ozean
+    name: "Südlicher Ozean"
+    aliase: ["Südpolarmeer"]
+    schaetzung: 0.95
+    seltenheit_start: 0.95
+    jackpot: true

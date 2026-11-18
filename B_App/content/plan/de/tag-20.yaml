@@ -1,0 +1,59 @@
+# Tag 20 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Saarbrücken – Berchtesgaden: 709 km über Koblenz
+#   Saarbrücken – Schwerin: 723 km über Halle (Saale)
+#   Berchtesgaden – Schwerin: 871 km über Paderborn
+format: 2
+tag: 20
+netz: de
+stationen:
+  - saarbruecken
+  - berchtesgaden
+  - schwerin
+trassen:
+  saarbruecken>berchtesgaden:
+    ueber: [koblenz]
+    km: 709
+    ids: [saarbruecken, trier, koblenz, wiesbaden, mainz, mannheim, heidelberg, heilbronn, stuttgart, goeppingen, ulm, augsburg, muenchen, berchtesgaden]
+  berchtesgaden>saarbruecken:
+    ueber: [koblenz]
+    km: 709
+    ids: [berchtesgaden, muenchen, augsburg, ulm, goeppingen, stuttgart, heilbronn, heidelberg, mannheim, mainz, wiesbaden, koblenz, trier, saarbruecken]
+  saarbruecken>schwerin:
+    ueber: [halle]
+    km: 723
+    ids: [saarbruecken, kaiserslautern, mainz, wiesbaden, frankfurt, fulda, eisenach, erfurt, jena, halle, magdeburg, schwerin]
+  schwerin>saarbruecken:
+    ueber: [halle]
+    km: 723
+    ids: [schwerin, magdeburg, halle, jena, erfurt, eisenach, fulda, frankfurt, wiesbaden, mainz, kaiserslautern, saarbruecken]
+  berchtesgaden>schwerin:
+    ueber: [paderborn]
+    km: 871
+    ids: [berchtesgaden, muenchen, ingolstadt, nuernberg, bamberg, eisenach, kassel, paderborn, hannover, lueneburg, schwerin]
+  schwerin>berchtesgaden:
+    ueber: [paderborn]
+    km: 871
+    ids: [schwerin, lueneburg, hannover, paderborn, kassel, eisenach, bamberg, nuernberg, ingolstadt, muenchen, berchtesgaden]
+hinfahrt:
+  - vier_elemente
+  - wm_gastgeber
+  - hoerner_geweih
+  - offen_garten
+  - gebirge
+  - fastfood_ketten
+  - gerichte_de
+  - maerchenfiguren
+rueckfahrt:
+  - olympia_sommer_orte
+  - huelsenfruechte
+  - sehenswuerdigkeiten_welt
+  - zeiteinheiten
+  - katzenrassen
+  - automarken
+  - offen_kinderzimmer
+  - schauspieler_de
+routenfrage:
+  ersetzt_platz: 8
+  rueck_ersetzt_platz: 5

@@ -2,6 +2,7 @@ id: turngeraete
 frage: "Nenne ein Turngerät"
 grenzen: "Geräte im Kunstturnen und im Schulturnen."
 bereich: sport
+schwierigkeit: mittel         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
 basis: sportbegriffe
 typ: geschlossen
 routen: [de, at, ch]
@@ -16,102 +17,182 @@ antworten:
   - id: barren
     name: "Barren"
     aliase: []
-    schaetzung: 0.2
-    seltenheit_start: 0.2
+    schaetzung: 0.15
+    seltenheit_start: 0.15
   - id: ringe
     name: "Ringe"
     aliase: []
-    schaetzung: 0.28
-    seltenheit_start: 0.28
+    schaetzung: 0.21
+    seltenheit_start: 0.21
   - id: pferd
     name: "Pferd"
     aliase: ["Seitpferd"]
-    schaetzung: 0.34
-    seltenheit_start: 0.34
+    schaetzung: 0.25
+    seltenheit_start: 0.25
   - id: schwebebalken
     name: "Schwebebalken"
     aliase: ["Balken"]
-    schaetzung: 0.39
-    seltenheit_start: 0.39
+    schaetzung: 0.29
+    seltenheit_start: 0.29
   - id: bock
     name: "Bock"
     aliase: []
-    schaetzung: 0.44
-    seltenheit_start: 0.44
+    schaetzung: 0.33
+    seltenheit_start: 0.33
   - id: kasten
     name: "Kasten"
     aliase: []
-    schaetzung: 0.49
-    seltenheit_start: 0.49
+    schaetzung: 0.36
+    seltenheit_start: 0.36
   - id: trampolin
     name: "Trampolin"
     aliase: []
-    schaetzung: 0.53
-    seltenheit_start: 0.53
+    schaetzung: 0.39
+    seltenheit_start: 0.39
     jackpot: true
   - id: stufenbarren
     name: "Stufenbarren"
     aliase: []
-    schaetzung: 0.57
-    seltenheit_start: 0.57
+    schaetzung: 0.42
+    seltenheit_start: 0.42
   - id: sprungtisch
     name: "Sprungtisch"
     aliase: []
-    schaetzung: 0.61
-    seltenheit_start: 0.61
+    schaetzung: 0.44
+    seltenheit_start: 0.44
   - id: boden
     name: "Boden"
     aliase: ["Bodenturnen"]
-    schaetzung: 0.64
-    seltenheit_start: 0.64
+    schaetzung: 0.47
+    seltenheit_start: 0.47
   - id: sprossenwand
     name: "Sprossenwand"
     aliase: []
-    schaetzung: 0.68
-    seltenheit_start: 0.68
+    schaetzung: 0.49
+    seltenheit_start: 0.49
   - id: seil
     name: "Seil"
     aliase: ["Kletterseil"]
-    schaetzung: 0.71
-    seltenheit_start: 0.71
+    schaetzung: 0.52
+    seltenheit_start: 0.52
   - id: minitrampolin
     name: "Minitrampolin"
     aliase: []
-    schaetzung: 0.75
-    seltenheit_start: 0.75
+    schaetzung: 0.54
+    seltenheit_start: 0.54
   - id: weichboden
     name: "Weichboden"
     aliase: ["Weichbodenmatte"]
-    schaetzung: 0.78
-    seltenheit_start: 0.78
+    schaetzung: 0.56
+    seltenheit_start: 0.56
   - id: matte
     name: "Matte"
     aliase: []
-    schaetzung: 0.81
-    seltenheit_start: 0.81
+    schaetzung: 0.58
+    seltenheit_start: 0.58
   - id: stange
     name: "Stange"
     aliase: ["Kletterstange"]
-    schaetzung: 0.84
-    seltenheit_start: 0.84
+    schaetzung: 0.6
+    seltenheit_start: 0.6
   - id: langbank
     name: "Langbank"
     aliase: ["Turnbank"]
-    schaetzung: 0.87
-    seltenheit_start: 0.87
+    schaetzung: 0.62
+    seltenheit_start: 0.62
   - id: rhoenrad
     name: "Rhönrad"
     aliase: []
-    schaetzung: 0.89
-    seltenheit_start: 0.89
+    schaetzung: 0.64
+    seltenheit_start: 0.64
   - id: pauschenpferd
     name: "Pauschenpferd"
     aliase: []
-    schaetzung: 0.92
-    seltenheit_start: 0.92
+    schaetzung: 0.66
+    seltenheit_start: 0.66
     jackpot: true
   - id: sprungbrett
     name: "Sprungbrett"
     aliase: ["Reutherbrett"]
+    schaetzung: 0.68
+    seltenheit_start: 0.68
+  - id: tau
+    name: "Tau"
+    aliase: ["Klettertau"]
+    schaetzung: 0.7
+    seltenheit_start: 0.7
+  - id: gymnastikball
+    name: "Gymnastikball"
+    aliase: ["Pezziball"]
+    schaetzung: 0.72
+    seltenheit_start: 0.72
+  - id: keulen
+    name: "Keulen"
+    aliase: []
+    schaetzung: 0.74
+    seltenheit_start: 0.74
+  - id: reifen
+    name: "Reifen"
+    aliase: ["Gymnastikreifen"]
+    schaetzung: 0.76
+    seltenheit_start: 0.76
+  - id: gymnastikband
+    name: "Gymnastikband"
+    aliase: ["Band"]
+    schaetzung: 0.77
+    seltenheit_start: 0.77
+  - id: medizinball
+    name: "Medizinball"
+    aliase: []
+    schaetzung: 0.79
+    seltenheit_start: 0.79
+  - id: springseil
+    name: "Springseil"
+    aliase: ["Sprungseil"]
+    schaetzung: 0.81
+    seltenheit_start: 0.81
+  - id: airtrack
+    name: "Airtrack"
+    aliase: ["Luftbahn"]
+    schaetzung: 0.82
+    seltenheit_start: 0.82
+  - id: trapez
+    name: "Trapez"
+    aliase: []
+    schaetzung: 0.84
+    seltenheit_start: 0.84
+  - id: schwebebank
+    name: "Schwebebank"
+    aliase: []
+    schaetzung: 0.86
+    seltenheit_start: 0.86
+  - id: klettergeruest
+    name: "Klettergerüst"
+    aliase: []
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+  - id: kletterwand
+    name: "Kletterwand"
+    aliase: []
+    schaetzung: 0.89
+    seltenheit_start: 0.89
+  - id: rollbrett
+    name: "Rollbrett"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+  - id: pedalo
+    name: "Pedalo"
+    aliase: []
+    schaetzung: 0.92
+    seltenheit_start: 0.92
+  - id: huepfball
+    name: "Hüpfball"
+    aliase: []
+    schaetzung: 0.93
+    seltenheit_start: 0.93
+  - id: gymnastikstab
+    name: "Gymnastikstab"
+    aliase: ["Stab"]
     schaetzung: 0.95
     seltenheit_start: 0.95

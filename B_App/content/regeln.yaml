@@ -9,13 +9,24 @@ fehlversuch_km: 0           # ništa pogođeno / isteklo vrijeme: stoji
 routenfrage: zufaellig_ersetzt_eine_kategorie   # pitanje s rute dana zamjenjuje nasumično jedno od 8 pitanja
 
 # Dva načina dnevno, svaki sa svojim setom od 8 pitanja (+ svoje pitanje s rute).
-# hinfahrt: rijedak odgovor vozi brže (seltenheit). rueckfahrt: čest odgovor vozi brže (1 - seltenheit), ruta unatrag.
-# Statistika odgovora vodi se odvojeno po načinu (u Hinfahrtu igrači namjerno izbjegavaju česte odgovore).
+# Odluka 17. 11. 2026: Rückfahrt ima istu logiku kao Hinfahrt (rjeđi odgovor vozi dalje, Rakete, radar)
+# i vozi DRUGIM putem kroz mrežu od Endstation natrag do polazne (veze i polja Hinfahrta penalizirani).
+# Statistika odgovora vodi se odvojeno po načinu.
+rueckfahrt_sperre_h: 4      # Rückfahrt se otključava toliko sati nakon završetka Hinfahrta …
+rueckfahrt_spaetestens: "23:30"  # … i može se pokrenuti samo do ovog vremena istog dana (poslije ne)
+rueckfahrt_sperre_spaet_h: 1     # tko završi Hinfahrt poslije (rueckfahrt_spaetestens − rueckfahrt_sperre_h), čeka samo toliko sati
 modi:
-  - { id: hinfahrt,   name: "Hinfahrt",   wertung: selten,  richtung: vorwaerts }
-  - { id: rueckfahrt, name: "Rückfahrt", wertung: haeufig, richtung: rueckwaerts }
+  - { id: hinfahrt,   name: "Hinfahrt",   wertung: selten, richtung: vorwaerts }
+  - { id: rueckfahrt, name: "Rückfahrt", wertung: selten, richtung: anderer_weg }
+
+# Bodovanje (odluka 16./17. 11.): karta je podijeljena na polja (Voronoi oko svih točaka mreže,
+# odrezano granicom Njemačke). Polje se računa čim vlak uđe u njega; rezultat = osvojena površina (km²)
+# i % od mogućeg na izabranoj trasi. Polazno polje se računa odmah; tko se na Rückfahrtu vrati u njega
+# (Streckenmeister), dobiva ga još jednom kao bonus. Endstation = polje u kojem je vlak stao. Vozila (km) određuju
+# samo koliko daleko vlak ide po pruzi. Kod: web/lib/felder.ts, polja: web/scripts/felder.mjs.
 
 # Kalibracija (lekcija iz Dokle?): 8 × najbrže vozilo = točno do cilja.
+# Vrijedi za svaku trasu posebno: km vozila × (duljina trase / ziel_km), i za povratni put.
 # ziel_km je zadani cilj (DE). Svaka ruta smije imati svoj ziel_km (AT i CH su kraće);
 # tada se km svih vozila množe s ruta.ziel_km / 1000. Princip isti, samo manje kilometara.
 ziel_km: 1000
@@ -36,9 +47,17 @@ fahrzeuge:
 # Vrijedi više od Flugzeuga, pa se može proći cilj (ruta ima bonus-dionicu iza cilja).
 jackpot: { id: rakete, name: "Rakete", emoji: "🚀", km: 175, farbe: "#FF4FA3" }
 
-# Radar: tko u partiji skupi više od radar_ab_km, ne priznaje mu se rezultat nego dobiva radar_km.
-# 1.250 km znači barem 6 jackpotova od 8: bez dojave izvana praktički nemoguće.
-radar_ab_km: 1250
+# Radar: tko u partiji skupi više od radar_ab_km (× duljina trase / ziel_km), ne priznaje mu se rezultat nego dobiva radar_km.
+# Odluka 17. 11. 2026: 110 % planirane duljine. Normalni odgovori daju najviše 100 % (8 × Flugzeug); jedna ili dvije
+# Rakete su u redu, više od 110 % je varanje (odgovori poznati iz igre na drugom uređaju). 3 Rakete + 5 Flugzeug = 115 % → radar.
+radar_ab_km: 1100
 radar_km: -50
+
+# Rijetkost iz odgovora igrača (Sprint 03e, odluke Kresimira 17.–18. 11. 2026). Konačna u ponoć (00:05, Europe/Berlin);
+# tijekom dana boduje se seltenheit_start (novi priznati odgovor: kao Flugzeug). Udio = vožnje s tim odgovorom /
+# službene vožnje u kojima je bilo pitanje (i prazna polja), odvojeno za Hin i Rück.
+# seltenheit = 1 − ln(1 + k·udio) / ln(1 + k)   (logaritamski – odluka Kresimira 18. 11. 2026; k = 100: 50 % → Fahrrad, 10 % → Auto, 5 % → Zug, 1 % → Schnellzug, 0,5 % → Flugzeug)
+seltenheit_min_fahrten: 50  # manje službenih vožnji s tim pitanjem → ostaje seltenheit_start (prvi igrači ne pomiču vozila)
+seltenheit_k: 100
 
 # Lokalne boje po ruti (kasnije): npr. S-Bahn, Postauto (ch), Seilbahn u Alpama.

@@ -1,0 +1,548 @@
+id: offen_kueche
+frage: "Nenne etwas, das man in einer Küche findet"
+grenzen: "Geräte, Geschirr, Möbel und Dinge, die man in einer Küche findet."
+bereich: offen
+schwierigkeit: leicht         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
+basis: haushalt
+typ: offen
+routen: [de, at, ch]
+quelle: "llm"
+stand: "2026-11-17"
+antworten:
+  - id: herd
+    name: "Herd"
+    aliase: []
+    schaetzung: 0.05
+    seltenheit_start: 0.05
+  - id: kuehlschrank
+    name: "Kühlschrank"
+    aliase: []
+    schaetzung: 0.1
+    seltenheit_start: 0.1
+  - id: backofen
+    name: "Backofen"
+    aliase: ["Ofen"]
+    schaetzung: 0.13
+    seltenheit_start: 0.13
+  - id: spuelmaschine
+    name: "Spülmaschine"
+    aliase: ["Geschirrspüler"]
+    schaetzung: 0.16
+    seltenheit_start: 0.16
+  - id: spuele
+    name: "Spüle"
+    aliase: ["Spülbecken"]
+    schaetzung: 0.18
+    seltenheit_start: 0.18
+  - id: mikrowelle
+    name: "Mikrowelle"
+    aliase: []
+    schaetzung: 0.19
+    seltenheit_start: 0.19
+  - id: kaffeemaschine
+    name: "Kaffeemaschine"
+    aliase: []
+    schaetzung: 0.21
+    seltenheit_start: 0.21
+  - id: wasserkocher
+    name: "Wasserkocher"
+    aliase: []
+    schaetzung: 0.23
+    seltenheit_start: 0.23
+  - id: toaster
+    name: "Toaster"
+    aliase: []
+    schaetzung: 0.24
+    seltenheit_start: 0.24
+  - id: topf
+    name: "Topf"
+    aliase: ["Töpfe"]
+    schaetzung: 0.25
+    seltenheit_start: 0.25
+  - id: pfanne
+    name: "Pfanne"
+    aliase: []
+    schaetzung: 0.27
+    seltenheit_start: 0.27
+  - id: teller
+    name: "Teller"
+    aliase: []
+    schaetzung: 0.28
+    seltenheit_start: 0.28
+  - id: tassen
+    name: "Tassen"
+    aliase: []
+    schaetzung: 0.29
+    seltenheit_start: 0.29
+  - id: glaeser
+    name: "Gläser"
+    aliase: []
+    schaetzung: 0.31
+    seltenheit_start: 0.31
+  - id: besteck
+    name: "Besteck"
+    aliase: []
+    schaetzung: 0.32
+    seltenheit_start: 0.32
+  - id: messer
+    name: "Messer"
+    aliase: []
+    schaetzung: 0.33
+    seltenheit_start: 0.33
+  - id: gabel
+    name: "Gabel"
+    aliase: []
+    schaetzung: 0.34
+    seltenheit_start: 0.34
+  - id: loeffel
+    name: "Löffel"
+    aliase: []
+    schaetzung: 0.35
+    seltenheit_start: 0.35
+  - id: schneidebrett
+    name: "Schneidebrett"
+    aliase: ["Brettchen"]
+    schaetzung: 0.36
+    seltenheit_start: 0.36
+  - id: kochloeffel
+    name: "Kochlöffel"
+    aliase: []
+    schaetzung: 0.37
+    seltenheit_start: 0.37
+  - id: schoepfloeffel
+    name: "Schöpflöffel"
+    aliase: ["Kelle"]
+    schaetzung: 0.38
+    seltenheit_start: 0.38
+  - id: pfannenwender
+    name: "Pfannenwender"
+    aliase: []
+    schaetzung: 0.39
+    seltenheit_start: 0.39
+  - id: schneebesen
+    name: "Schneebesen"
+    aliase: []
+    schaetzung: 0.4
+    seltenheit_start: 0.4
+  - id: ruehrschuessel
+    name: "Rührschüssel"
+    aliase: ["Schüssel"]
+    schaetzung: 0.41
+    seltenheit_start: 0.41
+  - id: mixer
+    name: "Mixer"
+    aliase: ["Handrührgerät"]
+    schaetzung: 0.42
+    seltenheit_start: 0.42
+  - id: puerierstab
+    name: "Pürierstab"
+    aliase: ["Stabmixer"]
+    schaetzung: 0.43
+    seltenheit_start: 0.43
+  - id: kuechenmaschine
+    name: "Küchenmaschine"
+    aliase: []
+    schaetzung: 0.44
+    seltenheit_start: 0.44
+  - id: schraenke
+    name: "Schränke"
+    aliase: ["Küchenschrank"]
+    schaetzung: 0.45
+    seltenheit_start: 0.45
+  - id: arbeitsplatte
+    name: "Arbeitsplatte"
+    aliase: []
+    schaetzung: 0.45
+    seltenheit_start: 0.45
+  - id: dunstabzugshaube
+    name: "Dunstabzugshaube"
+    aliase: ["Abzugshaube"]
+    schaetzung: 0.46
+    seltenheit_start: 0.46
+  - id: gewuerze
+    name: "Gewürze"
+    aliase: ["Gewürzregal"]
+    schaetzung: 0.47
+    seltenheit_start: 0.47
+  - id: salz
+    name: "Salz"
+    aliase: []
+    schaetzung: 0.48
+    seltenheit_start: 0.48
+  - id: pfeffer
+    name: "Pfeffer"
+    aliase: []
+    schaetzung: 0.49
+    seltenheit_start: 0.49
+  - id: oel
+    name: "Öl"
+    aliase: []
+    schaetzung: 0.5
+    seltenheit_start: 0.5
+  - id: essig
+    name: "Essig"
+    aliase: []
+    schaetzung: 0.5
+    seltenheit_start: 0.5
+  - id: zucker
+    name: "Zucker"
+    aliase: []
+    schaetzung: 0.51
+    seltenheit_start: 0.51
+  - id: mehl
+    name: "Mehl"
+    aliase: []
+    schaetzung: 0.52
+    seltenheit_start: 0.52
+  - id: brot
+    name: "Brot"
+    aliase: ["Brotkasten"]
+    schaetzung: 0.53
+    seltenheit_start: 0.53
+  - id: obst
+    name: "Obst"
+    aliase: ["Obstkorb"]
+    schaetzung: 0.54
+    seltenheit_start: 0.54
+  - id: kraeuter
+    name: "Kräuter"
+    aliase: []
+    schaetzung: 0.54
+    seltenheit_start: 0.54
+  - id: spuelmittel
+    name: "Spülmittel"
+    aliase: []
+    schaetzung: 0.55
+    seltenheit_start: 0.55
+  - id: schwamm
+    name: "Schwamm"
+    aliase: ["Spülschwamm"]
+    schaetzung: 0.56
+    seltenheit_start: 0.56
+  - id: geschirrtuch
+    name: "Geschirrtuch"
+    aliase: []
+    schaetzung: 0.57
+    seltenheit_start: 0.57
+  - id: kuechenrolle
+    name: "Küchenrolle"
+    aliase: []
+    schaetzung: 0.57
+    seltenheit_start: 0.57
+  - id: muelleimer
+    name: "Mülleimer"
+    aliase: []
+    schaetzung: 0.58
+    seltenheit_start: 0.58
+  - id: gelber-sack
+    name: "Gelber Sack"
+    aliase: []
+    schaetzung: 0.59
+    seltenheit_start: 0.59
+  - id: biomuell
+    name: "Biomüll"
+    aliase: []
+    schaetzung: 0.6
+    seltenheit_start: 0.6
+  - id: tisch
+    name: "Tisch"
+    aliase: ["Küchentisch"]
+    schaetzung: 0.6
+    seltenheit_start: 0.6
+  - id: stuehle
+    name: "Stühle"
+    aliase: []
+    schaetzung: 0.61
+    seltenheit_start: 0.61
+  - id: uhr
+    name: "Uhr"
+    aliase: ["Küchenuhr"]
+    schaetzung: 0.62
+    seltenheit_start: 0.62
+  - id: kalender
+    name: "Kalender"
+    aliase: []
+    schaetzung: 0.62
+    seltenheit_start: 0.62
+  - id: radio
+    name: "Radio"
+    aliase: []
+    schaetzung: 0.63
+    seltenheit_start: 0.63
+  - id: kochbuch
+    name: "Kochbuch"
+    aliase: ["Kochbücher"]
+    schaetzung: 0.64
+    seltenheit_start: 0.64
+  - id: rezepte
+    name: "Rezepte"
+    aliase: []
+    schaetzung: 0.64
+    seltenheit_start: 0.64
+  - id: topflappen
+    name: "Topflappen"
+    aliase: []
+    schaetzung: 0.65
+    seltenheit_start: 0.65
+  - id: ofenhandschuh
+    name: "Ofenhandschuh"
+    aliase: []
+    schaetzung: 0.66
+    seltenheit_start: 0.66
+  - id: schuerze
+    name: "Schürze"
+    aliase: []
+    schaetzung: 0.66
+    seltenheit_start: 0.66
+  - id: backblech
+    name: "Backblech"
+    aliase: []
+    schaetzung: 0.67
+    seltenheit_start: 0.67
+  - id: backform
+    name: "Backform"
+    aliase: []
+    schaetzung: 0.68
+    seltenheit_start: 0.68
+  - id: nudelholz
+    name: "Nudelholz"
+    aliase: []
+    schaetzung: 0.68
+    seltenheit_start: 0.68
+  - id: sieb
+    name: "Sieb"
+    aliase: []
+    schaetzung: 0.69
+    seltenheit_start: 0.69
+  - id: reibe
+    name: "Reibe"
+    aliase: []
+    schaetzung: 0.7
+    seltenheit_start: 0.7
+  - id: kartoffelschaeler
+    name: "Kartoffelschäler"
+    aliase: ["Sparschäler"]
+    schaetzung: 0.7
+    seltenheit_start: 0.7
+  - id: dosenoeffner
+    name: "Dosenöffner"
+    aliase: []
+    schaetzung: 0.71
+    seltenheit_start: 0.71
+  - id: flaschenoeffner
+    name: "Flaschenöffner"
+    aliase: []
+    schaetzung: 0.71
+    seltenheit_start: 0.71
+  - id: korkenzieher
+    name: "Korkenzieher"
+    aliase: []
+    schaetzung: 0.72
+    seltenheit_start: 0.72
+  - id: knoblauchpresse
+    name: "Knoblauchpresse"
+    aliase: []
+    schaetzung: 0.73
+    seltenheit_start: 0.73
+    jackpot: true
+  - id: eierkocher
+    name: "Eierkocher"
+    aliase: []
+    schaetzung: 0.73
+    seltenheit_start: 0.73
+    jackpot: true
+  - id: waage
+    name: "Waage"
+    aliase: ["Küchenwaage"]
+    schaetzung: 0.74
+    seltenheit_start: 0.74
+  - id: messbecher
+    name: "Messbecher"
+    aliase: []
+    schaetzung: 0.75
+    seltenheit_start: 0.75
+  - id: frischhaltefolie
+    name: "Frischhaltefolie"
+    aliase: []
+    schaetzung: 0.75
+    seltenheit_start: 0.75
+  - id: alufolie
+    name: "Alufolie"
+    aliase: []
+    schaetzung: 0.76
+    seltenheit_start: 0.76
+  - id: backpapier
+    name: "Backpapier"
+    aliase: []
+    schaetzung: 0.76
+    seltenheit_start: 0.76
+  - id: gefrierbeutel
+    name: "Gefrierbeutel"
+    aliase: []
+    schaetzung: 0.77
+    seltenheit_start: 0.77
+  - id: vorratsdosen
+    name: "Vorratsdosen"
+    aliase: ["Dosen"]
+    schaetzung: 0.78
+    seltenheit_start: 0.78
+  - id: teekanne
+    name: "Teekanne"
+    aliase: []
+    schaetzung: 0.78
+    seltenheit_start: 0.78
+  - id: thermoskanne
+    name: "Thermoskanne"
+    aliase: []
+    schaetzung: 0.79
+    seltenheit_start: 0.79
+  - id: kaffee
+    name: "Kaffee"
+    aliase: []
+    schaetzung: 0.79
+    seltenheit_start: 0.79
+  - id: tee
+    name: "Tee"
+    aliase: []
+    schaetzung: 0.8
+    seltenheit_start: 0.8
+  - id: milch
+    name: "Milch"
+    aliase: []
+    schaetzung: 0.8
+    seltenheit_start: 0.8
+  - id: eier
+    name: "Eier"
+    aliase: []
+    schaetzung: 0.81
+    seltenheit_start: 0.81
+  - id: butter
+    name: "Butter"
+    aliase: []
+    schaetzung: 0.82
+    seltenheit_start: 0.82
+  - id: kuehlschrankmagnete
+    name: "Kühlschrankmagnete"
+    aliase: ["Magnete"]
+    schaetzung: 0.82
+    seltenheit_start: 0.82
+  - id: einkaufszettel
+    name: "Einkaufszettel"
+    aliase: []
+    schaetzung: 0.83
+    seltenheit_start: 0.83
+  - id: fliesen
+    name: "Fliesen"
+    aliase: []
+    schaetzung: 0.83
+    seltenheit_start: 0.83
+  - id: fenster
+    name: "Fenster"
+    aliase: []
+    schaetzung: 0.84
+    seltenheit_start: 0.84
+  - id: licht
+    name: "Licht"
+    aliase: []
+    schaetzung: 0.84
+    seltenheit_start: 0.84
+  - id: steckdosen
+    name: "Steckdosen"
+    aliase: []
+    schaetzung: 0.85
+    seltenheit_start: 0.85
+  - id: wasserhahn
+    name: "Wasserhahn"
+    aliase: []
+    schaetzung: 0.85
+    seltenheit_start: 0.85
+  - id: heizung
+    name: "Heizung"
+    aliase: []
+    schaetzung: 0.86
+    seltenheit_start: 0.86
+  - id: kruemel
+    name: "Krümel"
+    aliase: []
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+  - id: fettflecken
+    name: "Fettflecken"
+    aliase: ["Fett"]
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+  - id: geruch
+    name: "Geruch"
+    aliase: ["Essensgeruch"]
+    schaetzung: 0.88
+    seltenheit_start: 0.88
+  - id: wok
+    name: "Wok"
+    aliase: []
+    schaetzung: 0.88
+    seltenheit_start: 0.88
+  - id: fritteuse
+    name: "Fritteuse"
+    aliase: ["Heißluftfritteuse", "Airfryer"]
+    schaetzung: 0.89
+    seltenheit_start: 0.89
+  - id: waffeleisen
+    name: "Waffeleisen"
+    aliase: []
+    schaetzung: 0.89
+    seltenheit_start: 0.89
+  - id: sandwichmaker
+    name: "Sandwichmaker"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+  - id: raclette-grill
+    name: "Raclette-Grill"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+  - id: fonduetopf
+    name: "Fonduetopf"
+    aliase: []
+    schaetzung: 0.91
+    seltenheit_start: 0.91
+  - id: schnellkochtopf
+    name: "Schnellkochtopf"
+    aliase: []
+    schaetzung: 0.91
+    seltenheit_start: 0.91
+  - id: dampfgarer
+    name: "Dampfgarer"
+    aliase: []
+    schaetzung: 0.92
+    seltenheit_start: 0.92
+  - id: thermomix
+    name: "Thermomix"
+    aliase: []
+    schaetzung: 0.92
+    seltenheit_start: 0.92
+  - id: eiswuerfelbehaelter
+    name: "Eiswürfelbehälter"
+    aliase: []
+    schaetzung: 0.93
+    seltenheit_start: 0.93
+  - id: gefrierfach
+    name: "Gefrierfach"
+    aliase: []
+    schaetzung: 0.93
+    seltenheit_start: 0.93
+  - id: vorratskammer
+    name: "Vorratskammer"
+    aliase: ["Speisekammer"]
+    schaetzung: 0.94
+    seltenheit_start: 0.94
+  - id: pfeffermuehle
+    name: "Pfeffermühle"
+    aliase: ["Salzstreuer"]
+    schaetzung: 0.94
+    seltenheit_start: 0.94
+  - id: zuckerdose
+    name: "Zuckerdose"
+    aliase: []
+    schaetzung: 0.95
+    seltenheit_start: 0.95

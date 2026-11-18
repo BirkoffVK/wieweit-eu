@@ -1,0 +1,33 @@
+id: aggregatzustaende
+frage: "Nenne einen Aggregatzustand"
+grenzen: "Die Zustandsformen eines Stoffes (fest, flüssig …)."
+bereich: wissenschaft
+schwierigkeit: leicht         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
+basis: physik
+typ: geschlossen
+kurzliste: true            # kratki zatvoreni popis: barem jedan dnevno (smiješni krivi odgovori)
+routen: [de, at, ch]
+quelle: "llm"
+stand: "2026-11-17"
+antworten:
+  - id: fluessig
+    name: "Flüssig"
+    aliase: []
+    schaetzung: 0.05
+    seltenheit_start: 0.05
+  - id: fest
+    name: "Fest"
+    aliase: []
+    schaetzung: 0.52
+    seltenheit_start: 0.52
+  - id: gasfoermig
+    name: "Gasförmig"
+    aliase: ["Gas"]
+    schaetzung: 0.76
+    seltenheit_start: 0.76
+  - id: plasma
+    name: "Plasma"
+    aliase: []
+    schaetzung: 0.95
+    seltenheit_start: 0.95
+    jackpot: true

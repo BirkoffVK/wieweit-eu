@@ -2,6 +2,7 @@ id: kuechengeraete
 frage: "Nenne ein Küchengerät"
 grenzen: "Elektrische Geräte und Küchenhelfer, die man zum Kochen und Backen benutzt."
 bereich: alltag
+schwierigkeit: leicht         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
 basis: haushalt
 typ: geschlossen
 routen: [de, at, ch]
@@ -234,6 +235,12 @@ antworten:
     aliase: []
     schaetzung: 0.89
     seltenheit_start: 0.89
+  - id: eierschneider
+    name: "Eierschneider"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+    jackpot: true
   - id: spaetzlehobel
     name: "Spätzlehobel"
     aliase: ["Spätzlepresse"]
@@ -259,9 +266,3 @@ antworten:
     aliase: []
     schaetzung: 0.95
     seltenheit_start: 0.95
-  - id: eierschneider
-    name: "Eierschneider"
-    aliase: []
-    schaetzung: 0.9
-    seltenheit_start: 0.9
-    jackpot: true

@@ -1,0 +1,73 @@
+id: fussball_strafen
+frage: "Nenne eine Strafe oder Spielfortsetzung im Fußball"
+grenzen: "Was der Schiedsrichter bei einem Foul oder Regelverstoß gibt."
+bereich: sport
+schwierigkeit: leicht         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
+basis: fussball
+typ: geschlossen
+kurzliste: true            # kratki zatvoreni popis: barem jedan dnevno (smiješni krivi odgovori)
+routen: [de, at, ch]
+quelle: "llm"
+stand: "2026-11-17"
+antworten:
+  - id: gelbe-karte
+    name: "Gelbe Karte"
+    aliase: ["Gelb"]
+    schaetzung: 0.05
+    seltenheit_start: 0.05
+  - id: rote-karte
+    name: "Rote Karte"
+    aliase: ["Rot", "Platzverweis"]
+    schaetzung: 0.26
+    seltenheit_start: 0.26
+  - id: elfmeter
+    name: "Elfmeter"
+    aliase: ["Strafstoß"]
+    schaetzung: 0.37
+    seltenheit_start: 0.37
+  - id: freistoss
+    name: "Freistoß"
+    aliase: []
+    schaetzung: 0.46
+    seltenheit_start: 0.46
+  - id: gelb-rote-karte
+    name: "Gelb-Rote Karte"
+    aliase: ["Gelb-Rot"]
+    schaetzung: 0.54
+    seltenheit_start: 0.54
+  - id: indirekter-freistoss
+    name: "Indirekter Freistoß"
+    aliase: []
+    schaetzung: 0.61
+    seltenheit_start: 0.61
+  - id: direkter-freistoss
+    name: "Direkter Freistoß"
+    aliase: []
+    schaetzung: 0.68
+    seltenheit_start: 0.68
+  - id: abseits
+    name: "Abseits"
+    aliase: []
+    schaetzung: 0.74
+    seltenheit_start: 0.74
+  - id: ermahnung
+    name: "Ermahnung"
+    aliase: []
+    schaetzung: 0.79
+    seltenheit_start: 0.79
+    jackpot: true
+  - id: zeitstrafe
+    name: "Zeitstrafe"
+    aliase: []
+    schaetzung: 0.85
+    seltenheit_start: 0.85
+  - id: sperre
+    name: "Sperre"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+  - id: geldstrafe
+    name: "Geldstrafe"
+    aliase: []
+    schaetzung: 0.95
+    seltenheit_start: 0.95

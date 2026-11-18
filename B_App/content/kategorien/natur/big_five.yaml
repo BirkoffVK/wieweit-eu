@@ -1,0 +1,38 @@
+id: big_five
+frage: "Nenne eines der „Big Five“ Afrikas"
+grenzen: "Die fünf großen Wildtiere Afrikas, die früher als besonders gefährlich für Jäger galten."
+bereich: natur
+schwierigkeit: mittel         # leicht | mittel | schwer (po vožnji 4 / 2 / 1 + lokalno)
+basis: safari
+typ: geschlossen
+kurzliste: true            # kratki zatvoreni popis: barem jedan dnevno (smiješni krivi odgovori)
+routen: [de, at, ch]
+quelle: "llm"
+stand: "2026-11-17"
+antworten:
+  - id: loewe
+    name: "Löwe"
+    aliase: []
+    schaetzung: 0.05
+    seltenheit_start: 0.05
+  - id: elefant
+    name: "Elefant"
+    aliase: ["Afrikanischer Elefant"]
+    schaetzung: 0.44
+    seltenheit_start: 0.44
+  - id: nashorn
+    name: "Nashorn"
+    aliase: ["Spitzmaulnashorn", "Breitmaulnashorn"]
+    schaetzung: 0.64
+    seltenheit_start: 0.64
+  - id: leopard
+    name: "Leopard"
+    aliase: []
+    schaetzung: 0.81
+    seltenheit_start: 0.81
+  - id: bueffel
+    name: "Büffel"
+    aliase: ["Kaffernbüffel"]
+    schaetzung: 0.95
+    seltenheit_start: 0.95
+    jackpot: true

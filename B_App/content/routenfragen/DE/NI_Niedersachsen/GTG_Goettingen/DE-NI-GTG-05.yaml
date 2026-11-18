@@ -1,47 +1,332 @@
 id: de_ni_gtg_05
 code: DE-NI-GTG-05
 ort: goettingen
-frage: "Nenne einen der Göttinger Sieben"
-grenzen: "Die sieben Göttinger Professoren, die 1837 gegen die Aufhebung der Verfassung protestierten und entlassen wurden."
+frage: "Nenne ein Studienfach"
+grenzen: "Fächer, die man an einer Universität oder Hochschule studieren kann. Göttingen ist eine der bekanntesten Universitätsstädte."
 bereich: route
 basis: routenfrage
 typ: geschlossen
 routen: [de]
 quelle: "llm"
-stand: "2026-11-16"
+stand: "2026-11-17"
 antworten:
-  - id: jacob-grimm
-    name: "Jacob Grimm"
+  - id: medizin
+    name: "Medizin"
     aliase: []
     schaetzung: 0.05
     seltenheit_start: 0.05
-  - id: wilhelm-grimm
-    name: "Wilhelm Grimm"
+  - id: jura
+    name: "Jura"
+    aliase: ["Rechtswissenschaft"]
+    schaetzung: 0.12
+    seltenheit_start: 0.12
+  - id: bwl
+    name: "BWL"
+    aliase: ["Betriebswirtschaftslehre"]
+    schaetzung: 0.16
+    seltenheit_start: 0.16
+  - id: informatik
+    name: "Informatik"
     aliase: []
-    schaetzung: 0.36
-    seltenheit_start: 0.36
-  - id: friedrich-christoph-dahlmann
-    name: "Friedrich Christoph Dahlmann"
-    aliase: ["Dahlmann"]
+    schaetzung: 0.19
+    seltenheit_start: 0.19
+  - id: psychologie
+    name: "Psychologie"
+    aliase: []
+    schaetzung: 0.22
+    seltenheit_start: 0.22
+  - id: maschinenbau
+    name: "Maschinenbau"
+    aliase: []
+    schaetzung: 0.25
+    seltenheit_start: 0.25
+  - id: lehramt
+    name: "Lehramt"
+    aliase: []
+    schaetzung: 0.27
+    seltenheit_start: 0.27
+  - id: mathematik
+    name: "Mathematik"
+    aliase: []
+    schaetzung: 0.29
+    seltenheit_start: 0.29
+  - id: physik
+    name: "Physik"
+    aliase: []
+    schaetzung: 0.31
+    seltenheit_start: 0.31
+  - id: chemie
+    name: "Chemie"
+    aliase: []
+    schaetzung: 0.33
+    seltenheit_start: 0.33
+  - id: biologie
+    name: "Biologie"
+    aliase: []
+    schaetzung: 0.35
+    seltenheit_start: 0.35
+  - id: germanistik
+    name: "Germanistik"
+    aliase: []
+    schaetzung: 0.37
+    seltenheit_start: 0.37
+  - id: geschichte
+    name: "Geschichte"
+    aliase: []
+    schaetzung: 0.38
+    seltenheit_start: 0.38
+  - id: wirtschaftswissenschaften
+    name: "Wirtschaftswissenschaften"
+    aliase: ["VWL", "Volkswirtschaftslehre"]
+    schaetzung: 0.4
+    seltenheit_start: 0.4
+  - id: architektur
+    name: "Architektur"
+    aliase: []
+    schaetzung: 0.42
+    seltenheit_start: 0.42
+  - id: elektrotechnik
+    name: "Elektrotechnik"
+    aliase: []
+    schaetzung: 0.43
+    seltenheit_start: 0.43
+  - id: bauingenieurwesen
+    name: "Bauingenieurwesen"
+    aliase: []
+    schaetzung: 0.45
+    seltenheit_start: 0.45
+  - id: soziologie
+    name: "Soziologie"
+    aliase: []
+    schaetzung: 0.46
+    seltenheit_start: 0.46
+  - id: politikwissenschaft
+    name: "Politikwissenschaft"
+    aliase: ["Politik"]
+    schaetzung: 0.47
+    seltenheit_start: 0.47
+  - id: philosophie
+    name: "Philosophie"
+    aliase: []
+    schaetzung: 0.49
+    seltenheit_start: 0.49
+  - id: anglistik
+    name: "Anglistik"
+    aliase: ["Englisch"]
+    schaetzung: 0.5
+    seltenheit_start: 0.5
+  - id: pharmazie
+    name: "Pharmazie"
+    aliase: []
     schaetzung: 0.52
     seltenheit_start: 0.52
-  - id: georg-gottfried-gervinus
-    name: "Georg Gottfried Gervinus"
-    aliase: ["Gervinus"]
+  - id: zahnmedizin
+    name: "Zahnmedizin"
+    aliase: []
+    schaetzung: 0.53
+    seltenheit_start: 0.53
+  - id: tiermedizin
+    name: "Tiermedizin"
+    aliase: ["Veterinärmedizin"]
+    schaetzung: 0.54
+    seltenheit_start: 0.54
+  - id: theologie
+    name: "Theologie"
+    aliase: []
+    schaetzung: 0.55
+    seltenheit_start: 0.55
+  - id: paedagogik
+    name: "Pädagogik"
+    aliase: ["Erziehungswissenschaft"]
+    schaetzung: 0.57
+    seltenheit_start: 0.57
+  - id: soziale-arbeit
+    name: "Soziale Arbeit"
+    aliase: []
+    schaetzung: 0.58
+    seltenheit_start: 0.58
+  - id: kunst
+    name: "Kunst"
+    aliase: []
+    schaetzung: 0.59
+    seltenheit_start: 0.59
+  - id: musik
+    name: "Musik"
+    aliase: []
+    schaetzung: 0.6
+    seltenheit_start: 0.6
+  - id: sport
+    name: "Sport"
+    aliase: ["Sportwissenschaft"]
+    schaetzung: 0.62
+    seltenheit_start: 0.62
+  - id: geografie
+    name: "Geografie"
+    aliase: ["Geographie"]
+    schaetzung: 0.63
+    seltenheit_start: 0.63
+  - id: geologie
+    name: "Geologie"
+    aliase: []
     schaetzung: 0.64
     seltenheit_start: 0.64
-  - id: wilhelm-eduard-albrecht
-    name: "Wilhelm Eduard Albrecht"
-    aliase: ["Albrecht"]
+  - id: agrarwissenschaft
+    name: "Agrarwissenschaft"
+    aliase: []
+    schaetzung: 0.65
+    seltenheit_start: 0.65
+  - id: forstwissenschaft
+    name: "Forstwissenschaft"
+    aliase: []
+    schaetzung: 0.66
+    seltenheit_start: 0.66
+  - id: medienwissenschaft
+    name: "Medienwissenschaft"
+    aliase: []
+    schaetzung: 0.67
+    seltenheit_start: 0.67
+  - id: kommunikationswissenschaft
+    name: "Kommunikationswissenschaft"
+    aliase: []
+    schaetzung: 0.68
+    seltenheit_start: 0.68
+  - id: journalismus
+    name: "Journalismus"
+    aliase: []
+    schaetzung: 0.69
+    seltenheit_start: 0.69
+  - id: design
+    name: "Design"
+    aliase: []
+    schaetzung: 0.7
+    seltenheit_start: 0.7
+  - id: romanistik
+    name: "Romanistik"
+    aliase: []
+    schaetzung: 0.71
+    seltenheit_start: 0.71
+  - id: franzoesisch
+    name: "Französisch"
+    aliase: []
+    schaetzung: 0.72
+    seltenheit_start: 0.72
+  - id: spanisch
+    name: "Spanisch"
+    aliase: []
+    schaetzung: 0.74
+    seltenheit_start: 0.74
+  - id: latein
+    name: "Latein"
+    aliase: []
+    schaetzung: 0.75
+    seltenheit_start: 0.75
+  - id: archaeologie
+    name: "Archäologie"
+    aliase: []
     schaetzung: 0.76
     seltenheit_start: 0.76
-  - id: heinrich-ewald
-    name: "Heinrich Ewald"
-    aliase: ["Ewald"]
+  - id: kunstgeschichte
+    name: "Kunstgeschichte"
+    aliase: []
+    schaetzung: 0.77
+    seltenheit_start: 0.77
+  - id: ethnologie
+    name: "Ethnologie"
+    aliase: []
+    schaetzung: 0.78
+    seltenheit_start: 0.78
+  - id: linguistik
+    name: "Linguistik"
+    aliase: ["Sprachwissenschaft"]
+    schaetzung: 0.79
+    seltenheit_start: 0.79
+  - id: wirtschaftsinformatik
+    name: "Wirtschaftsinformatik"
+    aliase: []
+    schaetzung: 0.8
+    seltenheit_start: 0.8
+  - id: wirtschaftsingenieurwesen
+    name: "Wirtschaftsingenieurwesen"
+    aliase: []
+    schaetzung: 0.8
+    seltenheit_start: 0.8
+  - id: mechatronik
+    name: "Mechatronik"
+    aliase: []
+    schaetzung: 0.81
+    seltenheit_start: 0.81
+  - id: luft-und-raumfahrttechnik
+    name: "Luft- und Raumfahrttechnik"
+    aliase: []
+    schaetzung: 0.82
+    seltenheit_start: 0.82
+  - id: umweltwissenschaften
+    name: "Umweltwissenschaften"
+    aliase: []
+    schaetzung: 0.83
+    seltenheit_start: 0.83
+  - id: ernaehrungswissenschaft
+    name: "Ernährungswissenschaft"
+    aliase: []
+    schaetzung: 0.84
+    seltenheit_start: 0.84
+  - id: pflege
+    name: "Pflege"
+    aliase: ["Pflegewissenschaft"]
+    schaetzung: 0.85
+    seltenheit_start: 0.85
+  - id: biochemie
+    name: "Biochemie"
+    aliase: []
     schaetzung: 0.86
     seltenheit_start: 0.86
-  - id: wilhelm-weber
-    name: "Wilhelm Weber"
-    aliase: ["Weber"]
+  - id: astronomie
+    name: "Astronomie"
+    aliase: []
+    schaetzung: 0.87
+    seltenheit_start: 0.87
+  - id: lebensmittelchemie
+    name: "Lebensmittelchemie"
+    aliase: []
+    schaetzung: 0.88
+    seltenheit_start: 0.88
+  - id: sinologie
+    name: "Sinologie"
+    aliase: []
+    schaetzung: 0.89
+    seltenheit_start: 0.89
+  - id: japanologie
+    name: "Japanologie"
+    aliase: []
+    schaetzung: 0.9
+    seltenheit_start: 0.9
+  - id: islamwissenschaft
+    name: "Islamwissenschaft"
+    aliase: []
+    schaetzung: 0.91
+    seltenheit_start: 0.91
+  - id: aegyptologie
+    name: "Ägyptologie"
+    aliase: []
+    schaetzung: 0.92
+    seltenheit_start: 0.92
+  - id: musikwissenschaft
+    name: "Musikwissenschaft"
+    aliase: []
+    schaetzung: 0.92
+    seltenheit_start: 0.92
+  - id: schauspiel
+    name: "Schauspiel"
+    aliase: []
+    schaetzung: 0.93
+    seltenheit_start: 0.93
+  - id: film
+    name: "Film"
+    aliase: []
+    schaetzung: 0.94
+    seltenheit_start: 0.94
+  - id: gartenbau
+    name: "Gartenbau"
+    aliase: []
     schaetzung: 0.95
     seltenheit_start: 0.95
