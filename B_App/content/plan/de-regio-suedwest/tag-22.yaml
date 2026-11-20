@@ -1,0 +1,45 @@
+# Wie weit? Regio Südwest – Tag 22, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Balingen – Wertheim: 300 km über Frankfurt am Main
+#   Balingen – Eschwege: 389 km
+#   Wertheim – Eschwege: 317 km über Wiesbaden, Marburg
+format: 2
+tag: 22
+netz: de-regio-suedwest
+stationen:
+  - balingen
+  - wertheim
+  - eschwege
+trassen:
+  balingen>wertheim:
+    ueber: [frankfurt]
+    km: 300
+    ids: [balingen, tuebingen, stuttgart, heilbronn, michelstadt, darmstadt, frankfurt, hanau, wertheim]
+  wertheim>balingen:
+    ueber: [frankfurt]
+    km: 300
+    ids: [wertheim, hanau, frankfurt, darmstadt, michelstadt, heilbronn, stuttgart, tuebingen, balingen]
+  balingen>eschwege:
+    ueber: []
+    km: 389
+    ids: [balingen, tuebingen, stuttgart, heilbronn, michelstadt, darmstadt, frankfurt, hanau, fulda, bad_hersfeld, eschwege]
+  eschwege>balingen:
+    ueber: []
+    km: 389
+    ids: [eschwege, bad_hersfeld, fulda, hanau, frankfurt, darmstadt, michelstadt, heilbronn, stuttgart, tuebingen, balingen]
+  wertheim>eschwege:
+    ueber: [wiesbaden, marburg]
+    km: 317
+    ids: [wertheim, michelstadt, darmstadt, wiesbaden, bad_homburg, giessen, marburg, alsfeld, bad_hersfeld, eschwege]
+  eschwege>wertheim:
+    ueber: [marburg, wiesbaden]
+    km: 317
+    ids: [eschwege, bad_hersfeld, alsfeld, marburg, giessen, bad_homburg, wiesbaden, darmstadt, michelstadt, wertheim]
+hinfahrt:
+  - kat_suedwest_e90_01_04_09
+  - kat_suedwest_e90_20_02_09
+  - kat_suedwest_e90_10_01_09
+  - kat_suedwest_e90_19_06_04
+  - kat_suedwest_e90_24_02_09
+  - kat_suedwest_e90_13_01_04

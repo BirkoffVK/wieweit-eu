@@ -1,0 +1,47 @@
+# Wie weit? Regio Bayern – Tag 26, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Bad Füssing – Würzburg: 389 km über Kulmbach
+#   Bad Füssing – Ingolstadt: 301 km über Starnberg, Augsburg
+#   Würzburg – Ingolstadt: 300 km über Bamberg, Donauwörth
+format: 2
+tag: 26
+netz: de-regio-bayern
+test_opce: true
+stationen:
+  - bad_fuessing
+  - wuerzburg
+  - ingolstadt
+trassen:
+  bad_fuessing>wuerzburg:
+    ueber: [kulmbach]
+    km: 389
+    ids: [bad_fuessing, passau, zwiesel, cham, weiden, bayreuth, kulmbach, coburg, schweinfurt, wuerzburg]
+  wuerzburg>bad_fuessing:
+    ueber: [kulmbach]
+    km: 389
+    ids: [wuerzburg, schweinfurt, coburg, kulmbach, bayreuth, weiden, cham, zwiesel, passau, bad_fuessing]
+  bad_fuessing>ingolstadt:
+    ueber: [starnberg, augsburg]
+    km: 301
+    ids: [bad_fuessing, altoetting, landshut, freising, muenchen, starnberg, augsburg, ingolstadt]
+  ingolstadt>bad_fuessing:
+    ueber: [augsburg, starnberg]
+    km: 301
+    ids: [ingolstadt, augsburg, starnberg, muenchen, freising, landshut, altoetting, bad_fuessing]
+  wuerzburg>ingolstadt:
+    ueber: [bamberg, donauwoerth]
+    km: 300
+    ids: [wuerzburg, schweinfurt, bamberg, erlangen, nuernberg, gunzenhausen, noerdlingen, donauwoerth, eichstaett, ingolstadt]
+  ingolstadt>wuerzburg:
+    ueber: [donauwoerth, bamberg]
+    km: 300
+    ids: [ingolstadt, eichstaett, donauwoerth, noerdlingen, gunzenhausen, nuernberg, erlangen, bamberg, schweinfurt, wuerzburg]
+hinfahrt:
+  - pferderassen
+  - weinregionen_welt
+  - organe
+  - offen_supermarkt
+  - raeume
+  - gemaelde

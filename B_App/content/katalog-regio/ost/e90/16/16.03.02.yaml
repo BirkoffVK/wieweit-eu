@@ -1,0 +1,67 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 16.03.02
+edition: "90"
+test: true
+gruppe: "16"
+untergruppe: "16.03"
+frage: Nenne eine bekannte Spielkonsole (früher oder heute).
+grenzen: null
+bereich: offen
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (16.03.02) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 10
+antworten:
+  - { code: 16.03.02_001, name: PlayStation, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 16.03.02_002, name: PlayStation 2, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 16.03.02_003, name: PlayStation 3, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 16.03.02_004, name: PlayStation 4, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 16.03.02_005, name: PlayStation 5, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 16.03.02_006, name: PlayStation Portable, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 16.03.02_007, name: PlayStation Vita, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 16.03.02_008, name: Xbox, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 16.03.02_009, name: Xbox 360, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 16.03.02_010, name: Xbox One, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 16.03.02_011, name: Xbox Series X, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 16.03.02_012, name: Xbox Series S, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 16.03.02_013, name: Nintendo Switch, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 16.03.02_014, name: Nintendo Switch 2, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 16.03.02_015, name: Nintendo Wii, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 16.03.02_016, name: Wii U, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 16.03.02_017, name: Nintendo GameCube, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 16.03.02_018, name: Nintendo 64, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 16.03.02_019, name: Super Nintendo, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 16.03.02_020, name: Nintendo Entertainment System, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 16.03.02_021, name: Nintendo DS, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 16.03.02_022, name: Nintendo 3DS, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 16.03.02_023, name: Game Boy, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 16.03.02_024, name: Game Boy Color, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 16.03.02_025, name: Game Boy Advance, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 16.03.02_026, name: Atari 2600, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 16.03.02_027, name: Sega Mega Drive, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 16.03.02_028, name: Sega Master System, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 16.03.02_029, name: Sega Dreamcast, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 16.03.02_030, name: Sega Saturn, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 16.03.02_031, name: Sega Game Gear, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 16.03.02_032, name: Neo Geo, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
+  - { code: 16.03.02_033, name: Steam Deck, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang }
+  - { code: 16.03.02_034, name: ROG Ally, aliase: [], pv_monat: 43, status: Pregled, pv_quelle: rang }
+  - { code: 16.03.02_035, name: Meta Quest, aliase: [], pv_monat: 35, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 16.03.02_036, name: Oculus Quest, aliase: [], pv_monat: 29, status: Pregled, pv_quelle: rang }
+  - { code: 16.03.02_037, name: Commodore 64, aliase: [], pv_monat: 24, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 16.03.02_038, name: Amiga CD32, aliase: [], pv_monat: 19, status: Pregled, pv_quelle: rang }
+  - { code: 16.03.02_039, name: TurboGrafx-16, aliase: [], pv_monat: 16, status: Pregled, pv_quelle: rang }
+  - { code: 16.03.02_040, name: PC Engine, aliase: [], pv_monat: 13, status: Pregled, pv_quelle: rang }
+  - { code: 16.03.02_041, name: Sega Mega-CD, aliase: [], pv_monat: 11, status: Pregled, pv_quelle: rang }

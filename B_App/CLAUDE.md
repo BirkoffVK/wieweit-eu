@@ -18,6 +18,12 @@ Pročitaj ga prije većih odluka.
   a tajni ključ (`sb_secret_…`) je samo u `web/.env.local` (nikad `NEXT_PUBLIC_`, nikad u git).
 - **Fahrgast (02e, 18. 11.):** javno ime Spitzname ili `Fahrgast-` + 8 znamenki (skriveni UUID nikad se ne prikazuje,
   pravo ime ne pitamo nikad); Heimat „Zuhause“ / Heimatbahnhof / Ort (bez PLZ-a u bazi). Vidi `supabase/README.md`.
+- **Sprint 04 (19. 11. 2026, `A_Doku/AC_Sprint/04_…`):** po pitanju jedan kandidat za popis (igrač bira nakon vožnje);
+  puni popis odgovora tek kad je dan zatvoren (00:15); „Im Vergleich“ nakon vožnje (od 20 vožnji); navigacija
+  Heute · Reisen · Karte · Mehr (Statistik na Fahrgast, upute „So funktioniert's“ pod ❓); javne stranice dana i `/de/reisen/`
+  slaže Cloudflare Worker (`worker/`) iz funkcija `reisen_*` (pragovi u bazi); „Perle des Tages“ i glasanje otpadaju.
+- **Provjera SQL-a (Claude):** migracije se mogu izvesti na lokalnom Postgresu 16 u kontejneru (`/usr/lib/postgresql/16/bin`,
+  zamjena za Supabase auth: uloge anon/authenticated/service_role, shema auth s users, uid(), jwt()) – sve migracije redom.
 - Lige i plaćanje (Paddle) kasnije.
 - **Logika igre bez DOM-a je zajednička s serverom:** `web/lib/erkennen.ts`, `felder.ts`, `netz.ts`, `fahrt.ts`, `typen.ts`
   kopiraju se u `supabase/functions/_shared/lib/` (`npm run supabase:sync`). Nakon promjene u tim datotekama ili u
@@ -34,11 +40,20 @@ B_App/
   content/
     kategorien/   jedna YAML datoteka po kategoriji, u mapi svog područja (geografie/, natur/ …)
     plan/de/      raspored: tag-XX.yaml (format 2) = **Tagesdreieck**: 3 stanice A, B, C (međusobno barem 450 km zračno); igrač bira polazište i jedno od preostala dva odredišta (6 smjerova, 3 para); za svaki par krivudava trasa 700–1000 km (usputni gradovi, bez ponavljanja stanica, okret najviše 120°, zaobilazak po mogućnosti ≤ 1,45×), obrnuti smjer = ista trasa unatrag; 8 Hinfahrt + 8 Rückfahrt kategorija (generira `npm run plan`, provjera `web/scripts/dreieck.mjs`); lokalna pitanja (2 po igri) bira igra po trasi – bilo koje mjesto na trasi
+    spiele.yaml   izdanja igre (Sprint 10b): de + 5 Regio igara (de-regio-nord/ost/west/suedwest/bayern) – zemlje, putanja, start (Tag 1), regio_regeln (6 pitanja, samo Hinfahrt, trase 300–400 km); odgovara tablici public.spiele
+    plan/de-regio-*/  plan Regio igre (`npm run plan:regio`, isti format 2, samo hinfahrt; `test_opce: true` = posuđena opća pitanja za test)
+    katalog-regio/<regija>/  Regio pitanja (Sprint 10b): isti format kao katalog/, id u igri kat_<regija>_GG_PP_QQ; uvoz `npm run import -- --regio <regija>`
+    katalog/      baza pitanja iz Kataloga (Sprint 09, izdanja Sprint 11): e<NN>/gruppen.yaml + e<NN>/GG/GG.PP.QQ.yaml (pitanje + odgovori s pv_monat); puni je `npm run import` u editor/ iz source-liste/ (Excel od ChatGPT-a = ulaz, ne baza); uređuje se u editoru; u plan idu samo `status: bereit`
+    source-liste/ ulazne Excel liste (ChatGPT) – samo čitanje; DE-DE/ = glavna igra, DE-R1/ = Regio Nord (liga u spiele.yaml)
     routenfragen/ pitanja s rute po točki: <ZEMLJA>/<REGIJA_Ime>/<KRATICA_Ime>/<ŠIFRA>.yaml; šifre u codes.yaml (vidi README.md)
     routen/       orte*.yaml = točke (DE/AT/CH); netz_de.yaml = željezničke veze (generira tools/netz.py);
+                  orte_regio.yaml = novi kolodvori Regio igara (po polju regio), netz_de-regio-*.yaml (tools/netz.py regio);
+                  karte Regio igara: web/data/karte_de-regio-*.json (tools/karte_regio.py);
                   de_*.yaml = stare fiksne rute iz Koncepta 1 (samo referenca);
                   texte_de.yaml = tekst i lokalni pozdrav po gradu (vrijedi za sve rute)
   supabase/       baza: migrations/ (SQL), functions/ (Edge Functions) – vidi supabase/README.md
+  worker/         Cloudflare Worker (Sprint 04f): statična igra (web/out) + stranice Reisen iz baze (/de/reisen/…, sitemap) – vidi worker/README.md
+  editor/         lokalni urednik sadržaja (Sprint 09, nikad se ne objavljuje): uvoz Excel → content/katalog – vidi editor/README.md
   admin/          zasebna admin stranica (moderacija odgovora, Sprint 03c): statična, bez builda, admin.wieweit.com – vidi admin/README.md
   tools/          skripte za prikupljanje i provjeru sadržaja (Python, samo stdlib)
                   orte_plz.py: popis mjesta s PLZ-om (GeoNames DE/AT/CH, `tools/.cache/geonames/`) za Fahrgast → Ort
@@ -170,6 +185,10 @@ Ovo je najosjetljiviji dio igre; Dokle? je na tome radio najviše nakon lansiran
 
 ## Bodovanje i ruta (lekcije iz Dokle?)
 
+- **Kontinuirano bodovanje (odluka Kresimira 19. 11. 2026, Sprint 09e, `RECHEN_VERSION = 2`):** km odgovora =
+  trasa × (1,5 % + 11 % × rijetkost) (`km_anteil_min/max` u `regeln.yaml`, `kmFuer` u `web/lib/fahrt.ts`); vozilo je samo
+  prikaz raspona. Raketa (jackpot) zadržava fiksni km; radar iznad 110 %.
+
 - Rijetkost iz odgovora igrača koristi se tek od minimalnog broja odgovora dana;
   do tada vrijedi `seltenheit_start`. Prvi igrači ne smiju pomicati vozila.
 - Duljinu rute kalibrirati tako da 8 najrjeđih odgovora (najbrže vozilo) stigne do cilja.
@@ -181,6 +200,12 @@ Ovo je najosjetljiviji dio igre; Dokle? je na tome radio najviše nakon lansiran
   igra se mora moći igrati bez prijave, a prijava bez skočnog prozora.
 
 ## Početna rijetkost
+
+**Katalog (`content/katalog`, Sprint 09e):** početna rijetkost iz posjećenosti de.wikipedia – udio = pv / zbroj pv pitanja,
+r = 1 − ln(1 + 100·udio)/ln(101), ograničeno na 0,05–0,95; bez posjećenosti 0,95. Računa `web/scripts/katalog.mjs`
+(za plan, build i pruefen); u igri pitanje ima id `kat_GG_PP_QQ`. U plan idu samo `status: bereit`, Katalog ima prednost pred
+starim kategorijama, svako pitanje samo jednom, jedno dnevno iz iste podgrupe; težina = ručna ili percentili 4 : 2 : 1 iz
+`leichtigkeit`; područje iz pitanja ili `gruppen.yaml`. Stare kategorije (niže) ostaju dok Katalog ne preuzme sve.
 
 Dva ulaza, isti raspon (0,05–0,95, unutar kategorije):
 - **`pv_score`**: pregledi članka na de.wikipedia, medijan mjeseca u zadnjih 36 mjeseci
@@ -221,3 +246,57 @@ Nova varijanta postojeće baze = samo novi zapis u `KATEGORIEN` s `filter` i `er
 `erwartet` je raspon za provjeru; izvan njega skripta upozori.
 Pregledi se pamte u `tools/.cache/` (nije u gitu).
 Na Windowsu umjesto `python` po potrebi `py`.
+
+## Izdanja i objava (Sprint 11, odluke Kresimira 20. 11. 2026)
+
+- Svaki očišćeni set pitanja = izdanje (`content/katalog/e01/`, Regio `content/katalog-regio/<ime>/e01/`), id `kat_e01_GG_PP_QQ`.
+- Nova lista se prije ulaska u bazu čisti ovdje u chatu i prolazi Wikipediju; tek tada `npm run import`.
+- Plan uzima samo `status: bereit` + `freigabe: true`; `npm run supabase:tage` upisuje `veroeffentlicht` i `freigabe: false`.
+  Objavljeno pitanje uvoz ne dira. Detalji: `A_Doku/AC_Sprint/11_Izdanja_i_objava.md`.
+- `content/kategorien/` i `content/routenfragen/` = `status: test` (brišu se prije puštanja, ne idu u masovnu obradu).
+
+## Fahrtenbuch i samo Hinfahrt (Sprint 06a, odluke Kresimira 20. 11. 2026)
+
+- Glavna igra: samo Hinfahrt, 8 pitanja (`content/regeln.yaml` `rueckfahrt: false`); Regio 6 pitanja.
+- Detalji vožnji starijih od jučer samo s pravom `fahrtenbuch_archive` (tablica `entitlements`; RLS + Edge funkcija).
+  Detalji: `A_Doku/AC_Sprint/06_Sprint_Meine_Fahrtenbuch_Pretplata.md`.
+
+## Abo i proba (Sprint 06b, odluke Kresimira 20. 11. 2026)
+
+- **Wie weit? Abo 3,99 €/mj ili 29,99 €/god** (CHF isto) preko **Paddlea** (račun dabrory.games); proba **14 dana** bez
+  kartice, jednom po računu, 1 Regio liga po izboru ali ne domaća (Heimat). Otkaz jednim klikom (Paddle portal).
+- Pitanje „smije li?“ samo preko baze: `public.recht(user, 'fahrtenbuch' | 'spiel' + spiel | 'premium')`; igra čita
+  `mein_status()`. Prava: `entitlements` (`abo` iz webhooka, `probe`, staro `fahrtenbuch_archive` za test).
+- Webhook: Edge funkcija `paddle` (potpis) → `paddle_ereignis()` (idempotentno po event_id, redoslijed po occurred_at).
+- Tajne `PADDLE_API_KEY`, `PADDLE_WEBHOOK_SECRET` (+ `PADDLE_UMGEBUNG=live` za pravi račun) samo u Supabase secrets;
+  u `web/.env.local` samo javno: `NEXT_PUBLIC_PADDLE_CLIENT_TOKEN`, `NEXT_PUBLIC_PADDLE_PREIS_MONAT`, `…_JAHR`.
+- Fahrtenbuch je mjesečni kalendar (`?ansicht=fahrgast&fahrt=JJJJ-MM-DD`); stariji dani bez Aboa: samo km.
+
+## Jedna aplikacija za sve lige (Sprint 12, odluke Kresimira 20. 11. 2026)
+
+- Bundesliga i Regio lige su ista igra; liga se bira u igri (izbornik u zaglavlju), adrese `/` i `/de/regio/<ime>/`.
+- Aktivna liga: `web/lib/liga.ts` (žive vrijednosti, `ligaLaden`/`ligaSetzen`, `LIGA_EVENT`). Podatke lige čitati pri
+  iscrtavanju ili u funkciji – **nikad u konstanti na razini modula**. Promjena lige iznova složi igru (`key = liga`).
+- Igra dana je u `web/components/spiel/` (Partie, Tagesbilanz, Antworten, Teile, allgemein); `components/Spiel.tsx` je ljuska.
+- Rückfahrt je izbačen iz igre; `lib/fahrt.ts` (kopira se na server, `supabase:sync`) i dalje ga ima za stare vožnje.
+- Podaci liga za preglednik: `public/daten/` (build-data, generirano); u igru je ugrađena samo glavna igra.
+- Jedan build (`npm run build` = `build:alle`). Detalji: `A_Doku/AC_Sprint/12_Jedna_aplikacija_lige.md`.
+
+## Privatne lige i pozivnice (Sprint 13, odluke Kresimira 20. 11. 2026)
+
+- Ligu i dvoboj smije kreirati/organizirati svaki prijavljeni član; gost ulazi preko pozivnice. Bez pretplate danas i
+  jučer; pretplata = više dana i više liga (`liga_grenzen`). Liga do 100 članova, tablica nad Bundesligom.
+- Sve preko funkcija baze (`liga_*`, `einladung_*`, `meine_ligen`); igrači nemaju izravan pristup tablicama.
+- Pozivnica: kod 6 znakova, poveznica `…/?einladung=KOD`; prikaz `web/components/Ligen.tsx` (navigacija 👥 Freunde).
+- **Naziv za igrača (odluka Kresimira 20. 11. 2026): „Freundesliga“ / „Freundesligen“** (Bundesliga = glavna igra,
+  Regio-Liga = regionalna); u kodu, bazi i URL-u ostaje `ligen`/`liga_*`.
+
+## UX: račun i Fahrgast (Sprint 15, 20. 11. 2026)
+
+- Fahrgast redom: Konto/Anmelden · Abo · Fahrtenbuch · Bilanz · Name · Heimat · Daten · Hilfe; odjeljci imaju id `fg-<bereich>`.
+  Skok: `fahrgastOeffnen("abo")` / `bereichZeigen()` u `components/Konto.tsx`, adresa `?ansicht=fahrgast&bereich=abo`.
+- Odjava briše spremljene dane računa u pregledniku (`wieweit:<liga>:v3:tag:*`, `…:ergebnisse`, `…:nachberechnet:*`; tema ostaje).
+- Razvojni alati (`TestTag`, brisanje spremljenih vožnji) samo kad je `TESTMODUS` (`components/spiel/allgemein.ts`).
+- Zaglavlje: natpis „Anmelden“ samo na 600–899 i ≥ 1100 px; stranice bez karte na ≥ 900 px imaju zaglavlje pune širine.
+- Detalji: `A_Doku/AC_Sprint/13_Pozivnice_i_lige.md`.
+

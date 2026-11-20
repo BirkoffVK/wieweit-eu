@@ -1,0 +1,61 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 22.01.10
+edition: "01"
+gruppe: "22"
+untergruppe: "22.01"
+frage: Nenne eine bekannte chemische Verbindung im Alltag (z. B. Wasser, Kochsalz, Kohlendioxid).
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 22 Wissenschaft, Forschung & Entdeckungen.xlsx#22.01
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne eine bekannte chemische Verbindung im Alltag (z. B. Wasser, Kochsalz, Kohlendioxid).
+antworten:
+  - { code: 22.01.10_001, name: Wasser, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.10_002, name: Kochsalz, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.10_003, name: Kohlendioxid, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.10_004, name: Zucker, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.10_005, name: Glucose, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.10_006, name: Ethanol, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.10_007, name: Essigsäure, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.10_008, name: Zitronensäure, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.10_009, name: Ammoniak, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.10_010, name: Wasserstoffperoxid, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.10_011, name: Natron, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.10_012, name: Backpulver, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.10_013, name: Calciumcarbonat, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.10_014, name: Kalk, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.10_015, name: Gips, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.10_016, name: Rost, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.10_017, name: Eisenoxid, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.10_018, name: Siliciumdioxid, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.10_019, name: Methan, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.10_020, name: Propan, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.10_021, name: Butan, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.10_022, name: Aceton, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.10_023, name: Kohlenmonoxid, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.10_024, name: Salzsäure, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.10_025, name: Schwefelsäure, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.10_026, name: Natriumhydroxid, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.10_027, name: Harnstoff, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 22.01.10_028, name: Stärke, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.10_029, name: Cellulose, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.10_030, name: Vitamin C, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.10_031, name: Milchsäure, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.10_032, name: Ozon, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.10_033, name: Natriumhypochlorit, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.10_034, name: Koffein, aliase: [], pv_monat: 43, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.10_035, name: Theobromin, aliase: [], pv_monat: 35, status: Pregled, pv_quelle: rang, jackpot: true }

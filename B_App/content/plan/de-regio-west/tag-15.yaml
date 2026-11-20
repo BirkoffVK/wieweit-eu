@@ -1,0 +1,45 @@
+# Wie weit? Regio West – Tag 15, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Homburg – Winterberg: 326 km über Koblenz, Gummersbach
+#   Homburg – Kleve: 379 km über Köln, Lüdenscheid
+#   Winterberg – Kleve: 305 km über Bonn, Düren
+format: 2
+tag: 15
+netz: de-regio-west
+stationen:
+  - homburg
+  - winterberg
+  - kleve
+trassen:
+  homburg>winterberg:
+    ueber: [koblenz, gummersbach]
+    km: 326
+    ids: [homburg, idar_oberstein, cochem, mayen, koblenz, siegen, gummersbach, luedenscheid, winterberg]
+  winterberg>homburg:
+    ueber: [gummersbach, koblenz]
+    km: 326
+    ids: [winterberg, luedenscheid, gummersbach, siegen, koblenz, mayen, cochem, idar_oberstein, homburg]
+  homburg>kleve:
+    ueber: [koeln, luedenscheid]
+    km: 379
+    ids: [homburg, idar_oberstein, cochem, mayen, bonn, koeln, gummersbach, luedenscheid, hagen, bochum, essen, duisburg, xanten, kleve]
+  kleve>homburg:
+    ueber: [luedenscheid, koeln]
+    km: 379
+    ids: [kleve, xanten, duisburg, essen, bochum, hagen, luedenscheid, gummersbach, koeln, bonn, mayen, cochem, idar_oberstein, homburg]
+  winterberg>kleve:
+    ueber: [bonn, dueren]
+    km: 305
+    ids: [winterberg, luedenscheid, gummersbach, bonn, euskirchen, dueren, moenchengladbach, krefeld, xanten, kleve]
+  kleve>winterberg:
+    ueber: [dueren, bonn]
+    km: 305
+    ids: [kleve, xanten, krefeld, moenchengladbach, dueren, euskirchen, bonn, gummersbach, luedenscheid, winterberg]
+hinfahrt:
+  - kat_west_e90_10_05_08
+  - kat_west_e90_18_04_08
+  - kat_west_e90_08_05_03
+  - kat_west_e90_17_05_03
+  - kat_west_e90_11_02_03
+  - kat_west_e90_04_03_08

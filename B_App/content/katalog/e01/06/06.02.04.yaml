@@ -1,0 +1,70 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 06.02.04
+edition: "01"
+gruppe: "06"
+untergruppe: "06.02"
+frage: Nenne eine Maschine in einer Holzwerkstatt oder Schreinerei.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 06 Handwerk, Bau & Renovierung.xlsx#06.02
+stand: 2026-11-19
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 5
+frage_quelle: Nenne eine Maschine in einer Holzwerkstatt oder Schreinerei.
+antworten:
+  - { code: 06.02.04_024, name: Drehmaschine, aliase: [], pv_monat: 1755, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.04_001, name: Tischkreissäge, aliase: [], artikel: Kreissäge, pv_monat: 540, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.04_006, name: Dekupiersäge, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.04_012, name: Fräsmaschine, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.04_013, name: Tischfräse, aliase: [], artikel: Fräsmaschine, pv_monat: 435, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.04_004, name: Kappsäge, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.04_014, name: Oberfräse, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.04_007, name: Stichsäge, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.04_023, name: Drechselbank, aliase: [], artikel: Drehbank, pv_monat: 360, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 06.02.04_025, name: Holzdrehbank, aliase: [], artikel: Drehbank, pv_monat: 360, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.04_002, name: Formatkreissäge, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.04_008, name: Abrichthobelmaschine, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.04_003, name: Bandsäge, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.04_005, name: Gehrungssäge, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.04_009, name: Dickenhobelmaschine, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.04_020, name: Ständerbohrmaschine, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.04_039, name: Holzspalter, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 06.02.04_033, name: Brikettierpresse, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.04_011, name: Hobelmaschine, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.04_021, name: Säulenbohrmaschine, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.04_026, name: Schleifmaschine, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.04_041, name: Kettenstemmer, aliase: [], artikel: Kettenfräse, pv_monat: 120, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.04_019, name: Langlochbohrmaschine, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.04_031, name: Absauganlage, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.04_037, name: Plattensäge, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.04_017, name: Kantenanleimmaschine, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.04_027, name: Bandschleifmaschine, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.04_029, name: Breitbandschleifmaschine, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.04_034, name: Furnierpresse, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.04_028, name: Kantenschleifmaschine, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.04_010, name: Abricht-Dickenhobelmaschine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.02.04_015, name: CNC-Fräse, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.02.04_016, name: CNC-Bearbeitungszentrum, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.02.04_018, name: Dübelbohrmaschine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.02.04_022, name: Bandbohrmaschine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.02.04_030, name: Tellerschleifer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.02.04_032, name: Späneabsauganlage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.02.04_035, name: Rahmenpresse, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.02.04_036, name: Heizpresse, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.02.04_038, name: Vertikalplattensäge, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.02.04_040, name: Schärfmaschine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.02.04_042, name: Zapfenschneidmaschine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.02.04_043, name: Mehrspindelbohrmaschine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.02.04_044, name: Vakuumpresse, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }

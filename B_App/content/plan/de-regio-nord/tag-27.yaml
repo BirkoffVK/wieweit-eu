@@ -1,0 +1,45 @@
+# Wie weit? Regio Nord – Tag 27, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Jever – Soltau: 311 km über Cloppenburg, Celle
+#   Jever – Flensburg: 390 km über Verden (Aller)
+#   Soltau – Flensburg: 348 km über Bremen, Bad Oldesloe
+format: 2
+tag: 27
+netz: de-regio-nord
+stationen:
+  - jever
+  - soltau
+  - flensburg
+trassen:
+  jever>soltau:
+    ueber: [cloppenburg, celle]
+    km: 311
+    ids: [jever, wilhelmshaven, oldenburg, cloppenburg, diepholz, nienburg_weser, hannover, celle, soltau]
+  soltau>jever:
+    ueber: [celle, cloppenburg]
+    km: 311
+    ids: [soltau, celle, hannover, nienburg_weser, diepholz, cloppenburg, oldenburg, wilhelmshaven, jever]
+  jever>flensburg:
+    ueber: [verden]
+    km: 390
+    ids: [jever, wilhelmshaven, oldenburg, bremen, verden, soltau, hamburg, elmshorn, itzehoe, rendsburg, schleswig, flensburg]
+  flensburg>jever:
+    ueber: [verden]
+    km: 390
+    ids: [flensburg, schleswig, rendsburg, itzehoe, elmshorn, hamburg, soltau, verden, bremen, oldenburg, wilhelmshaven, jever]
+  soltau>flensburg:
+    ueber: [bremen, bad_oldesloe]
+    km: 348
+    ids: [soltau, verden, bremen, stade, hamburg, bad_oldesloe, neumuenster, rendsburg, schleswig, flensburg]
+  flensburg>soltau:
+    ueber: [bad_oldesloe, bremen]
+    km: 348
+    ids: [flensburg, schleswig, rendsburg, neumuenster, bad_oldesloe, hamburg, stade, bremen, verden, soltau]
+hinfahrt:
+  - kat_nord_e90_23_04_06
+  - kat_nord_e90_24_05_06
+  - kat_nord_e90_01_02_02
+  - kat_nord_e90_04_02_06
+  - kat_nord_e90_17_01_01
+  - kat_nord_e90_18_05_01

@@ -1,0 +1,45 @@
+# Wie weit? Regio Nord – Tag 25, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Lübeck – Braunschweig: 312 km über Verden (Aller), Salzgitter
+#   Lübeck – Oldenburg: 335 km über Bremerhaven, Diepholz
+#   Braunschweig – Oldenburg: 312 km über Papenburg
+format: 2
+tag: 25
+netz: de-regio-nord
+stationen:
+  - luebeck
+  - braunschweig
+  - oldenburg
+trassen:
+  luebeck>braunschweig:
+    ueber: [verden, salzgitter]
+    km: 312
+    ids: [luebeck, bad_oldesloe, hamburg, soltau, verden, nienburg_weser, hannover, peine, salzgitter, braunschweig]
+  braunschweig>luebeck:
+    ueber: [salzgitter, verden]
+    km: 312
+    ids: [braunschweig, salzgitter, peine, hannover, nienburg_weser, verden, soltau, hamburg, bad_oldesloe, luebeck]
+  luebeck>oldenburg:
+    ueber: [bremerhaven, diepholz]
+    km: 335
+    ids: [luebeck, bad_oldesloe, hamburg, stade, bremerhaven, bremen, diepholz, cloppenburg, oldenburg]
+  oldenburg>luebeck:
+    ueber: [diepholz, bremerhaven]
+    km: 335
+    ids: [oldenburg, cloppenburg, diepholz, bremen, bremerhaven, stade, hamburg, bad_oldesloe, luebeck]
+  braunschweig>oldenburg:
+    ueber: [papenburg]
+    km: 312
+    ids: [braunschweig, peine, hannover, nienburg_weser, diepholz, cloppenburg, papenburg, leer, oldenburg]
+  oldenburg>braunschweig:
+    ueber: [papenburg]
+    km: 312
+    ids: [oldenburg, leer, papenburg, cloppenburg, diepholz, nienburg_weser, hannover, peine, braunschweig]
+hinfahrt:
+  - kat_nord_e90_13_01_01
+  - kat_nord_e90_01_06_02
+  - kat_nord_e90_18_03_01
+  - kat_nord_e90_03_06_01
+  - kat_nord_e90_09_01_01
+  - kat_nord_e90_24_03_01

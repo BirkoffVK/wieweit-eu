@@ -1,0 +1,54 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 09.03.09
+edition: "90"
+test: true
+gruppe: "09"
+untergruppe: "09.03"
+frage: Nenne eine Pizzasorte auf der Speisekarte.
+grenzen: null
+bereich: essen
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (09.03.09) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 9
+antworten:
+  - { code: 09.03.09_001, name: Pizza Margherita, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.09_002, name: Pizza Salami, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.09_003, name: Pizza Prosciutto, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.09_004, name: Pizza Funghi, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.09_005, name: Pizza Hawaii, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.09_006, name: Pizza Tonno, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.09_007, name: Pizza Quattro Formaggi, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.09_008, name: Pizza Quattro Stagioni, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.09_009, name: Pizza Diavola, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.09_010, name: Pizza Vegetariana, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.09_011, name: Pizza Capricciosa, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.09_012, name: Pizza Frutti di Mare, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.09_013, name: Pizza Napoli, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.09_014, name: Pizza Prosciutto e Funghi, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.09_015, name: Pizza Spinaci, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.09_016, name: Pizza Rucola, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.09_017, name: Pizza Parma, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.09_018, name: Pizza Calzone, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.09_019, name: Pizza Mozzarella, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.09_020, name: Pizza Bufalina, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.09_021, name: Pizza Marinara, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 09.03.09_022, name: Pizza Salsiccia, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.09_023, name: Pizza Bolognese, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.09_024, name: Pizza BBQ Chicken, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.09_025, name: Pizza Gorgonzola, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.09_026, name: Pizza Siciliana, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 09.03.09_027, name: Pizza Calabrese, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.09_028, name: Pizza Ortolana, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }

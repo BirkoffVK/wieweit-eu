@@ -1,0 +1,66 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 03.02.07
+edition: "90"
+test: true
+gruppe: "03"
+untergruppe: "03.02"
+frage: Nenne einen Begriff rund um den Bahnhof und das Bahnfahren.
+grenzen: null
+bereich: alltag
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (03.02.07) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 8
+antworten:
+  - { code: 03.02.07_001, name: Bahnhof, aliase: [], pv_monat: 3210, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.07_025, name: Oberleitung, aliase: [], pv_monat: 2685, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.07_011, name: Lokomotive, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.07_012, name: Triebwagen, aliase: [], pv_monat: 1740, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.07_031, name: Stellwerk, aliase: [], pv_monat: 1605, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.07_004, name: Gleis, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.07_038, name: Rangierbahnhof, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.07_010, name: Lokführer, aliase: [], artikel: Triebfahrzeugführer, pv_monat: 1125, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.07_036, name: Bordrestaurant, aliase: [], artikel: Speisewagen, pv_monat: 1080, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.07_037, name: Speisewagen, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.07_003, name: Bahnsteig, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.07_032, name: Bahnübergang, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.07_029, name: Bahnhofsmission, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.07_002, name: Hauptbahnhof, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.07_022, name: Fahrgast, aliase: [], artikel: Passagier, pv_monat: 690, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.07_039, name: Schienenersatzverkehr, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 03.02.07_013, name: Waggon, aliase: [], artikel: Eisenbahnwagen, pv_monat: 660, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.07_026, name: Prellbock, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 03.02.07_023, name: Signal, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.07_020, name: Haltestelle, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.07_040, name: Schranke, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.07_005, name: Fahrplan, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.07_006, name: Fahrkarte, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.07_027, name: Fahrkartenautomat, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.07_016, name: Platzreservierung, aliase: [], artikel: Reservierung, pv_monat: 150, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.07_028, name: Entwerter, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.07_017, name: Verspätung, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.07_033, name: Wartehalle, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.07_021, name: Durchsage, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.07_035, name: Reisezentrum, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.07_015, name: Sitzplatz, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.07_019, name: Umsteigen, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.07_007, name: Ticket, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.02.07_008, name: Schaffner, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.02.07_009, name: Zugbegleiter, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.02.07_014, name: Abteil, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.02.07_018, name: Anschlusszug, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 03.02.07_024, name: Weiche, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.02.07_030, name: Gepäckaufbewahrung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 03.02.07_034, name: Zuganzeiger, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }

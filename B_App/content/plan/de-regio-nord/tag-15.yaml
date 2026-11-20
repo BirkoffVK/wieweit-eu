@@ -1,0 +1,45 @@
+# Wie weit? Regio Nord – Tag 15, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Sylt – Peine: 377 km über Bad Oldesloe
+#   Sylt – Oldenburg: 394 km über Eckernförde, Bad Oldesloe
+#   Peine – Oldenburg: 302 km über Lüneburg, Stade
+format: 2
+tag: 15
+netz: de-regio-nord
+stationen:
+  - sylt
+  - peine
+  - oldenburg
+trassen:
+  sylt>peine:
+    ueber: [bad_oldesloe]
+    km: 377
+    ids: [sylt, husum, schleswig, rendsburg, neumuenster, bad_oldesloe, hamburg, soltau, celle, peine]
+  peine>sylt:
+    ueber: [bad_oldesloe]
+    km: 377
+    ids: [peine, celle, soltau, hamburg, bad_oldesloe, neumuenster, rendsburg, schleswig, husum, sylt]
+  sylt>oldenburg:
+    ueber: [eckernfoerde, bad_oldesloe]
+    km: 394
+    ids: [sylt, husum, schleswig, eckernfoerde, rendsburg, neumuenster, bad_oldesloe, hamburg, stade, bremerhaven, oldenburg]
+  oldenburg>sylt:
+    ueber: [bad_oldesloe, eckernfoerde]
+    km: 394
+    ids: [oldenburg, bremerhaven, stade, hamburg, bad_oldesloe, neumuenster, rendsburg, eckernfoerde, schleswig, husum, sylt]
+  peine>oldenburg:
+    ueber: [lueneburg, stade]
+    km: 302
+    ids: [peine, gifhorn, uelzen, lueneburg, hamburg, stade, bremerhaven, oldenburg]
+  oldenburg>peine:
+    ueber: [stade, lueneburg]
+    km: 302
+    ids: [oldenburg, bremerhaven, stade, hamburg, lueneburg, uelzen, gifhorn, peine]
+hinfahrt:
+  - kat_nord_e90_16_03_01
+  - kat_nord_e90_09_02_01
+  - kat_nord_e90_01_01_02
+  - kat_nord_e90_11_04_06
+  - kat_nord_e90_13_04_06
+  - kat_nord_e90_07_01_06

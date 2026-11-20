@@ -1,0 +1,83 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 03.03.06
+edition: "90"
+test: true
+gruppe: "03"
+untergruppe: "03.03"
+frage: Nenne ein deutsches KFZ-Kennzeichen aus Niedersachsen oder Hessen.
+grenzen: null
+bereich: alltag
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-12
+    spiel: de-regio-nord
+    tag: 23
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (03.03.06) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 5
+antworten:
+  - { code: 03.03.06_001, name: H, aliase: [], pv_monat: 5130, pv_quelle: wiki, status: Pregled }
+  - { code: 03.03.06_025, name: DEL, aliase: [], artikel: Deutsche Eishockey Liga, pv_monat: 5130, pv_quelle: wiki, status: Pregled }
+  - { code: 03.03.06_034, name: F, aliase: [], pv_monat: 2445, pv_quelle: wiki, status: Pregled }
+  - { code: 03.03.06_045, name: RÜD, aliase: [], artikel: Rheingau-Taunus-Kreis, pv_monat: 1920, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 03.03.06_002, name: BS, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_003, name: OS, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_004, name: OL, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_005, name: WOB, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled, jackpot: true }
+  - { code: 03.03.06_006, name: SZ, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_007, name: GÖ, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_008, name: HI, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_009, name: CE, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_010, name: GF, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_011, name: PE, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_012, name: GS, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_013, name: HM, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_014, name: LG, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_015, name: WL, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_016, name: ROW, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_017, name: STD, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_018, name: VER, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_019, name: CUX, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_020, name: EMD, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_021, name: LER, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_022, name: AUR, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_023, name: FRI, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_024, name: WHV, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_026, name: DH, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_027, name: CLP, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_028, name: VEC, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_029, name: NI, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_030, name: NOH, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 03.03.06_031, name: EL, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_032, name: BRA, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_033, name: HB, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_035, name: WI, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_036, name: DA, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_037, name: OF, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_038, name: GI, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_039, name: MR, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_040, name: KS, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_041, name: FD, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_042, name: FB, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_043, name: HG, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_044, name: MTK, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_046, name: ERB, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_047, name: HP, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_048, name: LM, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_049, name: LDK, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_050, name: VB, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_051, name: HR, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_052, name: ESW, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.03.06_053, name: KB, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }

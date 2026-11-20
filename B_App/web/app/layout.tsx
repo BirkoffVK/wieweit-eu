@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Wie weit? – das tägliche Bahn-Quiz",
-  description: "Hin- und Rückfahrt mit je acht Fragen. Je seltener deine Antwort, desto weiter fährt dein Zug – und desto mehr Fläche eroberst du.",
+  description: "Eine Fahrt am Tag mit acht Fragen – Bundesliga und Regio-Ligen. Je seltener deine Antwort, desto weiter fährt dein Zug – und desto mehr Fläche eroberst du.",
   robots: { index: false, follow: false }, // prototip: ne indeksirati
 };
 

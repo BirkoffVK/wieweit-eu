@@ -1,0 +1,63 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 24.06.03
+edition: "90"
+test: true
+gruppe: "24"
+untergruppe: "24.06"
+frage: Nenne eine Redewendung, in der ein Körperteil vorkommt (z. B. die Daumen drücken, Kopf hoch).
+grenzen: null
+bereich: offen
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (24.06.03) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 10
+antworten:
+  - { code: 24.06.03_001, name: Die Daumen drücken, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 24.06.03_002, name: Kopf hoch, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 24.06.03_003, name: Den Kopf in den Sand stecken, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 24.06.03_004, name: Ein Auge zudrücken, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 24.06.03_005, name: Zwei linke Hände haben, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 24.06.03_006, name: Die Nase voll haben, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 24.06.03_007, name: Die Nase vorn haben, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 24.06.03_008, name: Auf die Nerven gehen, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 24.06.03_009, name: Die Ohren spitzen, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 24.06.03_010, name: Jemandem die Ohren langziehen, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 24.06.03_011, name: Jemandem auf den Zahn fühlen, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 24.06.03_012, name: Sich die Zähne ausbeißen, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 24.06.03_013, name: Ein Herz und eine Seele sein, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 24.06.03_014, name: Das Herz auf der Zunge tragen, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 24.06.03_015, name: Ein Herz aus Stein haben, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 24.06.03_016, name: Etwas auf dem Herzen haben, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 24.06.03_017, name: Bauchgefühl haben, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 24.06.03_018, name: Aus dem Bauch heraus, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 24.06.03_019, name: Den Mund voll nehmen, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 24.06.03_020, name: Auf den Mund gefallen sein, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 24.06.03_021, name: Den Mund halten, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 24.06.03_022, name: Jemandem die kalte Schulter zeigen, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 24.06.03_023, name: Jemandem unter die Arme greifen, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 24.06.03_024, name: Eine Hand wäscht die andere, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 24.06.03_025, name: Die Hände in den Schoß legen, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 24.06.03_026, name: Sich ins eigene Fleisch schneiden, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 24.06.03_027, name: Das Wasser steht mir bis zum Hals, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 24.06.03_028, name: Auf großem Fuß leben, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 24.06.03_029, name: Jemandem auf die Füße treten, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 24.06.03_030, name: Kalte Füße bekommen, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 24.06.03_031, name: Ein langes Gesicht machen, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 24.06.03_032, name: Die Stirn bieten, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
+  - { code: 24.06.03_033, name: Den Finger in die Wunde legen, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang }
+  - { code: 24.06.03_034, name: Alles im Griff haben, aliase: [], pv_monat: 43, status: Pregled, pv_quelle: rang }
+  - { code: 24.06.03_035, name: Nägel mit Köpfen machen, aliase: [], pv_monat: 35, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 24.06.03_036, name: Haare auf den Zähnen haben, aliase: [], pv_monat: 29, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 24.06.03_037, name: Sich den Kopf zerbrechen, aliase: [], pv_monat: 24, status: Pregled, pv_quelle: rang }

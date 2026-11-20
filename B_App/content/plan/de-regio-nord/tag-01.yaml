@@ -1,0 +1,45 @@
+# Wie weit? Regio Nord – Tag 1, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Rendsburg – Gifhorn: 303 km über Kiel, Peine
+#   Rendsburg – Diepholz: 378 km über Peine
+#   Gifhorn – Diepholz: 311 km über Peine, Stade
+format: 2
+tag: 1
+netz: de-regio-nord
+stationen:
+  - rendsburg
+  - gifhorn
+  - diepholz
+trassen:
+  rendsburg>gifhorn:
+    ueber: [kiel, peine]
+    km: 303
+    ids: [rendsburg, kiel, neumuenster, elmshorn, hamburg, soltau, celle, peine, gifhorn]
+  gifhorn>rendsburg:
+    ueber: [peine, kiel]
+    km: 303
+    ids: [gifhorn, peine, celle, soltau, hamburg, elmshorn, neumuenster, kiel, rendsburg]
+  rendsburg>diepholz:
+    ueber: [peine]
+    km: 378
+    ids: [rendsburg, itzehoe, elmshorn, hamburg, soltau, celle, peine, hannover, nienburg_weser, diepholz]
+  diepholz>rendsburg:
+    ueber: [peine]
+    km: 378
+    ids: [diepholz, nienburg_weser, hannover, peine, celle, soltau, hamburg, elmshorn, itzehoe, rendsburg]
+  gifhorn>diepholz:
+    ueber: [peine, stade]
+    km: 311
+    ids: [gifhorn, peine, celle, soltau, stade, bremen, diepholz]
+  diepholz>gifhorn:
+    ueber: [stade, peine]
+    km: 311
+    ids: [diepholz, bremen, stade, soltau, celle, peine, gifhorn]
+hinfahrt:
+  - kat_nord_e90_15_01_06
+  - kat_nord_e90_08_01_01
+  - kat_nord_e90_21_01_06
+  - kat_nord_e90_12_06_01
+  - kat_nord_e90_23_01_01
+  - kat_nord_e90_14_06_06

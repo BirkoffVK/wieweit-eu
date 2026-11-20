@@ -1,0 +1,45 @@
+# Wie weit? Regio Nord – Tag 3, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Osnabrück – Kiel: 340 km über Nienburg/Weser
+#   Osnabrück – Uelzen: 306 km über Verden (Aller), Gifhorn
+#   Kiel – Uelzen: 300 km über Eckernförde, Celle
+format: 2
+tag: 3
+netz: de-regio-nord
+stationen:
+  - osnabrueck
+  - kiel
+  - uelzen
+trassen:
+  osnabrueck>kiel:
+    ueber: [nienburg_weser]
+    km: 340
+    ids: [osnabrueck, diepholz, nienburg_weser, verden, soltau, hamburg, elmshorn, neumuenster, kiel]
+  kiel>osnabrueck:
+    ueber: [nienburg_weser]
+    km: 340
+    ids: [kiel, neumuenster, elmshorn, hamburg, soltau, verden, nienburg_weser, diepholz, osnabrueck]
+  osnabrueck>uelzen:
+    ueber: [verden, gifhorn]
+    km: 306
+    ids: [osnabrueck, diepholz, nienburg_weser, verden, soltau, celle, gifhorn, uelzen]
+  uelzen>osnabrueck:
+    ueber: [gifhorn, verden]
+    km: 306
+    ids: [uelzen, gifhorn, celle, soltau, verden, nienburg_weser, diepholz, osnabrueck]
+  kiel>uelzen:
+    ueber: [eckernfoerde, celle]
+    km: 300
+    ids: [kiel, eckernfoerde, rendsburg, itzehoe, elmshorn, hamburg, soltau, celle, uelzen]
+  uelzen>kiel:
+    ueber: [celle, eckernfoerde]
+    km: 300
+    ids: [uelzen, celle, soltau, hamburg, elmshorn, itzehoe, rendsburg, eckernfoerde, kiel]
+hinfahrt:
+  - kat_nord_e90_04_02_01
+  - kat_nord_e90_11_06_06
+  - kat_nord_e90_05_01_06
+  - kat_nord_e90_07_02_01
+  - kat_nord_e90_19_02_06
+  - kat_nord_e90_15_03_01

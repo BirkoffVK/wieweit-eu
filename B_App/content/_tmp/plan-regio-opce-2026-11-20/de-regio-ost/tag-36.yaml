@@ -1,0 +1,47 @@
+# Wie weit? Regio Ost – Tag 36, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Wernigerode – Potsdam: 337 km über Jena
+#   Wernigerode – Wismar: 372 km über Neustrelitz
+#   Potsdam – Wismar: 329 km über Schwedt/Oder
+format: 2
+tag: 36
+netz: de-regio-ost
+test_opce: true
+stationen:
+  - wernigerode
+  - potsdam
+  - wismar
+trassen:
+  wernigerode>potsdam:
+    ueber: [jena]
+    km: 337
+    ids: [wernigerode, nordhausen, erfurt, weimar, jena, naumburg, leipzig, wittenberg, potsdam]
+  potsdam>wernigerode:
+    ueber: [jena]
+    km: 337
+    ids: [potsdam, wittenberg, leipzig, naumburg, jena, weimar, erfurt, nordhausen, wernigerode]
+  wernigerode>wismar:
+    ueber: [neustrelitz]
+    km: 372
+    ids: [wernigerode, halberstadt, magdeburg, stendal, neuruppin, neustrelitz, waren, guestrow, wismar]
+  wismar>wernigerode:
+    ueber: [neustrelitz]
+    km: 372
+    ids: [wismar, guestrow, waren, neustrelitz, neuruppin, stendal, magdeburg, halberstadt, wernigerode]
+  potsdam>wismar:
+    ueber: [schwedt_oder]
+    km: 329
+    ids: [potsdam, berlin, eberswalde, schwedt_oder, prenzlau, neustrelitz, waren, guestrow, wismar]
+  wismar>potsdam:
+    ueber: [schwedt_oder]
+    km: 329
+    ids: [wismar, guestrow, waren, neustrelitz, prenzlau, schwedt_oder, eberswalde, berlin, potsdam]
+hinfahrt:
+  - verkehrszeichen
+  - automarken
+  - offen_urlaub_machen
+  - wale_delfine
+  - laender_asien
+  - superhelden

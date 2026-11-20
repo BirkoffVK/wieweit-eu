@@ -1,0 +1,47 @@
+# Wie weit? Regio Bayern – Tag 24, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Ansbach – Berchtesgaden: 380 km über Eichstätt, Amberg
+#   Ansbach – Straubing: 304 km über Bamberg, Kulmbach
+#   Berchtesgaden – Straubing: 300 km über Ingolstadt
+format: 2
+tag: 24
+netz: de-regio-bayern
+test_opce: true
+stationen:
+  - ansbach
+  - berchtesgaden
+  - straubing
+trassen:
+  ansbach>berchtesgaden:
+    ueber: [eichstaett, amberg]
+    km: 380
+    ids: [ansbach, gunzenhausen, eichstaett, neumarkt, amberg, regensburg, landshut, altoetting, traunstein, bad_reichenhall, berchtesgaden]
+  berchtesgaden>ansbach:
+    ueber: [amberg, eichstaett]
+    km: 380
+    ids: [berchtesgaden, bad_reichenhall, traunstein, altoetting, landshut, regensburg, amberg, neumarkt, eichstaett, gunzenhausen, ansbach]
+  ansbach>straubing:
+    ueber: [bamberg, kulmbach]
+    km: 304
+    ids: [ansbach, nuernberg, erlangen, bamberg, kulmbach, bayreuth, amberg, regensburg, straubing]
+  straubing>ansbach:
+    ueber: [kulmbach, bamberg]
+    km: 304
+    ids: [straubing, regensburg, amberg, bayreuth, kulmbach, bamberg, erlangen, nuernberg, ansbach]
+  berchtesgaden>straubing:
+    ueber: [ingolstadt]
+    km: 300
+    ids: [berchtesgaden, bad_reichenhall, traunstein, prien, rosenheim, muenchen, freising, ingolstadt, regensburg, straubing]
+  straubing>berchtesgaden:
+    ueber: [ingolstadt]
+    km: 300
+    ids: [straubing, regensburg, ingolstadt, freising, muenchen, rosenheim, prien, traunstein, bad_reichenhall, berchtesgaden]
+hinfahrt:
+  - offen_suess
+  - laeden_alt
+  - laender_deutschsprachig
+  - hollywood_stars
+  - stadien
+  - baeume

@@ -154,6 +154,26 @@ Odvojeni flagovi:
 
 Povratak isključuje novu površinu, ali ne briše već spremljene službene podatke. Migracije baze moraju biti unaprijed kompatibilne barem kroz razdoblje postupnog uključivanja. Za destruktivnu migraciju potreban je zaseban odobren plan i potvrđen backup.
 
+## Posao prije objave (prikupljeno u Sprintovima 02–04)
+
+Odluka Kresimira 18. 11. 2026: sve do sada je testiranje i priprema; ove stavke idu u jedan zajednički posao prije objave.
+
+- [ ] **Objava admina** na `admin.wieweit.com`: Cloudflare Worker `wieweit-admin` (statične datoteke iz `B_App/admin`), custom domena, **Cloudflare Access** (samo Kresimirova e-pošta, jednokratni kod) – upute u `B_App/admin/README.md`. Do tada admin radi lokalno (`python -m http.server 8090`).
+- [ ] **Cloudflare Turnstile** (captcha) za anonimnu prijavu.
+- [ ] **Supabase Pro** (umjesto Free).
+- [ ] **Isključiti Testmodus**: `TESTMODUS` u `Spiel.tsx` i secret `WIEWEIT_TESTMODUS` na serveru.
+- [ ] **Podići email rate limit** u Supabase Auth (sada 30/h).
+- [ ] **Čišćenje starih anonimnih profila** (i zauzetih Spitznamea na njima).
+- [ ] **Web zapisi** (A/CNAME) za `wieweit.com` i `www`.
+- [ ] **Testni podaci:** dev projekt (s testnim igračima `@testdaten.wieweit.invalid`) se kod pravog puštanja briše; produkcija kreće bez njih (ako se dev projekt ipak zadrži: `npm run testdaten -- --loeschen`).
+- [ ] **Objava Workera „wieweit“** (igra + Reisen, Sprint 04f): `npm run build` u `web/`, `npm run deploy` u `worker/`, domene `wieweit.com` i `www` na Worker – upute u `B_App/worker/README.md`.
+- [ ] **Indeksiranje uključiti tek kod javne objave:** `INDEXIEREN` = `"1"` u `worker/wrangler.jsonc` i `robots` u `web/app/layout.tsx`.
+- [ ] **Regio-spremno (Sprint 10a):** migracija `20261120090000_sprint10a_regio.sql` pokrenuta (tablica `spiele`, `p_spiel`) – prije lansiranja, dok je baza mala.
+- [ ] **Regio igre (Sprint 10b):** migracija `20261120150000_sprint10b_regio_spiele.sql`; prava Regio pitanja umjesto testnih dana (`plan:regio -- --ueberschreiben`); stvarni `start` u `content/spiele.yaml`; `aktiv = true` za objavljene regije; objava s `npm run build:alle`.
+- [ ] **Meine Fahrtenbuch (Sprint 06):** funkcija `fahrt` mora odbiti vožnje starije od jučer bez pretplate (do tada okvir „Deine Fahrt“ to skriva samo u pregledniku).
+- [ ] Po želji: Cloudflare račun premjestiti na dabrory.games; DMARC `p=quarantine`; Zoho ime pošiljatelja „Wie weit?“ i 2FA.
+- Rok izvan objave: **Scaleway API ključ istječe 18. 11. 2027** (nova lozinka u Supabase SMTP i novi `SCW_SECRET_KEY`).
+
 ## Go/no-go kontrolna lista
 
 Lansiranje je dopušteno samo ako:

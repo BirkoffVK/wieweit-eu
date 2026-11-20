@@ -1,0 +1,60 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 10.03.10
+edition: "90"
+test: true
+gruppe: "10"
+untergruppe: "10.03"
+frage: Nenne einen Begriff rund um TÜV und Hauptuntersuchung.
+grenzen: null
+bereich: alltag
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (10.03.10) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 8
+antworten:
+  - { code: 10.03.10_001, name: Hauptuntersuchung, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 10.03.10_002, name: HU, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 10.03.10_003, name: Abgasuntersuchung, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 10.03.10_004, name: AU, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 10.03.10_005, name: TÜV-Plakette, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 10.03.10_006, name: Prüfplakette, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 10.03.10_007, name: Prüfbericht, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 10.03.10_008, name: Mängelbericht, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 10.03.10_009, name: Erheblicher Mangel, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 10.03.10_010, name: Geringer Mangel, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 10.03.10_011, name: Gefährlicher Mangel, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 10.03.10_012, name: Verkehrsunsicher, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 10.03.10_013, name: Nachprüfung, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 10.03.10_014, name: Prüffrist, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 10.03.10_015, name: Überziehung, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 10.03.10_016, name: Fahrzeugschein, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 10.03.10_017, name: Zulassungsbescheinigung Teil I, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 10.03.10_018, name: Fahrzeugidentifikationsnummer, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 10.03.10_019, name: Bremsenprüfung, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 10.03.10_020, name: Lichttest, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 10.03.10_021, name: Abgastest, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 10.03.10_022, name: Reifenprofil, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 10.03.10_023, name: Sicherheitsprüfung, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 10.03.10_024, name: Prüfingenieur, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 10.03.10_025, name: DEKRA, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 10.03.10_026, name: GTÜ, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 10.03.10_027, name: KÜS, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 10.03.10_028, name: TÜV SÜD, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 10.03.10_029, name: TÜV NORD, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 10.03.10_030, name: TÜV Rheinland, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 10.03.10_031, name: Oldtimer-Gutachten, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 10.03.10_032, name: H-Kennzeichen, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 10.03.10_033, name: Einzelabnahme, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang }
+  - { code: 10.03.10_034, name: Änderungsabnahme, aliase: [], pv_monat: 43, status: Pregled, pv_quelle: rang }

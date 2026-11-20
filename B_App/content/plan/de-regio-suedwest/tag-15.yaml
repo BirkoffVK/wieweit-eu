@@ -1,0 +1,45 @@
+# Wie weit? Regio Südwest – Tag 15, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Bad Hersfeld – Göppingen: 377 km über Heilbronn, Crailsheim
+#   Bad Hersfeld – Freiburg im Breisgau: 386 km
+#   Göppingen – Freiburg im Breisgau: 308 km über Crailsheim, Offenburg
+format: 2
+tag: 15
+netz: de-regio-suedwest
+stationen:
+  - bad_hersfeld
+  - goeppingen
+  - freiburg
+trassen:
+  bad_hersfeld>goeppingen:
+    ueber: [heilbronn, crailsheim]
+    km: 377
+    ids: [bad_hersfeld, fulda, hanau, frankfurt, darmstadt, michelstadt, heilbronn, schwaebisch_hall, crailsheim, aalen, schwaebisch_gmuend, goeppingen]
+  goeppingen>bad_hersfeld:
+    ueber: [crailsheim, heilbronn]
+    km: 377
+    ids: [goeppingen, schwaebisch_gmuend, aalen, crailsheim, schwaebisch_hall, heilbronn, michelstadt, darmstadt, frankfurt, hanau, fulda, bad_hersfeld]
+  bad_hersfeld>freiburg:
+    ueber: []
+    km: 386
+    ids: [bad_hersfeld, fulda, hanau, frankfurt, darmstadt, mannheim, heidelberg, bruchsal, karlsruhe, baden_baden, offenburg, freiburg]
+  freiburg>bad_hersfeld:
+    ueber: []
+    km: 386
+    ids: [freiburg, offenburg, baden_baden, karlsruhe, bruchsal, heidelberg, mannheim, darmstadt, frankfurt, hanau, fulda, bad_hersfeld]
+  goeppingen>freiburg:
+    ueber: [crailsheim, offenburg]
+    km: 308
+    ids: [goeppingen, schwaebisch_gmuend, aalen, crailsheim, schwaebisch_hall, heilbronn, pforzheim, baden_baden, offenburg, freiburg]
+  freiburg>goeppingen:
+    ueber: [offenburg, crailsheim]
+    km: 308
+    ids: [freiburg, offenburg, baden_baden, pforzheim, heilbronn, schwaebisch_hall, crailsheim, aalen, schwaebisch_gmuend, goeppingen]
+hinfahrt:
+  - kat_suedwest_e90_21_04_04
+  - kat_suedwest_e90_05_06_04
+  - kat_suedwest_e90_06_06_09
+  - kat_suedwest_e90_24_03_09
+  - kat_suedwest_e90_22_01_09
+  - kat_suedwest_e90_09_04_09

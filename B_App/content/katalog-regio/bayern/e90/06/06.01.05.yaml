@@ -1,0 +1,76 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 06.01.05
+edition: "90"
+test: true
+gruppe: "06"
+untergruppe: "06.01"
+frage: Nenne eine Art von Säge (Hand- oder Elektrosäge).
+grenzen: null
+bereich: alltag
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (06.01.05) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 8
+antworten:
+  - { code: 06.01.05_024, name: Kettensäge, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.05_025, name: Motorsäge, aliase: [], artikel: Kettensäge, pv_monat: 1800, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.05_005, name: Laubsäge, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.05_007, name: Japansäge, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.05_011, name: Kreissäge, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.05_012, name: Handkreissäge, aliase: [], artikel: Kreissäge, pv_monat: 540, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.05_013, name: Tischkreissäge, aliase: [], artikel: Kreissäge, pv_monat: 540, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.05_022, name: Tauchsäge, aliase: [], artikel: Kreissäge, pv_monat: 540, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.05_001, name: Handsäge, aliase: [], artikel: Säge, pv_monat: 510, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.05_033, name: Zugsäge, aliase: [], artikel: Säge, pv_monat: 510, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.05_018, name: Dekupiersäge, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.05_014, name: Kappsäge, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.05_016, name: Kapp- und Gehrungssäge, aliase: [], artikel: Kappsäge, pv_monat: 420, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.05_019, name: Säbelsäge, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.05_020, name: Reciprosäge, aliase: [], artikel: Säbelsäge, pv_monat: 420, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.05_036, name: Gattersäge, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.05_010, name: Stichsäge, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.05_003, name: Bügelsäge, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.05_006, name: Feinsäge, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.05_029, name: Bogensäge, aliase: [], artikel: Bügelsäge, pv_monat: 300, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.05_017, name: Bandsäge, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.05_009, name: Gehrungssäge, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.05_004, name: Metallsäge, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.05_023, name: Wippsäge, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.05_038, name: Lochsäge, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.05_046, name: Knochensäge, aliase: [], artikel: Chirurgische Säge, pv_monat: 75, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 06.01.05_047, name: Furniersäge, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.05_027, name: Astsäge, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.05_028, name: Baumsäge, aliase: [], artikel: Astsäge, pv_monat: 30, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.05_031, name: Stangensäge, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.05_032, name: Hochentaster, aliase: [], artikel: Stangensäge, pv_monat: 30, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.05_040, name: Steinsäge, aliase: [], artikel: Steinkreissäge, pv_monat: 30, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.05_043, name: Mauersäge, aliase: [], artikel: Mauersägetechnik, pv_monat: 0, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.05_002, name: Fuchsschwanz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.01.05_008, name: Rückensäge, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.05_015, name: Paneelsäge, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.05_021, name: Fuchsschwanzsäge, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.05_026, name: Akku-Kettensäge, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.05_030, name: Klappsäge, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.05_034, name: Rahmensäge, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.05_035, name: Zweimannsäge, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled, jackpot: true }
+  - { code: 06.01.05_037, name: Schweifsäge, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.05_039, name: Diamantsäge, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.05_041, name: Fliesensäge, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.05_042, name: Fugensäge, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.05_044, name: Betonsäge, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.05_045, name: Trennsäge, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.05_048, name: Dübelsäge, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.05_049, name: Schlüssellochsäge, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.05_050, name: Tafelsäge, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }

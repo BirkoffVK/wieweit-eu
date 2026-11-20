@@ -1,0 +1,44 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 18.02.10
+edition: "01"
+gruppe: "18"
+untergruppe: "18.02"
+frage: Nenne einen Berliner oder Hamburger Fußballverein.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 18 Fußball – Vereine, Stadien & Legenden.xlsx#18.02
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 7
+frage_quelle: Nenne einen Berliner oder Hamburger Fußballverein.
+antworten:
+  - { code: 18.02.10_001, name: Hertha BSC, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 18.02.10_002, name: 1. FC Union Berlin, aliase: [ Union Berlin ], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 18.02.10_003, name: BFC Dynamo, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 18.02.10_004, name: Berliner AK 07, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 18.02.10_005, name: FC Viktoria 1889 Berlin, aliase: [ Viktoria 1889 Berlin ], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 18.02.10_006, name: Tennis Borussia Berlin, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 18.02.10_007, name: Hertha 03 Zehlendorf, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 18.02.10_008, name: VSG Altglienicke, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 18.02.10_009, name: Berliner SC, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 18.02.10_010, name: SC Tasmania 1900 Berlin, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 18.02.10_011, name: Hamburger SV, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 18.02.10_012, name: FC St. Pauli, aliase: [ St. Pauli ], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 18.02.10_013, name: Altona 93, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 18.02.10_014, name: HSV Barmbek-Uhlenhorst, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 18.02.10_015, name: SC Victoria Hamburg, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 18.02.10_016, name: ETSV Hamburg, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 18.02.10_017, name: FC Teutonia 05 Ottensen, aliase: [ Teutonia 05 Ottensen ], pv_monat: 1254, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 18.02.10_018, name: Eimsbütteler TV, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }

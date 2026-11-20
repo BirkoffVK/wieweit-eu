@@ -1,0 +1,55 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 02.05.02
+edition: "01"
+gruppe: "02"
+untergruppe: "02.05"
+frage: Nenne ein bekanntes Gebirge in Europa.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 02 DACH-Nachbarn & Europa.xlsx#02.05
+stand: 2026-11-19
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 8
+frage_quelle: Nenne ein bekanntes Gebirge in Europa.
+antworten:
+  - { code: 02.05.02_001, name: Alpen, aliase: [], pv_monat: 14400, pv_quelle: wiki, status: Pregled }
+  - { code: 02.05.02_012, name: Schwarzwald, aliase: [], pv_monat: 14250, pv_quelle: wiki, status: Pregled }
+  - { code: 02.05.02_028, name: Eifel, aliase: [], pv_monat: 13320, pv_quelle: wiki, status: Pregled }
+  - { code: 02.05.02_013, name: Erzgebirge, aliase: [], pv_monat: 11250, pv_quelle: wiki, status: Pregled }
+  - { code: 02.05.02_003, name: Karpaten, aliase: [], pv_monat: 11160, pv_quelle: wiki, status: Pregled }
+  - { code: 02.05.02_009, name: Kaukasus, aliase: [], pv_monat: 10740, pv_quelle: wiki, status: Pregled }
+  - { code: 02.05.02_011, name: Vogesen, aliase: [], pv_monat: 10110, pv_quelle: wiki, status: Pregled }
+  - { code: 02.05.02_019, name: Olymp, aliase: [], pv_monat: 9510, pv_quelle: wiki, status: Pregled }
+  - { code: 02.05.02_004, name: Apennin, aliase: [], pv_monat: 9015, pv_quelle: wiki, status: Pregled }
+  - { code: 02.05.02_029, name: Ardennen, aliase: [], pv_monat: 8025, pv_quelle: wiki, status: Pregled }
+  - { code: 02.05.02_025, name: Riesengebirge, aliase: [], pv_monat: 7785, pv_quelle: wiki, status: Pregled }
+  - { code: 02.05.02_002, name: Pyrenäen, aliase: [], pv_monat: 7365, pv_quelle: wiki, status: Pregled }
+  - { code: 02.05.02_006, name: Ural, aliase: [], pv_monat: 5760, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 02.05.02_016, name: Hohe Tatra, aliase: [], pv_monat: 5385, pv_quelle: wiki, status: Pregled }
+  - { code: 02.05.02_014, name: Sudeten, aliase: [], pv_monat: 3570, pv_quelle: wiki, status: Pregled }
+  - { code: 02.05.02_022, name: Massif Central, aliase: [], artikel: Zentralmassiv, pv_monat: 3405, pv_quelle: wiki, status: Pregled }
+  - { code: 02.05.02_023, name: Schottische Highlands, aliase: [], artikel: Highlands, pv_monat: 3270, pv_quelle: wiki, status: Pregled }
+  - { code: 02.05.02_026, name: Böhmerwald, aliase: [], pv_monat: 3240, pv_quelle: wiki, status: Pregled }
+  - { code: 02.05.02_027, name: Thüringer Wald, aliase: [], pv_monat: 3240, pv_quelle: wiki, status: Pregled }
+  - { code: 02.05.02_008, name: Dinarisches Gebirge, aliase: [], pv_monat: 2580, pv_quelle: wiki, status: Pregled }
+  - { code: 02.05.02_005, name: Skandinavisches Gebirge, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Pregled }
+  - { code: 02.05.02_021, name: Kantabrisches Gebirge, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Pregled }
+  - { code: 02.05.02_018, name: Pindos, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Pregled }
+  - { code: 02.05.02_007, name: Balkan, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 02.05.02_010, name: Jura, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled, jackpot: true }
+  - { code: 02.05.02_015, name: Tatra, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 02.05.02_017, name: Rhodope-Gebirge, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 02.05.02_020, name: Sierra Nevada, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 02.05.02_024, name: Harz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }

@@ -1,0 +1,51 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 09.02.03
+edition: "90"
+test: true
+gruppe: "09"
+untergruppe: "09.02"
+frage: Nenne eine bekannte deutsche Bratwurst- oder Brühwurstspezialität.
+grenzen: null
+bereich: essen
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (09.02.03) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 9
+antworten:
+  - { code: 09.02.03_001, name: Thüringer Rostbratwurst, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 09.02.03_002, name: Nürnberger Rostbratwurst, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 09.02.03_003, name: Currywurst, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 09.02.03_004, name: Weißwurst, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 09.02.03_005, name: Bockwurst, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 09.02.03_006, name: Wiener Würstchen, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 09.02.03_007, name: Frankfurter Würstchen, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 09.02.03_008, name: Rostbratwurst, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 09.02.03_009, name: Rote Wurst, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 09.02.03_010, name: Knackwurst, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 09.02.03_011, name: Krakauer, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 09.02.03_012, name: Regensburger, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 09.02.03_013, name: Debrecziner, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 09.02.03_014, name: Gelbwurst, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 09.02.03_015, name: Fleischwurst, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 09.02.03_016, name: Brühwurst, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 09.02.03_017, name: Bratwurst, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 09.02.03_018, name: Bierwurst, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 09.02.03_019, name: Schlesische Bratwurst, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 09.02.03_020, name: Coburger Bratwurst, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 09.02.03_021, name: Pfälzer Bratwurst, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 09.02.03_022, name: Münchner Weißwurst, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 09.02.03_023, name: Berner Würstel, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 09.02.03_024, name: Käsekrainer, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 09.02.03_025, name: Rindswurst, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }

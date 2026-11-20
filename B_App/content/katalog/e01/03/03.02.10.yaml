@@ -1,0 +1,64 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 03.02.10
+edition: "01"
+gruppe: "03"
+untergruppe: "03.02"
+frage: Nenne ein europäisches Eisenbahnunternehmen (z. B. ÖBB, SBB).
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 03 Verkehr, Bahn & Autobahn.xlsx#03.02
+stand: 2026-11-19
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 6
+frage_quelle: Nenne ein europäisches Eisenbahnunternehmen (z. B. ÖBB, SBB).
+antworten:
+  - { code: 03.02.10_001, name: Deutsche Bahn, aliase: [], pv_monat: 13920, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.10_003, name: SBB, aliase: [], artikel: Schweizerische Bundesbahnen, pv_monat: 4815, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.10_031, name: FlixTrain, aliase: [], artikel: Flixtrain, pv_monat: 3855, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.10_002, name: ÖBB, aliase: [], artikel: Österreichische Bundesbahnen, pv_monat: 3810, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.10_034, name: Rhätische Bahn, aliase: [], pv_monat: 3330, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.10_004, name: SNCF, aliase: [], pv_monat: 1740, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.10_011, name: České dráhy, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.10_006, name: Renfe, aliase: [], pv_monat: 1275, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.10_005, name: Trenitalia, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.10_038, name: Leo Express, aliase: [], pv_monat: 1035, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.10_036, name: Arriva, aliase: [], pv_monat: 945, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.10_017, name: MÁV, aliase: [], artikel: Magyar Államvasutak, pv_monat: 840, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.10_037, name: RegioJet, aliase: [], artikel: Regiojet, pv_monat: 780, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 03.02.10_009, name: NMBS/SNCB, aliase: [], artikel: Nationale Gesellschaft der Belgischen Eisenbahnen, pv_monat: 720, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.10_012, name: PKP Intercity, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.10_021, name: Slovenske železnice, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.10_023, name: CFR Călători, aliase: [], artikel: Căile Ferate Române, pv_monat: 480, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.10_028, name: Great Western Railway, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.10_020, name: HŽ Putnički prijevoz, aliase: [], artikel: Hrvatske željeznice, pv_monat: 330, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.10_018, name: ŽSSK, aliase: [], artikel: Železničná spoločnosť Slovensko, pv_monat: 240, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.10_019, name: ZSSK, aliase: [], artikel: Železničná spoločnosť Slovensko, pv_monat: 240, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.10_027, name: Irish Rail, aliase: [], artikel: Iarnród Éireann, pv_monat: 240, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.10_029, name: Avanti West Coast, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.10_007, name: Eurostar, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.02.10_008, name: NS, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.02.10_010, name: CFL, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.02.10_013, name: DSB, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.02.10_014, name: SJ, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.02.10_015, name: Vy, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.02.10_016, name: VR, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.02.10_022, name: Srbija Voz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 03.02.10_024, name: BDZ, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.02.10_025, name: OSE, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.02.10_026, name: TCDD, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.02.10_030, name: LNER, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.02.10_032, name: Westbahn, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled, jackpot: true }
+  - { code: 03.02.10_033, name: BLS, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.02.10_035, name: Transdev, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }

@@ -1,0 +1,45 @@
+# Wie weit? Regio Ost – Tag 33, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Stendal – Stralsund: 302 km über Neustrelitz, Güstrow
+#   Stendal – Leipzig: 310 km über Jena, Gera
+#   Stralsund – Leipzig: 391 km über Prenzlau
+format: 2
+tag: 33
+netz: de-regio-ost
+stationen:
+  - stendal
+  - stralsund
+  - leipzig
+trassen:
+  stendal>stralsund:
+    ueber: [neustrelitz, guestrow]
+    km: 302
+    ids: [stendal, neuruppin, neustrelitz, waren, guestrow, rostock, stralsund]
+  stralsund>stendal:
+    ueber: [guestrow, neustrelitz]
+    km: 302
+    ids: [stralsund, rostock, guestrow, waren, neustrelitz, neuruppin, stendal]
+  stendal>leipzig:
+    ueber: [jena, gera]
+    km: 310
+    ids: [stendal, magdeburg, dessau_rosslau, halle, naumburg, jena, gera, leipzig]
+  leipzig>stendal:
+    ueber: [gera, jena]
+    km: 310
+    ids: [leipzig, gera, jena, naumburg, halle, dessau_rosslau, magdeburg, stendal]
+  stralsund>leipzig:
+    ueber: [prenzlau]
+    km: 391
+    ids: [stralsund, greifswald, neubrandenburg, prenzlau, eberswalde, berlin, potsdam, wittenberg, leipzig]
+  leipzig>stralsund:
+    ueber: [prenzlau]
+    km: 391
+    ids: [leipzig, wittenberg, potsdam, berlin, eberswalde, prenzlau, neubrandenburg, greifswald, stralsund]
+hinfahrt:
+  - kat_ost_e90_18_02_02
+  - kat_ost_e90_06_03_02
+  - kat_ost_e90_01_04_02
+  - kat_ost_e90_22_05_02
+  - kat_ost_e90_20_02_07
+  - kat_ost_e90_15_01_02

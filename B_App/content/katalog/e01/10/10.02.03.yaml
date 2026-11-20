@@ -1,0 +1,64 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 10.02.03
+edition: "01"
+gruppe: "10"
+untergruppe: "10.02"
+frage: Nenne ein bekanntes Automodell von Volkswagen (VW).
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 10 Auto, Technik & Elektronik.xlsx#10.02
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Nenne ein bekanntes Automodell von Volkswagen (VW).
+antworten:
+  - { code: 10.02.03_001, name: Golf, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.03_002, name: Polo, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.03_003, name: Passat, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.03_004, name: Tiguan, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.03_005, name: T-Roc, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.03_006, name: Touareg, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.03_007, name: Touran, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.03_008, name: Caddy, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.03_009, name: Transporter, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.03_010, name: Multivan, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.03_011, name: California, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.03_012, name: ID.3, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.03_013, name: ID.4, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.03_014, name: ID.5, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.03_015, name: ID.7, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.03_016, name: ID. Buzz, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.03_017, name: Up!, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.03_018, name: Lupo, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.03_019, name: Fox, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.03_020, name: Scirocco, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.03_021, name: Beetle, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.03_022, name: New Beetle, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.03_023, name: Käfer, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 10.02.03_024, name: Jetta, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.03_025, name: Bora, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.03_026, name: Vento, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.03_027, name: Arteon, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.03_028, name: Sharan, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.03_029, name: Phaeton, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.03_030, name: Eos, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.03_031, name: Corrado, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.03_032, name: T-Cross, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.03_033, name: Taigo, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.03_034, name: Amarok, aliase: [], pv_monat: 43, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.03_035, name: Crafter, aliase: [], pv_monat: 35, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.03_036, name: Caravelle, aliase: [], pv_monat: 29, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.03_037, name: Santana, aliase: [], pv_monat: 24, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 10.02.03_038, name: Tayron, aliase: [], pv_monat: 19, status: Pregled, pv_quelle: rang }

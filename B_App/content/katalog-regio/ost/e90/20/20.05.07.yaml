@@ -1,0 +1,64 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 20.05.07
+edition: "90"
+test: true
+gruppe: "20"
+untergruppe: "20.05"
+frage: Nenne einen Begriff rund um Bienen und Imkerei (z. B. Bienenstock, Wabe, Nektar).
+grenzen: null
+bereich: natur
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (20.05.07) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 9
+antworten:
+  - { code: 20.05.07_001, name: Biene, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.07_002, name: Honigbiene, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.07_003, name: Bienenstock, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.07_004, name: Bienenvolk, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.07_005, name: Bienenkorb, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.07_006, name: Bienenwabe, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.07_007, name: Wabe, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.07_008, name: Honig, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.07_009, name: Nektar, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.07_010, name: Pollen, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.07_011, name: Blütenstaub, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.07_012, name: Propolis, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.07_013, name: Gelée royale, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.07_014, name: Bienenwachs, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.07_015, name: Wachs, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.07_016, name: Königin, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.07_017, name: Arbeiterin, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.07_018, name: Drohne, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.07_019, name: Imker, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.07_020, name: Imkerei, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.07_021, name: Bienenkönigin, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.07_022, name: Schwarm, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.07_023, name: Bienenstich, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.07_024, name: Rauchgerät, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 20.05.07_025, name: Smoker, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.07_026, name: Schleuder, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.07_027, name: Honigschleuder, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.07_028, name: Beute, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.07_029, name: Rähmchen, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.07_030, name: Brut, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.07_031, name: Brutraum, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.07_032, name: Honigraum, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.07_033, name: Königinnenzelle, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.07_034, name: Bienentanz, aliase: [], pv_monat: 43, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 20.05.07_035, name: Bestäubung, aliase: [], pv_monat: 35, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.07_036, name: Bienenschleier, aliase: [], pv_monat: 29, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.07_037, name: Stockmeißel, aliase: [], pv_monat: 24, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.07_038, name: Entdeckelungsgabel, aliase: [], pv_monat: 19, status: Pregled, pv_quelle: rang }

@@ -1,0 +1,83 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 03.06.10
+edition: "01"
+gruppe: "03"
+untergruppe: "03.06"
+frage: Nenne ein Teil eines Schiffes oder Hafens.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 03 Verkehr, Bahn & Autobahn.xlsx#03.06
+stand: 2026-11-19
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 8
+frage_quelle: Nenne ein Teil eines Schiffes oder Hafens.
+antworten:
+  - { code: 03.06.10_005, name: Kiel, aliase: [], pv_monat: 17205, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_003, name: Backbord, aliase: [], artikel: Backbord und Steuerbord, pv_monat: 4080, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_004, name: Steuerbord, aliase: [], artikel: Backbord und Steuerbord, pv_monat: 4080, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_010, name: Brücke, aliase: [], pv_monat: 2625, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_023, name: Takelage, aliase: [], pv_monat: 1935, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_017, name: Propeller, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_018, name: Schiffsschraube, aliase: [], artikel: Propeller, pv_monat: 1830, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_015, name: Anker, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_046, name: Kran, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_024, name: Rah, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_026, name: Schornstein, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_042, name: Mole, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_048, name: Werft, aliase: [], pv_monat: 1245, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_045, name: Schleuse, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_040, name: Kaimauer, aliase: [], artikel: Kai (Uferbauwerk), pv_monat: 1200, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_038, name: Pier, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_053, name: Dalben, aliase: [], artikel: Dalbe, pv_monat: 720, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_019, name: Ruder, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_049, name: Trockendock, aliase: [], artikel: Dock (Schifffahrt), pv_monat: 585, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_022, name: Segel, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_041, name: Poller, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 03.06.10_011, name: Kommandobrücke, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_031, name: Gangway, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_047, name: Containerterminal, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_025, name: Reling, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_030, name: Bullauge, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 03.06.10_012, name: Kajüte, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_002, name: Heck, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_027, name: Luke, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_057, name: Laufsteg, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_016, name: Ankerkette, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_013, name: Kabine, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_036, name: Schwimmweste, aliase: [], artikel: Rettungsweste, pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_052, name: Festmacherleine, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_056, name: Fahrwasser, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_008, name: Oberdeck, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_035, name: Rettungsring, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_014, name: Maschinenraum, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_020, name: Ruderblatt, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_032, name: Niedergang, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_043, name: Hafenbecken, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_028, name: Laderaum, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_037, name: Anlegestelle, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Pregled }
+  - { code: 03.06.10_001, name: Bug, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.06.10_006, name: Rumpf, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.06.10_007, name: Deck, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.06.10_009, name: Unterdeck, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 03.06.10_021, name: Mast, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.06.10_029, name: Ladeluke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 03.06.10_033, name: Steuerrad, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.06.10_034, name: Rettungsboot, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.06.10_039, name: Kai, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.06.10_044, name: Hafeneinfahrt, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 03.06.10_050, name: Dock, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.06.10_051, name: Fender, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.06.10_054, name: Terminal, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.06.10_055, name: Lotsenstation, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }

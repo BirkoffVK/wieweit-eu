@@ -1,0 +1,45 @@
+# Wie weit? Regio Ost – Tag 13, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Nordhausen – Brandenburg an der Havel: 313 km über Gera
+#   Nordhausen – Bad Schandau: 384 km über Halberstadt, Lutherstadt Wittenberg
+#   Brandenburg an der Havel – Bad Schandau: 349 km über Dessau-Roßlau, Gera
+format: 2
+tag: 13
+netz: de-regio-ost
+stationen:
+  - nordhausen
+  - brandenburg
+  - bad_schandau
+trassen:
+  nordhausen>brandenburg:
+    ueber: [gera]
+    km: 313
+    ids: [nordhausen, erfurt, weimar, jena, gera, leipzig, wittenberg, brandenburg]
+  brandenburg>nordhausen:
+    ueber: [gera]
+    km: 313
+    ids: [brandenburg, wittenberg, leipzig, gera, jena, weimar, erfurt, nordhausen]
+  nordhausen>bad_schandau:
+    ueber: [halberstadt, wittenberg]
+    km: 384
+    ids: [nordhausen, quedlinburg, halberstadt, magdeburg, dessau_rosslau, wittenberg, leipzig, riesa, meissen, dresden, bad_schandau]
+  bad_schandau>nordhausen:
+    ueber: [wittenberg, halberstadt]
+    km: 384
+    ids: [bad_schandau, dresden, meissen, riesa, leipzig, wittenberg, dessau_rosslau, magdeburg, halberstadt, quedlinburg, nordhausen]
+  brandenburg>bad_schandau:
+    ueber: [dessau_rosslau, gera]
+    km: 349
+    ids: [brandenburg, dessau_rosslau, halle, naumburg, gera, zwickau, chemnitz, freiberg, dresden, bad_schandau]
+  bad_schandau>brandenburg:
+    ueber: [gera, dessau_rosslau]
+    km: 349
+    ids: [bad_schandau, dresden, freiberg, chemnitz, zwickau, gera, naumburg, halle, dessau_rosslau, brandenburg]
+hinfahrt:
+  - kat_ost_e90_09_01_02
+  - kat_ost_e90_11_05_02
+  - kat_ost_e90_19_03_07
+  - kat_ost_e90_17_02_07
+  - kat_ost_e90_02_02_07
+  - kat_ost_e90_06_02_07

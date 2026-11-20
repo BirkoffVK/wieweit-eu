@@ -1,0 +1,47 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 08.05.09
+edition: "90"
+test: true
+gruppe: "08"
+untergruppe: "08.05"
+frage: Nenne eine typische Hausarbeit im Alltag.
+grenzen: null
+bereich: essen
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (08.05.09) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 10
+antworten:
+  - { code: 08.05.09_001, name: Staubsaugen, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 08.05.09_002, name: Staubwischen, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 08.05.09_003, name: Wischen, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 08.05.09_004, name: Abwaschen, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 08.05.09_005, name: Geschirrspülen, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 08.05.09_006, name: Wäschewaschen, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 08.05.09_007, name: Wäschetrocknen, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 08.05.09_008, name: Bügeln, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 08.05.09_009, name: Bettenmachen, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 08.05.09_010, name: Aufräumen, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 08.05.09_011, name: Müllraustragen, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 08.05.09_012, name: Fensterputzen, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 08.05.09_013, name: Badputzen, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 08.05.09_014, name: Toiletteputzen, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 08.05.09_015, name: Bodenwischen, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 08.05.09_016, name: Kehren, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 08.05.09_017, name: Kochen, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 08.05.09_018, name: Einkaufen, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 08.05.09_019, name: Kühlschrankreinigen, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 08.05.09_020, name: Entkalken, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 08.05.09_021, name: Wäscheaufhängen, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }

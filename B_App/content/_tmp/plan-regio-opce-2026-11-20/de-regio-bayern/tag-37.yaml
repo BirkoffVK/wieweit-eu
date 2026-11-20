@@ -1,0 +1,47 @@
+# Wie weit? Regio Bayern – Tag 37, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Bad Tölz – Lindau: 304 km über München, Neu-Ulm
+#   Bad Tölz – Gunzenhausen: 307 km über Regensburg, Nürnberg
+#   Lindau – Gunzenhausen: 316 km über München, Donauwörth
+format: 2
+tag: 37
+netz: de-regio-bayern
+test_opce: true
+stationen:
+  - bad_toelz
+  - lindau
+  - gunzenhausen
+trassen:
+  bad_toelz>lindau:
+    ueber: [muenchen, neu_ulm]
+    km: 304
+    ids: [bad_toelz, starnberg, muenchen, augsburg, neu_ulm, memmingen, kempten, lindau]
+  lindau>bad_toelz:
+    ueber: [neu_ulm, muenchen]
+    km: 304
+    ids: [lindau, kempten, memmingen, neu_ulm, augsburg, muenchen, starnberg, bad_toelz]
+  bad_toelz>gunzenhausen:
+    ueber: [regensburg, nuernberg]
+    km: 307
+    ids: [bad_toelz, starnberg, muenchen, freising, landshut, regensburg, neumarkt, nuernberg, gunzenhausen]
+  gunzenhausen>bad_toelz:
+    ueber: [nuernberg, regensburg]
+    km: 307
+    ids: [gunzenhausen, nuernberg, neumarkt, regensburg, landshut, freising, muenchen, starnberg, bad_toelz]
+  lindau>gunzenhausen:
+    ueber: [muenchen, donauwoerth]
+    km: 316
+    ids: [lindau, kempten, kaufbeuren, starnberg, muenchen, augsburg, donauwoerth, noerdlingen, gunzenhausen]
+  gunzenhausen>lindau:
+    ueber: [donauwoerth, muenchen]
+    km: 316
+    ids: [gunzenhausen, noerdlingen, donauwoerth, augsburg, muenchen, starnberg, kaufbeuren, kempten, lindau]
+hinfahrt:
+  - asiatische_gerichte
+  - laender_asien
+  - automarken_alt
+  - offen_camping
+  - brettspiele
+  - tor_sportarten

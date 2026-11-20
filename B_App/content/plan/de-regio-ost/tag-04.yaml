@@ -1,0 +1,45 @@
+# Wie weit? Regio Ost – Tag 4, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Gera – Frankfurt (Oder): 352 km über Naumburg (Saale), Lutherstadt Wittenberg
+#   Gera – Neustrelitz: 326 km über Jena
+#   Frankfurt (Oder) – Neustrelitz: 314 km über Oranienburg, Brandenburg an der Havel
+format: 2
+tag: 4
+netz: de-regio-ost
+stationen:
+  - gera
+  - frankfurt_oder
+  - neustrelitz
+trassen:
+  gera>frankfurt_oder:
+    ueber: [naumburg, wittenberg]
+    km: 352
+    ids: [gera, naumburg, leipzig, wittenberg, potsdam, berlin, eberswalde, frankfurt_oder]
+  frankfurt_oder>gera:
+    ueber: [wittenberg, naumburg]
+    km: 352
+    ids: [frankfurt_oder, eberswalde, berlin, potsdam, wittenberg, leipzig, naumburg, gera]
+  gera>neustrelitz:
+    ueber: [jena]
+    km: 326
+    ids: [gera, jena, naumburg, halle, dessau_rosslau, brandenburg, neuruppin, neustrelitz]
+  neustrelitz>gera:
+    ueber: [jena]
+    km: 326
+    ids: [neustrelitz, neuruppin, brandenburg, dessau_rosslau, halle, naumburg, jena, gera]
+  frankfurt_oder>neustrelitz:
+    ueber: [oranienburg, brandenburg]
+    km: 314
+    ids: [frankfurt_oder, eberswalde, oranienburg, berlin, potsdam, brandenburg, neuruppin, neustrelitz]
+  neustrelitz>frankfurt_oder:
+    ueber: [brandenburg, oranienburg]
+    km: 314
+    ids: [neustrelitz, neuruppin, brandenburg, potsdam, berlin, oranienburg, eberswalde, frankfurt_oder]
+hinfahrt:
+  - kat_ost_e90_17_04_02
+  - kat_ost_e90_20_04_02
+  - kat_ost_e90_09_06_02
+  - kat_ost_e90_23_01_07
+  - kat_ost_e90_24_05_07
+  - kat_ost_e90_12_05_07

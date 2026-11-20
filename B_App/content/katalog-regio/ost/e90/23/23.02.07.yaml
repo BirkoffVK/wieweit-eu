@@ -1,0 +1,79 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 23.02.07
+edition: "90"
+test: true
+gruppe: "23"
+untergruppe: "23.02"
+frage: Nenne einen historischen Titel oder eine Standesbezeichnung (z. B. Kaiser, Herzog, Baron).
+grenzen: null
+bereich: wissenschaft
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (23.02.07) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 10
+antworten:
+  - { code: 23.02.07_001, name: Kaiser, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_002, name: Kaiserin, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_003, name: König, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_004, name: Königin, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_005, name: Prinz, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_006, name: Prinzessin, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_007, name: Fürst, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_008, name: Fürstin, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_009, name: Herzog, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_010, name: Herzogin, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_011, name: Erzherzog, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_012, name: Erzherzogin, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_013, name: Großherzog, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_014, name: Graf, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_015, name: Gräfin, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_016, name: Markgraf, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_017, name: Landgraf, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_018, name: Pfalzgraf, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_019, name: Burggraf, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_020, name: Baron, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_021, name: Freiherr, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_022, name: Freifrau, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_023, name: Ritter, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_024, name: Knappe, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_025, name: Page, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_026, name: Kurfürst, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_027, name: Lehnsherr, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_028, name: Vasall, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_029, name: Patrizier, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_030, name: Bürgermeister, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_031, name: Statthalter, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_032, name: Reichskanzler, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_033, name: Kanzler, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_034, name: Zar, aliase: [], pv_monat: 43, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_035, name: Zarin, aliase: [], pv_monat: 35, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_036, name: Sultan, aliase: [], pv_monat: 29, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_037, name: Sultanin, aliase: [], pv_monat: 24, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_038, name: Schah, aliase: [], pv_monat: 19, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 23.02.07_039, name: Pharao, aliase: [], pv_monat: 16, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_040, name: Konsul, aliase: [], pv_monat: 13, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_041, name: Prokonsul, aliase: [], pv_monat: 11, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_042, name: Senator, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_043, name: Doge, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 23.02.07_044, name: Papst, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_045, name: Kardinal, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_046, name: Bischof, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_047, name: Abt, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_048, name: Äbtissin, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_049, name: Mönch, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_050, name: Prior, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_051, name: Marschall, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_052, name: Feldherr, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 23.02.07_053, name: General, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }

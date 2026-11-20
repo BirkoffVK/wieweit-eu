@@ -1,0 +1,41 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 19.04.09
+edition: "90"
+test: true
+gruppe: "19"
+untergruppe: "19.04"
+frage: Nenne eine Disziplin im Wasserspringen oder Synchronschwimmen.
+grenzen: null
+bereich: sport
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (19.04.09) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 6
+antworten:
+  - { code: 19.04.09_001, name: Kunstspringen, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 19.04.09_002, name: Turmspringen, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 19.04.09_003, name: Synchronspringen, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 19.04.09_004, name: Drei-Meter-Brett, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 19.04.09_005, name: Ein-Meter-Brett, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 19.04.09_006, name: Zehn-Meter-Turm, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 19.04.09_007, name: Synchron-Drei-Meter-Brett, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 19.04.09_008, name: Synchron-Zehn-Meter-Turm, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 19.04.09_009, name: Solo Freie Kür, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 19.04.09_010, name: Solo Technische Kür, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 19.04.09_011, name: Duett Freie Kür, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 19.04.09_012, name: Duett Technische Kür, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 19.04.09_013, name: Team Freie Kür, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 19.04.09_014, name: Team Technische Kür, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 19.04.09_015, name: Akrobatische Kür, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang, jackpot: true }

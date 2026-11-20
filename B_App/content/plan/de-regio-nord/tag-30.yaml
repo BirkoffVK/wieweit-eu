@@ -1,0 +1,45 @@
+# Wie weit? Regio Nord – Tag 30, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Hannover – Papenburg: 302 km über Wilhelmshaven, Emden
+#   Hannover – Heide: 315 km über Kiel
+#   Papenburg – Heide: 342 km über Verden (Aller)
+format: 2
+tag: 30
+netz: de-regio-nord
+stationen:
+  - hannover
+  - papenburg
+  - heide
+trassen:
+  hannover>papenburg:
+    ueber: [wilhelmshaven, emden]
+    km: 302
+    ids: [hannover, nienburg_weser, verden, bremen, oldenburg, wilhelmshaven, jever, emden, leer, papenburg]
+  papenburg>hannover:
+    ueber: [emden, wilhelmshaven]
+    km: 302
+    ids: [papenburg, leer, emden, jever, wilhelmshaven, oldenburg, bremen, verden, nienburg_weser, hannover]
+  hannover>heide:
+    ueber: [kiel]
+    km: 315
+    ids: [hannover, celle, soltau, hamburg, elmshorn, neumuenster, kiel, rendsburg, heide]
+  heide>hannover:
+    ueber: [kiel]
+    km: 315
+    ids: [heide, rendsburg, kiel, neumuenster, elmshorn, hamburg, soltau, celle, hannover]
+  papenburg>heide:
+    ueber: [verden]
+    km: 342
+    ids: [papenburg, leer, oldenburg, bremen, verden, soltau, hamburg, elmshorn, itzehoe, heide]
+  heide>papenburg:
+    ueber: [verden]
+    km: 342
+    ids: [heide, itzehoe, elmshorn, hamburg, soltau, verden, bremen, oldenburg, leer, papenburg]
+hinfahrt:
+  - kat_nord_e90_04_01_06
+  - kat_nord_e90_02_06_01
+  - kat_nord_e90_23_05_06
+  - kat_nord_e90_03_04_01
+  - kat_nord_e90_09_06_06
+  - kat_nord_e90_17_03_06

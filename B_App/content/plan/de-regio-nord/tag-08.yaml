@@ -1,0 +1,45 @@
+# Wie weit? Regio Nord – Tag 8, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Büsum – Nienburg/Weser: 300 km über Hannover
+#   Büsum – Fehmarn: 320 km über Kiel, Hamburg
+#   Nienburg/Weser – Fehmarn: 375 km über Hildesheim
+format: 2
+tag: 8
+netz: de-regio-nord
+stationen:
+  - buesum
+  - nienburg_weser
+  - fehmarn
+trassen:
+  buesum>nienburg_weser:
+    ueber: [hannover]
+    km: 300
+    ids: [buesum, heide, itzehoe, elmshorn, hamburg, soltau, celle, hannover, nienburg_weser]
+  nienburg_weser>buesum:
+    ueber: [hannover]
+    km: 300
+    ids: [nienburg_weser, hannover, celle, soltau, hamburg, elmshorn, itzehoe, heide, buesum]
+  buesum>fehmarn:
+    ueber: [kiel, hamburg]
+    km: 320
+    ids: [buesum, heide, rendsburg, kiel, neumuenster, elmshorn, hamburg, bad_oldesloe, luebeck, fehmarn]
+  fehmarn>buesum:
+    ueber: [hamburg, kiel]
+    km: 320
+    ids: [fehmarn, luebeck, bad_oldesloe, hamburg, elmshorn, neumuenster, kiel, rendsburg, heide, buesum]
+  nienburg_weser>fehmarn:
+    ueber: [hildesheim]
+    km: 375
+    ids: [nienburg_weser, hannover, hildesheim, peine, celle, soltau, hamburg, bad_oldesloe, luebeck, fehmarn]
+  fehmarn>nienburg_weser:
+    ueber: [hildesheim]
+    km: 375
+    ids: [fehmarn, luebeck, bad_oldesloe, hamburg, soltau, celle, peine, hildesheim, hannover, nienburg_weser]
+hinfahrt:
+  - kat_nord_e90_16_04_06
+  - kat_nord_e90_13_02_06
+  - kat_nord_e90_02_03_06
+  - kat_nord_e90_19_01_01
+  - kat_nord_e90_08_04_06
+  - kat_nord_e90_22_06_06

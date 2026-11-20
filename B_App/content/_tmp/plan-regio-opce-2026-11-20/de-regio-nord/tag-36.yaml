@@ -1,0 +1,47 @@
+# Wie weit? Regio Nord – Tag 36, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Lingen (Ems) – Stade: 305 km über Diepholz, Cuxhaven
+#   Lingen (Ems) – Göttingen: 354 km über Osnabrück, Braunschweig
+#   Stade – Göttingen: 303 km über Uelzen, Wolfsburg
+format: 2
+tag: 36
+netz: de-regio-nord
+test_opce: true
+stationen:
+  - lingen
+  - stade
+  - goettingen
+trassen:
+  lingen>stade:
+    ueber: [diepholz, cuxhaven]
+    km: 305
+    ids: [lingen, cloppenburg, diepholz, bremen, bremerhaven, cuxhaven, stade]
+  stade>lingen:
+    ueber: [cuxhaven, diepholz]
+    km: 305
+    ids: [stade, cuxhaven, bremerhaven, bremen, diepholz, cloppenburg, lingen]
+  lingen>goettingen:
+    ueber: [osnabrueck, braunschweig]
+    km: 354
+    ids: [lingen, osnabrueck, diepholz, nienburg_weser, hannover, peine, braunschweig, salzgitter, goslar, goettingen]
+  goettingen>lingen:
+    ueber: [braunschweig, osnabrueck]
+    km: 354
+    ids: [goettingen, goslar, salzgitter, braunschweig, peine, hannover, nienburg_weser, diepholz, osnabrueck, lingen]
+  stade>goettingen:
+    ueber: [uelzen, wolfsburg]
+    km: 303
+    ids: [stade, hamburg, lueneburg, uelzen, gifhorn, wolfsburg, braunschweig, salzgitter, goslar, goettingen]
+  goettingen>stade:
+    ueber: [wolfsburg, uelzen]
+    km: 303
+    ids: [goettingen, goslar, salzgitter, braunschweig, wolfsburg, gifhorn, uelzen, lueneburg, hamburg, stade]
+hinfahrt:
+  - gesicht
+  - supermarktketten
+  - fussball_weltmeister
+  - polartiere
+  - beatles_songs
+  - offen_garten

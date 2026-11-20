@@ -1,0 +1,64 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 22.01.07
+edition: "90"
+test: true
+gruppe: "22"
+untergruppe: "22.01"
+frage: Nenne ein Gerät im Chemielabor (z. B. Reagenzglas, Bunsenbrenner, Mikroskop).
+grenzen: null
+bereich: wissenschaft
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (22.01.07) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 9
+antworten:
+  - { code: 22.01.07_001, name: Reagenzglas, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.07_002, name: Reagenzglasständer, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.07_003, name: Bunsenbrenner, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.07_004, name: Erlenmeyerkolben, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.07_005, name: Becherglas, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.07_006, name: Messzylinder, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.07_007, name: Pipette, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.07_008, name: Bürette, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.07_009, name: Trichter, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.07_010, name: Scheidetrichter, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.07_011, name: Destillationskolben, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.07_012, name: Rundkolben, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.07_013, name: Messkolben, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.07_014, name: Thermometer, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.07_015, name: Waage, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.07_016, name: Analysenwaage, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.07_017, name: Magnetrührer, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.07_018, name: Heizplatte, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.07_019, name: Abzug, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.07_020, name: Stativ, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.07_021, name: Stativklemme, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.07_022, name: Tiegel, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.07_023, name: Tiegelzange, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.07_024, name: Mörser, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.07_025, name: Pistill, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 22.01.07_026, name: Spatel, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.07_027, name: Uhrglas, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.07_028, name: Petrischale, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.07_029, name: Mikroskop, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.07_030, name: Zentrifuge, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.07_031, name: Wasserbad, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.07_032, name: Kühler, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.07_033, name: Liebigkühler, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 22.01.07_034, name: pH-Meter, aliase: [], pv_monat: 43, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.07_035, name: Spektrometer, aliase: [], pv_monat: 35, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.07_036, name: Indikatorpapier, aliase: [], pv_monat: 29, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.07_037, name: Sicherheitsbrille, aliase: [], pv_monat: 24, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.07_038, name: Laborkittel, aliase: [], pv_monat: 19, status: Pregled, pv_quelle: rang }

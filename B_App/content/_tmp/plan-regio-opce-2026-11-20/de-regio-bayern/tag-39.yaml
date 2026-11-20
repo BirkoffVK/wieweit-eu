@@ -1,0 +1,47 @@
+# Wie weit? Regio Bayern – Tag 39, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Weiden in der Oberpfalz – Traunstein: 306 km über Cham, München
+#   Weiden in der Oberpfalz – Würzburg: 317 km über Cham, Regensburg
+#   Traunstein – Würzburg: 372 km über Starnberg
+format: 2
+tag: 39
+netz: de-regio-bayern
+test_opce: true
+stationen:
+  - weiden
+  - traunstein
+  - wuerzburg
+trassen:
+  weiden>traunstein:
+    ueber: [cham, muenchen]
+    km: 306
+    ids: [weiden, cham, straubing, landshut, freising, muenchen, rosenheim, prien, traunstein]
+  traunstein>weiden:
+    ueber: [muenchen, cham]
+    km: 306
+    ids: [traunstein, prien, rosenheim, muenchen, freising, landshut, straubing, cham, weiden]
+  weiden>wuerzburg:
+    ueber: [cham, regensburg]
+    km: 317
+    ids: [weiden, cham, regensburg, neumarkt, nuernberg, ansbach, rothenburg, wuerzburg]
+  wuerzburg>weiden:
+    ueber: [regensburg, cham]
+    km: 317
+    ids: [wuerzburg, rothenburg, ansbach, nuernberg, neumarkt, regensburg, cham, weiden]
+  traunstein>wuerzburg:
+    ueber: [starnberg]
+    km: 372
+    ids: [traunstein, prien, rosenheim, bad_toelz, starnberg, augsburg, donauwoerth, noerdlingen, gunzenhausen, ansbach, rothenburg, wuerzburg]
+  wuerzburg>traunstein:
+    ueber: [starnberg]
+    km: 372
+    ids: [wuerzburg, rothenburg, ansbach, gunzenhausen, noerdlingen, donauwoerth, augsburg, starnberg, bad_toelz, rosenheim, prien, traunstein]
+hinfahrt:
+  - tech_pioniere
+  - meere
+  - baumarkt_moebelhaus
+  - offen_garten
+  - fische
+  - schauspieler_de

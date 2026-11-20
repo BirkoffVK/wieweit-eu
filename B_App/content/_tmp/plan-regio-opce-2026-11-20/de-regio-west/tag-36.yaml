@@ -1,0 +1,47 @@
+# Wie weit? Regio West – Tag 36, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Paderborn – Homburg: 390 km über Lüdenscheid, Saarlouis
+#   Paderborn – Duisburg: 328 km über Siegen, Bocholt
+#   Homburg – Duisburg: 335 km über Siegen, Hagen
+format: 2
+tag: 36
+netz: de-regio-west
+test_opce: true
+stationen:
+  - paderborn
+  - homburg
+  - duisburg
+trassen:
+  paderborn>homburg:
+    ueber: [luedenscheid, saarlouis]
+    km: 390
+    ids: [paderborn, lippstadt, soest, luedenscheid, gummersbach, bonn, mayen, cochem, trier, saarlouis, saarbruecken, homburg]
+  homburg>paderborn:
+    ueber: [saarlouis, luedenscheid]
+    km: 390
+    ids: [homburg, saarbruecken, saarlouis, trier, cochem, mayen, bonn, gummersbach, luedenscheid, soest, lippstadt, paderborn]
+  paderborn>duisburg:
+    ueber: [siegen, bocholt]
+    km: 328
+    ids: [paderborn, brilon, winterberg, siegen, gummersbach, luedenscheid, hagen, bochum, recklinghausen, bocholt, xanten, duisburg]
+  duisburg>paderborn:
+    ueber: [bocholt, siegen]
+    km: 328
+    ids: [duisburg, xanten, bocholt, recklinghausen, bochum, hagen, luedenscheid, gummersbach, siegen, winterberg, brilon, paderborn]
+  homburg>duisburg:
+    ueber: [siegen, hagen]
+    km: 335
+    ids: [homburg, idar_oberstein, cochem, mayen, koblenz, siegen, gummersbach, luedenscheid, hagen, bochum, essen, duisburg]
+  duisburg>homburg:
+    ueber: [hagen, siegen]
+    km: 335
+    ids: [duisburg, essen, bochum, hagen, luedenscheid, gummersbach, siegen, koblenz, mayen, cochem, idar_oberstein, homburg]
+hinfahrt:
+  - saenger_international
+  - offen_buero
+  - schwimmstile
+  - vier_elemente
+  - mittelmeerinseln
+  - tiere_australien

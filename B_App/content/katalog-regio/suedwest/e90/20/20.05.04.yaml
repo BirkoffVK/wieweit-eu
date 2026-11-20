@@ -1,0 +1,51 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 20.05.04
+edition: "90"
+test: true
+gruppe: "20"
+untergruppe: "20.05"
+frage: Nenne ein stechendes oder beißendes Insekt bzw. Spinnentier.
+grenzen: null
+bereich: natur
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (20.05.04) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 9
+antworten:
+  - { code: 20.05.04_001, name: Stechmücke, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.04_002, name: Kriebelmücke, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.04_003, name: Bremse, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.04_004, name: Wespe, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.04_005, name: Hornisse, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.04_006, name: Honigbiene, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.04_007, name: Hummel, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.04_008, name: Feuerameise, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.04_009, name: Rote Waldameise, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.04_010, name: Kopflaus, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.04_011, name: Filzlaus, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.04_012, name: Floh, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.04_013, name: Bettwanze, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.04_014, name: Raubwanze, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.04_015, name: Zecke, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.04_016, name: Gemeiner Holzbock, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.04_017, name: Kreuzspinne, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.04_018, name: Dornfinger, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.04_019, name: Winkelspinne, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.04_020, name: Tarantel, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.04_021, name: Skorpion, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 20.05.04_022, name: Gnitze, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.04_023, name: Sandmücke, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 20.05.04_024, name: Hirschlausfliege, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 20.05.04_025, name: Bremsenfliege, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }

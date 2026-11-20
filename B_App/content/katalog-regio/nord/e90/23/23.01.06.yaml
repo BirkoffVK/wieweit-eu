@@ -1,0 +1,75 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 23.01.06
+edition: "90"
+test: true
+gruppe: "23"
+untergruppe: "23.01"
+frage: Nenne einen US-Präsidenten aus der Geschichte oder Gegenwart.
+grenzen: null
+bereich: wissenschaft
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-11-21
+    spiel: de-regio-nord
+    tag: 2
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (23.01.06) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 8
+antworten:
+  - { code: 23.01.06_001, name: George Washington, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_002, name: John Adams, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_003, name: Thomas Jefferson, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_004, name: James Madison, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_005, name: James Monroe, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_006, name: John Quincy Adams, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_007, name: Andrew Jackson, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_008, name: Martin Van Buren, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_009, name: William Henry Harrison, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_010, name: John Tyler, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_011, name: James K. Polk, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_012, name: Zachary Taylor, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_013, name: Millard Fillmore, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 23.01.06_014, name: Franklin Pierce, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_015, name: James Buchanan, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_016, name: Abraham Lincoln, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_017, name: Andrew Johnson, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_018, name: Ulysses S. Grant, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_019, name: Rutherford B. Hayes, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_020, name: James A. Garfield, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_021, name: Chester A. Arthur, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 23.01.06_022, name: Grover Cleveland, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_023, name: Benjamin Harrison, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_024, name: William McKinley, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_025, name: Theodore Roosevelt, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_026, name: William Howard Taft, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_027, name: Woodrow Wilson, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_028, name: Warren G. Harding, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_029, name: Calvin Coolidge, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_030, name: Herbert Hoover, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_031, name: Franklin D. Roosevelt, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_032, name: Harry S. Truman, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_033, name: Dwight D. Eisenhower, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_034, name: John F. Kennedy, aliase: [], pv_monat: 43, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_035, name: Lyndon B. Johnson, aliase: [], pv_monat: 35, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_036, name: Richard Nixon, aliase: [], pv_monat: 29, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_037, name: Gerald Ford, aliase: [], pv_monat: 24, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_038, name: Jimmy Carter, aliase: [], pv_monat: 19, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_039, name: Ronald Reagan, aliase: [], pv_monat: 16, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_040, name: George H. W. Bush, aliase: [], pv_monat: 13, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_041, name: Bill Clinton, aliase: [], pv_monat: 11, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_042, name: George W. Bush, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_043, name: Barack Obama, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_044, name: Donald Trump, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.06_045, name: Joe Biden, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }

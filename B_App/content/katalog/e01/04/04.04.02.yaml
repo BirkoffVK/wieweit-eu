@@ -1,0 +1,53 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 04.04.02
+edition: "01"
+gruppe: "04"
+untergruppe: "04.04"
+frage: Nenne ein bekanntes Waldgebiet in Deutschland (z. B. Spessart, Odenwald).
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 04 Seen, Berge & Natur.xlsx#04.04
+stand: 2026-11-19
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 7
+frage_quelle: Nenne ein bekanntes Waldgebiet in Deutschland (z. B. Spessart, Odenwald).
+antworten:
+  - { code: 04.04.02_001, name: Schwarzwald, aliase: [], pv_monat: 14250, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.02_005, name: Teutoburger Wald, aliase: [], pv_monat: 9330, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.02_007, name: Odenwald, aliase: [], pv_monat: 8760, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.02_006, name: Spessart, aliase: [], pv_monat: 8385, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.02_002, name: Bayerischer Wald, aliase: [], pv_monat: 6390, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.02_003, name: Pfälzerwald, aliase: [], pv_monat: 5235, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.02_014, name: Lüneburger Heide, aliase: [], pv_monat: 4785, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.02_025, name: Rothaargebirge, aliase: [], pv_monat: 3825, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.02_004, name: Thüringer Wald, aliase: [], pv_monat: 3240, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.02_012, name: Schorfheide, aliase: [], pv_monat: 2265, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.02_020, name: Steigerwald, aliase: [], pv_monat: 1875, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.02_019, name: Sachsenwald, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 04.04.02_018, name: Dresdner Heide, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.02_009, name: Hainich, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.02_010, name: Reinhardswald, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.02_027, name: Nationalpark Hainich, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.02_008, name: Kellerwald, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.02_015, name: Müritz-Nationalpark, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.02_017, name: Ebersberger Forst, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.02_021, name: Frankfurter Stadtwald, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.02_013, name: Dübener Heide, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.02_023, name: Kaufunger Wald, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.02_026, name: Arnsberger Wald, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.02_016, name: Hessischer Spessart, aliase: [], artikel: Naturpark Hessischer Spessart, pv_monat: 30, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.02_011, name: Grunewald, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled, jackpot: true }
+  - { code: 04.04.02_022, name: Hochwald, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 04.04.02_024, name: Harz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }

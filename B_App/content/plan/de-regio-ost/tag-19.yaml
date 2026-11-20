@@ -1,0 +1,45 @@
+# Wie weit? Regio Ost – Tag 19, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Naumburg (Saale) – Oranienburg: 327 km über Halberstadt
+#   Naumburg (Saale) – Heringsdorf: 378 km über Leipzig
+#   Oranienburg – Heringsdorf: 300 km über Brandenburg an der Havel
+format: 2
+tag: 19
+netz: de-regio-ost
+stationen:
+  - naumburg
+  - oranienburg
+  - heringsdorf
+trassen:
+  naumburg>oranienburg:
+    ueber: [halberstadt]
+    km: 327
+    ids: [naumburg, halle, quedlinburg, halberstadt, magdeburg, brandenburg, potsdam, berlin, oranienburg]
+  oranienburg>naumburg:
+    ueber: [halberstadt]
+    km: 327
+    ids: [oranienburg, berlin, potsdam, brandenburg, magdeburg, halberstadt, quedlinburg, halle, naumburg]
+  naumburg>heringsdorf:
+    ueber: [leipzig]
+    km: 378
+    ids: [naumburg, leipzig, wittenberg, brandenburg, neuruppin, neustrelitz, neubrandenburg, heringsdorf]
+  heringsdorf>naumburg:
+    ueber: [leipzig]
+    km: 378
+    ids: [heringsdorf, neubrandenburg, neustrelitz, neuruppin, brandenburg, wittenberg, leipzig, naumburg]
+  oranienburg>heringsdorf:
+    ueber: [brandenburg]
+    km: 300
+    ids: [oranienburg, berlin, potsdam, brandenburg, neuruppin, neustrelitz, neubrandenburg, heringsdorf]
+  heringsdorf>oranienburg:
+    ueber: [brandenburg]
+    km: 300
+    ids: [heringsdorf, neubrandenburg, neustrelitz, neuruppin, brandenburg, potsdam, berlin, oranienburg]
+hinfahrt:
+  - kat_ost_e90_16_03_07
+  - kat_ost_e90_02_04_02
+  - kat_ost_e90_08_04_02
+  - kat_ost_e90_06_04_07
+  - kat_ost_e90_18_02_07
+  - kat_ost_e90_21_06_07

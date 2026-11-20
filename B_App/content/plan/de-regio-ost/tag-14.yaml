@@ -1,0 +1,45 @@
+# Wie weit? Regio Ost – Tag 14, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Lutherstadt Wittenberg – Eisenach: 324 km über Plauen
+#   Lutherstadt Wittenberg – Wismar: 364 km über Berlin, Rostock
+#   Eisenach – Wismar: 395 km über Gotha
+format: 2
+tag: 14
+netz: de-regio-ost
+stationen:
+  - wittenberg
+  - eisenach
+  - wismar
+trassen:
+  wittenberg>eisenach:
+    ueber: [plauen]
+    km: 324
+    ids: [wittenberg, leipzig, gera, plauen, saalfeld_saale, weimar, erfurt, gotha, eisenach]
+  eisenach>wittenberg:
+    ueber: [plauen]
+    km: 324
+    ids: [eisenach, gotha, erfurt, weimar, saalfeld_saale, plauen, gera, leipzig, wittenberg]
+  wittenberg>wismar:
+    ueber: [berlin, rostock]
+    km: 364
+    ids: [wittenberg, potsdam, berlin, oranienburg, neuruppin, neustrelitz, waren, guestrow, rostock, wismar]
+  wismar>wittenberg:
+    ueber: [rostock, berlin]
+    km: 364
+    ids: [wismar, rostock, guestrow, waren, neustrelitz, neuruppin, oranienburg, berlin, potsdam, wittenberg]
+  eisenach>wismar:
+    ueber: [gotha]
+    km: 395
+    ids: [eisenach, gotha, nordhausen, quedlinburg, halberstadt, magdeburg, stendal, wittenberge, ludwigslust, schwerin, wismar]
+  wismar>eisenach:
+    ueber: [gotha]
+    km: 395
+    ids: [wismar, schwerin, ludwigslust, wittenberge, stendal, magdeburg, halberstadt, quedlinburg, nordhausen, gotha, eisenach]
+hinfahrt:
+  - kat_ost_e90_12_01_07
+  - kat_ost_e90_04_03_07
+  - kat_ost_e90_13_03_07
+  - kat_ost_e90_16_03_02
+  - kat_ost_e90_01_01_03
+  - kat_ost_e90_19_01_07

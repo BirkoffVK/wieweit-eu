@@ -1,0 +1,56 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 13.03.01
+edition: "90"
+test: true
+gruppe: "13"
+untergruppe: "13.03"
+frage: Nenne eine klassische deutsche Fernsehshow oder Quizsendung.
+grenzen: null
+bereich: kultur
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-05
+    spiel: de-regio-nord
+    tag: 16
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (13.03.01) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 9
+antworten:
+  - { code: 13.03.01_001, name: "Wetten, dass..?", aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 13.03.01_002, name: Wer wird Millionär?, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 13.03.01_003, name: Die Quizshow, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 13.03.01_004, name: Glücksrad, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 13.03.01_005, name: Der große Preis, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 13.03.01_006, name: Dalli Dalli, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 13.03.01_007, name: Am laufenden Band, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 13.03.01_008, name: Die versteckte Kamera, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 13.03.01_009, name: Schlag den Raab, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 13.03.01_010, name: Schlag den Star, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 13.03.01_011, name: Die 100.000 Mark Show, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 13.03.01_012, name: "1, 2 oder 3", aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 13.03.01_013, name: Gefragt – Gejagt, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 13.03.01_014, name: Quizduell, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 13.03.01_015, name: Wer weiß denn sowas?, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 13.03.01_016, name: Der Quiz-Champion, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 13.03.01_017, name: Klein gegen Groß, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 13.03.01_018, name: Das Quiz mit Jörg Pilawa, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 13.03.01_019, name: Das Familienduell, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 13.03.01_020, name: Die Pyramide, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 13.03.01_021, name: Ruck Zuck, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 13.03.01_022, name: Die Montagsmaler, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 13.03.01_023, name: TV total, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 13.03.01_024, name: Joko & Klaas gegen ProSieben, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 13.03.01_025, name: Der Preis ist heiß, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 13.03.01_026, name: Das Supertalent, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }

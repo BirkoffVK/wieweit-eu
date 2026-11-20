@@ -1,8 +1,9 @@
 "use client";
 // Dijelovi stranice koje dijele igra i ostali prikazi (Karte, Statistik, Mehr …).
 import ThemeSchalter from "./ThemeSchalter";
-import { ANSICHT_EVENT, KontoKnopf } from "./Konto";
+import { ANSICHT_EVENT, HilfeKnopf, KontoKnopf } from "./Konto";
 import { D } from "@/lib/spieldaten";
+import LigaWahl from "./LigaWahl";
 
 // marka igre: stari Dabrory logo (točke i linije = mreža pruga) postaje znak „Wie weit?“ (odluka 18. 11. 2026)
 // Logo i naziv vode na „Heute“ (18. 11. 2026, odluka Kresimira) – bez ponovnog učitavanja, igra dana ostaje
@@ -25,14 +26,16 @@ export function Marke() {
   );
 }
 
-// zaglavlje: marka, navigacija (na računalu ovdje, na mobitelu traka dolje), dodatak desno, tema
+// zaglavlje: marka, navigacija (na računalu ovdje, na mobitelu traka dolje), liga (Sprint 12), dodatak desno, tema
 export function Kopf({ nav, rechts }: { nav?: React.ReactNode; rechts?: React.ReactNode }) {
   return (
     <header className="kopf">
       <Marke />
       {nav}
       <div className="kopf-info">
+        <LigaWahl />
         {rechts}
+        <HilfeKnopf />
         <KontoKnopf />
         <ThemeSchalter />
       </div>
@@ -44,12 +47,10 @@ export function TestTag({
   tagNr,
   wechsleTag,
   zuruecksetzen,
-  freischalten,
 }: {
   tagNr: number;
   wechsleTag: (n: number) => void;
   zuruecksetzen?: () => void;
-  freischalten?: () => void;
 }) {
   return (
     <div className="test-tag">
@@ -61,11 +62,6 @@ export function TestTag({
           </option>
         ))}
       </select>
-      {freischalten && (
-        <button className="test-reset" onClick={freischalten}>
-          Rückfahrt sofort
-        </button>
-      )}
       {zuruecksetzen && (
         <button className="test-reset" onClick={zuruecksetzen}>
           Tag zurücksetzen

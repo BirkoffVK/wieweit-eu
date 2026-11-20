@@ -1,0 +1,45 @@
+# Wie weit? Regio Bayern – Tag 17, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Freising – Lindau: 319 km über Nördlingen
+#   Freising – Rothenburg ob der Tauber: 320 km über Regensburg, Nördlingen
+#   Lindau – Rothenburg ob der Tauber: 312 km über Neu-Ulm, Donauwörth
+format: 2
+tag: 17
+netz: de-regio-bayern
+stationen:
+  - freising
+  - lindau
+  - rothenburg
+trassen:
+  freising>lindau:
+    ueber: [noerdlingen]
+    km: 319
+    ids: [freising, augsburg, donauwoerth, noerdlingen, neu_ulm, memmingen, kempten, lindau]
+  lindau>freising:
+    ueber: [noerdlingen]
+    km: 319
+    ids: [lindau, kempten, memmingen, neu_ulm, noerdlingen, donauwoerth, augsburg, freising]
+  freising>rothenburg:
+    ueber: [regensburg, noerdlingen]
+    km: 320
+    ids: [freising, landshut, regensburg, ingolstadt, eichstaett, donauwoerth, noerdlingen, gunzenhausen, ansbach, rothenburg]
+  rothenburg>freising:
+    ueber: [noerdlingen, regensburg]
+    km: 320
+    ids: [rothenburg, ansbach, gunzenhausen, noerdlingen, donauwoerth, eichstaett, ingolstadt, regensburg, landshut, freising]
+  lindau>rothenburg:
+    ueber: [neu_ulm, donauwoerth]
+    km: 312
+    ids: [lindau, kempten, memmingen, neu_ulm, donauwoerth, noerdlingen, gunzenhausen, ansbach, rothenburg]
+  rothenburg>lindau:
+    ueber: [donauwoerth, neu_ulm]
+    km: 312
+    ids: [rothenburg, ansbach, gunzenhausen, noerdlingen, donauwoerth, neu_ulm, memmingen, kempten, lindau]
+hinfahrt:
+  - kat_bayern_e90_01_06_06
+  - kat_bayern_e90_04_05_10
+  - kat_bayern_e90_13_02_10
+  - kat_bayern_e90_24_02_05
+  - kat_bayern_e90_10_02_10
+  - kat_bayern_e90_23_01_05

@@ -1,0 +1,45 @@
+# Wie weit? Regio Südwest – Tag 28, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Schwäbisch Gmünd – Titisee-Neustadt: 300 km über Heidelberg
+#   Schwäbisch Gmünd – Wiesbaden: 344 km über Freudenstadt
+#   Titisee-Neustadt – Wiesbaden: 300 km über Frankfurt am Main
+format: 2
+tag: 28
+netz: de-regio-suedwest
+stationen:
+  - schwaebisch_gmuend
+  - titisee_neustadt
+  - wiesbaden
+trassen:
+  schwaebisch_gmuend>titisee_neustadt:
+    ueber: [heidelberg]
+    km: 300
+    ids: [schwaebisch_gmuend, schwaebisch_hall, heilbronn, heidelberg, bruchsal, karlsruhe, baden_baden, freudenstadt, triberg, titisee_neustadt]
+  titisee_neustadt>schwaebisch_gmuend:
+    ueber: [heidelberg]
+    km: 300
+    ids: [titisee_neustadt, triberg, freudenstadt, baden_baden, karlsruhe, bruchsal, heidelberg, heilbronn, schwaebisch_hall, schwaebisch_gmuend]
+  schwaebisch_gmuend>wiesbaden:
+    ueber: [freudenstadt]
+    km: 344
+    ids: [schwaebisch_gmuend, goeppingen, stuttgart, tuebingen, freudenstadt, baden_baden, karlsruhe, bruchsal, heidelberg, mannheim, darmstadt, wiesbaden]
+  wiesbaden>schwaebisch_gmuend:
+    ueber: [freudenstadt]
+    km: 344
+    ids: [wiesbaden, darmstadt, mannheim, heidelberg, bruchsal, karlsruhe, baden_baden, freudenstadt, tuebingen, stuttgart, goeppingen, schwaebisch_gmuend]
+  titisee_neustadt>wiesbaden:
+    ueber: [frankfurt]
+    km: 300
+    ids: [titisee_neustadt, triberg, freudenstadt, baden_baden, karlsruhe, bruchsal, heidelberg, mannheim, darmstadt, frankfurt, wiesbaden]
+  wiesbaden>titisee_neustadt:
+    ueber: [frankfurt]
+    km: 300
+    ids: [wiesbaden, frankfurt, darmstadt, mannheim, heidelberg, bruchsal, karlsruhe, baden_baden, freudenstadt, triberg, titisee_neustadt]
+hinfahrt:
+  - kat_suedwest_e90_04_03_04
+  - kat_suedwest_e90_18_03_04
+  - kat_suedwest_e90_22_06_09
+  - kat_suedwest_e90_03_06_04
+  - kat_suedwest_e90_13_06_09
+  - kat_suedwest_e90_08_04_04

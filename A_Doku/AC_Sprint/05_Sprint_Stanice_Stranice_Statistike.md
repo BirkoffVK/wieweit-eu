@@ -4,6 +4,49 @@
 
 Za svaku relevantnu stanicu stvoriti trajnu, korisnu i indeksabilnu stranicu koja spaja stabilan sadržaj o stanici s dnevnim agregatima nastalim iz službenih vožnji. Stranica mora biti vrijedna i kad stanica toga dana nije jedna od tri istaknute.
 
+## Odluke Kresimira (19. 11. 2026)
+
+Imaju prednost pred prijedlozima u ostatku dokumenta.
+
+1. **Stranicu dobiva svih 81 stanica mreže odmah** (katalog; na njih vode stranice dana, Heimatbahnhof, popis). **U Google ide samo stanica koja je barem jednom bila u dnevnom trokutu (zatvoren dan) i ima opis**; ostale `noindex` dok se ne popune.
+2. **URL `/de/bahnhof/{slug}/`**, slug = interni ID (`_` → `-`), npr. `/de/bahnhof/frankfurt-oder/`. Riječ „Bahnhof“ za sve, i za mjesta poput Sylta ili Zugspitze (svijet igre).
+3. **Opis u prvoj verziji:** postojeći zabavni tekst i pozdrav + činjenice iz naših podataka (savezna zemlja, susjedi u mreži, tip, površina polja); **za 30 stanica bez teksta Claude piše tekstove u istom stilu, Kresimir odobrava** (YAML). **Poveznica na Wikipediju** već u prvoj verziji. Bez vanjskih brojki u prvoj verziji.
+   - **Kasnije (05f): zanimljivosti i slike.** Slike samo s Wikimedia Commonsa pod slobodnom licencom, uz autora, licencu i poveznicu (spremaju se kod nas, smanjene; bez ljudi na slikama). Zanimljivosti vlastitim riječima; brojke s izvorom i datumom (Wikidata).
+   - **Reklame: ne Google AdSense, nego prodaja partnerskih poveznica** (npr. smještaj, vlak do grada) – „vidjet ćemo“, odlučuje se uz monetizaciju.
+4. **Statistika iz igre, odvojeno:** koliko puta u trokutu · polazište · cilj · „durchfahren“ (vlak ušao u polje stanice) · Endstation. **„Prvo osvajanje“ izbačeno** iz prve verzije. Napomena „Zahlen aus dem Spiel – keine Fahrgastzahlen der Bahn“. Isti pragovi kao Reisen (ispod 5 → „<5“).
+5. **Lokalna pitanja:** samo ona koja su se već pojavila na zatvorenom danu, s 5 najčešćih odgovora i poveznicom na dan; neiskorištena nikad.
+6. **Heimatbahnhof:** na stranici stanice „N Fahrgäste haben hier ihren Heimatbahnhof“ (zbirno, ispod 5 „<5“); na stranici Fahrgast poveznica na vlastiti Heimatbahnhof.
+7. **Popis i poveznice:** `/de/bahnhof/` sve stanice po saveznim zemljama; na stranici dana imena stanica su poveznice; na `/de/reisen/` „Bahnhöfe“; na stranici stanice „Heute im Tagesdreieck – jetzt spielen“ bez pitanja.
+8. **Tehnika kao 04c/04f:** funkcije u bazi s pragovima, Worker slaže HTML, cache 1 h; brojke uživo iz vožnji (kasnije noćna tablica ako zatreba).
+
+## Plan provedbe (19. 11. 2026)
+
+| Korak | Što |
+|---|---|
+| **05a – sadržaj** | 30 novih tekstova (Claude piše, Kresimir odobrava), naslovi Wikipedia članaka (`wikipedia:` u `orte.yaml` samo gdje se razlikuje od imena), mjesta za kasnije slike/zanimljivosti |
+| **05b – baza** | `bahnhof_seite(id)`: dani u trokutu (zatvoreni, poveznice), polazište/cilj/durchfahren/Endstation, broj Heimatbahnhof fahrgasta, lokalna pitanja koja su se već pojavila s top 5; `bahnhof_liste()` za popis i indeksiranje; pragovi kao 04c |
+| **05c – Worker** | `/de/bahnhof/` i `/de/bahnhof/{slug}/` (tekst, pozdrav, karta sa susjedima, Heute im Tagesdreieck, statistika s napomenom, dani, lokalna pitanja, Wikipedia); indeksirano tek nakon prvog trokuta; sitemap; poveznice sa stranica dana i `/de/reisen/` |
+| **05d – igra** | Fahrgast: poveznica na vlastiti Heimatbahnhof |
+| **05e – dokumentacija** | upute, popis za ručni test |
+| **05f – slike i zanimljivosti** (kasnije) | Commons slike s atribucijom, zanimljivosti iz Wikidate s datumom |
+
+## Stanje provedbe
+
+| Korak | Stanje | Datum |
+|---|---|---|
+| 05a – sadržaj | ✅ 30 novih tekstova (nacrt Claude, čeka odobrenje Kresimira) → svih 81 ima tekst; `wikipedia:` u `orte.yaml` (Lindau, Oldenburg); `pruefen` 0 grešaka | 19. 11. 2026 |
+| 05b – baza | ✅ `bahnhof_seite`, `bahnhof_liste`; provjereno na lokalnom Postgresu 16 (sve migracije redom + testni podaci) | 19. 11. 2026 |
+| 05c – Worker | ✅ `/de/bahnhof/`, `/de/bahnhof/{slug}/` (kanonski slug, 404 za nepoznat), poveznice sa stranica dana i `/de/reisen/`, sitemap; provjereno u kontejneru (snimke) | 19. 11. 2026 |
+| 05d – igra | ✅ Fahrgast: poveznica „Bahnhofsseite“ uz Heimatbahnhof | 19. 11. 2026 |
+| 05e – dokumentacija | ✅ `supabase/README.md`, `worker/README.md`, ovaj dokument | 19. 11. 2026 |
+| 05f – slike i zanimljivosti | ⏳ kasnije | |
+
+**Ručni test (Kresimir):** migracija 05b u SQL Editoru → `npm run build` u `web/` → `npm run dev` u `worker/` →
+`/de/bahnhof/` (81 stanica po zemljama, 🎫 današnje) · stanica u današnjem trokutu („Heute im Spiel“) · stanica koja je bila
+u trokutu (dan u popisu, statistika) · stanica bez igre (prazna statistika „<5“, tekst „noch nicht im Tagesdreieck“) ·
+`/de/bahnhof/Frankfurt_Oder` → preusmjerenje na `/de/bahnhof/frankfurt-oder/` · poveznice stanica na stranici dana ·
+Fahrgast: „Bahnhofsseite“ uz Heimatbahnhof (radi na localhost:8787) · tekstovi novih 30 stanica (i u igri, oblačić).
+
 ## URL i identitet stanice
 
 Preporučeni oblik je `/de/bahnhof/{stabilni-slug}`. Slug mora biti stabilan i vezan uz interni ID stanice. Promjena prikaznog imena ne smije stvoriti duplikat; stari slug dobiva trajno preusmjerenje. Stanice istog imena razlikovati službenim identifikatorom/regijom, ne slučajnim sufiksom.

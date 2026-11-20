@@ -1,0 +1,60 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 05.05.08
+edition: "90"
+test: true
+gruppe: "05"
+untergruppe: "05.05"
+frage: Was kauft man typischerweise am Strandkiosk oder in der Strandbar?
+grenzen: null
+bereich: geografie
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (05.05.08) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 9
+antworten:
+  - { code: 05.05.08_028, name: Kaffee, aliase: [], pv_monat: 14445, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.08_009, name: Pizza, aliase: [], pv_monat: 13560, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.08_020, name: Wasser, aliase: [], pv_monat: 10605, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.08_013, name: Brezel, aliase: [], pv_monat: 6900, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.08_031, name: Bier, aliase: [], pv_monat: 5880, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.08_007, name: Currywurst, aliase: [], pv_monat: 5505, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 05.05.08_030, name: Cappuccino, aliase: [], pv_monat: 5010, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.08_029, name: Espresso, aliase: [], pv_monat: 4125, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.08_005, name: Pommes, aliase: [], artikel: Pommes frites, pv_monat: 3810, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.08_008, name: Hotdog, aliase: [], pv_monat: 3180, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.08_033, name: Wein, aliase: [], pv_monat: 3150, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.08_006, name: Bratwurst, aliase: [], pv_monat: 3075, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.08_002, name: Speiseeis, aliase: [], pv_monat: 2940, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.08_022, name: Cola, aliase: [], pv_monat: 2805, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.08_010, name: Sandwich, aliase: [], pv_monat: 2190, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.08_032, name: Cocktail, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.08_021, name: Mineralwasser, aliase: [], pv_monat: 1860, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.08_015, name: Popcorn, aliase: [], pv_monat: 1755, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.08_001, name: Eis, aliase: [], pv_monat: 1635, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.08_019, name: Kuchen, aliase: [], pv_monat: 1485, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.08_034, name: Schorle, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.08_023, name: Limonade, aliase: [], pv_monat: 1275, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.08_018, name: Crêpes, aliase: [], artikel: Crêpe, pv_monat: 1230, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.08_017, name: Waffeln, aliase: [], artikel: Waffel, pv_monat: 945, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.08_024, name: Eistee, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.08_003, name: Softeis, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.08_026, name: Smoothie, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.08_027, name: Milchshake, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.08_016, name: Obstsalat, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.08_004, name: Wassereis, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled, jackpot: true }
+  - { code: 05.05.08_011, name: Burger, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 05.05.08_012, name: Salat, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 05.05.08_014, name: Chips, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 05.05.08_025, name: Saft, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }

@@ -1,0 +1,65 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 22.04.04
+edition: "90"
+test: true
+gruppe: "22"
+untergruppe: "22.04"
+frage: Nenne ein technisches Gerät aus dem 20. Jahrhundert, das heute kaum noch genutzt wird.
+grenzen: null
+bereich: wissenschaft
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (22.04.04) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 9
+antworten:
+  - { code: 22.04.04_001, name: Videorekorder, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 22.04.04_002, name: VHS-Rekorder, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 22.04.04_003, name: Kassettenrekorder, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 22.04.04_004, name: Walkman, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 22.04.04_005, name: Discman, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 22.04.04_006, name: Röhrenfernseher, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 22.04.04_007, name: Röhrenradio, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 22.04.04_008, name: Schreibmaschine, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 22.04.04_009, name: Faxgerät, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 22.04.04_010, name: Anrufbeantworter, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 22.04.04_011, name: Pager, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 22.04.04_012, name: Beepers, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 22.04.04_013, name: Wählscheibentelefon, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 22.04.04_014, name: Telefonzelle, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 22.04.04_015, name: Dia-Projektor, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 22.04.04_016, name: Overheadprojektor, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 22.04.04_017, name: Diaprojektor, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 22.04.04_018, name: Filmprojektor, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 22.04.04_019, name: Super-8-Kamera, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 22.04.04_020, name: Polaroidkamera, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 22.04.04_021, name: Analoge Kamera, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 22.04.04_022, name: Kassettenkamera, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 22.04.04_023, name: Diskettenlaufwerk, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 22.04.04_024, name: Floppy-Disk, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 22.04.04_025, name: Minidisc-Player, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 22.04.04_026, name: CD-Player, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 22.04.04_027, name: Plattenspieler, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 22.04.04_028, name: Tonbandgerät, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 22.04.04_029, name: Reel-to-Reel-Tonband, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 22.04.04_030, name: Nadeldrucker, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 22.04.04_031, name: Lochkartenleser, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 22.04.04_032, name: Feldtelefon, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
+  - { code: 22.04.04_033, name: Taschenrechner mit Druckwerk, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 22.04.04_034, name: Fernschreiber, aliase: [], pv_monat: 43, status: Pregled, pv_quelle: rang }
+  - { code: 22.04.04_035, name: Telefax, aliase: [], pv_monat: 35, status: Pregled, pv_quelle: rang }
+  - { code: 22.04.04_036, name: PDA, aliase: [], pv_monat: 29, status: Pregled, pv_quelle: rang }
+  - { code: 22.04.04_037, name: Palm Pilot, aliase: [], pv_monat: 24, status: Pregled, pv_quelle: rang }
+  - { code: 22.04.04_038, name: Bildplattenspieler, aliase: [], pv_monat: 19, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 22.04.04_039, name: Laserdisc-Player, aliase: [], pv_monat: 16, status: Pregled, pv_quelle: rang }

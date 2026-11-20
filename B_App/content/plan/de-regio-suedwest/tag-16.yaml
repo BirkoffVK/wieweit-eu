@@ -1,0 +1,45 @@
+# Wie weit? Regio Südwest – Tag 16, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Pforzheim – Marburg: 322 km über Stuttgart, Limburg an der Lahn
+#   Pforzheim – Lörrach: 314 km über Heilbronn, Heidelberg
+#   Marburg – Lörrach: 387 km
+format: 2
+tag: 16
+netz: de-regio-suedwest
+stationen:
+  - pforzheim
+  - marburg
+  - loerrach
+trassen:
+  pforzheim>marburg:
+    ueber: [stuttgart, limburg]
+    km: 322
+    ids: [pforzheim, stuttgart, heilbronn, michelstadt, darmstadt, wiesbaden, limburg, giessen, marburg]
+  marburg>pforzheim:
+    ueber: [limburg, stuttgart]
+    km: 322
+    ids: [marburg, giessen, limburg, wiesbaden, darmstadt, michelstadt, heilbronn, stuttgart, pforzheim]
+  pforzheim>loerrach:
+    ueber: [heilbronn, heidelberg]
+    km: 314
+    ids: [pforzheim, heilbronn, heidelberg, bruchsal, karlsruhe, baden_baden, offenburg, freiburg, loerrach]
+  loerrach>pforzheim:
+    ueber: [heidelberg, heilbronn]
+    km: 314
+    ids: [loerrach, freiburg, offenburg, baden_baden, karlsruhe, bruchsal, heidelberg, heilbronn, pforzheim]
+  marburg>loerrach:
+    ueber: []
+    km: 387
+    ids: [marburg, giessen, bad_homburg, frankfurt, darmstadt, mannheim, heidelberg, bruchsal, karlsruhe, baden_baden, offenburg, freiburg, loerrach]
+  loerrach>marburg:
+    ueber: []
+    km: 387
+    ids: [loerrach, freiburg, offenburg, baden_baden, karlsruhe, bruchsal, heidelberg, mannheim, darmstadt, frankfurt, bad_homburg, giessen, marburg]
+hinfahrt:
+  - kat_suedwest_e90_05_05_04
+  - kat_suedwest_e90_14_04_09
+  - kat_suedwest_e90_21_05_09
+  - kat_suedwest_e90_06_03_04
+  - kat_suedwest_e90_18_04_09
+  - kat_suedwest_e90_23_06_09

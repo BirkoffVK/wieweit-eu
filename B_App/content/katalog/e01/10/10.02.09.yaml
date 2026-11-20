@@ -1,0 +1,57 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 10.02.09
+edition: "01"
+gruppe: "10"
+untergruppe: "10.02"
+frage: Nenne eine LKW- oder Nutzfahrzeugmarke.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 10 Auto, Technik & Elektronik.xlsx#10.02
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 7
+frage_quelle: Nenne eine LKW- oder Nutzfahrzeugmarke.
+antworten:
+  - { code: 10.02.09_001, name: Mercedes-Benz Trucks, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.09_002, name: MAN, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.09_003, name: Scania, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.09_004, name: Volvo Trucks, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.09_005, name: DAF, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.09_006, name: Iveco, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.09_007, name: Renault Trucks, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.09_008, name: Ford Trucks, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.09_009, name: Isuzu, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.09_010, name: Fuso, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.09_011, name: Hino, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.09_012, name: Tatra, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.09_013, name: Kamaz, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.09_014, name: Steyr, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.09_015, name: Unimog, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 10.02.09_016, name: Volkswagen Nutzfahrzeuge, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.09_017, name: Fiat Professional, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.09_018, name: Peugeot Nutzfahrzeuge, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.09_019, name: Citroën Nutzfahrzeuge, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.09_020, name: Opel Nutzfahrzeuge, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.09_021, name: Ford Pro, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.09_022, name: Maxus, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.09_023, name: Toyota Professional, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.09_024, name: Krone, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 10.02.09_025, name: Kögel, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.09_026, name: Liebherr, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.09_027, name: Mack Trucks, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.09_028, name: Kenworth, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.09_029, name: Peterbilt, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.09_030, name: Freightliner, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.09_031, name: International Trucks, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }

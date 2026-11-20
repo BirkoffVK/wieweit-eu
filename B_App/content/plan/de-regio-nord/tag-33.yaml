@@ -1,0 +1,45 @@
+# Wie weit? Regio Nord – Tag 33, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Cuxhaven – Lingen (Ems): 308 km über Nienburg/Weser
+#   Cuxhaven – Hildesheim: 332 km über Bremen, Wolfsburg
+#   Lingen (Ems) – Hildesheim: 300 km über Braunschweig
+format: 2
+tag: 33
+netz: de-regio-nord
+stationen:
+  - cuxhaven
+  - lingen
+  - hildesheim
+trassen:
+  cuxhaven>lingen:
+    ueber: [nienburg_weser]
+    km: 308
+    ids: [cuxhaven, bremerhaven, bremen, verden, nienburg_weser, diepholz, cloppenburg, lingen]
+  lingen>cuxhaven:
+    ueber: [nienburg_weser]
+    km: 308
+    ids: [lingen, cloppenburg, diepholz, nienburg_weser, verden, bremen, bremerhaven, cuxhaven]
+  cuxhaven>hildesheim:
+    ueber: [bremen, wolfsburg]
+    km: 332
+    ids: [cuxhaven, bremerhaven, bremen, verden, soltau, celle, gifhorn, wolfsburg, braunschweig, salzgitter, hildesheim]
+  hildesheim>cuxhaven:
+    ueber: [wolfsburg, bremen]
+    km: 332
+    ids: [hildesheim, salzgitter, braunschweig, wolfsburg, gifhorn, celle, soltau, verden, bremen, bremerhaven, cuxhaven]
+  lingen>hildesheim:
+    ueber: [braunschweig]
+    km: 300
+    ids: [lingen, cloppenburg, diepholz, nienburg_weser, hannover, peine, braunschweig, salzgitter, hildesheim]
+  hildesheim>lingen:
+    ueber: [braunschweig]
+    km: 300
+    ids: [hildesheim, salzgitter, braunschweig, peine, hannover, nienburg_weser, diepholz, cloppenburg, lingen]
+hinfahrt:
+  - kat_nord_e90_15_02_01
+  - kat_nord_e90_06_02_01
+  - kat_nord_e90_04_03_06
+  - kat_nord_e90_11_06_01
+  - kat_nord_e90_17_05_01
+  - kat_nord_e90_01_02_06

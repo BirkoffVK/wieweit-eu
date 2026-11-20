@@ -1,0 +1,44 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 02.02.09
+edition: "90"
+test: true
+gruppe: "02"
+untergruppe: "02.02"
+frage: Nenne eine Schweizer Stadt am Rhein oder an der Aare.
+grenzen: null
+bereich: geografie
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (02.02.09) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 5
+antworten:
+  - { code: 02.02.09_008, name: Bern, aliase: [], pv_monat: 15570, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.09_001, name: Basel, aliase: [], pv_monat: 15060, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.09_002, name: Schaffhausen, aliase: [], pv_monat: 6630, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.09_013, name: Biel/Bienne, aliase: [], pv_monat: 4590, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.09_012, name: Solothurn, aliase: [], pv_monat: 4560, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.09_010, name: Aarau, aliase: [], pv_monat: 4020, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.09_009, name: Thun, aliase: [], pv_monat: 3930, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.09_011, name: Olten, aliase: [], pv_monat: 3330, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.09_018, name: Interlaken, aliase: [], pv_monat: 2895, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 02.02.09_004, name: Kreuzlingen, aliase: [], pv_monat: 2610, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.09_003, name: Stein am Rhein, aliase: [], pv_monat: 2265, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 02.02.09_005, name: Rheinfelden AG, aliase: [], pv_monat: 2100, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.09_014, name: Brugg AG, aliase: [], artikel: Brugg, pv_monat: 1560, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.09_007, name: Laufenburg AG, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.09_006, name: Eglisau, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.09_015, name: Büren an der Aare, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.09_016, name: Wangen an der Aare, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.09_017, name: Nidau, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Pregled }

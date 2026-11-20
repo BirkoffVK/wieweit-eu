@@ -1,0 +1,47 @@
+# Wie weit? Regio Nord – Tag 35, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Hildesheim – Cuxhaven: 306 km über Verden (Aller), Hamburg
+#   Hildesheim – Fehmarn: 372 km über Gifhorn, Stade
+#   Cuxhaven – Fehmarn: 360 km über Verden (Aller)
+format: 2
+tag: 35
+netz: de-regio-nord
+test_opce: true
+stationen:
+  - hildesheim
+  - cuxhaven
+  - fehmarn
+trassen:
+  hildesheim>cuxhaven:
+    ueber: [verden, hamburg]
+    km: 306
+    ids: [hildesheim, hannover, nienburg_weser, verden, soltau, hamburg, stade, cuxhaven]
+  cuxhaven>hildesheim:
+    ueber: [hamburg, verden]
+    km: 306
+    ids: [cuxhaven, stade, hamburg, soltau, verden, nienburg_weser, hannover, hildesheim]
+  hildesheim>fehmarn:
+    ueber: [gifhorn, stade]
+    km: 372
+    ids: [hildesheim, peine, gifhorn, celle, soltau, stade, hamburg, bad_oldesloe, luebeck, fehmarn]
+  fehmarn>hildesheim:
+    ueber: [stade, gifhorn]
+    km: 372
+    ids: [fehmarn, luebeck, bad_oldesloe, hamburg, stade, soltau, celle, gifhorn, peine, hildesheim]
+  cuxhaven>fehmarn:
+    ueber: [verden]
+    km: 360
+    ids: [cuxhaven, bremerhaven, bremen, verden, soltau, hamburg, bad_oldesloe, luebeck, fehmarn]
+  fehmarn>cuxhaven:
+    ueber: [verden]
+    km: 360
+    ids: [fehmarn, luebeck, bad_oldesloe, hamburg, soltau, verden, bremen, bremerhaven, cuxhaven]
+hinfahrt:
+  - offen_badezimmer
+  - biersorten
+  - sportarten_ball
+  - raumfahrer
+  - laender_afrika
+  - zootiere

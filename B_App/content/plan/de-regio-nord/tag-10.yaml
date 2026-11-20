@@ -1,0 +1,45 @@
+# Wie weit? Regio Nord – Tag 10, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Heide – Norden: 399 km über Lüneburg
+#   Heide – Göttingen: 343 km über Uelzen
+#   Norden – Göttingen: 395 km über Jever, Salzgitter
+format: 2
+tag: 10
+netz: de-regio-nord
+stationen:
+  - heide
+  - norden
+  - goettingen
+trassen:
+  heide>norden:
+    ueber: [lueneburg]
+    km: 399
+    ids: [heide, itzehoe, elmshorn, hamburg, lueneburg, soltau, verden, bremen, oldenburg, leer, emden, norden]
+  norden>heide:
+    ueber: [lueneburg]
+    km: 399
+    ids: [norden, emden, leer, oldenburg, bremen, verden, soltau, lueneburg, hamburg, elmshorn, itzehoe, heide]
+  heide>goettingen:
+    ueber: [uelzen]
+    km: 343
+    ids: [heide, itzehoe, elmshorn, hamburg, lueneburg, uelzen, gifhorn, braunschweig, salzgitter, goslar, goettingen]
+  goettingen>heide:
+    ueber: [uelzen]
+    km: 343
+    ids: [goettingen, goslar, salzgitter, braunschweig, gifhorn, uelzen, lueneburg, hamburg, elmshorn, itzehoe, heide]
+  norden>goettingen:
+    ueber: [jever, salzgitter]
+    km: 395
+    ids: [norden, jever, wilhelmshaven, oldenburg, bremen, verden, nienburg_weser, hannover, peine, salzgitter, goslar, goettingen]
+  goettingen>norden:
+    ueber: [salzgitter, jever]
+    km: 395
+    ids: [goettingen, goslar, salzgitter, peine, hannover, nienburg_weser, verden, bremen, oldenburg, wilhelmshaven, jever, norden]
+hinfahrt:
+  - kat_nord_e90_21_02_01
+  - kat_nord_e90_13_06_01
+  - kat_nord_e90_18_05_06
+  - kat_nord_e90_16_05_06
+  - kat_nord_e90_22_06_01
+  - kat_nord_e90_08_01_06

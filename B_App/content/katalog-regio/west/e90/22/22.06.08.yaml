@@ -1,0 +1,56 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 22.06.08
+edition: "90"
+test: true
+gruppe: "22"
+untergruppe: "22.06"
+frage: Nenne eine Einheit für Flächen oder Volumen (z. B. Quadratmeter, Liter, Hektar).
+grenzen: null
+bereich: wissenschaft
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (22.06.08) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 9
+antworten:
+  - { code: 22.06.08_001, name: Quadratmeter, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 22.06.08_002, name: Quadratzentimeter, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 22.06.08_003, name: Quadratmillimeter, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 22.06.08_004, name: Quadratkilometer, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 22.06.08_005, name: Hektar, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 22.06.08_006, name: Ar, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 22.06.08_007, name: Quadratdezimeter, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 22.06.08_008, name: Quadratfuß, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 22.06.08_009, name: Quadratzoll, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 22.06.08_010, name: Quadratmeile, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 22.06.08_011, name: Acre, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 22.06.08_012, name: Morgen, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 22.06.08_013, name: Kubikmeter, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 22.06.08_014, name: Kubikzentimeter, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 22.06.08_015, name: Kubikmillimeter, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 22.06.08_016, name: Kubikdezimeter, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 22.06.08_017, name: Kubikkilometer, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 22.06.08_018, name: Liter, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 22.06.08_019, name: Milliliter, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 22.06.08_020, name: Zentiliter, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 22.06.08_021, name: Deziliter, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 22.06.08_022, name: Hektoliter, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 22.06.08_023, name: Mikroliter, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 22.06.08_024, name: Gallon, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 22.06.08_025, name: Pint, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 22.06.08_026, name: Quart, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 22.06.08_027, name: Fluid Ounce, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 22.06.08_028, name: Kubikfuß, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 22.06.08_029, name: Kubikzoll, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 22.06.08_030, name: Barrel, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang, jackpot: true }

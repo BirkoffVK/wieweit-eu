@@ -49,7 +49,6 @@ Zasebna stranica za moderaciju odgovora (odluka Kresimira 18. 11. 2026): **potpu
   vrijeme prvog upisa i koliko će se vožnji preračunati.
 - Polje uz upis: ime odgovora za **Heute gültig / Dauerhaft** (zadano: upis igrača), za **Alias von …** odabrati
   postojeći odgovor (popis se nudi dok tipkaš). **zurück** poništava odluku.
-- **Lustig?** → „Lustig ✓“ = kandidat za „Perle des Tages“ (neovisno o točnosti).
 - Nakon odluke stranica odmah pokrene preračun (Edge Function `fahrt`, `preracun`); ako ne uspije, igrač ga dobije
   čim otvori igru.
 - Osvježavanje: pri povratku na stranicu i svake 2 minute; broj otvorenih upisa gore desno i u naslovu kartice.

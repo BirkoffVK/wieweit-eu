@@ -1,0 +1,33 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 04.02.01
+edition: "01"
+gruppe: "04"
+untergruppe: "04.02"
+frage: Nenne eine deutsche Ostseeinsel.
+frage_quelle: Nenne eine deutsche Ostseeinsel.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Pregled
+quelle: R1 04 Seen, Berge & Natur - REVIZIJA.xlsx#R1.04.02
+stand: 2026-11-20
+pv_zeitraum: null
+antworten:
+  - { code: 04.02.01_001, name: Fehmarn, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 04.02.01_002, name: Rügen, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 04.02.01_003, name: Usedom, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 04.02.01_004, name: Poel, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 04.02.01_005, name: Hiddensee, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 04.02.01_006, name: Ummanz, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 04.02.01_007, name: Vilm, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 04.02.01_008, name: Greifswalder Oie, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }

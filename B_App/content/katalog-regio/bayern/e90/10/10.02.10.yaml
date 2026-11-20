@@ -1,0 +1,67 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 10.02.10
+edition: "90"
+test: true
+gruppe: "10"
+untergruppe: "10.02"
+frage: Nenne ein legendäres Oldtimer- oder Kultauto (z. B. VW Käfer, Trabant).
+grenzen: null
+bereich: alltag
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (10.02.10) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 9
+antworten:
+  - { code: 10.02.10_001, name: VW Käfer, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.10_002, name: Trabant 601, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.10_003, name: VW Bulli T1, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.10_004, name: VW Golf I, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.10_005, name: VW Scirocco, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.10_006, name: VW Karmann Ghia, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.10_007, name: Mercedes-Benz 300 SL, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.10_008, name: Mercedes-Benz W123, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.10_009, name: Mercedes-Benz Strich Acht, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 10.02.10_010, name: Mercedes-Benz 190 E, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.10_011, name: BMW 2002, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.10_012, name: BMW Isetta, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.10_013, name: BMW E30, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.10_014, name: BMW M1, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.10_015, name: Audi Quattro, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.10_016, name: Opel Manta, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.10_017, name: Opel Kadett, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.10_018, name: Opel GT, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.10_019, name: Ford Capri, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.10_020, name: Ford Mustang, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.10_021, name: Ford Model T, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.10_022, name: Porsche 911, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.10_023, name: Porsche 356, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.10_024, name: Porsche 914, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.10_025, name: Fiat 500, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.10_026, name: Fiat 124 Spider, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.10_027, name: Citroën 2CV, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.10_028, name: Citroën DS, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.10_029, name: Renault 4, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.10_030, name: Renault 5, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.10_031, name: Mini Cooper, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.10_032, name: DeLorean DMC-12, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 10.02.10_033, name: Jaguar E-Type, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.10_034, name: Volvo P1800, aliase: [], pv_monat: 43, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.10_035, name: Saab 900, aliase: [], pv_monat: 35, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.10_036, name: Lancia Delta Integrale, aliase: [], pv_monat: 29, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.10_037, name: Alfa Romeo Spider, aliase: [], pv_monat: 24, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.10_038, name: Wartburg 353, aliase: [], pv_monat: 19, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.10_039, name: NSU Ro 80, aliase: [], pv_monat: 16, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.10_040, name: Dodge Charger, aliase: [], pv_monat: 13, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.10_041, name: Chevrolet Corvette, aliase: [], pv_monat: 11, status: Pregled, pv_quelle: rang }

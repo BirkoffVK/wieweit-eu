@@ -1,0 +1,45 @@
+# Wie weit? Regio Bayern – Tag 6, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Bad Kissingen – Eichstätt: 304 km über Coburg, Weiden in der Oberpfalz
+#   Bad Kissingen – Bad Reichenhall: 400 km über Bayreuth
+#   Eichstätt – Bad Reichenhall: 304 km über Neumarkt in der Oberpfalz, Deggendorf
+format: 2
+tag: 6
+netz: de-regio-bayern
+stationen:
+  - bad_kissingen
+  - eichstaett
+  - bad_reichenhall
+trassen:
+  bad_kissingen>eichstaett:
+    ueber: [coburg, weiden]
+    km: 304
+    ids: [bad_kissingen, schweinfurt, coburg, kulmbach, bayreuth, weiden, amberg, neumarkt, eichstaett]
+  eichstaett>bad_kissingen:
+    ueber: [weiden, coburg]
+    km: 304
+    ids: [eichstaett, neumarkt, amberg, weiden, bayreuth, kulmbach, coburg, schweinfurt, bad_kissingen]
+  bad_kissingen>bad_reichenhall:
+    ueber: [bayreuth]
+    km: 400
+    ids: [bad_kissingen, schweinfurt, bamberg, bayreuth, amberg, regensburg, landshut, altoetting, traunstein, bad_reichenhall]
+  bad_reichenhall>bad_kissingen:
+    ueber: [bayreuth]
+    km: 400
+    ids: [bad_reichenhall, traunstein, altoetting, landshut, regensburg, amberg, bayreuth, bamberg, schweinfurt, bad_kissingen]
+  eichstaett>bad_reichenhall:
+    ueber: [neumarkt, deggendorf]
+    km: 304
+    ids: [eichstaett, neumarkt, regensburg, straubing, deggendorf, altoetting, traunstein, bad_reichenhall]
+  bad_reichenhall>eichstaett:
+    ueber: [deggendorf, neumarkt]
+    km: 304
+    ids: [bad_reichenhall, traunstein, altoetting, deggendorf, straubing, regensburg, neumarkt, eichstaett]
+hinfahrt:
+  - kat_bayern_e90_12_02_05
+  - kat_bayern_e90_04_03_05
+  - kat_bayern_e90_15_05_05
+  - kat_bayern_e90_09_01_05
+  - kat_bayern_e90_01_01_10
+  - kat_bayern_e90_11_06_05

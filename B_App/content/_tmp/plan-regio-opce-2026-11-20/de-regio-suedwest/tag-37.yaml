@@ -1,0 +1,47 @@
+# Wie weit? Regio Südwest – Tag 37, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Titisee-Neustadt – Hanau: 389 km über Ulm
+#   Titisee-Neustadt – Schwäbisch Gmünd: 300 km über Heidelberg
+#   Hanau – Schwäbisch Gmünd: 335 km über Schwäbisch Hall, Bruchsal
+format: 2
+tag: 37
+netz: de-regio-suedwest
+test_opce: true
+stationen:
+  - titisee_neustadt
+  - hanau
+  - schwaebisch_gmuend
+trassen:
+  titisee_neustadt>hanau:
+    ueber: [ulm]
+    km: 389
+    ids: [titisee_neustadt, villingen_schwenningen, tuttlingen, sigmaringen, biberach, ulm, heidenheim, aalen, crailsheim, bad_mergentheim, wertheim, hanau]
+  hanau>titisee_neustadt:
+    ueber: [ulm]
+    km: 389
+    ids: [hanau, wertheim, bad_mergentheim, crailsheim, aalen, heidenheim, ulm, biberach, sigmaringen, tuttlingen, villingen_schwenningen, titisee_neustadt]
+  titisee_neustadt>schwaebisch_gmuend:
+    ueber: [heidelberg]
+    km: 300
+    ids: [titisee_neustadt, triberg, freudenstadt, baden_baden, karlsruhe, bruchsal, heidelberg, heilbronn, schwaebisch_hall, schwaebisch_gmuend]
+  schwaebisch_gmuend>titisee_neustadt:
+    ueber: [heidelberg]
+    km: 300
+    ids: [schwaebisch_gmuend, schwaebisch_hall, heilbronn, heidelberg, bruchsal, karlsruhe, baden_baden, freudenstadt, triberg, titisee_neustadt]
+  hanau>schwaebisch_gmuend:
+    ueber: [schwaebisch_hall, bruchsal]
+    km: 335
+    ids: [hanau, wertheim, bad_mergentheim, schwaebisch_hall, heilbronn, bruchsal, pforzheim, stuttgart, goeppingen, schwaebisch_gmuend]
+  schwaebisch_gmuend>hanau:
+    ueber: [bruchsal, schwaebisch_hall]
+    km: 335
+    ids: [schwaebisch_gmuend, goeppingen, stuttgart, pforzheim, bruchsal, heilbronn, schwaebisch_hall, bad_mergentheim, wertheim, hanau]
+hinfahrt:
+  - kartoffelsorten
+  - muskeln
+  - offen_strand
+  - kinderspiele
+  - laender_suedamerika
+  - vornamen_w

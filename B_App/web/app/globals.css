@@ -78,6 +78,7 @@ button, input, select { font: inherit; color: inherit; }
 /* naziv se nikad ne prelama: na uskom zaslonu se smanjuje (18. 11. 2026) */
 .marke { font: inherit; font-weight: 700; font-size: clamp(1.05rem, 5vw, 1.35rem); letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; white-space: nowrap; flex: none; background: none; border: 0; padding: 0; color: inherit; cursor: pointer; }
 .marke-logo { height: 1.2em; width: auto; flex: none; }
+.marke-regio { font-size: 0.62em; font-weight: 600; color: var(--gelb-text); border: 1px solid var(--linie); border-radius: 999px; padding: 1px 8px; } /* Sprint 10b */
 .gelb { color: var(--gelb); }
 .kopf-info { display: flex; gap: 12px; color: var(--leise); font-size: 0.9rem; align-items: center; white-space: nowrap; flex: none; }
 .kopf-info .km { color: var(--gelb-text); font-weight: 600; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
@@ -87,6 +88,10 @@ button, input, select { font: inherit; color: inherit; }
 .konto-knopf.an { border-color: #3FAD6A; }
 .konto-knopf.an .konto-figur { filter: none; opacity: 1; }
 .konto-haken { position: absolute; right: -4px; bottom: -4px; width: 16px; height: 16px; border-radius: 50%; background: #3FAD6A; color: #fff; font-size: 10px; line-height: 16px; font-weight: 700; text-align: center; }
+/* Sprint 15 (A3): gost – pilula „Anmelden“ (kao .liga-knopf); na uskom zaslonu samo ikona (blok max-width: 480px niže) */
+.konto-knopf.gast { width: auto; gap: 6px; padding: 0 12px 0 9px; }
+.konto-knopf.gast .konto-figur { filter: none; opacity: 0.8; }
+.konto-text { font-size: 0.85rem; font-weight: 600; color: var(--tinte); }
 @media (max-width: 420px) { .kopf-info { gap: 8px; } }
 .leise { color: var(--leise); }
 .klein { font-size: 0.82rem; }
@@ -152,6 +157,8 @@ h3 { font-size: 1.05rem; margin: 0 0 4px; }
 .knopf.haupt { background: var(--gelb); color: #111; border-color: var(--gelb); }
 .knopf.gross { padding: 15px 18px; font-size: 1.1rem; }
 .knopf:disabled { opacity: 0.45; cursor: default; }
+/* Sprint 15 (G1): onemogućen glavni gumb – neutralan i čitljiv (kontrast teksta ≥ 3:1 u obje teme), razlog piše na gumbu ili uz njega */
+.knopf.haupt:disabled { background: var(--flaeche-2); color: var(--leise); border-color: var(--linie); opacity: 1; }
 .zeile { display: flex; gap: 10px; flex-wrap: wrap; }
 .zeile .knopf { flex: 1; }
 
@@ -182,6 +189,34 @@ h3 { font-size: 1.05rem; margin: 0 0 4px; }
 .pruefung .offen { color: #8a6d00; }
 .pruefung .anerkannt { color: #2e8b57; }
 .pruefung .abgelehnt { color: #9a3b3b; }
+/* 04d: usporedba s ostalima nakon vožnje */
+.vergleich { background: var(--flaeche); border: 1px solid var(--linie); border-radius: 14px; padding: 12px 16px; margin: 12px 0; box-shadow: var(--schatten); }
+.vergleich p { margin: 0 0 6px; }
+.vergleich-kopf { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+.vergleich-kopf h3 { margin: 0; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--leise); }
+.vergleich-tabs { display: flex; gap: 4px; }
+.vergleich-tabs button { border: 1px solid var(--linie); background: var(--flaeche-2); color: var(--tinte); border-radius: 999px; padding: 4px 14px; cursor: pointer; font-weight: 600; touch-action: manipulation; }
+.vergleich-tabs button.an { background: var(--gelb); border-color: var(--gelb); color: #111; }
+.vergleich-titel { font-size: 1.15rem; font-weight: 700; margin: 2px 0 10px !important; }
+.vergleich-titel .block { display: block; font-weight: 400; margin-top: 2px; }
+.vergleich-zahl { display: inline-block; background: var(--gelb); color: #111; border: 2px solid #111; border-radius: 8px; padding: 0 8px; margin: 0 3px; }
+.histo { display: flex; align-items: flex-end; gap: 3px; height: 110px; padding-top: 20px; border-bottom: 1px solid var(--linie); }
+.histo div { flex: 1; position: relative; min-height: 2px; border-radius: 3px 3px 0 0; background: var(--linie); }
+.histo div.hinter { background: var(--teal-hell); }
+.histo div.du { background: var(--gelb); }
+.histo div.du::after { content: "Du"; position: absolute; top: -19px; left: 50%; transform: translateX(-50%); font-size: 0.72rem; font-weight: 700; background: var(--gelb); color: #111; border-radius: 4px; padding: 0 5px; }
+.histo-achse { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--leise); margin: 3px 0 8px; }
+.vergleich-legende { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.9rem; }
+.vergleich-legende i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; background: var(--linie); }
+.vergleich-legende i.hinter { background: var(--teal-hell); }
+
+/* 04a: jedan kandidat po pitanju */
+.kandidatur { margin: 0 0 8px; }
+.kandidatur p { margin: 0 0 6px; }
+.kandidat-wahl { list-style: none; margin: 0 0 6px; padding: 0; }
+.kandidat-wahl li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px solid var(--linie); }
+.kandidat-wahl li:last-child { border-bottom: 0; }
+.knopf.klein { padding: 6px 10px; font-size: 0.85rem; border-radius: 10px; }
 .vorschlag p { margin: 0 0 10px; font-size: 1.1rem; }
 
 /* ---------- vožnja ---------- */
@@ -276,9 +311,12 @@ h3 { font-size: 1.05rem; margin: 0 0 4px; }
 
 /* ---------- navigacija (mobitel: traka dolje, računalo: u zaglavlju) ---------- */
 .navi { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; justify-content: space-around; background: var(--flaeche); border-top: 1px solid var(--linie); padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); box-shadow: 0 -2px 12px rgba(20, 25, 27, 0.06); }
-.navi button { flex: 1; background: none; border: 0; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 2px; color: var(--leise); font-size: 0.68rem; font-weight: 600; cursor: pointer; border-radius: 10px; }
+.navi button, .navi a { flex: 1; background: none; border: 0; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 2px; color: var(--leise); font-size: 0.68rem; font-weight: 600; cursor: pointer; border-radius: 10px; }
 .navi-emoji { font-size: 1.3rem; line-height: 1.1; }
 .navi button.an { color: var(--tinte); background: var(--flaeche-2); }
+.navi a { text-decoration: none; }
+.hilfe-knopf { font-weight: 700; color: var(--leise); }
+.link-knopf { background: none; border: 0; padding: 0; color: var(--teal-hell); cursor: pointer; font: inherit; text-decoration: underline; }
 .navi.versteckt { display: none; }
 .seite { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 
@@ -287,6 +325,13 @@ h3 { font-size: 1.05rem; margin: 0 0 4px; }
 .mini-karte .karte { aspect-ratio: auto; height: 150px; max-height: none; transition: height 0.2s ease; }
 @media (pointer: coarse) {
   .mini-karte.klein .karte { height: 72px; }
+  /* Sprint 15 (G2): dodirne površine ≥ 44×44 px; okrugle ikone u zaglavlju ostaju 34 px, dodirna površina se širi oko njih */
+  .thema { position: relative; }
+  .thema::after { content: ""; position: absolute; inset: -5px; }
+  .liga-tage button { min-height: 44px; min-width: 44px; }
+  .lt-weg { min-width: 44px; min-height: 44px; }
+  .link-knopf { padding: 11px 0; margin: -11px 0; }
+  .fg-spruenge button { min-height: 44px; }
 }
 
 /* ---------- prikazi: Karte, Statistik, Mehr ---------- */
@@ -308,6 +353,7 @@ h3 { font-size: 1.05rem; margin: 0 0 4px; }
 .tl-wert { grid-column: 2; grid-row: 1 / span 2; align-self: center; text-align: right; font-variant-numeric: tabular-nums; }
 .tl-info { grid-column: 1 / -1; color: var(--leise); font-size: 0.8rem; }
 .aenderungen { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 0.92rem; }
+.spiele-liste { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; } /* Sprint 10b: izbor igre */
 .mehr-zeile { justify-content: space-between; align-items: center; }
 
 /* ---------- široki ekran: navigacija gore, karta lijevo, sadržaj desno ---------- */
@@ -315,7 +361,7 @@ h3 { font-size: 1.05rem; margin: 0 0 4px; }
   .seite { max-width: 1180px; padding-bottom: 32px; }
   .kopf { position: sticky; top: 0; z-index: 20; background: var(--bg); gap: 16px; }
   .navi { position: static; z-index: auto; flex: 1; justify-content: center; gap: 4px; background: none; border: 0; box-shadow: none; padding: 0; }
-  .navi button { flex: 0 0 auto; flex-direction: row; gap: 6px; font-size: 0.9rem; padding: 6px 12px; }
+  .navi button, .navi a { flex: 0 0 auto; flex-direction: row; gap: 6px; font-size: 0.9rem; padding: 6px 12px; }
   .navi-emoji { font-size: 1.05rem; }
   .navi.versteckt { display: flex; visibility: hidden; }
 }
@@ -323,7 +369,7 @@ h3 { font-size: 1.05rem; margin: 0 0 4px; }
 @media (min-width: 900px) and (max-width: 1150px) {
   .kopf { gap: 10px; }
   .marke { font-size: 1.15rem; }
-  .navi button { padding: 6px 8px; font-size: 0.84rem; gap: 4px; }
+  .navi button, .navi a { padding: 6px 8px; font-size: 0.84rem; gap: 4px; }
   .kopf-info { gap: 8px; }
 }
 @media (min-width: 900px) {
@@ -338,7 +384,9 @@ h3 { font-size: 1.05rem; margin: 0 0 4px; }
   .seite > .karte-rahmen .karte,
   .mini-karte .karte { aspect-ratio: 3 / 4; height: auto; max-height: calc(100dvh - 90px); }
   .mini-karte { margin: 0; }
-  .seite.ohne-karte { max-width: 760px; }
+  /* Sprint 15 (A3): stranice bez karte – zaglavlje široko kao u igri (prije 728 px → navigacija i ikone izlazile van),
+     sadržaj i dalje u stupcu od 760 px */
+  .seite.ohne-karte > :not(.kopf) { width: 100%; max-width: 728px; margin-left: auto; margin-right: auto; }
 }
 
 /* ---------- animacije: vozilo, osvajanje polja, Replay ---------- */
@@ -368,7 +416,10 @@ h3 { font-size: 1.05rem; margin: 0 0 4px; }
 .dw-nr { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--tinte); color: var(--flaeche); font-size: 0.75rem; }
 .dw-reihe { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .dw-reihe.zwei { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.dw-bhf { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 64px; padding: 8px 6px; background: var(--flaeche-2); border: 2px solid var(--linie); border-radius: 12px; font-weight: 600; font-size: 0.95rem; line-height: 1.15; text-align: center; color: var(--tinte); cursor: pointer; overflow-wrap: anywhere; }
+.dw-bhf { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 64px; padding: 8px 6px; background: var(--flaeche-2); border: 2px solid var(--linie); border-radius: 12px; font-weight: 600; font-size: 0.95rem; line-height: 1.15; text-align: center; color: var(--tinte); cursor: pointer;
+  /* Sprint 15 (C2): rastavljanje po slogovima s crticom (lang="de"), ne lom po znaku; imena se ne skraćuju */
+  overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; text-wrap: balance; }
+@media (max-width: 420px) { .dw-bhf { font-size: 0.88rem; padding: 8px 4px; } }
 .dw-bhf small { font-weight: 500; color: var(--leise); font-size: 0.78rem; }
 .dw-bhf:hover { border-color: var(--tinte); }
 .dw-bhf:focus-visible { outline: 3px solid var(--gelb); outline-offset: 2px; }
@@ -423,3 +474,117 @@ h3 { font-size: 1.05rem; margin: 0 0 4px; }
 .fg-rot { background: var(--rot); border-color: var(--rot); color: #fff; }
 .konto-links { gap: 8px; flex-wrap: wrap; }
 .konto-links .knopf { padding: 6px 12px; font-size: 0.88rem; }
+
+/* Sprint 06a – Fahrtenbuch (osobna arhiva po mjesecima) */
+.fb-monat h4 { margin: 14px 0 6px; font-size: 0.95rem; }
+.fb-archiv li { display: block; padding: 0; }
+.fb-archiv summary { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; padding: 8px 12px; cursor: pointer; list-style: none; }
+.fb-archiv summary::-webkit-details-marker { display: none; }
+.fb-archiv details[open] summary { border-bottom: 1px solid var(--linie); }
+.fb-archiv li.fb-zu summary { opacity: 0.8; }
+.fb-detail, .fb-schloss { padding: 8px 12px 10px; }
+.fb-detail h5 { margin: 6px 0; font-size: 0.85rem; color: var(--leise); }
+.fb-archiv .fahrtenbuch li.fb-frage { display: grid; }
+
+/* Tekst pitanja: stalna visina, dugačka pitanja se smanjuju (FrageText u Spiel.tsx, 20. 11. 2026) */
+.frage-text { height: 5.1rem; margin: 0; overflow: hidden; display: flex; align-items: center; line-height: 1.22; overflow-wrap: anywhere; hyphens: auto; }
+@media (min-width: 700px) { .frage-text { height: 4.2rem; } }
+
+/* Sprint 06b – Abo i proba */
+.abo p { margin: 0 0 8px; }
+.abo .ok { color: #3FAD6A; }
+.abo .zeile { margin: 6px 0; }
+.abo-preise .knopf { white-space: nowrap; }
+.probe-wahl { margin: 8px 0; }
+.probe-wahl .spiele-liste { margin: 6px 0 10px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+/* Sprint 06b – Fahrtenbuch kao kalendar */
+.fb-kal-kopf { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 10px 0 6px; }
+.fb-kal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+/* Sprint 15 (B4): kalendar uži na računalu (≈ 330 px visine i sa 6 tjedana), strelice ≥ 44×44 px */
+.fb-kal, .fb-kal-kopf, .fb-tag { max-width: 360px; }
+.fb-kal-kopf .knopf.klein { min-width: 44px; min-height: 44px; font-size: 1.1rem; }
+.fb-kal-wt { text-align: center; font-size: 0.75rem; color: var(--leise); }
+.fb-kal-tag { aspect-ratio: 1 / 1; border-radius: 8px; border: 1px solid var(--linie); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; font-size: 0.8rem; text-decoration: none; color: inherit; line-height: 1.1;
+  background: color-mix(in srgb, var(--gelb) calc(var(--staerke, 0) * 70%), var(--flaeche)); }
+.fb-kal-tag.leer { background: transparent; color: var(--leise); border-style: dashed; opacity: 0.6; }
+.fb-kal-tag.heute { outline: 2px solid var(--teal); outline-offset: -2px; }
+.fb-kal-tag.gewaehlt { border-color: var(--text, currentColor); border-width: 2px; }
+.fb-kal-nr { font-size: 0.7rem; opacity: 0.75; }
+.fb-kal-km { font-weight: 700; font-variant-numeric: tabular-nums; }
+.fb-tag { margin-top: 10px; background: var(--flaeche); border: 1px solid var(--linie); border-radius: 12px; }
+.fb-tag-kopf { margin: 0; padding: 8px 12px; }
+
+/* Sprint 12 – izbornik liga u zaglavlju, oznake liga u Fahrtenbuch kalendaru */
+.liga-wahl { position: relative; }
+.liga-knopf { border: 1px solid var(--linie); background: var(--flaeche); color: inherit; border-radius: 999px; padding: 4px 10px; font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.liga-liste { position: absolute; right: 0; top: calc(100% + 6px); z-index: 50; list-style: none; margin: 0; padding: 6px; min-width: 190px;
+  background: var(--flaeche); border: 1px solid var(--linie); border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+.liga-liste button { display: flex; justify-content: space-between; gap: 10px; width: 100%; padding: 8px 10px; border: 0; background: none; color: inherit; font: inherit; text-align: left; border-radius: 8px; cursor: pointer; }
+.liga-liste button:hover, .liga-liste button.an { background: var(--flaeche-2); }
+.liga-liste button.an { font-weight: 700; }
+.liga-zeichen { display: inline-flex; gap: 4px; }
+.fb-kal-ligen { display: flex; gap: 1px; font-size: 0.55rem; line-height: 1; }
+.fb-kal-ligen i { font-style: normal; font-weight: 700; padding: 0 2px; border-radius: 3px; background: var(--flaeche-2); }
+.fb-liga { display: inline-block; margin-right: 6px; font-size: 0.75rem; font-weight: 700; color: var(--teal); }
+@media (max-width: 420px) { .liga-knopf { padding: 3px 8px; font-size: 0.82rem; } }
+/* mobitel: mjesto za izbornik liga – tema je u Mehr, Tag u karti dana, „Regio“ se podrazumijeva */
+@media (max-width: 480px) {
+  .kopf-info > .thema:not(.hilfe-knopf):not(.konto-knopf) { display: none; }
+  .liga-praefix { display: none; }
+}
+/* Sprint 15 (A3): natpis „Anmelden“ samo gdje stane (izmjereno 20. 11. 2026: 600–899 px i od 1100 px; uže se zaglavlje
+   lomilo ili izlazilo van); inače ikona s aria-label „Anmelden“. Na 900–1099 px (navigacija gore) skriva se i gumb teme
+   (ima ga Mehr → Darstellung), da stane i Regio-Liga s najduljim nazivom. */
+@media (max-width: 599px), (min-width: 900px) and (max-width: 1099px) {
+  .konto-knopf.gast { width: 34px; padding: 0; }
+  .konto-text { display: none; }
+}
+@media (min-width: 900px) and (max-width: 1099px) {
+  .kopf-info > .thema:not(.hilfe-knopf):not(.konto-knopf) { display: none; }
+}
+@media (max-width: 420px) { .kopf-tag { display: none; } }
+
+/* Sprint 13 – privatne lige i pozivnice */
+.einladung { border: 2px solid var(--gelb); border-radius: 14px; padding: 12px 14px; margin: 0 0 16px; background: var(--flaeche); }
+.einladung.fehler { border-color: var(--rot); }
+.einladung p { margin: 0 0 8px; }
+.einladung-name { display: flex; flex-direction: column; gap: 4px; margin: 6px 0 10px; }
+.einladung-name input { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--linie); background: var(--flaeche-2); color: inherit; font: inherit; }
+.ligen-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.ligen-liste button { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; text-align: left; padding: 10px 12px;
+  border: 1px solid var(--linie); border-radius: 12px; background: var(--flaeche); color: inherit; font: inherit; cursor: pointer; }
+.ligen-liste button .leise { grid-column: 1; }
+.ligen-liste button [aria-hidden] { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 1.3rem; color: var(--leise); }
+.liga-detail h3 { margin: 8px 0; }
+.liga-tage { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
+.liga-tage button { border: 1px solid var(--linie); background: var(--flaeche); color: inherit; border-radius: 999px; padding: 4px 12px; font: inherit; cursor: pointer; }
+.liga-tage button.an { background: var(--gelb); color: #111; border-color: var(--gelb); font-weight: 700; }
+.liga-tabelle { list-style: none; margin: 8px 0 14px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.liga-tabelle li { display: grid; grid-template-columns: 2rem 1fr auto auto; gap: 8px; align-items: center; padding: 8px 10px;
+  border: 1px solid var(--linie); border-radius: 12px; background: var(--flaeche); }
+.liga-tabelle li.ich { border-color: var(--gelb); border-width: 2px; }
+.lt-platz { font-weight: 700; text-align: center; color: var(--gelb-text); }
+.lt-name { display: flex; flex-direction: column; font-weight: 600; min-width: 0; }
+.lt-strecke { font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lt-wert { display: flex; flex-direction: column; align-items: flex-end; font-variant-numeric: tabular-nums; }
+.lt-weg { border: 0; background: none; color: var(--leise); cursor: pointer; font-size: 0.9rem; padding: 2px 4px; }
+.liga-einladen { margin: 10px 0; }
+.liga-code { letter-spacing: 0.12em; font-family: ui-monospace, monospace; }
+.liga-frage { border: 1px solid var(--linie); border-radius: 12px; padding: 10px 12px; margin: 10px 0; background: var(--flaeche-2); }
+.liga-frage p { margin: 0 0 8px; }
+.ok { color: #3FAD6A; }
+/* Sprint 15 – Fahrgast: brzi skokovi, naslov odjeljka u KontoBoxu, oznaka polja, sidra; Heute: blok s gumbom Abfahrt; Mehr */
+.fg-spruenge { display: flex; gap: 6px; overflow-x: auto; white-space: nowrap; padding: 2px 0 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.fg-spruenge::-webkit-scrollbar { display: none; }
+.fg-spruenge button { flex: none; border: 1px solid var(--linie); background: var(--flaeche); color: inherit; border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+.fg-titel { margin: 4px 0 0; }
+.konto-form { flex-wrap: wrap; }
+.konto-label { flex-basis: 100%; font-size: 0.85rem; font-weight: 600; color: var(--leise); }
+[id^="fg-"] { scroll-margin-top: 12px; }
+@media (min-width: 900px) { [id^="fg-"] { scroll-margin-top: 84px; } }
+.abfahrt-block { display: flex; flex-direction: column; gap: 8px; margin: 0 0 10px; }
+.abfahrt-block .speicher-hinweis { margin: 0; }
+.aelter summary { cursor: pointer; color: var(--leise); font-size: 0.92rem; margin: 2px 0 6px; }
+.lt-gast { margin-left: 6px; font-size: 0.7rem; font-weight: 600; color: var(--leise); border: 1px solid var(--linie); border-radius: 999px; padding: 0 6px; vertical-align: middle; }

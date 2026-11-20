@@ -1,0 +1,56 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 13.01.05
+edition: "90"
+test: true
+gruppe: "13"
+untergruppe: "13.01"
+frage: Nenne eine internationale Krimiserie aus den USA oder Großbritannien.
+grenzen: null
+bereich: kultur
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (13.01.05) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 8
+antworten:
+  - { code: 13.01.05_001, name: "CSI: Den Tätern auf der Spur", aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.05_002, name: "CSI: Miami", aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.05_003, name: "CSI: NY", aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.05_004, name: Criminal Minds, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.05_005, name: Law & Order, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.05_006, name: "Law & Order: SVU", aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.05_007, name: NCIS, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.05_008, name: "NCIS: Los Angeles", aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.05_009, name: The Mentalist, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.05_010, name: Castle, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.05_011, name: Bones, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.05_012, name: Sherlock, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.05_013, name: Luther, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.05_014, name: Broadchurch, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.05_015, name: Line of Duty, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.05_016, name: Inspector Barnaby, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.05_017, name: Inspector Morse, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.05_018, name: Vera, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.05_019, name: Happy Valley, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.05_020, name: True Detective, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.05_021, name: Mindhunter, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.05_022, name: Fargo, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 13.01.05_023, name: The Wire, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.05_024, name: The Blacklist, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.05_025, name: Dexter, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.05_026, name: Mare of Easttown, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.05_027, name: The Killing, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.05_028, name: Blue Bloods, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.05_029, name: Elementary, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.05_030, name: Hawaii Five-0, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang, jackpot: true }

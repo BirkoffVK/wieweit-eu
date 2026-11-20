@@ -1,0 +1,67 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 22.05.10
+edition: "90"
+test: true
+gruppe: "22"
+untergruppe: "22.05"
+frage: Nenne einen Begriff rund um Klimawandel und Umweltschutz (z. B. Treibhauseffekt, Recycling).
+grenzen: null
+bereich: wissenschaft
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (22.05.10) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 10
+antworten:
+  - { code: 22.05.10_001, name: Klimawandel, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.10_002, name: Globale Erwärmung, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.10_003, name: Treibhauseffekt, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.10_004, name: CO2, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.10_005, name: Kohlendioxid, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.10_006, name: Methan, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.10_007, name: Treibhausgas, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.10_008, name: Emissionen, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.10_009, name: CO2-Fußabdruck, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.10_010, name: Klimaschutz, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.10_011, name: Klimaneutralität, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.10_012, name: Dekarbonisierung, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.10_013, name: Energiewende, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.10_014, name: Erneuerbare Energien, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.10_015, name: Photovoltaik, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.10_016, name: Windkraft, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.10_017, name: Wasserkraft, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.10_018, name: Wärmepumpe, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.10_019, name: Energiesparen, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.10_020, name: Recycling, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.10_021, name: Mülltrennung, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.10_022, name: Kreislaufwirtschaft, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.10_023, name: Nachhaltigkeit, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.10_024, name: Umweltschutz, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.10_025, name: Naturschutz, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.10_026, name: Artensterben, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.10_027, name: Biodiversität, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.10_028, name: Entwaldung, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.10_029, name: Aufforstung, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.10_030, name: Meeresspiegelanstieg, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.10_031, name: Gletscherschmelze, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.10_032, name: Dürre, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.10_033, name: Hitzewelle, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.10_034, name: Extremwetter, aliase: [], pv_monat: 43, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.10_035, name: Klimaanpassung, aliase: [], pv_monat: 35, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.10_036, name: Emissionshandel, aliase: [], pv_monat: 29, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 22.05.10_037, name: Pariser Klimaabkommen, aliase: [], pv_monat: 24, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.10_038, name: Klimakonferenz, aliase: [], pv_monat: 19, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.10_039, name: Plastikvermeidung, aliase: [], pv_monat: 16, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.10_040, name: Mikroplastik, aliase: [], pv_monat: 13, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 22.05.10_041, name: Elektromobilität, aliase: [], pv_monat: 11, status: Pregled, pv_quelle: rang }

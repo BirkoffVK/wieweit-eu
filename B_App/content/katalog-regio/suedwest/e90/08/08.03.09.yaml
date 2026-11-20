@@ -1,0 +1,56 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 08.03.09
+edition: "90"
+test: true
+gruppe: "08"
+untergruppe: "08.03"
+frage: Nenne ein Element in einem Ziergarten oder Vorgarten (z. B. Gartenteich).
+grenzen: null
+bereich: essen
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (08.03.09) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 8
+antworten:
+  - { code: 08.03.09_001, name: Gartenteich, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.09_002, name: Blumenbeet, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.09_003, name: Rosenbeet, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.09_004, name: Steingarten, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.09_005, name: Zierbrunnen, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.09_006, name: Springbrunnen, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.09_007, name: Gartenweg, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.09_008, name: Rasenfläche, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.09_009, name: Hecke, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.09_010, name: Gartenbank, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.09_011, name: Vogeltränke, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.09_012, name: Skulptur, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.09_013, name: Gartenfigur, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 08.03.09_014, name: Pergola, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.09_015, name: Rosenbogen, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.09_016, name: Hochbeet, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.09_017, name: Kräuterspirale, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.09_018, name: Kiesbeet, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.09_019, name: Ziergras, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.09_020, name: Blumenkübel, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.09_021, name: Findling, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.09_022, name: Wasserspiel, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.09_023, name: Gartentreppe, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.09_024, name: Staudenbeet, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.09_025, name: Buchsbaumkugel, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 08.03.09_026, name: Gartenbeleuchtung, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.09_027, name: Zierbaum, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.09_028, name: Beetumrandung, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.09_029, name: Gartentor, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.09_030, name: Gartentisch, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }

@@ -1,0 +1,58 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 03.04.02
+edition: "01"
+gruppe: "03"
+untergruppe: "03.04"
+frage: Nenne einen großen Flughafen in Europa (außerhalb Deutschlands).
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 03 Verkehr, Bahn & Autobahn.xlsx#03.04
+stand: 2026-11-19
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 7
+frage_quelle: Nenne einen großen Flughafen in Europa (außerhalb Deutschlands).
+antworten:
+  - { code: 03.04.02_008, name: Flughafen Istanbul, aliase: [], pv_monat: 5430, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.02_011, name: Flughafen Wien, aliase: [], artikel: Flughafen Wien-Schwechat, pv_monat: 4185, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.02_010, name: Flughafen Zürich, aliase: [], pv_monat: 3855, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.02_023, name: Flughafen Palma de Mallorca, aliase: [], pv_monat: 3285, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 03.04.02_003, name: Flughafen Amsterdam Schiphol, aliase: [], pv_monat: 2940, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.02_001, name: Flughafen London Heathrow, aliase: [], pv_monat: 2670, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.02_009, name: Flughafen Istanbul-Sabiha Gökçen, aliase: [], pv_monat: 2550, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.02_006, name: Flughafen Rom-Fiumicino, aliase: [], pv_monat: 2400, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.02_004, name: Flughafen Madrid-Barajas, aliase: [], pv_monat: 2235, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.02_002, name: Flughafen Paris Charles de Gaulle, aliase: [], artikel: Flughafen Paris-Charles-de-Gaulle, pv_monat: 2160, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.02_007, name: Flughafen Mailand-Malpensa, aliase: [], pv_monat: 1875, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.02_024, name: Flughafen Antalya, aliase: [], pv_monat: 1845, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 03.04.02_005, name: Flughafen Barcelona-El Prat, aliase: [], pv_monat: 1740, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.02_017, name: Flughafen Lissabon, aliase: [], artikel: Flughafen Humberto Delgado Lissabon, pv_monat: 1065, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.02_014, name: Flughafen Stockholm-Arlanda, aliase: [], artikel: Flughafen Stockholm/Arlanda, pv_monat: 1020, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.02_016, name: Flughafen Brüssel-Zaventem, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.02_012, name: Flughafen Kopenhagen-Kastrup, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.02_025, name: Flughafen London Gatwick, aliase: [], artikel: Gatwick Airport, pv_monat: 990, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.02_020, name: Flughafen Prag, aliase: [], artikel: Václav-Havel-Flughafen Prag, pv_monat: 915, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.02_029, name: Flughafen Genf, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.02_013, name: Flughafen Oslo-Gardermoen, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.02_028, name: Flughafen Nizza, aliase: [], artikel: Flughafen Nizza Côte d’Azur, pv_monat: 720, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.02_032, name: Flughafen Porto, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.02_022, name: Flughafen Budapest, aliase: [], artikel: Flughafen Budapest Liszt Ferenc, pv_monat: 660, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.02_030, name: Flughafen Neapel, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.02_018, name: Flughafen Dublin, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.02_015, name: Flughafen Helsinki-Vantaa, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.02_026, name: Flughafen Manchester, aliase: [], artikel: Manchester Airport, pv_monat: 360, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.02_027, name: Flughafen Edinburgh, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.02_019, name: Flughafen Athen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.04.02_021, name: Flughafen Warschau-Chopin, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 03.04.02_031, name: Flughafen Venedig, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }

@@ -1,0 +1,50 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 12.01.01
+edition: "01"
+gruppe: "12"
+untergruppe: "12.01"
+frage: Nenne ein typisches Kleidungsstück für den Winter.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 12 Kleidung, Schuhe & Mode.xlsx#12.01
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Nenne ein typisches Kleidungsstück für den Winter.
+antworten:
+  - { code: 12.01.01_001, name: Winterjacke, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 12.01.01_002, name: Wintermantel, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 12.01.01_003, name: Pullover, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 12.01.01_004, name: Schal, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 12.01.01_005, name: Mütze, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 12.01.01_006, name: Handschuhe, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 12.01.01_007, name: Thermounterwäsche, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 12.01.01_008, name: Wollsocken, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 12.01.01_009, name: Winterstiefel, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 12.01.01_010, name: Strickjacke, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 12.01.01_011, name: Fleecejacke, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 12.01.01_012, name: Daunenweste, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 12.01.01_013, name: Strumpfhose, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 12.01.01_014, name: Skiunterwäsche, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 12.01.01_015, name: Ohrenwärmer, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 12.01.01_016, name: Stirnband, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 12.01.01_017, name: Leggings, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 12.01.01_018, name: Funktionsshirt, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 12.01.01_019, name: Schneehose, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 12.01.01_020, name: Parka, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 12.01.01_021, name: Rollkragenpullover, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 12.01.01_022, name: Wollmütze, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 12.01.01_023, name: Weste, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 12.01.01_024, name: Thermohose, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }

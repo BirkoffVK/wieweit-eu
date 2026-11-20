@@ -12,6 +12,7 @@ export type Frage = {
   ort?: string;
   antworten: Antwort[]; // Supabase način: prazno (ili djelomično) dok server ne vrati rješenja
   anzahl_antworten?: number; // Supabase način: broj odgovora na serveru
+  nur_eigene?: boolean; // 04b: dan još nije zatvoren – popis sadrži samo igračev odgovor (puni popis nakon ponoći)
 };
 
 export type Fahrzeug = { id: string; name: string; emoji: string; ab_seltenheit?: number; km: number; farbe: string };
@@ -30,6 +31,10 @@ export type Regeln = {
   rueckfahrt_sperre_spaet_h?: number;
   seltenheit_min_fahrten?: number; // Sprint 03e: prag za rijetkost iz odgovora igrača
   seltenheit_k?: number; // Sprint 03e: seltenheit = 1 − ln(1 + k·udio) / ln(1 + k)
+  km_anteil_min?: number; // Sprint 09e: km = trasa × (min + (max − min) × seltenheit)
+  km_anteil_max?: number;
+  fragen_pro_tag?: number; // Sprint 10b: Regio 6
+  rueckfahrt?: boolean; // Sprint 10b: Regio false (samo Hinfahrt)
 };
 
 export type Station = { id: string; name: string; x: number; y: number; typ: string };
@@ -59,8 +64,13 @@ export type Tag = {
   routenfrage: { platz: number; rueck_platz: number; je_ort: Record<string, string[]> };
 };
 
+// Sprint 10b: izdanje igre (content/spiele.yaml)
+export type SpielInfo = { id: string; name: string; kurz: string; art: string; pfad: string; start?: string };
+
 export type Spieldaten = {
   generiert: string;
+  spiel?: SpielInfo;
+  spiele?: SpielInfo[];
   regeln: Regeln;
   netz: Netz;
   felder: Feld[];
@@ -85,6 +95,8 @@ export type Ergebnis = {
   ja?: boolean; // prihvaćen „Meinst du?“ (server ga treba za ponovno prepoznavanje)
   zeit?: string; // vrijeme konačnog upisa polja (ISO, Sprint 03b)
   pruefung?: { text: string; status: "offen" | "anerkannt" | "abgelehnt"; als?: string }[]; // status neprepoznatih upisa (03d)
+  // 04a: nepriznati upisi pitanja; igrač kandidira jedan (nr), auto = jedini upis; offen = još se smije izabrati
+  kandidatur?: { upisi: { nr: number; text: string }[]; nr: number | null; auto?: boolean; offen: boolean };
 };
 
 export type Modus = "hin" | "rueck";

@@ -1,0 +1,49 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 21.03.05
+edition: "90"
+test: true
+gruppe: "21"
+untergruppe: "21.03"
+frage: Nenne einen edlen oder teuren Pilz aus der gehobenen Küche (z. B. Trüffel, Morchel).
+grenzen: null
+bereich: natur
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (21.03.05) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 7
+antworten:
+  - { code: 21.03.05_001, name: Weißer Trüffel, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 21.03.05_002, name: Schwarzer Trüffel, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 21.03.05_003, name: Périgord-Trüffel, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 21.03.05_004, name: Alba-Trüffel, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 21.03.05_005, name: Sommertrüffel, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 21.03.05_006, name: Burgundertrüffel, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 21.03.05_007, name: Wintertrüffel, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 21.03.05_008, name: Morchel, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 21.03.05_009, name: Speisemorchel, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 21.03.05_010, name: Spitzmorchel, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 21.03.05_011, name: Kaiserling, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 21.03.05_012, name: Steinpilz, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 21.03.05_013, name: Pfifferling, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 21.03.05_014, name: Totentrompete, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 21.03.05_015, name: Matsutake, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 21.03.05_016, name: Shiitake, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 21.03.05_017, name: Kräuterseitling, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 21.03.05_018, name: Austernseitling, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 21.03.05_019, name: Löwenmähne, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 21.03.05_020, name: Igelstachelbart, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 21.03.05_021, name: Enoki, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 21.03.05_022, name: Krause Glucke, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 21.03.05_023, name: Semmelstoppelpilz, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }

@@ -1,0 +1,28 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 02.02.07
+edition: "01"
+gruppe: "02"
+untergruppe: "02.02"
+frage: Nenne eine offizielle Landessprache Belgiens.
+frage_quelle: Nenne eine offizielle Landessprache Belgiens.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: komplett
+quelle: R1 02 DACH-Nachbarn & Europa - REVIZIJA.xlsx#R1.02.02
+stand: 2026-11-20
+pv_zeitraum: null
+antworten:
+  - { code: 02.02.07_001, name: Niederländisch, aliase: [], pv_monat: 30000, status: komplett, pv_quelle: rang }
+  - { code: 02.02.07_002, name: Französisch, aliase: [], pv_monat: 24600, status: komplett, pv_quelle: rang }
+  - { code: 02.02.07_003, name: Deutsch, aliase: [], pv_monat: 20172, status: komplett, pv_quelle: rang }

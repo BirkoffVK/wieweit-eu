@@ -1,0 +1,47 @@
+# Wie weit? Regio Ost – Tag 38, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Erfurt – Bautzen: 376 km über Suhl, Gera
+#   Erfurt – Schwedt/Oder: 367 km über Brandenburg an der Havel
+#   Bautzen – Schwedt/Oder: 344 km über Dresden
+format: 2
+tag: 38
+netz: de-regio-ost
+test_opce: true
+stationen:
+  - erfurt
+  - bautzen
+  - schwedt_oder
+trassen:
+  erfurt>bautzen:
+    ueber: [suhl, gera]
+    km: 376
+    ids: [erfurt, gotha, suhl, saalfeld_saale, jena, gera, zwickau, chemnitz, freiberg, dresden, bad_schandau, bautzen]
+  bautzen>erfurt:
+    ueber: [gera, suhl]
+    km: 376
+    ids: [bautzen, bad_schandau, dresden, freiberg, chemnitz, zwickau, gera, jena, saalfeld_saale, suhl, gotha, erfurt]
+  erfurt>schwedt_oder:
+    ueber: [brandenburg]
+    km: 367
+    ids: [erfurt, weimar, jena, naumburg, halle, dessau_rosslau, brandenburg, potsdam, berlin, eberswalde, schwedt_oder]
+  schwedt_oder>erfurt:
+    ueber: [brandenburg]
+    km: 367
+    ids: [schwedt_oder, eberswalde, berlin, potsdam, brandenburg, dessau_rosslau, halle, naumburg, jena, weimar, erfurt]
+  bautzen>schwedt_oder:
+    ueber: [dresden]
+    km: 344
+    ids: [bautzen, bad_schandau, dresden, hoyerswerda, cottbus, eisenhuettenstadt, frankfurt_oder, eberswalde, schwedt_oder]
+  schwedt_oder>bautzen:
+    ueber: [dresden]
+    km: 344
+    ids: [schwedt_oder, eberswalde, frankfurt_oder, eisenhuettenstadt, cottbus, hoyerswerda, dresden, bad_schandau, bautzen]
+hinfahrt:
+  - gerichte_de
+  - hauptstaedte_eu
+  - sportmarken
+  - social_media
+  - kindersendungen
+  - schmetterlinge

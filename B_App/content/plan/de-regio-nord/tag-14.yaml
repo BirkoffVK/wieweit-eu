@@ -1,0 +1,45 @@
+# Wie weit? Regio Nord – Tag 14, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Soltau – Kiel: 312 km über Gifhorn
+#   Soltau – Lingen (Ems): 304 km über Hamburg
+#   Kiel – Lingen (Ems): 346 km über Bad Oldesloe
+format: 2
+tag: 14
+netz: de-regio-nord
+stationen:
+  - soltau
+  - kiel
+  - lingen
+trassen:
+  soltau>kiel:
+    ueber: [gifhorn]
+    km: 312
+    ids: [soltau, celle, gifhorn, uelzen, lueneburg, hamburg, elmshorn, neumuenster, kiel]
+  kiel>soltau:
+    ueber: [gifhorn]
+    km: 312
+    ids: [kiel, neumuenster, elmshorn, hamburg, lueneburg, uelzen, gifhorn, celle, soltau]
+  soltau>lingen:
+    ueber: [hamburg]
+    km: 304
+    ids: [soltau, hamburg, stade, bremerhaven, oldenburg, cloppenburg, lingen]
+  lingen>soltau:
+    ueber: [hamburg]
+    km: 304
+    ids: [lingen, cloppenburg, oldenburg, bremerhaven, stade, hamburg, soltau]
+  kiel>lingen:
+    ueber: [bad_oldesloe]
+    km: 346
+    ids: [kiel, neumuenster, bad_oldesloe, hamburg, stade, bremerhaven, oldenburg, cloppenburg, lingen]
+  lingen>kiel:
+    ueber: [bad_oldesloe]
+    km: 346
+    ids: [lingen, cloppenburg, oldenburg, bremerhaven, stade, hamburg, bad_oldesloe, neumuenster, kiel]
+hinfahrt:
+  - kat_nord_e90_17_06_01
+  - kat_nord_e90_22_04_06
+  - kat_nord_e90_09_04_06
+  - kat_nord_e90_01_02_07
+  - kat_nord_e90_19_06_06
+  - kat_nord_e90_04_04_06

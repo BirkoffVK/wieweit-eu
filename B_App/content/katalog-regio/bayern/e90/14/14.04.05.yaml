@@ -1,0 +1,72 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 14.04.05
+edition: "90"
+test: true
+gruppe: "14"
+untergruppe: "14.04"
+frage: Nenne einen Begriff rund um ein Live-Konzert (z. B. Zugabe, Vorband, Backstage).
+grenzen: null
+bereich: kultur
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (14.04.05) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 9
+antworten:
+  - { code: 14.04.05_001, name: Zugabe, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_002, name: Vorband, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_003, name: Hauptact, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_004, name: Headliner, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_005, name: Backstage, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_006, name: Soundcheck, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_007, name: Bühne, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_008, name: Lichtshow, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_009, name: Stagediving, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_010, name: Crowdsurfing, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_011, name: Moshpit, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_012, name: Pogo, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_013, name: Setlist, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_014, name: Publikum, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_015, name: Einlass, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_016, name: Eintritt, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_017, name: Ticket, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_018, name: Vorverkauf, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_019, name: Abendkasse, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_020, name: Festivalbändchen, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_021, name: Garderobe, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_022, name: Merchandise, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_023, name: Merchstand, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_024, name: Fanartikel, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_025, name: VIP-Bereich, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_026, name: Stehplatz, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_027, name: Sitzplatz, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_028, name: Tribüne, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_029, name: Bühnenrand, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_030, name: Absperrgitter, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_031, name: Ordner, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_032, name: Security, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_033, name: Einlasskontrolle, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_034, name: Supportact, aliase: [], pv_monat: 43, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_035, name: Bühnenaufbau, aliase: [], pv_monat: 35, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_036, name: Line-up, aliase: [], pv_monat: 29, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_037, name: Anheizer, aliase: [], pv_monat: 24, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 14.04.05_038, name: Bühnennebel, aliase: [], pv_monat: 19, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 14.04.05_039, name: Pyrotechnik, aliase: [], pv_monat: 16, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_040, name: Liveband, aliase: [], pv_monat: 13, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_041, name: Unplugged, aliase: [], pv_monat: 11, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_042, name: Open Air, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_043, name: Tournee, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_044, name: Konzertpause, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_045, name: Applaus, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 14.04.05_046, name: Standing Ovations, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }

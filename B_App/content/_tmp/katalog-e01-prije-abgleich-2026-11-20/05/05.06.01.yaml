@@ -1,0 +1,58 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# status: entwurf | pruefen | bereit | verlaengern | inaktiv – u plan dana idu samo „bereit“.
+# pv_monat = medijan mjesečne posjećenosti de.wikipedia (pv_zeitraum); artikel = članak ako se razlikuje od imena.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 05.06.01
+edition: "01"
+gruppe: "05"
+untergruppe: "05.06"
+frage: Was findet man in fast jedem Hotelzimmer?
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 05 Urlaub & Reisen.xlsx#05.06
+stand: 2026-11-19
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 10
+antworten:
+  - { code: 05.06.01_026, name: Toilette, aliase: [], pv_monat: 3915, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.01_016, name: WLAN, aliase: [], artikel: Wireless Local Area Network, pv_monat: 3690, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.01_029, name: Seife, aliase: [], pv_monat: 2760, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.01_035, name: Haartrockner, aliase: [], pv_monat: 2040, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.01_015, name: Telefon, aliase: [], pv_monat: 1740, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.01_013, name: Spiegel, aliase: [], pv_monat: 1680, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.01_023, name: Klimaanlage, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.01_019, name: Fenster, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.01_017, name: Steckdose, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.01_014, name: Fernseher, aliase: [], artikel: Fernsehgerät, pv_monat: 1050, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.01_025, name: Dusche, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.01_002, name: Matratze, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.01_001, name: Bett, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.01_030, name: Shampoo, aliase: [], artikel: Haarwaschmittel, pv_monat: 690, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.01_032, name: Wasserkocher, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.01_008, name: Lampe, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.01_006, name: Bettwäsche, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.01_024, name: Badezimmer, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.01_004, name: Kopfkissen, aliase: [], artikel: Bettware, pv_monat: 360, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.01_005, name: Bettdecke, aliase: [], artikel: Bettware, pv_monat: 360, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.01_011, name: Schrank, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.01_018, name: Lichtschalter, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.01_021, name: Gardine, aliase: [], artikel: Vorhang (Textilie), pv_monat: 330, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.01_022, name: Heizung, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.01_027, name: Waschbecken, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.01_003, name: Kissen, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.01_031, name: Mülleimer, aliase: [], artikel: Abfalleimer, pv_monat: 210, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.01_012, name: Kleiderbügel, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 05.06.01_009, name: Schreibtisch, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.01_007, name: Nachttisch, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.01_033, name: Minibar, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 05.06.01_010, name: Stuhl, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 05.06.01_020, name: Vorhang, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 05.06.01_028, name: Handtücher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.06.01_034, name: Safe, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }

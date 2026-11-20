@@ -1,0 +1,45 @@
+# Wie weit? Regio Nord – Tag 29, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Lingen (Ems) – Celle: 324 km über Bremen, Stade
+#   Lingen (Ems) – Itzehoe: 355 km über Lüneburg
+#   Celle – Itzehoe: 345 km über Neumünster, Husum
+format: 2
+tag: 29
+netz: de-regio-nord
+stationen:
+  - lingen
+  - celle
+  - itzehoe
+trassen:
+  lingen>celle:
+    ueber: [bremen, stade]
+    km: 324
+    ids: [lingen, cloppenburg, oldenburg, bremen, stade, soltau, celle]
+  celle>lingen:
+    ueber: [stade, bremen]
+    km: 324
+    ids: [celle, soltau, stade, bremen, oldenburg, cloppenburg, lingen]
+  lingen>itzehoe:
+    ueber: [lueneburg]
+    km: 355
+    ids: [lingen, cloppenburg, oldenburg, bremen, verden, soltau, lueneburg, hamburg, elmshorn, itzehoe]
+  itzehoe>lingen:
+    ueber: [lueneburg]
+    km: 355
+    ids: [itzehoe, elmshorn, hamburg, lueneburg, soltau, verden, bremen, oldenburg, cloppenburg, lingen]
+  celle>itzehoe:
+    ueber: [neumuenster, husum]
+    km: 345
+    ids: [celle, soltau, hamburg, elmshorn, neumuenster, rendsburg, schleswig, husum, heide, itzehoe]
+  itzehoe>celle:
+    ueber: [husum, neumuenster]
+    km: 345
+    ids: [itzehoe, heide, husum, schleswig, rendsburg, neumuenster, elmshorn, hamburg, soltau, celle]
+hinfahrt:
+  - kat_nord_e90_05_05_01
+  - kat_nord_e90_08_02_06
+  - kat_nord_e90_20_06_06
+  - kat_nord_e90_07_02_06
+  - kat_nord_e90_24_05_01
+  - kat_nord_e90_22_05_06

@@ -1,0 +1,45 @@
+# Wie weit? Regio West – Tag 9, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Bingen am Rhein – Minden: 326 km über Brilon, Soest
+#   Bingen am Rhein – Essen: 303 km über Trier
+#   Minden – Essen: 308 km über Bonn
+format: 2
+tag: 9
+netz: de-regio-west
+stationen:
+  - bingen
+  - minden
+  - essen
+trassen:
+  bingen>minden:
+    ueber: [brilon, soest]
+    km: 326
+    ids: [bingen, koblenz, siegen, winterberg, brilon, soest, lippstadt, guetersloh, bielefeld, minden]
+  minden>bingen:
+    ueber: [soest, brilon]
+    km: 326
+    ids: [minden, bielefeld, guetersloh, lippstadt, soest, brilon, winterberg, siegen, koblenz, bingen]
+  bingen>essen:
+    ueber: [trier]
+    km: 303
+    ids: [bingen, bad_kreuznach, idar_oberstein, trier, gerolstein, euskirchen, koeln, wuppertal, essen]
+  essen>bingen:
+    ueber: [trier]
+    km: 303
+    ids: [essen, wuppertal, koeln, euskirchen, gerolstein, trier, idar_oberstein, bad_kreuznach, bingen]
+  minden>essen:
+    ueber: [bonn]
+    km: 308
+    ids: [minden, bielefeld, guetersloh, lippstadt, soest, luedenscheid, gummersbach, bonn, koeln, wuppertal, essen]
+  essen>minden:
+    ueber: [bonn]
+    km: 308
+    ids: [essen, wuppertal, koeln, bonn, gummersbach, luedenscheid, soest, lippstadt, guetersloh, bielefeld, minden]
+hinfahrt:
+  - kat_west_e90_24_01_08
+  - kat_west_e90_09_06_03
+  - kat_west_e90_06_04_03
+  - kat_west_e90_21_01_03
+  - kat_west_e90_18_06_03
+  - kat_west_e90_17_05_08

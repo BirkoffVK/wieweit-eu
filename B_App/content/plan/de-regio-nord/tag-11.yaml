@@ -1,0 +1,45 @@
+# Wie weit? Regio Nord – Tag 11, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Papenburg – Husum: 397 km über Cloppenburg, Bad Oldesloe
+#   Papenburg – Lüneburg: 310 km über Bremen, Celle
+#   Husum – Lüneburg: 316 km über Celle
+format: 2
+tag: 11
+netz: de-regio-nord
+stationen:
+  - papenburg
+  - husum
+  - lueneburg
+trassen:
+  papenburg>husum:
+    ueber: [cloppenburg, bad_oldesloe]
+    km: 397
+    ids: [papenburg, cloppenburg, oldenburg, bremerhaven, stade, hamburg, bad_oldesloe, neumuenster, rendsburg, schleswig, husum]
+  husum>papenburg:
+    ueber: [bad_oldesloe, cloppenburg]
+    km: 397
+    ids: [husum, schleswig, rendsburg, neumuenster, bad_oldesloe, hamburg, stade, bremerhaven, oldenburg, cloppenburg, papenburg]
+  papenburg>lueneburg:
+    ueber: [bremen, celle]
+    km: 310
+    ids: [papenburg, leer, oldenburg, bremen, verden, soltau, celle, uelzen, lueneburg]
+  lueneburg>papenburg:
+    ueber: [celle, bremen]
+    km: 310
+    ids: [lueneburg, uelzen, celle, soltau, verden, bremen, oldenburg, leer, papenburg]
+  husum>lueneburg:
+    ueber: [celle]
+    km: 316
+    ids: [husum, heide, itzehoe, elmshorn, hamburg, soltau, celle, uelzen, lueneburg]
+  lueneburg>husum:
+    ueber: [celle]
+    km: 316
+    ids: [lueneburg, uelzen, celle, soltau, hamburg, elmshorn, itzehoe, heide, husum]
+hinfahrt:
+  - kat_nord_e90_13_04_01
+  - kat_nord_e90_18_02_01
+  - kat_nord_e90_09_05_06
+  - kat_nord_e90_11_03_01
+  - kat_nord_e90_04_06_06
+  - kat_nord_e90_12_06_06

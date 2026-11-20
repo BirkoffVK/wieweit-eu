@@ -1,0 +1,59 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 21.06.10
+edition: "90"
+test: true
+gruppe: "21"
+untergruppe: "21.06"
+frage: Nenne einen bekannten Kern oder Samen zum Knabbern (z. B. Kürbiskerne, Pinienkerne).
+grenzen: null
+bereich: natur
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (21.06.10) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 10
+antworten:
+  - { code: 21.06.10_001, name: Kürbiskern, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 21.06.10_002, name: Sonnenblumenkern, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 21.06.10_003, name: Pinienkern, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 21.06.10_004, name: Sesamsamen, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 21.06.10_005, name: Leinsamen, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 21.06.10_006, name: Chiasamen, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 21.06.10_007, name: Hanfsamen, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 21.06.10_008, name: Mohnsamen, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 21.06.10_009, name: Fenchelsamen, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 21.06.10_010, name: Kümmelsamen, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 21.06.10_011, name: Schwarzkümmelsamen, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 21.06.10_012, name: Koriandersamen, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 21.06.10_013, name: Senfkorn, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 21.06.10_014, name: Anissamen, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 21.06.10_015, name: Kakaobohne, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 21.06.10_016, name: Kaffeebohne, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 21.06.10_017, name: Wassermelonenkern, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 21.06.10_018, name: Melonenkern, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 21.06.10_019, name: Granatapfelkern, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 21.06.10_020, name: Apfelkern, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 21.06.10_021, name: Traubenkern, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 21.06.10_022, name: Maiskorn, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 21.06.10_023, name: Erdnuss, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 21.06.10_024, name: Cashewkern, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 21.06.10_025, name: Pistazienkern, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 21.06.10_026, name: Mandel, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 21.06.10_027, name: Haselnuss, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 21.06.10_028, name: Walnuss, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 21.06.10_029, name: Paranuss, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 21.06.10_030, name: Pekannuss, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 21.06.10_031, name: Macadamianuss, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 21.06.10_032, name: Lupinensamen, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
+  - { code: 21.06.10_033, name: Kichererbse, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang }

@@ -1,0 +1,45 @@
+# Wie weit? Regio Ost – Tag 23, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Plauen – Ludwigslust: 397 km über Saalfeld/Saale
+#   Plauen – Lutherstadt Wittenberg: 327 km über Halberstadt
+#   Ludwigslust – Lutherstadt Wittenberg: 330 km über Halle (Saale), Leipzig
+format: 2
+tag: 23
+netz: de-regio-ost
+stationen:
+  - plauen
+  - ludwigslust
+  - wittenberg
+trassen:
+  plauen>ludwigslust:
+    ueber: [saalfeld_saale]
+    km: 397
+    ids: [plauen, saalfeld_saale, jena, naumburg, halle, dessau_rosslau, magdeburg, stendal, wittenberge, ludwigslust]
+  ludwigslust>plauen:
+    ueber: [saalfeld_saale]
+    km: 397
+    ids: [ludwigslust, wittenberge, stendal, magdeburg, dessau_rosslau, halle, naumburg, jena, saalfeld_saale, plauen]
+  plauen>wittenberg:
+    ueber: [halberstadt]
+    km: 327
+    ids: [plauen, gera, naumburg, halle, quedlinburg, halberstadt, magdeburg, dessau_rosslau, wittenberg]
+  wittenberg>plauen:
+    ueber: [halberstadt]
+    km: 327
+    ids: [wittenberg, dessau_rosslau, magdeburg, halberstadt, quedlinburg, halle, naumburg, gera, plauen]
+  ludwigslust>wittenberg:
+    ueber: [halle, leipzig]
+    km: 330
+    ids: [ludwigslust, wittenberge, stendal, magdeburg, dessau_rosslau, halle, leipzig, wittenberg]
+  wittenberg>ludwigslust:
+    ueber: [leipzig, halle]
+    km: 330
+    ids: [wittenberg, leipzig, halle, dessau_rosslau, magdeburg, stendal, wittenberge, ludwigslust]
+hinfahrt:
+  - kat_ost_e90_16_01_02
+  - kat_ost_e90_05_01_02
+  - kat_ost_e90_03_06_02
+  - kat_ost_e90_14_05_07
+  - kat_ost_e90_20_03_02
+  - kat_ost_e90_09_02_02

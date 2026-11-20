@@ -264,7 +264,171 @@ Migracija `migrations/20261118230000_sprint03g_llm.sql` (odluke Kresimira 18. 11
 2. **Admin:** nove datoteke iz `admin/` (lokalno `python -m http.server 8090` u `B_App/admin`; objava vidi `admin/README.md`).
    Funkcija `fahrt` nije mijenjana.
 
+## Sprint 04a – jedan kandidat po pitanju
+
+Migracija `migrations/20261119100000_sprint04a_kandidat.sql` (odluke Kresimira 19. 11. 2026, `A_Doku/AC_Sprint/04_…`, toč. 17):
+- Po pitanju igrač kandidira **najviše jedan** nepriznati upis za ulazak na popis; bira ga **nakon vožnje**
+  (akcija `kandidat` u funkciji `fahrt` → `kandidat_waehlen`). Rok: do kraja dana igre, samo službena vožnja.
+- `journey_answers`: `kandidat_upisi` (zamrznuti popis nepriznatih upisa, računa okidač prije upisa; `null` = redak prije 04a),
+  `candidate_no`, `candidate_auto`, `candidate_at`. **Jedini nepriznati upis → automatski kandidat.** Pogođeno polje → nema kandidata.
+- U red za pregled (`answer_reviews`/`answer_entries`) ulazi **samo kandidat** (`kandidat_eintragen`); okidač iz 03a sada
+  samo upisuje automatskog kandidata. Ako je isti upis već priznat (drugi igrač), vožnja odmah ide u preračun.
+- Preračun (03b, `eingabeNeu`): polje dobiva samo kandidata; redci prije 04a i dalje „prvi priznati pokušaj“.
+- `journey_events`: novi događaj `kandidat`.
+
+### Postavljanje 04a
+
+1. **SQL Editor:** pokrenuti `migrations/20261119100000_sprint04a_kandidat.sql`.
+2. **Deploy funkcije** (iz `B_App`): `npx supabase functions deploy fahrt --remote=fjbgvvpywfjjprdkdnxv --use-api --no-verify-jwt`
+   (zajednička logika je već sinkronizirana: `web/lib/typen.ts` → `_shared/lib`).
+3. Igra: nova verzija iz `web/` (`npm run mobil`).
+
+**Provjera u bazi:** `select direction, position, kandidat_upisi, candidate_no, candidate_auto from journey_answers
+where kandidat_upisi is not null order by candidate_at desc nulls last limit 20;`
+
+## Sprint 04b – puni popis odgovora tek kad je dan zatvoren
+
+Odluka Kresimira 19. 11. 2026 (toč. 10): `fahrt` (i odgovor na `hin`/`rueck`) za dan koji još nije zatvoren vraća pitanja samo s
+igračevim odgovorom na istom mjestu u popisu (ostalo `null`) i `anzahl_antworten`, oznaka `nur_eigene`. Zatvoren = od 00:15
+sljedećeg dana (Europe/Berlin; zadnja Rückfahrt: start do 23:30 + najviše 45 min). Baza nije mijenjana.
+**Postavljanje:** samo deploy funkcije `fahrt` (naredba kao kod 04a).
+
+## Sprint 04c – javni podaci (Reisen) i Tagesstand
+
+Migracija `migrations/20261119120000_sprint04c_reisen.sql` (odluke Kresimira 19. 11. 2026, `A_Doku/AC_Sprint/04_…`):
+- **Javno (anon ključ, Cloudflare Worker 04f):** `reisen_tag(datum)` (stranica dana), `reisen_uebersicht()` (`/de/reisen`),
+  `reisen_archiv(monat?)` (arhiva, sitemap). Samo zbirni podaci **zatvorenih** dana (od 00:15 sljedećeg dana, `reisen_offen`);
+  danas i budućnost → `null` (404).
+- Pragovi u `reisen_konst()`: statistika dana od **20** vožnji · ćelije (smjerovi, radar, Streckenmeister) ispod **5** → `"<5"` ·
+  igračev tekst javno od **3** igrača ili `dauerhaft` · postoci od **50** vožnji po pitanju · **5** najčešćih po pitanju.
+- „Schwerste Frage“ (`reisen_schwerste`): najmanji udio priznatih odgovora, pitanja s barem 20 vožnji.
+- Histogram (koraci po 5 %, Hin i Rück posebno, geblitzt odvojeno) računa se **uživo** iz vožnji (`reisen_histogramm`) –
+  uvijek prati preračune; `daily_summary` se ne mijenja.
+- **Tagesstand** (igra nakon vožnje, uživo): akcija `tagesstand` u `fahrt` → `tagesstand(...)`; broj vožnji uvijek,
+  histogram i usporedba (hinter/vor) od 20 vožnji. Pomoćne funkcije koje čitaju vožnje smiju samo server.
+
+### Postavljanje 04c
+
+1. **SQL Editor:** pokrenuti `migrations/20261119120000_sprint04c_reisen.sql`.
+2. **Deploy funkcije** `fahrt` (naredba kao kod 04a).
+
+**Provjera u SQL Editoru:** `select public.reisen_uebersicht();` · `select public.reisen_tag(current_date - 2);` ·
+`select public.reisen_archiv();` (s manje od 20 vožnji po danu: bez statistike, `index: false`).
+
+## Sprint 05b – stranice stanica
+
+Migracija `migrations/20261119140000_sprint05b_bahnhof.sql` (odluke Kresimira 19. 11. 2026, `A_Doku/AC_Sprint/05_…`):
+- `bahnhof_seite(id)` (anon): dani u trokutu (zatvoreni), `heute` (danas u trokutu, bez pitanja), statistika iz službenih vožnji
+  zatvorenih dana – polazište, cilj, „durchfahren“ (polje stanice u `hin_result/rueck_result.ids`, a nije polazište ni cilj),
+  Endstation Hinfahrta (bez geblitzt) – ispod 5 „<5“; broj fahrgasta s tim Heimatbahnhofom; lokalna pitanja stanice koja su
+  se već pojavila (preko `routenfrage.je_ort`, s top 5 kao na stranici dana); `index` = barem jednom u trokutu.
+- `bahnhof_liste()` (anon): po stanici koliko puta u trokutu i zadnji dan; današnje stanice.
+
+### Postavljanje 05b
+
+1. **SQL Editor:** pokrenuti `migrations/20261119140000_sprint05b_bahnhof.sql`. Funkcija `fahrt` nije mijenjana.
+2. Worker: `npm run dev` u `worker/` (nakon `npm run build` u `web/`, jer se promijenio Fahrgast).
+
+**Provjera:** `select public.bahnhof_seite('goeppingen');` · `select public.bahnhof_liste();`
+
+## Sprint 10a – Regio-spremno (izdanja igre)
+
+Migracija `migrations/20261120090000_sprint10a_regio.sql` (odluke Kresimira 19. 11. 2026, `A_Doku/AC_Sprint/10_Regio.md`):
+- **`public.spiele`:** popis izdanja igre (`id`, `name`, `art` haupt/regio, `premium`, `aktiv`, `reihenfolge`, `pfad`).
+  - Zasad samo `de` („Wie weit?“, `/de/`). Javno čitljiva samo aktivna izdanja (RLS).
+- **`daily_offers.country`** ostaje ime stupca, ali je sada strani ključ na `spiele.id` (izdanje igre: `de`, kasnije `de-regio-<ime>`).
+- **Javne funkcije imaju parametar `p_spiel text default 'de'`:** `reisen_tag`, `reisen_archiv`, `reisen_uebersicht`, `bahnhof_seite`, `bahnhof_liste`.
+  - Stari pozivi bez parametra rade kao prije.
+  - Funkcije s novim potpisom zamjenjuju stare (drop + create, prava ponovno).
+- **Funkcija `fahrt`:** prima `spiel` (zadano `de`). Prihvaća samo aktivna izdanja na serveru (`SPIELE_AKTIV`, zasad `de`), jer su mreža i polja na serveru samo za DE (Regio podaci: 10b).
+
+### Postavljanje 10a
+
+1. **SQL Editor:** pokrenuti `migrations/20261120090000_sprint10a_regio.sql` (nakon 05b).
+2. **Deploy funkcije `fahrt`** (zajedno s 09e).
+3. **Worker:** šalje `p_spiel` samo za Regio igre, pa radi i prije i poslije migracije; `/de/regio/…` = stranica „uskoro“ (noindex).
+
+**Provjera:**
+- `select * from public.spiele;`
+- `select public.reisen_uebersicht() = public.reisen_uebersicht('de');` → true
+- `select public.reisen_archiv(null, 'de-regio-nord');` → `[]`
+
+**Provjereno u Claudeovom okruženju (lokalni Postgres 16):**
+- sve migracije redom na praznoj bazi (bez `03e_zeitplan`, koji traži pg_cron i Vault);
+- 10a je ponovljiva;
+- na kopiji baze s testnim podacima rezultati svih 5 funkcija prije i poslije migracije su identični;
+- strani ključ odbija nepoznato izdanje; `anon` vidi funkcije i `spiele`, ali ne i `daily_offer_content`.
+
+## Sprint 10b – Regio igre
+
+- **Migracija** `20261120150000_sprint10b_regio_spiele.sql`: 5 Regio igara u `public.spiele` (premium, aktiv = false – uključuje se ručno kod objave: `update public.spiele set aktiv = true where id = 'de-regio-nord';`).
+- **Funkcija `fahrt`:**
+  - pravila, mreža i polja po igri (`_shared/spieldaten.ts` = `SPIELDATEN[spiel]`, piše `npm run supabase:sync` iz `web/data/spiele/*.json`);
+  - Regio vožnja se sprema sa `country` = igra;
+  - Rückfahrt u Regio igri server odbija (409);
+  - cron po svakoj igri koja ima dan.
+- **Dani:** `npm run supabase:tage -- --spiel nord` (Tag 1 = `start` igre iz `content/spiele.yaml`). Dane s posuđenim općim pitanjima (`plan:regio --opce`) šalje samo s `--test`.
+
+### Postavljanje 10b
+
+1. **SQL Editor:** `migrations/20261120150000_sprint10b_regio_spiele.sql` (nakon 10a).
+2. **Podaci i deploy:** u `web/` `npm run data` → `npm run supabase:sync`, zatim deploy `fahrt`.
+
+**Provjereno u Claudeovom okruženju (lokalni Postgres 16, kopija baze s testnim podacima + 10a):**
+- 10b je ponovljiva; `anon` vidi samo `de`;
+- `upsert_day` za `de-regio-nord` i `complete_hin` sa `country` rade;
+- vožnja u Regio igri ne dira glavnu igru istog dana.
+
+## Testni podaci (dev projekt, 19. 11. 2026)
+
+Odluka Kresimira: povijest ~10 dana s do 200 testnih igrača, da se vide statistike od 20 vožnji naviše i da admin ima
+upise za test moderacije. **Samo dev projekt – kod pravog puštanja dev projekt se briše.** Skripta `web/scripts/testdaten.mjs`:
+- testni igrači `testNNN@testdaten.wieweit.invalid` (30 % s Heimatbahnhofom); vožnje se računaju istom logikom kao server
+  (`web/lib` se privremeno prevodi); česti odgovori češće, rijetki rjeđe; dio polja prazan ili s krivim upisom (kandidati, 04a)
+- 10 zatvorenih dana do prekjučer (15–200 igrača po danu); postojeći dani dobivaju testne vožnje, za datume prije Tag 1
+  nastaju testne kopije dana iz plana (`plan_version = 'testdaten'`, Tag 901 …) – igra ih ne vidi
+- jučer se ne dira (satni posao bi preračunao prave vožnje); danas samo uz `--heute N`
+- nakon svakog dana `stats_berechnen(final)` (konačna rijetkost i sažetak)
+
+```
+cd B_App/web
+npm run data
+npm run testdaten -- --trocken     # plan i probni izračun, ništa se ne šalje
+npm run testdaten                  # upis (traje nekoliko minuta)
+npm run testdaten -- --heute 40    # dodatno 40 vožnji danas (za „Im Vergleich“ u igri)
+npm run testdaten -- --loeschen    # sve testno van; statistika pravih dana ponovno izračunata
+```
+
 ## Otvoreno (kasnije u Sprintu 03)
 
-- Objava admina na `admin.wieweit.com` (Cloudflare Access) · provjera ponoćnog preračuna · javni sažeci (Sprint 04).
-- Prije puštanja: captcha (Cloudflare Turnstile) za anonimnu prijavu, Supabase Pro.
+- Provjera ponoćnog preračuna · javni sažeci (Sprint 04).
+- Prije objave (objava admina, Turnstile, Supabase Pro, Testmodus …): popis u `A_Doku/AC_Sprint/08_…` → „Posao prije objave“.
+
+## Sprint 06a – Fahrtenbuch (20. 11. 2026)
+
+- **Migracija** `20261120200000_sprint06a_fahrtenbuch.sql` (idempotentna): `entitlements` (pravo `fahrtenbuch_archive`),
+  `hat_recht`, `archiv_offen`, `mein_archiv`, `daten_export`, `entitlements_merge`; RLS na `journey_answers` i
+  `journey_events`: detalji starijih vožnji (prije jučer) samo s pravom.
+- **Funkcija `fahrt`:** akcija `fahrt` za stariji datum bez prava → 403; `zusammenfuehren` premješta prava.
+- Pravo za test: naredba na kraju migracije (po `fahrgast_nr`).
+- Glavna igra od 20. 11. bez Rückfahrta (`content/regeln.yaml`) → nakon `npm run data` i `supabase:sync` ponovno poslati dane
+  (`npm run supabase:tage -- --alle`), jer se verzija pravila promijenila.
+
+## Sprint 06b – Abo (Paddle) i proba (20. 11. 2026)
+
+- **Migracija** `20261120220000_sprint06b_abo.sql` (idempotentna, nakon 06a i 10b; lokalno provjerena):
+  - `spiele.laender` (domaća Regio liga iz Heimat), `entitlements`: ključevi `abo` / `probe` (+ `fahrtenbuch_archive`),
+    stupci `regio`, `plan`, `cancel_at`, `erinnert_at`; jedna proba po računu (unique)
+  - `recht(user, was, spiel)`, `rechte_aktiv`, `heimat_regio` (service_role); `mein_status()`, `probe_starten(regio)`
+    (igrač); `archiv_offen`/`mein_archiv` sada preko `recht`
+  - `paddle_events` (svaki događaj jednom) i `paddle_ereignis(događaj)`: active/trialing → active, past_due → grace,
+    paused/canceled → expired; kraj = kraj razdoblja + 3 dana; otkaz za kraj razdoblja → `cancel_at`; kupnja usred probe
+    završava probu; stariji događaj od primijenjenog → `veraltet`
+- **Funkcija `paddle`** (nova, `verify_jwt = false`): provjera `Paddle-Signature` (HMAC-SHA256 `ts:tijelo`, 5 min) →
+  `paddle_ereignis`. Tajne: `PADDLE_WEBHOOK_SECRET`.
+- **Funkcija `fahrt`:** `hin` za Regio bez prava → 403 „Regio-Ligen gibt es mit dem Abo.“; `fahrt` (stariji datum) preko
+  `recht`; nova akcija `abo_verwalten` (Paddle portal: otkaz, plaćanje, pregled; tajne `PADDLE_API_KEY`, `PADDLE_UMGEBUNG`);
+  `konto_loeschen` s aktivnim neotkazanim Aboom → 409; cron: jedan e-mail 3 dana prije kraja probe (9–19 h).
+- Deploy: `npx supabase functions deploy paddle` i `npx supabase functions deploy fahrt`.
+- **Dopuna** `20261120230000_sprint06b_heimat_bahnhof.sql`: `bahnhof_land` (kolodvori glavne igre → savezna zemlja, iz
+  `content/routen/orte.yaml`); domaća Regio liga iz mjesta, inače iz Heimatbahnhofa; proba prihvaća i samo kolodvor.

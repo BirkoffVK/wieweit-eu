@@ -1,0 +1,70 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# status: entwurf | pruefen | bereit | verlaengern | inaktiv – u plan dana idu samo „bereit“.
+# pv_monat = medijan mjesečne posjećenosti de.wikipedia (pv_zeitraum); artikel = članak ako se razlikuje od imena.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 06.01.10
+edition: "01"
+gruppe: "06"
+untergruppe: "06.01"
+frage: Nenne ein Werkzeug zum Klemmen, Halten oder Spannen.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 06 Handwerk, Bau & Renovierung.xlsx#06.01
+stand: 2026-11-19
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 5
+antworten:
+  - { code: 06.01.10_019, name: Wasserpumpenzange, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.10_008, name: Schraubstock, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.10_009, name: Maschinenschraubstock, aliase: [], artikel: Schraubstock, pv_monat: 480, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.10_012, name: Parallelschraubstock, aliase: [], artikel: Schraubstock, pv_monat: 480, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.10_014, name: Gripzange, aliase: [], artikel: Feststellzange, pv_monat: 360, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.10_015, name: Feststellzange, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.10_016, name: Klemmzange, aliase: [], artikel: Feststellzange, pv_monat: 360, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.10_001, name: Schraubzwinge, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.10_026, name: Spanngurt, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 06.01.10_035, name: Leimklemme, aliase: [], artikel: Schraubzwinge, pv_monat: 300, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.10_017, name: Spannzange, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.10_018, name: Kombizange, aliase: [], artikel: Kombinationszange, pv_monat: 210, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.10_028, name: Schnellspanner, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.10_034, name: Federklemme, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.10_004, name: Klemmzwinge, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.10_022, name: Leimzwinge, aliase: [], artikel: Klemmzwinge, pv_monat: 90, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.10_039, name: Dritte Hand, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 06.01.10_044, name: Spannpratze, aliase: [], artikel: Spanneisen, pv_monat: 60, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.10_020, name: Schweißzange, aliase: [], artikel: Schweißgeräte für das Widerstandsschweißen, pv_monat: 30, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.10_002, name: Einhandzwinge, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.10_003, name: Federzwinge, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.10_005, name: Ganzstahlzwinge, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.10_006, name: Tempergusszwinge, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.10_007, name: Rohrzwinge, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.10_010, name: Tischschraubstock, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.10_011, name: Werkbankschraubstock, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.10_013, name: Bohrmaschinenschraubstock, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.10_021, name: Montagezwinge, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.10_023, name: Gehrungszwinge, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.10_024, name: Rahmenspanner, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.10_025, name: Bandspanner, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.10_027, name: Ratschenzurrgurt, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.10_029, name: Kniehebelspanner, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.10_030, name: Exzenterspanner, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.10_031, name: Hebelzwinge, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.10_032, name: Kantenzwinge, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.10_033, name: Eckzwinge, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.10_036, name: Werkstückspanner, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.10_037, name: Magnetwinkel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.10_038, name: Schweißmagnet, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.10_040, name: Lötständer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.10_041, name: Halterung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.10_042, name: Werkstückhalter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.10_043, name: Bankhaken, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.10_045, name: T-Nutenstein, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.10_046, name: Werkbankhaken, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.10_047, name: Ratschenzwinge, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }

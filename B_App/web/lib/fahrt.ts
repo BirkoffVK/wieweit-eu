@@ -6,7 +6,7 @@ import { fahrzeugFuer, pfadAusIds, pfadFinden } from "./netz";
 import { endFeld, flaeche, moeglicheIds, rueckPfadFinden, wertung, type Eintritt } from "./felder";
 
 // verzija izračuna (spremljena uz službenu vožnju; povećati kad se pravilo bodovanja promijeni)
-export const RECHEN_VERSION = 1;
+export const RECHEN_VERSION = 2; // 2 = kontinuirano bodovanje (Sprint 09e, 19. 11. 2026)
 export const ZEITZONE = "Europe/Berlin";
 
 // kraj vožnje: km = mjesto zaustavljanja duž vlastite trase; station = polje u kojem je vlak stao (Endstation);
@@ -71,11 +71,19 @@ export function hinSetAus(hinEnde: Pick<Ende, "ids"> | null, von: string): Set<s
   return new Set((hinEnde?.ids ?? []).filter((id) => id !== von));
 }
 
-// km jednog odgovora: rjeđi odgovor = brže vozilo; ništa/isteklo vrijeme = fehlversuch_km
+// km jednog odgovora (Sprint 09e, odluka Kresimira 19. 11. 2026): kontinuirano iz rijetkosti –
+// km = trasa × (km_anteil_min + (km_anteil_max − km_anteil_min) × s); faktor = trasa / ziel_km.
+// Vozilo je samo prikaz raspona; Raketa (jackpot) zadržava svoj fiksni km. Ništa/isteklo vrijeme = fehlversuch_km.
+export function kmAnteil(s: number, R: Regeln): number {
+  const min = R.km_anteil_min ?? 0.015;
+  const max = R.km_anteil_max ?? 0.125;
+  return min + (max - min) * Math.min(1, Math.max(0, s));
+}
 export function kmFuer(a: Antwort | null | undefined, R: Regeln, faktor: number): { fahrzeug: string | null; km: number } {
   if (!a) return { fahrzeug: null, km: R.fehlversuch_km };
   const fz = fahrzeugFuer(a, R);
-  return { fahrzeug: fz.id, km: fz.km * faktor };
+  if (a.j) return { fahrzeug: fz.id, km: fz.km * faktor };
+  return { fahrzeug: fz.id, km: kmAnteil(a.s, R) * R.ziel_km * faktor };
 }
 
 type FM = Record<string, Pick<Feld, "a">>;

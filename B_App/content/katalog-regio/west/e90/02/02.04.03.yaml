@@ -1,0 +1,39 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 02.04.03
+edition: "90"
+test: true
+gruppe: "02"
+untergruppe: "02.04"
+frage: Nenne eine spanische Insel (Balearen oder Kanaren).
+grenzen: null
+bereich: geografie
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (02.04.03) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 8
+antworten:
+  - { code: 02.04.03_001, name: Mallorca, aliase: [], pv_monat: 19080, pv_quelle: wiki, status: Pregled }
+  - { code: 02.04.03_007, name: Teneriffa, aliase: [], pv_monat: 17385, pv_quelle: wiki, status: Pregled }
+  - { code: 02.04.03_009, name: Fuerteventura, aliase: [], pv_monat: 11640, pv_quelle: wiki, status: Pregled }
+  - { code: 02.04.03_006, name: Gran Canaria, aliase: [], pv_monat: 11235, pv_quelle: wiki, status: Pregled }
+  - { code: 02.04.03_008, name: Lanzarote, aliase: [], pv_monat: 8535, pv_quelle: wiki, status: Pregled }
+  - { code: 02.04.03_010, name: La Palma, aliase: [], pv_monat: 7365, pv_quelle: wiki, status: Pregled }
+  - { code: 02.04.03_003, name: Ibiza, aliase: [], pv_monat: 6165, pv_quelle: wiki, status: Pregled }
+  - { code: 02.04.03_011, name: La Gomera, aliase: [], pv_monat: 5280, pv_quelle: wiki, status: Pregled }
+  - { code: 02.04.03_002, name: Menorca, aliase: [], pv_monat: 4335, pv_quelle: wiki, status: Pregled }
+  - { code: 02.04.03_012, name: El Hierro, aliase: [], pv_monat: 3930, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 02.04.03_004, name: Formentera, aliase: [], pv_monat: 3180, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 02.04.03_013, name: La Graciosa, aliase: [], pv_monat: 1905, pv_quelle: wiki, status: Pregled }
+  - { code: 02.04.03_005, name: Cabrera, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }

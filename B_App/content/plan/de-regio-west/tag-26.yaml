@@ -1,0 +1,45 @@
+# Wie weit? Regio West – Tag 26, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Saarlouis – Soest: 358 km über Bingen am Rhein, Lippstadt
+#   Saarlouis – Düren: 301 km über Krefeld
+#   Soest – Düren: 317 km über Lüdenscheid, Münster
+format: 2
+tag: 26
+netz: de-regio-west
+stationen:
+  - saarlouis
+  - soest
+  - dueren
+trassen:
+  saarlouis>soest:
+    ueber: [bingen, lippstadt]
+    km: 358
+    ids: [saarlouis, idar_oberstein, bad_kreuznach, bingen, koblenz, siegen, winterberg, brilon, lippstadt, soest]
+  soest>saarlouis:
+    ueber: [lippstadt, bingen]
+    km: 358
+    ids: [soest, lippstadt, brilon, winterberg, siegen, koblenz, bingen, bad_kreuznach, idar_oberstein, saarlouis]
+  saarlouis>dueren:
+    ueber: [krefeld]
+    km: 301
+    ids: [saarlouis, trier, gerolstein, euskirchen, koeln, duesseldorf, krefeld, moenchengladbach, dueren]
+  dueren>saarlouis:
+    ueber: [krefeld]
+    km: 301
+    ids: [dueren, moenchengladbach, krefeld, duesseldorf, koeln, euskirchen, gerolstein, trier, saarlouis]
+  soest>dueren:
+    ueber: [luedenscheid, muenster]
+    km: 317
+    ids: [soest, luedenscheid, hagen, dortmund, hamm, muenster, recklinghausen, bochum, wuppertal, koeln, dueren]
+  dueren>soest:
+    ueber: [muenster, luedenscheid]
+    km: 317
+    ids: [dueren, koeln, wuppertal, bochum, recklinghausen, muenster, hamm, dortmund, hagen, luedenscheid, soest]
+hinfahrt:
+  - kat_west_e90_16_03_03
+  - kat_west_e90_09_05_03
+  - kat_west_e90_03_01_03
+  - kat_west_e90_21_05_08
+  - kat_west_e90_19_01_08
+  - kat_west_e90_22_03_08

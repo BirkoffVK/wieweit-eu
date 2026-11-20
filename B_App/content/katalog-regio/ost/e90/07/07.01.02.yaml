@@ -1,0 +1,48 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 07.01.02
+edition: "90"
+test: true
+gruppe: "07"
+untergruppe: "07.01"
+frage: Nenne einen Beruf im Ausbaugewerbe (Innenausbau).
+grenzen: null
+bereich: alltag
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (07.01.02) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 5
+antworten:
+  - { code: 07.01.02_001, name: Trockenbaumonteur, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 07.01.02_002, name: Fliesenleger, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 07.01.02_003, name: Maler und Lackierer, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 07.01.02_004, name: Bodenleger, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 07.01.02_005, name: Parkettleger, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 07.01.02_006, name: Tischler, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 07.01.02_007, name: Elektroniker, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 07.01.02_008, name: "Anlagenmechaniker für Sanitär-, Heizungs- und Klimatechnik", aliase: [ Anlagenmechaniker fuer Sanitaer-, Heizungs- und Klimatechnik ], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 07.01.02_009, name: Stuckateur, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 07.01.02_010, name: Raumausstatter, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 07.01.02_011, name: Estrichleger, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 07.01.02_012, name: Glaser, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 07.01.02_013, name: Innenarchitekt, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 07.01.02_014, name: Tapezierer, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 07.01.02_015, name: Küchenmonteur, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 07.01.02_016, name: Schreiner, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 07.01.02_017, name: Möbelmonteur, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 07.01.02_018, name: Putzer, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 07.01.02_019, name: Fachkraft für Holz- und Bautenschutzarbeiten, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 07.01.02_020, name: Ofen- und Luftheizungsbauer, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 07.01.02_021, name: Gebäudereiniger, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 07.01.02_022, name: Montagetischler, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }

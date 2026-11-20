@@ -1,0 +1,66 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 23.01.04
+edition: "01"
+gruppe: "23"
+untergruppe: "23.01"
+frage: Nenne einen bekannten deutschen Politiker (früher oder heute).
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 23 Politik & Geschichte.xlsx#23.01
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne einen bekannten deutschen Politiker (früher oder heute).
+antworten:
+  - { code: 23.01.04_001, name: Konrad Adenauer, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.04_002, name: Willy Brandt, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.04_003, name: Helmut Schmidt, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.04_004, name: Helmut Kohl, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.04_005, name: Angela Merkel, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.04_006, name: Gerhard Schröder, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.04_007, name: Olaf Scholz, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.04_008, name: Friedrich Merz, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.04_009, name: Annalena Baerbock, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.04_010, name: Robert Habeck, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.04_011, name: Christian Lindner, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.04_012, name: Wolfgang Schäuble, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.04_013, name: Franz Josef Strauß, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.04_014, name: Ludwig Erhard, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.04_015, name: Richard von Weizsäcker, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.04_016, name: Walter Scheel, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.04_017, name: Hans-Dietrich Genscher, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.04_018, name: Joschka Fischer, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.04_019, name: Oskar Lafontaine, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.04_020, name: Gregor Gysi, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.04_021, name: Sahra Wagenknecht, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.04_022, name: Alice Weidel, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.04_023, name: Alexander Gauland, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.04_024, name: Björn Höcke, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.04_025, name: Karl Lauterbach, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.04_026, name: Jens Spahn, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.04_027, name: Ursula von der Leyen, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.04_028, name: Heiko Maas, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.04_029, name: Frank-Walter Steinmeier, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.04_030, name: Horst Seehofer, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.04_031, name: Markus Söder, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.04_032, name: Hannelore Kraft, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.04_033, name: Manuela Schwesig, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.04_034, name: Bodo Ramelow, aliase: [], pv_monat: 43, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.04_035, name: Kurt Biedenkopf, aliase: [], pv_monat: 35, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 23.01.04_036, name: Lothar de Maizière, aliase: [], pv_monat: 29, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 23.01.04_037, name: Erich Honecker, aliase: [], pv_monat: 24, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.04_038, name: Walter Ulbricht, aliase: [], pv_monat: 19, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.04_039, name: Rosa Luxemburg, aliase: [], pv_monat: 16, status: Pregled, pv_quelle: rang }
+  - { code: 23.01.04_040, name: Karl Liebknecht, aliase: [], pv_monat: 13, status: Pregled, pv_quelle: rang }

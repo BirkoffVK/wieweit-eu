@@ -1,0 +1,45 @@
+# Wie weit? Regio West – Tag 14, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Neustadt an der Weinstraße – Paderborn: 385 km über Speyer, Soest
+#   Neustadt an der Weinstraße – Düsseldorf: 330 km über Saarbrücken
+#   Paderborn – Düsseldorf: 308 km über Mayen
+format: 2
+tag: 14
+netz: de-regio-west
+stationen:
+  - neustadt
+  - paderborn
+  - duesseldorf
+trassen:
+  neustadt>paderborn:
+    ueber: [speyer, soest]
+    km: 385
+    ids: [neustadt, speyer, ludwigshafen, worms, bad_kreuznach, bingen, koblenz, siegen, gummersbach, luedenscheid, soest, lippstadt, paderborn]
+  paderborn>neustadt:
+    ueber: [soest, speyer]
+    km: 385
+    ids: [paderborn, lippstadt, soest, luedenscheid, gummersbach, siegen, koblenz, bingen, bad_kreuznach, worms, ludwigshafen, speyer, neustadt]
+  neustadt>duesseldorf:
+    ueber: [saarbruecken]
+    km: 330
+    ids: [neustadt, kaiserslautern, homburg, saarbruecken, saarlouis, trier, gerolstein, euskirchen, koeln, duesseldorf]
+  duesseldorf>neustadt:
+    ueber: [saarbruecken]
+    km: 330
+    ids: [duesseldorf, koeln, euskirchen, gerolstein, trier, saarlouis, saarbruecken, homburg, kaiserslautern, neustadt]
+  paderborn>duesseldorf:
+    ueber: [mayen]
+    km: 308
+    ids: [paderborn, brilon, winterberg, siegen, koblenz, mayen, bonn, koeln, duesseldorf]
+  duesseldorf>paderborn:
+    ueber: [mayen]
+    km: 308
+    ids: [duesseldorf, koeln, bonn, mayen, koblenz, siegen, winterberg, brilon, paderborn]
+hinfahrt:
+  - kat_west_e90_21_02_08
+  - kat_west_e90_02_01_08
+  - kat_west_e90_12_06_03
+  - kat_west_e90_22_06_08
+  - kat_west_e90_09_06_08
+  - kat_west_e90_15_03_03

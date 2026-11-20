@@ -1,0 +1,45 @@
+# Wie weit? Regio West – Tag 7, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Detmold – Neustadt an der Weinstraße: 376 km über Gütersloh
+#   Detmold – Xanten: 300 km über Dortmund, Gummersbach
+#   Neustadt an der Weinstraße – Xanten: 336 km über Koblenz, Mönchengladbach
+format: 2
+tag: 7
+netz: de-regio-west
+stationen:
+  - detmold
+  - neustadt
+  - xanten
+trassen:
+  detmold>neustadt:
+    ueber: [guetersloh]
+    km: 376
+    ids: [detmold, bielefeld, guetersloh, lippstadt, brilon, winterberg, siegen, koblenz, bingen, bad_kreuznach, kaiserslautern, neustadt]
+  neustadt>detmold:
+    ueber: [guetersloh]
+    km: 376
+    ids: [neustadt, kaiserslautern, bad_kreuznach, bingen, koblenz, siegen, winterberg, brilon, lippstadt, guetersloh, bielefeld, detmold]
+  detmold>xanten:
+    ueber: [dortmund, gummersbach]
+    km: 300
+    ids: [detmold, paderborn, lippstadt, soest, hamm, dortmund, hagen, luedenscheid, gummersbach, wuppertal, essen, duisburg, xanten]
+  xanten>detmold:
+    ueber: [gummersbach, dortmund]
+    km: 300
+    ids: [xanten, duisburg, essen, wuppertal, gummersbach, luedenscheid, hagen, dortmund, hamm, soest, lippstadt, paderborn, detmold]
+  neustadt>xanten:
+    ueber: [koblenz, moenchengladbach]
+    km: 336
+    ids: [neustadt, kaiserslautern, bad_kreuznach, bingen, koblenz, mayen, euskirchen, dueren, moenchengladbach, krefeld, xanten]
+  xanten>neustadt:
+    ueber: [moenchengladbach, koblenz]
+    km: 336
+    ids: [xanten, krefeld, moenchengladbach, dueren, euskirchen, mayen, koblenz, bingen, bad_kreuznach, kaiserslautern, neustadt]
+hinfahrt:
+  - kat_west_e90_08_06_03
+  - kat_west_e90_07_02_03
+  - kat_west_e90_24_01_03
+  - kat_west_e90_19_02_08
+  - kat_west_e90_14_05_03
+  - kat_west_e90_04_04_03

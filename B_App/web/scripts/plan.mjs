@@ -13,6 +13,7 @@ import path from "node:path";
 import * as yaml from "js-yaml";
 import { fileURLToPath } from "node:url";
 import { FORMAT, dreieckPruefen } from "./dreieck.mjs";
+import { katalogLaden } from "./katalog.mjs";
 
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const CONTENT = path.resolve(HIER, "../../content");
@@ -67,9 +68,29 @@ for (const f of yamlDateien(path.join(CONTENT, "kategorien"))) {
   if (!MIN[s]) throw new Error(`${k.id}: nepoznata schwierigkeit "${s}"`);
   KATS.push({ id: k.id, bereich: k.bereich, basis: k.basis || k.id, s, kurz: !!k.kurzliste, frei: 0, genutzt: 0 });
 }
+// Katalog (Sprint 09e, odluke Kresimira 19. 11. 2026): samo `status: bereit`; ima prednost pred starim kategorijama
+// (miješa se dok Katalog ne preuzme sve); pitanje ide u igru samo jednom; basis = podgrupa (jedno dnevno).
+const KATALOG = katalogLaden(CONTENT);
+for (const { k } of KATALOG.bereit) {
+  if (!BEREICHE.includes(k.bereich)) continue; // bez područja → ispis niže
+  KATS.push({ id: k.id, bereich: k.bereich, basis: k.basis, s: k.schwierigkeit, kurz: !!k.kurzliste, frei: 0, genutzt: 0, katalog: true });
+}
+// bez --ueberschreiben postojeći dani ostaju: njihova pitanja iz Kataloga su potrošena
+if (!UEBERSCHREIBEN) {
+  const dir = path.join(CONTENT, "plan", "de");
+  const vorhanden = new Set();
+  if (fs.existsSync(dir))
+    for (const f of fs.readdirSync(dir).filter((x) => /^tag-\d+\.yaml$/.test(x))) {
+      const p = yaml.load(fs.readFileSync(path.join(dir, f), "utf8"));
+      for (const id of [...(p?.hinfahrt ?? []), ...(p?.rueckfahrt ?? [])]) if (String(id).startsWith("kat_")) vorhanden.add(id);
+    }
+  for (const k of KATS) if (k.katalog && vorhanden.has(k.id)) k.frei = Infinity;
+}
 const waehle = (arr) => arr[Math.floor(rand() * arr.length)];
 // najmanje korištene imaju prednost
 const bester = (arr) => {
+  const kat = arr.filter((k) => k.katalog);
+  if (kat.length) arr = kat; // Katalog ima prednost
   const m = Math.min(...arr.map((k) => k.genutzt));
   return waehle(arr.filter((k) => k.genutzt === m));
 };
@@ -108,26 +129,37 @@ function fahrtPlanen(t, heute, basisHeute) {
   const extra = waehle(BEREICHE.filter((b) => zuweisung[b] === ueber && !plan[b].kurz)) || waehle(BEREICHE.filter((b) => zuweisung[b] === ueber));
   return { plan, extra, lokalH, lokalB };
 }
-const TAGESPLAN = []; // [{hin:{plan,extra}, rueck:{plan,extra}}]
+// odluka Kresimira 20. 11. 2026: glavna igra samo Hinfahrt (regeln.yaml rueckfahrt: false) – Rückfahrt se ne planira
+const MIT_RUECK = lies("regeln.yaml").rueckfahrt !== false;
+const TAGESPLAN = []; // [{hin:{plan,extra}, rueck:{plan,extra} | null}]
 for (let t = 0; t < MAX_TAGE; t++) {
   let tag = null;
   for (let p = 0; p < 400 && !tag; p++) {
     const hin = fahrtPlanen(t, new Set(), new Set());
     if (!hin) continue;
-    const rueck = fahrtPlanen(t, hin.lokalH, hin.lokalB);
-    if (!rueck) continue;
-    const gezeigt = [hin, rueck].flatMap((f) => BEREICHE.filter((b) => b !== f.extra).map((b) => f.plan[b]));
+    const rueck = MIT_RUECK ? fahrtPlanen(t, hin.lokalH, hin.lokalB) : null;
+    if (MIT_RUECK && !rueck) continue;
+    const gezeigt = [hin, rueck].filter(Boolean).flatMap((f) => BEREICHE.filter((b) => b !== f.extra).map((b) => f.plan[b]));
     if (!gezeigt.some((k) => k.kurz)) continue;
     tag = { hin, rueck, gezeigt };
   }
   if (!tag) break;
   for (const k of tag.gezeigt) {
-    k.frei = t + PAUSE_MIN + Math.floor(rand() * (PAUSE_MAX - PAUSE_MIN + 1));
+    k.frei = k.katalog ? Infinity : t + PAUSE_MIN + Math.floor(rand() * (PAUSE_MAX - PAUSE_MIN + 1));
     k.genutzt++;
   }
   TAGESPLAN.push(tag);
 }
 const TAGE = TAGESPLAN.length;
+{
+  const kb = KATS.filter((k) => k.katalog);
+  const genutzt = kb.filter((k) => k.genutzt > 0).length;
+  const proB = BEREICHE.map((b) => `${b} ${kb.filter((k) => k.bereich === b && !k.genutzt && k.frei !== Infinity).length}`).join(", ");
+  console.log(
+    `plan: Katalog – spremnih ${KATALOG.bereit.length} (od ${KATALOG.alle.length}), u planu ${genutzt}, preostalo po području: ${proB}` +
+      (KATALOG.ohneBereich.length ? ` · bez područja (ne ulaze): ${KATALOG.ohneBereich.length}` : "")
+  );
+}
 if (TAGE < MAX_TAGE) {
   // što nedostaje: slobodne kategorije na danu na kojem je stalo (područje: leicht/mittel/schwer, kurz)
   const t = TAGE;
@@ -282,7 +314,7 @@ for (let t = 0; t < TAGE; t++) {
   const { stationen, trassen } = waehleDreieck();
   const datei = path.join(ziel, `tag-${String(t + 1).padStart(2, "0")}.yaml`);
   const hinF = fahrt(2 * t);
-  const rueckF = fahrt(2 * t + 1);
+  const rueckF = MIT_RUECK ? fahrt(2 * t + 1) : null;
   const plan = {
     format: FORMAT,
     tag: t + 1,
@@ -291,9 +323,9 @@ for (let t = 0; t < TAGE; t++) {
     // trasa po smjeru "von>nach" (6 smjerova; obrnuti smjer para = ista trasa unatrag): usputni gradovi (über), km, sve stanice redom
     trassen: Object.fromEntries(Object.entries(trassen).map(([k, v]) => [k, { ueber: v.ueber, km: v.km, ids: v.ids }])),
     hinfahrt: hinF.ids,
-    rueckfahrt: rueckF.ids,
+    ...(rueckF ? { rueckfahrt: rueckF.ids } : {}),
     // mjesto dodatne kategorije koju zamjenjuje lokalno pitanje (Hin / Rück); samo pitanje bira igra po trasi
-    routenfrage: { ersetzt_platz: hinF.platz, rueck_ersetzt_platz: rueckF.platz },
+    routenfrage: { ersetzt_platz: hinF.platz, ...(rueckF ? { rueck_ersetzt_platz: rueckF.platz } : {}) },
   };
   const fehler = dreieckPruefen(plan, { nachbarKante, orte: new Set(Object.keys(orte)), minKm: MIN_KM, maxKm: MAX_KM });
   if (fehler.length) throw new Error(`Tag ${t + 1}: trokut nije valjan – ${fehler.join("; ")}`);

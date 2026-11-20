@@ -1,0 +1,62 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 22.05.03
+edition: "90"
+test: true
+gruppe: "22"
+untergruppe: "22.05"
+frage: Nenne eine Wolkenart oder einen Begriff aus der Meteorologie (z. B. Kumulus, Hochdruckgebiet).
+grenzen: null
+bereich: wissenschaft
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (22.05.03) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 8
+antworten:
+  - { code: 22.05.03_001, name: Kumulus, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.03_002, name: Cumulus, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.03_003, name: Kumulonimbus, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.03_004, name: Cumulonimbus, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.03_005, name: Stratus, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.03_006, name: Stratocumulus, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.03_007, name: Altocumulus, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.03_008, name: Altostratus, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.03_009, name: Cirrus, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.03_010, name: Cirrostratus, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.03_011, name: Cirrocumulus, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.03_012, name: Nimbostratus, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.03_013, name: Hochdruckgebiet, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.03_014, name: Tiefdruckgebiet, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.03_015, name: Warmfront, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.03_016, name: Kaltfront, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.03_017, name: Okklusion, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.03_018, name: Luftdruck, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.03_019, name: Luftfeuchtigkeit, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.03_020, name: Taupunkt, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.03_021, name: Isobare, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 22.05.03_022, name: Windrichtung, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.03_023, name: Windstärke, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.03_024, name: Niederschlag, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.03_025, name: Verdunstung, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.03_026, name: Kondensation, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.03_027, name: Thermik, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.03_028, name: Jetstream, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.03_029, name: Inversion, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 22.05.03_030, name: Atmosphäre, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.03_031, name: Troposphäre, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.03_032, name: Barometer, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.03_033, name: Wetterkarte, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.03_034, name: Wetterradar, aliase: [], pv_monat: 43, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.03_035, name: Wetterfront, aliase: [], pv_monat: 35, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.03_036, name: Wetterlage, aliase: [], pv_monat: 29, status: Pregled, pv_quelle: rang }

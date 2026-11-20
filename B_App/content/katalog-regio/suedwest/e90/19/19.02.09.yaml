@@ -1,0 +1,45 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 19.02.09
+edition: "90"
+test: true
+gruppe: "19"
+untergruppe: "19.02"
+frage: Nenne eine bekannte deutsche Eishockey-Mannschaft (DEL).
+grenzen: null
+bereich: sport
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (19.02.09) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 7
+antworten:
+  - { code: 19.02.09_001, name: Eisbären Berlin, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 19.02.09_002, name: Adler Mannheim, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 19.02.09_003, name: EHC Red Bull München, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 19.02.09_004, name: Kölner Haie, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 19.02.09_005, name: Düsseldorfer EG, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 19.02.09_006, name: ERC Ingolstadt, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 19.02.09_007, name: Fischtown Pinguins Bremerhaven, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 19.02.09_008, name: Grizzlys Wolfsburg, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 19.02.09_009, name: Straubing Tigers, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 19.02.09_010, name: Schwenninger Wild Wings, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 19.02.09_011, name: Iserlohn Roosters, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 19.02.09_012, name: Augsburger Panther, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 19.02.09_013, name: Nürnberg Ice Tigers, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 19.02.09_014, name: Löwen Frankfurt, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 19.02.09_015, name: Dresdner Eislöwen, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 19.02.09_016, name: Krefeld Pinguine, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 19.02.09_017, name: Hamburg Freezers, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 19.02.09_018, name: Hannover Scorpions, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 19.02.09_019, name: Kassel Huskies, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }

@@ -1,0 +1,45 @@
+# Wie weit? Regio Ost – Tag 29, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Hoyerswerda – Neubrandenburg: 333 km über Neuruppin
+#   Hoyerswerda – Jena: 400 km über Nordhausen
+#   Neubrandenburg – Jena: 383 km über Oranienburg, Gera
+format: 2
+tag: 29
+netz: de-regio-ost
+stationen:
+  - hoyerswerda
+  - neubrandenburg
+  - jena
+trassen:
+  hoyerswerda>neubrandenburg:
+    ueber: [neuruppin]
+    km: 333
+    ids: [hoyerswerda, cottbus, eisenhuettenstadt, frankfurt_oder, eberswalde, oranienburg, neuruppin, neustrelitz, neubrandenburg]
+  neubrandenburg>hoyerswerda:
+    ueber: [neuruppin]
+    km: 333
+    ids: [neubrandenburg, neustrelitz, neuruppin, oranienburg, eberswalde, frankfurt_oder, eisenhuettenstadt, cottbus, hoyerswerda]
+  hoyerswerda>jena:
+    ueber: [nordhausen]
+    km: 400
+    ids: [hoyerswerda, dresden, meissen, riesa, leipzig, halle, quedlinburg, nordhausen, erfurt, weimar, jena]
+  jena>hoyerswerda:
+    ueber: [nordhausen]
+    km: 400
+    ids: [jena, weimar, erfurt, nordhausen, quedlinburg, halle, leipzig, riesa, meissen, dresden, hoyerswerda]
+  neubrandenburg>jena:
+    ueber: [oranienburg, gera]
+    km: 383
+    ids: [neubrandenburg, neustrelitz, neuruppin, oranienburg, berlin, potsdam, wittenberg, leipzig, gera, jena]
+  jena>neubrandenburg:
+    ueber: [gera, oranienburg]
+    km: 383
+    ids: [jena, gera, leipzig, wittenberg, potsdam, berlin, oranienburg, neuruppin, neustrelitz, neubrandenburg]
+hinfahrt:
+  - kat_ost_e90_09_04_07
+  - kat_ost_e90_18_05_07
+  - kat_ost_e90_02_03_07
+  - kat_ost_e90_22_04_02
+  - kat_ost_e90_20_05_02
+  - kat_ost_e90_07_02_02

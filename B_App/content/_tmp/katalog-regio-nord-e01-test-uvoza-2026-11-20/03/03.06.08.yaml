@@ -1,0 +1,44 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 03.06.08
+edition: "01"
+gruppe: "03"
+untergruppe: "03.06"
+frage: Nenne einen Verkehrsknotenpunkt im Hamburger Nahverkehr oder einen Verkehrsknotenpunkt im Nahverkehr von Hannover.
+frage_quelle: Nenne einen Verkehrsknotenpunkt im Hamburger Nahverkehr oder einen Verkehrsknotenpunkt im Nahverkehr von Hannover.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Pregled
+quelle: R1 03 Verkehr, Bahn & Autobahn - REVIZIJA.xlsx#R1.03.06
+stand: 2026-11-20
+pv_zeitraum: null
+antworten:
+  - { code: 03.06.08_001, name: Hamburg Hauptbahnhof, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 03.06.08_002, name: Jungfernstieg, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 03.06.08_003, name: Berliner Tor, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 03.06.08_004, name: Barmbek, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 03.06.08_005, name: Altona, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 03.06.08_006, name: Dammtor, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 03.06.08_007, name: Harburg, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 03.06.08_008, name: Wandsbek Markt, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 03.06.08_009, name: Landungsbrücken, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 03.06.08_010, name: Sternschanze, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 03.06.08_011, name: Hasselbrook, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 03.06.08_012, name: Hannover Hauptbahnhof, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 03.06.08_013, name: Kröpcke, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 03.06.08_014, name: Aegidientorplatz, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 03.06.08_015, name: Steintor, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 03.06.08_016, name: Waterloo, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 03.06.08_017, name: Hannover-Linden/Fischerhof, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 03.06.08_018, name: Hannover Messe/Laatzen, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 03.06.08_019, name: Langenhagen Mitte, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }

@@ -1,0 +1,45 @@
+# Wie weit? Regio Bayern – Tag 20, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Bad Tölz – Straubing: 325 km über Eichstätt, Amberg
+#   Bad Tölz – Coburg: 392 km über Freising, Schweinfurt
+#   Straubing – Coburg: 301 km über Gunzenhausen, Ansbach
+format: 2
+tag: 20
+netz: de-regio-bayern
+stationen:
+  - bad_toelz
+  - straubing
+  - coburg
+trassen:
+  bad_toelz>straubing:
+    ueber: [eichstaett, amberg]
+    km: 325
+    ids: [bad_toelz, starnberg, muenchen, freising, ingolstadt, eichstaett, neumarkt, amberg, regensburg, straubing]
+  straubing>bad_toelz:
+    ueber: [amberg, eichstaett]
+    km: 325
+    ids: [straubing, regensburg, amberg, neumarkt, eichstaett, ingolstadt, freising, muenchen, starnberg, bad_toelz]
+  bad_toelz>coburg:
+    ueber: [freising, schweinfurt]
+    km: 392
+    ids: [bad_toelz, starnberg, muenchen, freising, ingolstadt, eichstaett, gunzenhausen, ansbach, rothenburg, wuerzburg, schweinfurt, coburg]
+  coburg>bad_toelz:
+    ueber: [schweinfurt, freising]
+    km: 392
+    ids: [coburg, schweinfurt, wuerzburg, rothenburg, ansbach, gunzenhausen, eichstaett, ingolstadt, freising, muenchen, starnberg, bad_toelz]
+  straubing>coburg:
+    ueber: [gunzenhausen, ansbach]
+    km: 301
+    ids: [straubing, regensburg, neumarkt, gunzenhausen, ansbach, nuernberg, erlangen, bamberg, coburg]
+  coburg>straubing:
+    ueber: [ansbach, gunzenhausen]
+    km: 301
+    ids: [coburg, bamberg, erlangen, nuernberg, ansbach, gunzenhausen, neumarkt, regensburg, straubing]
+hinfahrt:
+  - kat_bayern_e90_18_03_10
+  - kat_bayern_e90_09_03_10
+  - kat_bayern_e90_21_04_10
+  - kat_bayern_e90_13_01_10
+  - kat_bayern_e90_22_06_05
+  - kat_bayern_e90_01_01_05

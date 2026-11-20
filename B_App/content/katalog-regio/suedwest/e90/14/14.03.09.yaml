@@ -1,0 +1,61 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 14.03.09
+edition: "90"
+test: true
+gruppe: "14"
+untergruppe: "14.03"
+frage: Nenne ein bekanntes Weihnachtslied auf Deutsch oder Englisch.
+grenzen: null
+bereich: kultur
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (14.03.09) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 10
+antworten:
+  - { code: 14.03.09_001, name: "Stille Nacht, heilige Nacht", aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.09_002, name: O Tannenbaum, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.09_003, name: O du fröhliche, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.09_004, name: Alle Jahre wieder, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.09_005, name: Leise rieselt der Schnee, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.09_006, name: "Ihr Kinderlein, kommet", aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.09_007, name: "Morgen, Kinder, wird’s was geben", aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.09_008, name: Süßer die Glocken nie klingen, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.09_009, name: "Kling, Glöckchen, klingelingeling", aliase: [ Kling, Gloeckchen, klingelingeling ], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.09_010, name: Es ist ein Ros entsprungen, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.09_011, name: In der Weihnachtsbäckerei, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.09_012, name: Feliz Navidad, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.09_013, name: Last Christmas, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.09_014, name: Jingle Bells, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.09_015, name: Jingle Bell Rock, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.09_016, name: White Christmas, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.09_017, name: Silent Night, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.09_018, name: All I Want for Christmas Is You, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.09_019, name: Let It Snow! Let It Snow! Let It Snow!, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.09_020, name: Rudolph the Red-Nosed Reindeer, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.09_021, name: Santa Claus Is Coming to Town, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.09_022, name: Rockin’ Around the Christmas Tree, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.09_023, name: Winter Wonderland, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.09_024, name: Have Yourself a Merry Little Christmas, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.09_025, name: Frosty the Snowman, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.09_026, name: Driving Home for Christmas, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.09_027, name: Do They Know It’s Christmas?, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 14.03.09_028, name: The Little Drummer Boy, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.09_029, name: Joy to the World, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.09_030, name: Hark! The Herald Angels Sing, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.09_031, name: O Holy Night, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.09_032, name: We Wish You a Merry Christmas, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.09_033, name: Deck the Halls, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.09_034, name: The First Noel, aliase: [], pv_monat: 43, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.09_035, name: Mary’s Boy Child, aliase: [], pv_monat: 35, status: Pregled, pv_quelle: rang, jackpot: true }

@@ -1,0 +1,47 @@
+# Wie weit? Regio West – Tag 38, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Winterberg – Bingen am Rhein: 301 km über Lippstadt, Gummersbach
+#   Winterberg – Bocholt: 302 km über Bonn, Düren
+#   Bingen am Rhein – Bocholt: 346 km über Soest
+format: 2
+tag: 38
+netz: de-regio-west
+test_opce: true
+stationen:
+  - winterberg
+  - bingen
+  - bocholt
+trassen:
+  winterberg>bingen:
+    ueber: [lippstadt, gummersbach]
+    km: 301
+    ids: [winterberg, brilon, lippstadt, soest, luedenscheid, gummersbach, siegen, koblenz, bingen]
+  bingen>winterberg:
+    ueber: [gummersbach, lippstadt]
+    km: 301
+    ids: [bingen, koblenz, siegen, gummersbach, luedenscheid, soest, lippstadt, brilon, winterberg]
+  winterberg>bocholt:
+    ueber: [bonn, dueren]
+    km: 302
+    ids: [winterberg, luedenscheid, gummersbach, bonn, euskirchen, dueren, moenchengladbach, krefeld, xanten, bocholt]
+  bocholt>winterberg:
+    ueber: [dueren, bonn]
+    km: 302
+    ids: [bocholt, xanten, krefeld, moenchengladbach, dueren, euskirchen, bonn, gummersbach, luedenscheid, winterberg]
+  bingen>bocholt:
+    ueber: [soest]
+    km: 346
+    ids: [bingen, koblenz, siegen, gummersbach, luedenscheid, soest, hamm, dortmund, recklinghausen, bocholt]
+  bocholt>bingen:
+    ueber: [soest]
+    km: 346
+    ids: [bocholt, recklinghausen, dortmund, hamm, soest, luedenscheid, gummersbach, siegen, koblenz, bingen]
+hinfahrt:
+  - waehrungen
+  - fussball_begriffe
+  - koerperteile_doppelt
+  - superhelden
+  - offen_strand
+  - laender_suedamerika

@@ -1,0 +1,45 @@
+# Wie weit? Regio Ost – Tag 9, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Naumburg (Saale) – Rostock: 371 km
+#   Naumburg (Saale) – Potsdam: 300 km über Neuruppin
+#   Rostock – Potsdam: 314 km über Schwedt/Oder
+format: 2
+tag: 9
+netz: de-regio-ost
+stationen:
+  - naumburg
+  - rostock
+  - potsdam
+trassen:
+  naumburg>rostock:
+    ueber: []
+    km: 371
+    ids: [naumburg, halle, dessau_rosslau, brandenburg, neuruppin, neustrelitz, waren, guestrow, rostock]
+  rostock>naumburg:
+    ueber: []
+    km: 371
+    ids: [rostock, guestrow, waren, neustrelitz, neuruppin, brandenburg, dessau_rosslau, halle, naumburg]
+  naumburg>potsdam:
+    ueber: [neuruppin]
+    km: 300
+    ids: [naumburg, halle, dessau_rosslau, brandenburg, neuruppin, oranienburg, berlin, potsdam]
+  potsdam>naumburg:
+    ueber: [neuruppin]
+    km: 300
+    ids: [potsdam, berlin, oranienburg, neuruppin, brandenburg, dessau_rosslau, halle, naumburg]
+  rostock>potsdam:
+    ueber: [schwedt_oder]
+    km: 314
+    ids: [rostock, guestrow, waren, neustrelitz, prenzlau, schwedt_oder, eberswalde, berlin, potsdam]
+  potsdam>rostock:
+    ueber: [schwedt_oder]
+    km: 314
+    ids: [potsdam, berlin, eberswalde, schwedt_oder, prenzlau, neustrelitz, waren, guestrow, rostock]
+hinfahrt:
+  - kat_ost_e90_21_03_02
+  - kat_ost_e90_07_04_07
+  - kat_ost_e90_11_02_02
+  - kat_ost_e90_01_02_03
+  - kat_ost_e90_08_04_07
+  - kat_ost_e90_24_05_02

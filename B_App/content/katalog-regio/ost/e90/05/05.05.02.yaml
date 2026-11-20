@@ -1,0 +1,58 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 05.05.02
+edition: "90"
+test: true
+gruppe: "05"
+untergruppe: "05.05"
+frage: Was sieht oder findet man an einem Sandstrand?
+grenzen: null
+bereich: geografie
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (05.05.02) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 9
+antworten:
+  - { code: 05.05.02_028, name: Bernstein, aliase: [], pv_monat: 8655, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 05.05.02_022, name: Quallen, aliase: [], artikel: Qualle, pv_monat: 5145, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.02_029, name: Plastikmüll, aliase: [], artikel: Kunststoff, pv_monat: 4185, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.02_019, name: Möwen, aliase: [], pv_monat: 3705, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.02_020, name: Krebse, aliase: [], artikel: Krebstiere, pv_monat: 3540, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.02_002, name: Muscheln, aliase: [], pv_monat: 3375, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.02_021, name: Krabben, aliase: [], pv_monat: 3345, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.02_023, name: Seesterne, aliase: [], pv_monat: 2880, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.02_001, name: Sand, aliase: [], pv_monat: 2010, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.02_006, name: Algen, aliase: [], artikel: Alge, pv_monat: 1740, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.02_005, name: Seetang, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.02_010, name: Düne, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.02_024, name: Meerwasser, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.02_011, name: Strandkorb, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 05.05.02_018, name: Strandpromenade, aliase: [], artikel: Promenade, pv_monat: 570, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.02_027, name: Seegras, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.02_026, name: Schaum, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.02_014, name: Badetuch, aliase: [], artikel: Handtuch, pv_monat: 285, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.02_015, name: Handtuch, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.02_008, name: Strandgut, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.02_012, name: Sonnenschirm, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.02_030, name: Treibgut, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.02_007, name: Treibholz, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.02_032, name: Rettungsturm, aliase: [], artikel: Rettungsrakete, pv_monat: 150, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.02_003, name: Steine, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.02_009, name: Sandburg, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.02_013, name: Liegestuhl, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled }
+  - { code: 05.05.02_004, name: Kieselsteine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.05.02_016, name: Strandmuschel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.05.02_017, name: Fußspuren, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.05.02_025, name: Wellen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 05.05.02_031, name: Beachvolleyballnetz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }

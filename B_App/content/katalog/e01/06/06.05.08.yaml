@@ -1,0 +1,74 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 06.05.08
+edition: "01"
+gruppe: "06"
+untergruppe: "06.05"
+frage: Nenne eine Art von Heizung oder Haustechnik im Neubau.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 06 Handwerk, Bau & Renovierung.xlsx#06.05
+stand: 2026-11-19
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 8
+frage_quelle: Nenne eine Art von Heizung oder Haustechnik im Neubau.
+antworten:
+  - { code: 06.05.08_003, name: Wärmepumpe, aliase: [], pv_monat: 14325, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.08_008, name: Fernwärme, aliase: [], pv_monat: 3600, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.08_026, name: Blockheizkraftwerk, aliase: [], pv_monat: 2715, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.08_027, name: BHKW, aliase: [], artikel: Blockheizkraftwerk, pv_monat: 2715, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.08_007, name: Erdwärmepumpe, aliase: [], artikel: Wärmepumpenheizung, pv_monat: 2400, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.08_043, name: Photovoltaikanlage, aliase: [], pv_monat: 1695, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.08_046, name: Wallbox, aliase: [], artikel: Wandladestation, pv_monat: 1530, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 06.05.08_031, name: Klimaanlage, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.08_015, name: Solarthermie, aliase: [], pv_monat: 1395, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.08_035, name: Durchlauferhitzer, aliase: [], pv_monat: 1215, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.08_021, name: Heizkörper, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.08_023, name: Brennwertkessel, aliase: [], pv_monat: 1035, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.08_022, name: Konvektor, aliase: [], artikel: Konvektionsheizung, pv_monat: 975, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.08_045, name: Batteriespeicher, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.08_017, name: Infrarotheizung, aliase: [], artikel: Infrarotstrahler, pv_monat: 810, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 06.05.08_018, name: Fußbodenheizung, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.08_010, name: Pelletheizung, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.08_028, name: Kontrollierte Wohnraumlüftung, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.08_019, name: Wandheizung, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.08_033, name: Warmwasserspeicher, aliase: [], artikel: Heißwasserbereiter, pv_monat: 600, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.08_036, name: Boiler, aliase: [], artikel: Heißwasserbereiter, pv_monat: 600, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.08_037, name: Frischwasserstation, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.08_002, name: Ölheizung, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.08_044, name: Solaranlage, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.08_009, name: Nahwärme, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.08_020, name: Deckenheizung, aliase: [], artikel: Deckenstrahlungsheizung, pv_monat: 435, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.08_001, name: Gasheizung, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.08_038, name: Zirkulationspumpe, aliase: [], artikel: Warmwasserzirkulation, pv_monat: 360, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.08_011, name: Holzheizung, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.08_034, name: Pufferspeicher, aliase: [], artikel: Puffer (Heiztechnik), pv_monat: 300, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.08_030, name: Wärmerückgewinnung, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.08_041, name: Raumthermostat, aliase: [], artikel: Temperaturschalter, pv_monat: 270, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.08_029, name: Lüftungsanlage, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.08_025, name: Hybridheizung, aliase: [], pv_monat: 75, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.08_048, name: Regenwassernutzungsanlage, aliase: [], artikel: Regenwasserbewirtschaftung, pv_monat: 30, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.08_004, name: Luft-Wasser-Wärmepumpe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.08_005, name: Sole-Wasser-Wärmepumpe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.08_006, name: Wasser-Wasser-Wärmepumpe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.08_012, name: Holzvergaser, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.05.08_013, name: Scheitholzheizung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.08_014, name: Biomasseheizung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.08_016, name: Elektroheizung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.05.08_024, name: Gasbrennwerttherme, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.08_032, name: Split-Klimaanlage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.08_039, name: Heizungsumwälzpumpe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.08_040, name: Thermostat, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.05.08_042, name: Smart-Home-Steuerung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.08_047, name: Wasserenthärtungsanlage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }

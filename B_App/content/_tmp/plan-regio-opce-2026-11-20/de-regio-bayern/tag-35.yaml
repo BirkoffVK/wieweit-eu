@@ -1,0 +1,47 @@
+# Wie weit? Regio Bayern – Tag 35, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Regensburg – Garmisch-Partenkirchen: 307 km über Eichstätt, Kempten (Allgäu)
+#   Regensburg – Coburg: 300 km über Würzburg
+#   Garmisch-Partenkirchen – Coburg: 378 km über Ingolstadt, Gunzenhausen
+format: 2
+tag: 35
+netz: de-regio-bayern
+test_opce: true
+stationen:
+  - regensburg
+  - garmisch
+  - coburg
+trassen:
+  regensburg>garmisch:
+    ueber: [eichstaett, kempten]
+    km: 307
+    ids: [regensburg, ingolstadt, eichstaett, donauwoerth, augsburg, kaufbeuren, kempten, fuessen, garmisch]
+  garmisch>regensburg:
+    ueber: [kempten, eichstaett]
+    km: 307
+    ids: [garmisch, fuessen, kempten, kaufbeuren, augsburg, donauwoerth, eichstaett, ingolstadt, regensburg]
+  regensburg>coburg:
+    ueber: [wuerzburg]
+    km: 300
+    ids: [regensburg, neumarkt, nuernberg, ansbach, rothenburg, wuerzburg, schweinfurt, coburg]
+  coburg>regensburg:
+    ueber: [wuerzburg]
+    km: 300
+    ids: [coburg, schweinfurt, wuerzburg, rothenburg, ansbach, nuernberg, neumarkt, regensburg]
+  garmisch>coburg:
+    ueber: [ingolstadt, gunzenhausen]
+    km: 378
+    ids: [garmisch, bad_toelz, starnberg, muenchen, freising, ingolstadt, eichstaett, gunzenhausen, nuernberg, erlangen, bamberg, coburg]
+  coburg>garmisch:
+    ueber: [gunzenhausen, ingolstadt]
+    km: 378
+    ids: [coburg, bamberg, erlangen, nuernberg, gunzenhausen, eichstaett, ingolstadt, freising, muenchen, starnberg, bad_toelz, garmisch]
+hinfahrt:
+  - laender_inselstaat
+  - erfinder
+  - vornamen_w
+  - sternzeichen
+  - gewuerze
+  - golf_begriffe

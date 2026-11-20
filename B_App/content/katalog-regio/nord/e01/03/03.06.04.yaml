@@ -1,0 +1,39 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 03.06.04
+edition: "01"
+gruppe: "03"
+untergruppe: "03.06"
+frage: Nenne eine bekannte Brücke in Hamburg oder eine bekannte Brücke in Schleswig-Holstein.
+frage_quelle: Nenne eine bekannte Brücke in Hamburg oder eine bekannte Brücke in Schleswig-Holstein.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Pregled
+quelle: R1 03 Verkehr, Bahn & Autobahn - REVIZIJA.xlsx#R1.03.06
+stand: 2026-11-20
+pv_zeitraum: null
+antworten:
+  - { code: 03.06.04_001, name: Köhlbrandbrücke, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 03.06.04_002, name: Elbbrücken, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 03.06.04_003, name: Lombardsbrücke, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 03.06.04_004, name: Kennedybrücke, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 03.06.04_005, name: Freihafenelbbrücke, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 03.06.04_006, name: Kattwykbrücke, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 03.06.04_007, name: Norderelbbrücke, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 03.06.04_008, name: Süderelbbrücke, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 03.06.04_009, name: Rendsburger Hochbrücke, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 03.06.04_010, name: Fehmarnsundbrücke, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 03.06.04_011, name: Hochbrücke Brunsbüttel, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 03.06.04_012, name: Hochbrücke Hochdonn, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 03.06.04_013, name: Levensauer Hochbrücke, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 03.06.04_014, name: Holtenauer Hochbrücke, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }

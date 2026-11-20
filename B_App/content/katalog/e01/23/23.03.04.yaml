@@ -1,0 +1,63 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 23.03.04
+edition: "01"
+gruppe: "23"
+untergruppe: "23.03"
+frage: Nenne eine internationale Organisation (z. B. UNO, NATO, EU, WHO).
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 23 Politik & Geschichte.xlsx#23.03
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne eine internationale Organisation (z. B. UNO, NATO, EU, WHO).
+antworten:
+  - { code: 23.03.04_001, name: Vereinte Nationen, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 23.03.04_002, name: NATO, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 23.03.04_003, name: Europäische Union, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 23.03.04_004, name: Weltgesundheitsorganisation, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 23.03.04_005, name: UNESCO, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 23.03.04_006, name: UNICEF, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 23.03.04_007, name: UNHCR, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 23.03.04_008, name: Welthandelsorganisation, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 23.03.04_009, name: Internationaler Währungsfonds, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 23.03.04_010, name: Weltbank, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 23.03.04_011, name: OECD, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 23.03.04_012, name: OSZE, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 23.03.04_013, name: Europarat, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 23.03.04_014, name: Europäischer Gerichtshof für Menschenrechte, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 23.03.04_015, name: Internationale Arbeitsorganisation, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 23.03.04_016, name: Internationale Atomenergie-Organisation, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 23.03.04_017, name: Interpol, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 23.03.04_018, name: OPEC, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 23.03.04_019, name: G7, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 23.03.04_020, name: G20, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 23.03.04_021, name: Afrikanische Union, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 23.03.04_022, name: ASEAN, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 23.03.04_023, name: Arabische Liga, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 23.03.04_024, name: Internationales Rotes Kreuz, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 23.03.04_025, name: FIFA, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 23.03.04_026, name: Internationales Olympisches Komitee, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 23.03.04_027, name: Weltorganisation für Meteorologie, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 23.03.04_028, name: Internationale Seeschifffahrts-Organisation, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 23.03.04_029, name: Internationale Zivilluftfahrtorganisation, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 23.03.04_030, name: Weltpostverein, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 23.03.04_031, name: Organisation Amerikanischer Staaten, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 23.03.04_032, name: Weltorganisation für geistiges Eigentum, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
+  - { code: 23.03.04_033, name: Ernährungs- und Landwirtschaftsorganisation, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang }
+  - { code: 23.03.04_034, name: Internationale Fernmeldeunion, aliase: [], pv_monat: 43, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 23.03.04_035, name: Internationaler Strafgerichtshof, aliase: [], pv_monat: 35, status: Pregled, pv_quelle: rang }
+  - { code: 23.03.04_036, name: Europäische Weltraumorganisation, aliase: [], pv_monat: 29, status: Pregled, pv_quelle: rang }
+  - { code: 23.03.04_037, name: Europäische Zentralbank, aliase: [], pv_monat: 24, status: Pregled, pv_quelle: rang }

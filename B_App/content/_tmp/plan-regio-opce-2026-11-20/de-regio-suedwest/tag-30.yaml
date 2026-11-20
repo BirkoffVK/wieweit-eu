@@ -1,0 +1,47 @@
+# Wie weit? Regio Südwest – Tag 30, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Hanau – Ulm: 312 km über Bad Homburg vor der Höhe, Wiesbaden
+#   Hanau – Titisee-Neustadt: 394 km über Göppingen, Biberach an der Riß
+#   Ulm – Titisee-Neustadt: 311 km über Crailsheim, Heilbronn
+format: 2
+tag: 30
+netz: de-regio-suedwest
+test_opce: true
+stationen:
+  - hanau
+  - ulm
+  - titisee_neustadt
+trassen:
+  hanau>ulm:
+    ueber: [bad_homburg, wiesbaden]
+    km: 312
+    ids: [hanau, frankfurt, bad_homburg, wiesbaden, darmstadt, michelstadt, heilbronn, stuttgart, goeppingen, ulm]
+  ulm>hanau:
+    ueber: [wiesbaden, bad_homburg]
+    km: 312
+    ids: [ulm, goeppingen, stuttgart, heilbronn, michelstadt, darmstadt, wiesbaden, bad_homburg, frankfurt, hanau]
+  hanau>titisee_neustadt:
+    ueber: [goeppingen, biberach]
+    km: 394
+    ids: [hanau, wertheim, bad_mergentheim, schwaebisch_hall, schwaebisch_gmuend, goeppingen, ulm, biberach, sigmaringen, tuttlingen, villingen_schwenningen, titisee_neustadt]
+  titisee_neustadt>hanau:
+    ueber: [biberach, goeppingen]
+    km: 394
+    ids: [titisee_neustadt, villingen_schwenningen, tuttlingen, sigmaringen, biberach, ulm, goeppingen, schwaebisch_gmuend, schwaebisch_hall, bad_mergentheim, wertheim, hanau]
+  ulm>titisee_neustadt:
+    ueber: [crailsheim, heilbronn]
+    km: 311
+    ids: [ulm, heidenheim, aalen, crailsheim, schwaebisch_hall, heilbronn, stuttgart, tuebingen, balingen, rottweil, villingen_schwenningen, titisee_neustadt]
+  titisee_neustadt>ulm:
+    ueber: [heilbronn, crailsheim]
+    km: 311
+    ids: [titisee_neustadt, villingen_schwenningen, rottweil, balingen, tuebingen, stuttgart, heilbronn, schwaebisch_hall, crailsheim, aalen, heidenheim, ulm]
+hinfahrt:
+  - laender_nachbarn_de
+  - tennis_begriffe
+  - apps
+  - sportmarken
+  - maerchenfiguren
+  - franzoesische_kueche

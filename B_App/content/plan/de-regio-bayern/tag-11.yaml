@@ -1,0 +1,45 @@
+# Wie weit? Regio Bayern – Tag 11, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Hof – Rothenburg ob der Tauber: 347 km über Regensburg, Eichstätt
+#   Hof – Rosenheim: 394 km über Neumarkt in der Oberpfalz, Traunstein
+#   Rothenburg ob der Tauber – Rosenheim: 343 km über Nürnberg, Altötting
+format: 2
+tag: 11
+netz: de-regio-bayern
+stationen:
+  - hof
+  - rothenburg
+  - rosenheim
+trassen:
+  hof>rothenburg:
+    ueber: [regensburg, eichstaett]
+    km: 347
+    ids: [hof, kulmbach, bayreuth, amberg, regensburg, ingolstadt, eichstaett, gunzenhausen, ansbach, rothenburg]
+  rothenburg>hof:
+    ueber: [eichstaett, regensburg]
+    km: 347
+    ids: [rothenburg, ansbach, gunzenhausen, eichstaett, ingolstadt, regensburg, amberg, bayreuth, kulmbach, hof]
+  hof>rosenheim:
+    ueber: [neumarkt, traunstein]
+    km: 394
+    ids: [hof, kulmbach, bayreuth, amberg, neumarkt, regensburg, landshut, altoetting, traunstein, prien, rosenheim]
+  rosenheim>hof:
+    ueber: [traunstein, neumarkt]
+    km: 394
+    ids: [rosenheim, prien, traunstein, altoetting, landshut, regensburg, neumarkt, amberg, bayreuth, kulmbach, hof]
+  rothenburg>rosenheim:
+    ueber: [nuernberg, altoetting]
+    km: 343
+    ids: [rothenburg, ansbach, nuernberg, neumarkt, regensburg, landshut, altoetting, traunstein, prien, rosenheim]
+  rosenheim>rothenburg:
+    ueber: [altoetting, nuernberg]
+    km: 343
+    ids: [rosenheim, prien, traunstein, altoetting, landshut, regensburg, neumarkt, nuernberg, ansbach, rothenburg]
+hinfahrt:
+  - kat_bayern_e90_16_02_05
+  - kat_bayern_e90_04_06_10
+  - kat_bayern_e90_01_02_05
+  - kat_bayern_e90_19_05_05
+  - kat_bayern_e90_17_05_05
+  - kat_bayern_e90_23_04_10

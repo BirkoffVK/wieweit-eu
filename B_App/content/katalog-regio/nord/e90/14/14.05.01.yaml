@@ -1,0 +1,74 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 14.05.01
+edition: "90"
+test: true
+gruppe: "14"
+untergruppe: "14.05"
+frage: Nenne einen berühmten klassischen Komponisten.
+grenzen: null
+bereich: kultur
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-09
+    spiel: de-regio-nord
+    tag: 20
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (14.05.01) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 10
+antworten:
+  - { code: 14.05.01_001, name: Ludwig van Beethoven, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_002, name: Wolfgang Amadeus Mozart, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_003, name: Johann Sebastian Bach, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_004, name: Franz Schubert, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_005, name: Johannes Brahms, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_006, name: Richard Wagner, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_007, name: Antonio Vivaldi, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_008, name: Frédéric Chopin, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_009, name: Joseph Haydn, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_010, name: Georg Friedrich Händel, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_011, name: Felix Mendelssohn Bartholdy, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_012, name: Robert Schumann, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_013, name: Clara Schumann, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_014, name: Franz Liszt, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_015, name: Pyotr Ilyich Tchaikovsky, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_016, name: Giuseppe Verdi, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_017, name: Giacomo Puccini, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_018, name: Claude Debussy, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_019, name: Maurice Ravel, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_020, name: Igor Strawinsky, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_021, name: Sergei Rachmaninow, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_022, name: Antonín Dvořák, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_023, name: Bedřich Smetana, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_024, name: Gustav Mahler, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_025, name: Anton Bruckner, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_026, name: Richard Strauss, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_027, name: Johann Strauss (Sohn), aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_028, name: Carl Maria von Weber, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_029, name: Erik Satie, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 14.05.01_030, name: Camille Saint-Saëns, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_031, name: Edvard Grieg, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_032, name: Jean Sibelius, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_033, name: Gabriel Fauré, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_034, name: Dmitri Schostakowitsch, aliase: [], pv_monat: 43, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_035, name: Sergei Prokofjew, aliase: [], pv_monat: 35, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_036, name: Gioachino Rossini, aliase: [], pv_monat: 29, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_037, name: Georges Bizet, aliase: [], pv_monat: 24, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_038, name: Modest Mussorgski, aliase: [], pv_monat: 19, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_039, name: Edward Elgar, aliase: [], pv_monat: 16, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_040, name: Henry Purcell, aliase: [], pv_monat: 13, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_041, name: Arcangelo Corelli, aliase: [], pv_monat: 11, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_042, name: Jean-Philippe Rameau, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 14.05.01_043, name: Béla Bartók, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 14.05.01_044, name: Arnold Schönberg, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }

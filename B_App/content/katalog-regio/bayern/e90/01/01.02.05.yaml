@@ -1,0 +1,50 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 01.02.05
+edition: "90"
+test: true
+gruppe: "01"
+untergruppe: "01.02"
+frage: Nenne eine Stadt in Hessen.
+grenzen: null
+bereich: geografie
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (01.02.05) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 8
+antworten:
+  - { code: 01.02.05_001, name: Frankfurt am Main, aliase: [], pv_monat: 40380, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.05_003, name: Kassel, aliase: [], pv_monat: 23295, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.05_009, name: Fulda, aliase: [], pv_monat: 19950, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.05_008, name: Marburg, aliase: [], pv_monat: 18915, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.05_002, name: Wiesbaden, aliase: [], pv_monat: 17325, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.05_004, name: Darmstadt, aliase: [], pv_monat: 15015, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.05_007, name: Gießen, aliase: [], pv_monat: 10200, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.05_021, name: Limburg an der Lahn, aliase: [], pv_monat: 10185, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.05_006, name: Hanau, aliase: [], pv_monat: 9840, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.05_012, name: Wetzlar, aliase: [], pv_monat: 9090, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.05_011, name: Bad Homburg vor der Höhe, aliase: [], pv_monat: 8490, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 01.02.05_005, name: Offenbach am Main, aliase: [], pv_monat: 8055, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.05_022, name: Bad Nauheim, aliase: [], pv_monat: 5610, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.05_010, name: Rüsselsheim am Main, aliase: [], pv_monat: 4995, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 01.02.05_017, name: Bensheim, aliase: [], pv_monat: 4965, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.05_018, name: Friedberg (Hessen), aliase: [], pv_monat: 4755, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.05_013, name: Oberursel (Taunus), aliase: [], pv_monat: 3915, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.05_014, name: Bad Vilbel, aliase: [], pv_monat: 3195, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.05_020, name: Hofheim am Taunus, aliase: [], pv_monat: 2730, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.05_015, name: Rodgau, aliase: [], pv_monat: 2715, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.05_019, name: Langen (Hessen), aliase: [], pv_monat: 2580, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.05_023, name: Eschborn, aliase: [], pv_monat: 2265, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.05_016, name: Dreieich, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.05_024, name: Maintal, aliase: [], pv_monat: 1530, pv_quelle: wiki, status: Pregled }

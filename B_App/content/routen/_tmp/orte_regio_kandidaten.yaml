@@ -1,0 +1,197 @@
+# Wie weit? Regio – PRIJEDLOG novih kolodvora po regiji (Claude, 20. 11. 2026; čeka Kresimirovu potvrdu).
+# NIJE u igri: build i plan čitaju samo orte.yaml. Kad Kresimir potvrdi, točke idu u mrežu Regio igre (10b, tools/netz.py).
+# Isti format kao orte.yaml + regio. Koordinate i stanovnici: web/data/orte_klein.json, inače GeoNames poštanski brojevi
+# (CC BY 4.0, prosjek PLZ-a mjesta); stanovnici za Büsum, Heringsdorf, Meißen, Bad Schandau, Cochem, Gerolstein, Triberg,
+# Neustadt/Weinstr. procijenjeni. typ natur = turistička/ikonska točka (kao Rügen, Garmisch). Razmak do susjeda ≥ 13 km.
+# Postojeći kolodvori (81, orte.yaml) ostaju i dijele se po regijama: Nord 15, Ost 21, West 15, Südwest 16, Bayern 14.
+
+orte:
+  # ── Regio Nord (de-regio-nord): +34 ──
+  # Niedersachsen
+  - { id: wolfsburg, name: "Wolfsburg", land: NI, regio: nord, lat: 52.425, lon: 10.781, einwohner_tsd: 123, typ: grossstadt }
+  - { id: salzgitter, name: "Salzgitter", land: NI, regio: nord, lat: 52.157, lon: 10.415, einwohner_tsd: 101, typ: grossstadt }
+  - { id: hildesheim, name: "Hildesheim", land: NI, regio: nord, lat: 52.151, lon: 9.951, einwohner_tsd: 103, typ: grossstadt }
+  - { id: celle, name: "Celle", land: NI, regio: nord, lat: 52.623, lon: 10.081, einwohner_tsd: 71, typ: stadt }
+  - { id: peine, name: "Peine", land: NI, regio: nord, lat: 52.319, lon: 10.235, einwohner_tsd: 50, typ: stadt }
+  - { id: gifhorn, name: "Gifhorn", land: NI, regio: nord, lat: 52.478, lon: 10.551, einwohner_tsd: 43, typ: stadt }
+  - { id: hameln, name: "Hameln", land: NI, regio: nord, lat: 52.104, lon: 9.356, einwohner_tsd: 59, typ: stadt }
+  - { id: nienburg_weser, name: "Nienburg/Weser", land: NI, regio: nord, lat: 52.646, lon: 9.221, einwohner_tsd: 33, typ: stadt }
+  - { id: verden, name: "Verden (Aller)", land: NI, regio: nord, lat: 52.923, lon: 9.235, einwohner_tsd: 27, typ: stadt }
+  - { id: soltau, name: "Soltau", land: NI, regio: nord, lat: 52.986, lon: 9.843, einwohner_tsd: 22, typ: natur }
+  - { id: uelzen, name: "Uelzen", land: NI, regio: nord, lat: 52.966, lon: 10.561, einwohner_tsd: 35, typ: stadt }
+  - { id: stade, name: "Stade", land: NI, regio: nord, lat: 53.593, lon: 9.476, einwohner_tsd: 46, typ: stadt }
+  - { id: cuxhaven, name: "Cuxhaven", land: NI, regio: nord, lat: 53.868, lon: 8.699, einwohner_tsd: 53, typ: stadt }
+  - { id: wilhelmshaven, name: "Wilhelmshaven", land: NI, regio: nord, lat: 53.53, lon: 8.113, einwohner_tsd: 84, typ: stadt }
+  - { id: jever, name: "Jever", land: NI, regio: nord, lat: 53.574, lon: 7.898, einwohner_tsd: 14, typ: stadt }
+  - { id: leer, name: "Leer (Ostfriesland)", land: NI, regio: nord, lat: 53.232, lon: 7.461, einwohner_tsd: 34, typ: stadt }
+  - { id: norden, name: "Norden", land: NI, regio: nord, lat: 53.596, lon: 7.206, einwohner_tsd: 25, typ: natur }
+  - { id: papenburg, name: "Papenburg", land: NI, regio: nord, lat: 53.077, lon: 7.404, einwohner_tsd: 34, typ: stadt }
+  - { id: lingen, name: "Lingen (Ems)", land: NI, regio: nord, lat: 52.521, lon: 7.319, einwohner_tsd: 51, typ: stadt }
+  - { id: nordhorn, name: "Nordhorn", land: NI, regio: nord, lat: 52.431, lon: 7.068, einwohner_tsd: 53, typ: stadt }
+  - { id: cloppenburg, name: "Cloppenburg", land: NI, regio: nord, lat: 52.847, lon: 8.045, einwohner_tsd: 31, typ: stadt }
+  - { id: diepholz, name: "Diepholz", land: NI, regio: nord, lat: 52.608, lon: 8.37, einwohner_tsd: 17, typ: stadt }
+  - { id: holzminden, name: "Holzminden", land: NI, regio: nord, lat: 51.828, lon: 9.445, einwohner_tsd: 21, typ: stadt }
+  # Schleswig-Holstein
+  - { id: neumuenster, name: "Neumünster", land: SH, regio: nord, lat: 54.075, lon: 9.982, einwohner_tsd: 78, typ: stadt }
+  - { id: rendsburg, name: "Rendsburg", land: SH, regio: nord, lat: 54.307, lon: 9.663, einwohner_tsd: 28, typ: stadt }
+  - { id: husum, name: "Husum", land: SH, regio: nord, lat: 54.486, lon: 9.052, einwohner_tsd: 21, typ: stadt }
+  - { id: schleswig, name: "Schleswig", land: SH, regio: nord, lat: 54.522, lon: 9.559, einwohner_tsd: 24, typ: stadt }
+  - { id: heide, name: "Heide", land: SH, regio: nord, lat: 54.196, lon: 9.099, einwohner_tsd: 21, typ: stadt }
+  - { id: itzehoe, name: "Itzehoe", land: SH, regio: nord, lat: 53.921, lon: 9.515, einwohner_tsd: 33, typ: stadt }
+  - { id: elmshorn, name: "Elmshorn", land: SH, regio: nord, lat: 53.754, lon: 9.653, einwohner_tsd: 49, typ: stadt }
+  - { id: bad_oldesloe, name: "Bad Oldesloe", land: SH, regio: nord, lat: 53.812, lon: 10.374, einwohner_tsd: 24, typ: stadt }
+  - { id: eckernfoerde, name: "Eckernförde", land: SH, regio: nord, lat: 54.468, lon: 9.838, einwohner_tsd: 23, typ: stadt }
+  - { id: fehmarn, name: "Fehmarn", land: SH, regio: nord, lat: 54.438, lon: 11.194, einwohner_tsd: 13, typ: natur }
+  - { id: buesum, name: "Büsum", land: SH, regio: nord, lat: 54.134, lon: 8.858, einwohner_tsd: 5, typ: natur }
+  # ── Regio Ost (de-regio-ost): +34 ──
+  # Mecklenburg-Vorpommern
+  - { id: stralsund, name: "Stralsund", land: MV, regio: ost, lat: 54.309, lon: 13.082, einwohner_tsd: 59, typ: stadt }
+  - { id: greifswald, name: "Greifswald", land: MV, regio: ost, lat: 54.093, lon: 13.388, einwohner_tsd: 53, typ: stadt }
+  - { id: wismar, name: "Wismar", land: MV, regio: ost, lat: 53.893, lon: 11.453, einwohner_tsd: 45, typ: stadt }
+  - { id: guestrow, name: "Güstrow", land: MV, regio: ost, lat: 53.797, lon: 12.173, einwohner_tsd: 31, typ: stadt }
+  - { id: waren, name: "Waren (Müritz)", land: MV, regio: ost, lat: 53.52, lon: 12.68, einwohner_tsd: 21, typ: natur }
+  - { id: neustrelitz, name: "Neustrelitz", land: MV, regio: ost, lat: 53.361, lon: 13.073, einwohner_tsd: 22, typ: stadt }
+  - { id: heringsdorf, name: "Heringsdorf", land: MV, regio: ost, lat: 53.95, lon: 14.167, einwohner_tsd: 9, typ: natur }
+  - { id: ludwigslust, name: "Ludwigslust", land: MV, regio: ost, lat: 53.329, lon: 11.497, einwohner_tsd: 12, typ: stadt }
+  # Brandenburg
+  - { id: prenzlau, name: "Prenzlau", land: BB, regio: ost, lat: 53.316, lon: 13.863, einwohner_tsd: 21, typ: stadt }
+  - { id: eberswalde, name: "Eberswalde", land: BB, regio: ost, lat: 52.835, lon: 13.819, einwohner_tsd: 42, typ: stadt }
+  - { id: schwedt_oder, name: "Schwedt/Oder", land: BB, regio: ost, lat: 53.06, lon: 14.281, einwohner_tsd: 38, typ: stadt }
+  - { id: oranienburg, name: "Oranienburg", land: BB, regio: ost, lat: 52.756, lon: 13.242, einwohner_tsd: 41, typ: stadt }
+  - { id: brandenburg, name: "Brandenburg an der Havel", land: BB, regio: ost, lat: 52.417, lon: 12.55, einwohner_tsd: 60, typ: stadt }
+  - { id: wittenberge, name: "Wittenberge", land: BB, regio: ost, lat: 53.005, lon: 11.75, einwohner_tsd: 20, typ: stadt }
+  - { id: luebbenau_spreewald, name: "Lübbenau/Spreewald", land: BB, regio: ost, lat: 51.862, lon: 13.952, einwohner_tsd: 17, typ: natur }
+  - { id: eisenhuettenstadt, name: "Eisenhüttenstadt", land: BB, regio: ost, lat: 52.15, lon: 14.65, einwohner_tsd: 32, typ: stadt }
+  # Sachsen-Anhalt
+  - { id: stendal, name: "Stendal", land: ST, regio: ost, lat: 52.607, lon: 11.859, einwohner_tsd: 38, typ: stadt }
+  - { id: dessau_rosslau, name: "Dessau-Roßlau", land: ST, regio: ost, lat: 51.839, lon: 12.245, einwohner_tsd: 77, typ: stadt }
+  - { id: halberstadt, name: "Halberstadt", land: ST, regio: ost, lat: 51.896, lon: 11.056, einwohner_tsd: 40, typ: stadt }
+  - { id: quedlinburg, name: "Quedlinburg", land: ST, regio: ost, lat: 51.788, lon: 11.15, einwohner_tsd: 23, typ: natur }
+  - { id: naumburg, name: "Naumburg (Saale)", land: ST, regio: ost, lat: 51.15, lon: 11.81, einwohner_tsd: 30, typ: stadt }
+  # Thüringen
+  - { id: gera, name: "Gera", land: TH, regio: ost, lat: 50.88, lon: 12.082, einwohner_tsd: 105, typ: grossstadt }
+  - { id: weimar, name: "Weimar", land: TH, regio: ost, lat: 50.98, lon: 11.329, einwohner_tsd: 65, typ: stadt }
+  - { id: gotha, name: "Gotha", land: TH, regio: ost, lat: 50.948, lon: 10.702, einwohner_tsd: 47, typ: stadt }
+  - { id: nordhausen, name: "Nordhausen", land: TH, regio: ost, lat: 51.502, lon: 10.796, einwohner_tsd: 44, typ: stadt }
+  - { id: suhl, name: "Suhl", land: TH, regio: ost, lat: 50.609, lon: 10.694, einwohner_tsd: 44, typ: stadt }
+  - { id: saalfeld_saale, name: "Saalfeld/Saale", land: TH, regio: ost, lat: 50.648, lon: 11.365, einwohner_tsd: 28, typ: stadt }
+  # Sachsen
+  - { id: plauen, name: "Plauen", land: SN, regio: ost, lat: 50.497, lon: 12.138, einwohner_tsd: 66, typ: stadt }
+  - { id: freiberg, name: "Freiberg", land: SN, regio: ost, lat: 50.911, lon: 13.339, einwohner_tsd: 44, typ: stadt }
+  - { id: meissen, name: "Meißen", land: SN, regio: ost, lat: 51.165, lon: 13.486, einwohner_tsd: 28, typ: stadt }
+  - { id: bautzen, name: "Bautzen", land: SN, regio: ost, lat: 51.18, lon: 14.435, einwohner_tsd: 42, typ: stadt }
+  - { id: hoyerswerda, name: "Hoyerswerda", land: SN, regio: ost, lat: 51.438, lon: 14.236, einwohner_tsd: 44, typ: stadt }
+  - { id: bad_schandau, name: "Bad Schandau", land: SN, regio: ost, lat: 50.917, lon: 14.155, einwohner_tsd: 4, typ: natur }
+  - { id: riesa, name: "Riesa", land: SN, regio: ost, lat: 51.308, lon: 13.292, einwohner_tsd: 37, typ: stadt }
+  # ── Regio West (de-regio-west): +36 ──
+  # Nordrhein-Westfalen
+  - { id: duisburg, name: "Duisburg", land: NW, regio: west, lat: 51.432, lon: 6.765, einwohner_tsd: 504, typ: grossstadt }
+  - { id: wuppertal, name: "Wuppertal", land: NW, regio: west, lat: 51.256, lon: 7.148, einwohner_tsd: 361, typ: grossstadt }
+  - { id: bochum, name: "Bochum", land: NW, regio: west, lat: 51.482, lon: 7.216, einwohner_tsd: 386, typ: grossstadt }
+  - { id: hagen, name: "Hagen", land: NW, regio: west, lat: 51.361, lon: 7.472, einwohner_tsd: 199, typ: grossstadt }
+  - { id: hamm, name: "Hamm", land: NW, regio: west, lat: 51.68, lon: 7.821, einwohner_tsd: 185, typ: grossstadt }
+  - { id: moenchengladbach, name: "Mönchengladbach", land: NW, regio: west, lat: 51.185, lon: 6.442, einwohner_tsd: 262, typ: grossstadt }
+  - { id: krefeld, name: "Krefeld", land: NW, regio: west, lat: 51.336, lon: 6.554, einwohner_tsd: 238, typ: grossstadt }
+  - { id: recklinghausen, name: "Recklinghausen", land: NW, regio: west, lat: 51.614, lon: 7.197, einwohner_tsd: 122, typ: grossstadt }
+  - { id: guetersloh, name: "Gütersloh", land: NW, regio: west, lat: 51.907, lon: 8.379, einwohner_tsd: 96, typ: stadt }
+  - { id: minden, name: "Minden", land: NW, regio: west, lat: 52.289, lon: 8.915, einwohner_tsd: 83, typ: stadt }
+  - { id: detmold, name: "Detmold", land: NW, regio: west, lat: 51.938, lon: 8.873, einwohner_tsd: 74, typ: stadt }
+  - { id: soest, name: "Soest", land: NW, regio: west, lat: 51.576, lon: 8.106, einwohner_tsd: 48, typ: stadt }
+  - { id: winterberg, name: "Winterberg", land: NW, regio: west, lat: 51.193, lon: 8.535, einwohner_tsd: 15, typ: natur }
+  - { id: kleve, name: "Kleve", land: NW, regio: west, lat: 51.788, lon: 6.139, einwohner_tsd: 49, typ: stadt }
+  - { id: xanten, name: "Xanten", land: NW, regio: west, lat: 51.659, lon: 6.453, einwohner_tsd: 22, typ: natur }
+  - { id: rheine, name: "Rheine", land: NW, regio: west, lat: 52.285, lon: 7.441, einwohner_tsd: 76, typ: stadt }
+  - { id: dueren, name: "Düren", land: NW, regio: west, lat: 50.804, lon: 6.493, einwohner_tsd: 93, typ: stadt }
+  - { id: gummersbach, name: "Gummersbach", land: NW, regio: west, lat: 51.026, lon: 7.565, einwohner_tsd: 53, typ: stadt }
+  - { id: bocholt, name: "Bocholt", land: NW, regio: west, lat: 51.839, lon: 6.615, einwohner_tsd: 74, typ: stadt }
+  - { id: lippstadt, name: "Lippstadt", land: NW, regio: west, lat: 51.674, lon: 8.345, einwohner_tsd: 67, typ: stadt }
+  - { id: brilon, name: "Brilon", land: NW, regio: west, lat: 51.395, lon: 8.572, einwohner_tsd: 27, typ: stadt }
+  - { id: luedenscheid, name: "Lüdenscheid", land: NW, regio: west, lat: 51.22, lon: 7.627, einwohner_tsd: 79, typ: stadt }
+  - { id: euskirchen, name: "Euskirchen", land: NW, regio: west, lat: 50.661, lon: 6.787, einwohner_tsd: 55, typ: stadt }
+  # Rheinland-Pfalz
+  - { id: ludwigshafen, name: "Ludwigshafen am Rhein", land: RP, regio: west, lat: 49.481, lon: 8.446, einwohner_tsd: 163, typ: grossstadt }
+  - { id: worms, name: "Worms", land: RP, regio: west, lat: 49.633, lon: 8.359, einwohner_tsd: 81, typ: stadt }
+  - { id: speyer, name: "Speyer", land: RP, regio: west, lat: 49.321, lon: 8.431, einwohner_tsd: 50, typ: stadt }
+  - { id: neustadt, name: "Neustadt an der Weinstraße", land: RP, regio: west, lat: 49.351, lon: 8.141, einwohner_tsd: 53, typ: stadt }
+  - { id: pirmasens, name: "Pirmasens", land: RP, regio: west, lat: 49.202, lon: 7.605, einwohner_tsd: 44, typ: stadt }
+  - { id: bad_kreuznach, name: "Bad Kreuznach", land: RP, regio: west, lat: 49.841, lon: 7.867, einwohner_tsd: 43, typ: stadt }
+  - { id: idar_oberstein, name: "Idar-Oberstein", land: RP, regio: west, lat: 49.714, lon: 7.308, einwohner_tsd: 32, typ: stadt }
+  - { id: cochem, name: "Cochem", land: RP, regio: west, lat: 50.145, lon: 7.164, einwohner_tsd: 5, typ: natur }
+  - { id: gerolstein, name: "Gerolstein", land: RP, regio: west, lat: 50.222, lon: 6.66, einwohner_tsd: 8, typ: natur }
+  - { id: mayen, name: "Mayen", land: RP, regio: west, lat: 50.328, lon: 7.223, einwohner_tsd: 19, typ: stadt }
+  - { id: bingen, name: "Bingen am Rhein", land: RP, regio: west, lat: 49.967, lon: 7.899, einwohner_tsd: 25, typ: stadt }
+  # Saarland
+  - { id: saarlouis, name: "Saarlouis", land: SL, regio: west, lat: 49.314, lon: 6.752, einwohner_tsd: 38, typ: stadt }
+  - { id: homburg, name: "Homburg", land: SL, regio: west, lat: 49.326, lon: 7.339, einwohner_tsd: 45, typ: stadt }
+  # ── Regio Südwest (de-regio-suedwest): +33 ──
+  # Baden-Württemberg
+  - { id: pforzheim, name: "Pforzheim", land: BW, regio: suedwest, lat: 48.884, lon: 8.699, einwohner_tsd: 119, typ: grossstadt }
+  - { id: aalen, name: "Aalen", land: BW, regio: suedwest, lat: 48.838, lon: 10.093, einwohner_tsd: 67, typ: stadt }
+  - { id: schwaebisch_hall, name: "Schwäbisch Hall", land: BW, regio: suedwest, lat: 49.111, lon: 9.739, einwohner_tsd: 37, typ: stadt }
+  - { id: schwaebisch_gmuend, name: "Schwäbisch Gmünd", land: BW, regio: suedwest, lat: 48.8, lon: 9.798, einwohner_tsd: 61, typ: stadt }
+  - { id: heidenheim, name: "Heidenheim an der Brenz", land: BW, regio: suedwest, lat: 48.678, lon: 10.152, einwohner_tsd: 50, typ: stadt }
+  - { id: crailsheim, name: "Crailsheim", land: BW, regio: suedwest, lat: 49.134, lon: 10.072, einwohner_tsd: 32, typ: stadt }
+  - { id: bad_mergentheim, name: "Bad Mergentheim", land: BW, regio: suedwest, lat: 49.492, lon: 9.774, einwohner_tsd: 22, typ: stadt }
+  - { id: friedrichshafen, name: "Friedrichshafen", land: BW, regio: suedwest, lat: 47.657, lon: 9.476, einwohner_tsd: 58, typ: stadt }
+  - { id: ravensburg, name: "Ravensburg", land: BW, regio: suedwest, lat: 47.782, lon: 9.611, einwohner_tsd: 49, typ: stadt }
+  - { id: sigmaringen, name: "Sigmaringen", land: BW, regio: suedwest, lat: 48.088, lon: 9.23, einwohner_tsd: 17, typ: stadt }
+  - { id: tuttlingen, name: "Tuttlingen", land: BW, regio: suedwest, lat: 47.985, lon: 8.818, einwohner_tsd: 35, typ: stadt }
+  - { id: rottweil, name: "Rottweil", land: BW, regio: suedwest, lat: 48.168, lon: 8.627, einwohner_tsd: 26, typ: stadt }
+  - { id: villingen_schwenningen, name: "Villingen-Schwenningen", land: BW, regio: suedwest, lat: 48.062, lon: 8.494, einwohner_tsd: 82, typ: stadt }
+  - { id: offenburg, name: "Offenburg", land: BW, regio: suedwest, lat: 48.474, lon: 7.945, einwohner_tsd: 59, typ: stadt }
+  - { id: loerrach, name: "Lörrach", land: BW, regio: suedwest, lat: 47.615, lon: 7.665, einwohner_tsd: 47, typ: stadt }
+  - { id: titisee_neustadt, name: "Titisee-Neustadt", land: BW, regio: suedwest, lat: 47.921, lon: 8.191, einwohner_tsd: 12, typ: natur }
+  - { id: triberg, name: "Triberg im Schwarzwald", land: BW, regio: suedwest, lat: 48.136, lon: 8.236, einwohner_tsd: 5, typ: natur }
+  - { id: freudenstadt, name: "Freudenstadt", land: BW, regio: suedwest, lat: 48.467, lon: 8.414, einwohner_tsd: 24, typ: stadt }
+  - { id: biberach, name: "Biberach an der Riß", land: BW, regio: suedwest, lat: 48.093, lon: 9.79, einwohner_tsd: 32, typ: stadt }
+  - { id: balingen, name: "Balingen", land: BW, regio: suedwest, lat: 48.275, lon: 8.855, einwohner_tsd: 34, typ: stadt }
+  - { id: bruchsal, name: "Bruchsal", land: BW, regio: suedwest, lat: 49.124, lon: 8.598, einwohner_tsd: 43, typ: stadt }
+  - { id: wertheim, name: "Wertheim", land: BW, regio: suedwest, lat: 49.759, lon: 9.508, einwohner_tsd: 25, typ: stadt }
+  # Hessen
+  - { id: darmstadt, name: "Darmstadt", land: HE, regio: suedwest, lat: 49.872, lon: 8.65, einwohner_tsd: 140, typ: grossstadt }
+  - { id: hanau, name: "Hanau", land: HE, regio: suedwest, lat: 50.134, lon: 8.914, einwohner_tsd: 89, typ: stadt }
+  - { id: giessen, name: "Gießen", land: HE, regio: suedwest, lat: 50.587, lon: 8.675, einwohner_tsd: 74, typ: stadt }
+  - { id: limburg, name: "Limburg an der Lahn", land: HE, regio: suedwest, lat: 50.384, lon: 8.05, einwohner_tsd: 34, typ: stadt }
+  - { id: bad_hersfeld, name: "Bad Hersfeld", land: HE, regio: suedwest, lat: 50.872, lon: 9.709, einwohner_tsd: 31, typ: stadt }
+  - { id: eschwege, name: "Eschwege", land: HE, regio: suedwest, lat: 51.184, lon: 10.053, einwohner_tsd: 21, typ: stadt }
+  - { id: korbach, name: "Korbach", land: HE, regio: suedwest, lat: 51.276, lon: 8.873, einwohner_tsd: 24, typ: stadt }
+  - { id: michelstadt, name: "Michelstadt", land: HE, regio: suedwest, lat: 49.676, lon: 9.004, einwohner_tsd: 17, typ: stadt }
+  - { id: alsfeld, name: "Alsfeld", land: HE, regio: suedwest, lat: 50.752, lon: 9.271, einwohner_tsd: 18, typ: stadt }
+  - { id: ruedesheim, name: "Rüdesheim am Rhein", land: HE, regio: suedwest, lat: 49.979, lon: 7.924, einwohner_tsd: 10, typ: natur }
+  - { id: bad_homburg, name: "Bad Homburg vor der Höhe", land: HE, regio: suedwest, lat: 50.227, lon: 8.618, einwohner_tsd: 52, typ: stadt }
+  # ── Regio Bayern (de-regio-bayern): +34 ──
+  # Bayern
+  - { id: erlangen, name: "Erlangen", land: BY, regio: bayern, lat: 49.591, lon: 11.008, einwohner_tsd: 103, typ: grossstadt }
+  - { id: ansbach, name: "Ansbach", land: BY, regio: bayern, lat: 49.305, lon: 10.593, einwohner_tsd: 32, typ: stadt }
+  - { id: rothenburg, name: "Rothenburg ob der Tauber", land: BY, regio: bayern, lat: 49.379, lon: 10.187, einwohner_tsd: 11, typ: natur }
+  - { id: noerdlingen, name: "Nördlingen", land: BY, regio: bayern, lat: 48.851, lon: 10.489, einwohner_tsd: 19, typ: stadt }
+  - { id: donauwoerth, name: "Donauwörth", land: BY, regio: bayern, lat: 48.718, lon: 10.779, einwohner_tsd: 18, typ: stadt }
+  - { id: neu_ulm, name: "Neu-Ulm", land: BY, regio: bayern, lat: 48.393, lon: 10.011, einwohner_tsd: 51, typ: stadt }
+  - { id: memmingen, name: "Memmingen", land: BY, regio: bayern, lat: 47.984, lon: 10.185, einwohner_tsd: 41, typ: stadt }
+  - { id: kempten, name: "Kempten (Allgäu)", land: BY, regio: bayern, lat: 47.727, lon: 10.314, einwohner_tsd: 61, typ: stadt }
+  - { id: kaufbeuren, name: "Kaufbeuren", land: BY, regio: bayern, lat: 47.882, lon: 10.622, einwohner_tsd: 43, typ: stadt }
+  - { id: oberstdorf, name: "Oberstdorf", land: BY, regio: bayern, lat: 47.407, lon: 10.279, einwohner_tsd: 10, typ: natur }
+  - { id: bad_toelz, name: "Bad Tölz", land: BY, regio: bayern, lat: 47.761, lon: 11.559, einwohner_tsd: 17, typ: stadt }
+  - { id: starnberg, name: "Starnberg", land: BY, regio: bayern, lat: 48.002, lon: 11.344, einwohner_tsd: 23, typ: stadt }
+  - { id: freising, name: "Freising", land: BY, regio: bayern, lat: 48.404, lon: 11.749, einwohner_tsd: 43, typ: stadt }
+  - { id: landshut, name: "Landshut", land: BY, regio: bayern, lat: 48.53, lon: 12.162, einwohner_tsd: 60, typ: stadt }
+  - { id: rosenheim, name: "Rosenheim", land: BY, regio: bayern, lat: 47.856, lon: 12.123, einwohner_tsd: 60, typ: stadt }
+  - { id: prien, name: "Prien am Chiemsee", land: BY, regio: bayern, lat: 47.856, lon: 12.346, einwohner_tsd: 10, typ: natur }
+  - { id: traunstein, name: "Traunstein", land: BY, regio: bayern, lat: 47.868, lon: 12.643, einwohner_tsd: 18, typ: stadt }
+  - { id: bad_reichenhall, name: "Bad Reichenhall", land: BY, regio: bayern, lat: 47.73, lon: 12.878, einwohner_tsd: 17, typ: stadt }
+  - { id: altoetting, name: "Altötting", land: BY, regio: bayern, lat: 48.225, lon: 12.677, einwohner_tsd: 13, typ: stadt }
+  - { id: straubing, name: "Straubing", land: BY, regio: bayern, lat: 48.881, lon: 12.574, einwohner_tsd: 45, typ: stadt }
+  - { id: deggendorf, name: "Deggendorf", land: BY, regio: bayern, lat: 48.841, lon: 12.961, einwohner_tsd: 31, typ: stadt }
+  - { id: zwiesel, name: "Zwiesel", land: BY, regio: bayern, lat: 49.017, lon: 13.238, einwohner_tsd: 10, typ: natur }
+  - { id: cham, name: "Cham", land: BY, regio: bayern, lat: 49.226, lon: 12.655, einwohner_tsd: 17, typ: stadt }
+  - { id: weiden, name: "Weiden in der Oberpfalz", land: BY, regio: bayern, lat: 49.677, lon: 12.156, einwohner_tsd: 43, typ: stadt }
+  - { id: amberg, name: "Amberg", land: BY, regio: bayern, lat: 49.443, lon: 11.863, einwohner_tsd: 45, typ: stadt }
+  - { id: neumarkt, name: "Neumarkt in der Oberpfalz", land: BY, regio: bayern, lat: 49.28, lon: 11.463, einwohner_tsd: 40, typ: stadt }
+  - { id: hof, name: "Hof", land: BY, regio: bayern, lat: 50.313, lon: 11.913, einwohner_tsd: 49, typ: stadt }
+  - { id: coburg, name: "Coburg", land: BY, regio: bayern, lat: 50.259, lon: 10.964, einwohner_tsd: 42, typ: stadt }
+  - { id: schweinfurt, name: "Schweinfurt", land: BY, regio: bayern, lat: 50.049, lon: 10.222, einwohner_tsd: 54, typ: stadt }
+  - { id: bad_kissingen, name: "Bad Kissingen", land: BY, regio: bayern, lat: 50.202, lon: 10.078, einwohner_tsd: 21, typ: stadt }
+  - { id: aschaffenburg, name: "Aschaffenburg", land: BY, regio: bayern, lat: 49.977, lon: 9.152, einwohner_tsd: 69, typ: stadt }
+  - { id: eichstaett, name: "Eichstätt", land: BY, regio: bayern, lat: 48.889, lon: 11.197, einwohner_tsd: 13, typ: stadt }
+  - { id: kulmbach, name: "Kulmbach", land: BY, regio: bayern, lat: 50.101, lon: 11.45, einwohner_tsd: 28, typ: stadt }
+  - { id: gunzenhausen, name: "Gunzenhausen", land: BY, regio: bayern, lat: 49.117, lon: 10.76, einwohner_tsd: 16, typ: stadt }

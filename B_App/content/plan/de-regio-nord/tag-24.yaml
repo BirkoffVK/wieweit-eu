@@ -1,0 +1,45 @@
+# Wie weit? Regio Nord – Tag 24, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Elmshorn – Salzgitter: 388 km über Verden (Aller), Göttingen
+#   Elmshorn – Lingen (Ems): 367 km über Uelzen
+#   Salzgitter – Lingen (Ems): 363 km über Peine, Uelzen
+format: 2
+tag: 24
+netz: de-regio-nord
+stationen:
+  - elmshorn
+  - salzgitter
+  - lingen
+trassen:
+  elmshorn>salzgitter:
+    ueber: [verden, goettingen]
+    km: 388
+    ids: [elmshorn, hamburg, soltau, verden, nienburg_weser, hameln, holzminden, goettingen, goslar, salzgitter]
+  salzgitter>elmshorn:
+    ueber: [goettingen, verden]
+    km: 388
+    ids: [salzgitter, goslar, goettingen, holzminden, hameln, nienburg_weser, verden, soltau, hamburg, elmshorn]
+  elmshorn>lingen:
+    ueber: [uelzen]
+    km: 367
+    ids: [elmshorn, hamburg, lueneburg, uelzen, soltau, verden, bremen, oldenburg, cloppenburg, lingen]
+  lingen>elmshorn:
+    ueber: [uelzen]
+    km: 367
+    ids: [lingen, cloppenburg, oldenburg, bremen, verden, soltau, uelzen, lueneburg, hamburg, elmshorn]
+  salzgitter>lingen:
+    ueber: [peine, uelzen]
+    km: 363
+    ids: [salzgitter, peine, gifhorn, uelzen, soltau, verden, bremen, oldenburg, cloppenburg, lingen]
+  lingen>salzgitter:
+    ueber: [uelzen, peine]
+    km: 363
+    ids: [lingen, cloppenburg, oldenburg, bremen, verden, soltau, uelzen, gifhorn, peine, salzgitter]
+hinfahrt:
+  - kat_nord_e90_08_04_01
+  - kat_nord_e90_13_03_06
+  - kat_nord_e90_15_01_01
+  - kat_nord_e90_03_03_01
+  - kat_nord_e90_20_03_06
+  - kat_nord_e90_02_01_06

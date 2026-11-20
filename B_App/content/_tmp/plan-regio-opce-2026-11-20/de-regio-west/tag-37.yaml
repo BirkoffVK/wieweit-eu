@@ -1,0 +1,47 @@
+# Wie weit? Regio West – Tag 37, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Brilon – Krefeld: 300 km über Mayen, Euskirchen
+#   Brilon – Bad Kreuznach: 310 km über Köln
+#   Krefeld – Bad Kreuznach: 316 km über Homburg
+format: 2
+tag: 37
+netz: de-regio-west
+test_opce: true
+stationen:
+  - brilon
+  - krefeld
+  - bad_kreuznach
+trassen:
+  brilon>krefeld:
+    ueber: [mayen, euskirchen]
+    km: 300
+    ids: [brilon, winterberg, siegen, koblenz, mayen, euskirchen, koeln, duesseldorf, krefeld]
+  krefeld>brilon:
+    ueber: [euskirchen, mayen]
+    km: 300
+    ids: [krefeld, duesseldorf, koeln, euskirchen, mayen, koblenz, siegen, winterberg, brilon]
+  brilon>bad_kreuznach:
+    ueber: [koeln]
+    km: 310
+    ids: [brilon, winterberg, luedenscheid, gummersbach, koeln, bonn, mayen, koblenz, bingen, bad_kreuznach]
+  bad_kreuznach>brilon:
+    ueber: [koeln]
+    km: 310
+    ids: [bad_kreuznach, bingen, koblenz, mayen, bonn, koeln, gummersbach, luedenscheid, winterberg, brilon]
+  krefeld>bad_kreuznach:
+    ueber: [homburg]
+    km: 316
+    ids: [krefeld, duesseldorf, koeln, bonn, mayen, cochem, idar_oberstein, homburg, kaiserslautern, bad_kreuznach]
+  bad_kreuznach>krefeld:
+    ueber: [homburg]
+    km: 316
+    ids: [bad_kreuznach, kaiserslautern, homburg, idar_oberstein, cochem, mayen, bonn, koeln, duesseldorf, krefeld]
+hinfahrt:
+  - kosmetikmarken
+  - offen_krankenhaus
+  - f1_weltmeister
+  - sternzeichen
+  - stadtstaaten_de
+  - jahreszeiten

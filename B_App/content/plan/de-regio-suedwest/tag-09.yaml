@@ -1,0 +1,45 @@
+# Wie weit? Regio Südwest – Tag 9, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Titisee-Neustadt – Limburg an der Lahn: 354 km über Balingen, Freudenstadt
+#   Titisee-Neustadt – Schwäbisch Gmünd: 300 km über Heidelberg
+#   Limburg an der Lahn – Schwäbisch Gmünd: 303 km über Heidelberg, Crailsheim
+format: 2
+tag: 9
+netz: de-regio-suedwest
+stationen:
+  - titisee_neustadt
+  - limburg
+  - schwaebisch_gmuend
+trassen:
+  titisee_neustadt>limburg:
+    ueber: [balingen, freudenstadt]
+    km: 354
+    ids: [titisee_neustadt, villingen_schwenningen, rottweil, balingen, freudenstadt, baden_baden, karlsruhe, bruchsal, heidelberg, mannheim, darmstadt, wiesbaden, limburg]
+  limburg>titisee_neustadt:
+    ueber: [freudenstadt, balingen]
+    km: 354
+    ids: [limburg, wiesbaden, darmstadt, mannheim, heidelberg, bruchsal, karlsruhe, baden_baden, freudenstadt, balingen, rottweil, villingen_schwenningen, titisee_neustadt]
+  titisee_neustadt>schwaebisch_gmuend:
+    ueber: [heidelberg]
+    km: 300
+    ids: [titisee_neustadt, triberg, freudenstadt, baden_baden, karlsruhe, bruchsal, heidelberg, heilbronn, schwaebisch_hall, schwaebisch_gmuend]
+  schwaebisch_gmuend>titisee_neustadt:
+    ueber: [heidelberg]
+    km: 300
+    ids: [schwaebisch_gmuend, schwaebisch_hall, heilbronn, heidelberg, bruchsal, karlsruhe, baden_baden, freudenstadt, triberg, titisee_neustadt]
+  limburg>schwaebisch_gmuend:
+    ueber: [heidelberg, crailsheim]
+    km: 303
+    ids: [limburg, wiesbaden, darmstadt, mannheim, heidelberg, heilbronn, schwaebisch_hall, crailsheim, aalen, schwaebisch_gmuend]
+  schwaebisch_gmuend>limburg:
+    ueber: [crailsheim, heidelberg]
+    km: 303
+    ids: [schwaebisch_gmuend, aalen, crailsheim, schwaebisch_hall, heilbronn, heidelberg, mannheim, darmstadt, wiesbaden, limburg]
+hinfahrt:
+  - kat_suedwest_e90_12_04_09
+  - kat_suedwest_e90_04_04_04
+  - kat_suedwest_e90_19_05_04
+  - kat_suedwest_e90_16_06_04
+  - kat_suedwest_e90_23_03_09
+  - kat_suedwest_e90_13_04_04

@@ -1,0 +1,47 @@
+# Wie weit? Regio Bayern – Tag 38, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Rosenheim – Zwiesel: 314 km über Starnberg, Altötting
+#   Rosenheim – Ansbach: 312 km über Traunstein, Nürnberg
+#   Zwiesel – Ansbach: 310 km über Amberg, Bamberg
+format: 2
+tag: 38
+netz: de-regio-bayern
+test_opce: true
+stationen:
+  - rosenheim
+  - zwiesel
+  - ansbach
+trassen:
+  rosenheim>zwiesel:
+    ueber: [starnberg, altoetting]
+    km: 314
+    ids: [rosenheim, bad_toelz, starnberg, muenchen, freising, landshut, altoetting, deggendorf, zwiesel]
+  zwiesel>rosenheim:
+    ueber: [altoetting, starnberg]
+    km: 314
+    ids: [zwiesel, deggendorf, altoetting, landshut, freising, muenchen, starnberg, bad_toelz, rosenheim]
+  rosenheim>ansbach:
+    ueber: [traunstein, nuernberg]
+    km: 312
+    ids: [rosenheim, prien, traunstein, altoetting, landshut, regensburg, neumarkt, nuernberg, ansbach]
+  ansbach>rosenheim:
+    ueber: [nuernberg, traunstein]
+    km: 312
+    ids: [ansbach, nuernberg, neumarkt, regensburg, landshut, altoetting, traunstein, prien, rosenheim]
+  zwiesel>ansbach:
+    ueber: [amberg, bamberg]
+    km: 310
+    ids: [zwiesel, cham, amberg, bayreuth, bamberg, erlangen, nuernberg, ansbach]
+  ansbach>zwiesel:
+    ueber: [bamberg, amberg]
+    km: 310
+    ids: [ansbach, nuernberg, erlangen, bamberg, bayreuth, amberg, cham, zwiesel]
+hinfahrt:
+  - affenarten
+  - vitamine
+  - brotaufstriche
+  - tv_serien_de
+  - sehenswuerdigkeiten_welt
+  - farben

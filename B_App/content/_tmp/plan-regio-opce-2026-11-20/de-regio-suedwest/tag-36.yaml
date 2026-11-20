@@ -1,0 +1,47 @@
+# Wie weit? Regio Südwest – Tag 36, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Bruchsal – Gießen: 307 km über Fulda
+#   Bruchsal – Biberach an der Riß: 302 km über Heidelberg, Bad Mergentheim
+#   Gießen – Biberach an der Riß: 354 km über Pforzheim
+format: 2
+tag: 36
+netz: de-regio-suedwest
+test_opce: true
+stationen:
+  - bruchsal
+  - giessen
+  - biberach
+trassen:
+  bruchsal>giessen:
+    ueber: [fulda]
+    km: 307
+    ids: [bruchsal, heidelberg, mannheim, darmstadt, frankfurt, hanau, fulda, alsfeld, marburg, giessen]
+  giessen>bruchsal:
+    ueber: [fulda]
+    km: 307
+    ids: [giessen, marburg, alsfeld, fulda, hanau, frankfurt, darmstadt, mannheim, heidelberg, bruchsal]
+  bruchsal>biberach:
+    ueber: [heidelberg, bad_mergentheim]
+    km: 302
+    ids: [bruchsal, heidelberg, heilbronn, bad_mergentheim, crailsheim, aalen, heidenheim, ulm, biberach]
+  biberach>bruchsal:
+    ueber: [bad_mergentheim, heidelberg]
+    km: 302
+    ids: [biberach, ulm, heidenheim, aalen, crailsheim, bad_mergentheim, heilbronn, heidelberg, bruchsal]
+  giessen>biberach:
+    ueber: [pforzheim]
+    km: 354
+    ids: [giessen, bad_homburg, frankfurt, darmstadt, mannheim, heidelberg, bruchsal, pforzheim, stuttgart, goeppingen, ulm, biberach]
+  biberach>giessen:
+    ueber: [pforzheim]
+    km: 354
+    ids: [biberach, ulm, goeppingen, stuttgart, pforzheim, bruchsal, heidelberg, mannheim, darmstadt, frankfurt, bad_homburg, giessen]
+hinfahrt:
+  - pferderassen
+  - turngeraete
+  - himmelsrichtungen
+  - sternbilder
+  - offen_garten
+  - kleidungsstuecke

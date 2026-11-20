@@ -1,0 +1,61 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 01.02.02
+edition: "90"
+test: true
+gruppe: "01"
+untergruppe: "01.02"
+frage: Nenne eine Stadt in Bayern.
+grenzen: null
+bereich: geografie
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-16
+    spiel: de-regio-nord
+    tag: 27
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (01.02.02) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 9
+antworten:
+  - { code: 01.02.02_001, name: München, aliase: [], pv_monat: 51645, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.02_002, name: Nürnberg, aliase: [], pv_monat: 34800, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.02_004, name: Regensburg, aliase: [], pv_monat: 25035, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.02_003, name: Augsburg, aliase: [], pv_monat: 23820, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.02_009, name: Bamberg, aliase: [], pv_monat: 20370, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.02_006, name: Würzburg, aliase: [], pv_monat: 19755, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.02_016, name: Aschaffenburg, aliase: [], pv_monat: 16785, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.02_015, name: Rosenheim, aliase: [], pv_monat: 16275, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.02_008, name: Erlangen, aliase: [], pv_monat: 13995, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.02_018, name: Coburg, aliase: [], pv_monat: 13530, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.02_005, name: Ingolstadt, aliase: [], pv_monat: 13515, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.02_012, name: Passau, aliase: [], pv_monat: 13275, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.02_014, name: Kempten (Allgäu), aliase: [], pv_monat: 12930, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.02_022, name: Memmingen, aliase: [], pv_monat: 12195, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.02_007, name: Fürth, aliase: [], pv_monat: 10410, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.02_011, name: Landshut, aliase: [], pv_monat: 10215, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.02_010, name: Bayreuth, aliase: [], pv_monat: 9960, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.02_019, name: Hof (Saale), aliase: [], pv_monat: 9960, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 01.02.02_017, name: Schweinfurt, aliase: [], pv_monat: 9210, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.02_024, name: Ansbach, aliase: [], pv_monat: 8970, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.02_021, name: Amberg, aliase: [], pv_monat: 8880, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.02_030, name: Lindau (Bodensee), aliase: [], pv_monat: 8580, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.02_029, name: Füssen, aliase: [], pv_monat: 7215, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 01.02.02_013, name: Straubing, aliase: [], pv_monat: 6900, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.02_020, name: Weiden in der Oberpfalz, aliase: [], pv_monat: 6900, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.02_025, name: Freising, aliase: [], pv_monat: 6750, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.02_027, name: Neumarkt in der Oberpfalz, aliase: [], pv_monat: 6480, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.02_023, name: Kaufbeuren, aliase: [], pv_monat: 5910, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.02_028, name: Neu-Ulm, aliase: [], pv_monat: 5910, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.02_026, name: Dachau, aliase: [], pv_monat: 5430, pv_quelle: wiki, status: Pregled }
+  - { code: 01.02.02_031, name: Schwabach, aliase: [], pv_monat: 5010, pv_quelle: wiki, status: Pregled }

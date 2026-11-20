@@ -1,0 +1,60 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 17.01.08
+edition: "90"
+test: true
+gruppe: "17"
+untergruppe: "17.01"
+frage: Nenne ein Gewürz oder eine Zutat für Glühwein und Weihnachtsbäckerei.
+grenzen: null
+bereich: kultur
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (17.01.08) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 10
+antworten:
+  - { code: 17.01.08_001, name: Zimt, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 17.01.08_002, name: Nelke, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 17.01.08_003, name: Sternanis, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 17.01.08_004, name: Kardamom, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 17.01.08_005, name: Muskatnuss, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 17.01.08_006, name: Ingwer, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 17.01.08_007, name: Vanille, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 17.01.08_008, name: Piment, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 17.01.08_009, name: Koriander, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 17.01.08_010, name: Anis, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 17.01.08_011, name: Pfeffer, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 17.01.08_012, name: Orangenschale, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 17.01.08_013, name: Zitronenschale, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 17.01.08_014, name: Orange, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 17.01.08_015, name: Zitrone, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 17.01.08_016, name: Apfel, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 17.01.08_017, name: Rosinen, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 17.01.08_018, name: Mandeln, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 17.01.08_019, name: Haselnüsse, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 17.01.08_020, name: Walnüsse, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 17.01.08_021, name: Honig, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 17.01.08_022, name: Zucker, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 17.01.08_023, name: Brauner Zucker, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 17.01.08_024, name: Kandiszucker, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 17.01.08_025, name: Rotwein, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 17.01.08_026, name: Traubensaft, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 17.01.08_027, name: Rum, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 17.01.08_028, name: Marzipan, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 17.01.08_029, name: Kakao, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 17.01.08_030, name: Butter, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 17.01.08_031, name: Mehl, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 17.01.08_032, name: Hefe, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
+  - { code: 17.01.08_033, name: Backpulver, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang }
+  - { code: 17.01.08_034, name: Lebkuchengewürz, aliase: [], pv_monat: 43, status: Pregled, pv_quelle: rang }

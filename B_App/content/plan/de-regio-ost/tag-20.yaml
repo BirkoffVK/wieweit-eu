@@ -1,0 +1,45 @@
+# Wie weit? Regio Ost – Tag 20, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Quedlinburg – Chemnitz: 301 km über Magdeburg, Zwickau
+#   Quedlinburg – Neustrelitz: 346 km über Eberswalde
+#   Chemnitz – Neustrelitz: 377 km über Magdeburg
+format: 2
+tag: 20
+netz: de-regio-ost
+stationen:
+  - quedlinburg
+  - chemnitz
+  - neustrelitz
+trassen:
+  quedlinburg>chemnitz:
+    ueber: [magdeburg, zwickau]
+    km: 301
+    ids: [quedlinburg, halberstadt, magdeburg, dessau_rosslau, halle, naumburg, gera, zwickau, chemnitz]
+  chemnitz>quedlinburg:
+    ueber: [zwickau, magdeburg]
+    km: 301
+    ids: [chemnitz, zwickau, gera, naumburg, halle, dessau_rosslau, magdeburg, halberstadt, quedlinburg]
+  quedlinburg>neustrelitz:
+    ueber: [eberswalde]
+    km: 346
+    ids: [quedlinburg, halberstadt, magdeburg, brandenburg, potsdam, berlin, eberswalde, prenzlau, neustrelitz]
+  neustrelitz>quedlinburg:
+    ueber: [eberswalde]
+    km: 346
+    ids: [neustrelitz, prenzlau, eberswalde, berlin, potsdam, brandenburg, magdeburg, halberstadt, quedlinburg]
+  chemnitz>neustrelitz:
+    ueber: [magdeburg]
+    km: 377
+    ids: [chemnitz, leipzig, halle, dessau_rosslau, magdeburg, stendal, neuruppin, neustrelitz]
+  neustrelitz>chemnitz:
+    ueber: [magdeburg]
+    km: 377
+    ids: [neustrelitz, neuruppin, stendal, magdeburg, dessau_rosslau, halle, leipzig, chemnitz]
+hinfahrt:
+  - kat_ost_e90_04_06_02
+  - kat_ost_e90_13_05_07
+  - kat_ost_e90_08_02_07
+  - kat_ost_e90_18_04_02
+  - kat_ost_e90_06_02_02
+  - kat_ost_e90_22_06_07

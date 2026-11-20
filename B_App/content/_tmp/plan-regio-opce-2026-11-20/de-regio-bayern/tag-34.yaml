@@ -1,0 +1,47 @@
+# Wie weit? Regio Bayern – Tag 34, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Deggendorf – Donauwörth: 318 km über Bad Tölz
+#   Deggendorf – Kulmbach: 307 km über Eichstätt
+#   Donauwörth – Kulmbach: 322 km über Freising
+format: 2
+tag: 34
+netz: de-regio-bayern
+test_opce: true
+stationen:
+  - deggendorf
+  - donauwoerth
+  - kulmbach
+trassen:
+  deggendorf>donauwoerth:
+    ueber: [bad_toelz]
+    km: 318
+    ids: [deggendorf, altoetting, traunstein, prien, rosenheim, bad_toelz, starnberg, augsburg, donauwoerth]
+  donauwoerth>deggendorf:
+    ueber: [bad_toelz]
+    km: 318
+    ids: [donauwoerth, augsburg, starnberg, bad_toelz, rosenheim, prien, traunstein, altoetting, deggendorf]
+  deggendorf>kulmbach:
+    ueber: [eichstaett]
+    km: 307
+    ids: [deggendorf, straubing, regensburg, ingolstadt, eichstaett, neumarkt, amberg, bayreuth, kulmbach]
+  kulmbach>deggendorf:
+    ueber: [eichstaett]
+    km: 307
+    ids: [kulmbach, bayreuth, amberg, neumarkt, eichstaett, ingolstadt, regensburg, straubing, deggendorf]
+  donauwoerth>kulmbach:
+    ueber: [freising]
+    km: 322
+    ids: [donauwoerth, augsburg, freising, landshut, regensburg, amberg, bayreuth, kulmbach]
+  kulmbach>donauwoerth:
+    ueber: [freising]
+    km: 322
+    ids: [kulmbach, bayreuth, amberg, regensburg, landshut, freising, augsburg, donauwoerth]
+hinfahrt:
+  - sportunterricht
+  - james_bond_filme
+  - zimmerpflanzen
+  - weihnachtsgebaeck
+  - primzahlen_100
+  - automarken_de

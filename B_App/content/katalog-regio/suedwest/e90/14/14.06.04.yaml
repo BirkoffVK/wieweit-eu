@@ -1,0 +1,74 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 14.06.04
+edition: "90"
+test: true
+gruppe: "14"
+untergruppe: "14.06"
+frage: Nenne einen weltberühmten US-Rapper oder Hip-Hop-Star.
+grenzen: null
+bereich: kultur
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (14.06.04) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 9
+antworten:
+  - { code: 14.06.04_001, name: Eminem, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_002, name: Snoop Dogg, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_003, name: Dr. Dre, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_004, name: Jay-Z, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_005, name: Kanye West, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_006, name: Kendrick Lamar, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_007, name: Drake, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_008, name: Lil Wayne, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_009, name: 50 Cent, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_010, name: Tupac Shakur, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_011, name: The Notorious B.I.G., aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_012, name: Nas, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_013, name: Ice Cube, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_014, name: Travis Scott, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_015, name: J. Cole, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_016, name: Future, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_017, name: "Tyler, the Creator", aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_018, name: A$AP Rocky, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_019, name: Post Malone, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_020, name: DMX, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_021, name: Ludacris, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_022, name: Busta Rhymes, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_023, name: Missy Elliott, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 14.06.04_024, name: Nicki Minaj, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_025, name: Cardi B, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_026, name: Megan Thee Stallion, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_027, name: Doja Cat, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_028, name: Lauryn Hill, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_029, name: LL Cool J, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_030, name: Rakim, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_031, name: Method Man, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_032, name: Redman, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_033, name: Common, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_034, name: Chance the Rapper, aliase: [], pv_monat: 43, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_035, name: Childish Gambino, aliase: [], pv_monat: 35, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_036, name: Mac Miller, aliase: [], pv_monat: 29, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_037, name: Juice WRLD, aliase: [], pv_monat: 24, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_038, name: XXXTentacion, aliase: [], pv_monat: 19, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_039, name: Pop Smoke, aliase: [], pv_monat: 16, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_040, name: Lil Uzi Vert, aliase: [], pv_monat: 13, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_041, name: Lil Baby, aliase: [], pv_monat: 11, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_042, name: DaBaby, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_043, name: Young Thug, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_044, name: Wiz Khalifa, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_045, name: Pitbull, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 14.06.04_046, name: Nelly, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_047, name: T.I., aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.04_048, name: Pusha T, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }

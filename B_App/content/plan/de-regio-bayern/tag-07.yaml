@@ -1,0 +1,45 @@
+# Wie weit? Regio Bayern – Tag 7, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Bamberg – Garmisch-Partenkirchen: 380 km über Regensburg, Augsburg
+#   Bamberg – Cham: 318 km über Amberg, Ingolstadt
+#   Garmisch-Partenkirchen – Cham: 345 km über Ingolstadt, Neumarkt in der Oberpfalz
+format: 2
+tag: 7
+netz: de-regio-bayern
+stationen:
+  - bamberg
+  - garmisch
+  - cham
+trassen:
+  bamberg>garmisch:
+    ueber: [regensburg, augsburg]
+    km: 380
+    ids: [bamberg, erlangen, nuernberg, neumarkt, regensburg, ingolstadt, augsburg, kaufbeuren, fuessen, garmisch]
+  garmisch>bamberg:
+    ueber: [augsburg, regensburg]
+    km: 380
+    ids: [garmisch, fuessen, kaufbeuren, augsburg, ingolstadt, regensburg, neumarkt, nuernberg, erlangen, bamberg]
+  bamberg>cham:
+    ueber: [amberg, ingolstadt]
+    km: 318
+    ids: [bamberg, bayreuth, amberg, neumarkt, eichstaett, ingolstadt, regensburg, cham]
+  cham>bamberg:
+    ueber: [ingolstadt, amberg]
+    km: 318
+    ids: [cham, regensburg, ingolstadt, eichstaett, neumarkt, amberg, bayreuth, bamberg]
+  garmisch>cham:
+    ueber: [ingolstadt, neumarkt]
+    km: 345
+    ids: [garmisch, bad_toelz, starnberg, muenchen, freising, ingolstadt, eichstaett, neumarkt, amberg, cham]
+  cham>garmisch:
+    ueber: [neumarkt, ingolstadt]
+    km: 345
+    ids: [cham, amberg, neumarkt, eichstaett, ingolstadt, freising, muenchen, starnberg, bad_toelz, garmisch]
+hinfahrt:
+  - kat_bayern_e90_17_06_10
+  - kat_bayern_e90_19_02_10
+  - kat_bayern_e90_21_06_05
+  - kat_bayern_e90_02_04_10
+  - kat_bayern_e90_10_02_05
+  - kat_bayern_e90_22_01_05

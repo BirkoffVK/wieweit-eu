@@ -1,0 +1,45 @@
+# Wie weit? Regio Bayern – Tag 9, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Memmingen – Coburg: 389 km über Landshut
+#   Memmingen – Traunstein: 300 km über Neu-Ulm, Donauwörth
+#   Coburg – Traunstein: 392 km über Amberg, Ingolstadt
+format: 2
+tag: 9
+netz: de-regio-bayern
+stationen:
+  - memmingen
+  - coburg
+  - traunstein
+trassen:
+  memmingen>coburg:
+    ueber: [landshut]
+    km: 389
+    ids: [memmingen, augsburg, freising, landshut, regensburg, amberg, bayreuth, kulmbach, coburg]
+  coburg>memmingen:
+    ueber: [landshut]
+    km: 389
+    ids: [coburg, kulmbach, bayreuth, amberg, regensburg, landshut, freising, augsburg, memmingen]
+  memmingen>traunstein:
+    ueber: [neu_ulm, donauwoerth]
+    km: 300
+    ids: [memmingen, neu_ulm, donauwoerth, augsburg, muenchen, rosenheim, prien, traunstein]
+  traunstein>memmingen:
+    ueber: [donauwoerth, neu_ulm]
+    km: 300
+    ids: [traunstein, prien, rosenheim, muenchen, augsburg, donauwoerth, neu_ulm, memmingen]
+  coburg>traunstein:
+    ueber: [amberg, ingolstadt]
+    km: 392
+    ids: [coburg, kulmbach, bayreuth, amberg, neumarkt, eichstaett, ingolstadt, freising, muenchen, rosenheim, prien, traunstein]
+  traunstein>coburg:
+    ueber: [ingolstadt, amberg]
+    km: 392
+    ids: [traunstein, prien, rosenheim, muenchen, freising, ingolstadt, eichstaett, neumarkt, amberg, bayreuth, kulmbach, coburg]
+hinfahrt:
+  - kat_bayern_e90_08_06_05
+  - kat_bayern_e90_18_01_10
+  - kat_bayern_e90_24_02_10
+  - kat_bayern_e90_10_06_10
+  - kat_bayern_e90_05_06_10
+  - kat_bayern_e90_04_06_05

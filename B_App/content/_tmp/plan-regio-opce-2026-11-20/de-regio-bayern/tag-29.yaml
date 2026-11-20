@@ -1,0 +1,47 @@
+# Wie weit? Regio Bayern – Tag 29, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Schweinfurt – Neu-Ulm: 332 km über Kulmbach
+#   Schweinfurt – Landshut: 309 km über Erlangen, Ansbach
+#   Neu-Ulm – Landshut: 303 km über Traunstein
+format: 2
+tag: 29
+netz: de-regio-bayern
+test_opce: true
+stationen:
+  - schweinfurt
+  - neu_ulm
+  - landshut
+trassen:
+  schweinfurt>neu_ulm:
+    ueber: [kulmbach]
+    km: 332
+    ids: [schweinfurt, bamberg, kulmbach, bayreuth, erlangen, nuernberg, gunzenhausen, noerdlingen, neu_ulm]
+  neu_ulm>schweinfurt:
+    ueber: [kulmbach]
+    km: 332
+    ids: [neu_ulm, noerdlingen, gunzenhausen, nuernberg, erlangen, bayreuth, kulmbach, bamberg, schweinfurt]
+  schweinfurt>landshut:
+    ueber: [erlangen, ansbach]
+    km: 309
+    ids: [schweinfurt, bamberg, erlangen, nuernberg, ansbach, gunzenhausen, eichstaett, ingolstadt, freising, landshut]
+  landshut>schweinfurt:
+    ueber: [ansbach, erlangen]
+    km: 309
+    ids: [landshut, freising, ingolstadt, eichstaett, gunzenhausen, ansbach, nuernberg, erlangen, bamberg, schweinfurt]
+  neu_ulm>landshut:
+    ueber: [traunstein]
+    km: 303
+    ids: [neu_ulm, augsburg, muenchen, rosenheim, prien, traunstein, altoetting, landshut]
+  landshut>neu_ulm:
+    ueber: [traunstein]
+    km: 303
+    ids: [landshut, altoetting, traunstein, prien, rosenheim, muenchen, augsburg, neu_ulm]
+hinfahrt:
+  - offen_auto
+  - kontinente
+  - drogerie_einkauf
+  - ausgestorbene_tiere
+  - zugvoegel
+  - fussball_weltmeister

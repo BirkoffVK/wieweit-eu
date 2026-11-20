@@ -1,0 +1,45 @@
+# Wie weit? Regio West – Tag 32, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Rheine – Köln: 301 km über Lippstadt, Brilon
+#   Rheine – Homburg: 372 km über Essen, Euskirchen
+#   Köln – Homburg: 303 km über Krefeld, Mönchengladbach
+format: 2
+tag: 32
+netz: de-regio-west
+stationen:
+  - rheine
+  - koeln
+  - homburg
+trassen:
+  rheine>koeln:
+    ueber: [lippstadt, brilon]
+    km: 301
+    ids: [rheine, muenster, hamm, soest, lippstadt, brilon, winterberg, luedenscheid, gummersbach, koeln]
+  koeln>rheine:
+    ueber: [brilon, lippstadt]
+    km: 301
+    ids: [koeln, gummersbach, luedenscheid, winterberg, brilon, lippstadt, soest, hamm, muenster, rheine]
+  rheine>homburg:
+    ueber: [essen, euskirchen]
+    km: 372
+    ids: [rheine, muenster, recklinghausen, bochum, essen, wuppertal, koeln, euskirchen, mayen, cochem, idar_oberstein, homburg]
+  homburg>rheine:
+    ueber: [euskirchen, essen]
+    km: 372
+    ids: [homburg, idar_oberstein, cochem, mayen, euskirchen, koeln, wuppertal, essen, bochum, recklinghausen, muenster, rheine]
+  koeln>homburg:
+    ueber: [krefeld, moenchengladbach]
+    km: 303
+    ids: [koeln, duesseldorf, krefeld, moenchengladbach, dueren, euskirchen, mayen, cochem, idar_oberstein, homburg]
+  homburg>koeln:
+    ueber: [moenchengladbach, krefeld]
+    km: 303
+    ids: [homburg, idar_oberstein, cochem, mayen, euskirchen, dueren, moenchengladbach, krefeld, duesseldorf, koeln]
+hinfahrt:
+  - kat_west_e90_01_05_03
+  - kat_west_e90_16_05_03
+  - kat_west_e90_03_04_03
+  - kat_west_e90_08_02_08
+  - kat_west_e90_17_03_03
+  - kat_west_e90_20_05_03

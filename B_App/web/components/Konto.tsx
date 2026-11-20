@@ -32,6 +32,81 @@ export function hinweisMerken(text: string) {
 // ne zna za navigaciju (Spiel.tsx sluša).
 export const ANSICHT_EVENT = "wieweit:ansicht";
 
+// Sprint 15 (A2, 20. 11. 2026): odjeljci Fahrgasta imaju id „fg-<bereich>“; tekstovi i poveznice skaču ravno na njih.
+// Odjeljci se iscrtavaju tek nakon učitavanja (profilLaden, kontoLaden …), pa se čeka da element postoji i da se
+// raspored smiri; tek onda pomak (bez glatkog pomicanja uz prefers-reduced-motion). Igrač koji sam pomiče stranicu
+// prekida skok. Isto radi adresa ?ansicht=fahrgast&bereich=abo (Spiel.tsx).
+export type FahrgastBereich = "konto" | "abo" | "fahrtenbuch" | "bilanz" | "name" | "heimat" | "daten";
+export const FAHRGAST_BEREICHE: FahrgastBereich[] = ["konto", "abo", "fahrtenbuch", "bilanz", "name", "heimat", "daten"];
+let bereichLauf = 0;
+
+export function bereichZeigen(bereich: string) {
+  if (!FAHRGAST_BEREICHE.includes(bereich as FahrgastBereich)) return;
+  const lauf = ++bereichLauf;
+  const start = Date.now();
+  let abbruch = false;
+  const stopp = () => (abbruch = true);
+  const ereignisse = ["wheel", "touchstart", "keydown"];
+  ereignisse.forEach((e) => window.addEventListener(e, stopp, { passive: true }));
+  const ende = () => ereignisse.forEach((e) => window.removeEventListener(e, stopp));
+  const ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let letzte: number | null = null;
+  let gleich = 0;
+  const lage = (el: HTMLElement) => Math.round(el.getBoundingClientRect().top + window.scrollY);
+  const schritt = () => {
+    if (abbruch || lauf !== bereichLauf) return ende();
+    const el = document.getElementById(`fg-${bereich}`);
+    if (el) {
+      const y = lage(el);
+      gleich = y === letzte ? gleich + 1 : 0;
+      letzte = y;
+      // raspored miran (3 × 60 ms ista pozicija) ili najviše 4 s čekanja
+      if (gleich >= 3 || Date.now() - start > 4000) {
+        el.scrollIntoView({ behavior: ruhig ? "auto" : "smooth", block: "start" });
+        // ispravak ako se sadržaj iznad još pomaknuo (npr. kasno učitan Abo)
+        window.setTimeout(() => {
+          if (!abbruch && lauf === bereichLauf && Math.abs(lage(el) - y) > 8) el.scrollIntoView({ behavior: "auto", block: "start" });
+          ende();
+        }, 900);
+        return;
+      }
+    } else if (Date.now() - start > 6000) return ende();
+    window.setTimeout(schritt, 60);
+  };
+  window.setTimeout(schritt, 60);
+}
+
+// otvori Fahrgast (i kad je već otvoren) i po želji skoči na odjeljak
+export function fahrgastOeffnen(bereich?: FahrgastBereich) {
+  window.dispatchEvent(new CustomEvent(ANSICHT_EVENT, { detail: "fahrgast" }));
+  if (bereich) bereichZeigen(bereich);
+}
+
+// Sprint 15 (A4, odluka Kresimira 20. 11. 2026): pri odjavi se brišu spremljeni dani računa u pregledniku (sve lige),
+// inače gost vidi današnju vožnju računa kao „offiziell“ (Partie čita wieweit:<liga>:v3:tag:N). Tema ostaje.
+const KONTO_SPEICHER = /^wieweit:[^:]+:(v3:tag:|ergebnisse$|nachberechnet:)/;
+export function kontoSpeicherLeeren() {
+  try {
+    for (const k of Object.keys(localStorage)) if (KONTO_SPEICHER.test(k)) localStorage.removeItem(k);
+  } catch {}
+}
+
+// 04e: upute („So funktioniert's“) – odluka Kresimira 19. 11. 2026: tekst s uputama makne se s Heute, ostaje samo „?“
+export function HilfeKnopf() {
+  return (
+    <button
+      className="thema hilfe-knopf"
+      title="So funktioniert's"
+      aria-label="So funktioniert's"
+      onClick={() => window.dispatchEvent(new CustomEvent(ANSICHT_EVENT, { detail: "regeln" }))}
+    >
+      ?
+    </button>
+  );
+}
+
+// Sprint 15 (A3): gost – na širem zaslonu pilula s natpisom „Anmelden“ (na uskom samo ikona, CSS), skok na prijavu;
+// prijavljen – ikona s kvačicom, otvara Fahrgast na vrhu
 export function KontoKnopf() {
   const [konto, setKonto] = useState<Konto | null>(null);
   useEffect(() => {
@@ -42,20 +117,24 @@ export function KontoKnopf() {
   }, []);
   if (!SERVER_AKTIV || !konto) return null;
   const an = !konto.anonym;
-  const titel = an ? `Angemeldet als ${konto.email}` : "Nicht angemeldet – Fahrten auf allen Geräten sichern";
+  const titel = an ? `Konto: ${konto.email}` : "Anmelden";
   return (
     <button
-      className={`thema konto-knopf${an ? " an" : ""}`}
-      title={titel}
+      className={`thema konto-knopf${an ? " an" : " gast"}`}
+      title={an ? `Angemeldet als ${konto.email}` : "Anmelden – deine Fahrten auf allen Geräten"}
       aria-label={titel}
-      onClick={() => window.dispatchEvent(new CustomEvent(ANSICHT_EVENT, { detail: "fahrgast" }))}
+      onClick={() => (an ? fahrgastOeffnen() : fahrgastOeffnen("konto"))}
     >
       <span className="konto-figur" aria-hidden>
         👤
       </span>
-      {an && (
+      {an ? (
         <span className="konto-haken" aria-hidden>
           ✓
+        </span>
+      ) : (
+        <span className="konto-text" aria-hidden>
+          Anmelden
         </span>
       )}
     </button>
@@ -88,7 +167,9 @@ export function KontoHinweis() {
   );
 }
 
-export function KontoBox({ kompakt = false }: { kompakt?: boolean }) {
+// Sprint 15 (A1): s „titel“ (Fahrgast) kutija sama piše naslov odjeljka – „Anmelden“ za gosta, „Konto“ kad je prijavljen –
+// s id-om fg-konto (skok iz poveznica). Kompaktna verzija (Tagesbilanz, A5) otvara obrazac na mjestu.
+export function KontoBox({ kompakt = false, titel = false }: { kompakt?: boolean; titel?: boolean }) {
   const [konto, setKonto] = useState<Konto | null>(null);
   const [offen, setOffen] = useState(!kompakt);
   const [email, setEmail] = useState("");
@@ -106,6 +187,13 @@ export function KontoBox({ kompakt = false }: { kompakt?: boolean }) {
   }, []);
 
   if (!SERVER_AKTIV || !konto) return null;
+
+  const kopf = (t: string) =>
+    titel ? (
+      <h3 id="fg-konto" className="fg-titel">
+        {t}
+      </h3>
+    ) : null;
 
   async function senden(ev?: React.FormEvent) {
     ev?.preventDefault();
@@ -148,47 +236,69 @@ export function KontoBox({ kompakt = false }: { kompakt?: boolean }) {
     }
   }
 
+  // A4: odjava s porukom i čistim stanjem; adresa bez ?ansicht=… → nakon osvježavanja Heute s porukom (KontoHinweis)
+  async function abmeldenJetzt() {
+    setLaeuft(true);
+    setMeldung(null);
+    try {
+      await abmelden();
+      kontoSpeicherLeeren();
+      hinweisMerken(
+        "Abgemeldet ✓ Du spielst auf diesem Gerät jetzt als Gast. Deine Fahrten bleiben in deinem Konto gespeichert – melde dich wieder an, um sie zu sehen."
+      );
+      window.location.href = window.location.pathname;
+    } catch (err) {
+      setMeldung(err instanceof Error ? err.message : String(err));
+      setLaeuft(false);
+    }
+  }
+
   if (!konto.anonym)
     return (
-      <div className="konto-box">
-        {fertig && <p className="konto-ok">{fertig}</p>}
-        <p>
-          Angemeldet als <b>{konto.email}</b>. Deine offiziellen Fahrten sind auf allen Geräten gespeichert.
-        </p>
-        <button
-          className="knopf"
-          onClick={async () => {
-            await abmelden();
-            window.location.reload();
-          }}
-        >
-          Abmelden
-        </button>
-      </div>
+      <>
+        {kopf("Konto")}
+        <div className="konto-box">
+          {fertig && <p className="konto-ok">{fertig}</p>}
+          <p>
+            Angemeldet als <b>{konto.email}</b>. Deine offiziellen Fahrten sind auf allen Geräten gespeichert.
+          </p>
+          <button className="knopf" disabled={laeuft} onClick={abmeldenJetzt}>
+            {laeuft ? "…" : "Abmelden"}
+          </button>
+          <p className="leise klein">Nach dem Abmelden spielst du auf diesem Gerät als Gast weiter. Deine Fahrten bleiben in deinem Konto gespeichert.</p>
+          {meldung && <p className="meldung">{meldung}</p>}
+        </div>
+      </>
     );
 
   if (!offen)
     return (
       <div className="konto-box kompakt">
-        <span>📱 Deine Fahrten auf allen Geräten – mit deiner E-Mail, ohne Passwort.</span>
+        <span>📱 Deine Fahrten auf allen Geräten – mit E-Mail anmelden, ohne Passwort.</span>
         <button className="knopf" onClick={() => setOffen(true)}>
-          Fahrten sichern
+          Anmelden
         </button>
       </div>
     );
 
   return (
+    <>
+    {kopf(fertig ? "Konto" : "Anmelden")}
     <div className="konto-box">
       {fertig && <p className="konto-ok">{fertig}</p>}
-      {!fertig && (
+      {!fertig && !art && (
         <p className="leise klein">
-          Ohne Anmeldung spielst du anonym auf diesem Gerät. Mit deiner E-Mail siehst du deine Fahrten auf allen Geräten. Wir schicken dir einen
-          Code – kein Passwort, kein Newsletter.
+          Mit deiner E-Mail meldest du dich an oder legst ein Konto an – wir schicken dir einen Code. Kein Passwort, kein Newsletter. Ohne
+          Anmeldung spielst du als Gast auf diesem Gerät.
         </p>
       )}
       {!art && !fertig && (
-        <form className="eingabe" onSubmit={senden}>
+        <form className="eingabe konto-form" onSubmit={senden}>
+          <label className="konto-label" htmlFor={kompakt ? "konto-email-k" : "konto-email"}>
+            E-Mail
+          </label>
           <input
+            id={kompakt ? "konto-email-k" : "konto-email"}
             type="email"
             value={email}
             onChange={(e) => {
@@ -245,5 +355,6 @@ export function KontoBox({ kompakt = false }: { kompakt?: boolean }) {
       )}
       {meldung && <p className="meldung">{meldung}</p>}
     </div>
+    </>
   );
 }

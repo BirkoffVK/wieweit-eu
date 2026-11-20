@@ -4,12 +4,18 @@
 // - Heimat: zadano „Zuhause“ (bez podataka); po želji Heimatbahnhof (samo naše stanice) i/ili Ort (GeoNames);
 //   PLZ služi samo za pretragu – sprema se mjesto i pokrajina
 // - bilanca iz službenih vožnji na serveru; izvoz podataka i brisanje računa (DSGVO)
+// - od 04e (odluka Kresimira 19. 11. 2026) ovdje je i statistika (prije kartica Statistik): Ø, najbolji dan, popis vožnji;
+//   u lokalnom prototipu (bez servera) statistika iz preglednika; gumb „So funktioniert's“
 import { useEffect, useMemo, useState } from "react";
 import { Fuss, Kopf } from "./Teile";
-import { KontoBox, hinweisMerken } from "./Konto";
+import { KontoBox, bereichZeigen, hinweisMerken, type FahrgastBereich } from "./Konto";
+import { RegelnKnopf, StatistikTeil, type FahrtZeile } from "./Ansichten";
+import Fahrtenbuch, { type FahrtbuchZeile } from "./Fahrtenbuch";
+import { AboTeil } from "./Abo";
+import { ABO_EVENT } from "@/lib/abo";
 import { anteilDeutschland } from "@/lib/felder";
 import { zonenDatum } from "@/lib/fahrt";
-import { D, DE_KM2, FM, ST, prozText } from "@/lib/spieldaten";
+import { D, DE_KM2, FM, REGIO, SPIEL_ID, ST, prozText } from "@/lib/spieldaten";
 import { LAENDER, REGIONEN, regionName } from "@/lib/regionen";
 import {
   SERVER_AKTIV,
@@ -18,6 +24,7 @@ import {
   kontoLaden,
   kontoLoeschen,
   meineFahrten,
+  meinArchiv,
   profilLaden,
   profilSpeichern,
   type Konto,
@@ -26,12 +33,22 @@ import {
 } from "@/lib/server";
 
 const text = (e: unknown) => (e instanceof Error ? e.message : String(e));
+// Sprint 15 (B2, prijedlog Claude, potvrdio Kresimir 20. 11. 2026): brzi skokovi ispod naslova
+const SPRUENGE: [FahrgastBereich, string][] = [
+  ["konto", "Konto"],
+  ["abo", "Abo"],
+  ["fahrtenbuch", "Fahrtenbuch"],
+  ["bilanz", "Bilanz"],
+  ["name", "Profil"],
+  ["daten", "Daten"],
+];
 type ProfilTeil = Partial<Omit<Profil, "fahrgast_nr">>;
 
 export function FahrgastAnsicht({ nav }: { nav: React.ReactNode }) {
   const [profil, setProfil] = useState<Profil | null>(null);
   const [konto, setKonto] = useState<Konto | null>(null);
   const [fahrten, setFahrten] = useState<MeineFahrt[] | null>(null);
+  const [archiv, setArchiv] = useState(false); // 06a: pravo na detalje starijih vožnji
   const [fehler, setFehler] = useState<string | null>(null);
 
   useEffect(() => {
@@ -45,6 +62,13 @@ export function FahrgastAnsicht({ nav }: { nav: React.ReactNode }) {
     meineFahrten()
       .then(setFahrten)
       .catch(() => setFahrten([]));
+    const archivLaden = () =>
+      meinArchiv()
+        .then(setArchiv)
+        .catch(() => setArchiv(false));
+    archivLaden();
+    window.addEventListener(ABO_EVENT, archivLaden); // 06b: nakon probe/kupnje Fahrtenbuch se otvara bez osvježavanja
+    return () => window.removeEventListener(ABO_EVENT, archivLaden);
   }, []);
 
   return (
@@ -53,10 +77,39 @@ export function FahrgastAnsicht({ nav }: { nav: React.ReactNode }) {
       <section className="karte-text">
         <h2 className="ansicht-titel">Fahrgast</h2>
         {!SERVER_AKTIV ? (
-          <p className="leise">Im lokalen Prototyp (ohne Server) gibt es keine Fahrgast-Daten.</p>
+          <>
+            <p className="leise">Im lokalen Prototyp (ohne Server) gibt es keine Fahrgast-Daten – hier deine Fahrten auf diesem Gerät.</p>
+            <StatistikTeil />
+            <h3 className="abstand">Hilfe</h3>
+            <RegelnKnopf />
+          </>
         ) : (
           <>
+            {/* Sprint 15 (B1, prijedlog Claude, potvrdio Kresimir 20. 11. 2026): Konto · Abo · Fahrtenbuch · Bilanz ·
+                Name · Heimat · Daten · Hilfe; svaki odjeljak ima id fg-… (skokovi, Konto.tsx bereichZeigen) */}
+            <nav className="fg-spruenge" aria-label="Bereiche">
+              {SPRUENGE.map(([b, name]) => (
+                <button key={b} type="button" onClick={() => bereichZeigen(b)}>
+                  {name}
+                </button>
+              ))}
+            </nav>
             {fehler && <p className="meldung">{fehler}</p>}
+            <KontoBox titel />
+            <h3 className="abstand" id="fg-abo">
+              Abo
+            </h3>
+            <AboTeil anonym={konto?.anonym ?? true} />
+            {fahrten && (
+              <>
+                <h3 className="abstand" id="fg-fahrtenbuch">
+                  Fahrtenbuch
+                </h3>
+                <Fahrtenbuch liste={fahrtZeilen(fahrten)} archiv={archiv} />
+              </>
+            )}
+            {/* Sprint 12: bilanca aktivne lige, Fahrtenbuch svih liga */}
+            <BilanzTeil fahrten={fahrten && fahrten.filter((f) => f.spiel === SPIEL_ID)} anonym={konto?.anonym ?? true} />
             {!profil && !fehler && <p className="leise">Lädt …</p>}
             {profil && (
               <>
@@ -64,10 +117,9 @@ export function FahrgastAnsicht({ nav }: { nav: React.ReactNode }) {
                 <HeimatTeil profil={profil} setProfil={setProfil} />
               </>
             )}
-            <BilanzTeil fahrten={fahrten} anonym={konto?.anonym ?? true} />
-            <h3 className="abstand">Konto</h3>
-            <KontoBox />
             <DatenTeil anonym={konto?.anonym ?? true} />
+            <h3 className="abstand">Hilfe</h3>
+            <RegelnKnopf />
           </>
         )}
       </section>
@@ -102,11 +154,13 @@ function NameTeil({ profil, setProfil }: { profil: Profil; setProfil: (p: Profil
 
   return (
     <>
-      <h3 className="abstand">Dein Name im Spiel</h3>
+      <h3 className="abstand" id="fg-name">
+        Dein Name im Spiel
+      </h3>
       <div className="konto-box">
         <p className="fg-name">{anzeigeName(profil)}</p>
         <p className="leise klein">
-          So sehen dich später andere Fahrgäste (Reisen, Stammtisch). Deinen echten Namen fragen wir nie. Ohne Spitzname heißt du
+          So sehen dich andere in deinen Freundesligen. Deinen echten Namen fragen wir nie. Ohne Spitzname heißt du
           Fahrgast-{profil.fahrgast_nr}.
         </p>
         <form className="eingabe" onSubmit={(e) => speichern(wert.trim() || null, e)}>
@@ -158,7 +212,9 @@ function HeimatTeil({ profil, setProfil }: { profil: Profil; setProfil: (p: Prof
 
   return (
     <>
-      <h3 className="abstand">Heimat</h3>
+      <h3 className="abstand" id="fg-heimat">
+        Heimat
+      </h3>
       <div className="konto-box">
         <p>
           {zuhause ? (
@@ -169,7 +225,11 @@ function HeimatTeil({ profil, setProfil }: { profil: Profil; setProfil: (p: Prof
             <>
               {profil.heimat_station && (
                 <>
-                  🚉 <b>{ST[profil.heimat_station]?.name ?? profil.heimat_station}</b>
+                  🚉 <b>{ST[profil.heimat_station]?.name ?? profil.heimat_station}</b>{" "}
+                  {/* 05d: poveznica na stranicu stanice (Worker, /de/bahnhof/…) – odluka Kresimira 19. 11. 2026 */}
+                  <a className="klein" href={`/de/bahnhof/${profil.heimat_station.replace(/_/g, "-")}/`}>
+                    Bahnhofsseite
+                  </a>
                 </>
               )}
               {profil.heimat_station && profil.heimat_ort && " · "}
@@ -323,6 +383,31 @@ function OrtSuche({ disabled, onWahl }: { disabled: boolean; onWahl: (ort: strin
 // ---------- bilanca ----------
 const tagNr = (iso: string) => Math.round(Date.parse(`${iso}T12:00:00Z`) / 86400000);
 
+// službene vožnje kao redci popisa (najnovije prve); rezultat dana = (Hin + Rück km²) / (Hin + Rück moguće)
+// (Rück samo u starim vožnjama do 20. 11. 2026)
+function fahrtZeilen(alle: MeineFahrt[]): FahrtbuchZeile[] {
+  return alle
+    .filter((f) => !f.superseded_at && f.hin_result)
+    .map((f) => {
+      const h = f.hin_result;
+      const r = f.rueck_result;
+      const km2 = (h.km2 ?? 0) + (r?.km2 ?? 0);
+      const moeglich = (h.moeglich ?? 0) + (r?.moeglich ?? 0);
+      return {
+        spiel: f.spiel,
+        datum: f.datum,
+        von: f.origin,
+        nach: f.destination,
+        proz: moeglich ? (100 * km2) / moeglich : 0,
+        km2,
+        km: (h.km ?? 0) + (r?.km ?? 0),
+        hin: { proz: h.proz ?? 0, radar: !!h.radar },
+        rueck: r ? { proz: r.proz ?? 0, radar: !!r.radar, meister: !!r.meister } : null,
+      };
+    })
+    .sort((a, b) => b.datum.localeCompare(a.datum));
+}
+
 function bilanz(alle: MeineFahrt[]) {
   const off = alle.filter((f) => !f.superseded_at);
   const ids = off.flatMap((f) => [...(f.hin_result?.ids ?? []), ...(f.rueck_result?.ids ?? [])]);
@@ -341,12 +426,20 @@ function bilanz(alle: MeineFahrt[]) {
   const aktuell = vorher !== null && tagNr(zonenDatum(Date.now())) - vorher <= 1 ? lauf : 0;
   return {
     fahrten: off.length,
-    meister: off.filter((f) => f.rueck_result?.meister).length,
+    weiteste: Math.max(0, ...off.map((f) => (f.hin_result?.radar ? 0 : (f.hin_result?.km ?? 0) + (f.rueck_result?.km ?? 0)))),
     geblitzt: off.filter((f) => f.hin_result?.radar || f.rueck_result?.radar).length,
     nichtOffiziell: alle.length - off.length,
     proz: g.proz,
     aktuell,
     best,
+    ...(() => {
+      const z = fahrtZeilen(alle);
+      return {
+        schnitt: z.length ? z.reduce((s, x) => s + x.proz, 0) / z.length : 0,
+        besterTag: z.length ? Math.max(...z.map((x) => x.proz)) : 0,
+        km2: z.reduce((s, x) => s + x.km2, 0),
+      };
+    })(),
   };
 }
 
@@ -354,26 +447,30 @@ function BilanzTeil({ fahrten, anonym }: { fahrten: MeineFahrt[] | null; anonym:
   if (!fahrten)
     return (
       <>
-        <h3 className="abstand">Deine Bilanz</h3>
+        <h3 className="abstand" id="fg-bilanz">
+          Deine Bilanz
+        </h3>
         <p className="leise">Lädt …</p>
       </>
     );
   const b = bilanz(fahrten);
   return (
     <>
-      <h3 className="abstand">Deine Bilanz</h3>
+      <h3 className="abstand" id="fg-bilanz">
+        Deine Bilanz
+      </h3>
       <div className="stat-kacheln">
         <div>
           <b>{b.fahrten}</b>
           <span>Offizielle Fahrten</span>
         </div>
         <div>
-          <b>{b.meister}</b>
-          <span>🏅 Streckenmeister</span>
+          <b>{Math.round(b.weiteste).toLocaleString("de-DE")} km</b>
+          <span>Weiteste Fahrt</span>
         </div>
         <div>
           <b>{prozText(b.proz)}</b>
-          <span>Deutschland erobert</span>
+          <span>{REGIO ? `${D.spiel?.kurz ?? "Region"} erobert` : "Deutschland erobert"}</span>
         </div>
         <div>
           <b>{b.aktuell}</b>
@@ -386,6 +483,18 @@ function BilanzTeil({ fahrten, anonym }: { fahrten: MeineFahrt[] | null; anonym:
         <div>
           <b>{b.geblitzt}</b>
           <span>📸 Geblitzt</span>
+        </div>
+        <div>
+          <b>{prozText(b.schnitt)}</b>
+          <span>Ø pro Tag</span>
+        </div>
+        <div>
+          <b>{prozText(b.besterTag)}</b>
+          <span>Bester Tag</span>
+        </div>
+        <div>
+          <b>{Math.round(b.km2 / 1000).toLocaleString("de-DE")}k</b>
+          <span>km² gesamt</span>
         </div>
       </div>
       {b.nichtOffiziell > 0 && (
@@ -447,7 +556,9 @@ function DatenTeil({ anonym }: { anonym: boolean }) {
   const was = anonym ? "Meine Daten löschen" : "Konto löschen";
   return (
     <>
-      <h3 className="abstand">Deine Daten</h3>
+      <h3 className="abstand" id="fg-daten">
+        Deine Daten
+      </h3>
       <div className="konto-box">
         <p className="leise klein">
           Alles, was der Server über dich speichert: Fahrgast-Name, Heimat, deine offiziellen Fahrten und Antworten

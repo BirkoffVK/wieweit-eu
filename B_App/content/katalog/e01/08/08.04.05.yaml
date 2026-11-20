@@ -1,0 +1,52 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 08.04.05
+edition: "01"
+gruppe: "08"
+untergruppe: "08.04"
+frage: Nenne eine Art von Lampe oder Leuchte in der Wohnung.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 08 Küche, Haushalt & Garten.xlsx#08.04
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne eine Art von Lampe oder Leuchte in der Wohnung.
+antworten:
+  - { code: 08.04.05_001, name: Deckenlampe, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 08.04.05_002, name: Stehlampe, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 08.04.05_003, name: Tischlampe, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 08.04.05_004, name: Schreibtischlampe, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 08.04.05_005, name: Nachttischlampe, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 08.04.05_006, name: Wandleuchte, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 08.04.05_007, name: Pendelleuchte, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 08.04.05_008, name: Kronleuchter, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 08.04.05_009, name: Spiegelleuchte, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 08.04.05_010, name: LED-Streifen, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 08.04.05_011, name: Leselampe, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 08.04.05_012, name: Bogenlampe, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 08.04.05_013, name: Spot, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 08.04.05_014, name: Einbaustrahler, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 08.04.05_015, name: Schienenleuchte, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 08.04.05_016, name: Unterbauleuchte, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 08.04.05_017, name: Klemmleuchte, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 08.04.05_018, name: Nachtlicht, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 08.04.05_019, name: Bodenleuchte, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 08.04.05_020, name: Hängeleuchte, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 08.04.05_021, name: Bilderleuchte, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 08.04.05_022, name: Lichterkette, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 08.04.05_023, name: Wandleuchte mit Schwenkarm, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 08.04.05_024, name: Deckenfluter, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 08.04.05_025, name: Akzentleuchte, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 08.04.05_026, name: Arbeitsleuchte, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }

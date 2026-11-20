@@ -1,0 +1,76 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 06.06.10
+edition: "01"
+gruppe: "06"
+untergruppe: "06.06"
+frage: Was muss man vor dem Streichen eines Zimmers vorbereiten?
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 06 Handwerk, Bau & Renovierung.xlsx#06.06
+stand: 2026-11-19
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 9
+frage_quelle: Was muss man vor dem Streichen eines Zimmers vorbereiten?
+antworten:
+  - { code: 06.06.10_001, name: Möbel wegräumen, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_002, name: Möbel abdecken, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_003, name: Möbel verschieben, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_004, name: Boden abdecken, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_005, name: Fußboden schützen, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_006, name: Abdeckfolie auslegen, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_007, name: Malervlies auslegen, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_008, name: Leisten abkleben, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_009, name: Sockelleisten abkleben, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_010, name: Türrahmen abkleben, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_011, name: Fensterrahmen abkleben, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_012, name: Steckdosen abkleben, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_013, name: Lichtschalter abkleben, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_014, name: Steckdosenabdeckungen entfernen, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_015, name: Schalterabdeckungen entfernen, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_016, name: Bilder abhängen, aliase: [], pv_monat: 1529, status: Pregled, jackpot: true, pv_quelle: rang }
+  - { code: 06.06.10_017, name: Regale abbauen, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_018, name: Vorhänge abnehmen, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_019, name: Gardinen abnehmen, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_020, name: Lampen abmontieren, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_021, name: Raum lüften, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_022, name: Wand reinigen, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_023, name: Staub entfernen, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_024, name: Spinnweben entfernen, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_025, name: Alte Tapete entfernen, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_026, name: Tapete ablösen, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_027, name: Löcher verspachteln, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_028, name: Risse verspachteln, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_029, name: Dübellöcher schließen, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_030, name: Spachtelmasse auftragen, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_031, name: Spachtelmasse schleifen, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_032, name: Wand schleifen, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_033, name: Untergrund prüfen, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_034, name: Lose Farbe entfernen, aliase: [], pv_monat: 43, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_035, name: Putz ausbessern, aliase: [], pv_monat: 35, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_036, name: Tiefengrund auftragen, aliase: [], pv_monat: 29, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_037, name: Grundierung auftragen, aliase: [], pv_monat: 24, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_038, name: Wand trocknen lassen, aliase: [], pv_monat: 19, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_039, name: Farbe anrühren, aliase: [], pv_monat: 16, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_040, name: Farbe mischen, aliase: [], pv_monat: 13, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_041, name: Farbton auswählen, aliase: [], pv_monat: 11, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_042, name: Werkzeug bereitlegen, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_043, name: Farbroller vorbereiten, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_044, name: Pinsel vorbereiten, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_045, name: Leiter aufstellen, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_046, name: Strom abschalten, aliase: [], pv_monat: 10, status: Pregled, jackpot: true, pv_quelle: rang }
+  - { code: 06.06.10_047, name: Raum leer räumen, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_048, name: Schutzkleidung anziehen, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_049, name: Malerkrepp anbringen, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 06.06.10_050, name: Abdeckband anbringen, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }

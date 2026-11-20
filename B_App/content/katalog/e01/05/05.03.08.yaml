@@ -1,0 +1,54 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 05.03.08
+edition: "01"
+gruppe: "05"
+untergruppe: "05.03"
+frage: Was findet man auf fast jedem großen Campingplatz?
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 05 Urlaub & Reisen.xlsx#05.03
+stand: 2026-11-19
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 8
+frage_quelle: Was findet man auf fast jedem großen Campingplatz?
+antworten:
+  - { code: 05.03.08_020, name: WLAN, aliase: [], artikel: Wireless Local Area Network, pv_monat: 3690, pv_quelle: wiki, status: Pregled }
+  - { code: 05.03.08_011, name: Waschmaschine, aliase: [], pv_monat: 1935, pv_quelle: wiki, status: Pregled }
+  - { code: 05.03.08_016, name: Restaurant, aliase: [], pv_monat: 1575, pv_quelle: wiki, status: Pregled }
+  - { code: 05.03.08_014, name: Kiosk, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Pregled }
+  - { code: 05.03.08_015, name: Minimarkt, aliase: [], artikel: Supermarkt, pv_monat: 1200, pv_quelle: wiki, status: Pregled }
+  - { code: 05.03.08_017, name: Café, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Pregled }
+  - { code: 05.03.08_003, name: Duschen, aliase: [], artikel: Dusche, pv_monat: 855, pv_quelle: wiki, status: Pregled }
+  - { code: 05.03.08_021, name: Parkplatz, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Pregled }
+  - { code: 05.03.08_018, name: Schwimmbad, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Pregled }
+  - { code: 05.03.08_027, name: Schranke, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 05.03.08_010, name: Müllcontainer, aliase: [], artikel: Mülltonne, pv_monat: 450, pv_quelle: wiki, status: Pregled }
+  - { code: 05.03.08_013, name: Spielplatz, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Pregled }
+  - { code: 05.03.08_005, name: Waschbecken, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Pregled }
+  - { code: 05.03.08_006, name: Spülbecken, aliase: [], pv_monat: 195, pv_quelle: wiki, status: Pregled }
+  - { code: 05.03.08_009, name: Abwasserentsorgung, aliase: [], artikel: Abwasserbeseitigung, pv_monat: 60, pv_quelle: wiki, status: Pregled }
+  - { code: 05.03.08_012, name: Trockner, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled }
+  - { code: 05.03.08_024, name: Hundewiese, aliase: [], artikel: Hundezone, pv_monat: 30, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 05.03.08_025, name: Fahrradverleih, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Pregled }
+  - { code: 05.03.08_019, name: Grillplatz, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Pregled }
+  - { code: 05.03.08_001, name: Rezeption, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 05.03.08_002, name: Sanitärgebäude, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.03.08_004, name: Toiletten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.03.08_007, name: Stromanschluss, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.03.08_008, name: Wasseranschluss, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.03.08_022, name: Stellplätze, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.03.08_023, name: Zeltwiese, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.03.08_026, name: Freizeitraum, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.03.08_028, name: Informationstafel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }

@@ -1,0 +1,58 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 14.03.06
+edition: "01"
+gruppe: "14"
+untergruppe: "14.03"
+frage: Nenne ein Format oder einen Tonträger für Musik (z. B. Schallplatte, CD, MP3).
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 14 Musik & Konzerte.xlsx#14.03
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne ein Format oder einen Tonträger für Musik (z. B. Schallplatte, CD, MP3).
+antworten:
+  - { code: 14.03.06_001, name: Schallplatte, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.06_002, name: Vinyl-LP, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.06_003, name: Single, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.06_004, name: CD, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.06_005, name: Audio-CD, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.06_006, name: Musikkassette, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.06_007, name: Kassette, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.06_008, name: Tonband, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.06_009, name: DAT, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 14.03.06_010, name: MiniDisc, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.06_011, name: MP3, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.06_012, name: WAV, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.06_013, name: FLAC, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.06_014, name: AAC, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.06_015, name: OGG, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.06_016, name: Streaming, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.06_017, name: Musikstream, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.06_018, name: Digitaldownload, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.06_019, name: SACD, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.06_020, name: DVD-Audio, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.06_021, name: Blu-ray Audio, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.06_022, name: 8-Spur-Kassette, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.06_023, name: Schellackplatte, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 14.03.06_024, name: EP, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.06_025, name: LP, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.06_026, name: CD-Single, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.06_027, name: USB-Stick, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.06_028, name: SD-Karte, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.06_029, name: M4A, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.06_030, name: AIFF, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.06_031, name: WMA, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.06_032, name: Bandcamp-Download, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }

@@ -1,0 +1,47 @@
+# Wie weit? Regio West – Tag 35, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Idar-Oberstein – Detmold: 307 km über Bingen am Rhein
+#   Idar-Oberstein – Wuppertal: 301 km über Bad Kreuznach, Duisburg
+#   Detmold – Wuppertal: 337 km über Koblenz
+format: 2
+tag: 35
+netz: de-regio-west
+test_opce: true
+stationen:
+  - idar_oberstein
+  - detmold
+  - wuppertal
+trassen:
+  idar_oberstein>detmold:
+    ueber: [bingen]
+    km: 307
+    ids: [idar_oberstein, bad_kreuznach, bingen, koblenz, siegen, winterberg, brilon, paderborn, detmold]
+  detmold>idar_oberstein:
+    ueber: [bingen]
+    km: 307
+    ids: [detmold, paderborn, brilon, winterberg, siegen, koblenz, bingen, bad_kreuznach, idar_oberstein]
+  idar_oberstein>wuppertal:
+    ueber: [bad_kreuznach, duisburg]
+    km: 301
+    ids: [idar_oberstein, bad_kreuznach, bingen, koblenz, mayen, bonn, koeln, duesseldorf, duisburg, essen, wuppertal]
+  wuppertal>idar_oberstein:
+    ueber: [duisburg, bad_kreuznach]
+    km: 301
+    ids: [wuppertal, essen, duisburg, duesseldorf, koeln, bonn, mayen, koblenz, bingen, bad_kreuznach, idar_oberstein]
+  detmold>wuppertal:
+    ueber: [koblenz]
+    km: 337
+    ids: [detmold, paderborn, brilon, winterberg, siegen, koblenz, mayen, bonn, koeln, wuppertal]
+  wuppertal>detmold:
+    ueber: [koblenz]
+    km: 337
+    ids: [wuppertal, koeln, bonn, mayen, koblenz, siegen, winterberg, brilon, paderborn, detmold]
+hinfahrt:
+  - offen_badezimmer
+  - bundesliga_vereine
+  - chinesisches_horoskop
+  - autoteile
+  - pizzabelag
+  - grimm_maerchen

@@ -2,6 +2,7 @@
 # Rute se slažu kao putovi kroz ovu mrežu; raskrižja su točke s više nastavaka.
 # typ: metropole (>1 Mio.) | grossstadt (>100.000) | stadt | natur (turistička/ikonska točka)
 # einwohner_tsd: zaokruženo, samo za veličinu na karti i oznaku metropole.
+# wikipedia: naslov članka na de.wikipedia.org samo kad se razlikuje od imena (Sprint 05a, stranice /de/bahnhof/…).
 
 verbotene_verbindungen:   # veze preko mora/ušća Labe: iz SH prema jugu samo preko Hamburga ili Lübecka
   - [sylt, bremerhaven]
@@ -25,7 +26,7 @@ orte:
   - { id: berchtesgaden, name: "Berchtesgaden", land: BY, lat: 47.631, lon: 13.002, einwohner_tsd: 8, typ: natur }
   - { id: garmisch, name: "Garmisch-Partenkirchen", land: BY, lat: 47.492, lon: 11.096, einwohner_tsd: 27, typ: natur }
   - { id: fuessen, name: "Füssen", land: BY, lat: 47.57, lon: 10.7, einwohner_tsd: 15, typ: natur }
-  - { id: lindau, name: "Lindau", land: BY, lat: 47.546, lon: 9.684, einwohner_tsd: 26, typ: natur }
+  - { id: lindau, name: "Lindau", land: BY, lat: 47.546, lon: 9.684, einwohner_tsd: 26, typ: natur, wikipedia: "Lindau (Bodensee)" }
   # Baden-Württemberg
   - { id: stuttgart, name: "Stuttgart", land: BW, lat: 48.776, lon: 9.183, einwohner_tsd: 630, typ: grossstadt }
   - { id: mannheim, name: "Mannheim", land: BW, lat: 49.487, lon: 8.466, einwohner_tsd: 315, typ: grossstadt }
@@ -52,7 +53,7 @@ orte:
   # Niedersachsen
   - { id: hannover, name: "Hannover", land: NI, lat: 52.375, lon: 9.732, einwohner_tsd: 545, typ: grossstadt }
   - { id: braunschweig, name: "Braunschweig", land: NI, lat: 52.269, lon: 10.521, einwohner_tsd: 250, typ: grossstadt }
-  - { id: oldenburg, name: "Oldenburg", land: NI, lat: 53.143, lon: 8.214, einwohner_tsd: 170, typ: grossstadt }
+  - { id: oldenburg, name: "Oldenburg", land: NI, lat: 53.143, lon: 8.214, einwohner_tsd: 170, typ: grossstadt, wikipedia: "Oldenburg (Oldb)" }
   - { id: osnabrueck, name: "Osnabrück", land: NI, lat: 52.279, lon: 8.047, einwohner_tsd: 165, typ: grossstadt }
   - { id: goettingen, name: "Göttingen", land: NI, lat: 51.541, lon: 9.916, einwohner_tsd: 118, typ: grossstadt }
   - { id: lueneburg, name: "Lüneburg", land: NI, lat: 53.252, lon: 10.414, einwohner_tsd: 78, typ: stadt }

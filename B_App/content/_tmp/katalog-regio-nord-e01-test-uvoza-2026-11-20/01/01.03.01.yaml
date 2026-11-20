@@ -1,0 +1,44 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 01.03.01
+edition: "01"
+gruppe: "01"
+untergruppe: "01.03"
+frage: Nenne eine deutsche Nordseeinsel oder eine deutsche Ostseeinsel.
+frage_quelle: Nenne eine deutsche Nordseeinsel oder eine deutsche Ostseeinsel.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Pregled
+quelle: R1 01 Deutsche Städte & Regionen - REVIZIJA.xlsx#R1.01.03
+stand: 2026-11-20
+pv_zeitraum: null
+antworten:
+  - { code: 01.03.01_001, name: Sylt, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 01.03.01_002, name: Föhr, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 01.03.01_003, name: Amrum, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 01.03.01_004, name: Pellworm, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 01.03.01_005, name: Nordstrand, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 01.03.01_006, name: Norderney, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 01.03.01_007, name: Juist, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 01.03.01_008, name: Borkum, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 01.03.01_009, name: Langeoog, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 01.03.01_010, name: Spiekeroog, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 01.03.01_011, name: Wangerooge, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 01.03.01_012, name: Baltrum, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 01.03.01_013, name: Helgoland, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 01.03.01_014, name: Fehmarn, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 01.03.01_015, name: Poel, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 01.03.01_016, name: Rügen, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 01.03.01_017, name: Usedom, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 01.03.01_018, name: Hiddensee, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 01.03.01_019, name: Ummanz, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }

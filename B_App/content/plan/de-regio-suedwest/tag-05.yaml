@@ -1,0 +1,45 @@
+# Wie weit? Regio Südwest – Tag 5, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Offenburg – Ulm: 300 km über Rottweil, Schwäbisch Hall
+#   Offenburg – Alsfeld: 353 km über Wiesbaden
+#   Ulm – Alsfeld: 362 km über Schwäbisch Gmünd, Gießen
+format: 2
+tag: 5
+netz: de-regio-suedwest
+stationen:
+  - offenburg
+  - ulm
+  - alsfeld
+trassen:
+  offenburg>ulm:
+    ueber: [rottweil, schwaebisch_hall]
+    km: 300
+    ids: [offenburg, freudenstadt, rottweil, balingen, tuebingen, stuttgart, schwaebisch_hall, aalen, heidenheim, ulm]
+  ulm>offenburg:
+    ueber: [schwaebisch_hall, rottweil]
+    km: 300
+    ids: [ulm, heidenheim, aalen, schwaebisch_hall, stuttgart, tuebingen, balingen, rottweil, freudenstadt, offenburg]
+  offenburg>alsfeld:
+    ueber: [wiesbaden]
+    km: 353
+    ids: [offenburg, baden_baden, karlsruhe, bruchsal, heidelberg, mannheim, darmstadt, wiesbaden, bad_homburg, giessen, marburg, alsfeld]
+  alsfeld>offenburg:
+    ueber: [wiesbaden]
+    km: 353
+    ids: [alsfeld, marburg, giessen, bad_homburg, wiesbaden, darmstadt, mannheim, heidelberg, bruchsal, karlsruhe, baden_baden, offenburg]
+  ulm>alsfeld:
+    ueber: [schwaebisch_gmuend, giessen]
+    km: 362
+    ids: [ulm, goeppingen, schwaebisch_gmuend, schwaebisch_hall, bad_mergentheim, wertheim, hanau, frankfurt, bad_homburg, giessen, marburg, alsfeld]
+  alsfeld>ulm:
+    ueber: [giessen, schwaebisch_gmuend]
+    km: 362
+    ids: [alsfeld, marburg, giessen, bad_homburg, frankfurt, hanau, wertheim, bad_mergentheim, schwaebisch_hall, schwaebisch_gmuend, goeppingen, ulm]
+hinfahrt:
+  - kat_suedwest_e90_22_04_09
+  - kat_suedwest_e90_13_01_09
+  - kat_suedwest_e90_09_05_04
+  - kat_suedwest_e90_07_01_04
+  - kat_suedwest_e90_04_05_04
+  - kat_suedwest_e90_24_06_04

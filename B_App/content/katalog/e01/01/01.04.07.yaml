@@ -1,0 +1,61 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 01.04.07
+edition: "01"
+gruppe: "01"
+untergruppe: "01.04"
+frage: Nenne eine Stadt in Schwaben.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 01 Geografie Deutschlands - kontrolirana verzija.xlsx#01.04
+stand: 2026-11-19
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 7
+frage_quelle: Nenne eine Stadt in Schwaben.
+antworten:
+  - { code: 01.04.07_001, name: Stuttgart, aliase: [], pv_monat: 29100, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.07_002, name: Augsburg, aliase: [], pv_monat: 23820, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.07_003, name: Ulm, aliase: [], pv_monat: 19215, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.07_004, name: Tübingen, aliase: [], pv_monat: 17100, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.07_006, name: Kempten (Allgäu), aliase: [ Kempten ], pv_monat: 12930, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.07_016, name: Memmingen, aliase: [], pv_monat: 12195, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.07_015, name: Ravensburg, aliase: [], pv_monat: 10650, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.07_025, name: Rottweil, aliase: [], pv_monat: 10260, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.07_027, name: Nördlingen, aliase: [], pv_monat: 10140, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.04.07_005, name: Reutlingen, aliase: [], pv_monat: 9795, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.07_009, name: Ludwigsburg, aliase: [], pv_monat: 9675, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.07_020, name: Aalen, aliase: [], pv_monat: 9630, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.07_008, name: Oberstdorf, aliase: [], pv_monat: 9585, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.07_022, name: Heidenheim an der Brenz, aliase: [ Heidenheim ], pv_monat: 9165, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.04.07_013, name: Friedrichshafen, aliase: [], pv_monat: 8655, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.07_007, name: Esslingen am Neckar, aliase: [ Esslingen ], pv_monat: 8610, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.07_011, name: Lindau (Bodensee), aliase: [ Lindau ], pv_monat: 8580, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.07_026, name: Biberach an der Riß, aliase: [ Biberach ], pv_monat: 7755, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.07_021, name: Schwäbisch Gmünd, aliase: [], pv_monat: 7515, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.07_010, name: Füssen, aliase: [], pv_monat: 7215, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.07_024, name: Günzburg, aliase: [], pv_monat: 6510, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.07_014, name: Göppingen, aliase: [], pv_monat: 6120, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.07_012, name: Neu-Ulm, aliase: [], pv_monat: 5910, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.07_019, name: Kaufbeuren, aliase: [], pv_monat: 5910, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.07_030, name: Tuttlingen, aliase: [], pv_monat: 5880, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.07_023, name: Waiblingen, aliase: [], pv_monat: 5745, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.07_032, name: Donauwörth, aliase: [], pv_monat: 5325, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.07_028, name: Nürtingen, aliase: [], pv_monat: 5235, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.07_031, name: Balingen, aliase: [], pv_monat: 5070, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.07_029, name: Kirchheim unter Teck, aliase: [ Kirchheim ], pv_monat: 4230, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.07_018, name: Böblingen, aliase: [], pv_monat: 4200, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.07_033, name: Ehingen (Donau), aliase: [ Ehingen ], pv_monat: 3975, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.07_017, name: Sindelfingen, aliase: [], pv_monat: 3915, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.07_034, name: Dillingen an der Donau, aliase: [ Dillingen ], pv_monat: 3660, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.07_035, name: Königsbrunn, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Aktivno }

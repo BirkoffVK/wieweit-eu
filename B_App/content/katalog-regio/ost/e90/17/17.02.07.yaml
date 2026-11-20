@@ -1,0 +1,48 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 17.02.07
+edition: "90"
+test: true
+gruppe: "17"
+untergruppe: "17.02"
+frage: Nenne ein bekanntes Weinfest oder Schützenfest in Deutschland.
+grenzen: null
+bereich: kultur
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (17.02.07) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 7
+antworten:
+  - { code: 17.02.07_001, name: Dürkheimer Wurstmarkt, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 17.02.07_002, name: Deidesheimer Weinkerwe, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 17.02.07_003, name: Mainzer Weinmarkt, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 17.02.07_004, name: Rheingauer Weinwoche, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 17.02.07_005, name: Stuttgarter Weindorf, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 17.02.07_006, name: Heilbronner Weindorf, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 17.02.07_007, name: Bernkasteler Weinfest, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 17.02.07_008, name: Bopparder Weinfest, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 17.02.07_009, name: Mosel-Weinfest, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 17.02.07_010, name: Weinfest der Mittelmosel, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 17.02.07_011, name: Weinfest Freyburg, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 17.02.07_012, name: Schützenfest Hannover, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 17.02.07_013, name: Neusser Bürger-Schützenfest, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 17.02.07_014, name: Olper Schützenfest, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 17.02.07_015, name: Bürgerschützenfest Attendorn, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 17.02.07_016, name: Kreisschützenfest, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 17.02.07_017, name: Schützenfest Paderborn, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 17.02.07_018, name: Schützenfest Warendorf, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 17.02.07_019, name: Schützenfest Lingen, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 17.02.07_020, name: Schützenfest Soest, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 17.02.07_021, name: Weinfest Bad Dürkheim, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 17.02.07_022, name: Rüdesheimer Weinfest, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }

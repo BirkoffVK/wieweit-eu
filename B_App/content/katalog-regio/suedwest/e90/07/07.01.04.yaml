@@ -1,0 +1,48 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 07.01.04
+edition: "90"
+test: true
+gruppe: "07"
+untergruppe: "07.01"
+frage: Nenne einen Beruf im Tief-, Straßen- oder Kanalbau.
+grenzen: null
+bereich: alltag
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (07.01.04) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 5
+antworten:
+  - { code: 07.01.04_001, name: Straßenbauer, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 07.01.04_002, name: Tiefbaufacharbeiter, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 07.01.04_003, name: Kanalbauer, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 07.01.04_004, name: Rohrleitungsbauer, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 07.01.04_005, name: Brunnenbauer, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 07.01.04_006, name: Gleisbauer, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 07.01.04_007, name: Asphaltbauer, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 07.01.04_008, name: Baugeräteführer, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 07.01.04_009, name: Baggerführer, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 07.01.04_010, name: Vermessungstechniker, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 07.01.04_011, name: Spezialtiefbauer, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 07.01.04_012, name: Bauingenieur, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 07.01.04_013, name: Bauleiter, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 07.01.04_014, name: Betonbauer, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 07.01.04_015, name: Beton- und Stahlbetonbauer, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 07.01.04_016, name: Rammgeräteführer, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 07.01.04_017, name: Tunnelbauer, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 07.01.04_018, name: Straßenwärter, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 07.01.04_019, name: Baumaschinenführer, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 07.01.04_020, name: Kanalinspekteur, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 07.01.04_021, name: Wasserbauer, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 07.01.04_022, name: Kabeltiefbauer, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }

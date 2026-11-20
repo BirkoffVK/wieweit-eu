@@ -1,0 +1,45 @@
+# Wie weit? Regio Südwest – Tag 17, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Schwäbisch Hall – Fulda: 306 km über Marburg
+#   Schwäbisch Hall – Offenburg: 314 km über Darmstadt
+#   Fulda – Offenburg: 345 km über Bad Mergentheim
+format: 2
+tag: 17
+netz: de-regio-suedwest
+stationen:
+  - schwaebisch_hall
+  - fulda
+  - offenburg
+trassen:
+  schwaebisch_hall>fulda:
+    ueber: [marburg]
+    km: 306
+    ids: [schwaebisch_hall, bad_mergentheim, wertheim, hanau, frankfurt, bad_homburg, giessen, marburg, alsfeld, fulda]
+  fulda>schwaebisch_hall:
+    ueber: [marburg]
+    km: 306
+    ids: [fulda, alsfeld, marburg, giessen, bad_homburg, frankfurt, hanau, wertheim, bad_mergentheim, schwaebisch_hall]
+  schwaebisch_hall>offenburg:
+    ueber: [darmstadt]
+    km: 314
+    ids: [schwaebisch_hall, heilbronn, michelstadt, darmstadt, mannheim, heidelberg, bruchsal, karlsruhe, baden_baden, offenburg]
+  offenburg>schwaebisch_hall:
+    ueber: [darmstadt]
+    km: 314
+    ids: [offenburg, baden_baden, karlsruhe, bruchsal, heidelberg, mannheim, darmstadt, michelstadt, heilbronn, schwaebisch_hall]
+  fulda>offenburg:
+    ueber: [bad_mergentheim]
+    km: 345
+    ids: [fulda, hanau, wertheim, bad_mergentheim, heilbronn, pforzheim, baden_baden, offenburg]
+  offenburg>fulda:
+    ueber: [bad_mergentheim]
+    km: 345
+    ids: [offenburg, baden_baden, pforzheim, heilbronn, bad_mergentheim, wertheim, hanau, fulda]
+hinfahrt:
+  - kat_suedwest_e90_14_05_04
+  - kat_suedwest_e90_18_02_04
+  - kat_suedwest_e90_20_05_09
+  - kat_suedwest_e90_10_06_09
+  - kat_suedwest_e90_23_06_04
+  - kat_suedwest_e90_01_06_04

@@ -1,0 +1,45 @@
+# Wie weit? Regio Ost – Tag 24, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Gera – Brandenburg an der Havel: 307 km über Nordhausen
+#   Gera – Heringsdorf: 388 km
+#   Brandenburg an der Havel – Heringsdorf: 309 km über Schwedt/Oder
+format: 2
+tag: 24
+netz: de-regio-ost
+stationen:
+  - gera
+  - brandenburg
+  - heringsdorf
+trassen:
+  gera>brandenburg:
+    ueber: [nordhausen]
+    km: 307
+    ids: [gera, jena, weimar, erfurt, nordhausen, quedlinburg, halberstadt, magdeburg, brandenburg]
+  brandenburg>gera:
+    ueber: [nordhausen]
+    km: 307
+    ids: [brandenburg, magdeburg, halberstadt, quedlinburg, nordhausen, erfurt, weimar, jena, gera]
+  gera>heringsdorf:
+    ueber: []
+    km: 388
+    ids: [gera, leipzig, wittenberg, brandenburg, neuruppin, neustrelitz, neubrandenburg, heringsdorf]
+  heringsdorf>gera:
+    ueber: []
+    km: 388
+    ids: [heringsdorf, neubrandenburg, neustrelitz, neuruppin, brandenburg, wittenberg, leipzig, gera]
+  brandenburg>heringsdorf:
+    ueber: [schwedt_oder]
+    km: 309
+    ids: [brandenburg, potsdam, berlin, eberswalde, schwedt_oder, prenzlau, neubrandenburg, heringsdorf]
+  heringsdorf>brandenburg:
+    ueber: [schwedt_oder]
+    km: 309
+    ids: [heringsdorf, neubrandenburg, prenzlau, schwedt_oder, eberswalde, berlin, potsdam, brandenburg]
+hinfahrt:
+  - kat_ost_e90_11_06_02
+  - kat_ost_e90_03_01_07
+  - kat_ost_e90_18_04_07
+  - kat_ost_e90_01_03_08
+  - kat_ost_e90_08_01_02
+  - kat_ost_e90_21_04_07

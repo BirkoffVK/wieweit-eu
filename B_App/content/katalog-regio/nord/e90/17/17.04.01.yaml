@@ -1,0 +1,46 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 17.04.01
+edition: "90"
+test: true
+gruppe: "17"
+untergruppe: "17.04"
+frage: Nenne einen gesetzlichen Feiertag in Deutschland.
+grenzen: null
+bereich: kultur
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (17.04.01) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 10
+antworten:
+  - { code: 17.04.01_001, name: Neujahr, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 17.04.01_002, name: Karfreitag, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 17.04.01_003, name: Ostermontag, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 17.04.01_004, name: Tag der Arbeit, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 17.04.01_005, name: Christi Himmelfahrt, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 17.04.01_006, name: Pfingstmontag, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 17.04.01_007, name: Tag der Deutschen Einheit, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 17.04.01_008, name: Erster Weihnachtstag, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 17.04.01_009, name: Zweiter Weihnachtstag, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 17.04.01_010, name: Heilige Drei Könige, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 17.04.01_011, name: Internationaler Frauentag, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 17.04.01_012, name: Fronleichnam, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 17.04.01_013, name: Mariä Himmelfahrt, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 17.04.01_014, name: Weltkindertag, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 17.04.01_015, name: Reformationstag, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 17.04.01_016, name: Allerheiligen, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 17.04.01_017, name: Buß- und Bettag, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 17.04.01_018, name: Augsburger Friedensfest, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 17.04.01_019, name: Ostersonntag, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 17.04.01_020, name: Pfingstsonntag, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }

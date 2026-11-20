@@ -1,0 +1,45 @@
+# Wie weit? Regio Bayern – Tag 19, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Bad Reichenhall – Füssen: 304 km über Landshut, Augsburg
+#   Bad Reichenhall – Nördlingen: 309 km über Regensburg
+#   Füssen – Nördlingen: 302 km über Kempten (Allgäu), Freising
+format: 2
+tag: 19
+netz: de-regio-bayern
+stationen:
+  - bad_reichenhall
+  - fuessen
+  - noerdlingen
+trassen:
+  bad_reichenhall>fuessen:
+    ueber: [landshut, augsburg]
+    km: 304
+    ids: [bad_reichenhall, traunstein, altoetting, landshut, freising, augsburg, kaufbeuren, fuessen]
+  fuessen>bad_reichenhall:
+    ueber: [augsburg, landshut]
+    km: 304
+    ids: [fuessen, kaufbeuren, augsburg, freising, landshut, altoetting, traunstein, bad_reichenhall]
+  bad_reichenhall>noerdlingen:
+    ueber: [regensburg]
+    km: 309
+    ids: [bad_reichenhall, traunstein, altoetting, landshut, regensburg, ingolstadt, eichstaett, donauwoerth, noerdlingen]
+  noerdlingen>bad_reichenhall:
+    ueber: [regensburg]
+    km: 309
+    ids: [noerdlingen, donauwoerth, eichstaett, ingolstadt, regensburg, landshut, altoetting, traunstein, bad_reichenhall]
+  fuessen>noerdlingen:
+    ueber: [kempten, freising]
+    km: 302
+    ids: [fuessen, kempten, kaufbeuren, starnberg, muenchen, freising, augsburg, donauwoerth, noerdlingen]
+  noerdlingen>fuessen:
+    ueber: [freising, kempten]
+    km: 302
+    ids: [noerdlingen, donauwoerth, augsburg, freising, muenchen, starnberg, kaufbeuren, kempten, fuessen]
+hinfahrt:
+  - kat_bayern_e90_05_04_10
+  - kat_bayern_e90_12_04_05
+  - kat_bayern_e90_08_06_10
+  - kat_bayern_e90_19_06_10
+  - kat_bayern_e90_04_03_10
+  - kat_bayern_e90_23_06_05

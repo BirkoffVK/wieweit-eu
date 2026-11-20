@@ -13,6 +13,13 @@ Ovaj direktorij definira prijelaz prototipa **Wie Weit?** iz dnevne igre sa šes
 7. [06 — Meine Fahrtenbuch i pretplata](06_Sprint_Meine_Fahrtenbuch_Pretplata.md)
 8. [07 — SEO, privatnost, sigurnost i operativa](07_Sprint_SEO_Privatnost_Operativa.md)
 9. [08 — Migracija, QA i lansiranje](08_Sprint_Migracija_QA_Lansiranje.md)
+10. [09 — Editor-aplikacija](09_Editor_Aplikacija.md)
+11. [10 — Regio](10_Regio.md)
+12. [11 — Izdanja i objava](11_Izdanja_i_objava.md)
+13. [12 — Jedna aplikacija za sve lige](12_Jedna_aplikacija_lige.md)
+14. [13 — Pozivnice i privatne lige](13_Pozivnice_i_lige.md)
+15. [14 — UX pregled](14_UX_pregled.md)
+16. [15 — Sprint UX: račun, početni zaslon, Freundesliga](15_Sprint_UX_Konto_Freundesliga.md)
 
 ## Pravilo odluka
 
@@ -32,7 +39,16 @@ Claude prije svakog sprinta mora ponovno pročitati aktualni kod i provjeriti `g
 |---|---|---|
 | 01 Tagesdreieck | ✅ gotovo, testirano | 17. 11. 2026 |
 | 02 Identitet i službena vožnja | ✅ 02a baza ✅, 02b Edge Function ✅, 02c igra ↔ Supabase ✅, 02d račun e-poštom ✅ (Scaleway, testirano); 02e Fahrgast ✅ – **sprint gotov** (kontakt@wieweit.com: **Zoho Mail Free** ✅ 18. 11. – Google Workspace odbačen, prijava blokirana) | 18. 11. 2026 |
-| 03 Odgovori, moderacija, preračun | 🟡 odluke 18. 11. ✅; 03a baza (red za pregled) ✅ testirano; 03b preračun ✅; 03c admin stranica – lokalno radi (18. 11.), objava čeka; 03d igra ✅; 03e rijetkost, cron, e-pošta ✅ (ponoć provjeriti 19. 11.); 03f → Editor-aplikacija (kasnije); 03g LLM-pomoć ✅; objava admina ⏳ | 18. 11. 2026 |
-| 04–08 | ⏳ nije započeto | |
+| 03 Odgovori, moderacija, preračun | 🟡 odluke 18. 11. ✅; 03a baza (red za pregled) ✅ testirano; 03b preračun ✅; 03c admin stranica ✅ lokalno; 03d igra ✅; 03e rijetkost, cron, e-pošta ✅ (ponoć provjeriti 19. 11.); 03f → Editor-aplikacija (kasnije); 03g LLM-pomoć ✅; objava admina → posao prije objave (Sprint 08) | 18. 11. 2026 |
+| 04 Reisen, jučerašnji dan | 🟡 odluke 19. 11. (bez glasanja, pragovi 3/5/20, Worker za stranice dana, okvir „Deine Fahrt“); 04a–04h ✅ (04f lokalno testirano); objava Workera → posao prije objave | 19. 11. 2026 |
+| 05 Stanice | ✅ 05a–05e (19. 11.; čeka ručni test i odobrenje 30 tekstova); 05f slike i zanimljivosti kasnije; partnerske poveznice umjesto AdSensea | 19. 11. 2026 |
+| 06 Fahrtenbuch i pretplata | 🟡 06a ✅ (Fahrtenbuch, prava pristupa, glavna igra samo Hinfahrt) – čeka migraciju 06a i test · 06b ✅ ugrađeno (Paddle Abo 3,99/29,99, proba 14 dana, Regio prema pretplati, otkaz jednim klikom, Fahrtenbuch kalendar) – **testirano u Paddle sandboxu** (kupnja, webhook, portal, otkaz) | 20. 11. 2026 |
+| 09 Editor-aplikacija | ✅ 09a–09f (uvoz, posjećenost, editor, moderacija → YAML, Katalog i kontinuirano bodovanje u igri, zalihe i alati) – čeka Kresimirov test | 19. 11. 2026 |
+| 11 Izdanja i objava | ✅ izdanja (e01), freigabe/veroeffentlicht, objava pri supabase:tage, uvoz uvijek sve, testni sadržaj označen – čeka Kresimirov test | 20. 11. 2026 |
+| 10 Regio | 🟡 10a ✅ · 10b ✅ (5 Regio igara: kolodvori, mreže, karte, plan, igra s 6 pitanja bez Rückfahrta, server, build:alle, editor --regio) – čeka migracije 10a/10b, test i Regio pitanja | 20. 11. 2026 |
+| 12 Jedna aplikacija za lige | ✅ ugrađeno (izbornik liga, /de/regio/<ime>/ ulazi, Spiel.tsx rastavljen u components/spiel/, bez Rückfahrta, Fahrtenbuch sve lige; Claude: build + playwright lokalno) – čeka Kresimirov test sa serverom | 20. 11. 2026 |
+| 13 Pozivnice i lige | ✅ osnova ugrađena (👥 Ligen: gründen, pozivnica ?einladung=KOD, gost, tablica danas/jučer, organizator; baza lokalno provjerena) – čeka migraciju 13, deploy fahrt i test · dvoboj sljedeći | 20. 11. 2026 |
+| 14 UX pregled | ✅ nalazi i odluke zapisani (Freundesliga; Worker stranice kasnije) | 20. 11. 2026 |
+| 15 Sprint UX | ✅ ugrađeno (Konto/Anmelden na vrhu Fahrgasta + skokovi, „Anmelden“ u zaglavlju, odjava s porukom i čišćenjem, Abfahrt iznad karte, rastavljanje imena, Freundesliga, Mehr, Regio-Sperre s cijenom, gumbi 44 px; Claude: tsc, deno check, build + snimke u Chromeu) – čeka migraciju 13 (tekstovi), deploy fahrt i Kresimirov test | 20. 11. 2026 |
 
 Detalji provedbe su na kraju svakog sprint dokumenta (odjeljak „Stanje provedbe“). Tekuće stanje cijelog projekta: projektni dokument `claude/wieweit-stanje.md` i `B_App/CLAUDE.md`.

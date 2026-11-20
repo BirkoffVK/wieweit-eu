@@ -1,0 +1,58 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 03.04.10
+edition: "01"
+gruppe: "03"
+untergruppe: "03.04"
+frage: Nenne ein deutsches Insel- oder Sportflugfeld.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 03 Verkehr, Bahn & Autobahn.xlsx#03.04
+stand: 2026-11-19
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 2
+frage_quelle: Nenne ein deutsches Insel- oder Sportflugfeld.
+antworten:
+  - { code: 03.04.10_008, name: Flughafen Sylt, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.10_007, name: Flugplatz Helgoland-Düne, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 03.04.10_024, name: Flugplatz Schönhagen, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.10_017, name: Flugplatz Barth, aliase: [], artikel: Flughafen Barth, pv_monat: 555, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.10_023, name: Flugplatz Egelsbach, aliase: [], artikel: Flugplatz Frankfurt-Egelsbach, pv_monat: 540, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.10_029, name: Flugplatz Augsburg, aliase: [], pv_monat: 525, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.10_021, name: Flugplatz Bonn-Hangelar, aliase: [], artikel: Flugplatz Bonn/Hangelar, pv_monat: 510, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.10_014, name: Flugplatz Peenemünde, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.10_027, name: Flugplatz Oberschleißheim, aliase: [], artikel: Flugplatz Schleißheim, pv_monat: 420, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.10_022, name: Flugplatz Aachen-Merzbrück, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.10_032, name: Flugplatz Speyer, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.10_019, name: Flugplatz Husum-Schwesing, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.10_025, name: Flugplatz Strausberg, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.10_003, name: Flugplatz Borkum, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.10_015, name: Flugplatz Rügen, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.10_028, name: Flugplatz Jesenwang, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.10_001, name: Flugplatz Juist, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.10_002, name: Flugplatz Norderney, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.10_005, name: Flugplatz Langeoog, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.10_004, name: Flugplatz Wangerooge, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.10_006, name: Flugplatz Baltrum, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.10_012, name: Flugplatz Wyk auf Föhr, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.10_018, name: Flugplatz Anklam, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.10_020, name: Flugplatz Heide-Büsum, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.10_030, name: Flugplatz Tannheim, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.10_026, name: Flugplatz Saarmund, aliase: [], pv_monat: 75, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.10_010, name: Flugplatz Pellworm, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 03.04.10_011, name: Flugplatz St. Peter-Ording, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.10_009, name: Flugplatz Föhr, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 03.04.10_013, name: Flugplatz Büsum, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 03.04.10_016, name: Flugplatz Heringsdorf, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 03.04.10_031, name: Flugplatz Friedrichshafen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }

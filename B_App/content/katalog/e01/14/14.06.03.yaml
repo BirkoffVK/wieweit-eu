@@ -1,0 +1,74 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 14.06.03
+edition: "01"
+gruppe: "14"
+untergruppe: "14.06"
+frage: Nenne eine weltberühmte internationale Popsängerin.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 14 Musik & Konzerte.xlsx#14.06
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Nenne eine weltberühmte internationale Popsängerin.
+antworten:
+  - { code: 14.06.03_001, name: Madonna, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_002, name: Beyoncé, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_003, name: Taylor Swift, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_004, name: Rihanna, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_005, name: Lady Gaga, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_006, name: Adele, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_007, name: Whitney Houston, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_008, name: Céline Dion, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_009, name: Mariah Carey, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_010, name: Britney Spears, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_011, name: Katy Perry, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_012, name: Ariana Grande, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_013, name: Billie Eilish, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_014, name: Dua Lipa, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_015, name: Shakira, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_016, name: Jennifer Lopez, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_017, name: Christina Aguilera, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_018, name: Pink, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_019, name: Miley Cyrus, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_020, name: Selena Gomez, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_021, name: Olivia Rodrigo, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_022, name: Sia, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_023, name: Lana Del Rey, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_024, name: Cher, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 14.06.03_025, name: Tina Turner, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_026, name: Janet Jackson, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_027, name: Diana Ross, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_028, name: Dolly Parton, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 14.06.03_029, name: Aretha Franklin, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_030, name: Amy Winehouse, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_031, name: Alanis Morissette, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_032, name: Avril Lavigne, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_033, name: Kylie Minogue, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_034, name: Ellie Goulding, aliase: [], pv_monat: 43, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_035, name: Kelly Clarkson, aliase: [], pv_monat: 35, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_036, name: Alicia Keys, aliase: [], pv_monat: 29, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_037, name: Lorde, aliase: [], pv_monat: 24, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_038, name: Camila Cabello, aliase: [], pv_monat: 19, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_039, name: Rosalía, aliase: [], pv_monat: 16, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_040, name: Nicki Minaj, aliase: [], pv_monat: 13, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_041, name: Cardi B, aliase: [], pv_monat: 11, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_042, name: Doja Cat, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_043, name: Annie Lennox, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_044, name: Debbie Harry, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_045, name: Stevie Nicks, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_046, name: Grace Jones, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_047, name: Liza Minnelli, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 14.06.03_048, name: Barbra Streisand, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }

@@ -1,0 +1,82 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 06.06.01
+edition: "90"
+test: true
+gruppe: "06"
+untergruppe: "06.06"
+frage: Was kauft man klassischerweise im Baumarkt für eine Renovierung?
+grenzen: null
+bereich: alltag
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (06.06.01) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 10
+antworten:
+  - { code: 06.06.01_023, name: Silikon, aliase: [], artikel: Silikone, pv_monat: 3435, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.01_046, name: Schraube, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.01_024, name: Acryl, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.01_047, name: Dübel, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.01_002, name: Dispersionsfarbe, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.01_007, name: Acryllack, aliase: [], artikel: Acrylfarbe, pv_monat: 1140, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.01_026, name: Raufasertapete, aliase: [], artikel: Raufaser, pv_monat: 1125, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 06.06.01_032, name: Schleifpapier, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.01_018, name: Malerkrepp, aliase: [], artikel: Klebeband, pv_monat: 870, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.01_054, name: Abdeckband, aliase: [], artikel: Klebeband, pv_monat: 870, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.01_041, name: Parkett, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.01_009, name: Lasur, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.01_042, name: Vinylboden, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.01_005, name: Lack, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.01_050, name: Bauschaum, aliase: [], artikel: Montageschaum, pv_monat: 705, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.01_028, name: Tapetenkleister, aliase: [], artikel: Kleister, pv_monat: 690, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.01_040, name: Laminat, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.01_011, name: Tiefengrund, aliase: [], artikel: Tiefgrund, pv_monat: 540, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.01_036, name: Fugenmörtel, aliase: [], artikel: Mauermörtel, pv_monat: 510, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.01_037, name: Fliese, aliase: [], artikel: Keramikfliese, pv_monat: 510, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.01_048, name: Bohrmaschine, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.01_025, name: Tapete, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.01_010, name: Grundierung, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.01_012, name: Pinsel, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.01_027, name: Vliestapete, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.01_052, name: Reinigungsmittel, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.01_019, name: Spachtelmasse, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.01_021, name: Fugenspachtel, aliase: [], artikel: Spachtelmasse, pv_monat: 240, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.01_056, name: Eimer, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.01_049, name: Akkuschrauber, aliase: [], artikel: Bohrschrauber, pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.01_004, name: Latexfarbe, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.01_034, name: Fugenmasse, aliase: [], artikel: Dichtstoff, pv_monat: 150, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.01_051, name: Dichtstoff, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.01_055, name: Rührstab, aliase: [], artikel: Pürierstab, pv_monat: 150, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.01_030, name: Japanspachtel, aliase: [], pv_monat: 135, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.01_001, name: Wandfarbe, aliase: [], artikel: Anstrichmittel, pv_monat: 120, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.01_031, name: Glättkelle, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.01_043, name: Sockelleiste, aliase: [], artikel: Leiste (Bauteil), pv_monat: 120, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.01_044, name: Fußleiste, aliase: [], artikel: Leiste (Bauteil), pv_monat: 120, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.01_035, name: Fliesenkleber, aliase: [], artikel: Mörtel und Klebstoffe für Fliesen und Platten, pv_monat: 90, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.01_013, name: Farbroller, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.01_003, name: Deckenfarbe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.01_006, name: Holzlack, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.01_008, name: Buntlack, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.01_014, name: Farbwalze, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.01_015, name: Abstreifgitter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled, jackpot: true }
+  - { code: 06.06.01_016, name: Farbwanne, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.01_017, name: Abdeckfolie, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.01_020, name: Fertigspachtel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.01_022, name: Reparaturspachtel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.01_029, name: Spachtel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.06.01_033, name: Schleifschwamm, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.01_038, name: Bodenfliese, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.01_039, name: Wandfliese, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.01_045, name: Leiste, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.06.01_053, name: Farbentferner, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }

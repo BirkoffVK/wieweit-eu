@@ -1,0 +1,45 @@
+# Wie weit? Regio Bayern – Tag 1, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Gunzenhausen – Prien am Chiemsee: 300 km über Nürnberg, Traunstein
+#   Gunzenhausen – Aschaffenburg: 303 km über Eichstätt, Neumarkt in der Oberpfalz
+#   Prien am Chiemsee – Aschaffenburg: 375 km
+format: 2
+tag: 1
+netz: de-regio-bayern
+stationen:
+  - gunzenhausen
+  - prien
+  - aschaffenburg
+trassen:
+  gunzenhausen>prien:
+    ueber: [nuernberg, traunstein]
+    km: 300
+    ids: [gunzenhausen, nuernberg, neumarkt, regensburg, landshut, altoetting, traunstein, prien]
+  prien>gunzenhausen:
+    ueber: [traunstein, nuernberg]
+    km: 300
+    ids: [prien, traunstein, altoetting, landshut, regensburg, neumarkt, nuernberg, gunzenhausen]
+  gunzenhausen>aschaffenburg:
+    ueber: [eichstaett, neumarkt]
+    km: 303
+    ids: [gunzenhausen, eichstaett, neumarkt, nuernberg, ansbach, rothenburg, wuerzburg, aschaffenburg]
+  aschaffenburg>gunzenhausen:
+    ueber: [neumarkt, eichstaett]
+    km: 303
+    ids: [aschaffenburg, wuerzburg, rothenburg, ansbach, nuernberg, neumarkt, eichstaett, gunzenhausen]
+  prien>aschaffenburg:
+    ueber: []
+    km: 375
+    ids: [prien, rosenheim, muenchen, freising, ingolstadt, eichstaett, gunzenhausen, ansbach, rothenburg, wuerzburg, aschaffenburg]
+  aschaffenburg>prien:
+    ueber: []
+    km: 375
+    ids: [aschaffenburg, wuerzburg, rothenburg, ansbach, gunzenhausen, eichstaett, ingolstadt, freising, muenchen, rosenheim, prien]
+hinfahrt:
+  - kat_bayern_e90_09_03_05
+  - kat_bayern_e90_24_03_05
+  - kat_bayern_e90_12_05_05
+  - kat_bayern_e90_17_02_05
+  - kat_bayern_e90_04_04_10
+  - kat_bayern_e90_18_05_10

@@ -1,0 +1,56 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 03.01.09
+edition: "01"
+gruppe: "03"
+untergruppe: "03.01"
+frage: Nenne einen bekannten Straßentunnel in Deutschland, Österreich oder der Schweiz.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 03 Verkehr, Bahn & Autobahn.xlsx#03.01
+stand: 2026-11-19
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 4
+frage_quelle: Nenne einen bekannten Straßentunnel in Deutschland, Österreich oder der Schweiz.
+antworten:
+  - { code: 03.01.09_003, name: Gotthard-Straßentunnel, aliase: [], artikel: Gotthard-Strassentunnel, pv_monat: 5580, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.09_002, name: Rennsteigtunnel, aliase: [], pv_monat: 2685, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.09_030, name: San-Bernardino-Tunnel, aliase: [], artikel: San-Bernardino-Pass, pv_monat: 2670, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.09_012, name: Felbertauerntunnel, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.09_008, name: Pfändertunnel, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.09_024, name: Warnowtunnel, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.09_006, name: Katschbergtunnel, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.09_010, name: Gleinalmtunnel, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.09_025, name: Herrentunnel, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.09_029, name: Seelisbergtunnel, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.09_011, name: Bosrucktunnel, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.09_014, name: Sonnenbergtunnel, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.09_021, name: Tunnel Hirschhagen, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.09_009, name: Landecker Tunnel, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.09_028, name: Belchentunnel, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.09_015, name: Tunnel Königshainer Berge, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.09_013, name: Roppener Tunnel, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.09_016, name: Tunnel Berg Bock, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.09_018, name: Tunnel Hochwald, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.09_017, name: Tunnel Alte Burg, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.09_020, name: Tunnel Neuhof, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.09_023, name: Weserauentunnel, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.09_027, name: Islisbergtunnel, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.09_019, name: Tunnel Eichelberg, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.09_026, name: Aubergtunnel, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.09_001, name: Elbtunnel Hamburg, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled, jackpot: true }
+  - { code: 03.01.09_004, name: Arlbergtunnel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled, jackpot: true }
+  - { code: 03.01.09_005, name: Tauerntunnel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.01.09_007, name: Karawankentunnel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.01.09_022, name: Tunnel Füssen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }

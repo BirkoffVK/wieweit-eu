@@ -1,0 +1,57 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 04.04.03
+edition: "90"
+test: true
+gruppe: "04"
+untergruppe: "04.04"
+frage: Nenne einen bekannten Berg in einem deutschen Mittelgebirge (z. B. Brocken, Feldberg).
+grenzen: null
+bereich: natur
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (04.04.03) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 5
+antworten:
+  - { code: 04.04.03_001, name: Brocken, aliase: [], pv_monat: 11610, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.03_002, name: Feldberg (Schwarzwald), aliase: [], pv_monat: 4095, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.03_009, name: Wasserkuppe, aliase: [], pv_monat: 3915, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.03_004, name: Großer Arber, aliase: [], pv_monat: 3750, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.03_019, name: Schauinsland, aliase: [], pv_monat: 2940, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.03_027, name: Hohes Venn, aliase: [], pv_monat: 2895, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.03_010, name: Kahler Asten, aliase: [], pv_monat: 2505, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 04.04.03_017, name: Hornisgrinde, aliase: [], pv_monat: 1920, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.03_029, name: Bungsberg, aliase: [], pv_monat: 1755, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.03_012, name: Hoher Meißner, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.03_023, name: Donnersberg, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.03_013, name: Inselsberg, aliase: [], artikel: Großer Inselsberg, pv_monat: 1485, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.03_024, name: Erbeskopf, aliase: [], pv_monat: 1455, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.03_014, name: Großer Beerberg, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.03_007, name: Schneeberg (Fichtelgebirge), aliase: [], pv_monat: 1395, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.03_021, name: Katzenbuckel, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.03_006, name: Lusen, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.03_022, name: Melibokus, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.03_028, name: Köterberg, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.03_005, name: Großer Rachel, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.03_031, name: Dünsberg, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.03_026, name: Wurmberg, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.03_025, name: Großer Knollen, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.03_015, name: Großer Finsterberg, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Pregled }
+  - { code: 04.04.03_003, name: Fichtelberg, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 04.04.03_008, name: Ochsenkopf, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 04.04.03_011, name: Großer Feldberg (Taunus), aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 04.04.03_016, name: Keilberg, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 04.04.03_018, name: Belchen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 04.04.03_020, name: Kandel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 04.04.03_030, name: Drachenfels, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled, jackpot: true }

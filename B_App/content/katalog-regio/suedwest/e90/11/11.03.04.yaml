@@ -1,0 +1,68 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 11.03.04
+edition: "90"
+test: true
+gruppe: "11"
+untergruppe: "11.03"
+frage: Nenne eine bekannte Krankenkasse in Deutschland.
+grenzen: null
+bereich: wissenschaft
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (11.03.04) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 8
+antworten:
+  - { code: 11.03.04_001, name: Techniker Krankenkasse, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.04_002, name: TK, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.04_003, name: Barmer, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.04_004, name: DAK-Gesundheit, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.04_005, name: AOK, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.04_006, name: AOK Baden-Württemberg, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.04_007, name: AOK Bayern, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.04_008, name: AOK PLUS, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.04_009, name: AOK Nordost, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.04_010, name: AOK Rheinland/Hamburg, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.04_011, name: AOK Niedersachsen, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.04_012, name: AOK NordWest, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.04_013, name: AOK Hessen, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.04_014, name: AOK Rheinland-Pfalz/Saarland, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.04_015, name: AOK Sachsen-Anhalt, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.04_016, name: IKK classic, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.04_017, name: IKK gesund plus, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.04_018, name: IKK Südwest, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.04_019, name: IKK Brandenburg und Berlin, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.04_020, name: KKH, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.04_021, name: Kaufmännische Krankenkasse, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.04_022, name: HEK, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.04_023, name: Hanseatische Krankenkasse, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.04_024, name: hkk, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.04_025, name: BKK firmus, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.04_026, name: Audi BKK, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.04_027, name: SBK, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.04_028, name: Siemens-Betriebskrankenkasse, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.04_029, name: Pronova BKK, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.04_030, name: Mobil Krankenkasse, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.04_031, name: Salus BKK, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.04_032, name: BKK VBU, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.04_033, name: Bahn-BKK, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 11.03.04_034, name: BKK24, aliase: [], pv_monat: 43, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.04_035, name: BIG direkt gesund, aliase: [], pv_monat: 35, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.04_036, name: Knappschaft, aliase: [], pv_monat: 29, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 11.03.04_037, name: BKK Pfalz, aliase: [], pv_monat: 24, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.04_038, name: BKK Gildemeister Seidensticker, aliase: [], pv_monat: 19, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.04_039, name: Continentale BKK, aliase: [], pv_monat: 16, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.04_040, name: Bosch BKK, aliase: [], pv_monat: 13, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.04_041, name: mhplus Krankenkasse, aliase: [], pv_monat: 11, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.04_042, name: Viactiv Krankenkasse, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }

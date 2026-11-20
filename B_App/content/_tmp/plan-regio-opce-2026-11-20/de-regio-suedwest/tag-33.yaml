@@ -1,0 +1,47 @@
+# Wie weit? Regio Südwest – Tag 33, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Korbach – Offenburg: 372 km über Freudenstadt
+#   Korbach – Heidenheim an der Brenz: 360 km über Michelstadt, Bad Mergentheim
+#   Offenburg – Heidenheim an der Brenz: 306 km über Tübingen, Bad Mergentheim
+format: 2
+tag: 33
+netz: de-regio-suedwest
+test_opce: true
+stationen:
+  - korbach
+  - offenburg
+  - heidenheim
+trassen:
+  korbach>offenburg:
+    ueber: [freudenstadt]
+    km: 372
+    ids: [korbach, marburg, giessen, bad_homburg, frankfurt, darmstadt, mannheim, heidelberg, bruchsal, karlsruhe, baden_baden, freudenstadt, offenburg]
+  offenburg>korbach:
+    ueber: [freudenstadt]
+    km: 372
+    ids: [offenburg, freudenstadt, baden_baden, karlsruhe, bruchsal, heidelberg, mannheim, darmstadt, frankfurt, bad_homburg, giessen, marburg, korbach]
+  korbach>heidenheim:
+    ueber: [michelstadt, bad_mergentheim]
+    km: 360
+    ids: [korbach, marburg, giessen, bad_homburg, frankfurt, darmstadt, michelstadt, wertheim, bad_mergentheim, crailsheim, aalen, heidenheim]
+  heidenheim>korbach:
+    ueber: [bad_mergentheim, michelstadt]
+    km: 360
+    ids: [heidenheim, aalen, crailsheim, bad_mergentheim, wertheim, michelstadt, darmstadt, frankfurt, bad_homburg, giessen, marburg, korbach]
+  offenburg>heidenheim:
+    ueber: [tuebingen, bad_mergentheim]
+    km: 306
+    ids: [offenburg, freudenstadt, tuebingen, stuttgart, heilbronn, bad_mergentheim, crailsheim, aalen, heidenheim]
+  heidenheim>offenburg:
+    ueber: [bad_mergentheim, tuebingen]
+    km: 306
+    ids: [heidenheim, aalen, crailsheim, bad_mergentheim, heilbronn, stuttgart, tuebingen, freudenstadt, offenburg]
+hinfahrt:
+  - saeugetiere_heimisch
+  - teesorten
+  - offen_winter
+  - hollywood_stars
+  - edelsteine
+  - gartengeraete

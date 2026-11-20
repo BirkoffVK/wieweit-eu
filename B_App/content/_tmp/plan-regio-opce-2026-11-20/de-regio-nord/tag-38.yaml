@@ -1,0 +1,47 @@
+# Wie weit? Regio Nord – Tag 38, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Cloppenburg – Göttingen: 325 km über Oldenburg, Salzgitter
+#   Cloppenburg – Elmshorn: 306 km über Uelzen
+#   Göttingen – Elmshorn: 318 km über Hildesheim, Wolfsburg
+format: 2
+tag: 38
+netz: de-regio-nord
+test_opce: true
+stationen:
+  - cloppenburg
+  - goettingen
+  - elmshorn
+trassen:
+  cloppenburg>goettingen:
+    ueber: [oldenburg, salzgitter]
+    km: 325
+    ids: [cloppenburg, oldenburg, bremen, verden, nienburg_weser, hannover, peine, salzgitter, goslar, goettingen]
+  goettingen>cloppenburg:
+    ueber: [salzgitter, oldenburg]
+    km: 325
+    ids: [goettingen, goslar, salzgitter, peine, hannover, nienburg_weser, verden, bremen, oldenburg, cloppenburg]
+  cloppenburg>elmshorn:
+    ueber: [uelzen]
+    km: 306
+    ids: [cloppenburg, oldenburg, bremen, verden, soltau, uelzen, lueneburg, hamburg, elmshorn]
+  elmshorn>cloppenburg:
+    ueber: [uelzen]
+    km: 306
+    ids: [elmshorn, hamburg, lueneburg, uelzen, soltau, verden, bremen, oldenburg, cloppenburg]
+  goettingen>elmshorn:
+    ueber: [hildesheim, wolfsburg]
+    km: 318
+    ids: [goettingen, hildesheim, salzgitter, braunschweig, wolfsburg, gifhorn, uelzen, lueneburg, hamburg, elmshorn]
+  elmshorn>goettingen:
+    ueber: [wolfsburg, hildesheim]
+    km: 318
+    ids: [elmshorn, hamburg, lueneburg, uelzen, gifhorn, wolfsburg, braunschweig, salzgitter, hildesheim, goettingen]
+hinfahrt:
+  - gartengeraete
+  - laender_nachbarn_de
+  - schauspieler_de
+  - fussball_positionen
+  - whisky
+  - elemente_alle

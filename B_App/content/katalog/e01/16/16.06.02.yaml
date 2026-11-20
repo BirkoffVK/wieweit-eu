@@ -1,0 +1,60 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 16.06.02
+edition: "01"
+gruppe: "16"
+untergruppe: "16.06"
+frage: Nenne eine Methode zur Entsperrung oder Anmeldung am Gerät (z. B. Passwort, Fingerabdruck).
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 16 Digitales, Internet & Gaming.xlsx#16.06
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Nenne eine Methode zur Entsperrung oder Anmeldung am Gerät (z. B. Passwort, Fingerabdruck).
+antworten:
+  - { code: 16.06.02_001, name: Passwort, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.02_002, name: PIN, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.02_003, name: Fingerabdruck, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.02_004, name: Gesichtserkennung, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.02_005, name: Face ID, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.02_006, name: Touch ID, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.02_007, name: Iris-Scan, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.02_008, name: Muster, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.02_009, name: Entsperrmuster, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.02_010, name: Zwei-Faktor-Authentifizierung, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.02_011, name: Multi-Faktor-Authentifizierung, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.02_012, name: Einmalpasswort, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.02_013, name: OTP, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.02_014, name: TAN, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.02_015, name: Push-TAN, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.02_016, name: SMS-Code, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.02_017, name: E-Mail-Code, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.02_018, name: Sicherheitsschlüssel, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.02_019, name: Hardware-Token, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.02_020, name: Passkey, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.02_021, name: Smartcard, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.02_022, name: Chipkarte, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.02_023, name: Spracherkennung, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.02_024, name: Biometrische Authentifizierung, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.02_025, name: Windows Hello, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.02_026, name: Gerätecode, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.02_027, name: Sicherheitsfrage, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 16.06.02_028, name: Passphrase, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.02_029, name: QR-Code-Anmeldung, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.02_030, name: Authenticator-App, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.02_031, name: FIDO2, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.02_032, name: WebAuthn, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.02_033, name: YubiKey, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.02_034, name: Magic Link, aliase: [], pv_monat: 43, status: Pregled, pv_quelle: rang, jackpot: true }

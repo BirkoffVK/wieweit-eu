@@ -1,0 +1,47 @@
+# Wie weit? Regio Bayern – Tag 33, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Cham – Bad Reichenhall: 313 km über Bad Tölz
+#   Cham – Augsburg: 325 km über Traunstein
+#   Bad Reichenhall – Augsburg: 303 km über Kempten (Allgäu)
+format: 2
+tag: 33
+netz: de-regio-bayern
+test_opce: true
+stationen:
+  - cham
+  - bad_reichenhall
+  - augsburg
+trassen:
+  cham>bad_reichenhall:
+    ueber: [bad_toelz]
+    km: 313
+    ids: [cham, straubing, landshut, freising, muenchen, starnberg, bad_toelz, rosenheim, prien, traunstein, bad_reichenhall]
+  bad_reichenhall>cham:
+    ueber: [bad_toelz]
+    km: 313
+    ids: [bad_reichenhall, traunstein, prien, rosenheim, bad_toelz, starnberg, muenchen, freising, landshut, straubing, cham]
+  cham>augsburg:
+    ueber: [traunstein]
+    km: 325
+    ids: [cham, straubing, landshut, altoetting, traunstein, prien, rosenheim, muenchen, augsburg]
+  augsburg>cham:
+    ueber: [traunstein]
+    km: 325
+    ids: [augsburg, muenchen, rosenheim, prien, traunstein, altoetting, landshut, straubing, cham]
+  bad_reichenhall>augsburg:
+    ueber: [kempten]
+    km: 303
+    ids: [bad_reichenhall, traunstein, prien, rosenheim, bad_toelz, garmisch, fuessen, kempten, kaufbeuren, augsburg]
+  augsburg>bad_reichenhall:
+    ueber: [kempten]
+    km: 303
+    ids: [augsburg, kaufbeuren, kempten, fuessen, garmisch, bad_toelz, rosenheim, prien, traunstein, bad_reichenhall]
+hinfahrt:
+  - urlaubslaender
+  - insekten
+  - impfungen
+  - bundesliga_vereine
+  - offen_kueche
+  - biersorten

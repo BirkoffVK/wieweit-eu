@@ -1,0 +1,74 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 14.03.08
+edition: "01"
+gruppe: "14"
+untergruppe: "14.03"
+frage: Nenne einen deutschen Radiosender.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 14 Musik & Konzerte.xlsx#14.03
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne einen deutschen Radiosender.
+antworten:
+  - { code: 14.03.08_001, name: Deutschlandfunk, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_002, name: Deutschlandfunk Kultur, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_003, name: Deutschlandfunk Nova, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_004, name: Bayern 1, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_005, name: Bayern 2, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_006, name: Bayern 3, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_007, name: BR-Klassik, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_008, name: Antenne Bayern, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_009, name: SWR1, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_010, name: SWR2, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_011, name: SWR3, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_012, name: SWR4, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_013, name: 1LIVE, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_014, name: WDR 2, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_015, name: WDR 3, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_016, name: WDR 4, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_017, name: WDR 5, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_018, name: N-JOY, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_019, name: NDR 1, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_020, name: NDR 2, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_021, name: NDR Kultur, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_022, name: MDR Jump, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_023, name: MDR Sachsen, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_024, name: MDR Thüringen, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_025, name: MDR Sachsen-Anhalt, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_026, name: rbb 88.8, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_027, name: Radio Eins, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_028, name: Fritz, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_029, name: hr1, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_030, name: hr2-kultur, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_031, name: hr3, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_032, name: YOU FM, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_033, name: Hit Radio FFH, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_034, name: Radio Hamburg, aliase: [], pv_monat: 43, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_035, name: 104.6 RTL, aliase: [], pv_monat: 35, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_036, name: Klassik Radio, aliase: [], pv_monat: 29, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_037, name: Radio Bob!, aliase: [], pv_monat: 24, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 14.03.08_038, name: Rock Antenne, aliase: [], pv_monat: 19, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_039, name: Radio Regenbogen, aliase: [], pv_monat: 16, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_040, name: Radio Paloma, aliase: [], pv_monat: 13, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 14.03.08_041, name: Energy Berlin, aliase: [], pv_monat: 11, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_042, name: Sunshine Live, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_043, name: Radio 7, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_044, name: Antenne Niedersachsen, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_045, name: Antenne Brandenburg, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_046, name: Antenne Thüringen, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_047, name: Radio Brocken, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.08_048, name: Radio SAW, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }

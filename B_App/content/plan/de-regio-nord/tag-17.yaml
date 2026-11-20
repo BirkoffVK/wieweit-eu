@@ -1,0 +1,45 @@
+# Wie weit? Regio Nord – Tag 17, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Emden – Hildesheim: 364 km über Bremen, Stade
+#   Emden – Itzehoe: 366 km über Uelzen
+#   Hildesheim – Itzehoe: 324 km über Nienburg/Weser, Uelzen
+format: 2
+tag: 17
+netz: de-regio-nord
+stationen:
+  - emden
+  - hildesheim
+  - itzehoe
+trassen:
+  emden>hildesheim:
+    ueber: [bremen, stade]
+    km: 364
+    ids: [emden, leer, oldenburg, bremen, stade, soltau, celle, peine, hildesheim]
+  hildesheim>emden:
+    ueber: [stade, bremen]
+    km: 364
+    ids: [hildesheim, peine, celle, soltau, stade, bremen, oldenburg, leer, emden]
+  emden>itzehoe:
+    ueber: [uelzen]
+    km: 366
+    ids: [emden, leer, oldenburg, bremen, verden, soltau, uelzen, lueneburg, hamburg, elmshorn, itzehoe]
+  itzehoe>emden:
+    ueber: [uelzen]
+    km: 366
+    ids: [itzehoe, elmshorn, hamburg, lueneburg, uelzen, soltau, verden, bremen, oldenburg, leer, emden]
+  hildesheim>itzehoe:
+    ueber: [nienburg_weser, uelzen]
+    km: 324
+    ids: [hildesheim, hannover, nienburg_weser, verden, soltau, uelzen, lueneburg, hamburg, elmshorn, itzehoe]
+  itzehoe>hildesheim:
+    ueber: [uelzen, nienburg_weser]
+    km: 324
+    ids: [itzehoe, elmshorn, hamburg, lueneburg, uelzen, soltau, verden, nienburg_weser, hannover, hildesheim]
+hinfahrt:
+  - kat_nord_e90_19_04_01
+  - kat_nord_e90_16_04_01
+  - kat_nord_e90_21_02_06
+  - kat_nord_e90_01_04_02
+  - kat_nord_e90_09_04_01
+  - kat_nord_e90_13_06_06

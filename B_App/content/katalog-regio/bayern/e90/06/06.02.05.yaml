@@ -1,0 +1,73 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 06.02.05
+edition: "90"
+test: true
+gruppe: "06"
+untergruppe: "06.02"
+frage: Nenne eine bekannte Marke für Elektrowerkzeuge.
+grenzen: null
+bereich: alltag
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (06.02.05) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 7
+antworten:
+  - { code: 06.02.05_012, name: AEG, aliase: [], pv_monat: 9240, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.05_005, name: Milwaukee, aliase: [], pv_monat: 5895, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.05_024, name: Stihl, aliase: [], pv_monat: 4620, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.05_002, name: Makita, aliase: [], pv_monat: 3930, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.05_008, name: Einhell, aliase: [], artikel: Einhell Germany, pv_monat: 3270, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.05_003, name: Metabo, aliase: [], pv_monat: 2670, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.05_023, name: Panasonic, aliase: [], artikel: Panasonic Corporation, pv_monat: 2460, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.05_007, name: Festool, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.05_004, name: DeWalt, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.05_034, name: Eibenstock, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.05_017, name: Dremel, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 06.02.05_027, name: Mafell, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.05_010, name: Ryobi, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.05_019, name: Skil, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.05_041, name: Graphite, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Pregled }
+  - { code: 06.02.05_001, name: Bosch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.02.05_006, name: Hilti, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.02.05_009, name: Parkside, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled, jackpot: true }
+  - { code: 06.02.05_011, name: Black+Decker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.02.05_013, name: Kress, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.02.05_014, name: Flex, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.02.05_015, name: Fein, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.02.05_016, name: Proxxon, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.02.05_018, name: Worx, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.02.05_020, name: Stanley, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.02.05_021, name: Hitachi, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.02.05_022, name: HiKOKI, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.02.05_025, name: Husqvarna, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.02.05_026, name: Makita MT, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.02.05_028, name: Rothenberger, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.02.05_029, name: Ridgid, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.02.05_030, name: Güde, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.02.05_031, name: Scheppach, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.02.05_032, name: Holzmann, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.02.05_033, name: Holzstar, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.02.05_035, name: Wagner, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.02.05_036, name: Würth, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.02.05_037, name: Bauker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.02.05_038, name: Evolution Power Tools, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.02.05_039, name: Triton Tools, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.02.05_040, name: Ferm, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.02.05_042, name: Yato, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.02.05_043, name: Lux-Tools, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.02.05_044, name: Mac Allister, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.02.05_045, name: Dexter, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.02.05_046, name: Ingco, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.02.05_047, name: Total Tools, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }

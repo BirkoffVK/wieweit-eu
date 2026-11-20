@@ -2,6 +2,7 @@
 # Igra (web/) čita ove vrijednosti; ne pisati ih ručno u kod.
 
 fragen_pro_tag: 8
+rueckfahrt: false          # odluka Kresimira 20. 11. 2026: glavna igra samo Hinfahrt (8 pitanja), kao Regio lige (6)
 zeit_pro_frage_s: 30        # štoperica po pitanju
 lesezeit_s: 5               # vrijeme za čitanje pitanja i granica prije starta štoperice
 versuche: unbegrenzt        # pokušava se dok se ne pogodi valjan odgovor ili istekne vrijeme
@@ -32,8 +33,15 @@ modi:
 ziel_km: 1000
 max_km_pro_partie: 1000     # = ziel_km rute; više od ovoga je nemoguće → "Radar" (kazna, ne cilj)
 
-# Vozilo prema rijetkosti odgovora (seltenheit 0 = svi to kažu, 1 = nitko).
-# Prototip koristi seltenheit_start; kasnije udio igrača koji su dali isti odgovor.
+# Bodovanje km (odluka Kresimira 19. 11. 2026, Sprint 09e): KONTINUIRANO, za sva pitanja.
+#   km odgovora = duljina trase × (km_anteil_min + (km_anteil_max − km_anteil_min) × seltenheit)
+#   = trasa × (1,5 % + 11 % × r): najčešći odgovor 1,5 %, najrjeđi 12,5 % → 8 × 12,5 % = 100 % (cilj).
+# Vozila ispod su samo PRIKAZ (u kojem rasponu rijetkosti je odgovor); Rakete i radar ostaju kako jesu.
+km_anteil_min: 0.015
+km_anteil_max: 0.125
+
+# Vozilo (prikaz) prema rijetkosti odgovora (seltenheit 0 = svi to kažu, 1 = nitko).
+# seltenheit_start do minimalnog broja vožnji; zatim udio igrača koji su dali isti odgovor.
 fahrzeuge:
   - { id: zu_fuss,    name: "zu Fuß",     emoji: "🚶", ab_seltenheit: 0.00, km: 15,  farbe: "#8A949A" }
   - { id: fahrrad,    name: "Fahrrad",    emoji: "🚲", ab_seltenheit: 0.15, km: 30,  farbe: "#3FAD6A" }

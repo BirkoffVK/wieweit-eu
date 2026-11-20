@@ -1,0 +1,58 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 08.03.06
+edition: "90"
+test: true
+gruppe: "08"
+untergruppe: "08.03"
+frage: Nenne ein Hilfsmittel zum Pflanzen, Düngen oder Umtopfen.
+grenzen: null
+bereich: essen
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-11-24
+    spiel: de-regio-nord
+    tag: 5
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (08.03.06) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 8
+antworten:
+  - { code: 08.03.06_001, name: Pflanzkelle, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.06_002, name: Schaufel, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.06_003, name: Blumentopf, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.06_004, name: Pflanzkübel, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.06_005, name: Gießkanne, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.06_006, name: Gartenhandschuhe, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.06_007, name: Blumenerde, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.06_008, name: Pflanzerde, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.06_009, name: Kompost, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.06_010, name: Düngerstreuer, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.06_011, name: Düngerschaufel, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.06_012, name: Gartenschere, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.06_013, name: Pikierstab, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 08.03.06_014, name: Pflanzholz, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.06_015, name: Pflanzschaufel, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.06_016, name: Anzuchttopf, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.06_017, name: Anzuchtschale, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.06_018, name: Pflanzetikett, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 08.03.06_019, name: Rankhilfe, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.06_020, name: Untersetzer, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.06_021, name: Handgrubber, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.06_022, name: Pflanzspaten, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.06_023, name: Sprühflasche, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.06_024, name: Pflanzstäbe, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.06_025, name: Gartensieb, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.06_026, name: Erdschaufel, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.06_027, name: Blumenspritze, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.06_028, name: Gießbrause, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }

@@ -1,0 +1,47 @@
+# Wie weit? Regio Südwest – Tag 29, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Rüdesheim am Rhein – Freiburg im Breisgau: 319 km über Frankfurt am Main
+#   Rüdesheim am Rhein – Göppingen: 307 km über Mannheim, Crailsheim
+#   Freiburg im Breisgau – Göppingen: 308 km über Pforzheim, Crailsheim
+format: 2
+tag: 29
+netz: de-regio-suedwest
+test_opce: true
+stationen:
+  - ruedesheim
+  - freiburg
+  - goeppingen
+trassen:
+  ruedesheim>freiburg:
+    ueber: [frankfurt]
+    km: 319
+    ids: [ruedesheim, wiesbaden, frankfurt, darmstadt, mannheim, heidelberg, bruchsal, karlsruhe, baden_baden, offenburg, freiburg]
+  freiburg>ruedesheim:
+    ueber: [frankfurt]
+    km: 319
+    ids: [freiburg, offenburg, baden_baden, karlsruhe, bruchsal, heidelberg, mannheim, darmstadt, frankfurt, wiesbaden, ruedesheim]
+  ruedesheim>goeppingen:
+    ueber: [mannheim, crailsheim]
+    km: 307
+    ids: [ruedesheim, wiesbaden, darmstadt, mannheim, heidelberg, heilbronn, schwaebisch_hall, crailsheim, aalen, schwaebisch_gmuend, goeppingen]
+  goeppingen>ruedesheim:
+    ueber: [crailsheim, mannheim]
+    km: 307
+    ids: [goeppingen, schwaebisch_gmuend, aalen, crailsheim, schwaebisch_hall, heilbronn, heidelberg, mannheim, darmstadt, wiesbaden, ruedesheim]
+  freiburg>goeppingen:
+    ueber: [pforzheim, crailsheim]
+    km: 308
+    ids: [freiburg, offenburg, baden_baden, pforzheim, heilbronn, schwaebisch_hall, crailsheim, aalen, schwaebisch_gmuend, goeppingen]
+  goeppingen>freiburg:
+    ueber: [crailsheim, pforzheim]
+    km: 308
+    ids: [goeppingen, schwaebisch_gmuend, aalen, crailsheim, schwaebisch_hall, heilbronn, pforzheim, baden_baden, offenburg, freiburg]
+hinfahrt:
+  - nudelsorten
+  - ausgestorbene_tiere
+  - kraeuter
+  - offen_keller
+  - skispringer
+  - staedte_bayern

@@ -1,0 +1,45 @@
+# Wie weit? Regio West – Tag 28, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Gummersbach – Kaiserslautern: 301 km über Saarlouis
+#   Gummersbach – Minden: 304 km über Köln, Duisburg
+#   Kaiserslautern – Minden: 374 km über Lippstadt, Detmold
+format: 2
+tag: 28
+netz: de-regio-west
+stationen:
+  - gummersbach
+  - kaiserslautern
+  - minden
+trassen:
+  gummersbach>kaiserslautern:
+    ueber: [saarlouis]
+    km: 301
+    ids: [gummersbach, bonn, mayen, cochem, trier, saarlouis, saarbruecken, homburg, kaiserslautern]
+  kaiserslautern>gummersbach:
+    ueber: [saarlouis]
+    km: 301
+    ids: [kaiserslautern, homburg, saarbruecken, saarlouis, trier, cochem, mayen, bonn, gummersbach]
+  gummersbach>minden:
+    ueber: [koeln, duisburg]
+    km: 304
+    ids: [gummersbach, koeln, duesseldorf, duisburg, essen, bochum, recklinghausen, muenster, guetersloh, bielefeld, minden]
+  minden>gummersbach:
+    ueber: [duisburg, koeln]
+    km: 304
+    ids: [minden, bielefeld, guetersloh, muenster, recklinghausen, bochum, essen, duisburg, duesseldorf, koeln, gummersbach]
+  kaiserslautern>minden:
+    ueber: [lippstadt, detmold]
+    km: 374
+    ids: [kaiserslautern, bad_kreuznach, bingen, koblenz, siegen, winterberg, brilon, lippstadt, paderborn, detmold, minden]
+  minden>kaiserslautern:
+    ueber: [detmold, lippstadt]
+    km: 374
+    ids: [minden, detmold, paderborn, lippstadt, brilon, winterberg, siegen, koblenz, bingen, bad_kreuznach, kaiserslautern]
+hinfahrt:
+  - kat_west_e90_09_01_03
+  - kat_west_e90_21_04_08
+  - kat_west_e90_11_01_03
+  - kat_west_e90_18_01_03
+  - kat_west_e90_01_04_03
+  - kat_west_e90_03_03_03

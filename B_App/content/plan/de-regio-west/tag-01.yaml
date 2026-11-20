@@ -1,0 +1,45 @@
+# Wie weit? Regio West – Tag 1, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Brilon – Krefeld: 300 km über Koblenz, Euskirchen
+#   Brilon – Idar-Oberstein: 314 km über Bochum
+#   Krefeld – Idar-Oberstein: 309 km über Hagen, Koblenz
+format: 2
+tag: 1
+netz: de-regio-west
+stationen:
+  - brilon
+  - krefeld
+  - idar_oberstein
+trassen:
+  brilon>krefeld:
+    ueber: [koblenz, euskirchen]
+    km: 300
+    ids: [brilon, winterberg, siegen, koblenz, mayen, euskirchen, koeln, duesseldorf, krefeld]
+  krefeld>brilon:
+    ueber: [euskirchen, koblenz]
+    km: 300
+    ids: [krefeld, duesseldorf, koeln, euskirchen, mayen, koblenz, siegen, winterberg, brilon]
+  brilon>idar_oberstein:
+    ueber: [bochum]
+    km: 314
+    ids: [brilon, soest, hamm, dortmund, bochum, wuppertal, koeln, bonn, mayen, cochem, idar_oberstein]
+  idar_oberstein>brilon:
+    ueber: [bochum]
+    km: 314
+    ids: [idar_oberstein, cochem, mayen, bonn, koeln, wuppertal, bochum, dortmund, hamm, soest, brilon]
+  krefeld>idar_oberstein:
+    ueber: [hagen, koblenz]
+    km: 309
+    ids: [krefeld, duesseldorf, wuppertal, hagen, luedenscheid, gummersbach, siegen, koblenz, mayen, cochem, idar_oberstein]
+  idar_oberstein>krefeld:
+    ueber: [koblenz, hagen]
+    km: 309
+    ids: [idar_oberstein, cochem, mayen, koblenz, siegen, gummersbach, luedenscheid, hagen, wuppertal, duesseldorf, krefeld]
+hinfahrt:
+  - kat_west_e90_12_06_08
+  - kat_west_e90_09_03_03
+  - kat_west_e90_22_03_03
+  - kat_west_e90_21_06_08
+  - kat_west_e90_18_03_08
+  - kat_west_e90_17_01_08

@@ -1,0 +1,45 @@
+# Wie weit? Regio West – Tag 3, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Euskirchen – Pirmasens: 302 km über Bonn, Worms
+#   Euskirchen – Rheine: 304 km über Gummersbach, Krefeld
+#   Pirmasens – Rheine: 390 km über Gummersbach
+format: 2
+tag: 3
+netz: de-regio-west
+stationen:
+  - euskirchen
+  - pirmasens
+  - rheine
+trassen:
+  euskirchen>pirmasens:
+    ueber: [bonn, worms]
+    km: 302
+    ids: [euskirchen, bonn, mayen, koblenz, bingen, bad_kreuznach, worms, ludwigshafen, neustadt, kaiserslautern, pirmasens]
+  pirmasens>euskirchen:
+    ueber: [worms, bonn]
+    km: 302
+    ids: [pirmasens, kaiserslautern, neustadt, ludwigshafen, worms, bad_kreuznach, bingen, koblenz, mayen, bonn, euskirchen]
+  euskirchen>rheine:
+    ueber: [gummersbach, krefeld]
+    km: 304
+    ids: [euskirchen, bonn, gummersbach, wuppertal, duesseldorf, krefeld, duisburg, essen, bochum, recklinghausen, muenster, rheine]
+  rheine>euskirchen:
+    ueber: [krefeld, gummersbach]
+    km: 304
+    ids: [rheine, muenster, recklinghausen, bochum, essen, duisburg, krefeld, duesseldorf, wuppertal, gummersbach, bonn, euskirchen]
+  pirmasens>rheine:
+    ueber: [gummersbach]
+    km: 390
+    ids: [pirmasens, homburg, idar_oberstein, cochem, mayen, bonn, gummersbach, luedenscheid, hagen, dortmund, hamm, muenster, rheine]
+  rheine>pirmasens:
+    ueber: [gummersbach]
+    km: 390
+    ids: [rheine, muenster, hamm, dortmund, hagen, luedenscheid, gummersbach, bonn, mayen, cochem, idar_oberstein, homburg, pirmasens]
+hinfahrt:
+  - kat_west_e90_16_03_08
+  - kat_west_e90_04_01_08
+  - kat_west_e90_23_06_08
+  - kat_west_e90_06_05_08
+  - kat_west_e90_14_02_03
+  - kat_west_e90_09_02_08

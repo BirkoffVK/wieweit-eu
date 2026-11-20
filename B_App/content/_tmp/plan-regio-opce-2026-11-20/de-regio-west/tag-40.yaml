@@ -1,0 +1,47 @@
+# Wie weit? Regio West – Tag 40, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Bonn – Saarlouis: 302 km über Siegen
+#   Bonn – Detmold: 300 km über Düren, Brilon
+#   Saarlouis – Detmold: 390 km über Kaiserslautern
+format: 2
+tag: 40
+netz: de-regio-west
+test_opce: true
+stationen:
+  - bonn
+  - saarlouis
+  - detmold
+trassen:
+  bonn>saarlouis:
+    ueber: [siegen]
+    km: 302
+    ids: [bonn, gummersbach, siegen, koblenz, mayen, cochem, trier, saarlouis]
+  saarlouis>bonn:
+    ueber: [siegen]
+    km: 302
+    ids: [saarlouis, trier, cochem, mayen, koblenz, siegen, gummersbach, bonn]
+  bonn>detmold:
+    ueber: [dueren, brilon]
+    km: 300
+    ids: [bonn, euskirchen, dueren, koeln, gummersbach, luedenscheid, winterberg, brilon, paderborn, detmold]
+  detmold>bonn:
+    ueber: [brilon, dueren]
+    km: 300
+    ids: [detmold, paderborn, brilon, winterberg, luedenscheid, gummersbach, koeln, dueren, euskirchen, bonn]
+  saarlouis>detmold:
+    ueber: [kaiserslautern]
+    km: 390
+    ids: [saarlouis, saarbruecken, homburg, kaiserslautern, bad_kreuznach, bingen, koblenz, siegen, winterberg, brilon, paderborn, detmold]
+  detmold>saarlouis:
+    ueber: [kaiserslautern]
+    km: 390
+    ids: [detmold, paderborn, brilon, winterberg, siegen, koblenz, bingen, bad_kreuznach, kaiserslautern, homburg, saarbruecken, saarlouis]
+hinfahrt:
+  - offen_nervt
+  - monate_31_tage
+  - hauptstaedte_suedamerika
+  - big_five
+  - nachtisch
+  - knochen

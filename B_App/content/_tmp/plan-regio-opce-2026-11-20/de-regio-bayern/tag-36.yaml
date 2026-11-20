@@ -1,0 +1,47 @@
+# Wie weit? Regio Bayern – Tag 36, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Oberstdorf – Erlangen: 392 km über Bad Tölz, Landshut
+#   Oberstdorf – Freising: 304 km über Nördlingen
+#   Erlangen – Freising: 300 km über Bamberg, Kulmbach
+format: 2
+tag: 36
+netz: de-regio-bayern
+test_opce: true
+stationen:
+  - oberstdorf
+  - erlangen
+  - freising
+trassen:
+  oberstdorf>erlangen:
+    ueber: [bad_toelz, landshut]
+    km: 392
+    ids: [oberstdorf, fuessen, garmisch, bad_toelz, starnberg, muenchen, freising, landshut, regensburg, neumarkt, nuernberg, erlangen]
+  erlangen>oberstdorf:
+    ueber: [landshut, bad_toelz]
+    km: 392
+    ids: [erlangen, nuernberg, neumarkt, regensburg, landshut, freising, muenchen, starnberg, bad_toelz, garmisch, fuessen, oberstdorf]
+  oberstdorf>freising:
+    ueber: [noerdlingen]
+    km: 304
+    ids: [oberstdorf, kempten, memmingen, neu_ulm, noerdlingen, donauwoerth, augsburg, freising]
+  freising>oberstdorf:
+    ueber: [noerdlingen]
+    km: 304
+    ids: [freising, augsburg, donauwoerth, noerdlingen, neu_ulm, memmingen, kempten, oberstdorf]
+  erlangen>freising:
+    ueber: [bamberg, kulmbach]
+    km: 300
+    ids: [erlangen, bamberg, kulmbach, bayreuth, amberg, regensburg, landshut, freising]
+  freising>erlangen:
+    ueber: [kulmbach, bamberg]
+    km: 300
+    ids: [freising, landshut, regensburg, amberg, bayreuth, kulmbach, bamberg, erlangen]
+hinfahrt:
+  - komiker
+  - exotische_fruechte
+  - programmiersprachen
+  - sportarten_alle
+  - gebirge
+  - offen_hochzeit

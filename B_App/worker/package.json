@@ -1,0 +1,17 @@
+{
+  "name": "wieweit-worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "daten": "node scripts/vorbereiten.mjs",
+    "dev": "node scripts/vorbereiten.mjs && wrangler dev",
+    "deploy": "node scripts/deploy.mjs",
+    "pruefen": "tsc --noEmit -p ."
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261118.1",
+    "typescript": "^5.6.0",
+    "wrangler": "^4.165.0"
+  }
+}

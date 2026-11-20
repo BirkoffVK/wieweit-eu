@@ -1,0 +1,54 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# status: entwurf | pruefen | bereit | verlaengern | inaktiv – u plan dana idu samo „bereit“.
+# pv_monat = medijan mjesečne posjećenosti de.wikipedia (pv_zeitraum); artikel = članak ako se razlikuje od imena.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 05.04.02
+edition: "01"
+gruppe: "05"
+untergruppe: "05.04"
+frage: Nenne ein bekanntes Wahrzeichen oder Bauwerk in Deutschland.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 05 Urlaub & Reisen.xlsx#05.04
+stand: 2026-11-19
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 9
+antworten:
+  - { code: 05.04.02_004, name: Kölner Dom, aliase: [], pv_monat: 21900, pv_quelle: wiki, status: Pregled }
+  - { code: 05.04.02_005, name: Schloss Neuschwanstein, aliase: [], pv_monat: 20400, pv_quelle: wiki, status: Pregled }
+  - { code: 05.04.02_001, name: Brandenburger Tor, aliase: [], pv_monat: 17445, pv_quelle: wiki, status: Pregled }
+  - { code: 05.04.02_013, name: Völkerschlachtdenkmal, aliase: [], pv_monat: 15975, pv_quelle: wiki, status: Pregled }
+  - { code: 05.04.02_003, name: Berliner Fernsehturm, aliase: [], pv_monat: 13290, pv_quelle: wiki, status: Pregled }
+  - { code: 05.04.02_002, name: Reichstagsgebäude, aliase: [], pv_monat: 12975, pv_quelle: wiki, status: Pregled }
+  - { code: 05.04.02_023, name: Ulmer Münster, aliase: [], pv_monat: 12465, pv_quelle: wiki, status: Pregled }
+  - { code: 05.04.02_022, name: Burg Hohenzollern, aliase: [], pv_monat: 10440, pv_quelle: wiki, status: Pregled }
+  - { code: 05.04.02_012, name: Wartburg, aliase: [], pv_monat: 9495, pv_quelle: wiki, status: Pregled }
+  - { code: 05.04.02_006, name: Frauenkirche Dresden, aliase: [], artikel: Frauenkirche (Dresden), pv_monat: 9405, pv_quelle: wiki, status: Pregled }
+  - { code: 05.04.02_015, name: Bremer Stadtmusikanten, aliase: [], artikel: Die Bremer Stadtmusikanten, pv_monat: 8310, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 05.04.02_026, name: Speyerer Dom, aliase: [], pv_monat: 8220, pv_quelle: wiki, status: Pregled }
+  - { code: 05.04.02_014, name: Schloss Sanssouci, aliase: [], pv_monat: 7380, pv_quelle: wiki, status: Pregled }
+  - { code: 05.04.02_007, name: Frauenkirche München, aliase: [], artikel: Frauenkirche (München), pv_monat: 7290, pv_quelle: wiki, status: Pregled }
+  - { code: 05.04.02_017, name: Dresdner Zwinger, aliase: [], artikel: Zwinger (Dresden), pv_monat: 7230, pv_quelle: wiki, status: Pregled }
+  - { code: 05.04.02_031, name: Aachener Dom, aliase: [], pv_monat: 6945, pv_quelle: wiki, status: Pregled }
+  - { code: 05.04.02_018, name: Berliner Dom, aliase: [], pv_monat: 6615, pv_quelle: wiki, status: Pregled }
+  - { code: 05.04.02_029, name: Kaiser-Wilhelm-Gedächtniskirche, aliase: [], pv_monat: 6525, pv_quelle: wiki, status: Pregled }
+  - { code: 05.04.02_027, name: Schloss Nymphenburg, aliase: [], pv_monat: 6030, pv_quelle: wiki, status: Pregled }
+  - { code: 05.04.02_011, name: Heidelberger Schloss, aliase: [], pv_monat: 6000, pv_quelle: wiki, status: Pregled }
+  - { code: 05.04.02_020, name: Miniatur Wunderland, aliase: [], pv_monat: 5985, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 05.04.02_010, name: Porta Nigra, aliase: [], pv_monat: 5910, pv_quelle: wiki, status: Pregled }
+  - { code: 05.04.02_025, name: Schweriner Schloss, aliase: [], pv_monat: 5280, pv_quelle: wiki, status: Pregled }
+  - { code: 05.04.02_016, name: Semperoper, aliase: [], pv_monat: 4710, pv_quelle: wiki, status: Pregled }
+  - { code: 05.04.02_009, name: Holstentor, aliase: [], pv_monat: 3840, pv_quelle: wiki, status: Pregled }
+  - { code: 05.04.02_024, name: Nürnberger Burg, aliase: [], pv_monat: 3360, pv_quelle: wiki, status: Pregled }
+  - { code: 05.04.02_021, name: Frankfurter Römer, aliase: [], artikel: Römer (Frankfurt am Main), pv_monat: 2895, pv_quelle: wiki, status: Pregled }
+  - { code: 05.04.02_030, name: Oberbaumbrücke, aliase: [], pv_monat: 2445, pv_quelle: wiki, status: Pregled }
+  - { code: 05.04.02_019, name: East Side Gallery, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Pregled }
+  - { code: 05.04.02_008, name: Hamburger Elbphilharmonie, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.04.02_028, name: Deutsches Eck, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }

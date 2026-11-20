@@ -1,0 +1,45 @@
+# Wie weit? Regio West – Tag 17, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Trier – Hagen: 306 km über Siegen, Essen
+#   Trier – Minden: 385 km über Gummersbach, Hamm
+#   Hagen – Minden: 305 km über Krefeld, Paderborn
+format: 2
+tag: 17
+netz: de-regio-west
+stationen:
+  - trier
+  - hagen
+  - minden
+trassen:
+  trier>hagen:
+    ueber: [siegen, essen]
+    km: 306
+    ids: [trier, cochem, mayen, koblenz, siegen, gummersbach, wuppertal, essen, bochum, hagen]
+  hagen>trier:
+    ueber: [essen, siegen]
+    km: 306
+    ids: [hagen, bochum, essen, wuppertal, gummersbach, siegen, koblenz, mayen, cochem, trier]
+  trier>minden:
+    ueber: [gummersbach, hamm]
+    km: 385
+    ids: [trier, cochem, mayen, bonn, gummersbach, luedenscheid, hagen, dortmund, hamm, soest, lippstadt, guetersloh, bielefeld, minden]
+  minden>trier:
+    ueber: [hamm, gummersbach]
+    km: 385
+    ids: [minden, bielefeld, guetersloh, lippstadt, soest, hamm, dortmund, hagen, luedenscheid, gummersbach, bonn, mayen, cochem, trier]
+  hagen>minden:
+    ueber: [krefeld, paderborn]
+    km: 305
+    ids: [hagen, wuppertal, duesseldorf, krefeld, duisburg, essen, bochum, dortmund, hamm, soest, lippstadt, paderborn, detmold, minden]
+  minden>hagen:
+    ueber: [paderborn, krefeld]
+    km: 305
+    ids: [minden, detmold, paderborn, lippstadt, soest, hamm, dortmund, bochum, essen, duisburg, krefeld, duesseldorf, wuppertal, hagen]
+hinfahrt:
+  - kat_west_e90_22_02_08
+  - kat_west_e90_01_04_08
+  - kat_west_e90_20_01_03
+  - kat_west_e90_16_01_03
+  - kat_west_e90_19_06_08
+  - kat_west_e90_10_04_08

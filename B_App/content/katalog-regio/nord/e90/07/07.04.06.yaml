@@ -1,0 +1,45 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 07.04.06
+edition: "90"
+test: true
+gruppe: "07"
+untergruppe: "07.04"
+frage: Nenne einen Beruf im Bereich Bildung und Erziehung (Schule, Kita, Uni).
+grenzen: null
+bereich: alltag
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (07.04.06) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 9
+antworten:
+  - { code: 07.04.06_001, name: Lehrer, aliase: [ Lehrerin ], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 07.04.06_002, name: Erzieher, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 07.04.06_003, name: Professor, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 07.04.06_004, name: Dozent, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 07.04.06_005, name: Pädagoge, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 07.04.06_006, name: Sozialpädagoge, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 07.04.06_007, name: Grundschullehrer, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 07.04.06_008, name: Gymnasiallehrer, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 07.04.06_009, name: Berufsschullehrer, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 07.04.06_010, name: Sonderpädagoge, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 07.04.06_011, name: Kindheitspädagoge, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 07.04.06_012, name: Heilpädagoge, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 07.04.06_013, name: Schulsozialarbeiter, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 07.04.06_014, name: Wissenschaftlicher Mitarbeiter, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 07.04.06_015, name: Lehrbeauftragter, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 07.04.06_016, name: Tutor, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 07.04.06_017, name: Ausbilder, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 07.04.06_018, name: Schulleiter, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 07.04.06_019, name: Lehrkraft für besondere Aufgaben, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang, jackpot: true }

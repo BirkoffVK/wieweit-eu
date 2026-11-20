@@ -1,0 +1,45 @@
+# Wie weit? Regio Nord – Tag 18, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Stade – Nordhorn: 311 km über Nienburg/Weser
+#   Stade – Hameln: 313 km über Cuxhaven, Oldenburg
+#   Nordhorn – Hameln: 317 km über Leer (Ostfriesland)
+format: 2
+tag: 18
+netz: de-regio-nord
+stationen:
+  - stade
+  - nordhorn
+  - hameln
+trassen:
+  stade>nordhorn:
+    ueber: [nienburg_weser]
+    km: 311
+    ids: [stade, bremen, verden, nienburg_weser, diepholz, cloppenburg, lingen, nordhorn]
+  nordhorn>stade:
+    ueber: [nienburg_weser]
+    km: 311
+    ids: [nordhorn, lingen, cloppenburg, diepholz, nienburg_weser, verden, bremen, stade]
+  stade>hameln:
+    ueber: [cuxhaven, oldenburg]
+    km: 313
+    ids: [stade, cuxhaven, bremerhaven, oldenburg, bremen, verden, nienburg_weser, hameln]
+  hameln>stade:
+    ueber: [oldenburg, cuxhaven]
+    km: 313
+    ids: [hameln, nienburg_weser, verden, bremen, oldenburg, bremerhaven, cuxhaven, stade]
+  nordhorn>hameln:
+    ueber: [leer]
+    km: 317
+    ids: [nordhorn, lingen, papenburg, leer, oldenburg, bremen, verden, nienburg_weser, hameln]
+  hameln>nordhorn:
+    ueber: [leer]
+    km: 317
+    ids: [hameln, nienburg_weser, verden, bremen, oldenburg, leer, papenburg, lingen, nordhorn]
+hinfahrt:
+  - kat_nord_e90_10_01_06
+  - kat_nord_e90_14_05_06
+  - kat_nord_e90_01_06_07
+  - kat_nord_e90_15_05_06
+  - kat_nord_e90_08_06_06
+  - kat_nord_e90_04_01_01

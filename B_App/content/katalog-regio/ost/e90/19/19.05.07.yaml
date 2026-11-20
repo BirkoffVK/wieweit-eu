@@ -1,0 +1,65 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 19.05.07
+edition: "90"
+test: true
+gruppe: "19"
+untergruppe: "19.05"
+frage: Nenne einen berühmten NBA-Basketballspieler (früher oder heute).
+grenzen: null
+bereich: sport
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (19.05.07) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 8
+antworten:
+  - { code: 19.05.07_001, name: Michael Jordan, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.07_002, name: LeBron James, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.07_003, name: Kobe Bryant, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.07_004, name: Stephen Curry, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.07_005, name: Shaquille O’Neal, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.07_006, name: Magic Johnson, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.07_007, name: Larry Bird, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.07_008, name: Kareem Abdul-Jabbar, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.07_009, name: Wilt Chamberlain, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.07_010, name: Bill Russell, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.07_011, name: Tim Duncan, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.07_012, name: Kevin Durant, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.07_013, name: James Harden, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.07_014, name: Russell Westbrook, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.07_015, name: Giannis Antetokounmpo, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.07_016, name: Nikola Jokić, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.07_017, name: Luka Dončić, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.07_018, name: Dirk Nowitzki, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.07_019, name: Dwyane Wade, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.07_020, name: Chris Paul, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.07_021, name: Carmelo Anthony, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.07_022, name: Allen Iverson, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.07_023, name: Charles Barkley, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.07_024, name: Scottie Pippen, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.07_025, name: Dennis Rodman, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 19.05.07_026, name: Kawhi Leonard, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.07_027, name: Anthony Davis, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.07_028, name: Kyrie Irving, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.07_029, name: Jason Kidd, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.07_030, name: Steve Nash, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.07_031, name: Vince Carter, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.07_032, name: Tracy McGrady, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.07_033, name: Joel Embiid, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.07_034, name: Jayson Tatum, aliase: [], pv_monat: 43, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.07_035, name: Jaylen Brown, aliase: [], pv_monat: 35, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.07_036, name: Damian Lillard, aliase: [], pv_monat: 29, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.07_037, name: Klay Thompson, aliase: [], pv_monat: 24, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.07_038, name: Draymond Green, aliase: [], pv_monat: 19, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.07_039, name: Victor Wembanyama, aliase: [], pv_monat: 16, status: Pregled, pv_quelle: rang, jackpot: true }

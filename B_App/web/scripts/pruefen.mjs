@@ -19,6 +19,7 @@ import path from "node:path";
 import * as yaml from "js-yaml";
 import { fileURLToPath } from "node:url";
 import { abstand, erkennen, indexBauen, leicht, normalisieren, skelett, stamm } from "../lib/erkennen.ts";
+import { katalogLaden } from "./katalog.mjs";
 
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const CONTENT = path.resolve(HIER, "../../content");
@@ -38,7 +39,7 @@ const fehler = [], warnungen = [], infos = [];
 let anzahl = 0;
 
 function pruefen(datei, k, art) {
-  const name = `${art === "kategorie" ? k.id : k.code} (${path.relative(CONTENT, datei)})`;
+  const name = `${art === "route" ? k.code : k.id} (${path.relative(CONTENT, datei)})`;
   const ant = k.antworten || [];
   const frage = { antworten: ant.map((a) => ({ n: String(a.name ?? ""), a: (a.aliase || []).map(String), s: a.seltenheit_start ?? 0.92 })) };
   const index = indexBauen(frage);
@@ -82,7 +83,7 @@ function pruefen(datei, k, art) {
   const min = k.komplett || k.kurzliste ? 0 : art === "route" ? 20 : k.typ === "offen" ? 100 : 30;
   if (ant.length < min) warnungen.push(`${name}: zu kurz – ${ant.length} odgovora (cilj ${min}+)`);
   // jackpot
-  if (art === "kategorie") {
+  if (art === "kategorie" || art === "katalog") {
     const j = ant.filter((a) => a.jackpot).length;
     const ok = k.kurzliste ? j >= 1 && j <= 2 : j === 2;
     if (!ok) warnungen.push(`${name}: jackpot ${j} (treba ${k.kurzliste ? "1–2" : "2"})`);
@@ -100,6 +101,10 @@ for (const f of yamlDateien(path.join(CONTENT, "kategorien"))) {
   if (!k || !(k.routen || []).length) continue; // isključene kategorije (routen: [])
   pruefen(f, k, "kategorie");
 }
+// Katalog (Sprint 09e): provjeravaju se pitanja sa status: bereit (ostala se dovršavaju u editoru)
+const KATALOG = katalogLaden(CONTENT);
+for (const { datei, k } of KATALOG.bereit) pruefen(datei, k, "katalog");
+for (const id of KATALOG.ohneBereich) warnungen.push(`${id}: nema područja (gruppen.yaml ili bereich) – ne ulazi u plan`);
 for (const f of yamlDateien(path.join(CONTENT, "routenfragen"))) {
   if (f.endsWith(".neu.yaml")) continue;
   const k = yaml.load(fs.readFileSync(f, "utf8"));
@@ -110,5 +115,6 @@ const block = (titel, liste) => liste.length && console.log(`\n${titel} (${liste
 block("FEHLER", fehler);
 block("WARNUNG", warnungen);
 if (ALLE) block("INFO", infos);
-console.log(`\npruefen: ${anzahl} pitanja · ${fehler.length} grešaka · ${warnungen.length} upozorenja${ALLE ? ` · ${infos.length} bliskih parova` : ""}`);
+console.log(`\npruefen: Katalog ${KATALOG.bereit.length} spremnih od ${KATALOG.alle.length}`);
+console.log(`pruefen: ${anzahl} pitanja · ${fehler.length} grešaka · ${warnungen.length} upozorenja${ALLE ? ` · ${infos.length} bliskih parova` : ""}`);
 process.exit(fehler.length ? 1 : 0);

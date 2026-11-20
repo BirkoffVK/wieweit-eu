@@ -1,0 +1,53 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 03.01.06
+edition: "01"
+gruppe: "03"
+untergruppe: "03.01"
+frage: Nenne eine Stadt entlang der Autobahn A5 oder A6.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 03 Verkehr, Bahn & Autobahn.xlsx#03.01
+stand: 2026-11-19
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 5
+frage_quelle: Nenne eine Stadt entlang der Autobahn A5 oder A6.
+antworten:
+  - { code: 03.01.06_001, name: Frankfurt am Main, aliase: [], pv_monat: 40380, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.06_019, name: Nürnberg, aliase: [], pv_monat: 34800, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.06_006, name: Freiburg im Breisgau, aliase: [], pv_monat: 33900, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.06_016, name: Mannheim, aliase: [], pv_monat: 26820, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.06_003, name: Heidelberg, aliase: [], pv_monat: 23865, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.06_004, name: Karlsruhe, aliase: [], pv_monat: 22065, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.06_012, name: Fulda, aliase: [], pv_monat: 19950, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.06_008, name: Basel, aliase: [], pv_monat: 15060, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 03.01.06_002, name: Darmstadt, aliase: [], pv_monat: 15015, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.06_014, name: Heilbronn, aliase: [], pv_monat: 13680, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.06_018, name: Saarbrücken, aliase: [], pv_monat: 13500, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.06_017, name: Kaiserslautern, aliase: [], pv_monat: 12120, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.06_023, name: Neustadt an der Weinstraße, aliase: [], pv_monat: 10920, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.06_010, name: Gießen, aliase: [], pv_monat: 10200, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.06_005, name: Offenburg, aliase: [], pv_monat: 10050, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.06_007, name: Lörrach, aliase: [], pv_monat: 9450, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.06_020, name: Ansbach, aliase: [], pv_monat: 8970, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.06_022, name: Amberg, aliase: [], pv_monat: 8880, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.06_009, name: Bad Homburg vor der Höhe, aliase: [], pv_monat: 8490, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.06_015, name: Sinsheim, aliase: [], pv_monat: 7440, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 03.01.06_027, name: Weinheim, aliase: [], pv_monat: 7290, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.06_013, name: Bad Hersfeld, aliase: [], pv_monat: 7275, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.06_021, name: Schwabach, aliase: [], pv_monat: 5010, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.06_011, name: Alsfeld, aliase: [], pv_monat: 4095, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.06_024, name: Homburg, aliase: [], pv_monat: 4065, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.06_026, name: Walldorf, aliase: [], pv_monat: 3750, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.06_025, name: Viernheim, aliase: [], pv_monat: 3240, pv_quelle: wiki, status: Pregled }

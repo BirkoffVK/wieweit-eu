@@ -1,0 +1,47 @@
+# Wie weit? Regio Bayern – Tag 40, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Bayreuth – Kaufbeuren: 311 km über Ansbach, Eichstätt
+#   Bayreuth – Bad Füssing: 345 km über Ingolstadt
+#   Kaufbeuren – Bad Füssing: 337 km über Eichstätt
+format: 2
+tag: 40
+netz: de-regio-bayern
+test_opce: true
+stationen:
+  - bayreuth
+  - kaufbeuren
+  - bad_fuessing
+trassen:
+  bayreuth>kaufbeuren:
+    ueber: [ansbach, eichstaett]
+    km: 311
+    ids: [bayreuth, erlangen, nuernberg, ansbach, gunzenhausen, eichstaett, donauwoerth, augsburg, kaufbeuren]
+  kaufbeuren>bayreuth:
+    ueber: [eichstaett, ansbach]
+    km: 311
+    ids: [kaufbeuren, augsburg, donauwoerth, eichstaett, gunzenhausen, ansbach, nuernberg, erlangen, bayreuth]
+  bayreuth>bad_fuessing:
+    ueber: [ingolstadt]
+    km: 345
+    ids: [bayreuth, amberg, neumarkt, eichstaett, ingolstadt, freising, landshut, altoetting, bad_fuessing]
+  bad_fuessing>bayreuth:
+    ueber: [ingolstadt]
+    km: 345
+    ids: [bad_fuessing, altoetting, landshut, freising, ingolstadt, eichstaett, neumarkt, amberg, bayreuth]
+  kaufbeuren>bad_fuessing:
+    ueber: [eichstaett]
+    km: 337
+    ids: [kaufbeuren, augsburg, donauwoerth, eichstaett, ingolstadt, freising, landshut, altoetting, bad_fuessing]
+  bad_fuessing>kaufbeuren:
+    ueber: [eichstaett]
+    km: 337
+    ids: [bad_fuessing, altoetting, landshut, freising, ingolstadt, eichstaett, donauwoerth, augsburg, kaufbeuren]
+hinfahrt:
+  - leichtathletik
+  - apfelsorten
+  - koerperteile_doppelt
+  - vierbeiner
+  - monate_31_tage
+  - offen_rot

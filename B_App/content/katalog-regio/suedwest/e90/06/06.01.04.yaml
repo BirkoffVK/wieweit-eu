@@ -1,0 +1,76 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 06.01.04
+edition: "90"
+test: true
+gruppe: "06"
+untergruppe: "06.01"
+frage: Nenne eine Art von Schraubendreher oder Schlüssel.
+grenzen: null
+bereich: alltag
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (06.01.04) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 6
+antworten:
+  - { code: 06.01.04_006, name: Inbusschlüssel, aliase: [], artikel: Innensechskant, pv_monat: 3855, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.04_007, name: Innensechskantschlüssel, aliase: [], artikel: Innensechskant, pv_monat: 3855, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.04_009, name: Sechskantschlüssel, aliase: [], artikel: Innensechskant, pv_monat: 3855, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.04_030, name: Drehmomentschlüssel, aliase: [], pv_monat: 1995, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.04_010, name: Maulschlüssel, aliase: [], artikel: Schraubenschlüssel, pv_monat: 1905, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.04_011, name: Ringschlüssel, aliase: [], artikel: Schraubenschlüssel, pv_monat: 1905, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.04_012, name: Gabelschlüssel, aliase: [], artikel: Schraubenschlüssel, pv_monat: 1905, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.04_013, name: Doppelmaulschlüssel, aliase: [], artikel: Schraubenschlüssel, pv_monat: 1905, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.04_015, name: Ringmaulschlüssel, aliase: [], artikel: Schraubenschlüssel, pv_monat: 1905, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.04_017, name: Steckschlüssel, aliase: [], artikel: Schraubenschlüssel, pv_monat: 1905, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.04_018, name: Stecknuss, aliase: [], artikel: Schraubenschlüssel, pv_monat: 1905, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.04_024, name: Rohrsteckschlüssel, aliase: [], artikel: Schraubenschlüssel, pv_monat: 1905, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.04_001, name: Schlitzschraubendreher, aliase: [], artikel: Schraubenzieher, pv_monat: 1290, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.04_002, name: Kreuzschlitzschraubendreher, aliase: [], artikel: Schraubenzieher, pv_monat: 1290, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.04_021, name: Rollgabelschlüssel, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.04_023, name: Franzose, aliase: [], artikel: Franzosen, pv_monat: 540, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 06.01.04_025, name: Rohrzange, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.04_022, name: Engländer, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 06.01.04_048, name: Vierkantschlüssel, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.04_016, name: Kombinationsschlüssel, aliase: [], artikel: Schlüssel (Datenbank), pv_monat: 330, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.04_038, name: Kreuzschlüssel, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.04_031, name: Hakenschlüssel, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.04_035, name: Bandschlüssel, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.04_003, name: Phillips-Schraubendreher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.04_004, name: Pozidriv-Schraubendreher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.04_005, name: Torxschraubendreher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.04_008, name: Außensechskantschlüssel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.04_014, name: Doppelringschlüssel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.04_019, name: Ratschenschlüssel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.04_020, name: Knarrenschlüssel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.04_026, name: Stiftschlüssel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.04_027, name: Kugelkopf-Inbusschlüssel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.04_028, name: Vielzahnschlüssel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.04_029, name: XZN-Schlüssel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.04_032, name: Stirnlochschlüssel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.04_033, name: Kettenschlüssel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.04_034, name: Ölfilterschlüssel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.04_036, name: Zündkerzenschlüssel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.04_037, name: Radmutternschlüssel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.04_039, name: T-Schlüssel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.04_040, name: T-Griff-Schraubendreher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.04_041, name: Bithalter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.04_042, name: Bit-Schraubendreher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.04_043, name: Ratschenschraubendreher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.04_044, name: VDE-Schraubendreher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.04_045, name: Präzisionsschraubendreher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.04_046, name: Elektrikerschraubendreher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.04_047, name: Schlagschraubendreher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.04_049, name: Tri-Wing-Schraubendreher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.04_050, name: Pentalobe-Schraubendreher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }

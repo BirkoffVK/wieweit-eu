@@ -1,0 +1,47 @@
+# Wie weit? Regio Ost – Tag 39, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Lübbenau/Spreewald – Wernigerode: 359 km
+#   Lübbenau/Spreewald – Greifswald: 386 km über Oranienburg
+#   Wernigerode – Greifswald: 400 km über Potsdam
+format: 2
+tag: 39
+netz: de-regio-ost
+test_opce: true
+stationen:
+  - luebbenau_spreewald
+  - wernigerode
+  - greifswald
+trassen:
+  luebbenau_spreewald>wernigerode:
+    ueber: []
+    km: 359
+    ids: [luebbenau_spreewald, cottbus, hoyerswerda, dresden, meissen, riesa, leipzig, halle, quedlinburg, halberstadt, wernigerode]
+  wernigerode>luebbenau_spreewald:
+    ueber: []
+    km: 359
+    ids: [wernigerode, halberstadt, quedlinburg, halle, leipzig, riesa, meissen, dresden, hoyerswerda, cottbus, luebbenau_spreewald]
+  luebbenau_spreewald>greifswald:
+    ueber: [oranienburg]
+    km: 386
+    ids: [luebbenau_spreewald, cottbus, eisenhuettenstadt, frankfurt_oder, eberswalde, oranienburg, neuruppin, neustrelitz, neubrandenburg, greifswald]
+  greifswald>luebbenau_spreewald:
+    ueber: [oranienburg]
+    km: 386
+    ids: [greifswald, neubrandenburg, neustrelitz, neuruppin, oranienburg, eberswalde, frankfurt_oder, eisenhuettenstadt, cottbus, luebbenau_spreewald]
+  wernigerode>greifswald:
+    ueber: [potsdam]
+    km: 400
+    ids: [wernigerode, halberstadt, magdeburg, brandenburg, potsdam, berlin, oranienburg, neuruppin, neustrelitz, neubrandenburg, greifswald]
+  greifswald>wernigerode:
+    ueber: [potsdam]
+    km: 400
+    ids: [greifswald, neubrandenburg, neustrelitz, neuruppin, oranienburg, berlin, potsdam, brandenburg, magdeburg, halberstadt, wernigerode]
+hinfahrt:
+  - zootiere
+  - huelsenfruechte
+  - james_bond_filme
+  - muskeln
+  - himmelsrichtungen
+  - gartengeraete

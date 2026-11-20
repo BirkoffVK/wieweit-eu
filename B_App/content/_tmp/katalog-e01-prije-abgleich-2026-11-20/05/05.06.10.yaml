@@ -1,0 +1,61 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# status: entwurf | pruefen | bereit | verlaengern | inaktiv – u plan dana idu samo „bereit“.
+# pv_monat = medijan mjesečne posjećenosti de.wikipedia (pv_zeitraum); artikel = članak ako se razlikuje od imena.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 05.06.10
+edition: "01"
+gruppe: "05"
+untergruppe: "05.06"
+frage: Was kann bei einer Urlaubsreise schiefgehen (Reisemängel)?
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 05 Urlaub & Reisen.xlsx#05.06
+stand: 2026-11-19
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 9
+antworten:
+  - { code: 05.06.10_027, name: Bettwanzen, aliase: [], artikel: Bettwanze, pv_monat: 22305, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 05.06.10_011, name: Krankheit, aliase: [], pv_monat: 1860, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.10_016, name: Dauerregen, aliase: [], artikel: Regen, pv_monat: 1710, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.10_014, name: Reisekrankheit, aliase: [], pv_monat: 1275, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.10_017, name: Sturm, aliase: [], pv_monat: 945, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.10_036, name: Streik, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.10_013, name: Lebensmittelvergiftung, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.10_012, name: Unfall, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.10_029, name: Baustelle, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.10_026, name: Ungeziefer, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.10_009, name: Diebstahl, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.10_018, name: Lärm, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.10_010, name: Taschendiebstahl, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.10_004, name: Überbuchung, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.10_024, name: Wasserschaden, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.10_019, name: Baulärm, aliase: [], artikel: Baustellenlärm, pv_monat: 30, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.10_001, name: Flugverspätung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.06.10_002, name: Flugausfall, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.06.10_003, name: Flugannullierung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.06.10_005, name: Gepäckverlust, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.06.10_006, name: Gepäckverspätung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.06.10_007, name: beschädigtes Gepäck, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.06.10_008, name: verlorener Reisepass, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.06.10_015, name: schlechtes Wetter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.06.10_020, name: schmutziges Zimmer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.06.10_021, name: defekte Klimaanlage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.06.10_022, name: kaputte Dusche, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.06.10_023, name: fehlendes Warmwasser, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.06.10_025, name: Schimmel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled, jackpot: true }
+  - { code: 05.06.10_028, name: schlechtes Essen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.06.10_030, name: falsches Zimmer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.06.10_031, name: Überbuchung des Hotels, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.06.10_032, name: ausgefallener Transfer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.06.10_033, name: verspäteter Transfer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.06.10_034, name: Mietwagenpanne, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.06.10_035, name: Autopanne, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.06.10_037, name: verpasster Anschlussflug, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.06.10_038, name: fehlende Buchung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }

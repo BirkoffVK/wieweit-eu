@@ -1,0 +1,45 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 03.02.04
+edition: "01"
+gruppe: "03"
+untergruppe: "03.02"
+frage: Nenne eine Stadt auf der ICE-Strecke Hamburg – München.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 03 Verkehr, Bahn & Autobahn.xlsx#03.02
+stand: 2026-11-19
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 5
+frage_quelle: Nenne eine Stadt auf der ICE-Strecke Hamburg – München.
+antworten:
+  - { code: 03.02.04_001, name: Hamburg, aliase: [], pv_monat: 52215, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.04_013, name: München, aliase: [], pv_monat: 51645, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.04_011, name: Nürnberg, aliase: [], pv_monat: 34800, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.04_006, name: Hannover, aliase: [], pv_monat: 28935, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.04_019, name: Augsburg, aliase: [], pv_monat: 23820, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.04_016, name: Kassel, aliase: [], pv_monat: 23295, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.04_007, name: Göttingen, aliase: [], pv_monat: 23175, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.04_009, name: Fulda, aliase: [], pv_monat: 19950, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.04_017, name: Erfurt, aliase: [], pv_monat: 19905, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 03.02.04_010, name: Würzburg, aliase: [], pv_monat: 19755, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.04_015, name: Braunschweig, aliase: [], pv_monat: 16995, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.04_003, name: Lüneburg, aliase: [], pv_monat: 16185, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.04_018, name: Eisenach, aliase: [], pv_monat: 14220, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.04_014, name: Hildesheim, aliase: [], pv_monat: 14115, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.04_012, name: Ingolstadt, aliase: [], pv_monat: 13515, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.04_005, name: Celle, aliase: [], pv_monat: 10290, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.04_004, name: Uelzen, aliase: [], pv_monat: 7035, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 03.02.04_002, name: Hamburg-Harburg, aliase: [], pv_monat: 3165, pv_quelle: wiki, status: Pregled }
+  - { code: 03.02.04_008, name: Kassel-Wilhelmshöhe, aliase: [], artikel: Bad Wilhelmshöhe, pv_monat: 870, pv_quelle: wiki, status: Pregled }

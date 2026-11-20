@@ -1,0 +1,45 @@
+# Wie weit? Regio Nord – Tag 5, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Goslar – Schleswig: 336 km über Wolfsburg
+#   Goslar – Cloppenburg: 313 km über Wolfsburg, Oldenburg
+#   Schleswig – Cloppenburg: 375 km über Kiel, Nienburg/Weser
+format: 2
+tag: 5
+netz: de-regio-nord
+stationen:
+  - goslar
+  - schleswig
+  - cloppenburg
+trassen:
+  goslar>schleswig:
+    ueber: [wolfsburg]
+    km: 336
+    ids: [goslar, salzgitter, braunschweig, wolfsburg, gifhorn, uelzen, lueneburg, hamburg, elmshorn, itzehoe, rendsburg, schleswig]
+  schleswig>goslar:
+    ueber: [wolfsburg]
+    km: 336
+    ids: [schleswig, rendsburg, itzehoe, elmshorn, hamburg, lueneburg, uelzen, gifhorn, wolfsburg, braunschweig, salzgitter, goslar]
+  goslar>cloppenburg:
+    ueber: [wolfsburg, oldenburg]
+    km: 313
+    ids: [goslar, salzgitter, braunschweig, wolfsburg, gifhorn, celle, soltau, verden, bremen, oldenburg, cloppenburg]
+  cloppenburg>goslar:
+    ueber: [oldenburg, wolfsburg]
+    km: 313
+    ids: [cloppenburg, oldenburg, bremen, verden, soltau, celle, gifhorn, wolfsburg, braunschweig, salzgitter, goslar]
+  schleswig>cloppenburg:
+    ueber: [kiel, nienburg_weser]
+    km: 375
+    ids: [schleswig, eckernfoerde, kiel, neumuenster, elmshorn, hamburg, soltau, verden, nienburg_weser, diepholz, cloppenburg]
+  cloppenburg>schleswig:
+    ueber: [nienburg_weser, kiel]
+    km: 375
+    ids: [cloppenburg, diepholz, nienburg_weser, verden, soltau, hamburg, elmshorn, neumuenster, kiel, eckernfoerde, schleswig]
+hinfahrt:
+  - kat_nord_e90_15_04_06
+  - kat_nord_e90_22_02_06
+  - kat_nord_e90_13_01_06
+  - kat_nord_e90_18_01_01
+  - kat_nord_e90_08_03_06
+  - kat_nord_e90_05_01_01

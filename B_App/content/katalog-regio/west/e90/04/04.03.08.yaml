@@ -1,0 +1,42 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 04.03.08
+edition: "90"
+test: true
+gruppe: "04"
+untergruppe: "04.03"
+frage: Nenne eine Halbinsel an der deutschen Ostseeküste (z. B. Fischland-Darß).
+grenzen: null
+bereich: natur
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (04.03.08) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 4
+antworten:
+  - { code: 04.03.08_008, name: Halbinsel Wustrow, aliase: [], artikel: Wustrow (Halbinsel), pv_monat: 5955, pv_quelle: wiki, status: Pregled }
+  - { code: 04.03.08_003, name: Zingst, aliase: [], pv_monat: 3720, pv_quelle: wiki, status: Pregled }
+  - { code: 04.03.08_002, name: Darß, aliase: [], pv_monat: 2985, pv_quelle: wiki, status: Pregled }
+  - { code: 04.03.08_001, name: Fischland-Darß-Zingst, aliase: [], pv_monat: 2640, pv_quelle: wiki, status: Pregled }
+  - { code: 04.03.08_004, name: Fischland, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Pregled }
+  - { code: 04.03.08_007, name: Mönchgut, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Pregled }
+  - { code: 04.03.08_006, name: Jasmund, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 04.03.08_010, name: Halbinsel Holnis, aliase: [], artikel: Naturschutzgebiet Halbinsel Holnis, pv_monat: 30, pv_quelle: wiki, status: Pregled }
+  - { code: 04.03.08_005, name: Halbinsel Wittow, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 04.03.08_009, name: Halbinsel Priwall, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled, jackpot: true }
+  - { code: 04.03.08_011, name: Halbinsel Schwansen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 04.03.08_012, name: Halbinsel Dänischer Wohld, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 04.03.08_013, name: Halbinsel Eiderstedt, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 04.03.08_014, name: Halbinsel Gnitz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 04.03.08_015, name: Halbinsel Lieper Winkel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 04.03.08_016, name: Halbinsel Zudar, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }

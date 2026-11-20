@@ -1,0 +1,70 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# status: entwurf | pruefen | bereit | verlaengern | inaktiv – u plan dana idu samo „bereit“.
+# pv_monat = medijan mjesečne posjećenosti de.wikipedia (pv_zeitraum); artikel = članak ako se razlikuje od imena.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 06.05.03
+edition: "01"
+gruppe: "06"
+untergruppe: "06.05"
+frage: Nenne einen Teil der persönlichen Schutzausrüstung (PSA) auf dem Bau.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 06 Handwerk, Bau & Renovierung.xlsx#06.05
+stand: 2026-11-19
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 8
+antworten:
+  - { code: 06.05.03_027, name: Sicherheitsgurt, aliase: [], pv_monat: 1560, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.03_020, name: Atemschutzmaske, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.03_022, name: FFP2-Maske, aliase: [], artikel: Atemschutzmaske, pv_monat: 1005, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.03_023, name: FFP3-Maske, aliase: [], artikel: Atemschutzmaske, pv_monat: 1005, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.03_001, name: Schutzhelm, aliase: [], artikel: Helm, pv_monat: 840, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.03_002, name: Bauhelm, aliase: [], artikel: Helm, pv_monat: 840, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.03_026, name: Atemschutzfilter, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.03_003, name: Sicherheitsschuhe, aliase: [], artikel: Sicherheitsschuh, pv_monat: 690, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.03_004, name: Sicherheitsstiefel, aliase: [], artikel: Sicherheitsschuh, pv_monat: 690, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.03_035, name: Chemikalienschutzanzug, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.03_017, name: Gehörschutz, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.03_012, name: Schutzbrille, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.03_006, name: Warnweste, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.03_021, name: Staubmaske, aliase: [], artikel: Schutzmaske, pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.03_028, name: Auffanggurt, aliase: [], artikel: Klettergurt, pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.03_033, name: Schutzanzug, aliase: [], artikel: Schutzkleidung, pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.03_038, name: Schnittschutzhose, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 06.05.03_047, name: Rettungsweste, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.03_019, name: Ohrstöpsel, aliase: [], artikel: Ohrenstöpsel, pv_monat: 135, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.03_015, name: Gesichtsschild, aliase: [], artikel: Visier (Helm), pv_monat: 120, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.03_030, name: Sicherheitsgeschirr, aliase: [], artikel: Absturzsicherung (Mensch), pv_monat: 120, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.03_043, name: Hitzeschutzhandschuhe, aliase: [], artikel: Hitzeschutzkleidung, pv_monat: 120, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.03_009, name: Schutzhandschuhe, aliase: [], artikel: Schutzhandschuh, pv_monat: 90, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.03_010, name: Arbeitshandschuhe, aliase: [], artikel: Schutzhandschuh, pv_monat: 90, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.03_025, name: Vollmaske, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.03_046, name: Sicherheitshandschuhe, aliase: [], artikel: Schutzhandschuh, pv_monat: 90, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.03_005, name: Stahlkappenschuhe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.03_007, name: Warnjacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.03_008, name: Warnhose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.03_011, name: Schnittschutzhandschuhe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.03_013, name: Vollsichtbrille, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.03_014, name: Gesichtsschutz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.03_016, name: Visier, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.05.03_018, name: Kapselgehörschutz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.03_024, name: Halbmaske, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.05.03_029, name: Absturzsicherung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.05.03_031, name: Sicherungssystem, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.03_032, name: Sicherungsseil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.03_034, name: Einwegoverall, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.03_036, name: Knieschoner, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled, jackpot: true }
+  - { code: 06.05.03_037, name: Knieschutz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.03_039, name: Schweißerschürze, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.03_040, name: Schweißhelm, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.03_041, name: Schweißschild, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.03_042, name: Schweißerhandschuhe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.03_044, name: Warnschutzkleidung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.03_045, name: Wetterschutzkleidung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }

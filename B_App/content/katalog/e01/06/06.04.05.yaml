@@ -1,0 +1,78 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 06.04.05
+edition: "01"
+gruppe: "06"
+untergruppe: "06.04"
+frage: Nenne ein Beschlagteil für Türen, Fenster oder Möbel.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 06 Handwerk, Bau & Renovierung.xlsx#06.04
+stand: 2026-11-19
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 8
+frage_quelle: Nenne ein Beschlagteil für Türen, Fenster oder Möbel.
+antworten:
+  - { code: 06.04.05_050, name: Laufschiene, aliase: [], artikel: Schiene (Bahn), pv_monat: 2280, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.05_011, name: Scharnier, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.05_012, name: Topfscharnier, aliase: [], artikel: Scharnier, pv_monat: 1515, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.05_013, name: Möbelscharnier, aliase: [], artikel: Scharnier, pv_monat: 1515, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.05_014, name: Klavierband, aliase: [], artikel: Scharnier, pv_monat: 1515, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 06.04.05_001, name: Türgriff, aliase: [], artikel: Tür, pv_monat: 840, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.05_005, name: Türschloss, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.05_006, name: Einsteckschloss, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.05_007, name: Schließzylinder, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.05_040, name: Gasdruckfeder, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.05_008, name: Profilzylinder, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.05_002, name: Türklinke, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.05_003, name: Türdrücker, aliase: [], artikel: Türklinke, pv_monat: 390, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.05_010, name: Türband, aliase: [], artikel: Band (Beschlag), pv_monat: 300, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.05_020, name: Fensterbeschlag, aliase: [], artikel: Beschlag, pv_monat: 270, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.05_009, name: Schließblech, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.05_016, name: Türschließer, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.05_004, name: Türknauf, aliase: [], artikel: Knauf, pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.05_017, name: Türspion, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 06.04.05_048, name: Laufrolle, aliase: [], artikel: Laufrolle (Panzer), pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.05_045, name: Schnäpper, aliase: [], artikel: Südseeschnäpper, pv_monat: 90, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.05_015, name: Türstopper, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.05_018, name: Fenstergriff, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.05_019, name: Fensterolive, aliase: [], artikel: Fenstergriff, pv_monat: 60, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.05_023, name: Fensterriegel, aliase: [], artikel: Fenstergriff, pv_monat: 60, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.05_046, name: Türpuffer, aliase: [], artikel: Türstopper, pv_monat: 60, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.05_031, name: Vollauszug, aliase: [], artikel: Schubladenauszug, pv_monat: 45, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.05_021, name: Dreh-Kipp-Beschlag, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.05_022, name: Fensterband, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.04.05_024, name: Fensterverriegelung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.05_025, name: Fensterschere, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.05_026, name: Fensterfeststeller, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.05_027, name: Möbelgriff, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.05_028, name: Schubladengriff, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.05_029, name: Möbelknopf, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.05_030, name: Schubladenschiene, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.05_032, name: Teilauszug, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.05_033, name: Kugelauszug, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.05_034, name: Schubkastenauszug, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.05_035, name: Bodenträger, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.05_036, name: Regalträger, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.05_037, name: Klappenbeschlag, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.05_038, name: Klappenstütze, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.05_039, name: Klappenhalter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.05_041, name: Magnetschnäpper, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.05_042, name: Möbelschloss, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.05_043, name: Schrankriegel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.05_044, name: Schubriegel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.05_047, name: Rollenführung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.05_049, name: Schiebetürbeschlag, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.05_051, name: Schiebetürrolle, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.05_052, name: Möbelfuß, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }

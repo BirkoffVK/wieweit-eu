@@ -1,0 +1,57 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 10.05.05
+edition: "01"
+gruppe: "10"
+untergruppe: "10.05"
+frage: Nenne eine Art von Steckdose oder Schalter im Haus.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 10 Auto, Technik & Elektronik.xlsx#10.05
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 8
+frage_quelle: Nenne eine Art von Steckdose oder Schalter im Haus.
+antworten:
+  - { code: 10.05.05_001, name: Schuko-Steckdose, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 10.05.05_002, name: Unterputzsteckdose, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 10.05.05_003, name: Aufputzsteckdose, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 10.05.05_004, name: Doppelsteckdose, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 10.05.05_005, name: Dreifachsteckdose, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 10.05.05_006, name: Steckdosenleiste, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 10.05.05_007, name: USB-Steckdose, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 10.05.05_008, name: CEE-Steckdose, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 10.05.05_009, name: CEE-Drehstromsteckdose, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 10.05.05_010, name: WLAN-Steckdose, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 10.05.05_011, name: Smart-Steckdose, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 10.05.05_012, name: Steckdose mit Kindersicherung, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 10.05.05_013, name: Außensteckdose, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 10.05.05_014, name: Feuchtraumsteckdose, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 10.05.05_015, name: Lichtschalter, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 10.05.05_016, name: Kippschalter, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 10.05.05_017, name: Wippschalter, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 10.05.05_018, name: Druckschalter, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 10.05.05_019, name: Tastschalter, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 10.05.05_020, name: Dimmschalter, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 10.05.05_021, name: Wechselschalter, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 10.05.05_022, name: Kreuzschalter, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 10.05.05_023, name: Serienschalter, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 10.05.05_024, name: Doppelschalter, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 10.05.05_025, name: Bewegungsmelder, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 10.05.05_026, name: Zeitschalter, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 10.05.05_027, name: Jalousieschalter, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 10.05.05_028, name: Rollladenschalter, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 10.05.05_029, name: Schlüsselschalter, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 10.05.05_030, name: Funkschalter, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 10.05.05_031, name: Touchschalter, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }

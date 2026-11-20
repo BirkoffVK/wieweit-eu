@@ -1,0 +1,34 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 03.06.01
+edition: "01"
+gruppe: "03"
+untergruppe: "03.06"
+frage: Nenne ein öffentliches Verkehrsmittel in Hamburg.
+frage_quelle: Nenne ein öffentliches Verkehrsmittel in Hamburg.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Pregled
+quelle: R1 03 Verkehr, Bahn & Autobahn - REVIZIJA.xlsx#R1.03.06
+stand: 2026-11-20
+pv_zeitraum: null
+antworten:
+  - { code: 03.06.01_001, name: S-Bahn, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 03.06.01_002, name: U-Bahn, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 03.06.01_003, name: Bus, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 03.06.01_004, name: Fähre, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 03.06.01_005, name: Regionalbahn, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 03.06.01_006, name: Regionalexpress, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 03.06.01_007, name: Nachtbus, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 03.06.01_008, name: Hafenfähre, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 03.06.01_009, name: Fernzug, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }

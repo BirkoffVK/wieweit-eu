@@ -1,0 +1,52 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 09.03.02
+edition: "90"
+test: true
+gruppe: "09"
+untergruppe: "09.03"
+frage: Nenne ein typisches Gericht aus Österreich oder Südtirol.
+grenzen: null
+bereich: essen
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (09.03.02) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 8
+antworten:
+  - { code: 09.03.02_001, name: Wiener Schnitzel, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.02_002, name: Tafelspitz, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.02_003, name: Kaiserschmarrn, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.02_004, name: Tiroler Gröstl, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.02_005, name: Kaspressknödel, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.02_006, name: Käsespätzle, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.02_007, name: Germknödel, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.02_008, name: Frittatensuppe, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.02_009, name: Leberknödelsuppe, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.02_010, name: Backhendl, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.02_011, name: Zwiebelrostbraten, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.02_012, name: Salzburger Nockerl, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.02_013, name: Apfelstrudel, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.02_014, name: Topfenstrudel, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.02_015, name: Marillenknödel, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.02_016, name: Gulasch, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.02_017, name: Palatschinken, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.02_018, name: Buchteln, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.02_019, name: Schlutzkrapfen, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.02_020, name: Speckknödel, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.02_021, name: Südtiroler Knödel, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.02_022, name: Kärntner Kasnudeln, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.02_023, name: Steirisches Wurzelfleisch, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 09.03.02_024, name: Brettljause, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 09.03.02_025, name: Krautstrudel, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.02_026, name: Wiener Saftgulasch, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }

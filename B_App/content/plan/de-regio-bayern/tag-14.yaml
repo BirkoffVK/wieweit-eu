@@ -1,0 +1,45 @@
+# Wie weit? Regio Bayern – Tag 14, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Ansbach – Bad Füssing: 381 km über Starnberg, Rosenheim
+#   Ansbach – Starnberg: 301 km über Amberg
+#   Bad Füssing – Starnberg: 302 km über Cham
+format: 2
+tag: 14
+netz: de-regio-bayern
+stationen:
+  - ansbach
+  - bad_fuessing
+  - starnberg
+trassen:
+  ansbach>bad_fuessing:
+    ueber: [starnberg, rosenheim]
+    km: 381
+    ids: [ansbach, gunzenhausen, noerdlingen, donauwoerth, augsburg, starnberg, muenchen, rosenheim, prien, traunstein, altoetting, bad_fuessing]
+  bad_fuessing>ansbach:
+    ueber: [rosenheim, starnberg]
+    km: 381
+    ids: [bad_fuessing, altoetting, traunstein, prien, rosenheim, muenchen, starnberg, augsburg, donauwoerth, noerdlingen, gunzenhausen, ansbach]
+  ansbach>starnberg:
+    ueber: [amberg]
+    km: 301
+    ids: [ansbach, nuernberg, neumarkt, amberg, regensburg, landshut, freising, muenchen, starnberg]
+  starnberg>ansbach:
+    ueber: [amberg]
+    km: 301
+    ids: [starnberg, muenchen, freising, landshut, regensburg, amberg, neumarkt, nuernberg, ansbach]
+  bad_fuessing>starnberg:
+    ueber: [cham]
+    km: 302
+    ids: [bad_fuessing, passau, zwiesel, cham, straubing, landshut, freising, muenchen, starnberg]
+  starnberg>bad_fuessing:
+    ueber: [cham]
+    km: 302
+    ids: [starnberg, muenchen, freising, landshut, straubing, cham, zwiesel, passau, bad_fuessing]
+hinfahrt:
+  - kat_bayern_e90_21_06_10
+  - kat_bayern_e90_08_05_05
+  - kat_bayern_e90_19_03_05
+  - kat_bayern_e90_14_05_05
+  - kat_bayern_e90_24_05_05
+  - kat_bayern_e90_03_04_10

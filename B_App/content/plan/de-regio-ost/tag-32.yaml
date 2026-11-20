@@ -1,0 +1,45 @@
+# Wie weit? Regio Ost – Tag 32, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Rügen – Berlin: 300 km über Schwedt/Oder
+#   Rügen – Wernigerode: 400 km
+#   Berlin – Wernigerode: 302 km über Wittenberge
+format: 2
+tag: 32
+netz: de-regio-ost
+stationen:
+  - ruegen
+  - berlin
+  - wernigerode
+trassen:
+  ruegen>berlin:
+    ueber: [schwedt_oder]
+    km: 300
+    ids: [ruegen, stralsund, greifswald, neubrandenburg, prenzlau, schwedt_oder, eberswalde, berlin]
+  berlin>ruegen:
+    ueber: [schwedt_oder]
+    km: 300
+    ids: [berlin, eberswalde, schwedt_oder, prenzlau, neubrandenburg, greifswald, stralsund, ruegen]
+  ruegen>wernigerode:
+    ueber: []
+    km: 400
+    ids: [ruegen, stralsund, greifswald, neubrandenburg, neustrelitz, neuruppin, stendal, magdeburg, halberstadt, wernigerode]
+  wernigerode>ruegen:
+    ueber: []
+    km: 400
+    ids: [wernigerode, halberstadt, magdeburg, stendal, neuruppin, neustrelitz, neubrandenburg, greifswald, stralsund, ruegen]
+  berlin>wernigerode:
+    ueber: [wittenberge]
+    km: 302
+    ids: [berlin, oranienburg, neuruppin, wittenberge, stendal, magdeburg, halberstadt, wernigerode]
+  wernigerode>berlin:
+    ueber: [wittenberge]
+    km: 302
+    ids: [wernigerode, halberstadt, magdeburg, stendal, wittenberge, neuruppin, oranienburg, berlin]
+hinfahrt:
+  - kat_ost_e90_20_03_07
+  - kat_ost_e90_14_06_07
+  - kat_ost_e90_22_01_07
+  - kat_ost_e90_01_04_08
+  - kat_ost_e90_19_01_02
+  - kat_ost_e90_12_03_07

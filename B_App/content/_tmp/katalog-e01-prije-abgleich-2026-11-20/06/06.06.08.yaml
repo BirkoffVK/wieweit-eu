@@ -1,0 +1,71 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# status: entwurf | pruefen | bereit | verlaengern | inaktiv – u plan dana idu samo „bereit“.
+# pv_monat = medijan mjesečne posjećenosti de.wikipedia (pv_zeitraum); artikel = članak ako se razlikuje od imena.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 06.06.08
+edition: "01"
+gruppe: "06"
+untergruppe: "06.06"
+frage: Nenne ein Reinigungsmittel oder Lösungsmittel aus dem Malerbedarf.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 06 Handwerk, Bau & Renovierung.xlsx#06.06
+stand: 2026-11-19
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 6
+antworten:
+  - { code: 06.06.08_018, name: Brennspiritus, aliase: [], artikel: Ethanol, pv_monat: 13845, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.08_019, name: Ethanol, aliase: [], pv_monat: 13845, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.08_024, name: Wasser, aliase: [], pv_monat: 10605, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 06.06.08_016, name: Isopropanol, aliase: [], artikel: 2-Propanol, pv_monat: 9135, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.08_015, name: Aceton, aliase: [], pv_monat: 9120, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.08_002, name: Terpentin, aliase: [], pv_monat: 2175, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.08_001, name: Terpentinersatz, aliase: [], artikel: Testbenzin, pv_monat: 1515, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.08_020, name: Waschbenzin, aliase: [], artikel: Testbenzin, pv_monat: 1515, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.08_021, name: Reinigungsbenzin, aliase: [], artikel: Testbenzin, pv_monat: 1515, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.08_022, name: Testbenzin, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.08_026, name: Schmierseife, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 06.06.08_003, name: Universalverdünnung, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.08_005, name: Kunstharzverdünnung, aliase: [], artikel: Universalverdünnung, pv_monat: 615, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.08_004, name: Nitroverdünnung, aliase: [], artikel: Nitrocelluloselack, pv_monat: 300, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.08_023, name: Verdünnung, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.08_011, name: Abbeizer, aliase: [], artikel: Abbeizmittel, pv_monat: 270, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.08_028, name: Allzweckreiniger, aliase: [], artikel: Reinigungsmittel, pv_monat: 270, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.08_045, name: Glasreiniger, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.08_046, name: Fensterreiniger, aliase: [], artikel: Fensterputzen, pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.08_029, name: Fettlöser, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.08_006, name: Acrylverdünnung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.08_007, name: Lackverdünnung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.08_008, name: Pinselreiniger, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.08_009, name: Pinselwaschmittel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.08_010, name: Farbentferner, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.08_012, name: Lackentferner, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.08_013, name: Tapetenablöser, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.08_014, name: Kleisterentferner, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.08_017, name: Spiritus, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.06.08_025, name: Seifenwasser, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.08_027, name: Neutralseife, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.08_030, name: Entfetter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.08_031, name: Silikonentferner, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.08_032, name: Silikonlöser, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.08_033, name: Klebstoffentferner, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.08_034, name: Kleberesteentferner, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.08_035, name: Harzentferner, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.08_036, name: Graffitientferner, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.08_037, name: Schimmelentferner, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.08_038, name: Schimmelreiniger, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.08_039, name: Kalkentferner, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.08_040, name: Zementschleierentferner, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.08_041, name: Zementschleierreiniger, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.08_042, name: Fugenreiniger, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.08_043, name: Fliesenreiniger, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.08_044, name: Grundreiniger, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.08_047, name: Bodenreiniger, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.08_048, name: Staubbindemittel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }

@@ -1,0 +1,47 @@
+# Wie weit? Regio Südwest – Tag 34, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Rottweil – Bad Hersfeld: 368 km über Heilbronn
+#   Rottweil – Bad Mergentheim: 309 km über Biberach an der Riß, Heilbronn
+#   Bad Hersfeld – Bad Mergentheim: 319 km über Heidelberg
+format: 2
+tag: 34
+netz: de-regio-suedwest
+test_opce: true
+stationen:
+  - rottweil
+  - bad_hersfeld
+  - bad_mergentheim
+trassen:
+  rottweil>bad_hersfeld:
+    ueber: [heilbronn]
+    km: 368
+    ids: [rottweil, balingen, tuebingen, stuttgart, heilbronn, michelstadt, darmstadt, frankfurt, hanau, fulda, bad_hersfeld]
+  bad_hersfeld>rottweil:
+    ueber: [heilbronn]
+    km: 368
+    ids: [bad_hersfeld, fulda, hanau, frankfurt, darmstadt, michelstadt, heilbronn, stuttgart, tuebingen, balingen, rottweil]
+  rottweil>bad_mergentheim:
+    ueber: [biberach, heilbronn]
+    km: 309
+    ids: [rottweil, balingen, sigmaringen, biberach, ulm, goeppingen, stuttgart, heilbronn, bad_mergentheim]
+  bad_mergentheim>rottweil:
+    ueber: [heilbronn, biberach]
+    km: 309
+    ids: [bad_mergentheim, heilbronn, stuttgart, goeppingen, ulm, biberach, sigmaringen, balingen, rottweil]
+  bad_hersfeld>bad_mergentheim:
+    ueber: [heidelberg]
+    km: 319
+    ids: [bad_hersfeld, fulda, hanau, frankfurt, darmstadt, mannheim, heidelberg, heilbronn, bad_mergentheim]
+  bad_mergentheim>bad_hersfeld:
+    ueber: [heidelberg]
+    km: 319
+    ids: [bad_mergentheim, heilbronn, heidelberg, mannheim, darmstadt, frankfurt, hanau, fulda, bad_hersfeld]
+hinfahrt:
+  - automarken_alt
+  - gemaelde
+  - wurstsorten
+  - ausdauersport
+  - krankheiten
+  - millionenstaedte

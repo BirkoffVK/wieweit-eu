@@ -1,0 +1,54 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# status: entwurf | pruefen | bereit | verlaengern | inaktiv – u plan dana idu samo „bereit“.
+# pv_monat = medijan mjesečne posjećenosti de.wikipedia (pv_zeitraum); artikel = članak ako se razlikuje od imena.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 05.01.07
+edition: "01"
+gruppe: "05"
+untergruppe: "05.01"
+frage: Was packt man in die Reiseapotheke für den Urlaub?
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 05 Urlaub & Reisen.xlsx#05.01
+stand: 2026-11-19
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 8
+antworten:
+  - { code: 05.01.07_022, name: Antihistaminikum, aliase: [], pv_monat: 2070, pv_quelle: wiki, status: Pregled }
+  - { code: 05.01.07_029, name: Verhütungsmittel, aliase: [], artikel: Empfängnisverhütung, pv_monat: 1950, pv_quelle: wiki, status: Pregled }
+  - { code: 05.01.07_012, name: Reisetabletten, aliase: [], artikel: Dimenhydrinat, pv_monat: 1695, pv_quelle: wiki, status: Pregled }
+  - { code: 05.01.07_006, name: Desinfektionsmittel, aliase: [], artikel: Desinfektion, pv_monat: 900, pv_quelle: wiki, status: Pregled }
+  - { code: 05.01.07_015, name: Zeckenzange, aliase: [], artikel: Zeckenstich, pv_monat: 420, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 05.01.07_017, name: Sonnencreme, aliase: [], artikel: Sonnenschutzmittel, pv_monat: 390, pv_quelle: wiki, status: Pregled }
+  - { code: 05.01.07_023, name: Nasenspray, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Pregled }
+  - { code: 05.01.07_009, name: Fieberthermometer, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Pregled }
+  - { code: 05.01.07_019, name: Wundsalbe, aliase: [], artikel: Salbe, pv_monat: 300, pv_quelle: wiki, status: Pregled }
+  - { code: 05.01.07_016, name: Pinzette, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Pregled }
+  - { code: 05.01.07_020, name: Brandsalbe, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Pregled }
+  - { code: 05.01.07_004, name: Mullbinde, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 05.01.07_030, name: Handdesinfektion, aliase: [], artikel: Händedesinfektion, pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 05.01.07_026, name: Augentropfen, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Pregled }
+  - { code: 05.01.07_002, name: Blasenpflaster, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 05.01.07_025, name: Hustenmittel, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Pregled }
+  - { code: 05.01.07_013, name: Mückenschutz, aliase: [], artikel: Insektenschutz (Insektenabwehr), pv_monat: 60, pv_quelle: wiki, status: Pregled }
+  - { code: 05.01.07_014, name: Insektenspray, aliase: [], artikel: Insektenschutz (Insektenabwehr), pv_monat: 60, pv_quelle: wiki, status: Pregled }
+  - { code: 05.01.07_003, name: Verbandsmaterial, aliase: [], artikel: Verbandmittel, pv_monat: 30, pv_quelle: wiki, status: Pregled }
+  - { code: 05.01.07_001, name: Pflaster, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 05.01.07_005, name: Kompressen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.01.07_007, name: Schmerztabletten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.01.07_008, name: Fiebermittel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.01.07_010, name: Durchfallmittel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.01.07_011, name: Elektrolytpulver, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.01.07_018, name: After-Sun-Lotion, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.01.07_021, name: Allergietabletten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.01.07_024, name: Halstabletten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.01.07_027, name: Ohrentropfen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.01.07_028, name: persönliche Medikamente, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.01.07_031, name: Erste-Hilfe-Set, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }

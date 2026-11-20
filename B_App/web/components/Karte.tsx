@@ -1,6 +1,7 @@
 "use client";
 import { useId } from "react";
-import karte from "@/data/karte_de.json";
+// Sprint 12: karta AKTIVNE lige (lib/liga.ts, živa vrijednost – čita se pri iscrtavanju)
+import { KARTE } from "@/lib/liga";
 import type { Feld, KleinAufPfad, Netz, PfadPunkt } from "@/lib/typen";
 import { linie, position, stationMap, stueck } from "@/lib/netz";
 
@@ -32,8 +33,8 @@ const SEITE = 3 / 4;
 
 function rahmen(cx: number, cy: number, w: number) {
   const h = w / SEITE;
-  const x = Math.max(0, Math.min(karte.w - w, cx - w / 2));
-  const y = Math.max(0, Math.min(karte.h - h, cy - h / 2));
+  const x = Math.max(0, Math.min(KARTE.w - w, cx - w / 2));
+  const y = Math.max(0, Math.min(KARTE.h - h, cy - h / 2));
   return `${x.toFixed(1)} ${y.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`;
 }
 
@@ -97,16 +98,16 @@ export default function Karte({
           </feMerge>
         </filter>
         <clipPath id={clipId}>
-          {karte.laender.map((l) => (
+          {KARTE.laender.map((l) => (
             <path key={l.name} d={l.d} />
           ))}
         </clipPath>
       </defs>
-      <rect x="0" y="0" width={karte.w} height={karte.h} className="k-meer" />
-      {karte.nachbarn.map((n) => (
+      <rect x="0" y="0" width={KARTE.w} height={KARTE.h} className="k-meer" />
+      {KARTE.nachbarn.map((n) => (
         <path key={n.name} d={n.d} className="k-nachbar" />
       ))}
-      {karte.laender.map((l) => (
+      {KARTE.laender.map((l) => (
         <path key={l.name} d={l.d} className="k-land" />
       ))}
       {felder.length > 0 && (
@@ -122,7 +123,7 @@ export default function Karte({
           })}
         </g>
       )}
-      {karte.seen.map((x) => (
+      {KARTE.seen.map((x) => (
         <path key={x.name} d={x.d} className="k-see" />
       ))}
       {netz.kanten.map(([a, b]) => (

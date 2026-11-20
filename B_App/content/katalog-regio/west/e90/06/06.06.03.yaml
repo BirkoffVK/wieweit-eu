@@ -1,0 +1,72 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 06.06.03
+edition: "90"
+test: true
+gruppe: "06"
+untergruppe: "06.06"
+frage: Nenne einen Bodenbelag für Wohnräume.
+grenzen: null
+bereich: alltag
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (06.06.03) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 9
+antworten:
+  - { code: 06.06.03_024, name: Granit, aliase: [], pv_monat: 5115, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.03_013, name: Linoleum, aliase: [], pv_monat: 3615, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 06.06.03_023, name: Marmor, aliase: [], pv_monat: 3480, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.03_026, name: Terrazzo, aliase: [], pv_monat: 2730, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 06.06.03_025, name: Schiefer, aliase: [], pv_monat: 2565, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.03_014, name: Kork, aliase: [], pv_monat: 1620, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.03_001, name: Parkett, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.03_005, name: Stabparkett, aliase: [], artikel: Parkett, pv_monat: 855, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.03_009, name: Vinylboden, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.03_021, name: Feinsteinzeug, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.03_007, name: Laminat, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.03_019, name: Fliese, aliase: [], artikel: Keramikfliese, pv_monat: 510, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.03_020, name: Keramikfliese, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.03_022, name: Natursteinfliese, aliase: [], artikel: Naturstein, pv_monat: 450, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.03_030, name: Holzdielen, aliase: [], artikel: Dielenboden, pv_monat: 390, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.03_033, name: Dielenboden, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.03_043, name: Fußbodenbelag, aliase: [], artikel: Bodenbelag, pv_monat: 210, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.03_016, name: Teppichboden, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.03_018, name: Auslegware, aliase: [], artikel: Teppichboden, pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.03_028, name: Sichtestrich, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.03_040, name: Nadelfilz, aliase: [], artikel: Nadelvliesstoff, pv_monat: 75, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.03_003, name: Fertigparkett, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.03_004, name: Mehrschichtparkett, aliase: [], artikel: Fertigparkett, pv_monat: 60, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.03_017, name: Teppichfliese, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.03_002, name: Massivparkett, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.03_006, name: Mosaikparkett, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.03_008, name: Vinyl, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.06.03_010, name: Designboden, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.03_011, name: Klickvinyl, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.03_012, name: PVC-Boden, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.03_015, name: Korkboden, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.03_027, name: Betonboden, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.03_029, name: Epoxidharzboden, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.03_031, name: Massivholzdiele, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.03_032, name: Landhausdiele, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.03_034, name: Bambusboden, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.03_035, name: Gummiboden, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.03_036, name: Kautschukboden, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.03_037, name: Kokosboden, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.03_038, name: Sisalboden, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.03_039, name: Juteboden, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.03_041, name: Kunststoffboden, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.03_042, name: Steinboden, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.03_044, name: WPC-Boden, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.03_045, name: Mikrozement, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.03_046, name: Fugenloser Boden, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }

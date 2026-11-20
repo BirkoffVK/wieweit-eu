@@ -1,0 +1,45 @@
+# Wie weit? Regio Südwest – Tag 11, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Wertheim – Freiburg im Breisgau: 310 km über Crailsheim, Balingen
+#   Wertheim – Biberach an der Riß: 303 km über Karlsruhe
+#   Freiburg im Breisgau – Biberach an der Riß: 310 km über Aalen
+format: 2
+tag: 11
+netz: de-regio-suedwest
+stationen:
+  - wertheim
+  - freiburg
+  - biberach
+trassen:
+  wertheim>freiburg:
+    ueber: [crailsheim, balingen]
+    km: 310
+    ids: [wertheim, bad_mergentheim, crailsheim, schwaebisch_hall, stuttgart, tuebingen, balingen, rottweil, villingen_schwenningen, triberg, freiburg]
+  freiburg>wertheim:
+    ueber: [balingen, crailsheim]
+    km: 310
+    ids: [freiburg, triberg, villingen_schwenningen, rottweil, balingen, tuebingen, stuttgart, schwaebisch_hall, crailsheim, bad_mergentheim, wertheim]
+  wertheim>biberach:
+    ueber: [karlsruhe]
+    km: 303
+    ids: [wertheim, michelstadt, heidelberg, bruchsal, karlsruhe, pforzheim, stuttgart, goeppingen, ulm, biberach]
+  biberach>wertheim:
+    ueber: [karlsruhe]
+    km: 303
+    ids: [biberach, ulm, goeppingen, stuttgart, pforzheim, karlsruhe, bruchsal, heidelberg, michelstadt, wertheim]
+  freiburg>biberach:
+    ueber: [aalen]
+    km: 310
+    ids: [freiburg, triberg, freudenstadt, tuebingen, stuttgart, goeppingen, schwaebisch_gmuend, aalen, heidenheim, ulm, biberach]
+  biberach>freiburg:
+    ueber: [aalen]
+    km: 310
+    ids: [biberach, ulm, heidenheim, aalen, schwaebisch_gmuend, goeppingen, stuttgart, tuebingen, freudenstadt, triberg, freiburg]
+hinfahrt:
+  - kat_suedwest_e90_15_02_04
+  - kat_suedwest_e90_23_02_04
+  - kat_suedwest_e90_19_01_04
+  - kat_suedwest_e90_08_03_09
+  - kat_suedwest_e90_02_02_04
+  - kat_suedwest_e90_20_01_09

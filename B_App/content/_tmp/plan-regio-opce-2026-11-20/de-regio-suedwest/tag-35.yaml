@@ -1,0 +1,47 @@
+# Wie weit? Regio Südwest – Tag 35, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Marburg – Friedrichshafen: 399 km
+#   Marburg – Pforzheim: 326 km über Wertheim, Stuttgart
+#   Friedrichshafen – Pforzheim: 306 km über Heidelberg
+format: 2
+tag: 35
+netz: de-regio-suedwest
+test_opce: true
+stationen:
+  - marburg
+  - friedrichshafen
+  - pforzheim
+trassen:
+  marburg>friedrichshafen:
+    ueber: []
+    km: 399
+    ids: [marburg, giessen, bad_homburg, frankfurt, darmstadt, michelstadt, heilbronn, stuttgart, tuebingen, balingen, sigmaringen, ravensburg, friedrichshafen]
+  friedrichshafen>marburg:
+    ueber: []
+    km: 399
+    ids: [friedrichshafen, ravensburg, sigmaringen, balingen, tuebingen, stuttgart, heilbronn, michelstadt, darmstadt, frankfurt, bad_homburg, giessen, marburg]
+  marburg>pforzheim:
+    ueber: [wertheim, stuttgart]
+    km: 326
+    ids: [marburg, giessen, bad_homburg, frankfurt, hanau, wertheim, bad_mergentheim, schwaebisch_hall, stuttgart, pforzheim]
+  pforzheim>marburg:
+    ueber: [stuttgart, wertheim]
+    km: 326
+    ids: [pforzheim, stuttgart, schwaebisch_hall, bad_mergentheim, wertheim, hanau, frankfurt, bad_homburg, giessen, marburg]
+  friedrichshafen>pforzheim:
+    ueber: [heidelberg]
+    km: 306
+    ids: [friedrichshafen, ravensburg, sigmaringen, balingen, tuebingen, stuttgart, heilbronn, heidelberg, bruchsal, pforzheim]
+  pforzheim>friedrichshafen:
+    ueber: [heidelberg]
+    km: 306
+    ids: [pforzheim, bruchsal, heidelberg, heilbronn, stuttgart, tuebingen, balingen, sigmaringen, ravensburg, friedrichshafen]
+hinfahrt:
+  - seen_dach
+  - asiatische_gerichte
+  - geometrische_formen
+  - offen_kinderzimmer
+  - affenarten
+  - tv_serien_international

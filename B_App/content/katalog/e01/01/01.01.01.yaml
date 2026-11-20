@@ -1,0 +1,70 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 01.01.01
+edition: "01"
+gruppe: "01"
+untergruppe: "01.01"
+frage: Nenne eine Stadt in Deutschland, die direkt am Rhein liegt.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 01 Geografie Deutschlands - kontrolirana verzija.xlsx#01.01
+stand: 2026-11-19
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 9
+frage_quelle: Nenne eine Stadt in Deutschland, die direkt am Rhein liegt.
+antworten:
+  - { code: 01.01.01_001, name: Köln, aliase: [ Cöln ], pv_monat: 36090, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_002, name: Düsseldorf, aliase: [], pv_monat: 28875, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_006, name: Mannheim, aliase: [], pv_monat: 26820, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_007, name: Karlsruhe, aliase: [], pv_monat: 22065, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_004, name: Mainz, aliase: [], pv_monat: 21075, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_003, name: Bonn, aliase: [ Bundesstadt Bonn ], pv_monat: 19770, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_008, name: Wiesbaden, aliase: [], pv_monat: 17325, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_010, name: Koblenz, aliase: [], pv_monat: 16995, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_005, name: Duisburg, aliase: [], pv_monat: 15795, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_014, name: Konstanz, aliase: [], pv_monat: 15315, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.01.01_015, name: Worms, aliase: [], pv_monat: 14970, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_016, name: Speyer, aliase: [], pv_monat: 14385, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_009, name: Ludwigshafen am Rhein, aliase: [ Ludwigshafen ], pv_monat: 14265, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_012, name: Krefeld, aliase: [], pv_monat: 12645, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_013, name: Neuss, aliase: [], pv_monat: 8910, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_011, name: Leverkusen, aliase: [], pv_monat: 8430, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_026, name: Xanten, aliase: [], pv_monat: 8205, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.01.01_019, name: Neuwied, aliase: [], pv_monat: 7755, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_017, name: Wesel, aliase: [], pv_monat: 7245, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_020, name: Königswinter, aliase: [], pv_monat: 5775, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_023, name: Andernach, aliase: [], pv_monat: 5550, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_022, name: Bingen am Rhein, aliase: [ Bingen ], pv_monat: 5385, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_031, name: Kehl, aliase: [], pv_monat: 5100, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_038, name: Waldshut-Tiengen, aliase: [ Waldshut, Tiengen ], pv_monat: 5085, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_030, name: Boppard, aliase: [], pv_monat: 4950, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_025, name: Emmerich am Rhein, aliase: [ Emmerich ], pv_monat: 4845, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_039, name: Bad Säckingen, aliase: [], pv_monat: 4605, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_036, name: Weil am Rhein, aliase: [], pv_monat: 4560, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_021, name: Rüdesheim am Rhein, aliase: [ Rüdesheim ], pv_monat: 4365, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_041, name: Bacharach, aliase: [], pv_monat: 4335, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_035, name: Breisach am Rhein, aliase: [ Breisach ], pv_monat: 4275, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_027, name: Monheim am Rhein, aliase: [ Monheim ], pv_monat: 4185, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_029, name: Bad Honnef, aliase: [], pv_monat: 4095, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_034, name: Germersheim, aliase: [], pv_monat: 3780, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_024, name: Remagen, aliase: [], pv_monat: 3360, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_040, name: Rheinfelden (Baden), aliase: [ Rheinfelden ], pv_monat: 3315, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_018, name: Dormagen, aliase: [], pv_monat: 3240, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_043, name: Linz am Rhein, aliase: [ Linz ], pv_monat: 2625, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_028, name: Wesseling, aliase: [], pv_monat: 2370, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_033, name: Lahnstein, aliase: [], pv_monat: 2370, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_037, name: Sankt Goar, aliase: [ St. Goar ], pv_monat: 1815, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_042, name: Oberwesel, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_032, name: Brühl (Baden), aliase: [ Brühl ], pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.01_044, name: Sankt Goarshausen, aliase: [ St. Goarshausen ], pv_monat: 1215, pv_quelle: wiki, status: Aktivno }

@@ -1,0 +1,47 @@
+# Wie weit? Regio Südwest – Tag 31, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Heidelberg – Sigmaringen: 302 km über Crailsheim, Schwäbisch Gmünd
+#   Heidelberg – Fulda: 319 km über Limburg an der Lahn, Bad Hersfeld
+#   Sigmaringen – Fulda: 379 km über Pforzheim, Michelstadt
+format: 2
+tag: 31
+netz: de-regio-suedwest
+test_opce: true
+stationen:
+  - heidelberg
+  - sigmaringen
+  - fulda
+trassen:
+  heidelberg>sigmaringen:
+    ueber: [crailsheim, schwaebisch_gmuend]
+    km: 302
+    ids: [heidelberg, heilbronn, schwaebisch_hall, crailsheim, aalen, schwaebisch_gmuend, goeppingen, ulm, biberach, sigmaringen]
+  sigmaringen>heidelberg:
+    ueber: [schwaebisch_gmuend, crailsheim]
+    km: 302
+    ids: [sigmaringen, biberach, ulm, goeppingen, schwaebisch_gmuend, aalen, crailsheim, schwaebisch_hall, heilbronn, heidelberg]
+  heidelberg>fulda:
+    ueber: [limburg, bad_hersfeld]
+    km: 319
+    ids: [heidelberg, mannheim, darmstadt, wiesbaden, limburg, giessen, marburg, alsfeld, bad_hersfeld, fulda]
+  fulda>heidelberg:
+    ueber: [bad_hersfeld, limburg]
+    km: 319
+    ids: [fulda, bad_hersfeld, alsfeld, marburg, giessen, limburg, wiesbaden, darmstadt, mannheim, heidelberg]
+  sigmaringen>fulda:
+    ueber: [pforzheim, michelstadt]
+    km: 379
+    ids: [sigmaringen, balingen, tuebingen, stuttgart, pforzheim, bruchsal, heidelberg, michelstadt, darmstadt, frankfurt, hanau, fulda]
+  fulda>sigmaringen:
+    ueber: [michelstadt, pforzheim]
+    km: 379
+    ids: [fulda, hanau, frankfurt, darmstadt, michelstadt, heidelberg, bruchsal, pforzheim, stuttgart, tuebingen, balingen, sigmaringen]
+hinfahrt:
+  - werkstoffe
+  - schwimmstile
+  - raubtiere
+  - kinofilme
+  - kopfbedeckungen
+  - laender_aequator

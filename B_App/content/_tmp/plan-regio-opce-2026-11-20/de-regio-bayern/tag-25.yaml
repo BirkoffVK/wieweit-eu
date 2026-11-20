@@ -1,0 +1,47 @@
+# Wie weit? Regio Bayern – Tag 25, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Bamberg – Zwiesel: 305 km über Coburg, Regensburg
+#   Bamberg – München: 309 km über Kulmbach, Ingolstadt
+#   Zwiesel – München: 302 km über Passau, Bad Tölz
+format: 2
+tag: 25
+netz: de-regio-bayern
+test_opce: true
+stationen:
+  - bamberg
+  - zwiesel
+  - muenchen
+trassen:
+  bamberg>zwiesel:
+    ueber: [coburg, regensburg]
+    km: 305
+    ids: [bamberg, coburg, kulmbach, bayreuth, amberg, regensburg, straubing, deggendorf, zwiesel]
+  zwiesel>bamberg:
+    ueber: [regensburg, coburg]
+    km: 305
+    ids: [zwiesel, deggendorf, straubing, regensburg, amberg, bayreuth, kulmbach, coburg, bamberg]
+  bamberg>muenchen:
+    ueber: [kulmbach, ingolstadt]
+    km: 309
+    ids: [bamberg, kulmbach, bayreuth, amberg, neumarkt, eichstaett, ingolstadt, freising, muenchen]
+  muenchen>bamberg:
+    ueber: [ingolstadt, kulmbach]
+    km: 309
+    ids: [muenchen, freising, ingolstadt, eichstaett, neumarkt, amberg, bayreuth, kulmbach, bamberg]
+  zwiesel>muenchen:
+    ueber: [passau, bad_toelz]
+    km: 302
+    ids: [zwiesel, passau, bad_fuessing, altoetting, traunstein, prien, rosenheim, bad_toelz, starnberg, muenchen]
+  muenchen>zwiesel:
+    ueber: [bad_toelz, passau]
+    km: 302
+    ids: [muenchen, starnberg, bad_toelz, rosenheim, prien, traunstein, altoetting, bad_fuessing, passau, zwiesel]
+hinfahrt:
+  - meerestiere
+  - kosmetikmarken
+  - pizzabelag
+  - schiller_werke
+  - blutgruppen
+  - sportler_de

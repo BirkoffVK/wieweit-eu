@@ -1,0 +1,47 @@
+# Wie weit? Regio Ost – Tag 37, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Wittenberge – Lutherstadt Wittenberg: 367 km über Prenzlau
+#   Wittenberge – Gotha: 356 km über Lutherstadt Wittenberg
+#   Lutherstadt Wittenberg – Gotha: 323 km über Zwickau, Plauen
+format: 2
+tag: 37
+netz: de-regio-ost
+test_opce: true
+stationen:
+  - wittenberge
+  - wittenberg
+  - gotha
+trassen:
+  wittenberge>wittenberg:
+    ueber: [prenzlau]
+    km: 367
+    ids: [wittenberge, neuruppin, neustrelitz, prenzlau, eberswalde, berlin, potsdam, wittenberg]
+  wittenberg>wittenberge:
+    ueber: [prenzlau]
+    km: 367
+    ids: [wittenberg, potsdam, berlin, eberswalde, prenzlau, neustrelitz, neuruppin, wittenberge]
+  wittenberge>gotha:
+    ueber: [wittenberg]
+    km: 356
+    ids: [wittenberge, stendal, brandenburg, wittenberg, leipzig, naumburg, jena, weimar, erfurt, gotha]
+  gotha>wittenberge:
+    ueber: [wittenberg]
+    km: 356
+    ids: [gotha, erfurt, weimar, jena, naumburg, leipzig, wittenberg, brandenburg, stendal, wittenberge]
+  wittenberg>gotha:
+    ueber: [zwickau, plauen]
+    km: 323
+    ids: [wittenberg, leipzig, gera, zwickau, plauen, saalfeld_saale, weimar, erfurt, gotha]
+  gotha>wittenberg:
+    ueber: [plauen, zwickau]
+    km: 323
+    ids: [gotha, erfurt, weimar, saalfeld_saale, plauen, zwickau, gera, leipzig, wittenberg]
+hinfahrt:
+  - offen_kueche
+  - laender_suedamerika
+  - wm_gastgeber
+  - schwarz_weiss_tiere
+  - autoteile
+  - disney_filme

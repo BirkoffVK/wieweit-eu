@@ -1,0 +1,45 @@
+# Wie weit? Regio Nord – Tag 32, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Schleswig – Norden: 400 km über Verden (Aller)
+#   Schleswig – Hameln: 342 km über Husum
+#   Norden – Hameln: 371 km über Osnabrück, Hannover
+format: 2
+tag: 32
+netz: de-regio-nord
+stationen:
+  - schleswig
+  - norden
+  - hameln
+trassen:
+  schleswig>norden:
+    ueber: [verden]
+    km: 400
+    ids: [schleswig, rendsburg, itzehoe, elmshorn, hamburg, soltau, verden, bremen, oldenburg, leer, emden, norden]
+  norden>schleswig:
+    ueber: [verden]
+    km: 400
+    ids: [norden, emden, leer, oldenburg, bremen, verden, soltau, hamburg, elmshorn, itzehoe, rendsburg, schleswig]
+  schleswig>hameln:
+    ueber: [husum]
+    km: 342
+    ids: [schleswig, husum, heide, itzehoe, elmshorn, hamburg, soltau, celle, hannover, hameln]
+  hameln>schleswig:
+    ueber: [husum]
+    km: 342
+    ids: [hameln, hannover, celle, soltau, hamburg, elmshorn, itzehoe, heide, husum, schleswig]
+  norden>hameln:
+    ueber: [osnabrueck, hannover]
+    km: 371
+    ids: [norden, emden, leer, papenburg, lingen, osnabrueck, diepholz, nienburg_weser, hannover, hameln]
+  hameln>norden:
+    ueber: [hannover, osnabrueck]
+    km: 371
+    ids: [hameln, hannover, nienburg_weser, diepholz, osnabrueck, lingen, papenburg, leer, emden, norden]
+hinfahrt:
+  - kat_nord_e90_04_05_01
+  - kat_nord_e90_19_05_01
+  - kat_nord_e90_01_05_01
+  - kat_nord_e90_09_01_06
+  - kat_nord_e90_06_04_01
+  - kat_nord_e90_15_02_06

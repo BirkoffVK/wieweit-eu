@@ -1,0 +1,77 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# status: entwurf | pruefen | bereit | verlaengern | inaktiv – u plan dana idu samo „bereit“.
+# pv_monat = medijan mjesečne posjećenosti de.wikipedia (pv_zeitraum); artikel = članak ako se razlikuje od imena.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 06.05.01
+edition: "01"
+gruppe: "06"
+untergruppe: "06.05"
+frage: Nenne einen Bereich oder ein Bauteil eines Hauses (z. B. Keller, Dach).
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 06 Handwerk, Bau & Renovierung.xlsx#06.05
+stand: 2026-11-19
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 10
+antworten:
+  - { code: 06.05.01_054, name: Estrich, aliase: [], pv_monat: 3795, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.01_012, name: Dachstuhl, aliase: [], pv_monat: 2775, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.01_013, name: Dachgaube, aliase: [], pv_monat: 2145, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.01_020, name: Fenster, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.01_044, name: Schornstein, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.01_014, name: Fassade, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.01_022, name: Tür, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.01_026, name: Treppe, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.01_028, name: Balkon, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.01_045, name: Kamin, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.01_011, name: Dach, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.01_002, name: Fundament, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.01_001, name: Keller, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.01_049, name: Pfeiler, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.01_032, name: Dachboden, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.01_033, name: Spitzboden, aliase: [], artikel: Dachboden, pv_monat: 510, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.01_036, name: Küche, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.01_018, name: Dachrinne, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.01_030, name: Garage, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.01_019, name: Fallrohr, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.01_010, name: Geschossdecke, aliase: [], artikel: Decke (Bauteil), pv_monat: 360, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.01_031, name: Carport, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 06.05.01_021, name: Fensterbank, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.01_006, name: Innenwand, aliase: [], artikel: Wand (Bauteil), pv_monat: 300, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.01_008, name: Trennwand, aliase: [], artikel: Wand (Bauteil), pv_monat: 300, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.01_025, name: Treppenhaus, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.01_050, name: Balken, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.01_027, name: Podest, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.01_005, name: Außenwand, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.01_034, name: Wohnzimmer, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.01_035, name: Schlafzimmer, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.01_041, name: Hauswirtschaftsraum, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.01_023, name: Haustür, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.01_046, name: Vordach, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.01_003, name: Bodenplatte, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.05.01_004, name: Kellerwand, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.01_007, name: Tragwand, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.01_009, name: Decke, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.05.01_015, name: Sockel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.05.01_016, name: Putz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.05.01_017, name: Dämmung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.05.01_024, name: Innentür, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.01_029, name: Terrasse, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.05.01_037, name: Bad, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.05.01_038, name: Flur, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.05.01_039, name: Eingang, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.05.01_040, name: Windfang, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled, jackpot: true }
+  - { code: 06.05.01_042, name: Abstellraum, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.01_043, name: Heizraum, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.01_047, name: Attika, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.05.01_048, name: Stütze, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.05.01_051, name: Unterzug, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.05.01_052, name: Ringanker, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.05.01_053, name: Sturz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }

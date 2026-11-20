@@ -1,0 +1,86 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 16.06.04
+edition: "01"
+gruppe: "16"
+untergruppe: "16.06"
+frage: Nenne eine bekannte KI-Anwendung oder einen KI-Begriff (z. B. ChatGPT, Algorithmus).
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 16 Digitales, Internet & Gaming.xlsx#16.06
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne eine bekannte KI-Anwendung oder einen KI-Begriff (z. B. ChatGPT, Algorithmus).
+antworten:
+  - { code: 16.06.04_001, name: ChatGPT, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_002, name: Google Gemini, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_003, name: Microsoft Copilot, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_004, name: Claude, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_005, name: Perplexity, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_006, name: DeepSeek, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_007, name: Midjourney, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_008, name: Stable Diffusion, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_009, name: DALL-E, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_010, name: GitHub Copilot, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_011, name: Grok, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_012, name: Meta AI, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_013, name: Mistral AI, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_014, name: Llama, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_015, name: Le Chat, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_016, name: Character.AI, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_017, name: Siri, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_018, name: Alexa, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_019, name: Google Assistant, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_020, name: NotebookLM, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_021, name: DeepL, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_022, name: Grammarly, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_023, name: Canva Magic Studio, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 16.06.04_024, name: Adobe Firefly, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_025, name: Runway, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_026, name: Pika, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_027, name: Suno, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_028, name: Udio, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_029, name: ElevenLabs, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_030, name: Synthesia, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_031, name: Notion AI, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_032, name: Jasper, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_033, name: Writesonic, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_034, name: Hugging Face, aliase: [], pv_monat: 43, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_035, name: TensorFlow, aliase: [], pv_monat: 35, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_036, name: PyTorch, aliase: [], pv_monat: 29, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_037, name: Maschinelles Lernen, aliase: [], pv_monat: 24, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_038, name: Künstliche Intelligenz, aliase: [], pv_monat: 19, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_039, name: Neuronales Netz, aliase: [], pv_monat: 16, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_040, name: Deep Learning, aliase: [], pv_monat: 13, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_041, name: Sprachmodell, aliase: [], pv_monat: 11, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_042, name: LLM, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_043, name: Algorithmus, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_044, name: Prompt, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_045, name: Prompt Engineering, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_046, name: Chatbot, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_047, name: Generative KI, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_048, name: Computer Vision, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_049, name: Bilderkennung, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_050, name: Spracherkennung, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_051, name: Natural Language Processing, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_052, name: Training, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_053, name: Datensatz, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_054, name: Transformer, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_055, name: Halluzination, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 16.06.04_056, name: Fine-Tuning, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_057, name: Inferenz, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_058, name: Token, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_059, name: Embedding, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.04_060, name: KI-Agent, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }

@@ -1,0 +1,45 @@
+# Wie weit? Regio Bayern – Tag 18, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Landshut – Garmisch-Partenkirchen: 303 km über Eichstätt
+#   Landshut – Erlangen: 300 km über Coburg
+#   Garmisch-Partenkirchen – Erlangen: 343 km über Neu-Ulm, Eichstätt
+format: 2
+tag: 18
+netz: de-regio-bayern
+stationen:
+  - landshut
+  - garmisch
+  - erlangen
+trassen:
+  landshut>garmisch:
+    ueber: [eichstaett]
+    km: 303
+    ids: [landshut, freising, ingolstadt, eichstaett, donauwoerth, augsburg, kaufbeuren, fuessen, garmisch]
+  garmisch>landshut:
+    ueber: [eichstaett]
+    km: 303
+    ids: [garmisch, fuessen, kaufbeuren, augsburg, donauwoerth, eichstaett, ingolstadt, freising, landshut]
+  landshut>erlangen:
+    ueber: [coburg]
+    km: 300
+    ids: [landshut, regensburg, amberg, bayreuth, kulmbach, coburg, bamberg, erlangen]
+  erlangen>landshut:
+    ueber: [coburg]
+    km: 300
+    ids: [erlangen, bamberg, coburg, kulmbach, bayreuth, amberg, regensburg, landshut]
+  garmisch>erlangen:
+    ueber: [neu_ulm, eichstaett]
+    km: 343
+    ids: [garmisch, fuessen, kempten, memmingen, neu_ulm, donauwoerth, eichstaett, neumarkt, nuernberg, erlangen]
+  erlangen>garmisch:
+    ueber: [eichstaett, neu_ulm]
+    km: 343
+    ids: [erlangen, nuernberg, neumarkt, eichstaett, donauwoerth, neu_ulm, memmingen, kempten, fuessen, garmisch]
+hinfahrt:
+  - kat_bayern_e90_09_05_05
+  - kat_bayern_e90_05_01_10
+  - kat_bayern_e90_13_04_05
+  - kat_bayern_e90_12_01_10
+  - kat_bayern_e90_18_04_05
+  - kat_bayern_e90_21_03_10

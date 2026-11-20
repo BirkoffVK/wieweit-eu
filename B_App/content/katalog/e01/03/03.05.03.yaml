@@ -1,0 +1,86 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 03.05.03
+edition: "01"
+gruppe: "03"
+untergruppe: "03.05"
+frage: Nenne eine deutsche Stadt mit einer Straßenbahn oder Stadtbahn.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 03 Verkehr, Bahn & Autobahn.xlsx#03.05
+stand: 2026-11-19
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 9
+frage_quelle: Nenne eine deutsche Stadt mit einer Straßenbahn oder Stadtbahn.
+antworten:
+  - { code: 03.05.03_001, name: Berlin, aliase: [], pv_monat: 88080, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_002, name: München, aliase: [], pv_monat: 51645, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_034, name: Frankfurt am Main, aliase: [], pv_monat: 40380, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_026, name: Köln, aliase: [], pv_monat: 36090, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_004, name: Leipzig, aliase: [], pv_monat: 34950, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_048, name: Nürnberg, aliase: [], pv_monat: 34800, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_042, name: Freiburg im Breisgau, aliase: [], pv_monat: 33900, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_003, name: Dresden, aliase: [], pv_monat: 29370, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_041, name: Stuttgart, aliase: [], pv_monat: 29100, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_017, name: Hannover, aliase: [], pv_monat: 28935, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_025, name: Düsseldorf, aliase: [], pv_monat: 28875, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_038, name: Mannheim, aliase: [], pv_monat: 26820, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_016, name: Bremen, aliase: [], pv_monat: 25365, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_033, name: Aachen, aliase: [], pv_monat: 25365, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_012, name: Magdeburg, aliase: [], pv_monat: 24975, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_005, name: Halle (Saale), aliase: [], pv_monat: 24495, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_039, name: Heidelberg, aliase: [], pv_monat: 23865, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_047, name: Augsburg, aliase: [], pv_monat: 23820, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_019, name: Kassel, aliase: [], pv_monat: 23295, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_009, name: Chemnitz, aliase: [], pv_monat: 22560, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_040, name: Karlsruhe, aliase: [], pv_monat: 22065, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_035, name: Mainz, aliase: [], pv_monat: 21075, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_006, name: Erfurt, aliase: [], pv_monat: 19905, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_027, name: Bonn, aliase: [], pv_monat: 19770, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_046, name: Würzburg, aliase: [], pv_monat: 19755, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_023, name: Essen, aliase: [], pv_monat: 19620, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_043, name: Ulm, aliase: [], pv_monat: 19215, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_015, name: Schwerin, aliase: [], pv_monat: 18975, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_021, name: Dortmund, aliase: [], pv_monat: 18360, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_032, name: Wuppertal, aliase: [], pv_monat: 17895, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_050, name: Potsdam, aliase: [], pv_monat: 17670, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_037, name: Wiesbaden, aliase: [], pv_monat: 17325, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_018, name: Braunschweig, aliase: [], pv_monat: 16995, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_014, name: Rostock, aliase: [], pv_monat: 16890, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_020, name: Bielefeld, aliase: [], pv_monat: 16605, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_007, name: Jena, aliase: [], pv_monat: 16380, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_024, name: Duisburg, aliase: [], pv_monat: 15795, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_054, name: Görlitz, aliase: [], pv_monat: 15030, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_036, name: Darmstadt, aliase: [], pv_monat: 15015, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_053, name: Cottbus, aliase: [], pv_monat: 14520, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_045, name: Ludwigshafen am Rhein, aliase: [], pv_monat: 14265, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_044, name: Heilbronn, aliase: [], pv_monat: 13680, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_049, name: Saarbrücken, aliase: [], pv_monat: 13500, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_028, name: Krefeld, aliase: [], pv_monat: 12645, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_031, name: Gelsenkirchen, aliase: [], pv_monat: 12645, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_022, name: Bochum, aliase: [], pv_monat: 12135, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_060, name: Kaiserslautern, aliase: [], pv_monat: 12120, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_052, name: Frankfurt (Oder), aliase: [], pv_monat: 10365, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_030, name: Oberhausen, aliase: [], pv_monat: 9915, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_011, name: Plauen, aliase: [], pv_monat: 9390, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_029, name: Mülheim an der Ruhr, aliase: [], pv_monat: 9390, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_055, name: Nordhausen, aliase: [], pv_monat: 9255, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_010, name: Zwickau, aliase: [], pv_monat: 9225, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_008, name: Gera, aliase: [], pv_monat: 9210, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_059, name: Gotha, aliase: [], pv_monat: 9060, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_051, name: Brandenburg an der Havel, aliase: [], pv_monat: 9015, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_057, name: Naumburg (Saale), aliase: [], pv_monat: 8910, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 03.05.03_058, name: Halberstadt, aliase: [], pv_monat: 8220, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_013, name: Dessau-Roßlau, aliase: [], pv_monat: 5670, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.03_056, name: Bad Schandau, aliase: [], pv_monat: 3825, pv_quelle: wiki, status: Pregled, jackpot: true }

@@ -1,0 +1,56 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# status: entwurf | pruefen | bereit | verlaengern | inaktiv – u plan dana idu samo „bereit“.
+# pv_monat = medijan mjesečne posjećenosti de.wikipedia (pv_zeitraum); artikel = članak ako se razlikuje od imena.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 05.02.09
+edition: "01"
+gruppe: "05"
+untergruppe: "05.02"
+frage: Nenne eine Form von Urlaub (z. B. Pauschalreise, Kreuzfahrt).
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 05 Urlaub & Reisen.xlsx#05.02
+stand: 2026-11-19
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 8
+antworten:
+  - { code: 05.02.09_030, name: Pilgerreise, aliase: [], artikel: Wallfahrt, pv_monat: 1620, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 05.02.09_003, name: Kreuzfahrt, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Pregled }
+  - { code: 05.02.09_021, name: Roadtrip, aliase: [], artikel: Road Trip, pv_monat: 1170, pv_quelle: wiki, status: Pregled }
+  - { code: 05.02.09_027, name: Safari, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Pregled }
+  - { code: 05.02.09_007, name: Rundreise, aliase: [], artikel: Reise, pv_monat: 495, pv_quelle: wiki, status: Pregled }
+  - { code: 05.02.09_013, name: Aktivurlaub, aliase: [], artikel: Reise, pv_monat: 495, pv_quelle: wiki, status: Pregled }
+  - { code: 05.02.09_020, name: Fernreise, aliase: [], artikel: Reise, pv_monat: 495, pv_quelle: wiki, status: Pregled }
+  - { code: 05.02.09_001, name: Pauschalreise, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Pregled }
+  - { code: 05.02.09_026, name: Backpacking, aliase: [], artikel: Rucksacktourismus, pv_monat: 330, pv_quelle: wiki, status: Pregled }
+  - { code: 05.02.09_016, name: Cluburlaub, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Pregled }
+  - { code: 05.02.09_002, name: Individualreise, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled }
+  - { code: 05.02.09_014, name: Abenteuerurlaub, aliase: [], artikel: Abenteuerreise, pv_monat: 60, pv_quelle: wiki, status: Pregled }
+  - { code: 05.02.09_006, name: Städtereise, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Pregled }
+  - { code: 05.02.09_029, name: Sprachreise, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 05.02.09_004, name: Strandurlaub, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.02.09_005, name: Badeurlaub, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.02.09_008, name: Campingurlaub, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.02.09_009, name: Wanderurlaub, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.02.09_010, name: Skiurlaub, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.02.09_011, name: Winterurlaub, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.02.09_012, name: Wellnessurlaub, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.02.09_015, name: Familienurlaub, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.02.09_017, name: All-inclusive-Urlaub, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.02.09_018, name: Kurzurlaub, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.02.09_019, name: Wochenendtrip, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.02.09_022, name: Fahrradurlaub, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.02.09_023, name: Segelurlaub, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.02.09_024, name: Busreise, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.02.09_025, name: Bahnreise, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.02.09_028, name: Bildungsreise, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 05.02.09_031, name: Kulturreise, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.02.09_032, name: Inselurlaub, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.02.09_033, name: Last-minute-Reise, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }

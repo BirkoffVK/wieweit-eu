@@ -1,0 +1,47 @@
+# Wie weit? Regio Bayern – Tag 32, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Aschaffenburg – Memmingen: 359 km über Kaufbeuren
+#   Aschaffenburg – Nürnberg: 320 km über Bayreuth, Amberg
+#   Memmingen – Nürnberg: 307 km über Starnberg, Ansbach
+format: 2
+tag: 32
+netz: de-regio-bayern
+test_opce: true
+stationen:
+  - aschaffenburg
+  - memmingen
+  - nuernberg
+trassen:
+  aschaffenburg>memmingen:
+    ueber: [kaufbeuren]
+    km: 359
+    ids: [aschaffenburg, wuerzburg, rothenburg, ansbach, gunzenhausen, noerdlingen, donauwoerth, augsburg, kaufbeuren, memmingen]
+  memmingen>aschaffenburg:
+    ueber: [kaufbeuren]
+    km: 359
+    ids: [memmingen, kaufbeuren, augsburg, donauwoerth, noerdlingen, gunzenhausen, ansbach, rothenburg, wuerzburg, aschaffenburg]
+  aschaffenburg>nuernberg:
+    ueber: [bayreuth, amberg]
+    km: 320
+    ids: [aschaffenburg, bad_kissingen, schweinfurt, bamberg, bayreuth, amberg, neumarkt, nuernberg]
+  nuernberg>aschaffenburg:
+    ueber: [amberg, bayreuth]
+    km: 320
+    ids: [nuernberg, neumarkt, amberg, bayreuth, bamberg, schweinfurt, bad_kissingen, aschaffenburg]
+  memmingen>nuernberg:
+    ueber: [starnberg, ansbach]
+    km: 307
+    ids: [memmingen, kaufbeuren, starnberg, augsburg, donauwoerth, noerdlingen, gunzenhausen, ansbach, nuernberg]
+  nuernberg>memmingen:
+    ueber: [ansbach, starnberg]
+    km: 307
+    ids: [nuernberg, ansbach, gunzenhausen, noerdlingen, donauwoerth, augsburg, starnberg, kaufbeuren, memmingen]
+hinfahrt:
+  - staedte_bw
+  - franzoesische_kueche
+  - elemente_metall
+  - moebel
+  - flugtiere
+  - schlager

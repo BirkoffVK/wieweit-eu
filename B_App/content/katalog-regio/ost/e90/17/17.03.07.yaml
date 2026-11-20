@@ -1,0 +1,54 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 17.03.07
+edition: "90"
+test: true
+gruppe: "17"
+untergruppe: "17.03"
+frage: Was macht man beim klassischen Frühjahrsputz im Haus oder Garten?
+grenzen: null
+bereich: kultur
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (17.03.07) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 10
+antworten:
+  - { code: 17.03.07_001, name: Fenster putzen, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 17.03.07_002, name: Staub wischen, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 17.03.07_003, name: Staubsaugen, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 17.03.07_004, name: Boden wischen, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 17.03.07_005, name: Teppich reinigen, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 17.03.07_006, name: Vorhänge waschen, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 17.03.07_007, name: Kleiderschrank ausmisten, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 17.03.07_008, name: Keller aufräumen, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 17.03.07_009, name: Dachboden entrümpeln, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 17.03.07_010, name: Möbel reinigen, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 17.03.07_011, name: Küche putzen, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 17.03.07_012, name: Backofen reinigen, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 17.03.07_013, name: Kühlschrank reinigen, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 17.03.07_014, name: Bad putzen, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 17.03.07_015, name: Fliesen schrubben, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 17.03.07_016, name: Müll entsorgen, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 17.03.07_017, name: Garten aufräumen, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 17.03.07_018, name: Laub zusammenrechen, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 17.03.07_019, name: Beete vorbereiten, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 17.03.07_020, name: Unkraut jäten, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 17.03.07_021, name: Rasen mähen, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 17.03.07_022, name: Hecke schneiden, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 17.03.07_023, name: Blumen pflanzen, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 17.03.07_024, name: Fensterrahmen reinigen, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 17.03.07_025, name: Garage aufräumen, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 17.03.07_026, name: Balkon reinigen, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 17.03.07_027, name: Terrasse reinigen, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 17.03.07_028, name: Gartenmöbel säubern, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }

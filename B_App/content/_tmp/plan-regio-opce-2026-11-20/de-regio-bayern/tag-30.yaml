@@ -1,0 +1,47 @@
+# Wie weit? Regio Bayern – Tag 30, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Nördlingen – Altötting: 313 km über Landshut, Deggendorf
+#   Nördlingen – Füssen: 302 km über Freising, Kempten (Allgäu)
+#   Altötting – Füssen: 312 km über Ingolstadt, Kempten (Allgäu)
+format: 2
+tag: 30
+netz: de-regio-bayern
+test_opce: true
+stationen:
+  - noerdlingen
+  - altoetting
+  - fuessen
+trassen:
+  noerdlingen>altoetting:
+    ueber: [landshut, deggendorf]
+    km: 313
+    ids: [noerdlingen, donauwoerth, augsburg, freising, landshut, straubing, deggendorf, altoetting]
+  altoetting>noerdlingen:
+    ueber: [deggendorf, landshut]
+    km: 313
+    ids: [altoetting, deggendorf, straubing, landshut, freising, augsburg, donauwoerth, noerdlingen]
+  noerdlingen>fuessen:
+    ueber: [freising, kempten]
+    km: 302
+    ids: [noerdlingen, donauwoerth, augsburg, freising, muenchen, starnberg, kaufbeuren, kempten, fuessen]
+  fuessen>noerdlingen:
+    ueber: [kempten, freising]
+    km: 302
+    ids: [fuessen, kempten, kaufbeuren, starnberg, muenchen, freising, augsburg, donauwoerth, noerdlingen]
+  altoetting>fuessen:
+    ueber: [ingolstadt, kempten]
+    km: 312
+    ids: [altoetting, landshut, freising, ingolstadt, augsburg, kaufbeuren, kempten, fuessen]
+  fuessen>altoetting:
+    ueber: [kempten, ingolstadt]
+    km: 312
+    ids: [fuessen, kempten, kaufbeuren, augsburg, ingolstadt, freising, landshut, altoetting]
+hinfahrt:
+  - reptilien
+  - offen_gelb
+  - fruehstueck
+  - kinderbuecher
+  - bundeslaender_de
+  - raumfahrer

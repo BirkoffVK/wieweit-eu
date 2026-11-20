@@ -1,0 +1,47 @@
+# Wie weit? Regio Nord – Tag 37, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Nienburg/Weser – Schleswig: 347 km über Bremerhaven, Bad Oldesloe
+#   Nienburg/Weser – Norden: 339 km über Celle
+#   Schleswig – Norden: 378 km über Bad Oldesloe
+format: 2
+tag: 37
+netz: de-regio-nord
+test_opce: true
+stationen:
+  - nienburg_weser
+  - schleswig
+  - norden
+trassen:
+  nienburg_weser>schleswig:
+    ueber: [bremerhaven, bad_oldesloe]
+    km: 347
+    ids: [nienburg_weser, verden, bremen, bremerhaven, stade, hamburg, bad_oldesloe, neumuenster, rendsburg, schleswig]
+  schleswig>nienburg_weser:
+    ueber: [bad_oldesloe, bremerhaven]
+    km: 347
+    ids: [schleswig, rendsburg, neumuenster, bad_oldesloe, hamburg, stade, bremerhaven, bremen, verden, nienburg_weser]
+  nienburg_weser>norden:
+    ueber: [celle]
+    km: 339
+    ids: [nienburg_weser, hannover, celle, soltau, verden, bremen, oldenburg, leer, emden, norden]
+  norden>nienburg_weser:
+    ueber: [celle]
+    km: 339
+    ids: [norden, emden, leer, oldenburg, bremen, verden, soltau, celle, hannover, nienburg_weser]
+  schleswig>norden:
+    ueber: [bad_oldesloe]
+    km: 378
+    ids: [schleswig, rendsburg, neumuenster, bad_oldesloe, hamburg, stade, bremerhaven, oldenburg, leer, emden, norden]
+  norden>schleswig:
+    ueber: [bad_oldesloe]
+    km: 378
+    ids: [norden, emden, leer, oldenburg, bremerhaven, stade, hamburg, bad_oldesloe, neumuenster, rendsburg, schleswig]
+hinfahrt:
+  - edelsteine
+  - asiatische_gerichte
+  - berufe_krankenhaus
+  - weihnachtsbraeuche
+  - sportgeraete
+  - blumen

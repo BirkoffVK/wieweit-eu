@@ -1,0 +1,45 @@
+# Wie weit? Regio West – Tag 4, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Gummersbach – Saarlouis: 313 km über Düren, Homburg
+#   Gummersbach – Minden: 305 km über Krefeld
+#   Saarlouis – Minden: 396 km über Koblenz
+format: 2
+tag: 4
+netz: de-regio-west
+stationen:
+  - gummersbach
+  - saarlouis
+  - minden
+trassen:
+  gummersbach>saarlouis:
+    ueber: [dueren, homburg]
+    km: 313
+    ids: [gummersbach, koeln, dueren, euskirchen, mayen, cochem, idar_oberstein, homburg, saarbruecken, saarlouis]
+  saarlouis>gummersbach:
+    ueber: [homburg, dueren]
+    km: 313
+    ids: [saarlouis, saarbruecken, homburg, idar_oberstein, cochem, mayen, euskirchen, dueren, koeln, gummersbach]
+  gummersbach>minden:
+    ueber: [krefeld]
+    km: 305
+    ids: [gummersbach, wuppertal, duesseldorf, krefeld, duisburg, essen, bochum, recklinghausen, muenster, guetersloh, bielefeld, minden]
+  minden>gummersbach:
+    ueber: [krefeld]
+    km: 305
+    ids: [minden, bielefeld, guetersloh, muenster, recklinghausen, bochum, essen, duisburg, krefeld, duesseldorf, wuppertal, gummersbach]
+  saarlouis>minden:
+    ueber: [koblenz]
+    km: 396
+    ids: [saarlouis, trier, cochem, mayen, koblenz, siegen, winterberg, brilon, paderborn, detmold, minden]
+  minden>saarlouis:
+    ueber: [koblenz]
+    km: 396
+    ids: [minden, detmold, paderborn, brilon, winterberg, siegen, koblenz, mayen, cochem, trier, saarlouis]
+hinfahrt:
+  - kat_west_e90_21_05_03
+  - kat_west_e90_23_03_03
+  - kat_west_e90_02_02_03
+  - kat_west_e90_24_04_03
+  - kat_west_e90_19_05_03
+  - kat_west_e90_08_01_03

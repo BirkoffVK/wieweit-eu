@@ -1,0 +1,45 @@
+# Wie weit? Regio West – Tag 30, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Mönchengladbach – Saarbrücken: 331 km über Bingen am Rhein, Pirmasens
+#   Mönchengladbach – Lippstadt: 307 km über Euskirchen, Münster
+#   Saarbrücken – Lippstadt: 372 km über Paderborn
+format: 2
+tag: 30
+netz: de-regio-west
+stationen:
+  - moenchengladbach
+  - saarbruecken
+  - lippstadt
+trassen:
+  moenchengladbach>saarbruecken:
+    ueber: [bingen, pirmasens]
+    km: 331
+    ids: [moenchengladbach, dueren, euskirchen, mayen, koblenz, bingen, bad_kreuznach, kaiserslautern, pirmasens, homburg, saarbruecken]
+  saarbruecken>moenchengladbach:
+    ueber: [pirmasens, bingen]
+    km: 331
+    ids: [saarbruecken, homburg, pirmasens, kaiserslautern, bad_kreuznach, bingen, koblenz, mayen, euskirchen, dueren, moenchengladbach]
+  moenchengladbach>lippstadt:
+    ueber: [euskirchen, muenster]
+    km: 307
+    ids: [moenchengladbach, dueren, euskirchen, koeln, wuppertal, bochum, recklinghausen, muenster, hamm, soest, lippstadt]
+  lippstadt>moenchengladbach:
+    ueber: [muenster, euskirchen]
+    km: 307
+    ids: [lippstadt, soest, hamm, muenster, recklinghausen, bochum, wuppertal, koeln, euskirchen, dueren, moenchengladbach]
+  saarbruecken>lippstadt:
+    ueber: [paderborn]
+    km: 372
+    ids: [saarbruecken, homburg, idar_oberstein, cochem, mayen, koblenz, siegen, winterberg, brilon, paderborn, lippstadt]
+  lippstadt>saarbruecken:
+    ueber: [paderborn]
+    km: 372
+    ids: [lippstadt, paderborn, brilon, winterberg, siegen, koblenz, mayen, cochem, idar_oberstein, homburg, saarbruecken]
+hinfahrt:
+  - kat_west_e90_08_03_03
+  - kat_west_e90_05_06_08
+  - kat_west_e90_21_03_08
+  - kat_west_e90_22_04_03
+  - kat_west_e90_07_03_08
+  - kat_west_e90_24_03_03

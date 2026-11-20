@@ -1,0 +1,47 @@
+# Wie weit? Regio Ost – Tag 40, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Quedlinburg – Hoyerswerda: 305 km über Bautzen
+#   Quedlinburg – Neubrandenburg: 314 km über Halle (Saale)
+#   Hoyerswerda – Neubrandenburg: 366 km über Berlin
+format: 2
+tag: 40
+netz: de-regio-ost
+test_opce: true
+stationen:
+  - quedlinburg
+  - hoyerswerda
+  - neubrandenburg
+trassen:
+  quedlinburg>hoyerswerda:
+    ueber: [bautzen]
+    km: 305
+    ids: [quedlinburg, halle, leipzig, riesa, meissen, dresden, bad_schandau, bautzen, hoyerswerda]
+  hoyerswerda>quedlinburg:
+    ueber: [bautzen]
+    km: 305
+    ids: [hoyerswerda, bautzen, bad_schandau, dresden, meissen, riesa, leipzig, halle, quedlinburg]
+  quedlinburg>neubrandenburg:
+    ueber: [halle]
+    km: 314
+    ids: [quedlinburg, halle, dessau_rosslau, brandenburg, neuruppin, neustrelitz, neubrandenburg]
+  neubrandenburg>quedlinburg:
+    ueber: [halle]
+    km: 314
+    ids: [neubrandenburg, neustrelitz, neuruppin, brandenburg, dessau_rosslau, halle, quedlinburg]
+  hoyerswerda>neubrandenburg:
+    ueber: [berlin]
+    km: 366
+    ids: [hoyerswerda, cottbus, eisenhuettenstadt, frankfurt_oder, eberswalde, berlin, oranienburg, neuruppin, neustrelitz, neubrandenburg]
+  neubrandenburg>hoyerswerda:
+    ueber: [berlin]
+    km: 366
+    ids: [neubrandenburg, neustrelitz, neuruppin, oranienburg, berlin, eberswalde, frankfurt_oder, eisenhuettenstadt, cottbus, hoyerswerda]
+hinfahrt:
+  - offen_supermarkt
+  - kinderbuecher
+  - haiarten
+  - sportarten_ball
+  - staedte_italien
+  - elektrogeraete

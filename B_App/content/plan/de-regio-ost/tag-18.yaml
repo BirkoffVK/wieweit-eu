@@ -1,0 +1,45 @@
+# Wie weit? Regio Ost – Tag 18, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Schwedt/Oder – Rügen: 306 km über Rostock
+#   Schwedt/Oder – Cottbus: 365 km über Prenzlau, Neuruppin
+#   Rügen – Cottbus: 400 km über Schwedt/Oder
+format: 2
+tag: 18
+netz: de-regio-ost
+stationen:
+  - schwedt_oder
+  - ruegen
+  - cottbus
+trassen:
+  schwedt_oder>ruegen:
+    ueber: [rostock]
+    km: 306
+    ids: [schwedt_oder, prenzlau, neustrelitz, waren, guestrow, rostock, stralsund, ruegen]
+  ruegen>schwedt_oder:
+    ueber: [rostock]
+    km: 306
+    ids: [ruegen, stralsund, rostock, guestrow, waren, neustrelitz, prenzlau, schwedt_oder]
+  schwedt_oder>cottbus:
+    ueber: [prenzlau, neuruppin]
+    km: 365
+    ids: [schwedt_oder, prenzlau, neustrelitz, neuruppin, oranienburg, eberswalde, frankfurt_oder, eisenhuettenstadt, cottbus]
+  cottbus>schwedt_oder:
+    ueber: [neuruppin, prenzlau]
+    km: 365
+    ids: [cottbus, eisenhuettenstadt, frankfurt_oder, eberswalde, oranienburg, neuruppin, neustrelitz, prenzlau, schwedt_oder]
+  ruegen>cottbus:
+    ueber: [schwedt_oder]
+    km: 400
+    ids: [ruegen, stralsund, greifswald, neubrandenburg, prenzlau, schwedt_oder, eberswalde, frankfurt_oder, eisenhuettenstadt, cottbus]
+  cottbus>ruegen:
+    ueber: [schwedt_oder]
+    km: 400
+    ids: [cottbus, eisenhuettenstadt, frankfurt_oder, eberswalde, schwedt_oder, prenzlau, neubrandenburg, greifswald, stralsund, ruegen]
+hinfahrt:
+  - kat_ost_e90_02_01_07
+  - kat_ost_e90_08_02_02
+  - kat_ost_e90_13_02_02
+  - kat_ost_e90_11_03_02
+  - kat_ost_e90_07_02_07
+  - kat_ost_e90_04_02_02

@@ -1,0 +1,57 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 05.03.02
+edition: "01"
+gruppe: "05"
+untergruppe: "05.03"
+frage: Nenne einen Gegenstand aus einem Wohnmobil oder Wohnwagen.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 05 Urlaub & Reisen.xlsx#05.03
+stand: 2026-11-19
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 7
+frage_quelle: Nenne einen Gegenstand aus einem Wohnmobil oder Wohnwagen.
+antworten:
+  - { code: 05.03.02_010, name: Toilette, aliase: [], pv_monat: 3915, pv_quelle: wiki, status: Pregled }
+  - { code: 05.03.02_008, name: Kühlschrank, aliase: [], pv_monat: 2775, pv_quelle: wiki, status: Pregled }
+  - { code: 05.03.02_009, name: Gefrierfach, aliase: [], artikel: Kühlschrank, pv_monat: 2775, pv_quelle: wiki, status: Pregled }
+  - { code: 05.03.02_022, name: Wechselrichter, aliase: [], pv_monat: 2625, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 05.03.02_017, name: Klimaanlage, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Pregled }
+  - { code: 05.03.02_026, name: Fernseher, aliase: [], artikel: Fernsehgerät, pv_monat: 1050, pv_quelle: wiki, status: Pregled }
+  - { code: 05.03.02_011, name: Dusche, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Pregled }
+  - { code: 05.03.02_002, name: Matratze, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Pregled }
+  - { code: 05.03.02_001, name: Bett, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Pregled }
+  - { code: 05.03.02_023, name: Gasflasche, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Pregled }
+  - { code: 05.03.02_004, name: Tisch, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Pregled }
+  - { code: 05.03.02_020, name: Solaranlage, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Pregled }
+  - { code: 05.03.02_005, name: Küche, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Pregled }
+  - { code: 05.03.02_024, name: Schrank, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Pregled }
+  - { code: 05.03.02_012, name: Waschbecken, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Pregled }
+  - { code: 05.03.02_016, name: Heizung, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Pregled }
+  - { code: 05.03.02_018, name: Markise, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 05.03.02_007, name: Spüle, aliase: [], artikel: Spülbecken, pv_monat: 195, pv_quelle: wiki, status: Pregled }
+  - { code: 05.03.02_013, name: Wassertank, aliase: [], artikel: Wasserspeicher, pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 05.03.02_019, name: Dachfenster, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Pregled }
+  - { code: 05.03.02_028, name: Fahrradträger, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Pregled }
+  - { code: 05.03.02_031, name: Mückennetz, aliase: [], artikel: Moskitonetz, pv_monat: 60, pv_quelle: wiki, status: Pregled }
+  - { code: 05.03.02_003, name: Sitzbank, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 05.03.02_006, name: Kocher, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 05.03.02_014, name: Abwassertank, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.03.02_015, name: Frischwassertank, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.03.02_021, name: Batterie, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 05.03.02_025, name: Staufach, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.03.02_027, name: Campinggeschirr, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.03.02_029, name: Trittstufe, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 05.03.02_030, name: Verdunklungsrollo, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }

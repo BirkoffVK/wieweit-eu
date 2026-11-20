@@ -1,0 +1,60 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 05.02.07
+edition: "90"
+test: true
+gruppe: "05"
+untergruppe: "05.02"
+frage: Nenne ein bekanntes Wein- oder Genussreiseziel in Europa.
+grenzen: null
+bereich: geografie
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (05.02.07) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 6
+antworten:
+  - { code: 05.02.07_017, name: Südtirol, aliase: [], pv_monat: 28815, pv_quelle: wiki, status: Pregled }
+  - { code: 05.02.07_030, name: Kreta, aliase: [], pv_monat: 25800, pv_quelle: wiki, status: Pregled }
+  - { code: 05.02.07_006, name: Elsass, aliase: [], pv_monat: 13725, pv_quelle: wiki, status: Pregled }
+  - { code: 05.02.07_001, name: Toskana, aliase: [], pv_monat: 13515, pv_quelle: wiki, status: Pregled }
+  - { code: 05.02.07_015, name: Steiermark, aliase: [], pv_monat: 13470, pv_quelle: wiki, status: Pregled }
+  - { code: 05.02.07_010, name: Mosel, aliase: [], pv_monat: 13050, pv_quelle: wiki, status: Pregled }
+  - { code: 05.02.07_016, name: Burgenland, aliase: [], pv_monat: 11895, pv_quelle: wiki, status: Pregled }
+  - { code: 05.02.07_023, name: Porto, aliase: [], pv_monat: 11460, pv_quelle: wiki, status: Pregled }
+  - { code: 05.02.07_002, name: Piemont, aliase: [], pv_monat: 10575, pv_quelle: wiki, status: Pregled }
+  - { code: 05.02.07_028, name: Katalonien, aliase: [], pv_monat: 10275, pv_quelle: wiki, status: Pregled }
+  - { code: 05.02.07_004, name: Bordeaux, aliase: [], pv_monat: 7980, pv_quelle: wiki, status: Pregled }
+  - { code: 05.02.07_018, name: Trentino, aliase: [], pv_monat: 7845, pv_quelle: wiki, status: Pregled }
+  - { code: 05.02.07_033, name: Tessin, aliase: [], artikel: Kanton Tessin, pv_monat: 7740, pv_quelle: wiki, status: Pregled }
+  - { code: 05.02.07_003, name: Burgund, aliase: [], pv_monat: 7620, pv_quelle: wiki, status: Pregled }
+  - { code: 05.02.07_031, name: Santorin, aliase: [], pv_monat: 7470, pv_quelle: wiki, status: Pregled }
+  - { code: 05.02.07_019, name: Venetien, aliase: [], pv_monat: 6810, pv_quelle: wiki, status: Pregled }
+  - { code: 05.02.07_014, name: Wachau, aliase: [], pv_monat: 5145, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 05.02.07_007, name: Provence, aliase: [], pv_monat: 4365, pv_quelle: wiki, status: Pregled }
+  - { code: 05.02.07_005, name: Champagne, aliase: [], pv_monat: 4350, pv_quelle: wiki, status: Pregled }
+  - { code: 05.02.07_013, name: Rheinhessen, aliase: [], pv_monat: 3915, pv_quelle: wiki, status: Pregled }
+  - { code: 05.02.07_029, name: Alentejo, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Pregled }
+  - { code: 05.02.07_011, name: Rheingau, aliase: [], pv_monat: 1770, pv_quelle: wiki, status: Pregled }
+  - { code: 05.02.07_021, name: Languedoc, aliase: [], pv_monat: 1455, pv_quelle: wiki, status: Pregled }
+  - { code: 05.02.07_025, name: Ribera del Duero, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Pregled }
+  - { code: 05.02.07_008, name: Loiretal, aliase: [], artikel: Tal der Loire, pv_monat: 705, pv_quelle: wiki, status: Pregled }
+  - { code: 05.02.07_032, name: Tokaj, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 05.02.07_027, name: Penedès, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Pregled }
+  - { code: 05.02.07_009, name: Rhônetal, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 05.02.07_012, name: Pfalz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 05.02.07_020, name: Chianti, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 05.02.07_022, name: Douro-Tal, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.02.07_024, name: Rioja, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 05.02.07_026, name: Priorat, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 05.02.07_034, name: Wallis, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }

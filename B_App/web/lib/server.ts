@@ -5,14 +5,20 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { Antwort, Ergebnis, Frage } from "./typen";
 import type { Ende } from "./fahrt";
+import { D, SPIEL_ID } from "./spieldaten";
 
 const URL_ = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 const KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "";
 export const SERVER_AKTIV = !!URL_ && !!KEY && process.env.NEXT_PUBLIC_WIEWEIT_LOKAL !== "1";
 
-// isto kao START_DATUM u Spiel.tsx i scripts/supabase-tage.mjs: Tag 1 = 16. 11. 2026
-const TAG1 = Date.UTC(2026, 10, 16);
-export const datumFuerTag = (n: number) => new Date(TAG1 + (n - 1) * 86400000).toISOString().slice(0, 10);
+// isto kao START_DATUM u Spiel.tsx i scripts/supabase-tage.mjs: Tag 1 = start igre (glavna igra 16. 11. 2026;
+// Sprint 10b: po igri iz content/spiele.yaml)
+// Sprint 12: Tag 1 aktivne lige (ne konstanta modula – liga se mijenja u igri)
+const tag1 = () => {
+  const [j, m, d] = (D.spiel?.start ?? "2026-11-16").split("-").map(Number);
+  return Date.UTC(j, m - 1, d);
+};
+export const datumFuerTag = (n: number) => new Date(tag1() + (n - 1) * 86400000).toISOString().slice(0, 10);
 
 let client: SupabaseClient | null = null;
 function sb(): SupabaseClient {
@@ -42,9 +48,14 @@ export class ServerFehler extends Error {
   }
 }
 
+// Sprint 10a: izdanje igre (spiele.id) – "de" je zadano na serveru. Sprint 12: aktivna liga u trenutku poziva;
+// poziv može navesti i drugu ligu (body.spiel, npr. Fahrtenbuch svih liga).
 async function rufen<T>(body: Record<string, unknown>): Promise<T> {
   await sitzung();
-  const { data, error } = await sb().functions.invoke("fahrt", { body });
+  const spiel = typeof body.spiel === "string" ? body.spiel : SPIEL_ID;
+  const { spiel: _s, ...rest } = body;
+  void _s;
+  const { data, error } = await sb().functions.invoke("fahrt", { body: spiel === "de" ? rest : { ...rest, spiel } });
   if (error) {
     let msg = "Keine Verbindung zum Server";
     let status = 0;
@@ -123,7 +134,23 @@ export const serverAntwort = (b: {
 
 export const serverHin = (p: HinPaket) => rufen<{ status: ServerStatus; fahrt: ServerFahrt }>({ aktion: "hin", ...p });
 export const serverRueck = (p: RueckPaket) => rufen<{ status: ServerStatus; fahrt: ServerFahrt }>({ aktion: "rueck", ...p });
-export const serverFahrt = (datum: string) => rufen<{ fahrt: ServerFahrt | null }>({ aktion: "fahrt", datum });
+export const serverFahrt = (datum: string, spiel?: string) => rufen<{ fahrt: ServerFahrt | null }>({ aktion: "fahrt", datum, ...(spiel ? { spiel } : {}) });
+// 04c: Tagesstand – uživo nakon vožnje; hin/rueck = null dok nema min (20) službenih vožnji dana
+export type Histogramm = { n: number; radar: number; avg: number | null; max: number | null; bins: number[]; hinter?: number; vor?: number; gleich?: number };
+export type Tagesstand = {
+  fahrten: number;
+  min: number;
+  hin: Histogramm | null;
+  rueck: Histogramm | { n: number } | null;
+  stand: string;
+  offiziell: boolean;
+};
+export const serverTagesstand = (b: { datum: string; hin?: number; hin_radar?: boolean; rueck?: number; rueck_radar?: boolean }) =>
+  rufen<Tagesstand>({ aktion: "tagesstand", ...b });
+
+// 04a: jedan nepriznati upis po pitanju kandidira se za popis (nr iz Ergebnis.kandidatur.upisi); vraća osvježenu vožnju
+export const serverKandidat = (b: { datum: string; richtung: "hin" | "rueck"; position: number; nr: number }) =>
+  rufen<{ fahrt: ServerFahrt }>({ aktion: "kandidat", ...b });
 
 // ---------- račun: prijava e-poštom (6-znamenkasti kod), odluka 17. 11. 2026 ----------
 // Anonimni igrač → updateUser({ email }) → kod (email_change) → isti identitet postaje račun (povijest ostaje).
@@ -232,6 +259,7 @@ export async function profilLaden(): Promise<Profil | null> {
 export const profilSpeichern = (p: Partial<Omit<Profil, "fahrgast_nr">>) => rufen<Profil>({ aktion: "profil", ...p });
 
 export type MeineFahrt = {
+  spiel: string; // Sprint 12: liga vožnje (daily_offers.country)
   datum: string;
   origin: string;
   destination: string;
@@ -241,19 +269,25 @@ export type MeineFahrt = {
   rueck_result: Ende | null;
 };
 
-// vlastite vožnje sa servera (RLS: samo svoje) – za bilancu putnika
+// vlastite vožnje sa servera (RLS: samo svoje) – za bilancu putnika i Fahrtenbuch (06a).
+// Sprint 12: vožnje SVIH liga (polje spiel); bilanca filtrira na aktivnu ligu, Fahrtenbuch pokazuje sve.
 export async function meineFahrten(): Promise<MeineFahrt[]> {
   await sitzung();
   const { data, error } = await sb()
     .from("journeys")
-    .select("origin, destination, hin_completed_at, superseded_at, hin_result, rueck_result, daily_offers(game_date)")
+    .select("origin, destination, hin_completed_at, superseded_at, hin_result, rueck_result, daily_offers(game_date, country)")
     .order("hin_completed_at");
   if (error) throw new ServerFehler(error.message, 0);
   // ugniježđeni redak (daily_offers) dolazi kao objekt ili niz
+  type Of = { game_date: string; country?: string };
+  const angebot = (r: Record<string, unknown>): Of | null => {
+    const d = r.daily_offers as Of | Of[] | null;
+    return Array.isArray(d) ? (d[0] ?? null) : d;
+  };
   return (data ?? []).map((r: Record<string, unknown>) => {
-    const d = r.daily_offers as { game_date: string } | { game_date: string }[] | null;
-    const datum = Array.isArray(d) ? (d[0]?.game_date ?? "") : (d?.game_date ?? "");
+    const datum = angebot(r)?.game_date ?? "";
     return {
+      spiel: angebot(r)?.country ?? "de",
       datum,
       origin: r.origin as string,
       destination: r.destination as string,
@@ -265,19 +299,70 @@ export async function meineFahrten(): Promise<MeineFahrt[]> {
   });
 }
 
+// 06a: ima li igrač pravo na detalje starijih vožnji (samo prikaz; server provjerava sam)
+export async function meinArchiv(): Promise<boolean> {
+  await sitzung();
+  const { data, error } = await sb().rpc("mein_archiv");
+  if (error) return false; // migracija 06a još nije pokrenuta → kao bez prava
+  return data === true;
+}
+
+// ---------- 06b: Abo i proba (odluke Kresimira 20. 11. 2026) – samo prikaz; prava provjeravaju baza i server ----------
+export type AboStatus = {
+  angemeldet: boolean;
+  abo: { status: string; plan: "monat" | "jahr" | null; bis: string | null; gekuendigt_zum: string | null; aktiv: boolean; quelle: string } | null;
+  probe: { regio: string | null; seit: string; bis: string | null; aktiv: boolean } | null;
+  probe_moeglich: boolean;
+  heimat: string | null;
+  heimat_regio: string | null;
+  fahrtenbuch: boolean;
+  premium: boolean;
+  spiele: string[]; // premium igre (Regio) koje smije igrati
+};
+
+// null = migracija 06b još nije pokrenuta (ili nema veze)
+export async function meinStatus(): Promise<AboStatus | null> {
+  await sitzung();
+  const { data, error } = await sb().rpc("mein_status");
+  if (error) return null;
+  return data as AboStatus;
+}
+
+export async function probeStarten(regio: string): Promise<AboStatus> {
+  await sitzung();
+  const { data, error } = await sb().rpc("probe_starten", { p_regio: regio });
+  if (error) throw new ServerFehler(error.message, 400);
+  return data as AboStatus;
+}
+
+// ID i e-pošta prijavljenog igrača (za Paddle checkout: custom_data.user_id)
+export async function kaeufer(): Promise<{ uid: string; email: string } | null> {
+  await sitzung();
+  const { data } = await sb().auth.getSession();
+  const u = data.session?.user;
+  return u && !u.is_anonymous && u.email ? { uid: u.id, email: u.email } : null;
+}
+
+// privremene poveznice Paddle portala (otkaz jednim klikom, način plaćanja, pregled) – ne spremati
+export const aboVerwalten = () => rufen<{ uebersicht: string; kuendigen: string | null; zahlungsart: string | null }>({ aktion: "abo_verwalten" });
+
 // DSGVO: sve što server o igraču zna (profil, vožnje, odgovori, događaji) kao jedna JSON datoteka
 export async function datenExport(): Promise<Record<string, unknown>> {
   await sitzung();
   const { data: s } = await sb().auth.getSession();
   const u = s.session?.user;
-  const [profil, fahrten, antworten, ereignisse] = await Promise.all([
+  // 06a: odgovori i događaji starijih vožnji su u tablicama zaključani (Fahrtenbuch) – izvoz ide preko daten_export,
+  // koji uvijek vraća sve vlastito (DSGVO)
+  const [profil, fahrten, ex] = await Promise.all([
     sb().from("profiles").select("*").maybeSingle(),
-    sb().from("journeys").select("*, daily_offers(game_date)").order("hin_completed_at"),
-    sb().from("journey_answers").select("*"),
-    sb().from("journey_events").select("*").order("created_at"),
+    sb().from("journeys").select("*, daily_offers(game_date, country)").order("hin_completed_at"),
+    sb().rpc("daten_export"),
   ]);
-  const fehler = profil.error ?? fahrten.error ?? antworten.error ?? ereignisse.error;
+  const fehler = profil.error ?? fahrten.error ?? ex.error;
   if (fehler) throw new ServerFehler(fehler.message, 0);
+  const x = (ex.data ?? {}) as { antworten?: unknown[]; ereignisse?: unknown[]; rechte?: unknown[] };
+  const antworten = { data: x.antworten ?? [] };
+  const ereignisse = { data: x.ereignisse ?? [] };
   return {
     erstellt: new Date().toISOString(),
     spiel: "Wie weit? (wieweit.com) – ein Spiel von dabrory.games",
@@ -286,6 +371,7 @@ export async function datenExport(): Promise<Record<string, unknown>> {
     fahrten: fahrten.data,
     antworten: antworten.data,
     ereignisse: ereignisse.data,
+    rechte: x.rechte ?? [],
   };
 }
 
@@ -297,3 +383,52 @@ export async function kontoLoeschen(): Promise<void> {
   } catch {}
   sitzungP = null;
 }
+
+// ---------- Sprint 13: privatne lige i pozivnice (odluke Kresimira 20. 11. 2026) – sve preko funkcija baze ----------
+async function rpc<T>(ime: string, args: Record<string, unknown> = {}): Promise<T> {
+  await sitzung();
+  const { data, error } = await sb().rpc(ime, args);
+  if (error) throw new ServerFehler(error.message, 400);
+  return data as T;
+}
+export type LigaGrenzen = { erstellen: number; mitglied: number; mitglieder_pro_liga: number; premium: boolean };
+export type MeineLiga = { id: string; name: string; basis: string; rolle: "besitzer" | "mitglied"; mitglieder: number; besitzer: string | null; code: string | null };
+export type MeineLigen = { angemeldet: boolean; grenzen: LigaGrenzen; erstellt: number; ligen: MeineLiga[] };
+export type EinladungInfo =
+  | { fehler: string }
+  | { art: "liga"; code: string; liga_id: string; name: string; von: string; mitglieder: number; voll: boolean; schon_dabei: boolean }
+  | { art: "duell"; code: string };
+export type LigaZeile = {
+  user: string;
+  name: string;
+  ich: boolean;
+  besitzer: boolean;
+  gast: boolean;
+  gefahren: boolean;
+  radar: boolean;
+  proz: number | null;
+  km2: number | null;
+  km: number | null;
+  station: string | null;
+  von: string | null;
+  nach: string | null;
+};
+export type LigaTabelle = {
+  liga: { id: string; name: string; basis: string };
+  datum: string;
+  heute: string;
+  premium: boolean;
+  ich_besitzer: boolean;
+  zeilen: LigaZeile[];
+};
+export const meineLigen = () => rpc<MeineLigen>("meine_ligen");
+export const ligaErstellen = (name: string) => rpc<{ id: string; code: string }>("liga_erstellen", { p_name: name });
+export const einladungInfo = (code: string) => rpc<EinladungInfo>("einladung_info", { p_code: code });
+export const ligaBeitreten = (code: string) => rpc<{ liga_id: string; neu: boolean }>("liga_beitreten", { p_code: code });
+export const ligaVerlassen = (liga: string) => rpc<null>("liga_verlassen", { p_liga: liga });
+export const ligaVerwalten = (liga: string, aktion: "umbenennen" | "link_neu" | "entfernen", wert?: string) =>
+  rpc<{ name?: string; code?: string }>("liga_verwalten", { p_liga: liga, p_aktion: aktion, p_wert: wert ?? null });
+export const ligaTabelle = (liga: string, datum?: string) => rpc<LigaTabelle>("liga_tabelle", { p_liga: liga, p_datum: datum ?? null });
+// poveznica pozivnice (radi lokalno, u kućnoj mreži i online; kasnije ljepše /liga/<kod> preko Workera)
+export const einladungsLink = (code: string) => `${window.location.origin}/?einladung=${code}`;
+

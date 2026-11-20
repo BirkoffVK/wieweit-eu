@@ -1,0 +1,54 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 04.02.07
+edition: "90"
+test: true
+gruppe: "04"
+untergruppe: "04.02"
+frage: Nenne einen bekannten Gletscher in den Alpen.
+grenzen: null
+bereich: natur
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (04.02.07) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 3
+antworten:
+  - { code: 04.02.07_001, name: Aletschgletscher, aliase: [], pv_monat: 4020, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.07_003, name: Morteratschgletscher, aliase: [], pv_monat: 1905, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.07_012, name: Pasterze, aliase: [], pv_monat: 1695, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.07_002, name: Rhonegletscher, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 04.02.07_021, name: Schneeferner, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.07_022, name: Höllentalferner, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.07_015, name: Gepatschferner, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.07_008, name: Mer de Glace, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 04.02.07_004, name: Gornergletscher, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.07_006, name: Unterer Grindelwaldgletscher, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.07_020, name: Mittelbergferner, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.07_014, name: Vernagtferner, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.07_017, name: Schlatenkees, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.07_005, name: Fieschergletscher, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.07_007, name: Oberer Grindelwaldgletscher, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.07_013, name: Hintereisferner, aliase: [], pv_monat: 135, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.07_019, name: Hochjochferner, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.07_026, name: Miage-Gletscher, aliase: [], artikel: Ghiacciaio del Miage, pv_monat: 60, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.07_010, name: Argentière-Gletscher, aliase: [], artikel: Glacier d’Argentière, pv_monat: 30, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.07_009, name: Bossons-Gletscher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 04.02.07_011, name: Brenva-Gletscher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 04.02.07_016, name: Stubacher Sonnblickkees, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 04.02.07_018, name: Venedigerkees, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 04.02.07_023, name: Forni-Gletscher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 04.02.07_024, name: Adamellogletscher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 04.02.07_025, name: Presenagletscher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 04.02.07_027, name: Rutor-Gletscher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 04.02.07_028, name: Triftgletscher, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }

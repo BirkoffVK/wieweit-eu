@@ -1,0 +1,54 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 09.03.08
+edition: "90"
+test: true
+gruppe: "09"
+untergruppe: "09.03"
+frage: Nenne ein bekanntes Dessert oder eine Süßspeise.
+grenzen: null
+bereich: essen
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (09.03.08) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 10
+antworten:
+  - { code: 09.03.08_001, name: Tiramisu, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.08_002, name: Panna cotta, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.08_003, name: Eis, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.08_004, name: Schokoladenmousse, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.08_005, name: Crème brûlée, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.08_006, name: Pudding, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.08_007, name: Milchreis, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.08_008, name: Apfelstrudel, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.08_009, name: Kaiserschmarrn, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.08_010, name: Obstsalat, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.08_011, name: Rote Grütze, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 09.03.08_012, name: Bayerische Creme, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.08_013, name: Waffeln, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.08_014, name: Pfannkuchen, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.08_015, name: Crêpes, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.08_016, name: Brownie, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.08_017, name: Käsekuchen, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.08_018, name: Schwarzwälder Kirschtorte, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.08_019, name: Sorbet, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.08_020, name: Schokoladenfondue, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.08_021, name: Vanilleeis, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.08_022, name: Zabaglione, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.08_023, name: Profiteroles, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.08_024, name: Mousse au Chocolat, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.08_025, name: Grießbrei, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.08_026, name: Germknödel, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.08_027, name: Buchteln, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 09.03.08_028, name: Affogato, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang, jackpot: true }

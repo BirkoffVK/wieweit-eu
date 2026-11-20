@@ -1,0 +1,45 @@
+# Wie weit? Regio Ost – Tag 30, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Güstrow – Weimar: 386 km
+#   Güstrow – Eberswalde: 320 km über Greifswald, Schwedt/Oder
+#   Weimar – Eberswalde: 333 km über Neuruppin
+format: 2
+tag: 30
+netz: de-regio-ost
+stationen:
+  - guestrow
+  - weimar
+  - eberswalde
+trassen:
+  guestrow>weimar:
+    ueber: []
+    km: 386
+    ids: [guestrow, waren, neustrelitz, neuruppin, brandenburg, dessau_rosslau, halle, naumburg, jena, weimar]
+  weimar>guestrow:
+    ueber: []
+    km: 386
+    ids: [weimar, jena, naumburg, halle, dessau_rosslau, brandenburg, neuruppin, neustrelitz, waren, guestrow]
+  guestrow>eberswalde:
+    ueber: [greifswald, schwedt_oder]
+    km: 320
+    ids: [guestrow, rostock, stralsund, greifswald, neubrandenburg, prenzlau, schwedt_oder, eberswalde]
+  eberswalde>guestrow:
+    ueber: [schwedt_oder, greifswald]
+    km: 320
+    ids: [eberswalde, schwedt_oder, prenzlau, neubrandenburg, greifswald, stralsund, rostock, guestrow]
+  weimar>eberswalde:
+    ueber: [neuruppin]
+    km: 333
+    ids: [weimar, jena, naumburg, halle, dessau_rosslau, brandenburg, neuruppin, oranienburg, eberswalde]
+  eberswalde>weimar:
+    ueber: [neuruppin]
+    km: 333
+    ids: [eberswalde, oranienburg, neuruppin, brandenburg, dessau_rosslau, halle, naumburg, jena, weimar]
+hinfahrt:
+  - kat_ost_e90_15_02_07
+  - kat_ost_e90_22_04_07
+  - kat_ost_e90_21_01_02
+  - kat_ost_e90_03_04_07
+  - kat_ost_e90_18_03_02
+  - kat_ost_e90_14_03_02

@@ -1,0 +1,69 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 03.04.08
+edition: "01"
+gruppe: "03"
+untergruppe: "03.04"
+frage: Nenne einen Begriff aus dem Flughafen- und Flugbetrieb.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 03 Verkehr, Bahn & Autobahn.xlsx#03.04
+stand: 2026-11-19
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 8
+frage_quelle: Nenne einen Begriff aus dem Flughafen- und Flugbetrieb.
+antworten:
+  - { code: 03.04.08_041, name: Radar, aliase: [], pv_monat: 3840, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.08_001, name: Startbahn, aliase: [], artikel: Start- und Landebahn, pv_monat: 1875, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.08_002, name: Landebahn, aliase: [], artikel: Start- und Landebahn, pv_monat: 1875, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.08_038, name: Pilot, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.08_026, name: Nonstopflug, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.08_014, name: Handgepäck, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.08_036, name: Cockpit, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.08_006, name: Fluglotse, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.08_039, name: Kopilot, aliase: [], artikel: Erster Offizier (Luftfahrt), pv_monat: 660, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.08_034, name: Fahrwerk, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.08_035, name: Autopilot, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.08_031, name: Flugzeugschlepper, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.08_030, name: Hangar, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.08_021, name: Abflug, aliase: [], artikel: Start (Luftfahrt), pv_monat: 390, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.08_023, name: Zwischenlandung, aliase: [], artikel: Landung, pv_monat: 390, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.08_040, name: Flugsicherung, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.08_015, name: Koffer, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.08_009, name: Check-in, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.08_003, name: Rollbahn, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.08_010, name: Boarding, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.08_012, name: Sicherheitskontrolle, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.08_017, name: Flugsteig, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.08_018, name: Flugnummer, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.08_019, name: Flugplan, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.08_037, name: Kabinenpersonal, aliase: [], artikel: Luftfahrtpersonal, pv_monat: 150, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.08_043, name: Warteschleife, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 03.04.08_022, name: Verspätung, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.08_004, name: Rollfeld, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.08_042, name: Startfreigabe, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.08_013, name: Gepäckaufgabe, aliase: [], artikel: Gepäckabfertigung, pv_monat: 30, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.08_024, name: Umsteigen, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.08_025, name: Direktflug, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.08_005, name: Tower, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.04.08_007, name: Terminal, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.04.08_008, name: Gate, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.04.08_011, name: Boardingpass, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 03.04.08_016, name: Gepäckband, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 03.04.08_020, name: Ankunft, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.04.08_027, name: Flughafenbus, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.04.08_028, name: Pushback, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.04.08_029, name: Vorfeld, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.04.08_032, name: Enteisung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled, jackpot: true }
+  - { code: 03.04.08_033, name: Landeklappen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }

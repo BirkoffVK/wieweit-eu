@@ -1,0 +1,54 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 13.05.03
+edition: "90"
+test: true
+gruppe: "13"
+untergruppe: "13.05"
+frage: Nenne eine weltberühmte Hollywood-Schauspielerin.
+grenzen: null
+bereich: kultur
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (13.05.03) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 9
+antworten:
+  - { code: 13.05.03_001, name: Meryl Streep, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 13.05.03_002, name: Julia Roberts, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 13.05.03_003, name: Angelina Jolie, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 13.05.03_004, name: Scarlett Johansson, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 13.05.03_005, name: Jennifer Lawrence, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 13.05.03_006, name: Natalie Portman, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 13.05.03_007, name: Nicole Kidman, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 13.05.03_008, name: Cate Blanchett, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 13.05.03_009, name: Sandra Bullock, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 13.05.03_010, name: Emma Stone, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 13.05.03_011, name: Emma Watson, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 13.05.03_012, name: Margot Robbie, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 13.05.03_013, name: Anne Hathaway, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 13.05.03_014, name: Charlize Theron, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 13.05.03_015, name: Kate Winslet, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 13.05.03_016, name: Jodie Foster, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 13.05.03_017, name: Michelle Pfeiffer, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 13.05.03_018, name: Cameron Diaz, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 13.05.03_019, name: Reese Witherspoon, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 13.05.03_020, name: Halle Berry, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 13.05.03_021, name: Viola Davis, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 13.05.03_022, name: Gal Gadot, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 13.05.03_023, name: Drew Barrymore, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 13.05.03_024, name: Jennifer Aniston, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 13.05.03_025, name: Mila Kunis, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 13.05.03_026, name: Salma Hayek, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 13.05.03_027, name: Renée Zellweger, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 13.05.03_028, name: Uma Thurman, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang, jackpot: true }

@@ -1,0 +1,45 @@
+# Wie weit? Regio West – Tag 24, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Gerolstein – Rheine: 340 km über Brilon
+#   Gerolstein – Ludwigshafen am Rhein: 342 km über Gummersbach
+#   Rheine – Ludwigshafen am Rhein: 393 km über Brilon
+format: 2
+tag: 24
+netz: de-regio-west
+stationen:
+  - gerolstein
+  - rheine
+  - ludwigshafen
+trassen:
+  gerolstein>rheine:
+    ueber: [brilon]
+    km: 340
+    ids: [gerolstein, mayen, koblenz, siegen, winterberg, brilon, soest, hamm, muenster, rheine]
+  rheine>gerolstein:
+    ueber: [brilon]
+    km: 340
+    ids: [rheine, muenster, hamm, soest, brilon, winterberg, siegen, koblenz, mayen, gerolstein]
+  gerolstein>ludwigshafen:
+    ueber: [gummersbach]
+    km: 342
+    ids: [gerolstein, euskirchen, bonn, gummersbach, siegen, koblenz, bingen, bad_kreuznach, worms, ludwigshafen]
+  ludwigshafen>gerolstein:
+    ueber: [gummersbach]
+    km: 342
+    ids: [ludwigshafen, worms, bad_kreuznach, bingen, koblenz, siegen, gummersbach, bonn, euskirchen, gerolstein]
+  rheine>ludwigshafen:
+    ueber: [brilon]
+    km: 393
+    ids: [rheine, muenster, hamm, soest, brilon, winterberg, siegen, koblenz, bingen, bad_kreuznach, worms, ludwigshafen]
+  ludwigshafen>rheine:
+    ueber: [brilon]
+    km: 393
+    ids: [ludwigshafen, worms, bad_kreuznach, bingen, koblenz, siegen, winterberg, brilon, soest, hamm, muenster, rheine]
+hinfahrt:
+  - kat_west_e90_03_06_08
+  - kat_west_e90_24_02_03
+  - kat_west_e90_20_05_08
+  - kat_west_e90_02_03_08
+  - kat_west_e90_09_05_08
+  - kat_west_e90_19_03_08

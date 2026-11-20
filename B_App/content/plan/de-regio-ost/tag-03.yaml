@@ -1,0 +1,45 @@
+# Wie weit? Regio Ost – Tag 3, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Neuruppin – Gotha: 353 km über Berlin
+#   Neuruppin – Riesa: 323 km über Berlin, Dessau-Roßlau
+#   Gotha – Riesa: 311 km über Plauen, Dresden
+format: 2
+tag: 3
+netz: de-regio-ost
+stationen:
+  - neuruppin
+  - gotha
+  - riesa
+trassen:
+  neuruppin>gotha:
+    ueber: [berlin]
+    km: 353
+    ids: [neuruppin, oranienburg, berlin, potsdam, wittenberg, leipzig, naumburg, jena, weimar, erfurt, gotha]
+  gotha>neuruppin:
+    ueber: [berlin]
+    km: 353
+    ids: [gotha, erfurt, weimar, jena, naumburg, leipzig, wittenberg, potsdam, berlin, oranienburg, neuruppin]
+  neuruppin>riesa:
+    ueber: [berlin, dessau_rosslau]
+    km: 323
+    ids: [neuruppin, oranienburg, berlin, potsdam, wittenberg, dessau_rosslau, halle, leipzig, riesa]
+  riesa>neuruppin:
+    ueber: [dessau_rosslau, berlin]
+    km: 323
+    ids: [riesa, leipzig, halle, dessau_rosslau, wittenberg, potsdam, berlin, oranienburg, neuruppin]
+  gotha>riesa:
+    ueber: [plauen, dresden]
+    km: 311
+    ids: [gotha, erfurt, weimar, saalfeld_saale, plauen, zwickau, chemnitz, freiberg, dresden, meissen, riesa]
+  riesa>gotha:
+    ueber: [dresden, plauen]
+    km: 311
+    ids: [riesa, meissen, dresden, freiberg, chemnitz, zwickau, plauen, saalfeld_saale, weimar, erfurt, gotha]
+hinfahrt:
+  - kat_ost_e90_03_04_02
+  - kat_ost_e90_24_02_02
+  - kat_ost_e90_19_04_02
+  - kat_ost_e90_08_03_02
+  - kat_ost_e90_23_01_02
+  - kat_ost_e90_01_04_03

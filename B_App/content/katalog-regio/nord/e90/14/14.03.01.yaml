@@ -1,0 +1,76 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 14.03.01
+edition: "90"
+test: true
+gruppe: "14"
+untergruppe: "14.03"
+frage: Nenne eine bekannte Musikrichtung (Genre).
+grenzen: null
+bereich: kultur
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (14.03.01) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 10
+antworten:
+  - { code: 14.03.01_001, name: Pop, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_002, name: Rock, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_003, name: Hip-Hop, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_004, name: Rap, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_005, name: Jazz, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_006, name: Blues, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_007, name: Soul, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_008, name: Funk, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_009, name: R&B, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_010, name: Reggae, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_011, name: Ska, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_012, name: Punk, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_013, name: Metal, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_014, name: Hard Rock, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_015, name: Klassik, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_016, name: Oper, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_017, name: Volksmusik, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_018, name: Schlager, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_019, name: Country, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_020, name: Folk, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_021, name: Techno, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_022, name: House, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_023, name: Trance, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_024, name: EDM, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_025, name: Disco, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_026, name: Gospel, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_027, name: Spiritual, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_028, name: Chanson, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_029, name: Indie, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_030, name: Alternative Rock, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_031, name: Grunge, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_032, name: New Wave, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_033, name: Synthpop, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_034, name: Electropop, aliase: [], pv_monat: 43, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_035, name: Ambient, aliase: [], pv_monat: 35, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_036, name: Drum and Bass, aliase: [], pv_monat: 29, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_037, name: Dubstep, aliase: [], pv_monat: 24, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_038, name: Afrobeat, aliase: [], pv_monat: 19, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_039, name: Latin Pop, aliase: [], pv_monat: 16, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_040, name: Salsa, aliase: [], pv_monat: 13, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_041, name: Bossa Nova, aliase: [], pv_monat: 11, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_042, name: Flamenco, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_043, name: K-Pop, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_044, name: J-Pop, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_045, name: Bluegrass, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 14.03.01_046, name: Swing, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_047, name: Rockabilly, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_048, name: Dancehall, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.01_049, name: Afrohouse, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 14.03.01_050, name: Bachata, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }

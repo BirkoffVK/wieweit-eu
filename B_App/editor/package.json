@@ -1,0 +1,18 @@
+{
+  "name": "wieweit-editor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Wie weit? – lokalni urednik sadržaja (Sprint 09). Nikad se ne objavljuje.",
+  "scripts": {
+    "editor": "node server.mjs",
+    "import": "node scripts/import.mjs",
+    "pageviews": "node scripts/pageviews.mjs",
+    "pageviews:zufall": "node scripts/pageviews-zufall.mjs",
+    "schaetzung": "node scripts/schaetzung.mjs"
+  },
+  "dependencies": {
+    "xlsx": "^0.18.5",
+    "yaml": "^2.9.1"
+  }
+}

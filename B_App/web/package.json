@@ -4,6 +4,9 @@
   "private": true,
   "scripts": {
     "plan": "node scripts/plan.mjs",
+    "plan:regio": "node scripts/plan-regio.mjs",
+    "regio": "node scripts/spiel.mjs",
+    "build:alle": "node scripts/build-alle.mjs",
     "data": "node scripts/build-data.mjs",
     "predev": "node scripts/build-data.mjs",
     "dev": "next dev",
@@ -13,7 +16,8 @@
     "premobil": "node scripts/build-data.mjs",
     "pruefen": "node scripts/pruefen.mjs",
     "supabase:tage": "node scripts/supabase-tage.mjs",
-    "supabase:sync": "node scripts/supabase-sync.mjs"
+    "supabase:sync": "node scripts/supabase-sync.mjs",
+    "testdaten": "node scripts/testdaten.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.0",

@@ -1,5 +1,5 @@
 // Kopira zajedničku logiku igre na server (Sprint 02b): lib/*.ts → supabase/functions/_shared/lib/ i
-// statične podatke (pravila, mreža, površine polja) → supabase/functions/_shared/spieldaten.ts (iz data/spiel-voll.json).
+// statične podatke (pravila, mreža, površine polja) svake igre → supabase/functions/_shared/spieldaten.ts (iz data/spiele/*.json).
 // Edge Functions (Deno) traže nastavak .ts u importima, pa se relativni importi prepisuju.
 // Pokretanje: `npm run data` pa `npm run supabase:sync` – prije svakog `npx supabase functions deploy`.
 // Kopije se NE uređuju ručno: izvor istine je web/lib/.
@@ -21,18 +21,21 @@ for (const f of DATEIEN) {
   fs.writeFileSync(path.join(ZIEL, "lib", f), KOPF + s);
 }
 
-const spielPfad = path.join(WEB, "data", "spiel-voll.json");
-if (!fs.existsSync(spielPfad)) throw new Error("nema data/spiel-voll.json – najprije 'npm run data'");
-const D = JSON.parse(fs.readFileSync(spielPfad, "utf8"));
-const daten = {
-  regeln: D.regeln,
-  netz: D.netz,
-  felder: D.felder.map((f) => ({ id: f.id, a: f.a })),
-};
+// Sprint 10b: podaci SVAKE igre (glavna + Regio) iz data/spiele/<id>.json – build-data ih uvijek gradi sve
+const dir = path.join(WEB, "data", "spiele");
+if (!fs.existsSync(path.join(dir, "de.json"))) throw new Error("nema data/spiele/de.json – najprije 'npm run data'");
+const daten = {};
+for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".json")).sort()) {
+  const D = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
+  daten[path.basename(f, ".json")] = { regeln: D.regeln, netz: D.netz, felder: D.felder.map((x) => ({ id: x.id, a: x.a })) };
+}
 fs.writeFileSync(
   path.join(ZIEL, "spieldaten.ts"),
-  KOPF.replace("web/lib/", "web/data/spiel-voll.json") +
-    "// Pravila, mreža i površine polja za izračun na serveru (dani i odgovori su u bazi).\n" +
+  KOPF.replace("web/lib/", "web/data/spiele/*.json") +
+    "// Pravila, mreža i površine polja po izdanju igre (de, de-regio-*) za izračun na serveru (dani i odgovori su u bazi).\n" +
     `export const SPIELDATEN = ${JSON.stringify(daten)};\n`
 );
-console.log(`supabase:sync: ${DATEIEN.length} datoteka → supabase/functions/_shared/lib, spieldaten.ts (${daten.netz.orte.length} stanica, ${daten.felder.length} polja)`);
+console.log(
+  `supabase:sync: ${DATEIEN.length} datoteka → supabase/functions/_shared/lib, spieldaten.ts (` +
+    Object.entries(daten).map(([id, d]) => `${id}: ${d.netz.orte.length} stanica`).join(", ") + ")"
+);

@@ -1,0 +1,47 @@
+# Wie weit? Regio Südwest – Tag 32, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Bad Homburg vor der Höhe – Balingen: 319 km über Darmstadt, Schwäbisch Gmünd
+#   Bad Homburg vor der Höhe – Eschwege: 310 km über Fulda, Korbach
+#   Balingen – Eschwege: 389 km
+format: 2
+tag: 32
+netz: de-regio-suedwest
+test_opce: true
+stationen:
+  - bad_homburg
+  - balingen
+  - eschwege
+trassen:
+  bad_homburg>balingen:
+    ueber: [darmstadt, schwaebisch_gmuend]
+    km: 319
+    ids: [bad_homburg, frankfurt, darmstadt, michelstadt, heilbronn, schwaebisch_hall, schwaebisch_gmuend, goeppingen, stuttgart, tuebingen, balingen]
+  balingen>bad_homburg:
+    ueber: [schwaebisch_gmuend, darmstadt]
+    km: 319
+    ids: [balingen, tuebingen, stuttgart, goeppingen, schwaebisch_gmuend, schwaebisch_hall, heilbronn, michelstadt, darmstadt, frankfurt, bad_homburg]
+  bad_homburg>eschwege:
+    ueber: [fulda, korbach]
+    km: 310
+    ids: [bad_homburg, frankfurt, hanau, fulda, alsfeld, marburg, korbach, kassel, eschwege]
+  eschwege>bad_homburg:
+    ueber: [korbach, fulda]
+    km: 310
+    ids: [eschwege, kassel, korbach, marburg, alsfeld, fulda, hanau, frankfurt, bad_homburg]
+  balingen>eschwege:
+    ueber: []
+    km: 389
+    ids: [balingen, tuebingen, stuttgart, heilbronn, michelstadt, darmstadt, frankfurt, hanau, fulda, bad_hersfeld, eschwege]
+  eschwege>balingen:
+    ueber: []
+    km: 389
+    ids: [eschwege, bad_hersfeld, fulda, hanau, frankfurt, darmstadt, michelstadt, heilbronn, stuttgart, tuebingen, balingen]
+hinfahrt:
+  - f1_fahrer
+  - offen_gruen
+  - musikgenres
+  - chinesisches_horoskop
+  - urlaubslaender
+  - getreide

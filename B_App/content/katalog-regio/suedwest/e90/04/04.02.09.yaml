@@ -1,0 +1,76 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 04.02.09
+edition: "90"
+test: true
+gruppe: "04"
+untergruppe: "04.02"
+frage: Nenne einen Begriff aus dem Bergsteigen und Alpinismus.
+grenzen: null
+bereich: natur
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (04.02.09) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 8
+antworten:
+  - { code: 04.02.09_043, name: Bouldern, aliase: [], pv_monat: 4065, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.09_034, name: Biwak, aliase: [], pv_monat: 2940, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.09_032, name: Höhenkrankheit, aliase: [], pv_monat: 2535, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.09_007, name: Karabiner, aliase: [], pv_monat: 2355, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.09_005, name: Klettersteig, aliase: [], pv_monat: 1890, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.09_002, name: Bergsteigen, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.09_003, name: Alpinismus, aliase: [], artikel: Bergsteigen, pv_monat: 1350, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.09_029, name: Lawine, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.09_001, name: Klettern, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.09_044, name: Felsklettern, aliase: [], artikel: Klettern, pv_monat: 1095, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.09_027, name: Firn, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.09_047, name: Kamin, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.09_036, name: Gipfelkreuz, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 04.02.09_028, name: Gletscherspalte, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.09_011, name: Eispickel, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.09_010, name: Steigeisen, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.09_006, name: Seilschaft, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.09_038, name: Höhenmeter, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.09_004, name: Hochtour, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.09_033, name: Akklimatisation, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.09_041, name: UIAA, aliase: [], artikel: Union Internationale des Associations d’Alpinisme, pv_monat: 330, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.09_042, name: Toprope, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.09_013, name: Kletterseil, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.09_017, name: Vorstieg, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.09_016, name: Abseilen, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.09_030, name: Lawinenpiepser, aliase: [], artikel: Lawinenverschüttetensuchgerät, pv_monat: 240, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.09_031, name: LVS-Gerät, aliase: [], artikel: Lawinenverschüttetensuchgerät, pv_monat: 240, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.09_023, name: Bandschlinge, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.09_022, name: Expressschlinge, aliase: [], artikel: Expressset, pv_monat: 195, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.09_008, name: Klettergurt, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.09_045, name: Eisklettern, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.09_009, name: Sicherungsgerät, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.09_048, name: Quergang, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.09_026, name: Eisschraube, aliase: [], pv_monat: 135, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.09_037, name: Gipfelbuch, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 04.02.09_018, name: Nachstieg, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.09_019, name: Standplatz, aliase: [], artikel: Stand (Klettern), pv_monat: 90, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.09_020, name: Standplatzbau, aliase: [], artikel: Stand (Klettern), pv_monat: 90, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.09_021, name: Zwischensicherung, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.09_025, name: Spaltenbergung, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Pregled }
+  - { code: 04.02.09_012, name: Pickel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 04.02.09_014, name: Knoten, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 04.02.09_015, name: Achterknoten, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 04.02.09_024, name: Gletscherseil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 04.02.09_035, name: Hüttentour, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 04.02.09_039, name: Exposition, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 04.02.09_040, name: Schwierigkeitsgrad, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 04.02.09_046, name: Grat, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 04.02.09_049, name: Tritt, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 04.02.09_050, name: Griff, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }

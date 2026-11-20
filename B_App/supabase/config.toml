@@ -6,3 +6,7 @@ project_id = "wieweit"
 # tajni ključ u zaglavlju x-wieweit-cron (WIEWEIT_CRON_SECRET). Bez valjanog JWT-a ili ključa funkcija vraća 401/403.
 [functions.fahrt]
 verify_jwt = false
+
+# Sprint 06b: webhook Paddlea – bez JWT-a, provjera potpisa (PADDLE_WEBHOOK_SECRET) u samoj funkciji.
+[functions.paddle]
+verify_jwt = false

@@ -1,0 +1,67 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 14.03.03
+edition: "90"
+test: true
+gruppe: "14"
+untergruppe: "14.03"
+frage: Nenne eine Richtung der elektronischen Tanzmusik (z. B. Techno, House).
+grenzen: null
+bereich: kultur
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (14.03.03) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 8
+antworten:
+  - { code: 14.03.03_001, name: Techno, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.03_002, name: House, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.03_003, name: Trance, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.03_004, name: Deep House, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.03_005, name: Progressive House, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.03_006, name: Tech House, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.03_007, name: Electro House, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.03_008, name: Acid House, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.03_009, name: Chicago House, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.03_010, name: Detroit Techno, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.03_011, name: Minimal Techno, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.03_012, name: Hard Techno, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.03_013, name: Hardstyle, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.03_014, name: Happy Hardcore, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 14.03.03_015, name: Gabber, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 14.03.03_016, name: Drum and Bass, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.03_017, name: Jungle, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.03_018, name: Dubstep, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.03_019, name: UK Garage, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.03_020, name: Breakbeat, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.03_021, name: Big Beat, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.03_022, name: Electro, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.03_023, name: EDM, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.03_024, name: Dance-Pop, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.03_025, name: Eurodance, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.03_026, name: Italo Dance, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.03_027, name: Psytrance, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.03_028, name: Goa, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.03_029, name: Uplifting Trance, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.03_030, name: Progressive Trance, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.03_031, name: Vocal Trance, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.03_032, name: Future House, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.03_033, name: Bass House, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.03_034, name: Afro House, aliase: [], pv_monat: 43, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.03_035, name: Disco House, aliase: [], pv_monat: 35, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.03_036, name: Melodic Techno, aliase: [], pv_monat: 29, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.03_037, name: Ambient Techno, aliase: [], pv_monat: 24, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.03_038, name: Tribal House, aliase: [], pv_monat: 19, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.03_039, name: French House, aliase: [], pv_monat: 16, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.03_040, name: Hard Trance, aliase: [], pv_monat: 13, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.03_041, name: Trap, aliase: [], pv_monat: 11, status: Pregled, pv_quelle: rang }

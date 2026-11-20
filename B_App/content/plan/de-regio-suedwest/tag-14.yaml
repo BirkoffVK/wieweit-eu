@@ -1,0 +1,45 @@
+# Wie weit? Regio Südwest – Tag 14, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Fulda – Heilbronn: 307 km über Bad Hersfeld, Gießen
+#   Fulda – Konstanz: 394 km
+#   Heilbronn – Konstanz: 301 km über Freiburg im Breisgau
+format: 2
+tag: 14
+netz: de-regio-suedwest
+stationen:
+  - fulda
+  - heilbronn
+  - konstanz
+trassen:
+  fulda>heilbronn:
+    ueber: [bad_hersfeld, giessen]
+    km: 307
+    ids: [fulda, bad_hersfeld, alsfeld, marburg, giessen, bad_homburg, frankfurt, darmstadt, michelstadt, heilbronn]
+  heilbronn>fulda:
+    ueber: [giessen, bad_hersfeld]
+    km: 307
+    ids: [heilbronn, michelstadt, darmstadt, frankfurt, bad_homburg, giessen, marburg, alsfeld, bad_hersfeld, fulda]
+  fulda>konstanz:
+    ueber: []
+    km: 394
+    ids: [fulda, hanau, frankfurt, darmstadt, michelstadt, heilbronn, stuttgart, tuebingen, balingen, sigmaringen, konstanz]
+  konstanz>fulda:
+    ueber: []
+    km: 394
+    ids: [konstanz, sigmaringen, balingen, tuebingen, stuttgart, heilbronn, michelstadt, darmstadt, frankfurt, hanau, fulda]
+  heilbronn>konstanz:
+    ueber: [freiburg]
+    km: 301
+    ids: [heilbronn, pforzheim, baden_baden, offenburg, freiburg, titisee_neustadt, villingen_schwenningen, tuttlingen, konstanz]
+  konstanz>heilbronn:
+    ueber: [freiburg]
+    km: 301
+    ids: [konstanz, tuttlingen, villingen_schwenningen, titisee_neustadt, freiburg, offenburg, baden_baden, pforzheim, heilbronn]
+hinfahrt:
+  - kat_suedwest_e90_21_06_09
+  - kat_suedwest_e90_14_03_09
+  - kat_suedwest_e90_19_04_09
+  - kat_suedwest_e90_05_01_04
+  - kat_suedwest_e90_16_01_09
+  - kat_suedwest_e90_06_01_04

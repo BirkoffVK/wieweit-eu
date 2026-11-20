@@ -1,0 +1,70 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 11.03.05
+edition: "01"
+gruppe: "11"
+untergruppe: "11.03"
+frage: Nenne ein medizinisches Gerät in einer Arztpraxis oder Klinik.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 11 Gesundheit, Medizin & Körperpflege.xlsx#11.03
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne ein medizinisches Gerät in einer Arztpraxis oder Klinik.
+antworten:
+  - { code: 11.03.05_001, name: Stethoskop, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_002, name: Blutdruckmessgerät, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_003, name: Fieberthermometer, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_004, name: Pulsoximeter, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_005, name: EKG-Gerät, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_006, name: Ultraschallgerät, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_007, name: Röntgengerät, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_008, name: Computertomograf, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_009, name: MRT-Gerät, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_010, name: Infusionspumpe, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_011, name: Spritzenpumpe, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_012, name: Defibrillator, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_013, name: Beatmungsgerät, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_014, name: Narkosegerät, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_015, name: Patientenmonitor, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_016, name: Blutzuckermessgerät, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_017, name: Sauerstoffgerät, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_018, name: Absauggerät, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_019, name: Otoskop, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_020, name: Ophthalmoskop, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_021, name: Reflexhammer, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 11.03.05_022, name: Laryngoskop, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_023, name: Endoskop, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_024, name: Bronchoskop, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_025, name: Koloskop, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_026, name: Gastroskop, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_027, name: Mikroskop, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_028, name: Zentrifuge, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_029, name: Sterilisator, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_030, name: Autoklav, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_031, name: OP-Leuchte, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_032, name: OP-Tisch, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_033, name: Krankenhausbett, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_034, name: Rollstuhl, aliase: [], pv_monat: 43, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_035, name: Rollator, aliase: [], pv_monat: 35, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_036, name: Hörtestgerät, aliase: [], pv_monat: 29, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_037, name: Spirometer, aliase: [], pv_monat: 24, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_038, name: EEG-Gerät, aliase: [], pv_monat: 19, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_039, name: CTG-Gerät, aliase: [], pv_monat: 16, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_040, name: Dialysegerät, aliase: [], pv_monat: 13, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_041, name: Herz-Lungen-Maschine, aliase: [], pv_monat: 11, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 11.03.05_042, name: Infusionsständer, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_043, name: Körperwaage, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 11.03.05_044, name: Gynäkologischer Untersuchungsstuhl, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }

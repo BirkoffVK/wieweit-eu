@@ -1,0 +1,76 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 06.06.05
+edition: "90"
+test: true
+gruppe: "06"
+untergruppe: "06.06"
+frage: Nenne eine Art von Farbe oder Lack (z. B. Dispersionsfarbe, Lasur).
+grenzen: null
+bereich: alltag
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (06.06.05) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 7
+antworten:
+  - { code: 06.06.05_015, name: Tempera, aliase: [], pv_monat: 2100, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.05_001, name: Dispersionsfarbe, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.05_011, name: Acrylfarbe, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.05_023, name: Acryllack, aliase: [], artikel: Acrylfarbe, pv_monat: 1140, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.05_042, name: Lasur, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.05_043, name: Holzlasur, aliase: [], artikel: Lasur, pv_monat: 810, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.05_044, name: Dickschichtlasur, aliase: [], artikel: Lasur, pv_monat: 810, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.05_045, name: Dünnschichtlasur, aliase: [], artikel: Lasur, pv_monat: 810, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.05_035, name: Wasserlack, aliase: [], artikel: Lack, pv_monat: 795, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.05_039, name: Schutzlack, aliase: [], artikel: Lack, pv_monat: 795, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.05_041, name: Rostschutzfarbe, aliase: [], artikel: Korrosionsschutz, pv_monat: 600, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.05_014, name: Ölfarbe, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.05_049, name: Tiefengrund, aliase: [], artikel: Tiefgrund, pv_monat: 540, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.05_008, name: Kalkfarbe, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.05_025, name: Alkydharzlack, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.05_007, name: Silikatfarbe, aliase: [], artikel: Mineralfarbe, pv_monat: 300, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.05_013, name: Mineralfarbe, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.05_010, name: Latexfarbe, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.05_030, name: Autolack, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.05_002, name: Wandfarbe, aliase: [], artikel: Anstrichmittel, pv_monat: 120, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.05_012, name: Kunstharzfarbe, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.05_024, name: Kunstharzlack, aliase: [], artikel: Kunstharzfarbe, pv_monat: 90, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.05_027, name: Klarlack, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.05_031, name: Bootslack, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.05_050, name: Haftgrund, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.05_020, name: Bodenfarbe, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.05_034, name: Sprühlack, aliase: [], artikel: Spritzlackieren, pv_monat: 30, pv_quelle: wiki, status: Pregled }
+  - { code: 06.06.05_003, name: Deckenfarbe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.05_004, name: Innenfarbe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.05_005, name: Außenfarbe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.05_006, name: Fassadenfarbe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.05_009, name: Lehmfarbe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.05_016, name: Tafelfarbe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled, jackpot: true }
+  - { code: 06.06.05_017, name: Kreidefarbe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.05_018, name: Magnetfarbe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled, jackpot: true }
+  - { code: 06.06.05_019, name: Betonfarbe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.05_021, name: Fliesenfarbe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.05_022, name: Heizkörperlack, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.05_026, name: Buntlack, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.05_028, name: Holzlack, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.05_029, name: Metalllack, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.05_032, name: Parkettlack, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.05_033, name: Treppenlack, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.05_036, name: 2K-Lack, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.05_037, name: Epoxidharzlack, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.05_038, name: PU-Lack, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.05_040, name: Grundierlack, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.05_046, name: Wetterschutzfarbe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.05_047, name: Isolierfarbe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.06.05_048, name: Sperrfarbe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }

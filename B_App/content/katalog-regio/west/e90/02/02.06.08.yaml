@@ -1,0 +1,60 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 02.06.08
+edition: "90"
+test: true
+gruppe: "02"
+untergruppe: "02.06"
+frage: Nenne eine historische Region in einem Nachbarland (z. B. Elsass, Schlesien).
+grenzen: null
+bereich: geografie
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (02.06.08) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 6
+antworten:
+  - { code: 02.06.08_006, name: Südtirol, aliase: [], pv_monat: 28815, pv_quelle: wiki, status: Pregled }
+  - { code: 02.06.08_003, name: Schlesien, aliase: [], pv_monat: 26955, pv_quelle: wiki, status: Pregled }
+  - { code: 02.06.08_004, name: Böhmen, aliase: [], pv_monat: 14490, pv_quelle: wiki, status: Pregled }
+  - { code: 02.06.08_001, name: Elsass, aliase: [], pv_monat: 13725, pv_quelle: wiki, status: Pregled }
+  - { code: 02.06.08_009, name: Vorarlberg, aliase: [], pv_monat: 10020, pv_quelle: wiki, status: Pregled }
+  - { code: 02.06.08_007, name: Tirol, aliase: [], pv_monat: 8610, pv_quelle: wiki, status: Pregled }
+  - { code: 02.06.08_013, name: Ardennen, aliase: [], pv_monat: 8025, pv_quelle: wiki, status: Pregled }
+  - { code: 02.06.08_020, name: Masuren, aliase: [], pv_monat: 7695, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 02.06.08_033, name: Burgund, aliase: [], pv_monat: 7620, pv_quelle: wiki, status: Pregled }
+  - { code: 02.06.08_011, name: Flandern, aliase: [], pv_monat: 7590, pv_quelle: wiki, status: Pregled }
+  - { code: 02.06.08_024, name: Oberschlesien, aliase: [], pv_monat: 7425, pv_quelle: wiki, status: Pregled }
+  - { code: 02.06.08_002, name: Lothringen, aliase: [], pv_monat: 7410, pv_quelle: wiki, status: Pregled }
+  - { code: 02.06.08_005, name: Mähren, aliase: [], pv_monat: 7155, pv_quelle: wiki, status: Pregled }
+  - { code: 02.06.08_019, name: Pommern, aliase: [], pv_monat: 6750, pv_quelle: wiki, status: Pregled }
+  - { code: 02.06.08_012, name: Wallonien, aliase: [], artikel: Wallonische Region, pv_monat: 5355, pv_quelle: wiki, status: Pregled }
+  - { code: 02.06.08_017, name: Zeeland, aliase: [], artikel: Provinz Zeeland, pv_monat: 4560, pv_quelle: wiki, status: Pregled }
+  - { code: 02.06.08_032, name: Champagne, aliase: [], pv_monat: 4350, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 02.06.08_015, name: Nordbrabant, aliase: [], artikel: Provinz Noord-Brabant, pv_monat: 3345, pv_quelle: wiki, status: Pregled }
+  - { code: 02.06.08_018, name: Westpommern, aliase: [], artikel: Woiwodschaft Westpommern, pv_monat: 2895, pv_quelle: wiki, status: Pregled }
+  - { code: 02.06.08_027, name: Egerland, aliase: [], pv_monat: 2850, pv_quelle: wiki, status: Pregled }
+  - { code: 02.06.08_023, name: Niederschlesien, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Pregled }
+  - { code: 02.06.08_034, name: Ostbelgien, aliase: [], pv_monat: 1860, pv_quelle: wiki, status: Pregled }
+  - { code: 02.06.08_029, name: Nordschleswig, aliase: [], pv_monat: 1815, pv_quelle: wiki, status: Pregled }
+  - { code: 02.06.08_025, name: Südböhmen, aliase: [], artikel: Jihočeský kraj, pv_monat: 1080, pv_quelle: wiki, status: Pregled }
+  - { code: 02.06.08_030, name: Sundgau, aliase: [], pv_monat: 915, pv_quelle: wiki, status: Pregled }
+  - { code: 02.06.08_021, name: Großpolen, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Pregled }
+  - { code: 02.06.08_022, name: Kleinpolen, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Pregled }
+  - { code: 02.06.08_026, name: Nordböhmen, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Pregled }
+  - { code: 02.06.08_028, name: Südjütland, aliase: [], artikel: Sydjylland, pv_monat: 90, pv_quelle: wiki, status: Pregled }
+  - { code: 02.06.08_008, name: Salzburger Land, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 02.06.08_010, name: Friesland, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 02.06.08_014, name: Luxemburger Ardennen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 02.06.08_016, name: Limburg, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 02.06.08_031, name: Moselle, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }

@@ -1,0 +1,53 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# status: entwurf | pruefen | bereit | verlaengern | inaktiv – u plan dana idu samo „bereit“.
+# pv_monat = medijan mjesečne posjećenosti de.wikipedia (pv_zeitraum); artikel = članak ako se razlikuje od imena.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 03.05.01
+edition: "01"
+gruppe: "03"
+untergruppe: "03.05"
+frage: Nenne ein Verkehrsmittel im öffentlichen Nahverkehr.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 03 Verkehr, Bahn & Autobahn.xlsx#03.05
+stand: 2026-11-19
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 9
+antworten:
+  - { code: 03.05.01_007, name: U-Bahn, aliase: [], pv_monat: 4635, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.01_008, name: Straßenbahn, aliase: [], pv_monat: 4500, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.01_006, name: S-Bahn, aliase: [], pv_monat: 3960, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.01_005, name: Oberleitungsbus, aliase: [], pv_monat: 3000, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.01_027, name: Trolleybus, aliase: [], artikel: Oberleitungsbus, pv_monat: 3000, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.01_017, name: Zahnradbahn, aliase: [], pv_monat: 2655, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 03.05.01_018, name: Standseilbahn, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.01_010, name: Stadtbahn, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.01_004, name: Gelenkbus, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.01_013, name: Fähre, aliase: [], pv_monat: 1275, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.01_015, name: Seilbahn, aliase: [], pv_monat: 1275, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.01_029, name: Monorail, aliase: [], artikel: Einschienenbahn, pv_monat: 1200, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.01_011, name: Regionalbahn, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.01_012, name: Regional-Express, aliase: [], artikel: Regionalexpress, pv_monat: 990, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.01_028, name: Peoplemover, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.01_002, name: Stadtbus, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.01_024, name: Metrobus, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.01_019, name: Rufbus, aliase: [], artikel: ÖPNV-Sonderformen, pv_monat: 240, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.01_020, name: Anrufsammeltaxi, aliase: [], artikel: ÖPNV-Sonderformen, pv_monat: 240, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.01_003, name: Linienbus, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.01_023, name: Minibus, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.01_025, name: Schnellbus, aliase: [], pv_monat: 195, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.01_022, name: Elektrobus, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.01_030, name: Fahrradbus, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled }
+  - { code: 03.05.01_001, name: Bus, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.05.01_009, name: Tram, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.05.01_014, name: Wasserbus, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 03.05.01_016, name: Schwebebahn, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled, jackpot: true }
+  - { code: 03.05.01_021, name: On-Demand-Shuttle, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 03.05.01_026, name: Nachtbus, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }

@@ -1,0 +1,58 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 14.03.05
+edition: "90"
+test: true
+gruppe: "14"
+untergruppe: "14.03"
+frage: Nenne einen lateinamerikanischen Tanz oder Musikstil (z. B. Salsa, Samba).
+grenzen: null
+bereich: kultur
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (14.03.05) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 8
+antworten:
+  - { code: 14.03.05_001, name: Salsa, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.05_002, name: Samba, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.05_003, name: Rumba, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.05_004, name: Cha-Cha-Cha, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.05_005, name: Bachata, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.05_006, name: Merengue, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.05_007, name: Mambo, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.05_008, name: Tango Argentino, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.05_009, name: Reggaeton, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.05_010, name: Cumbia, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.05_011, name: Bolero, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.05_012, name: Bossa Nova, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.05_013, name: Forró, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.05_014, name: Lambada, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 14.03.05_015, name: Kizomba, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.05_016, name: Zouk, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 14.03.05_017, name: Flamenco, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.05_018, name: Paso Doble, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.05_019, name: Danzón, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.05_020, name: Son Cubano, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.05_021, name: Guaracha, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.05_022, name: Milonga, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.05_023, name: Sertanejo, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.05_024, name: Axé, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.05_025, name: Pagode, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.05_026, name: Baião, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.05_027, name: Tango, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.05_028, name: Salsa Romántica, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.05_029, name: Música Ranchera, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.05_030, name: Vallenato, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.05_031, name: Champeta, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 14.03.05_032, name: Fandango, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }

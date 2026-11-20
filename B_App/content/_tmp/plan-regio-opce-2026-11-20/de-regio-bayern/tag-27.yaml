@@ -1,0 +1,47 @@
+# Wie weit? Regio Bayern – Tag 27, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Starnberg – Erlangen: 310 km über Straubing, Amberg
+#   Starnberg – Passau: 306 km über Ingolstadt, Cham
+#   Erlangen – Passau: 311 km über Ansbach, Ingolstadt
+format: 2
+tag: 27
+netz: de-regio-bayern
+test_opce: true
+stationen:
+  - starnberg
+  - erlangen
+  - passau
+trassen:
+  starnberg>erlangen:
+    ueber: [straubing, amberg]
+    km: 310
+    ids: [starnberg, muenchen, freising, landshut, straubing, regensburg, amberg, neumarkt, nuernberg, erlangen]
+  erlangen>starnberg:
+    ueber: [amberg, straubing]
+    km: 310
+    ids: [erlangen, nuernberg, neumarkt, amberg, regensburg, straubing, landshut, freising, muenchen, starnberg]
+  starnberg>passau:
+    ueber: [ingolstadt, cham]
+    km: 306
+    ids: [starnberg, muenchen, freising, ingolstadt, regensburg, cham, zwiesel, passau]
+  passau>starnberg:
+    ueber: [cham, ingolstadt]
+    km: 306
+    ids: [passau, zwiesel, cham, regensburg, ingolstadt, freising, muenchen, starnberg]
+  erlangen>passau:
+    ueber: [ansbach, ingolstadt]
+    km: 311
+    ids: [erlangen, nuernberg, ansbach, gunzenhausen, eichstaett, ingolstadt, regensburg, straubing, deggendorf, passau]
+  passau>erlangen:
+    ueber: [ingolstadt, ansbach]
+    km: 311
+    ids: [passau, deggendorf, straubing, regensburg, ingolstadt, eichstaett, gunzenhausen, ansbach, nuernberg, erlangen]
+hinfahrt:
+  - offen_kino
+  - naturwissenschaften
+  - raubtiere
+  - musikgenres
+  - stadtstaaten_de
+  - wm_kader_2014

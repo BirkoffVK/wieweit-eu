@@ -1,0 +1,54 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 19.02.01
+edition: "90"
+test: true
+gruppe: "19"
+untergruppe: "19.02"
+frage: Nenne eine klassische Wintersportart.
+grenzen: null
+bereich: sport
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-15
+    spiel: de-regio-nord
+    tag: 26
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (19.02.01) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 10
+antworten:
+  - { code: 19.02.01_001, name: Skifahren, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 19.02.01_002, name: Ski Alpin, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 19.02.01_003, name: Skilanglauf, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 19.02.01_004, name: Skispringen, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 19.02.01_005, name: Biathlon, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 19.02.01_006, name: Snowboard, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 19.02.01_007, name: Eishockey, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 19.02.01_008, name: Eiskunstlauf, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 19.02.01_009, name: Eisschnelllauf, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 19.02.01_010, name: Shorttrack, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 19.02.01_011, name: Curling, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 19.02.01_012, name: Rodeln, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 19.02.01_013, name: Bobfahren, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 19.02.01_014, name: Skeleton, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 19.02.01_015, name: Nordische Kombination, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 19.02.01_016, name: Freestyle-Skiing, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 19.02.01_017, name: Ski Cross, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 19.02.01_018, name: Snowboardcross, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 19.02.01_019, name: Tourenski, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 19.02.01_020, name: Telemark, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 19.02.01_021, name: Eisstockschießen, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 19.02.01_022, name: Schneeschuhwandern, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 19.02.01_023, name: Eisklettern, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 19.02.01_024, name: Wintertriathlon, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang, jackpot: true }

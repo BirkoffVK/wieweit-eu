@@ -1,0 +1,45 @@
+# Wie weit? Regio Südwest – Tag 2, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Korbach – Villingen-Schwenningen: 389 km
+#   Korbach – Bad Mergentheim: 329 km über Kassel, Alsfeld
+#   Villingen-Schwenningen – Bad Mergentheim: 303 km über Offenburg, Göppingen
+format: 2
+tag: 2
+netz: de-regio-suedwest
+stationen:
+  - korbach
+  - villingen_schwenningen
+  - bad_mergentheim
+trassen:
+  korbach>villingen_schwenningen:
+    ueber: []
+    km: 389
+    ids: [korbach, marburg, giessen, bad_homburg, frankfurt, darmstadt, mannheim, heidelberg, bruchsal, karlsruhe, baden_baden, freudenstadt, rottweil, villingen_schwenningen]
+  villingen_schwenningen>korbach:
+    ueber: []
+    km: 389
+    ids: [villingen_schwenningen, rottweil, freudenstadt, baden_baden, karlsruhe, bruchsal, heidelberg, mannheim, darmstadt, frankfurt, bad_homburg, giessen, marburg, korbach]
+  korbach>bad_mergentheim:
+    ueber: [kassel, alsfeld]
+    km: 329
+    ids: [korbach, kassel, bad_hersfeld, alsfeld, fulda, hanau, wertheim, bad_mergentheim]
+  bad_mergentheim>korbach:
+    ueber: [alsfeld, kassel]
+    km: 329
+    ids: [bad_mergentheim, wertheim, hanau, fulda, alsfeld, bad_hersfeld, kassel, korbach]
+  villingen_schwenningen>bad_mergentheim:
+    ueber: [offenburg, goeppingen]
+    km: 303
+    ids: [villingen_schwenningen, triberg, offenburg, baden_baden, pforzheim, stuttgart, goeppingen, schwaebisch_gmuend, schwaebisch_hall, bad_mergentheim]
+  bad_mergentheim>villingen_schwenningen:
+    ueber: [goeppingen, offenburg]
+    km: 303
+    ids: [bad_mergentheim, schwaebisch_hall, schwaebisch_gmuend, goeppingen, stuttgart, pforzheim, baden_baden, offenburg, triberg, villingen_schwenningen]
+hinfahrt:
+  - kat_suedwest_e90_19_06_09
+  - kat_suedwest_e90_03_04_04
+  - kat_suedwest_e90_13_03_09
+  - kat_suedwest_e90_05_02_04
+  - kat_suedwest_e90_04_02_09
+  - kat_suedwest_e90_11_03_04

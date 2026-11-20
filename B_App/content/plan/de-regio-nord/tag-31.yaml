@@ -1,0 +1,45 @@
+# Wie weit? Regio Nord – Tag 31, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Diepholz – Hamburg: 302 km über Hildesheim
+#   Diepholz – Göttingen: 312 km über Oldenburg
+#   Hamburg – Göttingen: 314 km über Wolfsburg, Holzminden
+format: 2
+tag: 31
+netz: de-regio-nord
+stationen:
+  - diepholz
+  - hamburg
+  - goettingen
+trassen:
+  diepholz>hamburg:
+    ueber: [hildesheim]
+    km: 302
+    ids: [diepholz, nienburg_weser, hannover, hildesheim, peine, celle, soltau, hamburg]
+  hamburg>diepholz:
+    ueber: [hildesheim]
+    km: 302
+    ids: [hamburg, soltau, celle, peine, hildesheim, hannover, nienburg_weser, diepholz]
+  diepholz>goettingen:
+    ueber: [oldenburg]
+    km: 312
+    ids: [diepholz, cloppenburg, oldenburg, bremen, verden, nienburg_weser, hameln, holzminden, goettingen]
+  goettingen>diepholz:
+    ueber: [oldenburg]
+    km: 312
+    ids: [goettingen, holzminden, hameln, nienburg_weser, verden, bremen, oldenburg, cloppenburg, diepholz]
+  hamburg>goettingen:
+    ueber: [wolfsburg, holzminden]
+    km: 314
+    ids: [hamburg, lueneburg, uelzen, gifhorn, wolfsburg, braunschweig, salzgitter, hildesheim, holzminden, goettingen]
+  goettingen>hamburg:
+    ueber: [holzminden, wolfsburg]
+    km: 314
+    ids: [goettingen, holzminden, hildesheim, salzgitter, braunschweig, wolfsburg, gifhorn, uelzen, lueneburg, hamburg]
+hinfahrt:
+  - kat_nord_e90_21_03_01
+  - kat_nord_e90_18_06_06
+  - kat_nord_e90_22_05_01
+  - kat_nord_e90_07_03_06
+  - kat_nord_e90_01_01_06
+  - kat_nord_e90_17_06_06

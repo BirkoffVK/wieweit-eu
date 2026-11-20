@@ -1,0 +1,45 @@
+# Wie weit? Regio Ost – Tag 12, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Wittenberge – Quedlinburg: 317 km über Leipzig
+#   Wittenberge – Greifswald: 308 km über Eberswalde
+#   Quedlinburg – Greifswald: 396 km über Lutherstadt Wittenberg
+format: 2
+tag: 12
+netz: de-regio-ost
+stationen:
+  - wittenberge
+  - quedlinburg
+  - greifswald
+trassen:
+  wittenberge>quedlinburg:
+    ueber: [leipzig]
+    km: 317
+    ids: [wittenberge, stendal, brandenburg, wittenberg, leipzig, halle, quedlinburg]
+  quedlinburg>wittenberge:
+    ueber: [leipzig]
+    km: 317
+    ids: [quedlinburg, halle, leipzig, wittenberg, brandenburg, stendal, wittenberge]
+  wittenberge>greifswald:
+    ueber: [eberswalde]
+    km: 308
+    ids: [wittenberge, neuruppin, oranienburg, eberswalde, prenzlau, neubrandenburg, greifswald]
+  greifswald>wittenberge:
+    ueber: [eberswalde]
+    km: 308
+    ids: [greifswald, neubrandenburg, prenzlau, eberswalde, oranienburg, neuruppin, wittenberge]
+  quedlinburg>greifswald:
+    ueber: [wittenberg]
+    km: 396
+    ids: [quedlinburg, halle, dessau_rosslau, wittenberg, brandenburg, neuruppin, neustrelitz, neubrandenburg, greifswald]
+  greifswald>quedlinburg:
+    ueber: [wittenberg]
+    km: 396
+    ids: [greifswald, neubrandenburg, neustrelitz, neuruppin, brandenburg, wittenberg, dessau_rosslau, halle, quedlinburg]
+hinfahrt:
+  - kat_ost_e90_18_06_02
+  - kat_ost_e90_04_02_07
+  - kat_ost_e90_12_06_07
+  - kat_ost_e90_09_03_02
+  - kat_ost_e90_02_06_07
+  - kat_ost_e90_24_02_07

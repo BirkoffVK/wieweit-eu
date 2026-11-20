@@ -1,0 +1,82 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 06.04.01
+edition: "90"
+test: true
+gruppe: "06"
+untergruppe: "06.04"
+frage: Nenne eine Art von Schraube, Nagel oder Befestigungsmittel.
+grenzen: null
+bereich: alltag
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-21
+    spiel: de-regio-nord
+    tag: 32
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (06.04.01) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 8
+antworten:
+  - { code: 06.04.01_001, name: Holzschraube, aliase: [], artikel: Schraube, pv_monat: 1980, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.01_002, name: Spanplattenschraube, aliase: [], artikel: Schraube, pv_monat: 1980, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.01_004, name: Maschinenschraube, aliase: [], artikel: Schraube, pv_monat: 1980, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.01_009, name: Schlossschraube, aliase: [], artikel: Schraube, pv_monat: 1980, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.01_010, name: Sechskantschraube, aliase: [], artikel: Schraube, pv_monat: 1980, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.01_011, name: Senkkopfschraube, aliase: [], artikel: Schraube, pv_monat: 1980, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.01_018, name: Stellschraube, aliase: [], artikel: Schraube, pv_monat: 1980, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.01_020, name: Rändelschraube, aliase: [], artikel: Schraube, pv_monat: 1980, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.01_028, name: Bohrschraube, aliase: [], artikel: Schraube, pv_monat: 1980, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.01_016, name: Gewindestange, aliase: [], artikel: Gewinde, pv_monat: 1605, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.01_044, name: Blindniete, aliase: [], artikel: Niet, pv_monat: 1350, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.01_045, name: Vollniete, aliase: [], artikel: Niet, pv_monat: 1350, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.01_046, name: Hohlniete, aliase: [], artikel: Niet, pv_monat: 1350, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.01_049, name: Dübel, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.01_042, name: Tackerklammer, aliase: [], artikel: Heftklammer, pv_monat: 900, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.01_043, name: Heftklammer, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.01_034, name: Nagel, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.01_035, name: Drahtstift, aliase: [], artikel: Nagel, pv_monat: 825, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.01_039, name: Kammnagel, aliase: [], artikel: Nagel, pv_monat: 825, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.01_041, name: Schraubnagel, aliase: [], artikel: Nagel, pv_monat: 825, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.01_017, name: Madenschraube, aliase: [], artikel: Gewindestift, pv_monat: 495, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.01_047, name: Splint, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 06.04.01_015, name: Stockschraube, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.01_005, name: Blechschraube, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.01_031, name: Ankerschraube, aliase: [], artikel: Ankerschiene, pv_monat: 60, pv_quelle: wiki, status: Pregled }
+  - { code: 06.04.01_003, name: Universalschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.01_006, name: Betonschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.01_007, name: Trockenbauschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.01_008, name: Schnellbauschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.01_012, name: Linsenkopfschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.01_013, name: Zylinderkopfschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.01_014, name: Flachkopfschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.01_019, name: Flügelschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled, jackpot: true }
+  - { code: 06.04.01_021, name: Augenschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.01_022, name: Ringschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.01_023, name: Schlüsselschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.01_024, name: Terrassenschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.01_025, name: Fassadenschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.01_026, name: Fensterschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.01_027, name: Dachschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.01_029, name: Selbstbohrschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.01_030, name: Balkenschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.01_032, name: Ankerbolzen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.01_033, name: Bolzenanker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.01_036, name: Stahlnagel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.01_037, name: Betonnagel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.01_038, name: Dachpappnagel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.01_040, name: Ringnagel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.01_048, name: Stift, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.04.01_050, name: Schwerlastanker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.01_051, name: Nageldübel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.04.01_052, name: Stahldübel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }

@@ -1,0 +1,75 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 06.01.07
+edition: "90"
+test: true
+gruppe: "06"
+untergruppe: "06.01"
+frage: Nenne ein Werkzeug zum Schleifen, Feilen oder Hobeln.
+grenzen: null
+bereich: alltag
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (06.01.07) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 6
+antworten:
+  - { code: 06.01.07_001, name: Schleifpapier, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.07_048, name: Schleifband, aliase: [], artikel: Schleifpapier, pv_monat: 930, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.07_022, name: Feile, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.07_028, name: Schlüsselfeile, aliase: [], artikel: Feile, pv_monat: 810, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.07_009, name: Winkelschleifer, aliase: [], artikel: Trennschleifer, pv_monat: 780, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.07_010, name: Geradschleifer, aliase: [], artikel: Trennschleifer, pv_monat: 780, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.07_032, name: Hobel, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.07_039, name: Elektrohobel, aliase: [], artikel: Hobel, pv_monat: 780, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.07_018, name: Schleifstein, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.07_042, name: Ziehklinge, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.07_040, name: Abrichthobel, aliase: [], artikel: Abrichthobelmaschine, pv_monat: 255, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.07_005, name: Schwingschleifer, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.07_006, name: Exzenterschleifer, aliase: [], artikel: Schwingschleifer, pv_monat: 225, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.07_019, name: Wetzstein, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 06.01.07_043, name: Schaber, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.07_030, name: Raspel, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.07_034, name: Putzhobel, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.07_049, name: Schleifscheibe, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.07_004, name: Schleifmaschine, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.07_020, name: Abziehstein, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.07_035, name: Schlichthobel, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.07_036, name: Schrupphobel, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.07_037, name: Simshobel, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.07_021, name: Diamantschleifer, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.07_038, name: Falzhobel, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.07_007, name: Bandschleifer, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.07_008, name: Deltaschleifer, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled }
+  - { code: 06.01.07_002, name: Schleifklotz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled, jackpot: true }
+  - { code: 06.01.07_003, name: Schleifschwamm, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.07_011, name: Multischleifer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.07_012, name: Trockenbauschleifer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.07_013, name: Langhalsschleifer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.07_014, name: Bodenschleifmaschine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.07_015, name: Tellerschleifer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.07_016, name: Doppelschleifer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.07_017, name: Nassschleifer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.07_023, name: Flachfeile, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.07_024, name: Rundfeile, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.07_025, name: Halbrundfeile, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.07_026, name: Dreikantfeile, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.01.07_027, name: Nadelfeile, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.07_029, name: Holzraspel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.07_031, name: Feilenbürste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.07_033, name: Handhobel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.07_041, name: Dickenhobel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.07_044, name: Kantenhobel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.07_045, name: Blockhobel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.07_046, name: Furnierschabhobel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.01.07_047, name: Stabschleifer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }

@@ -1,0 +1,47 @@
+# Wie weit? Regio West – Tag 33, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Saarlouis – Gummersbach: 300 km über Idar-Oberstein, Düsseldorf
+#   Saarlouis – Rheine: 391 km über Mönchengladbach
+#   Gummersbach – Rheine: 335 km über Düren, Bocholt
+format: 2
+tag: 33
+netz: de-regio-west
+test_opce: true
+stationen:
+  - saarlouis
+  - gummersbach
+  - rheine
+trassen:
+  saarlouis>gummersbach:
+    ueber: [idar_oberstein, duesseldorf]
+    km: 300
+    ids: [saarlouis, idar_oberstein, cochem, mayen, bonn, koeln, duesseldorf, wuppertal, gummersbach]
+  gummersbach>saarlouis:
+    ueber: [duesseldorf, idar_oberstein]
+    km: 300
+    ids: [gummersbach, wuppertal, duesseldorf, koeln, bonn, mayen, cochem, idar_oberstein, saarlouis]
+  saarlouis>rheine:
+    ueber: [moenchengladbach]
+    km: 391
+    ids: [saarlouis, trier, gerolstein, euskirchen, dueren, moenchengladbach, krefeld, duisburg, essen, bochum, recklinghausen, muenster, rheine]
+  rheine>saarlouis:
+    ueber: [moenchengladbach]
+    km: 391
+    ids: [rheine, muenster, recklinghausen, bochum, essen, duisburg, krefeld, moenchengladbach, dueren, euskirchen, gerolstein, trier, saarlouis]
+  gummersbach>rheine:
+    ueber: [dueren, bocholt]
+    km: 335
+    ids: [gummersbach, koeln, dueren, moenchengladbach, krefeld, xanten, bocholt, recklinghausen, muenster, rheine]
+  rheine>gummersbach:
+    ueber: [bocholt, dueren]
+    km: 335
+    ids: [rheine, muenster, recklinghausen, bocholt, xanten, krefeld, moenchengladbach, dueren, koeln, gummersbach]
+hinfahrt:
+  - musikgenres
+  - kaffeespezialitaeten
+  - hauptstaedte_eu
+  - wm_kader_2014
+  - werkzeuge
+  - meerestiere

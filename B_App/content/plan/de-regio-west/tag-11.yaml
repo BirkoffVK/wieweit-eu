@@ -1,0 +1,45 @@
+# Wie weit? Regio West – Tag 11, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Lippstadt – Mainz: 324 km über Hamm, Wuppertal
+#   Lippstadt – Aachen: 303 km über Koblenz
+#   Mainz – Aachen: 301 km über Düsseldorf
+format: 2
+tag: 11
+netz: de-regio-west
+stationen:
+  - lippstadt
+  - mainz
+  - aachen
+trassen:
+  lippstadt>mainz:
+    ueber: [hamm, wuppertal]
+    km: 324
+    ids: [lippstadt, soest, hamm, dortmund, hagen, wuppertal, koeln, bonn, mayen, koblenz, bingen, mainz]
+  mainz>lippstadt:
+    ueber: [wuppertal, hamm]
+    km: 324
+    ids: [mainz, bingen, koblenz, mayen, bonn, koeln, wuppertal, hagen, dortmund, hamm, soest, lippstadt]
+  lippstadt>aachen:
+    ueber: [koblenz]
+    km: 303
+    ids: [lippstadt, brilon, winterberg, siegen, koblenz, mayen, euskirchen, dueren, aachen]
+  aachen>lippstadt:
+    ueber: [koblenz]
+    km: 303
+    ids: [aachen, dueren, euskirchen, mayen, koblenz, siegen, winterberg, brilon, lippstadt]
+  mainz>aachen:
+    ueber: [duesseldorf]
+    km: 301
+    ids: [mainz, bingen, koblenz, mayen, bonn, koeln, duesseldorf, moenchengladbach, dueren, aachen]
+  aachen>mainz:
+    ueber: [duesseldorf]
+    km: 301
+    ids: [aachen, dueren, moenchengladbach, duesseldorf, koeln, bonn, mayen, koblenz, bingen, mainz]
+hinfahrt:
+  - kat_west_e90_05_05_08
+  - kat_west_e90_12_02_03
+  - kat_west_e90_18_02_03
+  - kat_west_e90_24_05_03
+  - kat_west_e90_04_01_03
+  - kat_west_e90_11_02_08

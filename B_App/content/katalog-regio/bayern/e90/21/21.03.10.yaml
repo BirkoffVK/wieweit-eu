@@ -1,0 +1,47 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 21.03.10
+edition: "90"
+test: true
+gruppe: "21"
+untergruppe: "21.03"
+frage: Nenne einen Pilz, der in der Lebensmittelherstellung genutzt wird (z. B. Hefe, Edelschimmel).
+grenzen: null
+bereich: natur
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (21.03.10) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 5
+antworten:
+  - { code: 21.03.10_001, name: Bäckerhefe, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 21.03.10_002, name: Saccharomyces cerevisiae, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 21.03.10_003, name: Bierhefe, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 21.03.10_004, name: Weinhefe, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 21.03.10_005, name: Champignon, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 21.03.10_006, name: Shiitake, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 21.03.10_007, name: Austernseitling, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 21.03.10_008, name: Penicillium roqueforti, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 21.03.10_009, name: Penicillium camemberti, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 21.03.10_010, name: Penicillium candidum, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 21.03.10_011, name: Edelschimmel, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 21.03.10_012, name: Koji-Pilz, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 21.03.10_013, name: Aspergillus oryzae, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 21.03.10_014, name: Aspergillus sojae, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 21.03.10_015, name: Tempeh-Pilz, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 21.03.10_016, name: Rhizopus oligosporus, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 21.03.10_017, name: Rhizopus oryzae, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 21.03.10_018, name: Kefirhefe, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 21.03.10_019, name: Torulahefe, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 21.03.10_020, name: Nährhefe, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 21.03.10_021, name: Rotschmierekultur, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang, jackpot: true }

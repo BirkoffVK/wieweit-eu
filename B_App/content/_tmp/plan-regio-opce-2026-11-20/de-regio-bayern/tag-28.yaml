@@ -1,0 +1,47 @@
+# Wie weit? Regio Bayern – Tag 28, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Coburg – Eichstätt: 305 km über Amberg, Nördlingen
+#   Coburg – Füssen: 370 km über Bayreuth
+#   Eichstätt – Füssen: 321 km über Nürnberg
+format: 2
+tag: 28
+netz: de-regio-bayern
+test_opce: true
+stationen:
+  - coburg
+  - eichstaett
+  - fuessen
+trassen:
+  coburg>eichstaett:
+    ueber: [amberg, noerdlingen]
+    km: 305
+    ids: [coburg, kulmbach, bayreuth, amberg, neumarkt, gunzenhausen, noerdlingen, donauwoerth, eichstaett]
+  eichstaett>coburg:
+    ueber: [noerdlingen, amberg]
+    km: 305
+    ids: [eichstaett, donauwoerth, noerdlingen, gunzenhausen, neumarkt, amberg, bayreuth, kulmbach, coburg]
+  coburg>fuessen:
+    ueber: [bayreuth]
+    km: 370
+    ids: [coburg, kulmbach, bayreuth, amberg, neumarkt, eichstaett, donauwoerth, augsburg, kaufbeuren, fuessen]
+  fuessen>coburg:
+    ueber: [bayreuth]
+    km: 370
+    ids: [fuessen, kaufbeuren, augsburg, donauwoerth, eichstaett, neumarkt, amberg, bayreuth, kulmbach, coburg]
+  eichstaett>fuessen:
+    ueber: [nuernberg]
+    km: 321
+    ids: [eichstaett, neumarkt, nuernberg, gunzenhausen, noerdlingen, donauwoerth, augsburg, kaufbeuren, fuessen]
+  fuessen>eichstaett:
+    ueber: [nuernberg]
+    km: 321
+    ids: [fuessen, kaufbeuren, augsburg, donauwoerth, noerdlingen, gunzenhausen, nuernberg, neumarkt, eichstaett]
+hinfahrt:
+  - hausmittel
+  - elektronikmarken
+  - offen_winter
+  - fitnessstudio
+  - laender_suedamerika
+  - wale_delfine

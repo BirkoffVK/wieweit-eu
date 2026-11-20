@@ -1,0 +1,77 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 22.05.09
+edition: "01"
+gruppe: "22"
+untergruppe: "22.05"
+frage: Nenne eine Gesteinsart oder ein Mineral aus der Geologie (z. B. Granit, Marmor, Quarz).
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 22 Wissenschaft, Forschung & Entdeckungen.xlsx#22.05
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 9
+entfernt:
+  - code: 22.05.09_030
+    name: Schamotte
+frage_quelle: Nenne eine Gesteinsart oder ein Mineral aus der Geologie (z. B. Granit, Marmor, Quarz).
+antworten:
+  - { code: 22.05.09_001, name: Granit, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_002, name: Basalt, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_003, name: Gneis, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_004, name: Marmor, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_005, name: Schiefer, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_006, name: Sandstein, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_007, name: Kalkstein, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_008, name: Quarz, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_009, name: Feldspat, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_010, name: Glimmer, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_011, name: Gips, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_012, name: Steinsalz, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_013, name: Halit, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_014, name: Dolomit, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_015, name: Bimsstein, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_016, name: Obsidian, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_017, name: Andesit, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_018, name: Rhyolith, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_019, name: Diorit, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_020, name: Gabbro, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_021, name: Peridotit, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_022, name: Serpentinit, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 22.05.09_023, name: Quarzit, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_024, name: Tonschiefer, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_025, name: Travertin, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_026, name: Konglomerat, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_027, name: Breccie, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 22.05.09_028, name: Feuerstein, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_029, name: Flint, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_031, name: Lehm, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_032, name: Ton, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_033, name: Kaolin, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_034, name: Talk, aliase: [], pv_monat: 43, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_035, name: Fluorit, aliase: [], pv_monat: 35, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_036, name: Calzit, aliase: [], pv_monat: 29, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_037, name: Pyrit, aliase: [], pv_monat: 24, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_038, name: Hämatit, aliase: [], pv_monat: 19, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_039, name: Magnetit, aliase: [], pv_monat: 16, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_040, name: Bergkristall, aliase: [], pv_monat: 13, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_041, name: Amethyst, aliase: [], pv_monat: 11, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_042, name: Opal, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_043, name: Turmalin, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_044, name: Granat, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_045, name: Topas, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_046, name: Smaragd, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_047, name: Rubin, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_048, name: Saphir, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 22.05.09_049, name: Diamant, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }

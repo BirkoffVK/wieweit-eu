@@ -1,0 +1,38 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# status: entwurf | pruefen | bereit | verlaengern | inaktiv – u plan dana idu samo „bereit“.
+# pv_monat = medijan mjesečne posjećenosti de.wikipedia (pv_zeitraum); artikel = članak ako se razlikuje od imena.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 05.06.05
+edition: "01"
+gruppe: "05"
+untergruppe: "05.06"
+frage: Nenne eine Verpflegungsart im Hotel (z. B. Halbpension).
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 05 Urlaub & Reisen.xlsx#05.06
+stand: 2026-11-19
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 5
+antworten:
+  - { code: 05.06.05_003, name: Frühstück, aliase: [], pv_monat: 1245, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.05_014, name: Brunch, aliase: [], pv_monat: 1215, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.05_011, name: Bed and Breakfast, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.05_005, name: Halbpension, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.05_006, name: Vollpension, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Pregled }
+  - { code: 05.06.05_001, name: Übernachtung ohne Verpflegung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.06.05_002, name: Nur Übernachtung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.06.05_004, name: Übernachtung mit Frühstück, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.06.05_007, name: All-inclusive, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.06.05_008, name: All-inclusive Plus, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.06.05_009, name: Ultra All-inclusive, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.06.05_010, name: Selbstverpflegung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.06.05_012, name: À-la-carte-Verpflegung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.06.05_013, name: Dreiviertelpension, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled, jackpot: true }
+  - { code: 05.06.05_015, name: Lunchpaket, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled, jackpot: true }

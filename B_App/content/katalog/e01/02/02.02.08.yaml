@@ -1,0 +1,54 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 02.02.08
+edition: "01"
+gruppe: "02"
+untergruppe: "02.02"
+frage: Nenne eine Schweizer Gemeinde oder Stadt im Kanton Graubünden oder Wallis.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 02 DACH-Nachbarn & Europa.xlsx#02.02
+stand: 2026-11-19
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 5
+frage_quelle: Nenne eine Schweizer Gemeinde oder Stadt im Kanton Graubünden oder Wallis.
+antworten:
+  - { code: 02.02.08_001, name: Chur, aliase: [], pv_monat: 6630, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.08_002, name: Davos, aliase: [], pv_monat: 5190, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.08_003, name: Sankt Moritz, aliase: [], artikel: St. Moritz, pv_monat: 4245, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.08_021, name: Zermatt, aliase: [], pv_monat: 3975, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.08_007, name: Scuol, aliase: [], pv_monat: 2895, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.08_024, name: Crans-Montana, aliase: [], pv_monat: 2775, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.08_016, name: Sitten, aliase: [], pv_monat: 2250, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.08_020, name: Visp, aliase: [], pv_monat: 1995, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 02.02.08_004, name: Arosa, aliase: [], pv_monat: 1920, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.08_010, name: Poschiavo, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.08_015, name: Samedan, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.08_006, name: Pontresina, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.08_022, name: Saas-Fee, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.08_005, name: Klosters, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.08_017, name: Martigny, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.08_012, name: Disentis/Mustér, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.08_013, name: Flims, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.08_011, name: Zernez, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.08_025, name: Leukerbad, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.08_023, name: Sierre, aliase: [], artikel: Siders, pv_monat: 900, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.08_027, name: Verbier, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.08_009, name: Thusis, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.08_028, name: Naters, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.08_019, name: Brig-Glis, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 02.02.08_018, name: Monthey, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.08_026, name: Nendaz, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.08_008, name: Ilanz/Glion, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.08_014, name: Landquart, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }

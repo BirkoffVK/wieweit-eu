@@ -1,0 +1,55 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 16.06.06
+edition: "90"
+test: true
+gruppe: "16"
+untergruppe: "16.06"
+frage: Nenne eine Regel für ein sicheres Passwort.
+grenzen: null
+bereich: offen
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-15
+    spiel: de-regio-nord
+    tag: 26
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (16.06.06) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 9
+antworten:
+  - { code: 16.06.06_001, name: Langes Passwort verwenden, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.06_002, name: Groß- und Kleinbuchstaben kombinieren, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.06_003, name: Zahlen verwenden, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.06_004, name: Sonderzeichen verwenden, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.06_005, name: Passwort nicht weitergeben, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.06_006, name: Für jedes Konto ein eigenes Passwort, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.06_007, name: Keine persönlichen Daten verwenden, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.06_008, name: Keine einfachen Wörter benutzen, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.06_009, name: Kein Geburtsdatum verwenden, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.06_010, name: Passwortmanager verwenden, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.06_011, name: Passphrase verwenden, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.06_012, name: Mehrere zufällige Wörter kombinieren, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.06_013, name: Zufälliges Passwort erzeugen, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.06_014, name: Passwort nicht öffentlich notieren, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.06_015, name: Passwort nicht per E-Mail versenden, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.06_016, name: Passwort nicht über Messenger teilen, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.06_017, name: Zwei-Faktor-Authentifizierung aktivieren, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.06_018, name: Passwort bei Verdacht ändern, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.06_019, name: Standardpasswort ändern, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.06_020, name: Keine Passwortwiederverwendung, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.06_021, name: Passwort vor Schulterblick schützen, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 16.06.06_022, name: Passwörter sicher speichern, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.06_023, name: Passwörter nicht im Klartext speichern, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.06_024, name: Vorsicht vor Phishing, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.06_025, name: Passwort nicht am Telefon nennen, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang, jackpot: true }

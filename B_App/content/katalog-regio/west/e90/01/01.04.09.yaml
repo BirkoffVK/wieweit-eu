@@ -1,0 +1,58 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 01.04.09
+edition: "90"
+test: true
+gruppe: "01"
+untergruppe: "01.04"
+frage: Nenne eine Stadt in der Eifel oder im Sauerland.
+grenzen: null
+bereich: geografie
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (01.04.09) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 5
+antworten:
+  - { code: 01.04.09_013, name: Brilon, aliase: [], pv_monat: 11760, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.09_004, name: Arnsberg, aliase: [], pv_monat: 7635, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.09_007, name: Willingen (Upland), aliase: [ Willingen ], pv_monat: 6465, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.09_001, name: Iserlohn, aliase: [], pv_monat: 6000, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.09_003, name: Lüdenscheid, aliase: [], pv_monat: 5670, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.09_005, name: Monschau, aliase: [], pv_monat: 5340, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.04.09_008, name: Bad Münstereifel, aliase: [], pv_monat: 4875, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.09_012, name: Olpe, aliase: [], pv_monat: 4230, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.09_002, name: Winterberg, aliase: [], pv_monat: 3720, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.09_009, name: Meschede, aliase: [], pv_monat: 3600, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.09_010, name: Menden (Sauerland), aliase: [ Menden ], pv_monat: 3510, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.09_019, name: Wittlich, aliase: [], pv_monat: 3450, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.09_017, name: Mayen, aliase: [], pv_monat: 3420, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.09_021, name: Prüm, aliase: [], pv_monat: 3255, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.09_006, name: Bitburg, aliase: [], pv_monat: 3195, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.04.09_011, name: Daun, aliase: [], pv_monat: 3165, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.09_026, name: Plettenberg, aliase: [], pv_monat: 3135, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.09_020, name: Hemer, aliase: [], pv_monat: 3120, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.09_015, name: Schmallenberg, aliase: [], pv_monat: 2985, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.09_018, name: Attendorn, aliase: [], pv_monat: 2970, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.09_016, name: Warstein, aliase: [], pv_monat: 2895, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.09_023, name: Altena, aliase: [], pv_monat: 2895, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.09_027, name: Mechernich, aliase: [], pv_monat: 2325, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.09_028, name: Marsberg, aliase: [], pv_monat: 2115, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.09_022, name: Sundern (Sauerland), aliase: [ Sundern ], pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.09_014, name: Gerolstein, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.09_029, name: Werdohl, aliase: [], pv_monat: 1680, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.09_031, name: Medebach, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.09_025, name: Lennestadt, aliase: [], pv_monat: 1530, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.09_030, name: Schleiden, aliase: [], pv_monat: 1395, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.09_024, name: Adenau, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.09_032, name: Hallenberg, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }

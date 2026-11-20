@@ -1,0 +1,347 @@
+# Uvoz kataloga – izvješće (2026-11-20)
+
+Izvor: `content/source-liste/DE-R1/` · Katalog: `R1 00 Katalog pitanja - Grupa 01.xlsx`, `R1 00 Katalog pitanja - Grupa 02.xlsx`
+Datoteke grupa: `R1 01 Deutsche Städte & Regionen.xlsx`, `R1 02 DACH-Nachbarn & Europa.xlsx`
+Preskočeno: —
+
+| | |
+|---|---|
+| Grupa / podgrupa / pitanja u Katalogu | 2 / 12 / 120 |
+| Pitanja s odgovorima (datoteke) | 120 (novih 120, dopunjenih 0, bez promjene 0) |
+| Pitanja bez odgovora (grupa još nije stigla) | 0 |
+| Odgovora ukupno | 1276 |
+| Odgovora bez posjećenosti | 1276 |
+| Prekratki popisi (otvorena < 100, ostala < 30, bez `komplett`) | 120 |
+| Duplikati (ime/alias dvaput u istom pitanju) | 0 |
+| Status odgovora ≠ Aktivno | Pregled: 1276 |
+
+## Duplikati
+—
+
+## Prekratki popisi (kandidati za produljenje – ChatGPT)
+- 01.01.01 (6/30) Nenne eine Stadt in Norddeutschland an der Weser.
+- 01.01.02 (9/30) Nenne eine Stadt in Norddeutschland an der Elbe.
+- 01.01.03 (6/30) Nenne eine Stadt oder einen Ort in Norddeutschland an der Aller.
+- 01.01.04 (7/30) Nenne einen Ort in Norddeutschland an der Ems.
+- 01.01.05 (6/30) Nenne eine Stadt in Niedersachsen an der Leine.
+- 01.01.06 (5/30) Nenne einen Ort an der norddeutschen Trave.
+- 01.01.07 (4/30) Nenne eine Stadt in Norddeutschland an der Oker.
+- 01.01.08 (5/30) Nenne eine Stadt oder einen Ort in Niedersachsen an der Hunte.
+- 01.01.09 (5/30) Nenne eine Stadt oder einen Ort an der norddeutschen Ilmenau.
+- 01.01.10 (5/30) Nenne eine Stadt oder einen Ort an der norddeutschen Schlei.
+- 01.02.01 (28/30) Nenne eine Stadt in Niedersachsen.
+- 01.02.02 (16/30) Nenne eine Stadt in Schleswig-Holstein.
+- 01.02.03 (9/30) Nenne eine Stadt in Ostfriesland.
+- 01.02.04 (9/30) Nenne eine Stadt oder einen Ort in der Lüneburger Heide.
+- 01.02.05 (10/30) Nenne einen Ort in der Region Nordfriesland.
+- 01.02.06 (9/30) Nenne eine Stadt oder einen Ort im Landkreis Stade.
+- 01.02.07 (8/30) Nenne eine Stadt oder einen Ort im Landkreis Cuxhaven.
+- 01.02.08 (9/30) Nenne eine Stadt oder einen Ort in der Region Emsland.
+- 01.02.09 (12/30) Nenne eine Stadt oder einen Ort in der Region Hannover.
+- 01.02.10 (10/30) Nenne einen Ort in der Region um Braunschweig und Wolfsburg.
+- 01.03.01 (13/30) Nenne eine deutsche Nordseeinsel.
+- 01.03.02 (6/30) Nenne eine deutsche Ostseeinsel.
+- 01.03.03 (13/30) Nenne einen bekannten Ferienort an der niedersächsischen Nordseeküste.
+- 01.03.04 (10/30) Nenne einen Ferienort an Schleswig-Holsteins Nordseeküste.
+- 01.03.05 (13/30) Nenne einen Urlaubsort an der Ostseeküste Schleswig-Holsteins.
+- 01.03.06 (9/30) Nenne einen Hafenort an der niedersächsischen Nordseeküste.
+- 01.03.07 (6/30) Nenne einen Nordseeort mit Fährverbindung zu einer ostfriesischen Insel.
+- 01.03.08 (10/30) Nenne einen Ort auf der Insel Sylt.
+- 01.03.09 (9/30) Nenne einen Ort auf der Insel Fehmarn.
+- 01.03.10 (12/30) Nenne einen norddeutschen Ort, der für seinen Strand bekannt ist.
+- 01.04.01 (10/30) Nenne eine bekannte Naturlandschaft in Norddeutschland.
+- 01.04.02 (9/30) Nenne einen Ort in der Lüneburger Heide.
+- 01.04.03 (8/30) Nenne einen Ort im niedersächsischen Weserbergland.
+- 01.04.04 (7/30) Nenne einen Ort im Alten Land an der Elbe.
+- 01.04.05 (10/30) Nenne eine Landschaft oder Region in Schleswig-Holstein.
+- 01.04.06 (6/30) Nenne einen Naturpark in Schleswig-Holstein.
+- 01.04.07 (7/30) Nenne einen Naturpark in Niedersachsen.
+- 01.04.08 (8/30) Nenne einen bekannten Moor- oder Feuchtgebietsnamen in Norddeutschland.
+- 01.04.09 (9/30) Nenne einen See in Niedersachsen.
+- 01.04.10 (9/30) Nenne einen See in Schleswig-Holstein.
+- 01.05.01 (9/30) Nenne eine norddeutsche Stadt mit einem bedeutenden Seehafen.
+- 01.05.02 (10/30) Nenne einen bekannten Kurort in Niedersachsen.
+- 01.05.03 (8/30) Nenne einen bekannten Kur- oder Erholungsort in Schleswig-Holstein.
+- 01.05.04 (10/30) Nenne einen bekannten Ferienort in Ostfriesland.
+- 01.05.05 (8/30) Nenne einen Ausflugsort im Harz in Niedersachsen.
+- 01.05.06 (8/30) Nenne einen bekannten Ausflugsort in der Lüneburger Heide.
+- 01.05.07 (9/30) Nenne eine Stadt in Norddeutschland mit einem bekannten historischen Hafen.
+- 01.05.08 (9/30) Nenne einen norddeutschen Ort mit einer bekannten Seebrücke.
+- 01.05.09 (11/30) Nenne einen bekannten Leuchtturmstandort in Norddeutschland.
+- 01.05.10 (9/30) Nenne eine Stadt oder einen Ort an der Ostseeküste mit Fährverkehr.
+- 01.06.01 (10/30) Nenne eine historische Hansestadt im Norden Deutschlands.
+- 01.06.02 (12/30) Nenne eine norddeutsche Stadt mit einer Universität.
+- 01.06.03 (10/30) Nenne einen Ort in Norddeutschland mit einem bekannten Schloss.
+- 01.06.04 (3/30) Nenne eine Stadt in Norddeutschland, deren Name auf „-haven“ endet.
+- 01.06.05 (8/30) Nenne eine norddeutsche Stadt, deren Name auf „-burg“ endet.
+- 01.06.06 (8/30) Nenne eine Stadt im Norden Deutschlands mit einem bekannten Dom.
+- 01.06.07 (8/30) Nenne eine norddeutsche Stadt mit einem bekannten Rathaus als Sehenswürdigkeit.
+- 01.06.08 (8/30) Nenne eine norddeutsche Stadt mit einem bedeutenden Museum für Schifffahrt oder Meer.
+- 01.06.09 (11/30) Nenne einen Ort in Norddeutschland mit einem bekannten historischen Stadtkern.
+- 01.06.10 (11/30) Nenne einen bekannten norddeutschen Weihnachtsmarkt-Ort.
+- 02.01.01 (15/30) Nenne eine größere Stadt in Dänemark.
+- 02.01.02 (15/30) Nenne eine dänische Insel.
+- 02.01.03 (16/30) Nenne eine Stadt in Schweden.
+- 02.01.04 (15/30) Nenne eine Stadt in Norwegen.
+- 02.01.05 (15/30) Nenne eine Stadt in Finnland.
+- 02.01.06 (5/30) Nenne eine Hauptstadt in Skandinavien oder im nordischen Raum.
+- 02.01.07 (5/30) Nenne ein Land des Nordischen Rates.
+- 02.01.08 (7/30) Nenne eine bekannte skandinavische oder nordische Meerenge.
+- 02.01.09 (12/30) Nenne einen bekannten See in Schweden oder Finnland.
+- 02.01.10 (15/30) Nenne ein bekanntes Reiseziel oder eine Landschaft in Skandinavien.
+- 02.02.01 (16/30) Nenne eine größere Stadt in den Niederlanden.
+- 02.02.02 (12/30) Nenne eine niederländische Provinz.
+- 02.02.03 (13/30) Nenne einen niederländischen Ort an oder nahe der Nordseeküste.
+- 02.02.04 (5/30) Nenne eine niederländische Nordseeinsel des Wattenmeers.
+- 02.02.05 (14/30) Nenne eine größere Stadt in Belgien.
+- 02.02.06 (12/30) Nenne eine Stadt oder Gemeinde in Luxemburg.
+- 02.02.07 (3/30) Nenne eine offizielle Landessprache Belgiens.
+- 02.02.08 (10/30) Nenne eine Stadt mit einem bedeutenden Seehafen in den Benelux-Staaten.
+- 02.02.09 (15/30) Nenne einen Fluss, der durch die Niederlande oder Belgien fließt.
+- 02.02.10 (14/30) Nenne eine bekannte Stadt in den niederländischen Grenzprovinzen Groningen, Drenthe oder Overijssel.
+- 02.03.01 (27/30) Nenne eine Hauptstadt eines EU-Mitgliedstaates.
+- 02.03.02 (16/30) Nenne eine europäische Hauptstadt an einem Fluss.
+- 02.03.03 (9/30) Nenne ein Land, das an die Ostsee grenzt.
+- 02.03.04 (8/30) Nenne ein Land, das an die Nordsee grenzt.
+- 02.03.05 (11/30) Nenne eine europäische Hauptstadt an der Küste oder an einem Meeresarm.
+- 02.03.06 (16/30) Nenne einen europäischen Staat außerhalb der EU.
+- 02.03.07 (3/30) Nenne eine Hauptstadt eines baltischen Staates.
+- 02.03.08 (6/30) Nenne einen der europäischen Zwergstaaten.
+- 02.03.09 (7/30) Nenne eine europäische Hauptstadt mit dem Buchstaben B am Anfang.
+- 02.03.10 (9/30) Nenne ein Land mit einer Landgrenze zu Deutschland.
+- 02.04.01 (18/30) Nenne eine bekannte Insel in der Nordsee.
+- 02.04.02 (15/30) Nenne eine Insel in der Ostsee.
+- 02.04.03 (13/30) Nenne einen Hafenort an der deutschen Nordseeküste.
+- 02.04.04 (16/30) Nenne eine Hafenstadt an der Ostsee außerhalb Deutschlands.
+- 02.04.05 (14/30) Nenne eine bekannte europäische Inselgruppe.
+- 02.04.06 (8/30) Nenne eine bekannte Meerenge in Nordeuropa.
+- 02.04.07 (16/30) Nenne ein deutsches Seebad an Nordsee oder Ostsee.
+- 02.04.08 (12/30) Nenne ein europäisches Binnenmeer oder Randmeer.
+- 02.04.09 (8/30) Nenne eine Ostseeinsel, die zu Schweden gehört.
+- 02.04.10 (11/30) Nenne ein bekanntes Leuchtfeuer oder einen Leuchtturm an der deutschen Küste.
+- 02.05.01 (18/30) Nenne einen großen Fluss in Europa.
+- 02.05.02 (12/30) Nenne einen Fluss in Dänemark oder Südschweden.
+- 02.05.03 (14/30) Nenne einen großen See in Europa.
+- 02.05.04 (14/30) Nenne ein europäisches Gebirge.
+- 02.05.05 (11/30) Nenne einen Nationalpark in Schweden oder Norwegen.
+- 02.05.06 (12/30) Nenne eine bekannte Küstenlandschaft in Europa.
+- 02.05.07 (13/30) Nenne einen Fluss, der in die Nordsee mündet.
+- 02.05.08 (12/30) Nenne einen Fluss, der in die Ostsee mündet.
+- 02.05.09 (12/30) Nenne eine Landschaft an der Nord- oder Ostseeküste Deutschlands.
+- 02.05.10 (12/30) Nenne einen großen Fjord in Norwegen.
+- 02.06.01 (8/30) Nenne eine deutsche Stadt mit einer wichtigen Fährverbindung nach Skandinavien oder ins Baltikum.
+- 02.06.02 (15/30) Nenne einen wichtigen Hafen in Skandinavien oder im Baltikum.
+- 02.06.03 (9/30) Nenne ein Land, das von Norddeutschland aus mit dem Auto über Landgrenzen erreichbar ist.
+- 02.06.04 (15/30) Nenne eine Großstadt in Nord- oder Mitteleuropa, die ein beliebtes Städtereiseziel ist.
+- 02.06.05 (16/30) Nenne eine europäische Stadt, die an einem wichtigen internationalen Flughafen liegt.
+- 02.06.06 (11/30) Nenne eine bekannte Fähr- oder Kreuzfahrtregion in Nordeuropa.
+- 02.06.07 (8/30) Nenne ein Land, das zur Europäischen Union gehört und an der Ostsee liegt.
+- 02.06.08 (14/30) Nenne eine touristisch bekannte Stadt in Dänemark oder Südschweden.
+- 02.06.09 (15/30) Nenne eine wichtige Eisenbahnstadt im Norden Deutschlands.
+- 02.06.10 (16/30) Nenne ein Reiseziel an der Nordsee oder Ostsee, das von Norddeutschland aus gut erreichbar ist.
+
+## Upozorenja
+—
+
+## Odgovori bez posjećenosti (prvih 200)
+- 01.01.01 01.01.01_001 Bremen
+- 01.01.01 01.01.01_002 Bremerhaven
+- 01.01.01 01.01.01_003 Nienburg/Weser
+- 01.01.01 01.01.01_004 Hameln
+- 01.01.01 01.01.01_005 Minden
+- 01.01.01 01.01.01_006 Brake (Unterweser)
+- 01.01.02 01.01.02_001 Hamburg
+- 01.01.02 01.01.02_002 Stade
+- 01.01.02 01.01.02_003 Cuxhaven
+- 01.01.02 01.01.02_004 Lauenburg/Elbe
+- 01.01.02 01.01.02_005 Geesthacht
+- 01.01.02 01.01.02_006 Wedel
+- 01.01.02 01.01.02_007 Glückstadt
+- 01.01.02 01.01.02_008 Brunsbüttel
+- 01.01.02 01.01.02_009 Wittenberge
+- 01.01.03 01.01.03_001 Celle
+- 01.01.03 01.01.03_002 Verden (Aller)
+- 01.01.03 01.01.03_003 Gifhorn
+- 01.01.03 01.01.03_004 Winsen (Aller)
+- 01.01.03 01.01.03_005 Rethem (Aller)
+- 01.01.03 01.01.03_006 Schwarmstedt
+- 01.01.04 01.01.04_001 Leer (Ostfriesland)
+- 01.01.04 01.01.04_002 Papenburg
+- 01.01.04 01.01.04_003 Lingen (Ems)
+- 01.01.04 01.01.04_004 Meppen
+- 01.01.04 01.01.04_005 Emden
+- 01.01.04 01.01.04_006 Rheine
+- 01.01.04 01.01.04_007 Haren (Ems)
+- 01.01.05 01.01.05_001 Hannover
+- 01.01.05 01.01.05_002 Göttingen
+- 01.01.05 01.01.05_003 Alfeld (Leine)
+- 01.01.05 01.01.05_004 Northeim
+- 01.01.05 01.01.05_005 Einbeck
+- 01.01.05 01.01.05_006 Neustadt am Rübenberge
+- 01.01.06 01.01.06_001 Lübeck
+- 01.01.06 01.01.06_002 Bad Oldesloe
+- 01.01.06 01.01.06_003 Reinfeld (Holstein)
+- 01.01.06 01.01.06_004 Travemünde
+- 01.01.06 01.01.06_005 Bad Segeberg
+- 01.01.07 01.01.07_001 Braunschweig
+- 01.01.07 01.01.07_002 Wolfenbüttel
+- 01.01.07 01.01.07_003 Schladen
+- 01.01.07 01.01.07_004 Goslar
+- 01.01.08 01.01.08_001 Oldenburg (Oldenburg)
+- 01.01.08 01.01.08_002 Wildeshausen
+- 01.01.08 01.01.08_003 Diepholz
+- 01.01.08 01.01.08_004 Huntlosen
+- 01.01.08 01.01.08_005 Hunteburg
+- 01.01.09 01.01.09_001 Lüneburg
+- 01.01.09 01.01.09_002 Uelzen
+- 01.01.09 01.01.09_003 Bienenbüttel
+- 01.01.09 01.01.09_004 Deutsch Evern
+- 01.01.09 01.01.09_005 Bad Bevensen
+- 01.01.10 01.01.10_001 Schleswig
+- 01.01.10 01.01.10_002 Kappeln
+- 01.01.10 01.01.10_003 Arnis
+- 01.01.10 01.01.10_004 Maasholm
+- 01.01.10 01.01.10_005 Lindaunis
+- 01.02.01 01.02.01_001 Hannover
+- 01.02.01 01.02.01_002 Braunschweig
+- 01.02.01 01.02.01_003 Wolfsburg
+- 01.02.01 01.02.01_004 Salzgitter
+- 01.02.01 01.02.01_005 Hildesheim
+- 01.02.01 01.02.01_006 Celle
+- 01.02.01 01.02.01_007 Peine
+- 01.02.01 01.02.01_008 Gifhorn
+- 01.02.01 01.02.01_009 Hameln
+- 01.02.01 01.02.01_010 Nienburg/Weser
+- 01.02.01 01.02.01_011 Verden (Aller)
+- 01.02.01 01.02.01_012 Uelzen
+- 01.02.01 01.02.01_013 Stade
+- 01.02.01 01.02.01_014 Cuxhaven
+- 01.02.01 01.02.01_015 Wilhelmshaven
+- 01.02.01 01.02.01_016 Jever
+- 01.02.01 01.02.01_017 Leer (Ostfriesland)
+- 01.02.01 01.02.01_018 Papenburg
+- 01.02.01 01.02.01_019 Lingen (Ems)
+- 01.02.01 01.02.01_020 Nordhorn
+- 01.02.01 01.02.01_021 Cloppenburg
+- 01.02.01 01.02.01_022 Diepholz
+- 01.02.01 01.02.01_023 Holzminden
+- 01.02.01 01.02.01_024 Lüneburg
+- 01.02.01 01.02.01_025 Göttingen
+- 01.02.01 01.02.01_026 Oldenburg (Oldenburg)
+- 01.02.01 01.02.01_027 Osnabrück
+- 01.02.01 01.02.01_028 Emden
+- 01.02.02 01.02.02_001 Kiel
+- 01.02.02 01.02.02_002 Lübeck
+- 01.02.02 01.02.02_003 Flensburg
+- 01.02.02 01.02.02_004 Neumünster
+- 01.02.02 01.02.02_005 Rendsburg
+- 01.02.02 01.02.02_006 Husum
+- 01.02.02 01.02.02_007 Schleswig
+- 01.02.02 01.02.02_008 Heide
+- 01.02.02 01.02.02_009 Itzehoe
+- 01.02.02 01.02.02_010 Elmshorn
+- 01.02.02 01.02.02_011 Bad Oldesloe
+- 01.02.02 01.02.02_012 Eckernförde
+- 01.02.02 01.02.02_013 Fehmarn
+- 01.02.02 01.02.02_014 Norderstedt
+- 01.02.02 01.02.02_015 Pinneberg
+- 01.02.02 01.02.02_016 Ahrensburg
+- 01.02.03 01.02.03_001 Emden
+- 01.02.03 01.02.03_002 Aurich
+- 01.02.03 01.02.03_003 Leer (Ostfriesland)
+- 01.02.03 01.02.03_004 Norden
+- 01.02.03 01.02.03_005 Wittmund
+- 01.02.03 01.02.03_006 Wiesmoor
+- 01.02.03 01.02.03_007 Esens
+- 01.02.03 01.02.03_008 Norderney
+- 01.02.03 01.02.03_009 Borkum
+- 01.02.04 01.02.04_001 Lüneburg
+- 01.02.04 01.02.04_002 Soltau
+- 01.02.04 01.02.04_003 Schneverdingen
+- 01.02.04 01.02.04_004 Bispingen
+- 01.02.04 01.02.04_005 Munster
+- 01.02.04 01.02.04_006 Bad Fallingbostel
+- 01.02.04 01.02.04_007 Walsrode
+- 01.02.04 01.02.04_008 Hermannsburg
+- 01.02.04 01.02.04_009 Amelinghausen
+- 01.02.05 01.02.05_001 Husum
+- 01.02.05 01.02.05_002 Niebüll
+- 01.02.05 01.02.05_003 Westerland
+- 01.02.05 01.02.05_004 Wyk auf Föhr
+- 01.02.05 01.02.05_005 Tönning
+- 01.02.05 01.02.05_006 Bredstedt
+- 01.02.05 01.02.05_007 Friedrichstadt
+- 01.02.05 01.02.05_008 Leck
+- 01.02.05 01.02.05_009 Sankt Peter-Ording
+- 01.02.05 01.02.05_010 Pellworm
+- 01.02.06 01.02.06_001 Stade
+- 01.02.06 01.02.06_002 Buxtehude
+- 01.02.06 01.02.06_003 Jork
+- 01.02.06 01.02.06_004 Drochtersen
+- 01.02.06 01.02.06_005 Horneburg
+- 01.02.06 01.02.06_006 Harsefeld
+- 01.02.06 01.02.06_007 Fredenbeck
+- 01.02.06 01.02.06_008 Apensen
+- 01.02.06 01.02.06_009 Oldendorf
+- 01.02.07 01.02.07_001 Cuxhaven
+- 01.02.07 01.02.07_002 Geestland
+- 01.02.07 01.02.07_003 Otterndorf
+- 01.02.07 01.02.07_004 Hemmoor
+- 01.02.07 01.02.07_005 Loxstedt
+- 01.02.07 01.02.07_006 Beverstedt
+- 01.02.07 01.02.07_007 Wurster Nordseeküste
+- 01.02.07 01.02.07_008 Wingst
+- 01.02.08 01.02.08_001 Meppen
+- 01.02.08 01.02.08_002 Lingen (Ems)
+- 01.02.08 01.02.08_003 Papenburg
+- 01.02.08 01.02.08_004 Haren (Ems)
+- 01.02.08 01.02.08_005 Haselünne
+- 01.02.08 01.02.08_006 Freren
+- 01.02.08 01.02.08_007 Sögel
+- 01.02.08 01.02.08_008 Werlte
+- 01.02.08 01.02.08_009 Dörpen
+- 01.02.09 01.02.09_001 Hannover
+- 01.02.09 01.02.09_002 Garbsen
+- 01.02.09 01.02.09_003 Langenhagen
+- 01.02.09 01.02.09_004 Laatzen
+- 01.02.09 01.02.09_005 Lehrte
+- 01.02.09 01.02.09_006 Seelze
+- 01.02.09 01.02.09_007 Burgdorf
+- 01.02.09 01.02.09_008 Wunstorf
+- 01.02.09 01.02.09_009 Neustadt am Rübenberge
+- 01.02.09 01.02.09_010 Springe
+- 01.02.09 01.02.09_011 Pattensen
+- 01.02.09 01.02.09_012 Gehrden
+- 01.02.10 01.02.10_001 Braunschweig
+- 01.02.10 01.02.10_002 Wolfsburg
+- 01.02.10 01.02.10_003 Gifhorn
+- 01.02.10 01.02.10_004 Peine
+- 01.02.10 01.02.10_005 Salzgitter
+- 01.02.10 01.02.10_006 Wolfenbüttel
+- 01.02.10 01.02.10_007 Helmstedt
+- 01.02.10 01.02.10_008 Königslutter am Elm
+- 01.02.10 01.02.10_009 Schöningen
+- 01.02.10 01.02.10_010 Vechelde
+- 01.03.01 01.03.01_001 Sylt
+- 01.03.01 01.03.01_002 Föhr
+- 01.03.01 01.03.01_003 Amrum
+- 01.03.01 01.03.01_004 Pellworm
+- 01.03.01 01.03.01_005 Nordstrand
+- 01.03.01 01.03.01_006 Norderney
+- 01.03.01 01.03.01_007 Juist
+- 01.03.01 01.03.01_008 Borkum
+- 01.03.01 01.03.01_009 Langeoog
+- 01.03.01 01.03.01_010 Spiekeroog
+- 01.03.01 01.03.01_011 Wangerooge
+- 01.03.01 01.03.01_012 Baltrum
+- 01.03.01 01.03.01_013 Helgoland
+- 01.03.02 01.03.02_001 Fehmarn
+- 01.03.02 01.03.02_002 Poel
+- 01.03.02 01.03.02_003 Rügen
+- 01.03.02 01.03.02_004 Usedom
+- 01.03.02 01.03.02_005 Hiddensee
+- 01.03.02 01.03.02_006 Ummanz
+- 01.03.03 01.03.03_001 Norddeich
+- 01.03.03 01.03.03_002 Cuxhaven
+- 01.03.03 01.03.03_003 Duhnen
+- … i još 1076

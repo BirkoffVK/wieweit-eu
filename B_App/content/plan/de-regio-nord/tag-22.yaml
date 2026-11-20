@@ -1,0 +1,45 @@
+# Wie weit? Regio Nord – Tag 22, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Gifhorn – Osnabrück: 306 km über Oldenburg
+#   Gifhorn – Husum: 350 km über Peine, Kiel
+#   Osnabrück – Husum: 395 km über Bremen, Lüneburg
+format: 2
+tag: 22
+netz: de-regio-nord
+stationen:
+  - gifhorn
+  - osnabrueck
+  - husum
+trassen:
+  gifhorn>osnabrueck:
+    ueber: [oldenburg]
+    km: 306
+    ids: [gifhorn, celle, soltau, verden, bremen, oldenburg, cloppenburg, diepholz, osnabrueck]
+  osnabrueck>gifhorn:
+    ueber: [oldenburg]
+    km: 306
+    ids: [osnabrueck, diepholz, cloppenburg, oldenburg, bremen, verden, soltau, celle, gifhorn]
+  gifhorn>husum:
+    ueber: [peine, kiel]
+    km: 350
+    ids: [gifhorn, peine, celle, soltau, hamburg, elmshorn, neumuenster, kiel, eckernfoerde, schleswig, husum]
+  husum>gifhorn:
+    ueber: [kiel, peine]
+    km: 350
+    ids: [husum, schleswig, eckernfoerde, kiel, neumuenster, elmshorn, hamburg, soltau, celle, peine, gifhorn]
+  osnabrueck>husum:
+    ueber: [bremen, lueneburg]
+    km: 395
+    ids: [osnabrueck, diepholz, bremen, verden, soltau, lueneburg, hamburg, elmshorn, itzehoe, heide, husum]
+  husum>osnabrueck:
+    ueber: [lueneburg, bremen]
+    km: 395
+    ids: [husum, heide, itzehoe, elmshorn, hamburg, lueneburg, soltau, verden, bremen, diepholz, osnabrueck]
+hinfahrt:
+  - kat_nord_e90_21_04_01
+  - kat_nord_e90_14_02_01
+  - kat_nord_e90_06_01_06
+  - kat_nord_e90_24_02_06
+  - kat_nord_e90_23_03_06
+  - kat_nord_e90_05_05_06

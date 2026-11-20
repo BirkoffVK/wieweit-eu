@@ -1,0 +1,45 @@
+# Wie weit? Regio Bayern – Tag 22, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Deggendorf – Kempten (Allgäu): 318 km über Altötting, Memmingen
+#   Deggendorf – Schweinfurt: 341 km über Neumarkt in der Oberpfalz, Weiden in der Oberpfalz
+#   Kempten (Allgäu) – Schweinfurt: 352 km über Ingolstadt, Neumarkt in der Oberpfalz
+format: 2
+tag: 22
+netz: de-regio-bayern
+stationen:
+  - deggendorf
+  - kempten
+  - schweinfurt
+trassen:
+  deggendorf>kempten:
+    ueber: [altoetting, memmingen]
+    km: 318
+    ids: [deggendorf, altoetting, landshut, freising, augsburg, memmingen, kempten]
+  kempten>deggendorf:
+    ueber: [memmingen, altoetting]
+    km: 318
+    ids: [kempten, memmingen, augsburg, freising, landshut, altoetting, deggendorf]
+  deggendorf>schweinfurt:
+    ueber: [neumarkt, weiden]
+    km: 341
+    ids: [deggendorf, straubing, regensburg, neumarkt, amberg, weiden, bayreuth, bamberg, schweinfurt]
+  schweinfurt>deggendorf:
+    ueber: [weiden, neumarkt]
+    km: 341
+    ids: [schweinfurt, bamberg, bayreuth, weiden, amberg, neumarkt, regensburg, straubing, deggendorf]
+  kempten>schweinfurt:
+    ueber: [ingolstadt, neumarkt]
+    km: 352
+    ids: [kempten, kaufbeuren, augsburg, ingolstadt, eichstaett, neumarkt, nuernberg, erlangen, bamberg, schweinfurt]
+  schweinfurt>kempten:
+    ueber: [neumarkt, ingolstadt]
+    km: 352
+    ids: [schweinfurt, bamberg, erlangen, nuernberg, neumarkt, eichstaett, ingolstadt, augsburg, kaufbeuren, kempten]
+hinfahrt:
+  - kat_bayern_e90_18_03_05
+  - kat_bayern_e90_12_06_05
+  - kat_bayern_e90_01_02_06
+  - kat_bayern_e90_04_04_05
+  - kat_bayern_e90_08_04_10
+  - kat_bayern_e90_23_05_10

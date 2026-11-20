@@ -1,0 +1,45 @@
+# Wie weit? Regio Bayern – Tag 15, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Schweinfurt – Eichstätt: 307 km über Coburg, Regensburg
+#   Schweinfurt – Passau: 303 km
+#   Eichstätt – Passau: 305 km über Rosenheim
+format: 2
+tag: 15
+netz: de-regio-bayern
+stationen:
+  - schweinfurt
+  - eichstaett
+  - passau
+trassen:
+  schweinfurt>eichstaett:
+    ueber: [coburg, regensburg]
+    km: 307
+    ids: [schweinfurt, coburg, kulmbach, bayreuth, amberg, regensburg, ingolstadt, eichstaett]
+  eichstaett>schweinfurt:
+    ueber: [regensburg, coburg]
+    km: 307
+    ids: [eichstaett, ingolstadt, regensburg, amberg, bayreuth, kulmbach, coburg, schweinfurt]
+  schweinfurt>passau:
+    ueber: []
+    km: 303
+    ids: [schweinfurt, bamberg, erlangen, nuernberg, neumarkt, regensburg, straubing, deggendorf, passau]
+  passau>schweinfurt:
+    ueber: []
+    km: 303
+    ids: [passau, deggendorf, straubing, regensburg, neumarkt, nuernberg, erlangen, bamberg, schweinfurt]
+  eichstaett>passau:
+    ueber: [rosenheim]
+    km: 305
+    ids: [eichstaett, ingolstadt, freising, muenchen, rosenheim, prien, traunstein, altoetting, bad_fuessing, passau]
+  passau>eichstaett:
+    ueber: [rosenheim]
+    km: 305
+    ids: [passau, bad_fuessing, altoetting, traunstein, prien, rosenheim, muenchen, freising, ingolstadt, eichstaett]
+hinfahrt:
+  - kat_bayern_e90_21_03_05
+  - kat_bayern_e90_18_04_10
+  - kat_bayern_e90_06_02_10
+  - kat_bayern_e90_23_01_10
+  - kat_bayern_e90_14_04_05
+  - kat_bayern_e90_16_04_05

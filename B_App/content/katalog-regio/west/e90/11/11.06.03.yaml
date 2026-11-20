@@ -1,0 +1,59 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 11.06.03
+edition: "90"
+test: true
+gruppe: "11"
+untergruppe: "11.06"
+frage: Nenne ein Hilfsmittel für die Rasur und Bartpflege.
+grenzen: null
+bereich: wissenschaft
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (11.06.03) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 9
+antworten:
+  - { code: 11.06.03_001, name: Rasierer, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 11.06.03_002, name: Nassrasierer, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 11.06.03_003, name: Trockenrasierer, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 11.06.03_004, name: Elektrorasierer, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 11.06.03_005, name: Rasiermesser, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 11.06.03_006, name: Rasierhobel, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 11.06.03_007, name: Einwegrasierer, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 11.06.03_008, name: Rasierklinge, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 11.06.03_009, name: Rasierpinsel, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 11.06.03_010, name: Rasierschaum, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 11.06.03_011, name: Rasiergel, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 11.06.03_012, name: Rasiercreme, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 11.06.03_013, name: Rasierseife, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 11.06.03_014, name: Aftershave, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 11.06.03_015, name: Aftershave-Balsam, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 11.06.03_016, name: Barttrimmer, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 11.06.03_017, name: Bartschneider, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 11.06.03_018, name: Haarschneider, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 11.06.03_019, name: Nasenhaartrimmer, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 11.06.03_020, name: Ohrhaartrimmer, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 11.06.03_021, name: Bartkamm, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 11.06.03_022, name: Bartbürste, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 11.06.03_023, name: Bartöl, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 11.06.03_024, name: Bartwachs, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 11.06.03_025, name: Bartbalsam, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 11.06.03_026, name: Bartshampoo, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 11.06.03_027, name: Bartschere, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 11.06.03_028, name: Rasierständer, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 11.06.03_029, name: Klingenhalter, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 11.06.03_030, name: Rasierhandtuch, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 11.06.03_031, name: Elektrischer Barttrimmer, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 11.06.03_032, name: Konturenschneider, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
+  - { code: 11.06.03_033, name: Bartpflege-Set, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang }

@@ -1,0 +1,59 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 08.06.05
+edition: "01"
+gruppe: "08"
+untergruppe: "08.06"
+frage: Nenne eine typische Konserve oder ein Glas aus dem Vorrat.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 08 Küche, Haushalt & Garten.xlsx#08.06
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne eine typische Konserve oder ein Glas aus dem Vorrat.
+antworten:
+  - { code: 08.06.05_001, name: Dosentomaten, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 08.06.05_002, name: Erbsen aus der Dose, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 08.06.05_003, name: Mais aus der Dose, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 08.06.05_004, name: Bohnen aus der Dose, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 08.06.05_005, name: Thunfischdose, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 08.06.05_006, name: Sardinen, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 08.06.05_007, name: Gewürzgurken, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 08.06.05_008, name: Gurkenglas, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 08.06.05_009, name: Marmelade, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 08.06.05_010, name: Apfelmus, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 08.06.05_011, name: Kichererbsen aus der Dose, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 08.06.05_012, name: Linsen aus der Dose, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 08.06.05_013, name: Tomatenmark, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 08.06.05_014, name: Passierte Tomaten, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 08.06.05_015, name: Sauerkraut, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 08.06.05_016, name: Rotkohl, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 08.06.05_017, name: Champignons aus der Dose, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 08.06.05_018, name: Ananas aus der Dose, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 08.06.05_019, name: Pfirsiche aus der Dose, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 08.06.05_020, name: Birnen aus der Dose, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 08.06.05_021, name: Oliven, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 08.06.05_022, name: Kapern, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 08.06.05_023, name: Pesto, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 08.06.05_024, name: Ajvar, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 08.06.05_025, name: Rote Bete im Glas, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 08.06.05_026, name: Spargel aus dem Glas, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 08.06.05_027, name: Bohnensalat, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 08.06.05_028, name: Kirschkompott, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 08.06.05_029, name: Gemüsemischung aus der Dose, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 08.06.05_030, name: Kokosmilch, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 08.06.05_031, name: Kidneybohnen, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 08.06.05_032, name: Grüne Bohnen im Glas, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
+  - { code: 08.06.05_033, name: Senfgurken, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang, jackpot: true }

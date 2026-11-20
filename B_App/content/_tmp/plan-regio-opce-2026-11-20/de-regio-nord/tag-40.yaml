@@ -1,0 +1,47 @@
+# Wie weit? Regio Nord – Tag 40, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Kiel – Leer (Ostfriesland): 360 km über Lüneburg
+#   Kiel – Celle: 310 km über Husum
+#   Leer (Ostfriesland) – Celle: 302 km über Hamburg
+format: 2
+tag: 40
+netz: de-regio-nord
+test_opce: true
+stationen:
+  - kiel
+  - leer
+  - celle
+trassen:
+  kiel>leer:
+    ueber: [lueneburg]
+    km: 360
+    ids: [kiel, neumuenster, elmshorn, hamburg, lueneburg, soltau, verden, bremen, oldenburg, leer]
+  leer>kiel:
+    ueber: [lueneburg]
+    km: 360
+    ids: [leer, oldenburg, bremen, verden, soltau, lueneburg, hamburg, elmshorn, neumuenster, kiel]
+  kiel>celle:
+    ueber: [husum]
+    km: 310
+    ids: [kiel, eckernfoerde, schleswig, husum, heide, itzehoe, elmshorn, hamburg, soltau, celle]
+  celle>kiel:
+    ueber: [husum]
+    km: 310
+    ids: [celle, soltau, hamburg, elmshorn, itzehoe, heide, husum, schleswig, eckernfoerde, kiel]
+  leer>celle:
+    ueber: [hamburg]
+    km: 302
+    ids: [leer, oldenburg, bremerhaven, stade, hamburg, soltau, celle]
+  celle>leer:
+    ueber: [hamburg]
+    km: 302
+    ids: [celle, soltau, hamburg, stade, bremerhaven, oldenburg, leer]
+hinfahrt:
+  - raeume
+  - autoteile
+  - hollywood_stars
+  - laender_mit_a
+  - weinregionen_welt
+  - fitnessstudio

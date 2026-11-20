@@ -1,0 +1,54 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 13.01.02
+edition: "90"
+test: true
+gruppe: "13"
+untergruppe: "13.01"
+frage: Nenne eine bekannte deutsche Krimiserie (z. B. Tatort, Derrick, SOKO).
+grenzen: null
+bereich: kultur
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (13.01.02) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 9
+antworten:
+  - { code: 13.01.02_001, name: Tatort, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.02_002, name: Derrick, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.02_003, name: Der Alte, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.02_004, name: Ein Fall für zwei, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.02_005, name: SOKO Leipzig, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.02_006, name: SOKO Köln, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.02_007, name: SOKO München, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.02_008, name: SOKO Stuttgart, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.02_009, name: SOKO Wismar, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.02_010, name: SOKO Hamburg, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.02_011, name: Der Kommissar, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.02_012, name: Polizeiruf 110, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.02_013, name: Alarm für Cobra 11, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.02_014, name: Die Rosenheim-Cops, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.02_015, name: Kommissar Rex, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.02_016, name: Wilsberg, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.02_017, name: Nord Nord Mord, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.02_018, name: Mord mit Aussicht, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.02_019, name: Hubert und Staller, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.02_020, name: Der Staatsanwalt, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.02_021, name: Die Chefin, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.02_022, name: Die Toten vom Bodensee, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.02_023, name: Die Eifelpraxis, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 13.01.02_024, name: Kommissarin Lucas, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.02_025, name: Küstenwache, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.02_026, name: K11, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.02_027, name: Notruf Hafenkante, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 13.01.02_028, name: Die Bergretter, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang, jackpot: true }

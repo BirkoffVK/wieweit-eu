@@ -1,0 +1,45 @@
+# Wie weit? Regio West – Tag 13, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Bocholt – Saarbrücken: 345 km über Essen, Mayen
+#   Bocholt – Brilon: 309 km über Düren
+#   Saarbrücken – Brilon: 306 km über Bad Kreuznach
+format: 2
+tag: 13
+netz: de-regio-west
+stationen:
+  - bocholt
+  - saarbruecken
+  - brilon
+trassen:
+  bocholt>saarbruecken:
+    ueber: [essen, mayen]
+    km: 345
+    ids: [bocholt, xanten, duisburg, essen, wuppertal, koeln, bonn, mayen, cochem, idar_oberstein, homburg, saarbruecken]
+  saarbruecken>bocholt:
+    ueber: [mayen, essen]
+    km: 345
+    ids: [saarbruecken, homburg, idar_oberstein, cochem, mayen, bonn, koeln, wuppertal, essen, duisburg, xanten, bocholt]
+  bocholt>brilon:
+    ueber: [dueren]
+    km: 309
+    ids: [bocholt, xanten, krefeld, moenchengladbach, dueren, koeln, gummersbach, luedenscheid, winterberg, brilon]
+  brilon>bocholt:
+    ueber: [dueren]
+    km: 309
+    ids: [brilon, winterberg, luedenscheid, gummersbach, koeln, dueren, moenchengladbach, krefeld, xanten, bocholt]
+  saarbruecken>brilon:
+    ueber: [bad_kreuznach]
+    km: 306
+    ids: [saarbruecken, homburg, kaiserslautern, bad_kreuznach, bingen, koblenz, siegen, winterberg, brilon]
+  brilon>saarbruecken:
+    ueber: [bad_kreuznach]
+    km: 306
+    ids: [brilon, winterberg, siegen, koblenz, bingen, bad_kreuznach, kaiserslautern, homburg, saarbruecken]
+hinfahrt:
+  - kat_west_e90_04_06_03
+  - kat_west_e90_23_03_08
+  - kat_west_e90_18_05_03
+  - kat_west_e90_10_06_03
+  - kat_west_e90_14_05_08
+  - kat_west_e90_09_04_08

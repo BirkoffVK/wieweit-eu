@@ -1,0 +1,34 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 23.06.06
+edition: "90"
+test: true
+gruppe: "23"
+untergruppe: "23.06"
+frage: Nenne eine der vier Besatzungsmächte in Deutschland nach 1945.
+grenzen: null
+bereich: wissenschaft
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-17
+    spiel: de-regio-nord
+    tag: 28
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (23.06.06) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 8
+antworten:
+  - { code: 23.06.06_001, name: Vereinigte Staaten, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 23.06.06_002, name: Sowjetunion, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 23.06.06_003, name: Vereinigtes Königreich, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 23.06.06_004, name: Frankreich, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang, jackpot: true }

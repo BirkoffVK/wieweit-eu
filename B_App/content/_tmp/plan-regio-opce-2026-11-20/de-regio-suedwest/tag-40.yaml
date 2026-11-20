@@ -1,0 +1,47 @@
+# Wie weit? Regio Südwest – Tag 40, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Ravensburg – Frankfurt am Main: 383 km über Aalen, Pforzheim
+#   Ravensburg – Baden-Baden: 304 km über Crailsheim
+#   Frankfurt am Main – Baden-Baden: 303 km über Crailsheim
+format: 2
+tag: 40
+netz: de-regio-suedwest
+test_opce: true
+stationen:
+  - ravensburg
+  - frankfurt
+  - baden_baden
+trassen:
+  ravensburg>frankfurt:
+    ueber: [aalen, pforzheim]
+    km: 383
+    ids: [ravensburg, biberach, ulm, heidenheim, aalen, schwaebisch_gmuend, goeppingen, stuttgart, pforzheim, bruchsal, heidelberg, mannheim, darmstadt, frankfurt]
+  frankfurt>ravensburg:
+    ueber: [pforzheim, aalen]
+    km: 383
+    ids: [frankfurt, darmstadt, mannheim, heidelberg, bruchsal, pforzheim, stuttgart, goeppingen, schwaebisch_gmuend, aalen, heidenheim, ulm, biberach, ravensburg]
+  ravensburg>baden_baden:
+    ueber: [crailsheim]
+    km: 304
+    ids: [ravensburg, biberach, ulm, heidenheim, aalen, crailsheim, schwaebisch_hall, heilbronn, pforzheim, baden_baden]
+  baden_baden>ravensburg:
+    ueber: [crailsheim]
+    km: 304
+    ids: [baden_baden, pforzheim, heilbronn, schwaebisch_hall, crailsheim, aalen, heidenheim, ulm, biberach, ravensburg]
+  frankfurt>baden_baden:
+    ueber: [crailsheim]
+    km: 303
+    ids: [frankfurt, hanau, wertheim, bad_mergentheim, crailsheim, schwaebisch_hall, heilbronn, pforzheim, baden_baden]
+  baden_baden>frankfurt:
+    ueber: [crailsheim]
+    km: 303
+    ids: [baden_baden, pforzheim, heilbronn, schwaebisch_hall, crailsheim, bad_mergentheim, wertheim, hanau, frankfurt]
+hinfahrt:
+  - regenwaldtiere
+  - erfindungen_de
+  - biersorten
+  - weihnachtslieder
+  - offen_schule
+  - ski_begriffe

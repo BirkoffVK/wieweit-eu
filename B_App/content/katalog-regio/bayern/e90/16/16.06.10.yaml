@@ -1,0 +1,139 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 16.06.10
+edition: "90"
+test: true
+gruppe: "16"
+untergruppe: "16.06"
+frage: Nenne eine Top-Level-Domain im Internet (z. B. .de, .com, .at).
+grenzen: null
+bereich: offen
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (16.06.10) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 10
+antworten:
+  - { code: 16.06.10_001, name: .de, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_002, name: .com, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_003, name: .at, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_004, name: .ch, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_005, name: .org, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_006, name: .net, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_007, name: .info, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_008, name: .eu, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_009, name: .gov, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_010, name: .edu, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_011, name: .mil, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_012, name: .int, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_013, name: .biz, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_014, name: .name, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_015, name: .pro, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_016, name: .io, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_017, name: .ai, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_018, name: .app, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_019, name: .dev, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_020, name: .shop, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_021, name: .store, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_022, name: .online, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_023, name: .site, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_024, name: .tech, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_025, name: .blog, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_026, name: .news, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_027, name: .travel, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_028, name: .museum, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_029, name: .jobs, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_030, name: .mobi, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_031, name: .tv, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_032, name: .me, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_033, name: .co, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_034, name: .uk, aliase: [], pv_monat: 43, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_035, name: .fr, aliase: [], pv_monat: 35, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_036, name: .it, aliase: [], pv_monat: 29, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_037, name: .es, aliase: [], pv_monat: 24, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_038, name: .nl, aliase: [], pv_monat: 19, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_039, name: .be, aliase: [], pv_monat: 16, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_040, name: .pl, aliase: [], pv_monat: 13, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_041, name: .cz, aliase: [], pv_monat: 11, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_042, name: .sk, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_043, name: .hu, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_044, name: .si, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_045, name: .hr, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_046, name: .ba, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_047, name: .rs, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_048, name: .tr, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_049, name: .us, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_050, name: .ca, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_051, name: .au, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_052, name: .nz, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_053, name: .jp, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_054, name: .cn, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_055, name: .in, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_056, name: .br, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_057, name: .mx, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_058, name: .za, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_059, name: .se, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_060, name: .no, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_061, name: .fi, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_062, name: .dk, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_063, name: .is, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_064, name: .ie, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_065, name: .pt, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_066, name: .gr, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_067, name: .ro, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_068, name: .bg, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_069, name: .ua, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_070, name: .ru, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_071, name: .kr, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_072, name: .sg, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_073, name: .hk, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_074, name: .tw, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_075, name: .ar, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_076, name: .cl, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_077, name: .il, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_078, name: .ae, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_079, name: .xyz, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_080, name: .cloud, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_081, name: .social, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_082, name: .games, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_083, name: .game, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_084, name: .art, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_085, name: .design, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_086, name: .media, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_087, name: .music, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_088, name: .photography, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_089, name: .photo, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_090, name: .berlin, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_091, name: .hamburg, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 16.06.10_092, name: .bayern, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_093, name: .swiss, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_094, name: .cat, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 16.06.10_095, name: .coop, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_096, name: .aero, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_097, name: .asia, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_098, name: .tel, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_099, name: .email, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_100, name: .website, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_101, name: .world, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_102, name: .life, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_103, name: .today, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_104, name: .live, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_105, name: .wiki, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_106, name: .top, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_107, name: .club, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_108, name: .space, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_109, name: .fun, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_110, name: .digital, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_111, name: .solutions, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_112, name: .systems, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 16.06.10_113, name: .network, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }

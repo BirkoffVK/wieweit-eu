@@ -1,0 +1,45 @@
+# Wie weit? Regio Ost – Tag 34, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Meißen – Neuruppin: 344 km über Dessau-Roßlau, Oranienburg
+#   Meißen – Nordhausen: 303 km über Saalfeld/Saale
+#   Neuruppin – Nordhausen: 320 km über Leipzig
+format: 2
+tag: 34
+netz: de-regio-ost
+stationen:
+  - meissen
+  - neuruppin
+  - nordhausen
+trassen:
+  meissen>neuruppin:
+    ueber: [dessau_rosslau, oranienburg]
+    km: 344
+    ids: [meissen, riesa, leipzig, halle, dessau_rosslau, wittenberg, potsdam, berlin, oranienburg, neuruppin]
+  neuruppin>meissen:
+    ueber: [oranienburg, dessau_rosslau]
+    km: 344
+    ids: [neuruppin, oranienburg, berlin, potsdam, wittenberg, dessau_rosslau, halle, leipzig, riesa, meissen]
+  meissen>nordhausen:
+    ueber: [saalfeld_saale]
+    km: 303
+    ids: [meissen, freiberg, chemnitz, zwickau, plauen, saalfeld_saale, weimar, erfurt, nordhausen]
+  nordhausen>meissen:
+    ueber: [saalfeld_saale]
+    km: 303
+    ids: [nordhausen, erfurt, weimar, saalfeld_saale, plauen, zwickau, chemnitz, freiberg, meissen]
+  neuruppin>nordhausen:
+    ueber: [leipzig]
+    km: 320
+    ids: [neuruppin, brandenburg, wittenberg, leipzig, halle, quedlinburg, nordhausen]
+  nordhausen>neuruppin:
+    ueber: [leipzig]
+    km: 320
+    ids: [nordhausen, quedlinburg, halle, leipzig, wittenberg, brandenburg, neuruppin]
+hinfahrt:
+  - kat_ost_e90_06_05_07
+  - kat_ost_e90_08_05_07
+  - kat_ost_e90_11_06_07
+  - kat_ost_e90_20_06_07
+  - kat_ost_e90_14_04_07
+  - kat_ost_e90_15_02_02

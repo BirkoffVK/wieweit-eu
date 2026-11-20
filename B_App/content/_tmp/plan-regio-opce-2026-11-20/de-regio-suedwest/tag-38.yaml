@@ -1,0 +1,47 @@
+# Wie weit? Regio Südwest – Tag 38, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Darmstadt – Villingen-Schwenningen: 314 km über Schwäbisch Gmünd
+#   Darmstadt – Heidenheim an der Brenz: 343 km über Sigmaringen
+#   Villingen-Schwenningen – Heidenheim an der Brenz: 300 km über Balingen, Bruchsal
+format: 2
+tag: 38
+netz: de-regio-suedwest
+test_opce: true
+stationen:
+  - darmstadt
+  - villingen_schwenningen
+  - heidenheim
+trassen:
+  darmstadt>villingen_schwenningen:
+    ueber: [schwaebisch_gmuend]
+    km: 314
+    ids: [darmstadt, michelstadt, heilbronn, schwaebisch_hall, schwaebisch_gmuend, goeppingen, stuttgart, tuebingen, balingen, rottweil, villingen_schwenningen]
+  villingen_schwenningen>darmstadt:
+    ueber: [schwaebisch_gmuend]
+    km: 314
+    ids: [villingen_schwenningen, rottweil, balingen, tuebingen, stuttgart, goeppingen, schwaebisch_gmuend, schwaebisch_hall, heilbronn, michelstadt, darmstadt]
+  darmstadt>heidenheim:
+    ueber: [sigmaringen]
+    km: 343
+    ids: [darmstadt, michelstadt, heilbronn, stuttgart, tuebingen, balingen, sigmaringen, biberach, ulm, heidenheim]
+  heidenheim>darmstadt:
+    ueber: [sigmaringen]
+    km: 343
+    ids: [heidenheim, ulm, biberach, sigmaringen, balingen, tuebingen, stuttgart, heilbronn, michelstadt, darmstadt]
+  villingen_schwenningen>heidenheim:
+    ueber: [balingen, bruchsal]
+    km: 300
+    ids: [villingen_schwenningen, rottweil, balingen, freudenstadt, baden_baden, karlsruhe, bruchsal, heilbronn, schwaebisch_hall, aalen, heidenheim]
+  heidenheim>villingen_schwenningen:
+    ueber: [bruchsal, balingen]
+    km: 300
+    ids: [heidenheim, aalen, schwaebisch_hall, heilbronn, bruchsal, karlsruhe, baden_baden, freudenstadt, balingen, rottweil, villingen_schwenningen]
+hinfahrt:
+  - monde
+  - offen_volksfest
+  - alkoholische_getraenke
+  - tv_shows
+  - zimmerpflanzen
+  - trendsport

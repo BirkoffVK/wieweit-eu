@@ -1,0 +1,47 @@
+# Wie weit? Regio Bayern – Tag 23, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Bayreuth – Oberstdorf: 346 km über Ingolstadt
+#   Bayreuth – Freising: 301 km über Ansbach, Nördlingen
+#   Oberstdorf – Freising: 304 km über Nördlingen
+format: 2
+tag: 23
+netz: de-regio-bayern
+test_opce: true
+stationen:
+  - bayreuth
+  - oberstdorf
+  - freising
+trassen:
+  bayreuth>oberstdorf:
+    ueber: [ingolstadt]
+    km: 346
+    ids: [bayreuth, amberg, neumarkt, eichstaett, ingolstadt, augsburg, kaufbeuren, kempten, oberstdorf]
+  oberstdorf>bayreuth:
+    ueber: [ingolstadt]
+    km: 346
+    ids: [oberstdorf, kempten, kaufbeuren, augsburg, ingolstadt, eichstaett, neumarkt, amberg, bayreuth]
+  bayreuth>freising:
+    ueber: [ansbach, noerdlingen]
+    km: 301
+    ids: [bayreuth, erlangen, nuernberg, ansbach, gunzenhausen, noerdlingen, donauwoerth, augsburg, freising]
+  freising>bayreuth:
+    ueber: [noerdlingen, ansbach]
+    km: 301
+    ids: [freising, augsburg, donauwoerth, noerdlingen, gunzenhausen, ansbach, nuernberg, erlangen, bayreuth]
+  oberstdorf>freising:
+    ueber: [noerdlingen]
+    km: 304
+    ids: [oberstdorf, kempten, memmingen, neu_ulm, noerdlingen, donauwoerth, augsburg, freising]
+  freising>oberstdorf:
+    ueber: [noerdlingen]
+    km: 304
+    ids: [freising, augsburg, donauwoerth, noerdlingen, neu_ulm, memmingen, kempten, oberstdorf]
+hinfahrt:
+  - staedte_bayern
+  - whisky
+  - fussballer_de
+  - vornamen_m
+  - grimm_maerchen
+  - erste_hilfe

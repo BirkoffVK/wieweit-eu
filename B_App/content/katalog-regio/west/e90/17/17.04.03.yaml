@@ -1,0 +1,50 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 17.04.03
+edition: "90"
+test: true
+gruppe: "17"
+untergruppe: "17.04"
+frage: Nenne einen Nationalfeiertag in Europa oder der Welt (z. B. 3. Oktober, 1. August).
+grenzen: null
+bereich: kultur
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (17.04.03) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 8
+antworten:
+  - { code: 17.04.03_001, name: Tag der Deutschen Einheit, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 17.04.03_002, name: Schweizer Bundesfeiertag, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 17.04.03_003, name: Österreichischer Nationalfeiertag, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 17.04.03_004, name: Französischer Nationalfeiertag, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 17.04.03_005, name: Independence Day, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 17.04.03_006, name: Festa della Repubblica, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 17.04.03_007, name: Día de la Hispanidad, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 17.04.03_008, name: Norwegischer Nationalfeiertag, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 17.04.03_009, name: Schwedischer Nationalfeiertag, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 17.04.03_010, name: Finnischer Unabhängigkeitstag, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 17.04.03_011, name: Polnischer Unabhängigkeitstag, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 17.04.03_012, name: Griechischer Nationalfeiertag, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 17.04.03_013, name: Belgischer Nationalfeiertag, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 17.04.03_014, name: Niederländischer Königstag, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 17.04.03_015, name: Kanadischer Nationalfeiertag, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 17.04.03_016, name: Australischer Nationalfeiertag, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 17.04.03_017, name: Indischer Unabhängigkeitstag, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 17.04.03_018, name: Pakistanischer Unabhängigkeitstag, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 17.04.03_019, name: Türkischer Tag der Republik, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 17.04.03_020, name: Schweizer Nationalfeiertag, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 17.04.03_021, name: Tschechischer Staatsfeiertag, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 17.04.03_022, name: Irischer Nationalfeiertag, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 17.04.03_023, name: Portugiesischer Nationalfeiertag, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 17.04.03_024, name: Tag der Befreiung Italiens, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }

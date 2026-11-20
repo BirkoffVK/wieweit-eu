@@ -1,0 +1,47 @@
+# Wie weit? Regio Bayern – Tag 31, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Kulmbach – Kaufbeuren: 354 km über Nürnberg, München
+#   Kulmbach – Straubing: 303 km über Weiden in der Oberpfalz, Ingolstadt
+#   Kaufbeuren – Straubing: 300 km über Neu-Ulm, Donauwörth
+format: 2
+tag: 31
+netz: de-regio-bayern
+test_opce: true
+stationen:
+  - kulmbach
+  - kaufbeuren
+  - straubing
+trassen:
+  kulmbach>kaufbeuren:
+    ueber: [nuernberg, muenchen]
+    km: 354
+    ids: [kulmbach, bayreuth, erlangen, nuernberg, neumarkt, eichstaett, ingolstadt, freising, muenchen, starnberg, kaufbeuren]
+  kaufbeuren>kulmbach:
+    ueber: [muenchen, nuernberg]
+    km: 354
+    ids: [kaufbeuren, starnberg, muenchen, freising, ingolstadt, eichstaett, neumarkt, nuernberg, erlangen, bayreuth, kulmbach]
+  kulmbach>straubing:
+    ueber: [weiden, ingolstadt]
+    km: 303
+    ids: [kulmbach, bayreuth, weiden, amberg, neumarkt, eichstaett, ingolstadt, regensburg, straubing]
+  straubing>kulmbach:
+    ueber: [ingolstadt, weiden]
+    km: 303
+    ids: [straubing, regensburg, ingolstadt, eichstaett, neumarkt, amberg, weiden, bayreuth, kulmbach]
+  kaufbeuren>straubing:
+    ueber: [neu_ulm, donauwoerth]
+    km: 300
+    ids: [kaufbeuren, memmingen, neu_ulm, donauwoerth, eichstaett, ingolstadt, regensburg, straubing]
+  straubing>kaufbeuren:
+    ueber: [donauwoerth, neu_ulm]
+    km: 300
+    ids: [straubing, regensburg, ingolstadt, eichstaett, donauwoerth, neu_ulm, memmingen, kaufbeuren]
+hinfahrt:
+  - zootiere
+  - fluggesellschaften
+  - nationalgerichte
+  - musikinstrumente
+  - offen_urlaub_vergessen
+  - hauptstaedte_europa

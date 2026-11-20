@@ -1,0 +1,45 @@
+# Wie weit? Regio West – Tag 12, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Kleve – Worms: 365 km über Dortmund
+#   Kleve – Paderborn: 300 km über Bochum, Siegen
+#   Worms – Paderborn: 356 km über Kaiserslautern
+format: 2
+tag: 12
+netz: de-regio-west
+stationen:
+  - kleve
+  - worms
+  - paderborn
+trassen:
+  kleve>worms:
+    ueber: [dortmund]
+    km: 365
+    ids: [kleve, bocholt, recklinghausen, dortmund, hagen, luedenscheid, gummersbach, siegen, koblenz, bingen, bad_kreuznach, worms]
+  worms>kleve:
+    ueber: [dortmund]
+    km: 365
+    ids: [worms, bad_kreuznach, bingen, koblenz, siegen, gummersbach, luedenscheid, hagen, dortmund, recklinghausen, bocholt, kleve]
+  kleve>paderborn:
+    ueber: [bochum, siegen]
+    km: 300
+    ids: [kleve, xanten, duisburg, essen, bochum, hagen, luedenscheid, gummersbach, siegen, winterberg, brilon, paderborn]
+  paderborn>kleve:
+    ueber: [siegen, bochum]
+    km: 300
+    ids: [paderborn, brilon, winterberg, siegen, gummersbach, luedenscheid, hagen, bochum, essen, duisburg, xanten, kleve]
+  worms>paderborn:
+    ueber: [kaiserslautern]
+    km: 356
+    ids: [worms, ludwigshafen, neustadt, kaiserslautern, bad_kreuznach, bingen, koblenz, siegen, winterberg, brilon, paderborn]
+  paderborn>worms:
+    ueber: [kaiserslautern]
+    km: 356
+    ids: [paderborn, brilon, winterberg, siegen, koblenz, bingen, bad_kreuznach, kaiserslautern, neustadt, ludwigshafen, worms]
+hinfahrt:
+  - kat_west_e90_09_04_03
+  - kat_west_e90_06_05_03
+  - kat_west_e90_22_01_03
+  - kat_west_e90_15_05_03
+  - kat_west_e90_04_03_03
+  - kat_west_e90_01_06_03

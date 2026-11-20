@@ -1,0 +1,45 @@
+# Wie weit? Regio West – Tag 27, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Koblenz – Xanten: 311 km über Soest
+#   Koblenz – Detmold: 306 km über Wuppertal
+#   Xanten – Detmold: 310 km über Bonn
+format: 2
+tag: 27
+netz: de-regio-west
+stationen:
+  - koblenz
+  - xanten
+  - detmold
+trassen:
+  koblenz>xanten:
+    ueber: [soest]
+    km: 311
+    ids: [koblenz, siegen, gummersbach, luedenscheid, soest, hamm, dortmund, bochum, essen, duisburg, xanten]
+  xanten>koblenz:
+    ueber: [soest]
+    km: 311
+    ids: [xanten, duisburg, essen, bochum, dortmund, hamm, soest, luedenscheid, gummersbach, siegen, koblenz]
+  koblenz>detmold:
+    ueber: [wuppertal]
+    km: 306
+    ids: [koblenz, mayen, bonn, koeln, wuppertal, hagen, luedenscheid, soest, lippstadt, paderborn, detmold]
+  detmold>koblenz:
+    ueber: [wuppertal]
+    km: 306
+    ids: [detmold, paderborn, lippstadt, soest, luedenscheid, hagen, wuppertal, koeln, bonn, mayen, koblenz]
+  xanten>detmold:
+    ueber: [bonn]
+    km: 310
+    ids: [xanten, duisburg, duesseldorf, koeln, bonn, gummersbach, luedenscheid, soest, lippstadt, paderborn, detmold]
+  detmold>xanten:
+    ueber: [bonn]
+    km: 310
+    ids: [detmold, paderborn, lippstadt, soest, luedenscheid, gummersbach, bonn, koeln, duesseldorf, duisburg, xanten]
+hinfahrt:
+  - kat_west_e90_04_05_03
+  - kat_west_e90_16_06_03
+  - kat_west_e90_13_02_03
+  - kat_west_e90_06_04_08
+  - kat_west_e90_08_05_08
+  - kat_west_e90_01_02_04

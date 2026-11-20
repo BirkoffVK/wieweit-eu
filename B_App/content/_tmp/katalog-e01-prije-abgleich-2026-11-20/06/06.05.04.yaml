@@ -1,0 +1,73 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# status: entwurf | pruefen | bereit | verlaengern | inaktiv – u plan dana idu samo „bereit“.
+# pv_monat = medijan mjesečne posjećenosti de.wikipedia (pv_zeitraum); artikel = članak ako se razlikuje od imena.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 06.05.04
+edition: "01"
+gruppe: "06"
+untergruppe: "06.05"
+frage: Nenne ein Gewerk im Hausbau (z. B. Rohbau, Trockenbau).
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 06 Handwerk, Bau & Renovierung.xlsx#06.05
+stand: 2026-11-19
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 5
+antworten:
+  - { code: 06.05.04_005, name: Betonbau, aliase: [], artikel: Stahlbeton, pv_monat: 1500, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.04_006, name: Stahlbetonbau, aliase: [], artikel: Stahlbeton, pv_monat: 1500, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.04_033, name: Schlosserei, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.04_014, name: Trockenbau, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.04_025, name: Elektroinstallation, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.04_003, name: Tiefbau, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.04_007, name: Mauerwerksbau, aliase: [], artikel: Mauerwerk, pv_monat: 630, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.04_043, name: Garten- und Landschaftsbau, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.04_029, name: Lüftungsbau, aliase: [], artikel: "Anlagenmechaniker für Sanitär-, Heizungs- und Klimatechnik", pv_monat: 510, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.04_002, name: Hochbau, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.04_010, name: Holzbau, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.04_039, name: Gerüstbau, aliase: [], artikel: Gerüst, pv_monat: 405, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 06.05.04_041, name: Straßenbau, aliase: [], artikel: Straßen- und Wegebau, pv_monat: 390, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.04_026, name: Sanitärinstallation, aliase: [], artikel: Sanitärtechnik, pv_monat: 345, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.04_034, name: Metallbau, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.04_046, name: Bauwerksabdichtung, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.04_049, name: Bauschlosserei, aliase: [], artikel: Metallbau, pv_monat: 330, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.04_035, name: Stahlbau, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.04_028, name: Klimatechnik, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.04_004, name: Erdbau, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.04_015, name: Innenausbau, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.04_027, name: Heizungsbau, aliase: [], artikel: Heizungsbauer, pv_monat: 150, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.04_030, name: Fensterbau, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.04_040, name: Kanalbau, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.04_032, name: Glaserei, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Pregled }
+  - { code: 06.05.04_001, name: Rohbau, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 06.05.04_008, name: Maurerarbeiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.04_009, name: Zimmererarbeiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.04_011, name: Dachdeckerarbeiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.04_012, name: Klempnerarbeiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.04_013, name: Spenglerarbeiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.04_016, name: Verputzen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.04_017, name: Putzarbeiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.04_018, name: Stuckarbeiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.04_019, name: Estricharbeiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.04_020, name: Fliesenarbeiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.04_021, name: Bodenverlegung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.04_022, name: Parkettarbeiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.04_023, name: Malerarbeiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.04_024, name: Tapezierarbeiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.04_031, name: Türenmontage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.04_036, name: Fassadenbau, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.04_037, name: Dämmarbeiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.04_038, name: Abdichtungsarbeiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.04_042, name: Pflasterarbeiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.04_044, name: Schornsteinbau, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled, jackpot: true }
+  - { code: 06.05.04_045, name: Aufzugsbau, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.04_047, name: Tischlerarbeiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.04_048, name: Schreinerarbeiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.05.04_050, name: Bodenlegerarbeiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }

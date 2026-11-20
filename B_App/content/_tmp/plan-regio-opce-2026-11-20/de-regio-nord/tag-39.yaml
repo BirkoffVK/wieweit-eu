@@ -1,0 +1,47 @@
+# Wie weit? Regio Nord – Tag 39, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# TEST: posuđena opća pitanja (--opce) – ne učitavati u Supabase.
+# Paare:
+#   Soltau – Jever: 311 km über Hannover, Diepholz
+#   Soltau – Rendsburg: 306 km über Gifhorn
+#   Jever – Rendsburg: 395 km über Uelzen
+format: 2
+tag: 39
+netz: de-regio-nord
+test_opce: true
+stationen:
+  - soltau
+  - jever
+  - rendsburg
+trassen:
+  soltau>jever:
+    ueber: [hannover, diepholz]
+    km: 311
+    ids: [soltau, celle, hannover, nienburg_weser, diepholz, cloppenburg, oldenburg, wilhelmshaven, jever]
+  jever>soltau:
+    ueber: [diepholz, hannover]
+    km: 311
+    ids: [jever, wilhelmshaven, oldenburg, cloppenburg, diepholz, nienburg_weser, hannover, celle, soltau]
+  soltau>rendsburg:
+    ueber: [gifhorn]
+    km: 306
+    ids: [soltau, celle, gifhorn, uelzen, lueneburg, hamburg, elmshorn, itzehoe, rendsburg]
+  rendsburg>soltau:
+    ueber: [gifhorn]
+    km: 306
+    ids: [rendsburg, itzehoe, elmshorn, hamburg, lueneburg, uelzen, gifhorn, celle, soltau]
+  jever>rendsburg:
+    ueber: [uelzen]
+    km: 395
+    ids: [jever, wilhelmshaven, oldenburg, bremen, verden, soltau, uelzen, lueneburg, hamburg, elmshorn, itzehoe, rendsburg]
+  rendsburg>jever:
+    ueber: [uelzen]
+    km: 395
+    ids: [rendsburg, itzehoe, elmshorn, hamburg, lueneburg, uelzen, soltau, verden, bremen, oldenburg, wilhelmshaven, jever]
+hinfahrt:
+  - kartoffelsorten
+  - seen_dach
+  - voegel_flugunfaehig
+  - offen_urlaub_vergessen
+  - ski_begriffe
+  - apps

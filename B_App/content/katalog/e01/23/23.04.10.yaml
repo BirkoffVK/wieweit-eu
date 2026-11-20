@@ -1,0 +1,66 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 23.04.10
+edition: "01"
+gruppe: "23"
+untergruppe: "23.04"
+frage: Nenne einen berühmten Architekten oder Baumeister der Geschichte.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 23 Politik & Geschichte.xlsx#23.04
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 7
+frage_quelle: Nenne einen berühmten Architekten oder Baumeister der Geschichte.
+antworten:
+  - { code: 23.04.10_001, name: Leonardo da Vinci, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.10_002, name: Michelangelo, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.10_003, name: Filippo Brunelleschi, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.10_004, name: Donato Bramante, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.10_005, name: Andrea Palladio, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.10_006, name: Gian Lorenzo Bernini, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.10_007, name: Christopher Wren, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.10_008, name: Karl Friedrich Schinkel, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.10_009, name: Gottfried Semper, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.10_010, name: Friedrich Weinbrenner, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 23.04.10_011, name: Eugène Viollet-le-Duc, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.10_012, name: Gustave Eiffel, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.10_013, name: Antoni Gaudí, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.10_014, name: Louis Sullivan, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.10_015, name: Frank Lloyd Wright, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.10_016, name: Walter Gropius, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.10_017, name: Ludwig Mies van der Rohe, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.10_018, name: Le Corbusier, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.10_019, name: Oscar Niemeyer, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.10_020, name: Alvar Aalto, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.10_021, name: Eero Saarinen, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.10_022, name: Zaha Hadid, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.10_023, name: Norman Foster, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.10_024, name: Renzo Piano, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.10_025, name: Richard Rogers, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.10_026, name: Frank Gehry, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.10_027, name: I. M. Pei, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.10_028, name: Tadao Andō, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.10_029, name: Santiago Calatrava, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.10_030, name: David Chipperfield, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.10_031, name: Rem Koolhaas, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.10_032, name: Jean Nouvel, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.10_033, name: Peter Zumthor, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.10_034, name: Hans Scharoun, aliase: [], pv_monat: 43, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.10_035, name: Bruno Taut, aliase: [], pv_monat: 35, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.10_036, name: Daniel Libeskind, aliase: [], pv_monat: 29, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.10_037, name: Friedensreich Hundertwasser, aliase: [], pv_monat: 24, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.10_038, name: Joseph Maria Olbrich, aliase: [], pv_monat: 19, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 23.04.10_039, name: Otto Wagner, aliase: [], pv_monat: 16, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.10_040, name: Adolf Loos, aliase: [], pv_monat: 13, status: Pregled, pv_quelle: rang }

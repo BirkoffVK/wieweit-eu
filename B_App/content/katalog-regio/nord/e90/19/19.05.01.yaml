@@ -1,0 +1,70 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 19.05.01
+edition: "90"
+test: true
+gruppe: "19"
+untergruppe: "19.05"
+frage: Nenne eine Ballsportart.
+grenzen: null
+bereich: sport
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-21
+    spiel: de-regio-nord
+    tag: 32
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (19.05.01) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 10
+antworten:
+  - { code: 19.05.01_001, name: Fußball, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.01_002, name: Handball, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.01_003, name: Basketball, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.01_004, name: Volleyball, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.01_005, name: Beachvolleyball, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.01_006, name: Tennis, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.01_007, name: Tischtennis, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.01_008, name: Badminton, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.01_009, name: Baseball, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.01_010, name: Softball, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.01_011, name: American Football, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.01_012, name: Rugby, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.01_013, name: Cricket, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.01_014, name: Feldhockey, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.01_015, name: Eishockey, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.01_016, name: Unihockey, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.01_017, name: Wasserball, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.01_018, name: Golf, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.01_019, name: Squash, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.01_020, name: Padel, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.01_021, name: Pickleball, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.01_022, name: Lacrosse, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.01_023, name: Polo, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.01_024, name: Faustball, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.01_025, name: Korball, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.01_026, name: Netzball, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.01_027, name: Futsal, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.01_028, name: Dodgeball, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.01_029, name: Völkerball, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.01_030, name: Rounders, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.01_031, name: Brennball, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.01_032, name: Bowling, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.01_033, name: Kegeln, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.01_034, name: Billard, aliase: [], pv_monat: 43, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.01_035, name: Snooker, aliase: [], pv_monat: 35, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.01_036, name: Boccia, aliase: [], pv_monat: 29, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.01_037, name: Boule, aliase: [], pv_monat: 24, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.01_038, name: Petanque, aliase: [], pv_monat: 19, status: Pregled, pv_quelle: rang }
+  - { code: 19.05.01_039, name: Sepak Takraw, aliase: [], pv_monat: 16, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 19.05.01_040, name: Footvolley, aliase: [], pv_monat: 13, status: Pregled, pv_quelle: rang, jackpot: true }

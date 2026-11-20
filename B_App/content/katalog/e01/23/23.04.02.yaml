@@ -1,0 +1,72 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 23.04.02
+edition: "01"
+gruppe: "23"
+untergruppe: "23.04"
+frage: Nenne einen berühmten Herrscher oder Kaiser der Geschichte (z. B. Karl der Große, Napoleon).
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Spremno
+quelle: 23 Politik & Geschichte.xlsx#23.04
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne einen berühmten Herrscher oder Kaiser der Geschichte (z. B. Karl der Große, Napoleon).
+antworten:
+  - { code: 23.04.02_001, name: Alexander der Große, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_002, name: Julius Caesar, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_003, name: Augustus, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_004, name: Nero, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_005, name: Trajan, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_006, name: Hadrian, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_007, name: Mark Aurel, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_008, name: Konstantin der Große, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_009, name: Karl der Große, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_010, name: Otto I., aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_011, name: Friedrich Barbarossa, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_012, name: Friedrich II., aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_013, name: Karl V., aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_014, name: Ludwig XIV., aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_015, name: Napoleon Bonaparte, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_016, name: Wilhelm I., aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_017, name: Wilhelm II., aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_018, name: Friedrich der Große, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_019, name: Peter der Große, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_020, name: Katharina die Große, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_021, name: Iwan der Schreckliche, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_022, name: Dschingis Khan, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_023, name: Kublai Khan, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_024, name: Attila, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_025, name: Ramses II., aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_026, name: Tutanchamun, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_027, name: Hatschepsut, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_028, name: Kleopatra, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_029, name: Heinrich VIII., aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_030, name: Richard Löwenherz, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_031, name: Eduard III., aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_032, name: Elisabeth I., aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_033, name: Viktoria, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_034, name: Franz Joseph I., aliase: [], pv_monat: 43, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_035, name: Maria Theresia, aliase: [], pv_monat: 35, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_036, name: Mehmed II., aliase: [], pv_monat: 29, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_037, name: Süleyman der Prächtige, aliase: [], pv_monat: 24, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_038, name: Akbar der Große, aliase: [], pv_monat: 19, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_039, name: Qin Shi Huangdi, aliase: [], pv_monat: 16, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_040, name: Qianlong, aliase: [], pv_monat: 13, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 23.04.02_041, name: Hirohito, aliase: [], pv_monat: 11, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_042, name: Saladin, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_043, name: Nebukadnezar II., aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 23.04.02_044, name: Hammurabi, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_045, name: Cyrus II., aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 23.04.02_046, name: Dareios I., aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }

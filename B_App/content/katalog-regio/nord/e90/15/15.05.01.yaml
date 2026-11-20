@@ -1,0 +1,63 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 15.05.01
+edition: "90"
+test: true
+gruppe: "15"
+untergruppe: "15.05"
+frage: Was kommt typischerweise in die Pausenbrotdose für die Schule?
+grenzen: null
+bereich: offen
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-09
+    spiel: de-regio-nord
+    tag: 20
+status_katalog: Spremno
+quelle: "TEST: kopija iz content/katalog/e01 (15.05.01) – briše se prije puštanja"
+stand: 2026-11-20
+pv_zeitraum: null
+leichtigkeit: 10
+antworten:
+  - { code: 15.05.01_001, name: Butterbrot, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
+  - { code: 15.05.01_002, name: Käsebrot, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
+  - { code: 15.05.01_003, name: Wurstbrot, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
+  - { code: 15.05.01_004, name: Vollkornbrot, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
+  - { code: 15.05.01_005, name: Brötchen, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
+  - { code: 15.05.01_006, name: Apfel, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
+  - { code: 15.05.01_007, name: Banane, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
+  - { code: 15.05.01_008, name: Mandarine, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
+  - { code: 15.05.01_009, name: Trauben, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
+  - { code: 15.05.01_010, name: Gurke, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
+  - { code: 15.05.01_011, name: Karotte, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
+  - { code: 15.05.01_012, name: Paprika, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
+  - { code: 15.05.01_013, name: Tomate, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
+  - { code: 15.05.01_014, name: Kirschtomaten, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
+  - { code: 15.05.01_015, name: Radieschen, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
+  - { code: 15.05.01_016, name: Erdbeeren, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
+  - { code: 15.05.01_017, name: Heidelbeeren, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
+  - { code: 15.05.01_018, name: Joghurt, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 15.05.01_019, name: Müsliriegel, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 15.05.01_020, name: Reiswaffel, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 15.05.01_021, name: Cracker, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 15.05.01_022, name: Nüsse, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 15.05.01_023, name: Salzstangen, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 15.05.01_024, name: Keks, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 15.05.01_025, name: Knäckebrot, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 15.05.01_026, name: Frischkäsebrot, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 15.05.01_027, name: Sandwich, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 15.05.01_028, name: Wrap, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 15.05.01_029, name: Brezel, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 15.05.01_030, name: Hartgekochtes Ei, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 15.05.01_031, name: Käsewürfel, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
+  - { code: 15.05.01_032, name: Obstsalat, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
+  - { code: 15.05.01_033, name: Gemüsesticks, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang }

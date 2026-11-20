@@ -1,0 +1,45 @@
+# Wie weit? Regio West – Tag 8, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Münster – Kaiserslautern: 395 km über Bocholt
+#   Münster – Bonn: 305 km über Soest, Koblenz
+#   Kaiserslautern – Bonn: 315 km über Mönchengladbach
+format: 2
+tag: 8
+netz: de-regio-west
+stationen:
+  - muenster
+  - kaiserslautern
+  - bonn
+trassen:
+  muenster>kaiserslautern:
+    ueber: [bocholt]
+    km: 395
+    ids: [muenster, recklinghausen, bocholt, xanten, duisburg, duesseldorf, koeln, bonn, mayen, cochem, idar_oberstein, kaiserslautern]
+  kaiserslautern>muenster:
+    ueber: [bocholt]
+    km: 395
+    ids: [kaiserslautern, idar_oberstein, cochem, mayen, bonn, koeln, duesseldorf, duisburg, xanten, bocholt, recklinghausen, muenster]
+  muenster>bonn:
+    ueber: [soest, koblenz]
+    km: 305
+    ids: [muenster, hamm, soest, luedenscheid, gummersbach, siegen, koblenz, mayen, bonn]
+  bonn>muenster:
+    ueber: [koblenz, soest]
+    km: 305
+    ids: [bonn, mayen, koblenz, siegen, gummersbach, luedenscheid, soest, hamm, muenster]
+  kaiserslautern>bonn:
+    ueber: [moenchengladbach]
+    km: 315
+    ids: [kaiserslautern, idar_oberstein, cochem, mayen, euskirchen, dueren, moenchengladbach, duesseldorf, koeln, bonn]
+  bonn>kaiserslautern:
+    ueber: [moenchengladbach]
+    km: 315
+    ids: [bonn, koeln, duesseldorf, moenchengladbach, dueren, euskirchen, mayen, cochem, idar_oberstein, kaiserslautern]
+hinfahrt:
+  - kat_west_e90_24_05_08
+  - kat_west_e90_11_01_08
+  - kat_west_e90_06_06_03
+  - kat_west_e90_01_05_09
+  - kat_west_e90_08_01_08
+  - kat_west_e90_17_06_08

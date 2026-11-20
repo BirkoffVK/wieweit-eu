@@ -1,0 +1,45 @@
+# Wie weit? Regio Nord – Tag 9, Tagesdreieck, generiert mit scripts/plan-regio.mjs (seed 20261120).
+# Samo Hinfahrt (6 pitanja). Ručne izmjene su dopuštene (trasa = ids redom, susjedi u mreži regije).
+# Paare:
+#   Holzminden – Hamburg: 304 km über Bremerhaven
+#   Holzminden – Leer (Ostfriesland): 353 km über Braunschweig
+#   Hamburg – Leer (Ostfriesland): 345 km über Hannover
+format: 2
+tag: 9
+netz: de-regio-nord
+stationen:
+  - holzminden
+  - hamburg
+  - leer
+trassen:
+  holzminden>hamburg:
+    ueber: [bremerhaven]
+    km: 304
+    ids: [holzminden, hameln, nienburg_weser, verden, bremen, bremerhaven, stade, hamburg]
+  hamburg>holzminden:
+    ueber: [bremerhaven]
+    km: 304
+    ids: [hamburg, stade, bremerhaven, bremen, verden, nienburg_weser, hameln, holzminden]
+  holzminden>leer:
+    ueber: [braunschweig]
+    km: 353
+    ids: [holzminden, hildesheim, salzgitter, braunschweig, peine, hannover, nienburg_weser, verden, bremen, oldenburg, leer]
+  leer>holzminden:
+    ueber: [braunschweig]
+    km: 353
+    ids: [leer, oldenburg, bremen, verden, nienburg_weser, hannover, peine, braunschweig, salzgitter, hildesheim, holzminden]
+  hamburg>leer:
+    ueber: [hannover]
+    km: 345
+    ids: [hamburg, soltau, celle, hannover, nienburg_weser, verden, bremen, oldenburg, leer]
+  leer>hamburg:
+    ueber: [hannover]
+    km: 345
+    ids: [leer, oldenburg, bremen, verden, nienburg_weser, hannover, celle, soltau, hamburg]
+hinfahrt:
+  - kat_nord_e90_05_02_06
+  - kat_nord_e90_04_06_01
+  - kat_nord_e90_13_05_06
+  - kat_nord_e90_22_03_06
+  - kat_nord_e90_16_05_01
+  - kat_nord_e90_08_02_01
