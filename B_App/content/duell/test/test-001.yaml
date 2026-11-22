@@ -1,0 +1,1008 @@
+# Wie weit? – TESTNA duel-pitanja (Sprint 19, Claude 22. 11. 2026) – samo za test duela, ne za objavu.
+# Format kao uvoz ChatGPT paketa (editor/scripts/duell.mjs). Provjera: cd editor && npm run duell -- --pruefen
+
+paket: test-001
+liga: de
+quelle_datei: Claude (ručno)
+importiert: "2026-11-22"
+fragen:
+  - id: duell_test-001_001
+    liga: "de"
+    paket: "test-001"
+    nr: 1
+    katalog_code: ""
+    gruppe: "Deutsche Städte & Regionen"
+    begriff_code: ""
+    begriff: "Dresden"
+    typ: "dazu"
+    frage: "Welche dieser Städte liegt an der Elbe?"
+    schwierigkeit: "leicht"
+    antworten:
+      - { text: "Leipzig", richtig: false, erklaerung: "Leipzig liegt an Weißer Elster und Pleiße, nicht an der Elbe." }
+      - { text: "Hannover", richtig: false, erklaerung: "Hannover liegt an der Leine." }
+      - { text: "Erfurt", richtig: false, erklaerung: "Erfurt liegt an der Gera." }
+      - { text: "Dresden", richtig: true, erklaerung: "Dresden liegt an der Elbe." }
+    quelle: "de.wikipedia: Elbe"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_002
+    liga: "de"
+    paket: "test-001"
+    nr: 2
+    katalog_code: ""
+    gruppe: "Deutsche Städte & Regionen"
+    begriff_code: ""
+    begriff: "Mecklenburg-Vorpommern"
+    typ: "dazu"
+    frage: "Welches dieser Bundesländer hat eine Küste an der Ostsee?"
+    schwierigkeit: "leicht"
+    antworten:
+      - { text: "Mecklenburg-Vorpommern", richtig: true, erklaerung: "Mecklenburg-Vorpommern hat eine lange Ostseeküste." }
+      - { text: "Brandenburg", richtig: false, erklaerung: "Brandenburg hat keine Meeresküste." }
+      - { text: "Bremen", richtig: false, erklaerung: "Bremen mit Bremerhaven liegt an der Nordsee." }
+      - { text: "Niedersachsen", richtig: false, erklaerung: "Niedersachsen liegt nur an der Nordsee." }
+    quelle: "de.wikipedia: Ostsee"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_003
+    liga: "de"
+    paket: "test-001"
+    nr: 3
+    katalog_code: ""
+    gruppe: "Natur, Berge & Gewässer"
+    begriff_code: ""
+    begriff: "Zugspitze"
+    typ: "dazu"
+    frage: "Welcher dieser Berge ist der höchste Deutschlands?"
+    schwierigkeit: "leicht"
+    antworten:
+      - { text: "Watzmann", richtig: false, erklaerung: "Der Watzmann ist mit 2713 m niedriger als die Zugspitze." }
+      - { text: "Zugspitze", richtig: true, erklaerung: "Die Zugspitze ist mit 2962 m der höchste Berg Deutschlands." }
+      - { text: "Brocken", richtig: false, erklaerung: "Der Brocken im Harz ist 1141 m hoch." }
+      - { text: "Feldberg", richtig: false, erklaerung: "Der Feldberg im Schwarzwald ist 1493 m hoch." }
+    quelle: "de.wikipedia: Zugspitze"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_004
+    liga: "de"
+    paket: "test-001"
+    nr: 4
+    katalog_code: ""
+    gruppe: "Natur, Berge & Gewässer"
+    begriff_code: ""
+    begriff: "Weser"
+    typ: "dazu"
+    frage: "Welcher dieser Flüsse mündet in die Nordsee?"
+    schwierigkeit: "mittel"
+    antworten:
+      - { text: "Inn", richtig: false, erklaerung: "Der Inn mündet bei Passau in die Donau." }
+      - { text: "Oder", richtig: false, erklaerung: "Die Oder mündet über das Stettiner Haff in die Ostsee." }
+      - { text: "Weser", richtig: true, erklaerung: "Die Weser mündet bei Bremerhaven in die Nordsee." }
+      - { text: "Donau", richtig: false, erklaerung: "Die Donau mündet ins Schwarze Meer." }
+    quelle: "de.wikipedia: Weser"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_005
+    liga: "de"
+    paket: "test-001"
+    nr: 5
+    katalog_code: ""
+    gruppe: "Natur, Berge & Gewässer"
+    begriff_code: ""
+    begriff: "Norderney"
+    typ: "dazu"
+    frage: "Welche dieser Inseln gehört zu den Ostfriesischen Inseln?"
+    schwierigkeit: "mittel"
+    antworten:
+      - { text: "Norderney", richtig: true, erklaerung: "Norderney ist eine der Ostfriesischen Inseln." }
+      - { text: "Fehmarn", richtig: false, erklaerung: "Fehmarn liegt in der Ostsee." }
+      - { text: "Sylt", richtig: false, erklaerung: "Sylt gehört zu den Nordfriesischen Inseln." }
+      - { text: "Rügen", richtig: false, erklaerung: "Rügen liegt in der Ostsee." }
+    quelle: "de.wikipedia: Ostfriesische Inseln"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_006
+    liga: "de"
+    paket: "test-001"
+    nr: 6
+    katalog_code: ""
+    gruppe: "Deutsche Städte & Regionen"
+    begriff_code: ""
+    begriff: "Wiesbaden"
+    typ: "dazu"
+    frage: "Welche dieser Städte ist eine Landeshauptstadt?"
+    schwierigkeit: "leicht"
+    antworten:
+      - { text: "Nürnberg", richtig: false, erklaerung: "Hauptstadt von Bayern ist München." }
+      - { text: "Köln", richtig: false, erklaerung: "Hauptstadt von Nordrhein-Westfalen ist Düsseldorf." }
+      - { text: "Frankfurt am Main", richtig: false, erklaerung: "Frankfurt ist die größte Stadt Hessens, aber nicht die Hauptstadt." }
+      - { text: "Wiesbaden", richtig: true, erklaerung: "Wiesbaden ist die Hauptstadt von Hessen." }
+    quelle: "de.wikipedia: Landeshauptstadt"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_007
+    liga: "de"
+    paket: "test-001"
+    nr: 7
+    katalog_code: ""
+    gruppe: "Verkehr, Bahn & Autobahn"
+    begriff_code: ""
+    begriff: "GP"
+    typ: "dazu"
+    frage: "Welches Kfz-Kennzeichen steht für den Landkreis Göppingen?"
+    schwierigkeit: "mittel"
+    antworten:
+      - { text: "GÖ", richtig: false, erklaerung: "GÖ steht für den Landkreis Göttingen." }
+      - { text: "GR", richtig: false, erklaerung: "GR steht für den Landkreis Görlitz." }
+      - { text: "GG", richtig: false, erklaerung: "GG steht für den Kreis Groß-Gerau." }
+      - { text: "GP", richtig: true, erklaerung: "GP ist das Kennzeichen des Landkreises Göppingen." }
+    quelle: "de.wikipedia: Liste der Kfz-Kennzeichen in Deutschland"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_008
+    liga: "de"
+    paket: "test-001"
+    nr: 8
+    katalog_code: ""
+    gruppe: "Natur, Berge & Gewässer"
+    begriff_code: ""
+    begriff: "Chiemsee"
+    typ: "dazu"
+    frage: "Welcher dieser Seen liegt vollständig in Bayern?"
+    schwierigkeit: "mittel"
+    antworten:
+      - { text: "Bodensee", richtig: false, erklaerung: "Der Bodensee grenzt an Deutschland, Österreich und die Schweiz." }
+      - { text: "Müritz", richtig: false, erklaerung: "Die Müritz liegt in Mecklenburg-Vorpommern." }
+      - { text: "Steinhuder Meer", richtig: false, erklaerung: "Das Steinhuder Meer liegt in Niedersachsen." }
+      - { text: "Chiemsee", richtig: true, erklaerung: "Der Chiemsee liegt ganz in Oberbayern." }
+    quelle: "de.wikipedia: Chiemsee"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_009
+    liga: "de"
+    paket: "test-001"
+    nr: 9
+    katalog_code: ""
+    gruppe: "Tiere"
+    begriff_code: ""
+    begriff: "Fledermaus"
+    typ: "dazu"
+    frage: "Welches dieser Tiere ist ein Säugetier?"
+    schwierigkeit: "leicht"
+    antworten:
+      - { text: "Krokodil", richtig: false, erklaerung: "Krokodile sind Reptilien." }
+      - { text: "Fledermaus", richtig: true, erklaerung: "Fledermäuse sind Säugetiere, die fliegen können." }
+      - { text: "Pinguin", richtig: false, erklaerung: "Pinguine sind Vögel." }
+      - { text: "Hai", richtig: false, erklaerung: "Haie sind Knorpelfische." }
+    quelle: "de.wikipedia: Fledertiere"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_010
+    liga: "de"
+    paket: "test-001"
+    nr: 10
+    katalog_code: ""
+    gruppe: "Musik"
+    begriff_code: ""
+    begriff: "Posaune"
+    typ: "dazu"
+    frage: "Welches dieser Instrumente ist ein Blechblasinstrument?"
+    schwierigkeit: "mittel"
+    antworten:
+      - { text: "Klarinette", richtig: false, erklaerung: "Die Klarinette ist ein Holzblasinstrument." }
+      - { text: "Fagott", richtig: false, erklaerung: "Das Fagott ist ein Holzblasinstrument." }
+      - { text: "Querflöte", richtig: false, erklaerung: "Die Querflöte zählt trotz Metall zu den Holzblasinstrumenten." }
+      - { text: "Posaune", richtig: true, erklaerung: "Die Posaune ist ein Blechblasinstrument." }
+    quelle: "de.wikipedia: Blechblasinstrument"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_011
+    liga: "de"
+    paket: "test-001"
+    nr: 11
+    katalog_code: ""
+    gruppe: "Wissen & Natur"
+    begriff_code: ""
+    begriff: "Merkur"
+    typ: "dazu"
+    frage: "Welcher dieser Planeten ist der Sonne am nächsten?"
+    schwierigkeit: "leicht"
+    antworten:
+      - { text: "Erde", richtig: false, erklaerung: "Die Erde ist der dritte Planet von der Sonne aus." }
+      - { text: "Venus", richtig: false, erklaerung: "Venus ist der zweite Planet von der Sonne aus." }
+      - { text: "Mars", richtig: false, erklaerung: "Mars ist der vierte Planet von der Sonne aus." }
+      - { text: "Merkur", richtig: true, erklaerung: "Merkur ist der sonnennächste Planet." }
+    quelle: "de.wikipedia: Merkur (Planet)"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_012
+    liga: "de"
+    paket: "test-001"
+    nr: 12
+    katalog_code: ""
+    gruppe: "Wissen & Natur"
+    begriff_code: ""
+    begriff: "Argon"
+    typ: "dazu"
+    frage: "Welches dieser Elemente ist ein Edelgas?"
+    schwierigkeit: "mittel"
+    antworten:
+      - { text: "Argon", richtig: true, erklaerung: "Argon gehört zu den Edelgasen." }
+      - { text: "Chlor", richtig: false, erklaerung: "Chlor ist ein Halogen." }
+      - { text: "Stickstoff", richtig: false, erklaerung: "Stickstoff ist kein Edelgas, sondern ein Nichtmetall der 15. Gruppe." }
+      - { text: "Wasserstoff", richtig: false, erklaerung: "Wasserstoff ist kein Edelgas." }
+    quelle: "de.wikipedia: Edelgase"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_013
+    liga: "de"
+    paket: "test-001"
+    nr: 13
+    katalog_code: ""
+    gruppe: "Essen & Trinken"
+    begriff_code: ""
+    begriff: "Banane"
+    typ: "dazu"
+    frage: "Welche dieser Früchte ist botanisch eine Beere?"
+    schwierigkeit: "schwer"
+    antworten:
+      - { text: "Banane", richtig: true, erklaerung: "Die Banane ist botanisch eine Beere." }
+      - { text: "Kirsche", richtig: false, erklaerung: "Die Kirsche ist eine Steinfrucht." }
+      - { text: "Himbeere", richtig: false, erklaerung: "Die Himbeere ist botanisch eine Sammelsteinfrucht." }
+      - { text: "Erdbeere", richtig: false, erklaerung: "Die Erdbeere ist botanisch eine Sammelnussfrucht." }
+    quelle: "de.wikipedia: Beere"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_014
+    liga: "de"
+    paket: "test-001"
+    nr: 14
+    katalog_code: ""
+    gruppe: "DACH-Nachbarn & Europa"
+    begriff_code: ""
+    begriff: "Tschechien"
+    typ: "dazu"
+    frage: "Welches dieser Länder grenzt an Deutschland?"
+    schwierigkeit: "leicht"
+    antworten:
+      - { text: "Slowenien", richtig: false, erklaerung: "Slowenien grenzt nicht an Deutschland." }
+      - { text: "Tschechien", richtig: true, erklaerung: "Tschechien grenzt im Osten an Deutschland." }
+      - { text: "Italien", richtig: false, erklaerung: "Italien grenzt nicht an Deutschland." }
+      - { text: "Ungarn", richtig: false, erklaerung: "Ungarn hat keine gemeinsame Grenze mit Deutschland." }
+    quelle: "de.wikipedia: Deutschland"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_015
+    liga: "de"
+    paket: "test-001"
+    nr: 15
+    katalog_code: ""
+    gruppe: "DACH-Nachbarn & Europa"
+    begriff_code: ""
+    begriff: "Bern"
+    typ: "dazu"
+    frage: "Welche Stadt ist die Bundesstadt der Schweiz?"
+    schwierigkeit: "leicht"
+    antworten:
+      - { text: "Genf", richtig: false, erklaerung: "Genf ist Sitz vieler internationaler Organisationen, nicht der Regierung." }
+      - { text: "Bern", richtig: true, erklaerung: "Bern ist Sitz von Bundesrat und Parlament der Schweiz." }
+      - { text: "Basel", richtig: false, erklaerung: "Basel ist Hauptort des Kantons Basel-Stadt." }
+      - { text: "Zürich", richtig: false, erklaerung: "Zürich ist die größte Stadt, aber nicht Bundesstadt." }
+    quelle: "de.wikipedia: Bern"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_016
+    liga: "de"
+    paket: "test-001"
+    nr: 16
+    katalog_code: ""
+    gruppe: "DACH-Nachbarn & Europa"
+    begriff_code: ""
+    begriff: "Innsbruck"
+    typ: "dazu"
+    frage: "Welche dieser Städte ist Hauptstadt eines österreichischen Bundeslandes?"
+    schwierigkeit: "mittel"
+    antworten:
+      - { text: "Wels", richtig: false, erklaerung: "Hauptstadt Oberösterreichs ist Linz." }
+      - { text: "Leoben", richtig: false, erklaerung: "Hauptstadt der Steiermark ist Graz." }
+      - { text: "Innsbruck", richtig: true, erklaerung: "Innsbruck ist die Hauptstadt Tirols." }
+      - { text: "Villach", richtig: false, erklaerung: "Hauptstadt Kärntens ist Klagenfurt." }
+    quelle: "de.wikipedia: Innsbruck"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_017
+    liga: "de"
+    paket: "test-001"
+    nr: 17
+    katalog_code: ""
+    gruppe: "Verkehr, Bahn & Autobahn"
+    begriff_code: ""
+    begriff: "München"
+    typ: "dazu"
+    frage: "Zu welcher Stadt gehört der Flughafen mit dem Code MUC?"
+    schwierigkeit: "mittel"
+    antworten:
+      - { text: "Memmingen", richtig: false, erklaerung: "Der Flughafen Memmingen hat den Code FMM." }
+      - { text: "Münster", richtig: false, erklaerung: "Der Flughafen Münster/Osnabrück hat den Code FMO." }
+      - { text: "Mannheim", richtig: false, erklaerung: "Der Flugplatz Mannheim hat den Code MHG." }
+      - { text: "München", richtig: true, erklaerung: "MUC ist der Code des Flughafens München." }
+    quelle: "de.wikipedia: Flughafen München"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_018
+    liga: "de"
+    paket: "test-001"
+    nr: 18
+    katalog_code: ""
+    gruppe: "Natur, Berge & Gewässer"
+    begriff_code: ""
+    begriff: "Lärche"
+    typ: "dazu"
+    frage: "Welcher dieser Bäume ist ein Nadelbaum?"
+    schwierigkeit: "leicht"
+    antworten:
+      - { text: "Eiche", richtig: false, erklaerung: "Die Eiche ist ein Laubbaum." }
+      - { text: "Birke", richtig: false, erklaerung: "Die Birke ist ein Laubbaum." }
+      - { text: "Buche", richtig: false, erklaerung: "Die Buche ist ein Laubbaum." }
+      - { text: "Lärche", richtig: true, erklaerung: "Die Lärche ist ein Nadelbaum, der im Herbst die Nadeln abwirft." }
+    quelle: "de.wikipedia: Lärchen"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_019
+    liga: "de"
+    paket: "test-001"
+    nr: 19
+    katalog_code: ""
+    gruppe: "Sport"
+    begriff_code: ""
+    begriff: "Biathlon"
+    typ: "dazu"
+    frage: "Welche dieser Sportarten gehört zu den Olympischen Winterspielen?"
+    schwierigkeit: "leicht"
+    antworten:
+      - { text: "Triathlon", richtig: false, erklaerung: "Triathlon gehört zu den Sommerspielen." }
+      - { text: "Golf", richtig: false, erklaerung: "Golf gehört zu den Sommerspielen." }
+      - { text: "Rudern", richtig: false, erklaerung: "Rudern gehört zu den Sommerspielen." }
+      - { text: "Biathlon", richtig: true, erklaerung: "Biathlon ist eine olympische Wintersportart." }
+    quelle: "de.wikipedia: Biathlon"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_020
+    liga: "de"
+    paket: "test-001"
+    nr: 20
+    katalog_code: ""
+    gruppe: "Kunst & Farben"
+    begriff_code: ""
+    begriff: "Grün"
+    typ: "dazu"
+    frage: "Welche Farbe entsteht, wenn man blaue und gelbe Malfarbe mischt?"
+    schwierigkeit: "leicht"
+    antworten:
+      - { text: "Grün", richtig: true, erklaerung: "Blau und Gelb ergeben gemischt Grün." }
+      - { text: "Orange", richtig: false, erklaerung: "Orange entsteht aus Gelb und Rot." }
+      - { text: "Lila", richtig: false, erklaerung: "Lila entsteht aus Blau und Rot." }
+      - { text: "Braun", richtig: false, erklaerung: "Braun entsteht etwa aus allen drei Grundfarben." }
+    quelle: "de.wikipedia: Farbmischung"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_021
+    liga: "de"
+    paket: "test-001"
+    nr: 21
+    katalog_code: ""
+    gruppe: "Essen & Trinken"
+    begriff_code: ""
+    begriff: "Maultaschen"
+    typ: "dazu"
+    frage: "Welches dieser Gerichte stammt aus Schwaben?"
+    schwierigkeit: "mittel"
+    antworten:
+      - { text: "Himmel und Erde", richtig: false, erklaerung: "Himmel und Erde ist ein Gericht aus dem Rheinland und Westfalen." }
+      - { text: "Saumagen", richtig: false, erklaerung: "Saumagen ist eine Spezialität der Pfalz." }
+      - { text: "Maultaschen", richtig: true, erklaerung: "Maultaschen sind eine schwäbische Spezialität." }
+      - { text: "Labskaus", richtig: false, erklaerung: "Labskaus stammt aus der norddeutschen Seefahrt." }
+    quelle: "de.wikipedia: Maultasche"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_022
+    liga: "de"
+    paket: "test-001"
+    nr: 22
+    katalog_code: ""
+    gruppe: "DACH-Nachbarn & Europa"
+    begriff_code: ""
+    begriff: "Lugano"
+    typ: "dazu"
+    frage: "Welche dieser Städte liegt in der Schweiz?"
+    schwierigkeit: "leicht"
+    antworten:
+      - { text: "Bregenz", richtig: false, erklaerung: "Bregenz liegt in Vorarlberg, Österreich." }
+      - { text: "Bozen", richtig: false, erklaerung: "Bozen liegt in Südtirol, Italien." }
+      - { text: "Konstanz", richtig: false, erklaerung: "Konstanz liegt in Baden-Württemberg." }
+      - { text: "Lugano", richtig: true, erklaerung: "Lugano liegt im Kanton Tessin." }
+    quelle: "de.wikipedia: Lugano"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_023
+    liga: "de"
+    paket: "test-001"
+    nr: 23
+    katalog_code: ""
+    gruppe: "DACH-Nachbarn & Europa"
+    begriff_code: ""
+    begriff: "Donau"
+    typ: "dazu"
+    frage: "Welcher Fluss fließt durch Wien?"
+    schwierigkeit: "leicht"
+    antworten:
+      - { text: "Salzach", richtig: false, erklaerung: "Die Salzach fließt durch Salzburg." }
+      - { text: "Donau", richtig: true, erklaerung: "Die Donau fließt durch Wien." }
+      - { text: "Inn", richtig: false, erklaerung: "Der Inn fließt unter anderem durch Innsbruck." }
+      - { text: "Mur", richtig: false, erklaerung: "Die Mur fließt durch Graz." }
+    quelle: "de.wikipedia: Wien"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_024
+    liga: "de-regio-nord"
+    paket: "test-001"
+    nr: 24
+    katalog_code: ""
+    gruppe: "Regional"
+    begriff_code: ""
+    begriff: "Husum"
+    typ: "dazu"
+    frage: "Welche dieser Städte liegt in Schleswig-Holstein?"
+    schwierigkeit: "mittel"
+    antworten:
+      - { text: "Stade", richtig: false, erklaerung: "Stade liegt in Niedersachsen." }
+      - { text: "Cuxhaven", richtig: false, erklaerung: "Cuxhaven liegt in Niedersachsen." }
+      - { text: "Husum", richtig: true, erklaerung: "Husum liegt in Nordfriesland, Schleswig-Holstein." }
+      - { text: "Wismar", richtig: false, erklaerung: "Wismar liegt in Mecklenburg-Vorpommern." }
+    quelle: "de.wikipedia: Husum"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_025
+    liga: "de"
+    paket: "test-001"
+    nr: 25
+    katalog_code: ""
+    gruppe: "Wissen & Natur"
+    begriff_code: ""
+    begriff: "Asien"
+    typ: "dazu"
+    frage: "Welcher dieser Kontinente ist der größte?"
+    schwierigkeit: "leicht"
+    antworten:
+      - { text: "Asien", richtig: true, erklaerung: "Asien ist der flächengrößte Kontinent." }
+      - { text: "Europa", richtig: false, erklaerung: "Europa gehört zu den kleinsten Kontinenten." }
+      - { text: "Afrika", richtig: false, erklaerung: "Afrika ist der zweitgrößte Kontinent." }
+      - { text: "Nordamerika", richtig: false, erklaerung: "Nordamerika ist kleiner als Asien und Afrika." }
+    quelle: "de.wikipedia: Kontinent"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_026
+    liga: "de"
+    paket: "test-001"
+    nr: 26
+    katalog_code: ""
+    gruppe: "Deutsche Städte & Regionen"
+    begriff_code: ""
+    begriff: "Frankfurt am Main"
+    typ: "nicht_dazu"
+    frage: "Welche dieser Städte liegt NICHT am Rhein?"
+    schwierigkeit: "leicht"
+    antworten:
+      - { text: "Köln", richtig: false, erklaerung: "Köln liegt am Rhein." }
+      - { text: "Frankfurt am Main", richtig: true, erklaerung: "Frankfurt liegt am Main, nicht am Rhein." }
+      - { text: "Mainz", richtig: false, erklaerung: "Mainz liegt am Rhein." }
+      - { text: "Bonn", richtig: false, erklaerung: "Bonn liegt am Rhein." }
+    quelle: "de.wikipedia: Rhein"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_027
+    liga: "de"
+    paket: "test-001"
+    nr: 27
+    katalog_code: ""
+    gruppe: "Deutsche Städte & Regionen"
+    begriff_code: ""
+    begriff: "Niedersachsen"
+    typ: "nicht_dazu"
+    frage: "Welches Bundesland grenzt NICHT an Bayern?"
+    schwierigkeit: "mittel"
+    antworten:
+      - { text: "Niedersachsen", richtig: true, erklaerung: "Niedersachsen hat keine Grenze zu Bayern." }
+      - { text: "Thüringen", richtig: false, erklaerung: "Thüringen grenzt im Norden an Bayern." }
+      - { text: "Hessen", richtig: false, erklaerung: "Hessen grenzt im Nordwesten an Bayern." }
+      - { text: "Sachsen", richtig: false, erklaerung: "Sachsen grenzt im Nordosten an Bayern." }
+    quelle: "de.wikipedia: Bayern"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_028
+    liga: "de"
+    paket: "test-001"
+    nr: 28
+    katalog_code: ""
+    gruppe: "Tiere"
+    begriff_code: ""
+    begriff: "Fledermaus"
+    typ: "nicht_dazu"
+    frage: "Welches dieser Tiere ist KEIN Vogel?"
+    schwierigkeit: "leicht"
+    antworten:
+      - { text: "Pinguin", richtig: false, erklaerung: "Der Pinguin ist ein flugunfähiger Vogel." }
+      - { text: "Fledermaus", richtig: true, erklaerung: "Die Fledermaus ist ein Säugetier." }
+      - { text: "Kiwi", richtig: false, erklaerung: "Der Kiwi ist ein flugunfähiger Vogel aus Neuseeland." }
+      - { text: "Strauß", richtig: false, erklaerung: "Der Strauß ist der größte lebende Vogel." }
+    quelle: "de.wikipedia: Vögel"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_029
+    liga: "de"
+    paket: "test-001"
+    nr: 29
+    katalog_code: ""
+    gruppe: "DACH-Nachbarn & Europa"
+    begriff_code: ""
+    begriff: "Schweiz"
+    typ: "nicht_dazu"
+    frage: "Welches dieser Länder gehört NICHT zur Europäischen Union?"
+    schwierigkeit: "leicht"
+    antworten:
+      - { text: "Kroatien", richtig: false, erklaerung: "Kroatien ist seit 2013 in der EU." }
+      - { text: "Österreich", richtig: false, erklaerung: "Österreich ist seit 1995 in der EU." }
+      - { text: "Slowenien", richtig: false, erklaerung: "Slowenien ist seit 2004 in der EU." }
+      - { text: "Schweiz", richtig: true, erklaerung: "Die Schweiz ist kein Mitglied der EU." }
+    quelle: "de.wikipedia: Europäische Union"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_030
+    liga: "de"
+    paket: "test-001"
+    nr: 30
+    katalog_code: ""
+    gruppe: "Natur, Berge & Gewässer"
+    begriff_code: ""
+    begriff: "Usedom"
+    typ: "nicht_dazu"
+    frage: "Welche dieser Inseln liegt NICHT in der Nordsee?"
+    schwierigkeit: "leicht"
+    antworten:
+      - { text: "Sylt", richtig: false, erklaerung: "Sylt liegt in der Nordsee." }
+      - { text: "Helgoland", richtig: false, erklaerung: "Helgoland liegt in der Nordsee." }
+      - { text: "Usedom", richtig: true, erklaerung: "Usedom liegt in der Ostsee." }
+      - { text: "Borkum", richtig: false, erklaerung: "Borkum liegt in der Nordsee." }
+    quelle: "de.wikipedia: Usedom"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_031
+    liga: "de"
+    paket: "test-001"
+    nr: 31
+    katalog_code: ""
+    gruppe: "Wissen & Natur"
+    begriff_code: ""
+    begriff: "Mars"
+    typ: "nicht_dazu"
+    frage: "Welcher dieser Planeten hat KEINE Ringe?"
+    schwierigkeit: "mittel"
+    antworten:
+      - { text: "Uranus", richtig: false, erklaerung: "Uranus hat ein Ringsystem." }
+      - { text: "Jupiter", richtig: false, erklaerung: "Jupiter hat ein schwaches Ringsystem." }
+      - { text: "Saturn", richtig: false, erklaerung: "Saturn hat das bekannteste Ringsystem." }
+      - { text: "Mars", richtig: true, erklaerung: "Mars hat keine Ringe, nur zwei kleine Monde." }
+    quelle: "de.wikipedia: Planetenring"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_032
+    liga: "de"
+    paket: "test-001"
+    nr: 32
+    katalog_code: ""
+    gruppe: "Wissen & Natur"
+    begriff_code: ""
+    begriff: "Kupfer"
+    typ: "nicht_dazu"
+    frage: "Welches dieser Metalle ist NICHT magnetisch?"
+    schwierigkeit: "mittel"
+    antworten:
+      - { text: "Nickel", richtig: false, erklaerung: "Nickel ist ferromagnetisch." }
+      - { text: "Eisen", richtig: false, erklaerung: "Eisen ist ferromagnetisch." }
+      - { text: "Kobalt", richtig: false, erklaerung: "Kobalt ist ferromagnetisch." }
+      - { text: "Kupfer", richtig: true, erklaerung: "Kupfer ist nicht ferromagnetisch." }
+    quelle: "de.wikipedia: Ferromagnetismus"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_033
+    liga: "de"
+    paket: "test-001"
+    nr: 33
+    katalog_code: ""
+    gruppe: "DACH-Nachbarn & Europa"
+    begriff_code: ""
+    begriff: "Chiemsee"
+    typ: "nicht_dazu"
+    frage: "Welcher dieser Seen liegt NICHT in Österreich?"
+    schwierigkeit: "mittel"
+    antworten:
+      - { text: "Wörthersee", richtig: false, erklaerung: "Der Wörthersee liegt in Kärnten." }
+      - { text: "Traunsee", richtig: false, erklaerung: "Der Traunsee liegt in Oberösterreich." }
+      - { text: "Chiemsee", richtig: true, erklaerung: "Der Chiemsee liegt in Bayern." }
+      - { text: "Attersee", richtig: false, erklaerung: "Der Attersee liegt in Oberösterreich." }
+    quelle: "de.wikipedia: Liste der Seen in Österreich"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_034
+    liga: "de"
+    paket: "test-001"
+    nr: 34
+    katalog_code: ""
+    gruppe: "DACH-Nachbarn & Europa"
+    begriff_code: ""
+    begriff: "Englisch"
+    typ: "nicht_dazu"
+    frage: "Welche Sprache ist KEINE Amtssprache der Schweiz?"
+    schwierigkeit: "leicht"
+    antworten:
+      - { text: "Französisch", richtig: false, erklaerung: "Französisch ist Amtssprache der Schweiz." }
+      - { text: "Italienisch", richtig: false, erklaerung: "Italienisch ist Amtssprache der Schweiz." }
+      - { text: "Englisch", richtig: true, erklaerung: "Englisch ist keine Amtssprache der Schweiz." }
+      - { text: "Deutsch", richtig: false, erklaerung: "Deutsch ist Amtssprache der Schweiz." }
+    quelle: "de.wikipedia: Sprachen in der Schweiz"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_035
+    liga: "de"
+    paket: "test-001"
+    nr: 35
+    katalog_code: ""
+    gruppe: "Musik"
+    begriff_code: ""
+    begriff: "Harfe"
+    typ: "nicht_dazu"
+    frage: "Welches dieser Instrumente ist KEIN Streichinstrument?"
+    schwierigkeit: "leicht"
+    antworten:
+      - { text: "Cello", richtig: false, erklaerung: "Das Cello wird mit dem Bogen gestrichen." }
+      - { text: "Harfe", richtig: true, erklaerung: "Die Harfe ist ein Zupfinstrument." }
+      - { text: "Geige", richtig: false, erklaerung: "Die Geige wird mit dem Bogen gestrichen." }
+      - { text: "Bratsche", richtig: false, erklaerung: "Die Bratsche wird mit dem Bogen gestrichen." }
+    quelle: "de.wikipedia: Streichinstrument"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_036
+    liga: "de"
+    paket: "test-001"
+    nr: 36
+    katalog_code: ""
+    gruppe: "Deutsche Städte & Regionen"
+    begriff_code: ""
+    begriff: "Mainz"
+    typ: "nicht_dazu"
+    frage: "Welche dieser Städte liegt NICHT in Nordrhein-Westfalen?"
+    schwierigkeit: "leicht"
+    antworten:
+      - { text: "Mainz", richtig: true, erklaerung: "Mainz ist die Hauptstadt von Rheinland-Pfalz." }
+      - { text: "Bonn", richtig: false, erklaerung: "Bonn liegt in Nordrhein-Westfalen." }
+      - { text: "Düsseldorf", richtig: false, erklaerung: "Düsseldorf ist die Hauptstadt von Nordrhein-Westfalen." }
+      - { text: "Köln", richtig: false, erklaerung: "Köln liegt in Nordrhein-Westfalen." }
+    quelle: "de.wikipedia: Nordrhein-Westfalen"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_037
+    liga: "de"
+    paket: "test-001"
+    nr: 37
+    katalog_code: ""
+    gruppe: "Natur, Berge & Gewässer"
+    begriff_code: ""
+    begriff: "Brocken"
+    typ: "nicht_dazu"
+    frage: "Welcher dieser Berge liegt NICHT in den Alpen?"
+    schwierigkeit: "leicht"
+    antworten:
+      - { text: "Watzmann", richtig: false, erklaerung: "Der Watzmann liegt in den Berchtesgadener Alpen." }
+      - { text: "Großglockner", richtig: false, erklaerung: "Der Großglockner ist der höchste Berg Österreichs in den Alpen." }
+      - { text: "Zugspitze", richtig: false, erklaerung: "Die Zugspitze liegt in den Alpen." }
+      - { text: "Brocken", richtig: true, erklaerung: "Der Brocken liegt im Harz." }
+    quelle: "de.wikipedia: Brocken"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_038
+    liga: "de"
+    paket: "test-001"
+    nr: 38
+    katalog_code: ""
+    gruppe: "Essen & Trinken"
+    begriff_code: ""
+    begriff: "Kiwi"
+    typ: "nicht_dazu"
+    frage: "Welche dieser Früchte ist KEINE Zitrusfrucht?"
+    schwierigkeit: "leicht"
+    antworten:
+      - { text: "Grapefruit", richtig: false, erklaerung: "Die Grapefruit ist eine Zitrusfrucht." }
+      - { text: "Orange", richtig: false, erklaerung: "Die Orange ist eine Zitrusfrucht." }
+      - { text: "Zitrone", richtig: false, erklaerung: "Die Zitrone ist eine Zitrusfrucht." }
+      - { text: "Kiwi", richtig: true, erklaerung: "Die Kiwi gehört nicht zu den Zitruspflanzen." }
+    quelle: "de.wikipedia: Zitruspflanzen"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_039
+    liga: "de"
+    paket: "test-001"
+    nr: 39
+    katalog_code: ""
+    gruppe: "Verkehr, Bahn & Autobahn"
+    begriff_code: ""
+    begriff: "Oberleitungsbus"
+    typ: "nicht_dazu"
+    frage: "Welches dieser Fahrzeuge fährt NICHT auf Schienen?"
+    schwierigkeit: "mittel"
+    antworten:
+      - { text: "ICE", richtig: false, erklaerung: "Der ICE ist ein Zug und fährt auf Schienen." }
+      - { text: "Straßenbahn", richtig: false, erklaerung: "Die Straßenbahn fährt auf Schienen." }
+      - { text: "S-Bahn", richtig: false, erklaerung: "Die S-Bahn fährt auf Schienen." }
+      - { text: "Oberleitungsbus", richtig: true, erklaerung: "Der Oberleitungsbus fährt auf Gummireifen auf der Straße." }
+    quelle: "de.wikipedia: Oberleitungsbus"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_040
+    liga: "de"
+    paket: "test-001"
+    nr: 40
+    katalog_code: ""
+    gruppe: "Haushalt, Küche & Garten"
+    begriff_code: ""
+    begriff: "Bohrmaschine"
+    typ: "nicht_dazu"
+    frage: "Welches dieser Geräte ist KEIN Küchengerät?"
+    schwierigkeit: "leicht"
+    antworten:
+      - { text: "Wasserkocher", richtig: false, erklaerung: "Der Wasserkocher ist ein Küchengerät." }
+      - { text: "Mixer", richtig: false, erklaerung: "Der Mixer ist ein Küchengerät." }
+      - { text: "Bohrmaschine", richtig: true, erklaerung: "Die Bohrmaschine ist ein Elektrowerkzeug." }
+      - { text: "Toaster", richtig: false, erklaerung: "Der Toaster ist ein Küchengerät." }
+    quelle: "de.wikipedia: Küchengerät"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_041
+    liga: "de"
+    paket: "test-001"
+    nr: 41
+    katalog_code: ""
+    gruppe: "Natur, Berge & Gewässer"
+    begriff_code: ""
+    begriff: "Main"
+    typ: "nicht_dazu"
+    frage: "Welcher dieser Flüsse mündet NICHT in die Donau?"
+    schwierigkeit: "mittel"
+    antworten:
+      - { text: "Inn", richtig: false, erklaerung: "Der Inn mündet bei Passau in die Donau." }
+      - { text: "Lech", richtig: false, erklaerung: "Der Lech mündet bei Marxheim in die Donau." }
+      - { text: "Main", richtig: true, erklaerung: "Der Main mündet bei Mainz in den Rhein." }
+      - { text: "Isar", richtig: false, erklaerung: "Die Isar mündet bei Deggendorf in die Donau." }
+    quelle: "de.wikipedia: Donau"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_042
+    liga: "de"
+    paket: "test-001"
+    nr: 42
+    katalog_code: ""
+    gruppe: "Deutsche Städte & Regionen"
+    begriff_code: ""
+    begriff: "Bonn"
+    typ: "nicht_dazu"
+    frage: "Welche dieser Städte ist KEINE Landeshauptstadt?"
+    schwierigkeit: "leicht"
+    antworten:
+      - { text: "Mainz", richtig: false, erklaerung: "Mainz ist die Hauptstadt von Rheinland-Pfalz." }
+      - { text: "Bonn", richtig: true, erklaerung: "Bonn war Bundeshauptstadt, ist aber keine Landeshauptstadt." }
+      - { text: "Erfurt", richtig: false, erklaerung: "Erfurt ist die Hauptstadt von Thüringen." }
+      - { text: "Kiel", richtig: false, erklaerung: "Kiel ist die Hauptstadt von Schleswig-Holstein." }
+    quelle: "de.wikipedia: Landeshauptstadt"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_043
+    liga: "de"
+    paket: "test-001"
+    nr: 43
+    katalog_code: ""
+    gruppe: "Tiere"
+    begriff_code: ""
+    begriff: "Spinne"
+    typ: "nicht_dazu"
+    frage: "Welches dieser Tiere ist KEIN Insekt?"
+    schwierigkeit: "leicht"
+    antworten:
+      - { text: "Ameise", richtig: false, erklaerung: "Die Ameise ist ein Insekt." }
+      - { text: "Biene", richtig: false, erklaerung: "Die Biene ist ein Insekt." }
+      - { text: "Libelle", richtig: false, erklaerung: "Die Libelle ist ein Insekt." }
+      - { text: "Spinne", richtig: true, erklaerung: "Spinnen sind Spinnentiere mit acht Beinen." }
+    quelle: "de.wikipedia: Insekten"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_044
+    liga: "de"
+    paket: "test-001"
+    nr: 44
+    katalog_code: ""
+    gruppe: "DACH-Nachbarn & Europa"
+    begriff_code: ""
+    begriff: "Polen"
+    typ: "nicht_dazu"
+    frage: "Welches dieser Länder grenzt NICHT an Österreich?"
+    schwierigkeit: "mittel"
+    antworten:
+      - { text: "Ungarn", richtig: false, erklaerung: "Ungarn grenzt im Osten an Österreich." }
+      - { text: "Polen", richtig: true, erklaerung: "Polen hat keine Grenze zu Österreich." }
+      - { text: "Slowenien", richtig: false, erklaerung: "Slowenien grenzt im Süden an Österreich." }
+      - { text: "Liechtenstein", richtig: false, erklaerung: "Liechtenstein grenzt im Westen an Österreich." }
+    quelle: "de.wikipedia: Österreich"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_045
+    liga: "de"
+    paket: "test-001"
+    nr: 45
+    katalog_code: ""
+    gruppe: "Deutsche Städte & Regionen"
+    begriff_code: ""
+    begriff: "Weiß"
+    typ: "nicht_dazu"
+    frage: "Welche Farbe ist NICHT in der deutschen Flagge?"
+    schwierigkeit: "leicht"
+    antworten:
+      - { text: "Weiß", richtig: true, erklaerung: "Die deutsche Flagge ist Schwarz-Rot-Gold." }
+      - { text: "Schwarz", richtig: false, erklaerung: "Schwarz ist der obere Streifen der Flagge." }
+      - { text: "Gold", richtig: false, erklaerung: "Gold ist der untere Streifen der Flagge." }
+      - { text: "Rot", richtig: false, erklaerung: "Rot ist der mittlere Streifen der Flagge." }
+    quelle: "de.wikipedia: Flagge Deutschlands"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_046
+    liga: "de"
+    paket: "test-001"
+    nr: 46
+    katalog_code: ""
+    gruppe: "Sport"
+    begriff_code: ""
+    begriff: "Eishockey"
+    typ: "nicht_dazu"
+    frage: "Welche dieser Sportarten wird NICHT mit einem Ball gespielt?"
+    schwierigkeit: "leicht"
+    antworten:
+      - { text: "Eishockey", richtig: true, erklaerung: "Eishockey wird mit einem Puck gespielt." }
+      - { text: "Handball", richtig: false, erklaerung: "Handball wird mit einem Ball gespielt." }
+      - { text: "Tennis", richtig: false, erklaerung: "Tennis wird mit einem Ball gespielt." }
+      - { text: "Volleyball", richtig: false, erklaerung: "Volleyball wird mit einem Ball gespielt." }
+    quelle: "de.wikipedia: Eishockey"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_047
+    liga: "de"
+    paket: "test-001"
+    nr: 47
+    katalog_code: ""
+    gruppe: "Deutsche Städte & Regionen"
+    begriff_code: ""
+    begriff: "Hamburg"
+    typ: "nicht_dazu"
+    frage: "Welche dieser Städte liegt NICHT an der Ostsee?"
+    schwierigkeit: "leicht"
+    antworten:
+      - { text: "Rostock", richtig: false, erklaerung: "Rostock liegt mit Warnemünde an der Ostsee." }
+      - { text: "Hamburg", richtig: true, erklaerung: "Hamburg liegt an der Elbe, rund 100 km von der Nordsee entfernt." }
+      - { text: "Kiel", richtig: false, erklaerung: "Kiel liegt an der Kieler Förde der Ostsee." }
+      - { text: "Stralsund", richtig: false, erklaerung: "Stralsund liegt am Strelasund der Ostsee." }
+    quelle: "de.wikipedia: Ostsee"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_048
+    liga: "de-regio-bayern"
+    paket: "test-001"
+    nr: 48
+    katalog_code: ""
+    gruppe: "Regional"
+    begriff_code: ""
+    begriff: "Ulm"
+    typ: "nicht_dazu"
+    frage: "Welche dieser Städte liegt NICHT in Bayern?"
+    schwierigkeit: "mittel"
+    antworten:
+      - { text: "Würzburg", richtig: false, erklaerung: "Würzburg liegt in Bayern." }
+      - { text: "Regensburg", richtig: false, erklaerung: "Regensburg liegt in Bayern." }
+      - { text: "Ulm", richtig: true, erklaerung: "Ulm liegt in Baden-Württemberg – Neu-Ulm gegenüber in Bayern." }
+      - { text: "Augsburg", richtig: false, erklaerung: "Augsburg liegt in Bayern." }
+    quelle: "de.wikipedia: Ulm"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_049
+    liga: "de"
+    paket: "test-001"
+    nr: 49
+    katalog_code: ""
+    gruppe: "Wissen & Natur"
+    begriff_code: ""
+    begriff: "Schwefel"
+    typ: "nicht_dazu"
+    frage: "Welches dieser Elemente ist KEIN Metall?"
+    schwierigkeit: "leicht"
+    antworten:
+      - { text: "Natrium", richtig: false, erklaerung: "Natrium ist ein Alkalimetall." }
+      - { text: "Aluminium", richtig: false, erklaerung: "Aluminium ist ein Leichtmetall." }
+      - { text: "Schwefel", richtig: true, erklaerung: "Schwefel ist ein Nichtmetall." }
+      - { text: "Zink", richtig: false, erklaerung: "Zink ist ein Metall." }
+    quelle: "de.wikipedia: Schwefel"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_050
+    liga: "de"
+    paket: "test-001"
+    nr: 50
+    katalog_code: ""
+    gruppe: "Wissen & Natur"
+    begriff_code: ""
+    begriff: "April"
+    typ: "nicht_dazu"
+    frage: "Welcher dieser Monate hat NICHT 31 Tage?"
+    schwierigkeit: "leicht"
+    antworten:
+      - { text: "April", richtig: true, erklaerung: "Der April hat 30 Tage." }
+      - { text: "Januar", richtig: false, erklaerung: "Der Januar hat 31 Tage." }
+      - { text: "August", richtig: false, erklaerung: "Der August hat 31 Tage." }
+      - { text: "Juli", richtig: false, erklaerung: "Der Juli hat 31 Tage." }
+    quelle: "de.wikipedia: Monat"
+    status: "ok"
+    hinweis: "Testfrage (Claude)"
+    freigabe: true

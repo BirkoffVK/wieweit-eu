@@ -5,15 +5,22 @@
 // „fahrgast“ otvara ikona 👤, „regeln“ ikona ❓ u zaglavlju; Stammtisch i Statistik su izašli (statistika je na Fahrgast).
 // Sprint 15 (odluka Kresimira 20. 11. 2026): privatne lige = „Freundesligen“; u navigaciji kratko „Freunde“ (prijedlog Claude,
 // potvrdio Kresimir – „Freundesligen“ je predugo za 5 stavki na 360 px); prikaz se i dalje zove „ligen“.
+import { SPIEL_ID } from "@/lib/liga";
+
 export type Ansicht = "heute" | "ligen" | "karte" | "mehr" | "fahrgast" | "regeln";
 
 // lokalno (npm run mobil) nema Workera: NEXT_PUBLIC_WIEWEIT_REISEN_URL može pokazati npr. na `npx wrangler dev`
 export const REISEN_URL = process.env.NEXT_PUBLIC_WIEWEIT_REISEN_URL || "/de/reisen/";
+// Sprint 17 (R1): Reisen aktivne lige – Bundesliga /de/reisen/, Regio /de/regio/<ime>/reisen/ (isti oblik kao Worker)
+export function reisenUrl(spielId: string = SPIEL_ID): string {
+  if (!spielId.startsWith("de-regio-")) return REISEN_URL;
+  return `${REISEN_URL.replace(/\/de\/reisen\/$/, "")}/de/regio/${spielId.slice("de-regio-".length)}/reisen/`;
+}
 
-const PUNKTE: ({ id: Ansicht; href?: undefined } | { id: "reisen"; href: string })[] = [
+const PUNKTE: ({ id: Ansicht; reisen?: undefined } | { id: "reisen"; reisen: true })[] = [
   { id: "heute" },
   { id: "ligen" },
-  { id: "reisen", href: REISEN_URL },
+  { id: "reisen", reisen: true },
   { id: "karte" },
   { id: "mehr" },
 ];
@@ -38,9 +45,9 @@ export default function Navi({ aktiv, setAktiv, versteckt }: { aktiv: Ansicht; s
             <span className="navi-name">{a.name}</span>
           </>
         );
-        if (p.href)
+        if (p.reisen)
           return (
-            <a key={p.id} href={p.href}>
+            <a key={p.id} href={reisenUrl()}>
               {inhalt}
             </a>
           );

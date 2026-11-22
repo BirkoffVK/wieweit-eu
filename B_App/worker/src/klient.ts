@@ -17,6 +17,8 @@ export const KLIENT_JS = `(function () {
   var datum = el.getAttribute("data-datum");
   var kompakt = el.hasAttribute("data-kompakt");
   var link = el.getAttribute("data-link") || "";
+  // Sprint 17: liga dana (Regio dnevne stranice) – fahrt vraća vožnju te lige
+  var spiel = el.getAttribute("data-spiel") || "de";
 
   function esc(t) {
     return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) {
@@ -48,7 +50,7 @@ export const KLIENT_JS = `(function () {
   fetch(cfg.url + "/functions/v1/fahrt", {
     method: "POST",
     headers: { "Content-Type": "application/json", apikey: cfg.key, Authorization: "Bearer " + s.access_token },
-    body: JSON.stringify({ aktion: "fahrt", datum: datum })
+    body: JSON.stringify({ aktion: "fahrt", datum: datum, spiel: spiel })
   })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (j) {

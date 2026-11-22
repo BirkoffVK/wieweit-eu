@@ -6,7 +6,7 @@ import type { FelderZustand, Kamera, Strecke } from "../Karte";
 import Vergleich from "../Vergleich";
 import { KontoBox } from "../Konto";
 import { Fuss, TestTag } from "../Teile";
-import { REISEN_URL } from "../Navi";
+import { reisenUrl } from "../Navi";
 import type { Ergebnis, Frage, Modus, PfadPunkt, Tag } from "@/lib/typen";
 import { anteilDeutschland, flaeche, wertung, type Eintritt } from "@/lib/felder";
 import { fahrzeugById, kleinAufPfad, ortBei } from "@/lib/netz";
@@ -18,6 +18,7 @@ import { ligaName, L } from "@/lib/liga";
 import { LEER, REPLAY_SCHRITT_MS, TESTMODUS, hinFragen, neueFelder, segmenteAus } from "./allgemein";
 import { Countdown, KartenRahmen, SpielKopf } from "./Teile";
 import { AntwortListe } from "./Antworten";
+import { BahnhofLink, BahnhofListe } from "../BahnhofLink";
 
 export default function Tagesbilanz(props: {
   tagNr: number;
@@ -204,7 +205,7 @@ export default function Tagesbilanz(props: {
         </div>
         <div className="ergebnis-schild">
           <span className="leise">
-            {ST[von].name} → {ST[nach].name}
+            <BahnhofLink id={von} name={ST[von].name} /> → <BahnhofLink id={nach} name={ST[nach].name} />
           </span>
           <strong>{prozText(tagProz)}</strong>
           <span>
@@ -214,7 +215,7 @@ export default function Tagesbilanz(props: {
             <span>📸 Geblitzt – mehr als {kmText(R.radar_ab_km * faktor)} geht ehrlich kaum.</span>
           ) : (
             <span>
-              {kmText(hinEnde?.km ?? 0)} bis {ST[hinEnde?.station ?? von].name}
+              {kmText(hinEnde?.km ?? 0)} bis <BahnhofLink id={hinEnde?.station ?? von} name={ST[hinEnde?.station ?? von].name} />
               {hinEnde?.station === nach ? " – Ziel erreicht!" : ""}
             </span>
           )}
@@ -230,7 +231,10 @@ export default function Tagesbilanz(props: {
         <details className="strecke-heute">
           <summary>Entdecke deine heutige Strecke</summary>
           <p>
-            Tagesdreieck: <b>{tag.stationen.map((x) => ST[x].name).join(" · ")}</b>
+            Tagesdreieck:{" "}
+            <b>
+              <BahnhofListe ids={tag.stationen} name={(x) => ST[x].name} trenner=" · " />
+            </b>
           </p>
           <ul>
             {[0, 1, 2].flatMap((x) =>
@@ -243,7 +247,12 @@ export default function Tagesbilanz(props: {
                   return (
                     <li key={a + b}>
                       {ST[a].name} – {ST[b].name}: {kmText(t?.km ?? 0)}
-                      {t?.ueber.length ? ` über ${t.ueber.map((u) => ST[u].name).join(", ")}` : ""}
+                      {t?.ueber.length ? (
+                        <>
+                          {" über "}
+                          <BahnhofListe ids={t.ueber} name={(u) => ST[u].name} trenner=", " />
+                        </>
+                      ) : null}
                       {deine ? " · deine Strecke" : ""}
                     </li>
                   );
@@ -252,13 +261,14 @@ export default function Tagesbilanz(props: {
           </ul>
           <p>
             Durchfahren:{" "}
-            {pfad
-              .filter((p) => p.km <= (hinEnde?.radar ? 0 : hinEnde?.km ?? 0) + 0.01)
-              .map((p) => p.name)
-              .join(" → ")}
+            <BahnhofListe
+              ids={pfad.filter((p) => p.km <= (hinEnde?.radar ? 0 : hinEnde?.km ?? 0) + 0.01).map((p) => p.id)}
+              name={(id) => ST[id]?.name ?? id}
+              trenner=" → "
+            />
           </p>
           <p className="leise klein">
-            Alle Fahrten des Tages gibt es nach Mitternacht unter <a href={REISEN_URL}>Reisen</a>.
+            Alle Fahrten des Tages gibt es nach Mitternacht unter <a href={reisenUrl()}>Reisen</a>.
           </p>
         </details>
 
@@ -271,7 +281,9 @@ export default function Tagesbilanz(props: {
         <ol className="fahrtenbuch">
           <li className="fb-start">
             <span className="fb-emoji">🚉</span>
-            <span className="fb-ort">{ST[von].name}</span>
+            <span className="fb-ort">
+              <BahnhofLink id={von} name={ST[von].name} />
+            </span>
             <span className="fb-km">{!hinEnde?.radar && startKm2 ? <small>+{km2Text(startKm2)}</small> : null}</span>
             <span className="fb-info">Abfahrt · Startfeld zählt</span>
           </li>

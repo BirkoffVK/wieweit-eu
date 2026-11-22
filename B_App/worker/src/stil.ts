@@ -89,7 +89,9 @@ p { margin: 0 0 8px; }
 .tage a:hover { border-color: var(--teal-hell); }
 .blaettern { display: flex; justify-content: space-between; gap: 8px; margin: 18px 0; flex-wrap: wrap; }
 .hinweis { border-left: 4px solid var(--gelb); padding: 6px 12px; background: var(--flaeche); border-radius: 0 10px 10px 0; }
-.fuss { max-width: 980px; margin: 0 auto; padding: 18px 16px 28px; color: var(--leise); font-size: 0.82rem; }
+.fuss { max-width: 980px; margin: 0 auto; padding: 24px 16px 28px; color: var(--leise); font-size: 0.8rem; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; text-align: center; }
+.fuss a { color: inherit; }
+.quellen { width: 100%; font-size: 0.7rem; opacity: 0.7; }
 
 /* Deine Fahrt (učitava preglednik, fahrt.js) */
 section#deine-fahrt { border: 2px solid var(--gelb); }
@@ -105,5 +107,44 @@ section#deine-fahrt h2 { margin: 0 0 6px; }
 .df-status.offen { color: #8a6d00; }
 .df-status.anerkannt { color: #2e8b57; }
 .df-status.abgelehnt { color: #9a3b3b; }
+
+/* Sprint 16 (O1: kao igra) – zaglavlje, tema, stranice kolodvora */
+.marke-logo { height: 1.2em; width: auto; flex: none; }
+.marke { font-size: clamp(1.05rem, 5vw, 1.35rem); }
+.thema-knopf { font: inherit; padding: 0; }
+@media (max-width: 480px) { .thema-knopf { display: none; } .kopf-rechts { gap: 6px; } }
+@media (pointer: coarse) { .rund { position: relative; } .rund::after { content: ""; position: absolute; inset: -5px; } }
+.bild { margin: 0 0 12px; }
+.bild img { display: block; width: 100%; max-width: 640px; height: auto; border-radius: 14px; border: 1px solid var(--linie); background: var(--flaeche-2); }
+.bild figcaption { margin-top: 4px; }
+.pillen { display: flex; gap: 6px; overflow-x: auto; white-space: nowrap; padding: 2px 0 8px; scrollbar-width: none; }
+.pillen::-webkit-scrollbar { display: none; }
+.pillen a { flex: none; border: 1px solid var(--linie); background: var(--flaeche); color: var(--tinte); border-radius: 999px; padding: 6px 12px; font-size: 0.85rem; font-weight: 600; text-decoration: none; }
+.pillen a.an { background: var(--gelb); border-color: var(--gelb); color: #111; }
+.pillen a.an .leise { color: #111; opacity: 0.7; }
+@media (pointer: coarse) { .pillen a { min-height: 44px; display: inline-flex; align-items: center; gap: 4px; } }
+.liga-abz { display: inline-flex; gap: 2px; vertical-align: 1px; }
+.liga-abz i { font-style: normal; font-weight: 700; font-size: 0.62rem; line-height: 1; padding: 2px 3px; border-radius: 3px; background: var(--flaeche-2); color: var(--leise); }
+.az { margin: 6px 0 4px; }
+.az summary { cursor: pointer; color: var(--leise); font-weight: 600; }
+.az .bahnhof-liste { margin-top: 8px; }
+.tag-ohne { display: flex; justify-content: space-between; gap: 10px; background: var(--flaeche); border: 1px solid var(--linie); border-radius: 12px; padding: 10px 14px; }
+.raster > div > .kachel + .kachel { margin-top: 0; }
+
+/* Sprint 17 – Reisen za sve lige: kartice kolodvora (R5), „Regio heute“ (R4), „Am selben Tag“ (R6) */
+.ort-karten { display: grid; gap: 10px; margin: 4px 0 14px; }
+@media (min-width: 640px) { .ort-karten { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.ort-karte { display: flex; flex-direction: column; background: var(--flaeche); border: 1px solid var(--linie); border-radius: 14px; overflow: hidden; color: var(--tinte); text-decoration: none; box-shadow: var(--schatten); min-height: 44px; }
+.ort-karte:hover { border-color: var(--teal-hell); }
+.ort-karte img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: var(--flaeche-2); }
+.ort-text { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px 12px; }
+.ort-text b { font-size: 1.05rem; }
+.ort-mehr { margin-top: 4px; color: var(--teal-hell); font-weight: 600; }
+.liga-karten { display: grid; gap: 10px; margin-bottom: 12px; }
+@media (min-width: 640px) { .liga-karten { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 980px) { .liga-karten { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.liga-karten .kachel { margin: 0; }
+.liga-links { display: flex; gap: 8px; flex-wrap: wrap; margin: 0; }
+.am-selben { margin-top: 16px; }
 `;
 }

@@ -1,0 +1,214 @@
+"use client";
+// Igra – ljuska (Sprint 12, odluke Kresimira 20. 11. 2026): jedna aplikacija za sve lige.
+//   Spiel        – učitava aktivnu ligu (Bundesliga ugrađena, Regio iz public/daten/) i na promjenu lige iznova složi igru
+//   SpielAnsicht – prikazi (Heute · Karte · Mehr · Fahrgast · Regeln), dan igre, Regio zaključavanje
+//   igra dana    – components/spiel/ (Partie, Tagesbilanz, Antworten, Teile, allgemein)
+// Adresa: / = Bundesliga, /de/regio/<ime>/ = Regio liga (statične ulazne stranice, app/de/regio/[regio]); promjena lige
+// u igri mijenja adresu bez ponovnog učitavanja. Kasnije: /liga/<kod> (privatna liga), /duell/<kod> (dvoboj).
+// Rückfahrt je izbačen (odluka 20. 11. 2026); stari kod: B_App/web/_tmp/Spiel-vor-refaktoringa-2026-11-20.tsx.txt.
+import { useCallback, useEffect, useState } from "react";
+import { SERVER_AKTIV, meinStatus, zusammenfuehren, type AboStatus } from "@/lib/server";
+import { D, REGIO, SPIEL_ID } from "@/lib/spieldaten";
+import { LIGA_EVENT, ligaAusUrl, ligaLaden, ligaSetzen, type Liga } from "@/lib/liga";
+import { ABO_EVENT } from "@/lib/abo";
+import { tagFehler } from "@/lib/dreieck";
+import { RegioSperre } from "./Abo";
+import Navi, { type Ansicht } from "./Navi";
+import { FahrgastAnsicht } from "./Fahrgast";
+import { Fuss, Kopf, Marke, TestTag } from "./Teile";
+import { KarteAnsicht, MehrAnsicht, RegelnAnsicht } from "./Ansichten";
+import { LigenAnsicht } from "./Ligen";
+import { ANSICHT_EVENT, KontoHinweis, anmeldeHinweis, bereichZeigen, hinweisMerken } from "./Konto";
+import Partie from "./spiel/Partie";
+import { TESTMODUS, heutigerTag } from "./spiel/allgemein";
+
+const text = (e: unknown) => (e instanceof Error ? e.message : String(e));
+
+function adresseSetzen(l: Liga) {
+  const pfad = l.info.art === "regio" ? l.info.pfad : "/";
+  if (window.location.pathname !== pfad || window.location.search) window.history.pushState(null, "", pfad);
+}
+
+export default function Spiel({ startLiga }: { startLiga?: string }) {
+  const [liga, setLiga] = useState<string | null>(null);
+  const [fehler, setFehler] = useState<string | null>(null);
+
+  const wechseln = useCallback(async (id: string, adresse: boolean) => {
+    try {
+      const l = await ligaLaden(id);
+      ligaSetzen(l);
+      setFehler(null);
+      setLiga(l.id);
+      if (adresse) adresseSetzen(l);
+      window.scrollTo(0, 0);
+    } catch (e) {
+      setFehler(text(e));
+    }
+  }, []);
+
+  useEffect(() => {
+    wechseln(startLiga ?? ligaAusUrl(window.location.pathname, window.location.search), false);
+    // prekinuto spajanje računa (prijava na postojeći račun): ponoviti, pa učitati vožnje računa
+    if (SERVER_AKTIV)
+      zusammenfuehren()
+        .then((r) => {
+          if (!r) return;
+          hinweisMerken(anmeldeHinweis(r));
+          window.location.reload();
+        })
+        .catch(() => {});
+    const f = (e: Event) => wechseln((e as CustomEvent<string>).detail, true);
+    // natrag/naprijed u pregledniku: liga iz adrese
+    const zurueck = () => wechseln(ligaAusUrl(window.location.pathname, window.location.search), false);
+    window.addEventListener(LIGA_EVENT, f);
+    window.addEventListener("popstate", zurueck);
+    return () => {
+      window.removeEventListener(LIGA_EVENT, f);
+      window.removeEventListener("popstate", zurueck);
+    };
+  }, [wechseln, startLiga]);
+
+  if (fehler)
+    return (
+      <main className="seite ohne-karte">
+        <header className="kopf">
+          <Marke />
+        </header>
+        <section className="karte-text">
+          <p className="meldung">{fehler}</p>
+          <button className="knopf" onClick={() => wechseln("de", true)}>
+            Zur Bundesliga
+          </button>
+        </section>
+      </main>
+    );
+  if (!liga)
+    return (
+      <main className="seite">
+        <p className="leise">Lädt …</p>
+      </main>
+    );
+  // nova liga = nova igra (sve stanje dana, prikaz, spremljeni ključevi su po ligi)
+  return <SpielAnsicht key={liga} />;
+}
+
+function SpielAnsicht() {
+  const [tagNr, setTagNr] = useState<number | null>(null);
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search).get("tag");
+    const n = p ? parseInt(p, 10) : NaN;
+    setTagNr(n >= 1 ? n : heutigerTag());
+  }, []);
+  const [ansicht, setAnsicht] = useState<Ansicht>("heute");
+  // Sprint 13: pozivnica u ligu (…/?einladung=KOD) otvara prikaz Ligen s karticom pozivnice
+  const [einladung, setEinladung] = useState<string | null>(null);
+  // 04e: stranice Workera (Reisen) vode natrag u igru s ?ansicht=karte|mehr|fahrgast|regeln|ligen
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const a = q.get("ansicht");
+    if (a === "karte" || a === "mehr" || a === "fahrgast" || a === "regeln" || a === "ligen") setAnsicht(a);
+    // Sprint 15 (A2): ?ansicht=fahrgast&bereich=abo skoči na odjeljak (npr. poveznica iz e-pošte o kraju probe)
+    const b = q.get("bereich");
+    if (a === "fahrgast" && b) bereichZeigen(b);
+    const e = q.get("einladung")?.toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (e && e.length === 6) {
+      setEinladung(e);
+      setAnsicht("ligen");
+    }
+  }, []);
+  const einladungFertig = () => {
+    setEinladung(null);
+    const q = new URLSearchParams(window.location.search);
+    q.delete("einladung");
+    window.history.replaceState(null, "", `${window.location.pathname}${q.toString() ? `?${q}` : ""}`);
+  };
+  const [fokus, setFokus] = useState(false); // dok je pitanje otvoreno, navigacija se skriva
+  // ikona računa u zaglavlju traži prikaz (npr. „mehr“)
+  useEffect(() => {
+    const f = (e: Event) => {
+      setAnsicht((e as CustomEvent<Ansicht>).detail);
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener(ANSICHT_EVENT, f);
+    return () => window.removeEventListener(ANSICHT_EVENT, f);
+  }, []);
+  // 06b (odluke Kresimira 20. 11. 2026): Regio samo s Aboom ili probom za ovu ligu – ovdje prikaz, server odbija vožnju (403)
+  const [regio, setRegio] = useState<{ ok: boolean; st: AboStatus | null } | null>(REGIO && SERVER_AKTIV ? null : { ok: true, st: null });
+  useEffect(() => {
+    if (!REGIO || !SERVER_AKTIV) return;
+    const pruefen = () =>
+      meinStatus()
+        .then((st) => setRegio({ ok: !st || st.spiele.includes(SPIEL_ID), st })) // bez migracije 06b: ne blokirati
+        .catch(() => setRegio({ ok: true, st: null }));
+    pruefen();
+    window.addEventListener(ABO_EVENT, pruefen);
+    return () => window.removeEventListener(ABO_EVENT, pruefen);
+  }, []);
+  if (tagNr == null)
+    return (
+      <main className="seite">
+        <p className="leise">Lädt …</p>
+      </main>
+    );
+  const wechsleTag = (n: number) => {
+    window.history.replaceState(null, "", `?tag=${n}`);
+    setTagNr(n);
+    setAnsicht("heute");
+  };
+  const nav = (
+    <Navi
+      aktiv={ansicht}
+      setAktiv={(a) => {
+        setAnsicht(a);
+        window.scrollTo(0, 0);
+      }}
+      versteckt={fokus && ansicht === "heute"}
+    />
+  );
+  // za ovaj dan još nema plana ili plan nije valjan Tagesdreieck
+  const planFehler = tagFehler(D.tage[tagNr - 1]);
+  if (planFehler && ansicht === "heute")
+    return (
+      <main className="seite ohne-karte">
+        <Kopf nav={nav} />
+        <section className="karte-text">
+          <h2 className="ansicht-titel">Tag {tagNr}</h2>
+          <p>
+            {D.tage[tagNr - 1] ? `Der Fahrplan für diesen Tag ist nicht gültig (${planFehler}).` : "Für diesen Tag gibt es noch keinen Fahrplan."}{" "}
+            {D.tage.length ? `Vorbereitet sind die Tage 1–${D.tage.length}.` : ""}
+          </p>
+          {TESTMODUS && D.tage.length > 0 && <TestTag tagNr={Math.min(Math.max(tagNr, 1), D.tage.length)} wechsleTag={wechsleTag} />}
+        </section>
+        <Fuss />
+      </main>
+    );
+  // igra dana ostaje montirana (skrivena) dok su otvoreni drugi prikazi, da se stanje ne izgubi
+  return (
+    <>
+      <KontoHinweis />
+      <div hidden={ansicht !== "heute"}>
+        {planFehler ? null : !regio ? (
+          <main className="seite">
+            <p className="leise">Lädt …</p>
+          </main>
+        ) : !regio.ok ? (
+          <RegioSperre status={regio.st} nav={nav} />
+        ) : (
+          <Partie
+            key={tagNr}
+            tagNr={tagNr}
+            wechsleTag={wechsleTag}
+            nav={nav}
+            aktiv={ansicht === "heute"}
+            meldePhase={(p) => setFokus(p === "lesen" || p === "frage")}
+          />
+        )}
+      </div>
+      {ansicht === "ligen" && <LigenAnsicht nav={nav} einladung={einladung} einladungFertig={einladungFertig} />}
+      {ansicht === "karte" && <KarteAnsicht nav={nav} />}
+      {ansicht === "regeln" && <RegelnAnsicht nav={nav} />}
+      {ansicht === "mehr" && <MehrAnsicht nav={nav} tagNr={tagNr} wechsleTag={wechsleTag} />}
+      {ansicht === "fahrgast" && <FahrgastAnsicht nav={nav} />}
+    </>
+  );
+}

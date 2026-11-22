@@ -238,6 +238,7 @@ export type Profil = {
   heimat_station: string | null;
   heimat_ort: string | null;
   heimat_region: string | null; // „DE|BW“
+  online_zeigen?: boolean; // Sprint 18 (L4): oznaka „online“ za Mitspieler, zadano isključeno
 };
 export const anzeigeName = (p: Pick<Profil, "fahrgast_nr" | "spitzname">) => p.spitzname || `Fahrgast-${p.fahrgast_nr}`;
 
@@ -248,10 +249,11 @@ export async function profilLaden(): Promise<Profil | null> {
   if (!uid) return null;
   const { data, error } = await sb()
     .from("profiles")
-    .select("fahrgast_nr, spitzname, heimat_station, heimat_ort, heimat_region")
+    .select("fahrgast_nr, spitzname, heimat_station, heimat_ort, heimat_region, online_zeigen")
     .eq("id", uid)
     .maybeSingle();
   if (error) throw new ServerFehler(error.message, 0);
+  if (data) onlineMerken(!!(data as Profil).online_zeigen);
   return (data as Profil | null) ?? null;
 }
 
@@ -360,7 +362,7 @@ export async function datenExport(): Promise<Record<string, unknown>> {
   ]);
   const fehler = profil.error ?? fahrten.error ?? ex.error;
   if (fehler) throw new ServerFehler(fehler.message, 0);
-  const x = (ex.data ?? {}) as { antworten?: unknown[]; ereignisse?: unknown[]; rechte?: unknown[] };
+  const x = (ex.data ?? {}) as { antworten?: unknown[]; ereignisse?: unknown[]; rechte?: unknown[]; freundesligen?: unknown[]; blockiert?: unknown[] };
   const antworten = { data: x.antworten ?? [] };
   const ereignisse = { data: x.ereignisse ?? [] };
   return {
@@ -372,6 +374,8 @@ export async function datenExport(): Promise<Record<string, unknown>> {
     antworten: antworten.data,
     ereignisse: ereignisse.data,
     rechte: x.rechte ?? [],
+    freundesligen: x.freundesligen ?? [], // Sprint 18
+    blockiert: x.blockiert ?? [],
   };
 }
 
@@ -429,6 +433,42 @@ export const ligaVerlassen = (liga: string) => rpc<null>("liga_verlassen", { p_l
 export const ligaVerwalten = (liga: string, aktion: "umbenennen" | "link_neu" | "entfernen", wert?: string) =>
   rpc<{ name?: string; code?: string }>("liga_verwalten", { p_liga: liga, p_aktion: aktion, p_wert: wert ?? null });
 export const ligaTabelle = (liga: string, datum?: string) => rpc<LigaTabelle>("liga_tabelle", { p_liga: liga, p_datum: datum ?? null });
+// ---------- Sprint 18: Freundesligen – Mitspieler, blokiranje, online (odluke Kresimira 22. 11. 2026, L2–L5) ----------
+export type Mitspieler = {
+  user: string;
+  name: string;
+  gast: boolean;
+  heimat_station: string | null;
+  heimat_ort: string | null;
+  ligen: { id: string; name: string }[]; // zajedničke lige (prazno: blokiran, više nije u mojim ligama)
+  blockiert: boolean;
+  online: boolean; // samo ako je igrač to uključio i bio aktivan zadnjih 5 minuta
+};
+export type MeineMitspieler = { online_zeigen: boolean | null; mitspieler: Mitspieler[] };
+export const meineMitspieler = () => rpc<MeineMitspieler>("meine_mitspieler");
+export const spielerBlockieren = (user: string) => rpc<null>("spieler_blockieren", { p_user: user });
+export const spielerEntblocken = (user: string) => rpc<null>("spieler_entblocken", { p_user: user });
+// online: igra javlja „tu sam“ samo ako je igrač oznaku uključio (oznaka zapamćena na uređaju – bez nepotrebnih poziva)
+const ONLINE_KEY = "wieweit:online";
+function onlineMerken(an: boolean) {
+  try {
+    localStorage.setItem(ONLINE_KEY, an ? "1" : "0");
+  } catch {}
+}
+export async function onlineEinstellen(an: boolean): Promise<boolean> {
+  const r = await rpc<boolean | null>("online_einstellen", { p_an: an });
+  onlineMerken(!!r);
+  return !!r;
+}
+export function onlineMelden(): void {
+  try {
+    if (localStorage.getItem(ONLINE_KEY) !== "1") return;
+  } catch {
+    return;
+  }
+  rpc<null>("online_melden").catch(() => {});
+}
+
 // poveznica pozivnice (radi lokalno, u kućnoj mreži i online; kasnije ljepše /liga/<kod> preko Workera)
 export const einladungsLink = (code: string) => `${window.location.origin}/?einladung=${code}`;
 

@@ -1,0 +1,100 @@
+# Wie weit? – duel-pitanja, paket de-001 (Sprint 19). Izvor: duell_de-001.xlsx (ChatGPT, prompt A_Doku/AC_Sprint/19a_…).
+# Točan odgovor = pojam. pruefung = pogreške (F) i upozorenja (W) iz uvoza. U igru samo status ok, bez F, freigabe: true.
+# Uređuje se ovdje; ponovni uvoz piše <paket>.neu.yaml.
+paket: de-001
+liga: de
+quelle_datei: duell_de-001.xlsx
+importiert: 2026-11-22
+fragen:
+  - id: duell_de-001_001
+    liga: de
+    paket: de-001
+    nr: 1
+    katalog_code: 01.01.01
+    gruppe: Deutsche Städte & Regionen
+    begriff_code: 01.01.01_001
+    begriff: Köln
+    typ: dazu
+    frage: Welche dieser Städte am Rhein hat einen gotischen Dom, der UNESCO-Welterbe ist?
+    schwierigkeit: leicht
+    antworten:
+      - text: Düsseldorf
+        richtig: false
+        erklaerung: Düsseldorf hat keinen Dom.
+      - text: Köln
+        richtig: true
+        erklaerung: Der Kölner Dom ist seit 1996 Welterbe.
+      - text: Bonn
+        richtig: false
+        erklaerung: Das Bonner Münster ist romanisch.
+      - text: Duisburg
+        richtig: false
+        erklaerung: Duisburg hat keinen Dom.
+    quelle: "de.wikipedia: Kölner Dom"
+    status: ok
+    hinweis: ""
+    freigabe: false
+  - id: duell_de-001_002
+    liga: de
+    paket: de-001
+    nr: 2
+    katalog_code: 01.01.01
+    gruppe: Deutsche Städte & Regionen
+    begriff_code: 01.01.01_002
+    begriff: Düsseldorf
+    typ: nicht_dazu
+    frage: Welche dieser Städte ist eine Landeshauptstadt?
+    schwierigkeit: leicht
+    antworten:
+      - text: Düsseldorf
+        richtig: true
+        erklaerung: x
+      - text: Köln
+        richtig: true
+        erklaerung: y
+      - text: Bonn
+        richtig: false
+        erklaerung: z
+      - text: Bonn
+        richtig: false
+        erklaerung: ""
+    quelle: ""
+    status: ok
+    hinweis: ""
+    freigabe: false
+    pruefung:
+      - "F: odgovori se ponavljaju"
+      - "F: točnih odgovora: 2 (mora biti 1)"
+      - "F: odgovor 4: nema objašnjenja"
+      - "W: nicht_dazu bez „nicht/kein“ u pitanju"
+      - "W: nema izvora"
+  - id: duell_de-001_003
+    liga: de
+    paket: de-001
+    nr: 3
+    katalog_code: 01.01.01
+    gruppe: Deutsche Städte & Regionen
+    begriff_code: 01.01.01_006
+    begriff: Mannheim
+    typ: dazu
+    frage: ""
+    schwierigkeit: ""
+    antworten:
+      - text: ""
+        richtig: false
+        erklaerung: ""
+      - text: ""
+        richtig: false
+        erklaerung: ""
+      - text: ""
+        richtig: false
+        erklaerung: ""
+      - text: ""
+        richtig: false
+        erklaerung: ""
+    quelle: ""
+    status: uebersprungen
+    hinweis: ""
+    freigabe: false
+    pruefung:
+      - "W: preskočeno bez razloga (hinweis)"

@@ -6,7 +6,7 @@
 // Prava provjerava baza (funkcije liga_*, einladung_*); ovdje je samo prikaz.
 // Sprint 15 (odluka Kresimira 20. 11. 2026): igrač ih vidi kao „Freundesliga“ / „Freundesligen“ (Bundesliga = glavna igra,
 // Regio-Liga = regionalna igra); u kodu, bazi i URL-u imena ostaju (ligen, liga_*, ?ansicht=ligen, ?einladung=).
-import { useCallback, useEffect, useState } from "react";
+import { Fragment, useCallback, useEffect, useState } from "react";
 import { Fuss, Kopf } from "./Teile";
 import { fahrgastOeffnen } from "./Konto";
 import { HAUPT } from "@/lib/liga";
@@ -21,12 +21,17 @@ import {
   ligaVerlassen,
   ligaVerwalten,
   meineLigen,
+  meineMitspieler,
   profilLaden,
+  spielerBlockieren,
+  spielerEntblocken,
   profilSpeichern,
   type EinladungInfo,
   type LigaTabelle,
   type MeineLiga,
   type MeineLigen,
+  type MeineMitspieler,
+  type Mitspieler,
 } from "@/lib/server";
 
 const text = (e: unknown) => (e instanceof Error ? e.message : String(e));
@@ -81,7 +86,10 @@ export function LigenAnsicht({ nav, einladung, einladungFertig }: { nav: React.R
       {daten && liga ? (
         <LigaDetail liga={liga} angemeldet={daten.angemeldet} zurueck={() => setOffen(null)} geaendert={laden} />
       ) : daten ? (
-        <LigenListe daten={daten} oeffnen={setOffen} geaendert={laden} />
+        <>
+          <LigenListe daten={daten} oeffnen={setOffen} geaendert={laden} />
+          <MitspielerTeil daten={daten} oeffnen={setOffen} />
+        </>
       ) : null}
     </Rahmen>
   );
@@ -285,6 +293,130 @@ function LigenListe({ daten, oeffnen, geaendert }: { daten: MeineLigen; oeffnen:
         Du bist in {daten.ligen.length} von {g.mitglied} möglichen Freundesligen{!g.premium ? " – mit dem Abo mehr" : ""}.
       </p>
       {meldung && <p className="meldung">{meldung}</p>}
+    </>
+  );
+}
+
+// ---------- Sprint 18 (L2–L5, odluke Kresimira 22. 11. 2026): „Deine Mitspieler“ ----------
+// svi iz mojih Freundesliga bez duplikata (prijatelji = privatne lige); kartica: ime, Heimat, zajedničke lige,
+// blokiranje (L3: blokirani ostaje vidljiv u tablici zajedničke lige; duel – Sprint 19); 🟢 samo uz dozvolu (L4); nikad e-pošta
+const heimatText = (m: Mitspieler) => m.heimat_ort || (m.heimat_station ? station(m.heimat_station) : "");
+
+function MitspielerTeil({ daten, oeffnen }: { daten: MeineLigen; oeffnen: (id: string) => void }) {
+  const [d, setD] = useState<MeineMitspieler | null>(null);
+  const [fehler, setFehler] = useState<string | null>(null);
+  const [offen, setOffen] = useState<string | null>(null);
+  const [frage, setFrage] = useState<string | null>(null);
+  const laden = useCallback(
+    () =>
+      meineMitspieler()
+        .then((x) => {
+          setD(x);
+          setFehler(null);
+        })
+        .catch((e) => setFehler(text(e))),
+    []
+  );
+  useEffect(() => {
+    laden();
+  }, [laden, daten]);
+  if (fehler) return fehler.includes("meine_mitspieler") ? null : <p className="meldung">{fehler}</p>;
+  if (!d) return null;
+  const aktiv = d.mitspieler.filter((m) => m.ligen.length);
+  const nurBlockiert = d.mitspieler.filter((m) => !m.ligen.length);
+  async function blockieren(m: Mitspieler, an: boolean) {
+    try {
+      if (an) await spielerBlockieren(m.user);
+      else await spielerEntblocken(m.user);
+      setFrage(null);
+      await laden();
+    } catch (e) {
+      setFehler(text(e));
+    }
+  }
+  return (
+    <>
+      <h3 className="abstand">Deine Mitspieler</h3>
+      {aktiv.length ? (
+        <ul className="mitspieler-liste">
+          {aktiv.map((m) => (
+            <li key={m.user}>
+              <button className="mitspieler-kopf" onClick={() => setOffen(offen === m.user ? null : m.user)} aria-expanded={offen === m.user}>
+                <span>
+                  {m.online && <span className="online-punkt" title="gerade online" aria-label="gerade online" />}
+                  <b>{m.name}</b>
+                  {m.gast && <span className="leise klein"> · Gast</span>}
+                  {m.blockiert && <span className="leise klein"> · blockiert</span>}
+                </span>
+                <span className="leise klein">{m.ligen.length === 1 ? m.ligen[0].name : `${m.ligen.length} gemeinsame Freundesligen`}</span>
+              </button>
+              {offen === m.user && (
+                <div className="mitspieler-karte">
+                  {heimatText(m) && <p className="klein">Heimat: {heimatText(m)}</p>}
+                  <p className="klein">
+                    Gemeinsam in:{" "}
+                    {m.ligen.map((l, i) => (
+                      <Fragment key={l.id}>
+                        {i > 0 && ", "}
+                        <button className="link-knopf" onClick={() => oeffnen(l.id)}>
+                          {l.name}
+                        </button>
+                      </Fragment>
+                    ))}
+                  </p>
+                  {m.blockiert ? (
+                    <button className="knopf klein" onClick={() => blockieren(m, false)}>
+                      Blockierung aufheben
+                    </button>
+                  ) : frage === m.user ? (
+                    <div className="mitspieler-frage">
+                      <p className="klein">
+                        <b>{m.name}</b> blockieren? {m.name} kann dich dann nicht zum Duell herausfordern und wird dir nie zufällig zugelost. In
+                        gemeinsamen Freundesligen bleibt {m.name} in der Tabelle. {m.name} erfährt davon nichts.
+                      </p>
+                      <div className="zeile">
+                        <button className="knopf klein" onClick={() => blockieren(m, true)}>
+                          Blockieren
+                        </button>
+                        <button className="knopf klein" onClick={() => setFrage(null)}>
+                          Abbrechen
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <button className="knopf klein" onClick={() => setFrage(m.user)}>
+                      Blockieren
+                    </button>
+                  )}
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="leise klein">Sobald jemand deiner Freundesliga beitritt, erscheint er hier – das sind deine Freunde im Spiel.</p>
+      )}
+      {nurBlockiert.length > 0 && (
+        <>
+          <p className="leise klein abstand">Blockiert (nicht mehr in deinen Freundesligen):</p>
+          <ul className="mitspieler-liste">
+            {nurBlockiert.map((m) => (
+              <li key={m.user} className="mitspieler-blockiert">
+                <span>{m.name}</span>
+                <button className="knopf klein" onClick={() => blockieren(m, false)}>
+                  Aufheben
+                </button>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      <p className="leise klein">
+        {d.online_zeigen ? "Deine Mitspieler sehen 🟢, wenn du gerade spielst." : "Dein Online-Status ist aus."}{" "}
+        <button className="link-knopf" onClick={() => fahrgastOeffnen("name")}>
+          Ändern
+        </button>
+      </p>
     </>
   );
 }

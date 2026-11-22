@@ -13,6 +13,7 @@ import { km2Text, prozText } from "@/lib/spieldaten";
 import { L, ligaInfo, ligaLaden, ligaName, type Liga } from "@/lib/liga";
 import { serverFahrt, type ServerFahrt, type ServerTeil } from "@/lib/server";
 import { fahrgastOeffnen } from "./Konto";
+import { BahnhofLink } from "./BahnhofLink";
 
 // Sprint 15 (A2): poveznica na odjeljak Abo u Fahrgastu
 const ZumAbo = () => (
@@ -198,7 +199,7 @@ function TagFahrt({ e, offen, mitLiga }: { e: FahrtbuchZeile; offen: boolean; mi
     <>
       <p className="fb-tag-kopf">
         {titel}
-        <b>{datumText(e.datum)}</b> {name(e.von)} → {name(e.nach)}
+        <b>{datumText(e.datum)}</b> <BahnhofLink id={e.von} name={name(e.von)} /> → <BahnhofLink id={e.nach} name={name(e.nach)} />
         <br />
         <span className="leise klein">{e.hin.radar ? "📸 geblitzt" : `${kmKurz(e.km ?? 0)} · ${prozText(e.proz)} · ${km2Text(e.km2)}`}</span>
       </p>
@@ -235,7 +236,9 @@ function Teil({ teil, von, liga }: { teil: ServerTeil; von: string; liga: Liga }
     <ol className="fahrtenbuch">
       <li className="fb-start">
         <span className="fb-emoji">🚉</span>
-        <span className="fb-ort">{name(von)}</span>
+        <span className="fb-ort">
+          <BahnhofLink id={von} name={name(von)} />
+        </span>
         <span className="fb-km" />
         <span className="fb-info">Abfahrt</span>
       </li>
@@ -258,7 +261,9 @@ function Teil({ teil, von, liga }: { teil: ServerTeil; von: string; liga: Liga }
       })}
       <li className="fb-start">
         <span className="fb-emoji">{ende.radar ? "📸" : "🏁"}</span>
-        <span className="fb-ort">Endstation {name(ende.station)}</span>
+        <span className="fb-ort">
+          Endstation <BahnhofLink id={ende.station} name={name(ende.station)} />
+        </span>
         <span className="fb-km">{km2Text(ende.km2)}</span>
         <span className="fb-info">{ende.radar ? "Geblitzt – Wertung 0" : `${prozText(ende.proz)} der möglichen Fläche`}</span>
       </li>

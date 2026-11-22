@@ -2,7 +2,7 @@
 
 > **Tko izvodi:** Claude (Opus) u novoj sesiji. Dokument je pisan da se može izvesti bez prethodnog razgovora.
 > **Izvor:** UX pregled 20. 11. 2026 (`14_UX_pregled.md`) i odluke Kresimira iste večeri.
-> **Stanje:** ✅ ugrađeno 20. 11. 2026 (Claude Opus) – vidi odjeljak 8; čeka migraciju 13, deploy `fahrt` i Kresimirov test.
+> **Stanje:** ✅ ugrađeno 20. 11. 2026 (Claude Opus) – vidi odjeljak 8. **Kresimir testirao 22. 11. 2026: sve radi.**
 
 ## 0. Prije početka (obavezno pročitati)
 

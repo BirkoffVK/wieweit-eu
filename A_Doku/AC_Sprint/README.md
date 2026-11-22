@@ -49,6 +49,14 @@ Claude prije svakog sprinta mora ponovno pročitati aktualni kod i provjeriti `g
 | 12 Jedna aplikacija za lige | ✅ ugrađeno (izbornik liga, /de/regio/<ime>/ ulazi, Spiel.tsx rastavljen u components/spiel/, bez Rückfahrta, Fahrtenbuch sve lige; Claude: build + playwright lokalno) – čeka Kresimirov test sa serverom | 20. 11. 2026 |
 | 13 Pozivnice i lige | ✅ osnova ugrađena (👥 Ligen: gründen, pozivnica ?einladung=KOD, gost, tablica danas/jučer, organizator; baza lokalno provjerena) – čeka migraciju 13, deploy fahrt i test · dvoboj sljedeći | 20. 11. 2026 |
 | 14 UX pregled | ✅ nalazi i odluke zapisani (Freundesliga; Worker stranice kasnije) | 20. 11. 2026 |
-| 15 Sprint UX | ✅ ugrađeno (Konto/Anmelden na vrhu Fahrgasta + skokovi, „Anmelden“ u zaglavlju, odjava s porukom i čišćenjem, Abfahrt iznad karte, rastavljanje imena, Freundesliga, Mehr, Regio-Sperre s cijenom, gumbi 44 px; Claude: tsc, deno check, build + snimke u Chromeu) – čeka migraciju 13 (tekstovi), deploy fahrt i Kresimirov test | 20. 11. 2026 |
+| 15 Sprint UX | ✅ ugrađeno (Konto/Anmelden na vrhu Fahrgasta + skokovi, „Anmelden“ u zaglavlju, odjava s porukom i čišćenjem, Abfahrt iznad karte, rastavljanje imena, Freundesliga, Mehr, Regio-Sperre s cijenom, gumbi 44 px; Claude: tsc, deno check, build + snimke u Chromeu) – **Kresimir testirao 22. 11. 2026: sve radi** | 22. 11. 2026 |
+| 16 Bahnhöfe | 🔧 izveden 22. 11. (Claude, samo tsc) – 171 tekst i 252 slike odobreni, migracija 16 izvršena; ✅ Kresimir testirao 22. 11. 2026: sve OK | 22. 11. 2026 |
+| 17 Reisen | 🔧 izveden 22. 11. (Claude, samo tsc; odluke R1–R7) – dnevne stranice za sve lige, kartice kolodvora, „Regio heute“, „Am selben Tag“, napomena o km; ✅ Kresimir testirao 22. 11. 2026: sve OK | 22. 11. 2026 |
+| 18 Freundesligen | 🔧 izveden 22. 11. (Claude, tsc + SQL lokalno; odluke L1–L5) – granice 3/10, „Deine Mitspieler“, blokiranje, online uz dozvolu; ✅ migracija izvršena, Kresimir testirao 22. 11. 2026: radi sve | 22. 11. 2026 |
+| 19 Duell | 🔧 sve odluke 22. 11. (5 × 3, 20 s, rok 24 h → poništenje, samo prijavljeni, nasumično online + potvrda / otvoreni duel, Elo svi dueli, do 5 istodobnih, bez e-pošte); 19a pitanja ✅ (prompt `19a_…` v3 + 3.1, uvoz `npm run duell`, 50 testnih) – ChatGPT pravi pakete; 19b baza i 19c igra slijede | 22. 11. 2026 |
+| 20 Bodovi i postignuća | 📝 nacrt za razgovor (B1–B4, E1–E5) | 22. 11. 2026 |
+| 21 VAŽNO: procjena UI/UX | 📝 zlatna pravila UI/UX (vrijede za svaki sprint); izvedba nakon 16–20 | 22. 11. 2026 |
+
+Redoslijed i otvorena pitanja: `PLAN_sljedeci_sprintovi.md`; ideja o modelu besplatno + sponzori: `IDEJA_besplatno_sponzori.md`.
 
 Detalji provedbe su na kraju svakog sprint dokumenta (odjeljak „Stanje provedbe“). Tekuće stanje cijelog projekta: projektni dokument `claude/wieweit-stanje.md` i `B_App/CLAUDE.md`.

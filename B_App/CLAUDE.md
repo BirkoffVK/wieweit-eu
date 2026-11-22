@@ -57,6 +57,8 @@ B_App/
   admin/          zasebna admin stranica (moderacija odgovora, Sprint 03c): statična, bez builda, admin.wieweit.com – vidi admin/README.md
   tools/          skripte za prikupljanje i provjeru sadržaja (Python, samo stdlib)
                   orte_plz.py: popis mjesta s PLZ-om (GeoNames DE/AT/CH, `tools/.cache/geonames/`) za Fahrgast → Ort
+                  bahnhof_medien.py: slike (Commons) i činjenice (Wikidata) za stranice kolodvora → content/routen/
+                  bahnhof_medien.yaml (freigabe: false) + web/public/bahnhof/<id>.jpg; pokreće Kresimir (Sprint 16)
   web/            igra: Next.js, statični export; YAML → data/spiel.json pri dev/build (vidi web/README.md)
 ```
 
@@ -284,6 +286,12 @@ Na Windowsu umjesto `python` po potrebi `py`.
 
 ## Privatne lige i pozivnice (Sprint 13, odluke Kresimira 20. 11. 2026)
 
+**Sprint 18 (odluke Kresimira 22. 11. 2026):** prijatelji = privatne lige (nema zasebne liste prijatelja); netko može biti
+u više liga; bez pretplate osnovati 3 / član u 10 (pretplata 20 / 50, `liga_grenzen`) – prosječni igrač bez pretplate;
+„Deine Mitspieler“ (`meine_mitspieler`), blokiranje (`blockiert`, jednosmjerno, blokirani ostaje u tablici zajedničke
+lige), oznaka online samo uz dozvolu (`profiles.online_zeigen`, zadano isključeno). Član vidi ime, Heimat, zajedničke
+lige – nikad e-poštu. Detalji: `A_Doku/AC_Sprint/18_Sprint_Freundesligen.md`.
+
 - Ligu i dvoboj smije kreirati/organizirati svaki prijavljeni član; gost ulazi preko pozivnice. Bez pretplate danas i
   jučer; pretplata = više dana i više liga (`liga_grenzen`). Liga do 100 članova, tablica nad Bundesligom.
 - Sve preko funkcija baze (`liga_*`, `einladung_*`, `meine_ligen`); igrači nemaju izravan pristup tablicama.
@@ -299,4 +307,23 @@ Na Windowsu umjesto `python` po potrebi `py`.
 - Razvojni alati (`TestTag`, brisanje spremljenih vožnji) samo kad je `TESTMODUS` (`components/spiel/allgemein.ts`).
 - Zaglavlje: natpis „Anmelden“ samo na 600–899 i ≥ 1100 px; stranice bez karte na ≥ 900 px imaju zaglavlje pune širine.
 - Detalji: `A_Doku/AC_Sprint/13_Pozivnice_i_lige.md`.
+
+## Stranice kolodvora (Sprint 16, odluke Kresimira 21. 11. 2026)
+- **Jedna stranica po mjestu** `/de/bahnhof/<id s „-“>/` za sve lige (252 mjesta: 81 Bundesliga + 171 Regio); podaci po ligi.
+  Izgled kao igra (isto zaglavlje, navigacija, tema, podnožje – `worker/src/seiten.ts` `rahmen`).
+- Brojke samo za vožene kolodvore (`befahren`), inače „Noch nicht befahren“; dani u trokutu samo za kolodvore trokuta,
+  uz dan polasci/dolasci (ispod 5 „<5“); javno **3 najčešća odgovora** (`reisen_konst.top = 3`, migracija 16).
+- Slike i činjenice samo iz `content/routen/bahnhof_medien.yaml` sa `freigabe: true`; slika bez autora i licence se ne
+  objavljuje (`vorbereiten.mjs` i `npm run pruefen` bacaju grešku). Bez slika ljudi.
+- Tekstovi kolodvora: `content/routen/texte_de.yaml` (gruss + text) za sva mjesta svih liga.
+- Iz igre `components/BahnhofLink.tsx`: redak Von → Nach (prije Abfahrt), Tagesbilanz, Fahrtenbuch – **nikad usred vožnje**.
+- Detalji: `A_Doku/AC_Sprint/16_Sprint_Bahnhoefe.md`.
+
+## Reisen za sve lige (Sprint 17, odluke Kresimira 22. 11. 2026)
+- Bundesliga `/de/reisen/…`, Regio `/de/regio/<ime>/reisen/…` (Worker); `/de/regio/<ime>/` ostaje igra (statično).
+- Regio dnevne stranice javne za sve (bez Aboa), isti pragovi (20 vožnji, < 5) i isto indeksiranje kao Bundesliga.
+- Stranica dana: kratke kartice tri kolodvora (pozdrav, prva rečenica, slika, poveznica) – puni tekst samo na stranici
+  kolodvora; „Am selben Tag“ vodi na isti dan u ostalim ligama; `/de/reisen/` ima blok „Regio heute“.
+- U igri: `reisenUrl()` (`components/Navi.tsx`) vodi na Reisen aktivne lige.
+- Detalji: `A_Doku/AC_Sprint/17_Sprint_Reisen.md`.
 

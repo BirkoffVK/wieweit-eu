@@ -7,7 +7,7 @@
 // u igri mijenja adresu bez ponovnog učitavanja. Kasnije: /liga/<kod> (privatna liga), /duell/<kod> (dvoboj).
 // Rückfahrt je izbačen (odluka 20. 11. 2026); stari kod: B_App/web/_tmp/Spiel-vor-refaktoringa-2026-11-20.tsx.txt.
 import { useCallback, useEffect, useState } from "react";
-import { SERVER_AKTIV, meinStatus, zusammenfuehren, type AboStatus } from "@/lib/server";
+import { SERVER_AKTIV, meinStatus, onlineMelden, zusammenfuehren, type AboStatus } from "@/lib/server";
 import { D, REGIO, SPIEL_ID } from "@/lib/spieldaten";
 import { LIGA_EVENT, ligaAusUrl, ligaLaden, ligaSetzen, type Liga } from "@/lib/liga";
 import { ABO_EVENT } from "@/lib/abo";
@@ -29,7 +29,25 @@ function adresseSetzen(l: Liga) {
   if (window.location.pathname !== pfad || window.location.search) window.history.pushState(null, "", pfad);
 }
 
+// Sprint 18 (L4): „online“ za Mitspieler – samo ako je igrač uključio; javlja se pri otvaranju, povratku u karticu i svake 4 min
+function useOnlineMelden() {
+  useEffect(() => {
+    if (!SERVER_AKTIV) return;
+    const melden = () => {
+      if (document.visibilityState === "visible") onlineMelden();
+    };
+    melden();
+    const t = window.setInterval(melden, 4 * 60 * 1000);
+    document.addEventListener("visibilitychange", melden);
+    return () => {
+      window.clearInterval(t);
+      document.removeEventListener("visibilitychange", melden);
+    };
+  }, []);
+}
+
 export default function Spiel({ startLiga }: { startLiga?: string }) {
+  useOnlineMelden();
   const [liga, setLiga] = useState<string | null>(null);
   const [fehler, setFehler] = useState<string | null>(null);
 

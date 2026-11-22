@@ -42,6 +42,7 @@ import {
 } from "./allgemein";
 import { FragenZaehler, FrageText, KartenRahmen, Legende, SpeicherHinweis, SpielKopf, StadtKarte } from "./Teile";
 import Tagesbilanz from "./Tagesbilanz";
+import { BahnhofLink } from "../BahnhofLink";
 
 export default function Partie({
   tagNr,
@@ -667,7 +668,8 @@ export default function Partie({
           {bereit && (
             <div className="fk-info">
               <div className="dw-richtung">
-                {ST[sel.von].name} → {ST[sel.nach].name}
+                {/* Sprint 16 (O6): gumbi biraju stanicu, poveznice na stranice kolodvora su ovdje (prije Abfahrt, ne usred vožnje) */}
+                <BahnhofLink id={sel.von} name={ST[sel.von].name} /> → <BahnhofLink id={sel.nach} name={ST[sel.nach].name} />
               </div>
               <b>{kmText(L)}</b>
               {trasse?.ueber.length ? <> über {trasse.ueber.map((u) => ST[u].name).join(", ")}</> : null} · {pfad.length - 2} Zwischenhalte ·{" "}

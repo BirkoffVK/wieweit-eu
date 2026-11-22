@@ -202,6 +202,8 @@ export function RegelnAnsicht({ nav }: { nav: React.ReactNode }) {
           <li>Die Karte ist in Felder (Tarifzonen) geteilt. Dein Startfeld zählt sofort, jedes weitere, sobald dein Zug hineinfährt.</li>
           <li>Gewertet wird die eroberte Fläche in km² und in Prozent der Fläche, die auf deiner Strecke möglich war.</li>
           <li>Endstation ist das Feld, in dem dein Zug hält.</li>
+          {/* zahtjev Kresimira 22. 11. 2026: km su naše zračne udaljenosti, ne stvarne duljine pruge */}
+          <li>Kilometer bei Wie weit? sind unsere eigene Berechnung: Luftlinie von Bahnhof zu Bahnhof, entlang der Strecke addiert – keine echten Gleislängen.</li>
         </ul>
         {REGIO && (
           <>

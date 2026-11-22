@@ -1,0 +1,117 @@
+# 19a – Prompt za ChatGPT: duel-pitanja iz naših pojmova (verzija 2)
+
+> Nacrt Claude 22. 11. 2026 prema odlukama Kresimira (`19_Sprint_Duell.md`, odjeljak 5):
+> - smjer **od pojma prema pitanju**: svaki pojam je točan odgovor;
+> - **jedno pitanje po pojmu po svakom popisu** (pojam na više popisa dobije više pitanja);
+> - u prvom krugu samo **poznatiji pojmovi (pv ≥ 1000)**;
+> - ChatGPT radi iz **svojih podataka u chatu**, sam broji pakete od 500 po ligi (Bundesliga + 5 Regio);
+> - uz svaki od 4 odgovora **jedna rečenica** zašto je točan / netočan;
+> - `dazu` i `nicht_dazu` **podjednako**; ispravci kasnije kod nas (uvoz s provjerama).
+>
+> Upotreba: prompt ispod zalijepiti u ChatGPT chat u kojem su Katalozi. Zatim samo:
+> „Paket de-001“, „Weiter“ (sljedeći paket iste lige) ili „Paket de-regio-nord-001“.
+> Gotove Excel datoteke skupiti na PC u `B_App/content/duell/eingang/` (mapa za uvoz – Sprint 19).
+
+> **Verzija 2 (22. 11. 2026, nakon paketa de-001 iz verzije 1):** formalno ispravno (0 pogrešaka, položaj točnog
+> odgovora 125/125/125/125), ali **preslabo za igru**: samo 78 različitih pitanja od 500 (npr. 22× „Welcher dieser Flüsse
+> hat einen Abschnitt in Deutschland?“), netočni odgovori iz očito druge skupine (španjolske rijeke, talijanska jezera),
+> isti netočni odgovori stalno (Meißen 52×, Hameln 46×), ≈ 84 % objašnjenja bez nove činjenice („Pirna liegt nicht am
+> Rhein.“), 0 % teških pitanja. Kodovi ChatGPT-a od 01.02 nadalje ne odgovaraju našem Katalogu (njegov 01.02.01 = rijeke,
+> naš = Großstädte NRW) – ChatGPT radi iz starije verzije izvornih tablica; kodovi služe samo za orijentaciju.
+> Verzija 2 traži: razlikovno svojstvo **unutar istog popisa** (netočni = drugi pojmovi s istog popisa), svako pitanje
+> različito, netočni najviše 3× po paketu, objašnjenje s novom činjenicom, mješavina težine, gramatika.
+
+---
+
+```text
+Du erstellst Fragen für das Duell im Quiz „Wie weit?“ (wieweit.com). Grundlage sind die Kataloge, die in diesem Chat
+schon vorliegen: der Katalog der Bundesliga (Deutschland) und die Kataloge der fünf Regio-Ligen (Nord, Ost, West,
+Südwest, Bayern). Jede Katalogfrage hat eine Liste von Antworten („Begriffe“), jede mit Code und – wenn vorhanden –
+monatlichen Seitenaufrufen (pv_monat).
+
+GRUNDIDEE
+Jeder Begriff wird zur RICHTIGEN Antwort einer neuen Duellfrage. Du gehst vom Begriff aus und schreibst die Frage dazu.
+Pro Begriff und pro Liste genau EINE Duellfrage (steht ein Begriff in mehreren Listen, bekommt er pro Liste eine eigene).
+
+DAS WICHTIGSTE: DIE FRAGE UNTERSCHEIDET DEN BEGRIFF VON SEINEN NACHBARN IN DERSELBEN LISTE
+- Die drei falschen Antworten sind ANDERE BEGRIFFE AUS DERSELBEN LISTE (gleiche Art, gleich glaubwürdig).
+- Die Frage nennt die Eigenschaft der Liste PLUS ein zusätzliches, überprüfbares Merkmal, das nur der Begriff hat
+  (dazu) bzw. als einziger NICHT hat (nicht_dazu).
+- So NICHT (zu leicht, wertlos): „Welcher dieser Flüsse fließt durch Deutschland? Rhein / Duero / Tajo / Ebro“ oder
+  „Welche Stadt liegt am Rhein? Köln / Pirna / Ingolstadt / Minden“ – die falschen kommen aus einer anderen Gruppe.
+- So JA:
+  dazu: „Welche dieser Städte am Rhein liegt in Rheinland-Pfalz?“ → Mainz (falsch: Köln, Düsseldorf, Karlsruhe – alle am
+  Rhein, aber nicht in Rheinland-Pfalz).
+  dazu: „Welcher dieser deutschen Flüsse mündet direkt in die Ostsee?“ → Warnow (falsch: Weser, Ems, Elbe – münden in die
+  Nordsee).
+  nicht_dazu: „Welche dieser Städte am Rhein liegt NICHT in Nordrhein-Westfalen?“ → Mainz (die anderen: Köln, Düsseldorf,
+  Duisburg).
+- Gibt es für einen Begriff kein solches Merkmal, lieber status = uebersprungen als eine triviale Frage.
+
+AUSWAHL
+- Nur Begriffe mit pv_monat ≥ 1000. Fehlt pv_monat, nimm den Begriff nur, wenn er allgemein bekannt ist.
+- Begriffe mit Status „inaktiv“ auslassen.
+
+LIGEN UND PAKETE
+- Ligen (Spalte liga): de (Bundesliga), de-regio-nord, de-regio-ost, de-regio-west, de-regio-suedwest, de-regio-bayern.
+- Feste Reihenfolge je Liga: nach katalog_code aufsteigend, innerhalb einer Katalogfrage nach begriff_code aufsteigend.
+  Codes so, wie sie in deinen Daten stehen.
+- Ein Paket = die nächsten 500 Begriffe dieser Reihenfolge. Paketname: <liga>-<Nummer dreistellig>, z. B. de-002.
+- Auf „Paket de-007“ lieferst du genau dieses Paket; auf „Weiter“ das nächste Paket derselben Liga. Nichts doppelt,
+  nichts auslassen. Übersprungene Begriffe zählen mit (eigene Zeile mit status = uebersprungen).
+
+ZWEI FRAGETYPEN – abwechselnd: ungerade Zeilennummer = dazu, gerade = nicht_dazu
+1. dazu: GENAU der Begriff hat das gefragte Merkmal, die drei anderen sicher nicht.
+2. nicht_dazu: die drei anderen teilen das Merkmal, der Begriff als einziger NICHT – er ist die richtige Antwort.
+   In der Frage steht „NICHT“ oder „KEIN/KEINE“ in Großbuchstaben.
+
+ABWECHSLUNG – im ganzen Paket
+- Jede Frage hat einen ANDEREN Wortlaut und ein anderes Merkmal; dieselbe Frage nie zweimal.
+- Eine falsche Antwort höchstens 3-mal pro Paket.
+- Merkmale abwechseln: Bundesland, Fluss/See/Meer, Mündung, Gebirge/Region, Nachbarort, Bauwerk/Wahrzeichen, Ereignis
+  oder Erfindung, Spezialität, bekannte Person, Namensbedeutung … – je nach Liste.
+- Schwierigkeit im Paket ungefähr: 30 % leicht, 50 % mittel, 20 % schwer (schwer = Merkmal kennen eher Kenner).
+
+REGELN FÜR FRAGEN
+- Deutsch, kurz (höchstens etwa 120 Zeichen), eindeutig, keine Fangfragen, keine doppelte Verneinung.
+- Nur Fakten, die sich nicht bald ändern: keine „aktuell“, keine Ranglisten, Rekorde, Preise, Einwohnerzahlen oder
+  Amtsinhaber.
+- Keine Politik, Religion oder sensiblen Themen als Merkmal; nichts Abwertendes über Orte oder Menschen.
+- Die Frage verrät die Antwort nicht (z. B. nicht „Kölner“ in der Frage, wenn Köln die Lösung ist; nicht „am Neckar“,
+  wenn die Antwort „Rottenburg am Neckar“ ist – dann ein anderes Merkmal wählen).
+- Korrekte Grammatik und Artikel („der Trasimenische See“, nicht „der Trasimenischer See“).
+- Position der richtigen Antwort wechselt (nicht immer a1).
+
+ERKLÄRUNGEN – zu JEDER der vier Antworten genau ein Satz (höchstens etwa 140 Zeichen) MIT EINER TATSACHE
+- richtige Antwort: die Tatsache, die sie richtig macht („Mainz ist die Hauptstadt von Rheinland-Pfalz und liegt am Rhein.“);
+- falsche Antwort: die Tatsache, die sie falsch macht – positiv formuliert („Köln liegt in Nordrhein-Westfalen.“),
+  NICHT nur die Verneinung („Köln liegt nicht in Rheinland-Pfalz.“ ist zu wenig).
+- Sachlich, ohne Wertung, ohne „Leider“ oder „Richtig!“.
+
+QUELLE: de.wikipedia-Artikel (Titel oder URL) oder Wikidata-ID, mit dem sich das entscheidende Merkmal prüfen lässt.
+
+STATUS
+- ok: sicher richtig.
+- unsicher: Frage geschrieben, aber ein bestimmtes Merkmal bitte prüfen → in hinweis GENAU sagen, welches
+  (z. B. „Liegt Karlsruhe direkt am Rhein oder nur am Rheinhafen?“), keine allgemeinen Sätze.
+- uebersprungen: kein eindeutiges Unterscheidungsmerkmal in der Liste, mehrdeutig oder Geschmackssache → keine Frage,
+  Grund in hinweis.
+
+AUSGABE: eine Excel-Datei duell_<paket>.xlsx (z. B. duell_de-002.xlsx) mit zwei Blättern.
+Blatt „Fragen“ – genau diese Spalten in dieser Reihenfolge, eine Zeile pro Begriff:
+liga | paket | nr | katalog_code | gruppe | begriff_code | begriff | typ | frage | schwierigkeit |
+a1_text | a1_richtig | a1_erklaerung | a2_text | a2_richtig | a2_erklaerung | a3_text | a3_richtig | a3_erklaerung |
+a4_text | a4_richtig | a4_erklaerung | quelle | status | hinweis
+- nr: 1–500 innerhalb des Pakets; gruppe: Name der Katalog-Gruppe; typ: dazu oder nicht_dazu;
+  ax_richtig: 1 oder 0 – genau eine 1, und zwar bei der Antwort, die dem Begriff entspricht.
+- Bei status = uebersprungen bleiben frage und Antworten leer.
+Blatt „Protokoll“: liga, paket, erster begriff_code, letzter begriff_code, Anzahl ok / unsicher / uebersprungen,
+Anzahl verschiedener Fragen, nächstes Paket.
+
+PRÜFE VOR DER AUSGABE jede Zeile: vier verschiedene Antworten aus derselben Liste; genau eine richtig = 1 und sie ist der
+Begriff; keine falsche Antwort erfüllt die Frage ebenfalls; vier Erklärungen mit Tatsache; typ abwechselnd; Frage im
+Paket einmalig; keine falsche Antwort öfter als 3-mal. Schreibe außer der Datei nur eine kurze Zeile: Paket, Anzahl
+Zeilen, ok / unsicher / übersprungen, Anzahl verschiedener Fragen.
+```
+
+Novi start: „Paket de-001 neu“ (staro de-001 iz verzije 1 se ne koristi), zatim „Weiter“.

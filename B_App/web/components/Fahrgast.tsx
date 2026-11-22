@@ -27,6 +27,7 @@ import {
   meinArchiv,
   profilLaden,
   profilSpeichern,
+  onlineEinstellen,
   type Konto,
   type MeineFahrt,
   type Profil,
@@ -186,7 +187,35 @@ function NameTeil({ profil, setProfil }: { profil: Profil; setProfil: (p: Profil
         )}
         {ok && <p className="konto-ok">{ok}</p>}
         {meldung && <p className="meldung">{meldung}</p>}
+        <OnlineSchalter profil={profil} setProfil={setProfil} />
       </div>
+    </>
+  );
+}
+
+// Sprint 18 (L4, odluka Kresimira 22. 11. 2026): oznaka „online“ samo uz dozvolu igrača, zadano isključeno
+function OnlineSchalter({ profil, setProfil }: { profil: Profil; setProfil: (p: Profil) => void }) {
+  const [laeuft, setLaeuft] = useState(false);
+  const [meldung, setMeldung] = useState<string | null>(null);
+  async function umschalten(an: boolean) {
+    setLaeuft(true);
+    setMeldung(null);
+    try {
+      setProfil({ ...profil, online_zeigen: await onlineEinstellen(an) });
+    } catch (e) {
+      setMeldung(e instanceof Error ? e.message : String(e));
+    } finally {
+      setLaeuft(false);
+    }
+  }
+  return (
+    <>
+      <label className="schalter-zeile">
+        <input type="checkbox" checked={!!profil.online_zeigen} disabled={laeuft} onChange={(e) => umschalten(e.target.checked)} />
+        <span>Online-Status zeigen</span>
+      </label>
+      <p className="leise klein">Mitspieler aus deinen Freundesligen sehen dann 🟢, wenn du gerade spielst. Standard: aus.</p>
+      {meldung && <p className="meldung">{meldung}</p>}
     </>
   );
 }

@@ -8,10 +8,11 @@ i slaže javne stranice **Reisen** iz baze. Statične datoteke igre imaju predno
 | `/de/reisen/` | početna: Heute, Gestern/Zuletzt unterwegs (+ „Deine Fahrt gestern“), Schwerste Frage, zadnjih 7 dana, mjeseci | `reisen_uebersicht()` | 10 min |
 | `/de/reisen/YYYY-MM-DD/` | stranica dana: karta trokuta, 3 trase, statistika (od 20 vožnji), Schwerste Frage, pitanja s 5 najčešćih odgovora, okvir „Deine Fahrt“ | `reisen_tag(datum)` (`null` → 404) | 30 min dok se mijenja, 1 dan kad je zamrznut |
 | `/de/reisen/archiv/` | svi zatvoreni dani po mjesecima | `reisen_archiv()` | 1 h |
-| `/de/bahnhof/` | svih 81 stanica po saveznim zemljama (🎫 danas u trokutu, koliko puta u trokutu) – Sprint 05c | `bahnhof_liste()` | 1 h |
-| `/de/bahnhof/{slug}/` | stanica: pozdrav i tekst, karta s vezama, Steckbrief (zemlja, vrsta, polje, susjedi, Wikipedia), „Heute im Spiel“, statistika iz igre, dani u trokutu, lokalna pitanja koja su se pojavila; slug = ID s „-“; indeks tek nakon prvog trokuta | `bahnhof_seite(id)` | 1 h |
+| `/de/regio/<ime>/reisen/`, `…/JJJJ-MM-TT/`, `…/archiv/` | isto za Regio lige (Sprint 17): javno za sve, isti pragovi; dan s karticama kolodvora i „Am selben Tag“; `/de/reisen/` ima i „Regio heute“ | `reisen_*(…, p_spiel)` | kao Bundesliga |
+| `/de/bahnhof/` | svih 252 mjesta (Bundesliga + Regio) po saveznim zemljama, oznake liga, 🎫 danas, A–Z; `?liga=<id>` filtar (noindex, dio ključa cachea) – Sprint 05c/16 | `bahnhof_liste(spiel)` za svih 6 liga | 1 h |
+| `/de/bahnhof/{slug}/` | jedna stranica po mjestu za sve lige: pozdrav i tekst, „Heute im Spiel“ po ligi, slika s atribucijom, Steckbrief (+ činjenice s izvorom), karta po ligi, statistika po ligi (samo ako je vožen), dani u trokutu (+ polasci/dolasci; Regio dani bez poveznice do Sprinta 17), lokalna pitanja s 3 odgovora, JSON-LD Place; slug = ID s „-“; indeks tek nakon prvog trokuta | `bahnhof_seite(id, spiel)` po ligi mjesta | 1 h |
 | `/sitemap.xml`, `/robots.txt` | sitemap (samo dani s ≥ 20 vožnji); robots | `reisen_archiv()` | 1 h |
-| `/de/reisen/stil.css`, `fahrt.js`, `karte-de.svg` | stil, okvir „Deine Fahrt“, osnovna karta | – | dugo |
+| `/de/reisen/stil.css`, `fahrt.js`, `karte-de.svg`, `karte-de-regio-<ime>.svg` | stil, okvir „Deine Fahrt“, osnovne karte (Bundesliga, Regio – Sprint 16) | – | dugo |
 
 - Pragovi i „samo zatvoreni dani“ (od 00:15 sljedećeg dana) su **u bazi** (migracija 04c); Worker ih ne može zaobići.
 - **„Deine Fahrt“** nikad nije u keširanom HTML-u: preglednik ga puni sesijom iz igre (`localStorage` „wieweit-auth“, isti origin)

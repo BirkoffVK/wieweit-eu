@@ -1,0 +1,45 @@
+# Wie weit? – slike i činjenice za stranice kolodvora (Sprint 16, O3/O4).
+# Napravio tools/bahnhof_medien.py 2026-11-22. Izvori: Wikidata, Wikimedia Commons, de.wikipedia.
+# Objavljuje se samo stavka s freigabe: true (pregled: Kresimir). Slika bez autora ili licence se ne objavljuje.
+# Slika: web/public/bahnhof/<id>.jpg. Činjenice: kratko, s izvorom i datumom (stand).
+
+orte:
+  hamburg:
+    wikipedia: "Hamburg"
+    wikidata: Q1055
+    bild:
+      datei: "Hamburg view St. Nikolai.jpg"
+      autor: "kallerna"
+      lizenz: "CC BY-SA 4.0"
+      lizenz_url: "https://creativecommons.org/licenses/by-sa/4.0"
+      seite: "https://commons.wikimedia.org/wiki/File:Hamburg_view_St._Nikolai.jpg"
+    fakten:
+      - { text: "1.869.473 Einwohner", quelle: "Wikidata Q1055", stand: "2025-12-31" }
+      - { text: "6 m über dem Meer", quelle: "Wikidata Q1055", stand: "2026-11-22" }
+    freigabe: false
+  kiel:
+    wikipedia: "Kiel"
+    wikidata: Q1707
+    bild:
+      datei: "KielerStadtzentrumLuftaufnahme.jpg"
+      autor: "Klaas Ole Kürtz (Drbashir117)"
+      lizenz: "CC BY-SA 2.5"
+      lizenz_url: "https://creativecommons.org/licenses/by-sa/2.5"
+      seite: "https://commons.wikimedia.org/wiki/File:KielerStadtzentrumLuftaufnahme.jpg"
+    fakten:
+      - { text: "251.842 Einwohner", quelle: "Wikidata Q1707", stand: "2025-12-31" }
+      - { text: "5 m über dem Meer", quelle: "Wikidata Q1707", stand: "2026-11-22" }
+    freigabe: false
+  uelzen:
+    wikipedia: "Uelzen"
+    wikidata: Q15989
+    bild:
+      datei: "Uelzen - Hundertwasserbahnhof 08 ies.jpg"
+      autor: "Frank Vincentz"
+      lizenz: "CC BY-SA 3.0"
+      lizenz_url: "https://creativecommons.org/licenses/by-sa/3.0"
+      seite: "https://commons.wikimedia.org/wiki/File:Uelzen_-_Hundertwasserbahnhof_08_ies.jpg"
+    fakten:
+      - { text: "32.703 Einwohner", quelle: "Wikidata Q15989", stand: "2025-12-31" }
+      - { text: "43 m über dem Meer", quelle: "Wikidata Q15989", stand: "2026-11-22" }
+    freigabe: false

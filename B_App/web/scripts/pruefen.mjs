@@ -7,6 +7,8 @@
 //   doppelt      isti zapis (ime/alias) kod dva odgovora
 //   kollision    zapis odgovora A igra prepoznaje kao odgovor B ili kao „passt zu mehreren“
 //   id           ponovljen id ili prazno ime
+//   medien       content/routen/bahnhof_medien.yaml (Sprint 16): odobrena slika bez autora, licence ili datoteke
+//                web/public/bahnhof/<id>.jpg; činjenica bez izvora ili datuma
 // WARNUNG
 //   duplikat?    dva odgovora s istim „kosturom“ (vjerojatno isti odgovor, npr. jednina/množina)
 //   zu kurz      otvorena kategorija < 100 odgovora, zatvorena < 30, pitanje s rute < 20 (ne vrijedi za kurzliste / komplett: true)
@@ -109,6 +111,26 @@ for (const f of yamlDateien(path.join(CONTENT, "routenfragen"))) {
   if (f.endsWith(".neu.yaml")) continue;
   const k = yaml.load(fs.readFileSync(f, "utf8"));
   if (k && k.code) pruefen(f, k, "route");
+}
+
+// Sprint 16 (O3/O4): slike i činjenice stranica kolodvora – objavljuje se samo freigabe: true
+const MEDIEN = path.join(CONTENT, "routen", "bahnhof_medien.yaml");
+if (fs.existsSync(MEDIEN)) {
+  const m = yaml.load(fs.readFileSync(MEDIEN, "utf8")) ?? {};
+  const BILDER = path.resolve(HIER, "../public/bahnhof");
+  let offen = 0;
+  for (const [id, e] of Object.entries(m.orte ?? {})) {
+    if (!e || e.freigabe !== true) {
+      offen++;
+      continue;
+    }
+    if (e.bild) {
+      if (!e.bild.autor || !e.bild.lizenz) fehler.push(`medien ${id}: odobrena slika bez autora ili licence`);
+      if (!fs.existsSync(path.join(BILDER, `${id}.jpg`))) fehler.push(`medien ${id}: nema datoteke web/public/bahnhof/${id}.jpg`);
+    }
+    for (const f of e.fakten ?? []) if (!f?.text || !f.quelle || !f.stand) fehler.push(`medien ${id}: činjenica bez teksta, izvora ili datuma`);
+  }
+  if (offen) infos.push(`medien: ${offen} mjesta čeka pregled (freigabe: false)`);
 }
 
 const block = (titel, liste) => liste.length && console.log(`\n${titel} (${liste.length})\n` + liste.map((x) => "  " + x).join("\n"));
