@@ -696,7 +696,7 @@ async function spielRechtPruefen(uid: string, spiel: string) {
   if (spiel === "de") return;
   const { data, error } = await admin.rpc("recht", { p_user: uid, p_was: "spiel", p_spiel: spiel });
   if (error) throw new Fehler(500, error.message);
-  if (data !== true) throw new Fehler(403, "Regio-Ligen gibt es mit dem Abo.");
+  if (data !== true) throw new Fehler(403, "Regio-Ligen sind kostenlos – melde dich mit deiner E-Mail an.");
 }
 
 // 06b: otkaz jednim klikom – igra otvara Paddleovu stranicu otkaza izravno (Kündigungsbutton)

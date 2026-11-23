@@ -32,17 +32,31 @@ const ANZEIGE: Record<string, { emoji: string; name: string }> = {
   mehr: { emoji: "⚙️", name: "Mehr" },
 };
 
-export default function Navi({ aktiv, setAktiv, versteckt }: { aktiv: Ansicht; setAktiv: (a: Ansicht) => void; versteckt?: boolean }) {
+// Sprint 19c: marke = broj na stavci (👥 Freunde: duela gdje si na potezu – „Du bist dran“, samo u igri, bez e-pošte)
+export default function Navi({
+  aktiv,
+  setAktiv,
+  versteckt,
+  marke,
+}: {
+  aktiv: Ansicht;
+  setAktiv: (a: Ansicht) => void;
+  versteckt?: boolean;
+  marke?: Partial<Record<Ansicht, number>>;
+}) {
   return (
     <nav className={versteckt ? "navi versteckt" : "navi"} aria-label="Navigation">
       {PUNKTE.map((p) => {
         const a = ANZEIGE[p.id];
+        const zahl = p.reisen ? 0 : (marke?.[p.id as Ansicht] ?? 0);
         const inhalt = (
           <>
             <span className="navi-emoji" aria-hidden>
               {a.emoji}
+              {zahl > 0 && <span className="navi-marke">{zahl > 9 ? "9+" : zahl}</span>}
             </span>
             <span className="navi-name">{a.name}</span>
+            {zahl > 0 && <span className="sr">, du bist in {zahl} {zahl === 1 ? "Duell" : "Duellen"} dran</span>}
           </>
         );
         if (p.reisen)

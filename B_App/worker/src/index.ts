@@ -51,6 +51,7 @@ export interface Env {
   SUPABASE_URL: string;
   SUPABASE_PUBLISHABLE_KEY?: string;
   INDEXIEREN?: string;
+  CF_ANALYTICS_TOKEN?: string; // Sprint 22: Cloudflare Web Analytics (javni token, nije tajna); prazno = bez brojanja
 }
 
 const TAG = /^\/de\/reisen\/(\d{4}-\d{2}-\d{2})(\/?)$/;
@@ -202,6 +203,7 @@ export default {
       supabaseUrl: env.SUPABASE_URL,
       publishableKey: env.SUPABASE_PUBLISHABLE_KEY ?? "",
       indexieren: env.INDEXIEREN === "1",
+      analyticsToken: env.CF_ANALYTICS_TOKEN ?? "",
     };
     // Sprint 16: filtar popisa kolodvora po ligi (?liga=de-regio-nord) – samo poznate lige, dio ključa cachea
     const ligaParam = url.searchParams.get("liga");

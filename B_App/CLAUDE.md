@@ -18,7 +18,7 @@ Pročitaj ga prije većih odluka.
   a tajni ključ (`sb_secret_…`) je samo u `web/.env.local` (nikad `NEXT_PUBLIC_`, nikad u git).
 - **Fahrgast (02e, 18. 11.):** javno ime Spitzname ili `Fahrgast-` + 8 znamenki (skriveni UUID nikad se ne prikazuje,
   pravo ime ne pitamo nikad); Heimat „Zuhause“ / Heimatbahnhof / Ort (bez PLZ-a u bazi). Vidi `supabase/README.md`.
-- **Sprint 04 (19. 11. 2026, `A_Doku/AC_Sprint/04_…`):** po pitanju jedan kandidat za popis (igrač bira nakon vožnje);
+- **Sprint 04 (19. 11. 2026, `A_Doku/AC_Sprint/Done/04_…`):** po pitanju jedan kandidat za popis (igrač bira nakon vožnje);
   puni popis odgovora tek kad je dan zatvoren (00:15); „Im Vergleich“ nakon vožnje (od 20 vožnji); navigacija
   Heute · Reisen · Karte · Mehr (Statistik na Fahrgast, upute „So funktioniert's“ pod ❓); javne stranice dana i `/de/reisen/`
   slaže Cloudflare Worker (`worker/`) iz funkcija `reisen_*` (pragovi u bazi); „Perle des Tages“ i glasanje otpadaju.
@@ -254,19 +254,21 @@ Na Windowsu umjesto `python` po potrebi `py`.
 - Svaki očišćeni set pitanja = izdanje (`content/katalog/e01/`, Regio `content/katalog-regio/<ime>/e01/`), id `kat_e01_GG_PP_QQ`.
 - Nova lista se prije ulaska u bazu čisti ovdje u chatu i prolazi Wikipediju; tek tada `npm run import`.
 - Plan uzima samo `status: bereit` + `freigabe: true`; `npm run supabase:tage` upisuje `veroeffentlicht` i `freigabe: false`.
-  Objavljeno pitanje uvoz ne dira. Detalji: `A_Doku/AC_Sprint/11_Izdanja_i_objava.md`.
+  Objavljeno pitanje uvoz ne dira. Detalji: `A_Doku/AC_Sprint/Done/11_Izdanja_i_objava.md`.
 - `content/kategorien/` i `content/routenfragen/` = `status: test` (brišu se prije puštanja, ne idu u masovnu obradu).
 
 ## Fahrtenbuch i samo Hinfahrt (Sprint 06a, odluke Kresimira 20. 11. 2026)
 
 - Glavna igra: samo Hinfahrt, 8 pitanja (`content/regeln.yaml` `rueckfahrt: false`); Regio 6 pitanja.
 - Detalji vožnji starijih od jučer samo s pravom `fahrtenbuch_archive` (tablica `entitlements`; RLS + Edge funkcija).
-  Detalji: `A_Doku/AC_Sprint/06_Sprint_Meine_Fahrtenbuch_Pretplata.md`.
+  Detalji: `A_Doku/AC_Sprint/Done/06_Sprint_Meine_Fahrtenbuch_Pretplata.md`.
 
 ## Abo i proba (Sprint 06b, odluke Kresimira 20. 11. 2026)
 
 - **Wie weit? Abo 3,99 €/mj ili 29,99 €/god** (CHF isto) preko **Paddlea** (račun dabrory.games); proba **14 dana** bez
   kartice, jednom po računu, 1 Regio liga po izboru ali ne domaća (Heimat). Otkaz jednim klikom (Paddle portal).
+- **23. 11. 2026: Regio lige besplatne uz prijavu** (`recht` 'spiel' = prijavljen; migracija `…150000_regio_kostenlos.sql`) –
+  „ako smo besplatni, onda smo besplatni“ (posjete → sponzori na vozilima). Što ostaje u Abou, odlučuje se u fazi pretplate.
 - Pitanje „smije li?“ samo preko baze: `public.recht(user, 'fahrtenbuch' | 'spiel' + spiel | 'premium')`; igra čita
   `mein_status()`. Prava: `entitlements` (`abo` iz webhooka, `probe`, staro `fahrtenbuch_archive` za test).
 - Webhook: Edge funkcija `paddle` (potpis) → `paddle_ereignis()` (idempotentno po event_id, redoslijed po occurred_at).
@@ -282,7 +284,7 @@ Na Windowsu umjesto `python` po potrebi `py`.
 - Igra dana je u `web/components/spiel/` (Partie, Tagesbilanz, Antworten, Teile, allgemein); `components/Spiel.tsx` je ljuska.
 - Rückfahrt je izbačen iz igre; `lib/fahrt.ts` (kopira se na server, `supabase:sync`) i dalje ga ima za stare vožnje.
 - Podaci liga za preglednik: `public/daten/` (build-data, generirano); u igru je ugrađena samo glavna igra.
-- Jedan build (`npm run build` = `build:alle`). Detalji: `A_Doku/AC_Sprint/12_Jedna_aplikacija_lige.md`.
+- Jedan build (`npm run build` = `build:alle`). Detalji: `A_Doku/AC_Sprint/Done/12_Jedna_aplikacija_lige.md`.
 
 ## Privatne lige i pozivnice (Sprint 13, odluke Kresimira 20. 11. 2026)
 
@@ -290,7 +292,7 @@ Na Windowsu umjesto `python` po potrebi `py`.
 u više liga; bez pretplate osnovati 3 / član u 10 (pretplata 20 / 50, `liga_grenzen`) – prosječni igrač bez pretplate;
 „Deine Mitspieler“ (`meine_mitspieler`), blokiranje (`blockiert`, jednosmjerno, blokirani ostaje u tablici zajedničke
 lige), oznaka online samo uz dozvolu (`profiles.online_zeigen`, zadano isključeno). Član vidi ime, Heimat, zajedničke
-lige – nikad e-poštu. Detalji: `A_Doku/AC_Sprint/18_Sprint_Freundesligen.md`.
+lige – nikad e-poštu. Detalji: `A_Doku/AC_Sprint/Done/18_Sprint_Freundesligen.md`.
 
 - Ligu i dvoboj smije kreirati/organizirati svaki prijavljeni član; gost ulazi preko pozivnice. Bez pretplate danas i
   jučer; pretplata = više dana i više liga (`liga_grenzen`). Liga do 100 članova, tablica nad Bundesligom.
@@ -306,7 +308,16 @@ lige – nikad e-poštu. Detalji: `A_Doku/AC_Sprint/18_Sprint_Freundesligen.md`.
 - Odjava briše spremljene dane računa u pregledniku (`wieweit:<liga>:v3:tag:*`, `…:ergebnisse`, `…:nachberechnet:*`; tema ostaje).
 - Razvojni alati (`TestTag`, brisanje spremljenih vožnji) samo kad je `TESTMODUS` (`components/spiel/allgemein.ts`).
 - Zaglavlje: natpis „Anmelden“ samo na 600–899 i ≥ 1100 px; stranice bez karte na ≥ 900 px imaju zaglavlje pune širine.
-- Detalji: `A_Doku/AC_Sprint/13_Pozivnice_i_lige.md`.
+- Detalji: `A_Doku/AC_Sprint/Done/13_Pozivnice_i_lige.md`.
+
+## Prijava Googleom (Sprint 25-0, odluka Kresimira 23. 11. 2026)
+- Uz e-poštu s kodom: gumb „Mit Google anmelden“ (`components/Konto.tsx`); Apple slijedi kad bude Apple Developer račun.
+- Isti tok kao e-pošta: gost → `linkIdentity` (isti identitet postaje račun; u Supabaseu mora biti uključen „Allow manual linking“);
+  Google-račun već ima račun → prijava + `zusammenfuehren()`. Kod: `lib/server.ts` (`oauthStarten`, `oauthRueckkehr`).
+- U preglednicima unutar aplikacija (Instagram, TikTok, Facebook) gumb se ne prikazuje – ondje ostaje e-pošta.
+- Googleov znak je iznimka od pravila „bez tuđih marki“: samo službena, nepromijenjena datoteka `public/anmelden/google-g.png`.
+- Adrese za povratak moraju biti u Supabase → Authentication → URL Configuration → Redirect URLs; Client Secret samo u Supabaseu.
+- Detalji i testna lista: `A_Doku/AC_Sprint/25-0_Sprint_Prijava_Google_Apple.md`.
 
 ## Stranice kolodvora (Sprint 16, odluke Kresimira 21. 11. 2026)
 - **Jedna stranica po mjestu** `/de/bahnhof/<id s „-“>/` za sve lige (252 mjesta: 81 Bundesliga + 171 Regio); podaci po ligi.
@@ -317,7 +328,7 @@ lige – nikad e-poštu. Detalji: `A_Doku/AC_Sprint/18_Sprint_Freundesligen.md`.
   objavljuje (`vorbereiten.mjs` i `npm run pruefen` bacaju grešku). Bez slika ljudi.
 - Tekstovi kolodvora: `content/routen/texte_de.yaml` (gruss + text) za sva mjesta svih liga.
 - Iz igre `components/BahnhofLink.tsx`: redak Von → Nach (prije Abfahrt), Tagesbilanz, Fahrtenbuch – **nikad usred vožnje**.
-- Detalji: `A_Doku/AC_Sprint/16_Sprint_Bahnhoefe.md`.
+- Detalji: `A_Doku/AC_Sprint/Done/16_Sprint_Bahnhoefe.md`.
 
 ## Reisen za sve lige (Sprint 17, odluke Kresimira 22. 11. 2026)
 - Bundesliga `/de/reisen/…`, Regio `/de/regio/<ime>/reisen/…` (Worker); `/de/regio/<ime>/` ostaje igra (statično).
@@ -325,5 +336,50 @@ lige – nikad e-poštu. Detalji: `A_Doku/AC_Sprint/18_Sprint_Freundesligen.md`.
 - Stranica dana: kratke kartice tri kolodvora (pozdrav, prva rečenica, slika, poveznica) – puni tekst samo na stranici
   kolodvora; „Am selben Tag“ vodi na isti dan u ostalim ligama; `/de/reisen/` ima blok „Regio heute“.
 - U igri: `reisenUrl()` (`components/Navi.tsx`) vodi na Reisen aktivne lige.
-- Detalji: `A_Doku/AC_Sprint/17_Sprint_Reisen.md`.
+- Detalji: `A_Doku/AC_Sprint/Done/17_Sprint_Reisen.md`.
 
+## Duell (Sprint 19, odluke Kresimira 20. i 22. 11. 2026)
+- Igraju i gosti (odluka 23. 11. 2026, prekidač `duell_konst()->'gaeste'`; gost → račun zadržava duele).
+- **Tok (odluka 23. 11. 2026):** izazivač odmah igra cijeli duel (5 rundi × 3 pitanja, sam bira područja), protivnik dobiva
+  izazov tek tada i igra ista pitanja kad hoće; 20 s po pitanju, bez odgovora = netočno (prekidač `zeitlimit`); rezultat
+  i tuđi odgovori tek kad su oba gotova; rok 24 h po igraču; Elo za sve duele. Nakon duela: Revanche (`duell_revanche`),
+  Teilen, poziv u Freundesligu u igri (`liga_direkt_einladungen`, `duell_liga_einladen`, `liga_einladung_antworten`).
+- Protivnik: član zajedničke Freundeslige (izazov) ili nasumično među online igračima uz potvrdu; otvoreni duel odmah (bez čekanja).
+- Pitanja: `content/duell/<liga>/<paket>.yaml` (uvoz Excel od ChatGPT-a `npm run duell` u editor/), testna u
+  `content/duell/test/`; u bazu `npm run supabase:duell` u web/ (samo ok + freigabe + bez pogrešaka).
+- Baza: migracija 19b, sve preko funkcija `duell_*` (RPC), brojke u `duell_konst()`; rješenje pitanja nikad ne ide u
+  preglednik prije odgovora. Detalji: `A_Doku/AC_Sprint/Done/19_Sprint_Duell.md`.
+- Igra (19c): `components/Duell.tsx` u prikazu 👥 Freunde (Ligen.tsx); `useDuellDran` (Spiel.tsx) → broj na Freunde
+  (`Navi` prop `marke`); `DUELL_EVENT` nakon svake radnje; ⚔️ u Fahrtenbuchu (`duell_fahrtenbuch`).
+
+## Bahnpunkte i Erfolge (Sprint 20, odluke Kresimira 23. 11. 2026)
+- Popis i brojke u `content/erfolge.yaml` (razine vozila, iznosi, 50 Erfolga; scope `liga` = po ligi, `global` = Duell &
+  Freunde; `geheim`); u bazu `npm run supabase:erfolge` (web/, i polja svih liga) – promjena popisa = promjena te datoteke.
+- Sve računa baza: `fortschritt_berechnen(user)` (okidači na vožnjama, odgovorima, duelima, ligama, moderaciji; noćni cron).
+  Igra samo čita: `mein_fortschritt`, `spieler_info`, `liga_monat`, `fahrt_punkte`; značke `abzeichen_setzen` (do 3).
+- Prikaz: `components/Erfolge.tsx` (Fahrgast „Erfolge & Bahnpunkte“, Tagesbilanz `FahrtPunkte`, `StufeMarke` uz ime,
+  `LigaMonatTabelle`). Detalji: `A_Doku/AC_Sprint/Done/20_Sprint_Bodovi_Postignuca.md`.
+
+## Statistika i Mediadaten (Sprint 22, odluke Kresimira 23. 11. 2026)
+- Za sada **samo admin** (`admin/statistik.js`, kartica „Statistik“); javna stranica tek kad se imamo čime hvaliti.
+- **Aktivni igrač** = taj dan vožnja **ili** duel-pitanje; svaki se broji jednom. Samo zbrojevi po danu – nikad pojedinačni
+  igrači, bez IP-adresa i kolačića. Regije: Regio lige kao približna slika; mjesto stanovanja se ne pita.
+- Baza: snimak `statistik_tag` (noću `statistik_nacht`, 23:35 UTC), `admin_statistik(von, bis, gruppe, spiel)` (danas
+  uživo), izvoz CSV i ispis u PDF. Nova mjera = `statistik_tag_werte` + stupac u `statistik.js`.
+- Posjete: **Cloudflare Web Analytics** – `NEXT_PUBLIC_CF_ANALYTICS_TOKEN` (igra), `CF_ANALYTICS_TOKEN` (Worker);
+  prazno = bez skripte (lokalno); postavlja se kod objave. Detalji: `A_Doku/AC_Sprint/Done/22_Sprint_Statistik_Mediadaten.md`.
+
+## Sponzori na vozilima (Sprint 23, odluke Kresimira 23. 11. 2026)
+- Mjesto = vozilo u ligi (8 po ligi); prikaz nakon odgovora, u Tagesbilanzu, legendi i Fahrtenbuchu – logo + ime +
+  „Anzeige“, vozilo ostaje neutralno; nikad u tekstu za dijeljenje ni u duelu; razine Bahnpunkte bez sponzora.
+- Unos: `content/sponsoren.yaml` + logo u `web/public/sponsoren/` → `npm run supabase:sponsoren` (web/) + deploy.
+- **Povijest ostaje:** zakup se nikad ne briše (`storniert` / `archiv_ausblenden`); kod započetog zakupa ne mijenjaju se
+  spiel, fahrzeug, von ni logo (baza odbija). Igra bira zakup po datumu vožnje (`lib/sponsoren.ts`, `components/Sponsor.tsx`).
+- Prikazi iz vožnji (`statistik_fahrzeug_tag`), klikovi `sponsor_klick` – samo zbrojevi; izvještaj u adminu (Statistik →
+  Sponsoren). Detalji: `A_Doku/AC_Sprint/Done/23_Sprint_Sponzori_Vozila.md`.
+
+## Zvuk (Sprint 24, odluke Kresimira 23. 11. 2026)
+- Uključen od početka, tih i kratak; 🔊/🔇 u zaglavlju i u Mehr (izbor `wieweit:klang`); bez glazbe, vibracije i klizača.
+- Zvukovi = datoteke `web/public/klang/<ime>.mp3` (generirane: `tools/klang_erzeugen.py`; popis u `LIESMICH.md`) –
+  bolja datoteka pod istim imenom zamjenjuje zvuk bez promjene koda. Kod: `lib/klang.ts` (`klang`, `fahrzeugKlang`).
+- Samo igra i duel (vozilo / Signalstörung, cilj, radar, Erfolg, duel); nikad Reisen, Bahnhöfe, admin, dijeljenje, gumbi.

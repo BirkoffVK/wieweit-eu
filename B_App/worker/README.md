@@ -1,6 +1,6 @@
 # Wie weit? – Cloudflare Worker (Sprint 04f)
 
-Odluka Kresimira 19. 11. 2026 (varijanta C, `A_Doku/AC_Sprint/04_…`): **jedan Worker** služi statičnu igru (`../web/out`)
+Odluka Kresimira 19. 11. 2026 (varijanta C, `A_Doku/AC_Sprint/Done/04_…`): **jedan Worker** služi statičnu igru (`../web/out`)
 i slaže javne stranice **Reisen** iz baze. Statične datoteke igre imaju prednost; Worker dobiva samo ostale zahtjeve.
 
 | Put | Što | Izvor (Supabase, javni ključ) | Cache |

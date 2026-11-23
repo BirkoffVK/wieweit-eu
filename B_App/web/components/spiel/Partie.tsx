@@ -23,7 +23,7 @@ import {
   serverKandidat,
   type ServerFahrt,
 } from "@/lib/server";
-import { D, FM, SPEICHER_PREFIX, ST, km2Text, kmText, prozText } from "@/lib/spieldaten";
+import { D, FM, SPEICHER_PREFIX, SPIEL_ID, ST, km2Text, kmText, prozText } from "@/lib/spieldaten";
 import { zieleVon } from "@/lib/dreieck";
 import {
   LEER,
@@ -42,6 +42,8 @@ import {
 } from "./allgemein";
 import { FragenZaehler, FrageText, KartenRahmen, Legende, SpeicherHinweis, SpielKopf, StadtKarte } from "./Teile";
 import Tagesbilanz from "./Tagesbilanz";
+import { SponsorFuer } from "../Sponsor";
+import { fahrzeugKlang, klang, klangVorladen } from "@/lib/klang";
 import { BahnhofLink } from "../BahnhofLink";
 
 export default function Partie({
@@ -348,6 +350,7 @@ export default function Partie({
       setEingabe("");
       setKamera("folgt");
       setPhase("fahrt");
+      fahrzeugKlang(fz ? fz.id : null); // Sprint 24: zvuk vozila ili „Signalstörung“
     },
     [frage, R, faktor, i, pos, L, pfad, klein]
   );
@@ -398,6 +401,8 @@ export default function Partie({
   const neuJetzt = phase === "fahrt" || phase === "karte" ? neueFelder(hinFolge, posVor.current, posZiel, LEER) : [];
 
   function frageStarten(n: number) {
+    if (n === 0)
+      klangVorladen(["zu_fuss", "fahrrad", "bus", "auto", "zug", "schnellzug", "flugzeug", "rakete", "signal", "ziel", "radar", "erfolg"]);
     setI(n);
     setTestInfo(null);
     setPhase("lesen");
@@ -413,6 +418,8 @@ export default function Partie({
     setPos(p);
     setPosAnim(p);
     setPhase("ende");
+    if (e.radar) klang("radar");
+    else if (e.station === sel.nach) klang("ziel"); // Sprint 24: stigao na cilj
     speichern({ von: sel.von, nach: sel.nach, hin: erg, hinEnde: e, phase: "ende" });
     ergebnisMerken(e);
     hinEinreichen(); // i „geblitzt“ se sprema u povijest
@@ -719,7 +726,7 @@ export default function Partie({
               </button>
             </p>
           )}
-          <Legende R={R} faktor={faktor} />
+          <Legende R={R} faktor={faktor} datum={datumFuerTag(tagNr)} />
           {TESTMODUS && <TestTag tagNr={tagNr} wechsleTag={wechsleTag} />}
         </section>
         <Fuss />
@@ -829,6 +836,8 @@ export default function Partie({
               <span className="emoji">⚠️</span> Signalstörung – der Zug steht.
             </p>
           )}
+          {/* Sprint 23: sponzor vozila toga dana (vozilo ostaje neutralno) */}
+          {fz && e?.antwort != null && frage.antworten[e.antwort] ? <SponsorFuer spiel={SPIEL_ID} fahrzeug={fz.id} datum={datumFuerTag(tagNr)} /> : null}
           {e?.korrigiert && e.eingabe && e.antwort != null && frage.antworten[e.antwort] && (
             <p className="korrektur">
               ✓ Gezählt als <b>{frage.antworten[e.antwort].n}</b> – du hast „{e.eingabe}“ geschrieben.

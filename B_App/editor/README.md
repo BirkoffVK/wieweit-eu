@@ -1,7 +1,7 @@
 # Wie weit? – editor (Sprint 09)
 
 Lokalni alat za bazu pitanja. **Nikad se ne objavljuje**: radi samo na tvom računalu.
-Odluke i plan: `A_Doku/AC_Sprint/09_Editor_Aplikacija.md`.
+Odluke i plan: `A_Doku/AC_Sprint/Done/09_Editor_Aplikacija.md`.
 
 ## Baza pitanja
 
@@ -132,7 +132,7 @@ U igri pitanje ima id `kat_GG_PP_QQ`. Početnu rijetkost i težinu računa `web/
 
 ## Sljedeći koraci
 
-- Sprint 10a – Regio-spremno (`A_Doku/AC_Sprint/10_Regio.md`).
+- Sprint 10a – Regio-spremno (`A_Doku/AC_Sprint/Done/10_Regio.md`).
 
 ## Promjene 20. 11. 2026 (odluke Kresimira)
 
@@ -151,4 +151,4 @@ U igri pitanje ima id `kat_GG_PP_QQ`. Početnu rijetkost i težinu računa `web/
 - Uvoz uvijek sve: pitanje i odgovori iz Excela, naše izmjene ostaju (frage_quelle, umbenannt, entfernt, eigen – editor ih bilježi sam).
   Objavljena pitanja su zaključana. `UVOZ_DIFF=1 npm run import -- --trocken` = što bi se promijenilo.
 - Editor: kvačica „smije se objaviti“ (`freigabe`, sama kod prelaska u bereit), popis objava samo za čitanje.
-- Detalji i testna lista: `A_Doku/AC_Sprint/11_Izdanja_i_objava.md`.
+- Detalji i testna lista: `A_Doku/AC_Sprint/Done/11_Izdanja_i_objava.md`.

@@ -19,6 +19,10 @@ import { LEER, REPLAY_SCHRITT_MS, TESTMODUS, hinFragen, neueFelder, segmenteAus 
 import { Countdown, KartenRahmen, SpielKopf } from "./Teile";
 import { AntwortListe } from "./Antworten";
 import { BahnhofLink, BahnhofListe } from "../BahnhofLink";
+import { FahrtPunkte } from "../Erfolge";
+import { SPIEL_ID } from "@/lib/spieldaten";
+import { SponsorFrei, SponsorFuer } from "../Sponsor";
+import { useSponsoren } from "@/lib/sponsoren";
 
 export default function Tagesbilanz(props: {
   tagNr: number;
@@ -44,6 +48,8 @@ export default function Tagesbilanz(props: {
   const [kamera, setKamera] = useState<Kamera>("ganz");
   const [kopiert, setKopiert] = useState(false);
   const [abgKopiert, setAbgKopiert] = useState(false);
+  const sponsoren = useSponsoren(SPIEL_ID); // Sprint 23
+  const fahrtDatum = datumFuerTag(tagNr);
   // ukupno osvojeno kroz sve spremljene dane lige (karta koja se puni)
   const [frueher, setFrueher] = useState<{ ids: string[]; tage: number }>({ ids: [], tage: 0 });
   useEffect(() => {
@@ -76,7 +82,7 @@ export default function Tagesbilanz(props: {
     .map((x) => `${x.f.code ?? x.f.id} (${x.f.frage}): ${x.v.map((v) => v.text).join(", ")}`);
 
   // Fahrtenbuch: nakon svakog odgovora mjesto do kojeg se stiglo, vozilo, km i nova polja (km²)
-  type Zeile = { nr: number; emoji: string; fahrzeug: string; ort: string; km: number; km2: number | null; antwort: string; f: Frage; e: Ergebnis | undefined };
+  type Zeile = { nr: number; emoji: string; fahrzeug: string; fzId: string | null; ort: string; km: number; km2: number | null; antwort: string; f: Frage; e: Ergebnis | undefined };
   const buch: Zeile[] = [];
   {
     let pos = 0;
@@ -89,6 +95,7 @@ export default function Tagesbilanz(props: {
         nr: k + 1,
         emoji: fz?.emoji ?? "⚠️",
         fahrzeug: fz?.name ?? "Signalstörung",
+        fzId: fz?.id ?? null,
         ort: ortBei(pfad, klein, neu),
         km: x?.km || 0,
         km2: radar ? null : flaeche(neueFelder(hinFolge, pos, neu, LEER), FM),
@@ -221,6 +228,8 @@ export default function Tagesbilanz(props: {
           )}
         </div>
         {hinweis}
+        {/* Sprint 20: Bahnpunkte službene vožnje dana i novi Erfolge */}
+        <FahrtPunkte spiel={SPIEL_ID} datum={datumFuerTag(tagNr)} />
         <Vergleich datum={datumFuerTag(tagNr)} hin={hinEnde} rueck={null} />
         <KontoBox kompakt />
         <p className="gesamt-de">
@@ -302,6 +311,7 @@ export default function Tagesbilanz(props: {
                   <span className="fb-info">
                     {z.nr} · {z.fahrzeug} · <b>{z.antwort}</b>
                     {z.e?.pruefung?.some((p) => p.status === "offen") ? <span title="Antwort wird geprüft"> · ⏳</span> : null}
+                    {z.e?.antwort != null && <SponsorFuer spiel={SPIEL_ID} fahrzeug={z.fzId} datum={fahrtDatum} kurz />}
                   </span>
                   <span className="fb-frage-text">{z.f.frage}</span>
                 </summary>
@@ -315,6 +325,7 @@ export default function Tagesbilanz(props: {
             </li>
           ))}
         </ol>
+        <SponsorFrei d={sponsoren} fahrzeuge={buch.filter((z) => z.e?.antwort != null).map((z) => z.fzId)} datum={fahrtDatum} />
 
         <pre className="teilen">{teilen}</pre>
         <div className="zeile">

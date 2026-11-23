@@ -53,7 +53,8 @@ export type Uebersicht = {
   monate: { monat: string; tage: number }[];
   konst: { min_tag: number };
 };
-export type Umgebung = { origin: string; supabaseUrl: string; publishableKey: string; indexieren: boolean };
+// analyticsToken (Sprint 22): Cloudflare Web Analytics – bez kolačića; prazno (lokalno) = bez skripte
+export type Umgebung = { origin: string; supabaseUrl: string; publishableKey: string; indexieren: boolean; analyticsToken?: string };
 
 const ST = daten.stationen as Record<string, { n: string; x: number; y: number }>;
 // Sprint 16: sva mjesta svih liga (poveznice na stranice kolodvora i za Regio mjesta)
@@ -162,6 +163,7 @@ ${inhalt}
 <span class="quellen">Karte: Natural Earth · Orte: GeoNames (CC BY 4.0)${k.fotos ? " · Fotos: Wikimedia Commons" : ""}</span></footer>
 <script>${THEMA_JS}</script>
 ${cfg}
+${u.analyticsToken ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="${esc(JSON.stringify({ token: u.analyticsToken }))}"></script>` : ""}
 </body>
 </html>`;
 }

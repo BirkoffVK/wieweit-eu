@@ -6,6 +6,7 @@ Zasebna stranica za moderaciju odgovora (odluka Kresimira 18. 11. 2026): **potpu
 | datoteka | sadržaj |
 |---|---|
 | `index.html`, `admin.css`, `admin.js` | stranica: prijava (lozinka + TOTP), red za pregled, odluke |
+| `statistik.js` | Sprint 22: kartica „Statistik“ – zbirne brojke po danu / tjednu / mjesecu, CSV, ispis u PDF (`admin_statistik`) |
 | `config.js` | javni podaci (URL i publishable ključ) – smiju u preglednik; tajni ključ nikad |
 | `vendor/supabase.js` | supabase-js 2.119.0 (UMD, kopija iz `web/node_modules`) – nema CDN-a |
 | `_headers` | sigurnosna zaglavlja na Cloudflareu (CSP, bez okvira, `noindex`) |

@@ -1,6 +1,7 @@
 "use client";
 // Dijelovi stranice koje dijele igra i ostali prikazi (Karte, Statistik, Mehr …).
 import ThemeSchalter from "./ThemeSchalter";
+import KlangSchalter from "./KlangSchalter";
 import { ANSICHT_EVENT, HilfeKnopf, KontoKnopf } from "./Konto";
 import { D } from "@/lib/spieldaten";
 import LigaWahl from "./LigaWahl";
@@ -37,6 +38,7 @@ export function Kopf({ nav, rechts }: { nav?: React.ReactNode; rechts?: React.Re
         {rechts}
         <HilfeKnopf />
         <KontoKnopf />
+        <KlangSchalter />
         <ThemeSchalter />
       </div>
     </header>

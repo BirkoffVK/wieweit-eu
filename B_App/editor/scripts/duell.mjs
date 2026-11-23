@@ -1,10 +1,12 @@
-// Sprint 19 – duel-pitanja (odluke Kresimira 22. 11. 2026, A_Doku/AC_Sprint/19_Sprint_Duell.md, prompt 19a):
+// Sprint 19 – duel-pitanja (odluke Kresimira 22. 11. 2026, A_Doku/AC_Sprint/19_Sprint_Duell.md, prompti 19a_Prompt_V9_…):
 // uvoz Excel datoteka koje pravi ChatGPT (content/duell/eingang/duell_<paket>.xlsx) i provjera svih duel-pitanja.
 //
 //   npm run duell                     uvoz svih .xlsx iz content/duell/eingang/ → content/duell/<liga>/<paket>.yaml
 //                                     (postoji li već: <paket>.neu.yaml – uređeno se ne pregazi) + izvještaj
 //   npm run duell -- --ueberschreiben postojeći <paket>.yaml se prepisuje (samo ako u njemu još ništa nije odobreno)
 //   npm run duell -- --pruefen        samo provjera svih content/duell/**/*.yaml (i testnih pitanja)
+//   npm run duell -- --freigabe       uvoz kao gore; pitanja sa status ok i bez pogreške (F) odmah dobiju freigabe: true
+//                                     (QA-Excel nakon drugog prolaza – odluka Kresimira 23. 11. 2026)
 //
 // Izvještaj: content/duell/pruefbericht.md (pogreške = pitanje ne ide u igru dok se ne ispravi; upozorenja = pogledati).
 // U igru (baza, Sprint 19b) idu samo pitanja sa status ok, bez pogrešaka i s freigabe: true.
@@ -41,6 +43,7 @@ const MAX_ERKL = 200;
 const args = process.argv.slice(2);
 const NUR_PRUEFEN = args.includes("--pruefen");
 const UEBERSCHREIBEN = args.includes("--ueberschreiben");
+const FREIGABE = args.includes("--freigabe");
 
 // ───────────── naši pojmovi (provjera kodova): Katalog DE i Regio ─────────────
 function yamlDateien(dir) {
@@ -229,7 +232,6 @@ function auswerten(titel, fragen, liga) {
     `## ${titel}`,
     `${fragen.length} redaka · pogreške ${zeilenF.length} · upozorenja ${zeilenW.length}`,
     `Različitih pitanja: ${fz.size} od ${[...fz.values()].reduce((s, n) => s + n, 0)} · težina: ${Object.entries(sch).map(([k, n]) => `${k} ${n}`).join(", ")}`,
-    oft.length ? `Netočni odgovori češće od 3×: ${oft.slice(0, 15).map(([t, n]) => `${t} ${n}×`).join(", ")}${oft.length > 15 ? ` … (+${oft.length - 15})` : ""}` : "Netočni odgovori: nijedan češće od 3×",
     ""
   );
   if (zeilenF.length) bericht.push("**Pogreške**", ...zeilenF, "");
@@ -268,8 +270,13 @@ if (NUR_PRUEFEN) {
       freigabe: false,
     }));
     auswerten(`${name} → ${liga}/${paket}`, fragen, liga);
+    let frei = 0;
+    if (FREIGABE)
+      for (const f of fragen)
+        if (f.status === "ok" && !(f.pruefung ?? []).some((x) => x.startsWith("F:"))) { f.freigabe = true; frei++; }
+    if (FREIGABE) bericht.push(`freigabe: true za ${frei} od ${fragen.length} pitanja (--freigabe)`, "");
     const pfad = paketSchreiben(paket, liga, datei, fragen);
-    console.log(`duell: ${name} → ${path.relative(B_APP, pfad)} (${fragen.length} redaka)`);
+    console.log(`duell: ${name} → ${path.relative(B_APP, pfad)} (${fragen.length} redaka${FREIGABE ? `, freigabe ${frei}` : ""})`);
   }
 }
 

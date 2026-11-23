@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Wie weit? – Admin</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header>
+    <h1>Wie weit? <span>Admin</span></h1>
+    <div id="kopf-rechts" hidden>
+      <span id="offen-zahl" class="badge" title="offene Antworten">0</span>
+      <button id="abmelden" class="leise">Abmelden</button>
+    </div>
+  </header>
+
+  <main>
+    <p id="meldung" class="meldung" hidden></p>
+
+    <!-- 1. Anmeldung: E-Mail + Passwort -->
+    <form id="login" class="karte" method="post" hidden>
+      <h2>Anmelden</h2>
+      <label>E-Mail <input id="login-email" type="email" autocomplete="username" required></label>
+      <label>Passwort <input id="login-pw" type="password" autocomplete="current-password" required></label>
+      <button type="submit">Weiter</button>
+    </form>
+
+    <!-- 2a. zweiter Faktor: Code aus der Authenticator-App -->
+    <form id="mfa" class="karte" method="post" hidden>
+      <h2>Code aus der Authenticator-App</h2>
+      <label>6-stelliger Code <input id="mfa-code" inputmode="numeric" autocomplete="one-time-code" pattern="\d{6}" maxlength="6" required></label>
+      <button type="submit">Bestätigen</button>
+    </form>
+
+    <!-- 2b. erstes Mal: Authenticator-App einrichten -->
+    <form id="enroll" class="karte" method="post" hidden>
+      <h2>Authenticator-App einrichten (einmalig)</h2>
+      <p>QR-Code mit der App scannen (z. B. Google Authenticator, Microsoft Authenticator, Aegis) und den Code eingeben.</p>
+      <img id="enroll-qr" alt="QR-Code">
+      <p class="leise">Ohne Kamera: Schlüssel <code id="enroll-secret"></code></p>
+      <label>6-stelliger Code <input id="enroll-code" inputmode="numeric" autocomplete="one-time-code" pattern="\d{6}" maxlength="6" required></label>
+      <button type="submit">Einrichten</button>
+    </form>
+
+    <!-- 3. Warteschlange -->
+    <section id="queue" hidden>
+      <details id="llm" class="llm" open>
+        <summary><b>LLM-Hilfe</b> <span class="leise">– Prompt kopieren → in LLM einfügen → Antwort hier einfügen → Anwenden</span></summary>
+        <div id="llm-gruppen"></div>
+      </details>
+      <div class="filter">
+        <label>Status
+          <select id="f-status">
+            <option value="pending" selected>Offen</option>
+            <option value="erledigt">Erledigt (alle)</option>
+            <option value="heute">Heute gültig</option>
+            <option value="dauerhaft">Dauerhaft</option>
+            <option value="alias">Alias</option>
+            <option value="falsch">Falsch</option>
+            <option value="">Alle</option>
+          </select>
+        </label>
+        <label>ab Datum <input id="f-ab" type="date"></label>
+        <button id="neu-laden" class="leise">Neu laden</button>
+        <span id="stand" class="leise"></span>
+      </div>
+      <div id="liste"></div>
+    </section>
+  </main>
+
+  <script src="vendor/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

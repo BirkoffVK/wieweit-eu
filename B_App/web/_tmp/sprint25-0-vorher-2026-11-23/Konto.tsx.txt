@@ -1,0 +1,360 @@
+"use client";
+// Račun igrača (Sprint 02, odluka 17. 11. 2026): prijava samo e-poštom, 6-znamenkastim kodom (bez lozinke).
+// Bez prijave igra se anonimno na ovom uređaju; s računom su službene vožnje na svim uređajima.
+import { useEffect, useState } from "react";
+import { SERVER_AKTIV, abmelden, codeBestaetigen, codeSenden, kontoLaden, type CodeArt, type Konto } from "@/lib/server";
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+// Obavijest nakon prijave na postojeći račun (18. 11. 2026, odluka Kresimira): stranica se osvježi odmah,
+// a poruka ostaje u prozoru dok je igrač ne zatvori (OK) – ne nestaje sama. Sprema se u sessionStorage prije
+// osvježavanja; isto i kad spajanje dovrši Spiel.tsx pri otvaranju igre.
+const HINWEIS_KEY = "wieweit-konto-hinweis";
+
+export function anmeldeHinweis(r: { verschoben: number; nicht_offiziell: number } | null): string {
+  const basis =
+    r && r.verschoben > 0
+      ? "Angemeldet ✓ Deine Fahrten von diesem Gerät wurden übernommen."
+      : "Angemeldet ✓ Deine offiziellen Fahrten sind jetzt auf allen Geräten gespeichert.";
+  const n = r?.nicht_offiziell ?? 0;
+  if (!n) return basis;
+  return `${basis} ${n} ${n === 1 ? "Fahrt gilt" : "Fahrten gelten"} jetzt als „nicht offiziell“, weil du am selben Tag schon früher gefahren bist.`;
+}
+
+export function hinweisMerken(text: string) {
+  try {
+    sessionStorage.setItem(HINWEIS_KEY, text);
+  } catch {}
+}
+
+// Ikona računa u zaglavlju (18. 11. 2026, odluka Kresimira): siva = anonimno, zelena kvačica = prijavljen.
+// Dodir otvara „Fahrgast“ (02e: ime, Heimat, bilanca, prijava/odjava, podaci) – preko događaja, jer zaglavlje
+// ne zna za navigaciju (Spiel.tsx sluša).
+export const ANSICHT_EVENT = "wieweit:ansicht";
+
+// Sprint 15 (A2, 20. 11. 2026): odjeljci Fahrgasta imaju id „fg-<bereich>“; tekstovi i poveznice skaču ravno na njih.
+// Odjeljci se iscrtavaju tek nakon učitavanja (profilLaden, kontoLaden …), pa se čeka da element postoji i da se
+// raspored smiri; tek onda pomak (bez glatkog pomicanja uz prefers-reduced-motion). Igrač koji sam pomiče stranicu
+// prekida skok. Isto radi adresa ?ansicht=fahrgast&bereich=abo (Spiel.tsx).
+export type FahrgastBereich = "konto" | "abo" | "fahrtenbuch" | "erfolge" | "bilanz" | "name" | "heimat" | "daten";
+export const FAHRGAST_BEREICHE: FahrgastBereich[] = ["konto", "abo", "fahrtenbuch", "erfolge", "bilanz", "name", "heimat", "daten"];
+let bereichLauf = 0;
+
+export function bereichZeigen(bereich: string) {
+  if (!FAHRGAST_BEREICHE.includes(bereich as FahrgastBereich)) return;
+  const lauf = ++bereichLauf;
+  const start = Date.now();
+  let abbruch = false;
+  const stopp = () => (abbruch = true);
+  const ereignisse = ["wheel", "touchstart", "keydown"];
+  ereignisse.forEach((e) => window.addEventListener(e, stopp, { passive: true }));
+  const ende = () => ereignisse.forEach((e) => window.removeEventListener(e, stopp));
+  const ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let letzte: number | null = null;
+  let gleich = 0;
+  const lage = (el: HTMLElement) => Math.round(el.getBoundingClientRect().top + window.scrollY);
+  const schritt = () => {
+    if (abbruch || lauf !== bereichLauf) return ende();
+    const el = document.getElementById(`fg-${bereich}`);
+    if (el) {
+      const y = lage(el);
+      gleich = y === letzte ? gleich + 1 : 0;
+      letzte = y;
+      // raspored miran (3 × 60 ms ista pozicija) ili najviše 4 s čekanja
+      if (gleich >= 3 || Date.now() - start > 4000) {
+        el.scrollIntoView({ behavior: ruhig ? "auto" : "smooth", block: "start" });
+        // ispravak ako se sadržaj iznad još pomaknuo (npr. kasno učitan Abo)
+        window.setTimeout(() => {
+          if (!abbruch && lauf === bereichLauf && Math.abs(lage(el) - y) > 8) el.scrollIntoView({ behavior: "auto", block: "start" });
+          ende();
+        }, 900);
+        return;
+      }
+    } else if (Date.now() - start > 6000) return ende();
+    window.setTimeout(schritt, 60);
+  };
+  window.setTimeout(schritt, 60);
+}
+
+// otvori Fahrgast (i kad je već otvoren) i po želji skoči na odjeljak
+export function fahrgastOeffnen(bereich?: FahrgastBereich) {
+  window.dispatchEvent(new CustomEvent(ANSICHT_EVENT, { detail: "fahrgast" }));
+  if (bereich) bereichZeigen(bereich);
+}
+
+// Sprint 15 (A4, odluka Kresimira 20. 11. 2026): pri odjavi se brišu spremljeni dani računa u pregledniku (sve lige),
+// inače gost vidi današnju vožnju računa kao „offiziell“ (Partie čita wieweit:<liga>:v3:tag:N). Tema ostaje.
+const KONTO_SPEICHER = /^wieweit:[^:]+:(v3:tag:|ergebnisse$|nachberechnet:)/;
+export function kontoSpeicherLeeren() {
+  try {
+    for (const k of Object.keys(localStorage)) if (KONTO_SPEICHER.test(k)) localStorage.removeItem(k);
+  } catch {}
+}
+
+// 04e: upute („So funktioniert's“) – odluka Kresimira 19. 11. 2026: tekst s uputama makne se s Heute, ostaje samo „?“
+export function HilfeKnopf() {
+  return (
+    <button
+      className="thema hilfe-knopf"
+      title="So funktioniert's"
+      aria-label="So funktioniert's"
+      onClick={() => window.dispatchEvent(new CustomEvent(ANSICHT_EVENT, { detail: "regeln" }))}
+    >
+      ?
+    </button>
+  );
+}
+
+// Sprint 15 (A3): gost – na širem zaslonu pilula s natpisom „Anmelden“ (na uskom samo ikona, CSS), skok na prijavu;
+// prijavljen – ikona s kvačicom, otvara Fahrgast na vrhu
+export function KontoKnopf() {
+  const [konto, setKonto] = useState<Konto | null>(null);
+  useEffect(() => {
+    if (!SERVER_AKTIV) return;
+    kontoLaden()
+      .then(setKonto)
+      .catch(() => setKonto(null));
+  }, []);
+  if (!SERVER_AKTIV || !konto) return null;
+  const an = !konto.anonym;
+  const titel = an ? `Konto: ${konto.email}` : "Anmelden";
+  return (
+    <button
+      className={`thema konto-knopf${an ? " an" : " gast"}`}
+      title={an ? `Angemeldet als ${konto.email}` : "Anmelden – deine Fahrten auf allen Geräten"}
+      aria-label={titel}
+      onClick={() => (an ? fahrgastOeffnen() : fahrgastOeffnen("konto"))}
+    >
+      <span className="konto-figur" aria-hidden>
+        👤
+      </span>
+      {an ? (
+        <span className="konto-haken" aria-hidden>
+          ✓
+        </span>
+      ) : (
+        <span className="konto-text" aria-hidden>
+          Anmelden
+        </span>
+      )}
+    </button>
+  );
+}
+
+export function KontoHinweis() {
+  const [text, setText] = useState<string | null>(null);
+  useEffect(() => {
+    try {
+      setText(sessionStorage.getItem(HINWEIS_KEY));
+    } catch {}
+  }, []);
+  if (!text) return null;
+  function schliessen() {
+    try {
+      sessionStorage.removeItem(HINWEIS_KEY);
+    } catch {}
+    setText(null);
+  }
+  return (
+    <div className="konto-hinweis-hg" role="dialog" aria-modal="true" onClick={schliessen}>
+      <div className="konto-hinweis" onClick={(e) => e.stopPropagation()}>
+        <p className="konto-ok">{text}</p>
+        <button className="knopf haupt" onClick={schliessen} autoFocus>
+          OK
+        </button>
+      </div>
+    </div>
+  );
+}
+
+// Sprint 15 (A1): s „titel“ (Fahrgast) kutija sama piše naslov odjeljka – „Anmelden“ za gosta, „Konto“ kad je prijavljen –
+// s id-om fg-konto (skok iz poveznica). Kompaktna verzija (Tagesbilanz, A5) otvara obrazac na mjestu.
+export function KontoBox({ kompakt = false, titel = false }: { kompakt?: boolean; titel?: boolean }) {
+  const [konto, setKonto] = useState<Konto | null>(null);
+  const [offen, setOffen] = useState(!kompakt);
+  const [email, setEmail] = useState("");
+  const [code, setCode] = useState("");
+  const [art, setArt] = useState<CodeArt | null>(null);
+  const [laeuft, setLaeuft] = useState(false);
+  const [meldung, setMeldung] = useState<string | null>(null);
+  const [fertig, setFertig] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!SERVER_AKTIV) return;
+    kontoLaden()
+      .then(setKonto)
+      .catch(() => setKonto(null));
+  }, []);
+
+  if (!SERVER_AKTIV || !konto) return null;
+
+  const kopf = (t: string) =>
+    titel ? (
+      <h3 id="fg-konto" className="fg-titel">
+        {t}
+      </h3>
+    ) : null;
+
+  async function senden(ev?: React.FormEvent) {
+    ev?.preventDefault();
+    const e = email.trim().toLowerCase();
+    if (!EMAIL.test(e)) return setMeldung("Bitte eine gültige E-Mail-Adresse eingeben.");
+    setLaeuft(true);
+    setMeldung(null);
+    try {
+      setArt(await codeSenden(e));
+      setEmail(e);
+      setCode("");
+    } catch (err) {
+      setMeldung(err instanceof Error ? err.message : String(err));
+    } finally {
+      setLaeuft(false);
+    }
+  }
+
+  async function bestaetigen(ev: React.FormEvent) {
+    ev.preventDefault();
+    if (!art || !/^\d{6,10}$/.test(code.replace(/\s/g, ""))) return setMeldung("Bitte den Code aus der E-Mail eingeben.");
+    setLaeuft(true);
+    setMeldung(null);
+    try {
+      const r = await codeBestaetigen(email, code, art);
+      if (art === "verbinden") {
+        // isti igrač, sada s e-poštom: povijest je već tu
+        setKonto({ anonym: false, email });
+        setFertig("Gespeichert ✓ Deine Fahrten sind jetzt mit deiner E-Mail verbunden.");
+      } else {
+        // poruka se pokaže nakon osvježavanja (KontoHinweis) i ostaje do OK; igra učitava službene vožnje računa
+        hinweisMerken(anmeldeHinweis(r));
+        window.location.reload();
+      }
+      setArt(null);
+    } catch (err) {
+      setMeldung(err instanceof Error ? err.message : String(err));
+    } finally {
+      setLaeuft(false);
+    }
+  }
+
+  // A4: odjava s porukom i čistim stanjem; adresa bez ?ansicht=… → nakon osvježavanja Heute s porukom (KontoHinweis)
+  async function abmeldenJetzt() {
+    setLaeuft(true);
+    setMeldung(null);
+    try {
+      await abmelden();
+      kontoSpeicherLeeren();
+      hinweisMerken(
+        "Abgemeldet ✓ Du spielst auf diesem Gerät jetzt als Gast. Deine Fahrten bleiben in deinem Konto gespeichert – melde dich wieder an, um sie zu sehen."
+      );
+      window.location.href = window.location.pathname;
+    } catch (err) {
+      setMeldung(err instanceof Error ? err.message : String(err));
+      setLaeuft(false);
+    }
+  }
+
+  if (!konto.anonym)
+    return (
+      <>
+        {kopf("Konto")}
+        <div className="konto-box">
+          {fertig && <p className="konto-ok">{fertig}</p>}
+          <p>
+            Angemeldet als <b>{konto.email}</b>. Deine offiziellen Fahrten sind auf allen Geräten gespeichert.
+          </p>
+          <button className="knopf" disabled={laeuft} onClick={abmeldenJetzt}>
+            {laeuft ? "…" : "Abmelden"}
+          </button>
+          <p className="leise klein">Nach dem Abmelden spielst du auf diesem Gerät als Gast weiter. Deine Fahrten bleiben in deinem Konto gespeichert.</p>
+          {meldung && <p className="meldung">{meldung}</p>}
+        </div>
+      </>
+    );
+
+  if (!offen)
+    return (
+      <div className="konto-box kompakt">
+        <span>📱 Deine Fahrten auf allen Geräten – mit E-Mail anmelden, ohne Passwort.</span>
+        <button className="knopf" onClick={() => setOffen(true)}>
+          Anmelden
+        </button>
+      </div>
+    );
+
+  return (
+    <>
+    {kopf(fertig ? "Konto" : "Anmelden")}
+    <div className="konto-box">
+      {fertig && <p className="konto-ok">{fertig}</p>}
+      {!fertig && !art && (
+        <p className="leise klein">
+          Mit deiner E-Mail meldest du dich an oder legst ein Konto an – wir schicken dir einen Code. Kein Passwort, kein Newsletter. Ohne
+          Anmeldung spielst du als Gast auf diesem Gerät.
+        </p>
+      )}
+      {!art && !fertig && (
+        <form className="eingabe konto-form" onSubmit={senden}>
+          <label className="konto-label" htmlFor={kompakt ? "konto-email-k" : "konto-email"}>
+            E-Mail
+          </label>
+          <input
+            id={kompakt ? "konto-email-k" : "konto-email"}
+            type="email"
+            value={email}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              setMeldung(null);
+            }}
+            placeholder="deine@email.de"
+            autoComplete="email"
+            inputMode="email"
+          />
+          <button className="knopf haupt" disabled={laeuft || !email.trim()}>
+            {laeuft ? "…" : "Code senden"}
+          </button>
+        </form>
+      )}
+      {art && (
+        <>
+          <p>
+            Wir haben dir einen Code an <b>{email}</b> geschickt. Schau auch im Spam-Ordner nach.
+          </p>
+          <form className="eingabe" onSubmit={bestaetigen}>
+            <input
+              value={code}
+              onChange={(e) => {
+                setCode(e.target.value);
+                setMeldung(null);
+              }}
+              placeholder="123456"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              maxLength={12}
+            />
+            <button className="knopf haupt" disabled={laeuft || !code.trim()}>
+              {laeuft ? "…" : "Bestätigen"}
+            </button>
+          </form>
+          <div className="zeile konto-links">
+            <button className="knopf" type="button" disabled={laeuft} onClick={() => senden()}>
+              Neuen Code senden
+            </button>
+            <button
+              className="knopf"
+              type="button"
+              disabled={laeuft}
+              onClick={() => {
+                setArt(null);
+                setCode("");
+              }}
+            >
+              Andere E-Mail
+            </button>
+          </div>
+        </>
+      )}
+      {meldung && <p className="meldung">{meldung}</p>}
+    </div>
+    </>
+  );
+}

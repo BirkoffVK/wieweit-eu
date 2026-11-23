@@ -17,6 +17,10 @@ export const viewport: Viewport = {
   ],
 };
 
+// Sprint 22: Cloudflare Web Analytics – brojanje posjeta bez kolačića (odluka Kresimira 23. 11. 2026).
+// Token je javan (stoji u stranici); upisuje se u .env.local tek kod objave. Prazno (lokalno) = nema skripte.
+const CF_ANALYTICS = process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN ?? "";
+
 // tema prije prvog crtanja, bez bljeska
 const themaSkript = `try{document.documentElement.dataset.theme=localStorage.getItem("wieweit:theme")||"hell"}catch(e){document.documentElement.dataset.theme="hell"}`;
 
@@ -26,7 +30,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: themaSkript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        {CF_ANALYTICS ? (
+          <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: CF_ANALYTICS })} />
+        ) : null}
+      </body>
     </html>
   );
 }

@@ -11,9 +11,10 @@ import { zonenDatum } from "@/lib/fahrt";
 import { fahrzeugById } from "@/lib/netz";
 import { km2Text, prozText } from "@/lib/spieldaten";
 import { L, ligaInfo, ligaLaden, ligaName, type Liga } from "@/lib/liga";
-import { serverFahrt, type ServerFahrt, type ServerTeil } from "@/lib/server";
+import { SERVER_AKTIV, duellFahrtenbuch, serverFahrt, type DuellTag, type ServerFahrt, type ServerTeil } from "@/lib/server";
 import { fahrgastOeffnen } from "./Konto";
 import { BahnhofLink } from "./BahnhofLink";
+import { SponsorFuer } from "./Sponsor";
 
 // Sprint 15 (A2): poveznica na odjeljak Abo u Fahrgastu
 const ZumAbo = () => (
@@ -64,6 +65,25 @@ function useLiga(spiel: string): Liga | null {
   return l;
 }
 
+// Sprint 19c (odluka Kresimira 20. 11. 2026): završeni dueli u kalendaru (dan završetka) s protivnikom i rezultatom – ⚔️ u danu.
+// Gost / baza bez 19b: prazno bez greške.
+function useDuelleImMonat(monat: string): DuellTag[] {
+  const [d, setD] = useState<DuellTag[]>([]);
+  useEffect(() => {
+    if (!SERVER_AKTIV) return;
+    let weg = false;
+    const bis = new Date(Date.UTC(Number(monat.slice(0, 4)), Number(monat.slice(5, 7)), 0)).toISOString().slice(0, 10);
+    duellFahrtenbuch(`${monat}-01`, bis)
+      .then((x) => !weg && setD(x ?? []))
+      .catch(() => !weg && setD([]));
+    return () => {
+      weg = true;
+    };
+  }, [monat]);
+  return d;
+}
+const duellErgebnis = (e: DuellTag["ergebnis"]) => (e === "sieg" ? "gewonnen" : e === "niederlage" ? "verloren" : "unentschieden");
+
 export default function Fahrtenbuch({ liste, archiv }: { liste: FahrtbuchZeile[]; archiv: boolean }) {
   const heute = zonenDatum(Date.now());
   const g = gestern();
@@ -73,6 +93,8 @@ export default function Fahrtenbuch({ liste, archiv }: { liste: FahrtbuchZeile[]
   const reihe = (a: FahrtbuchZeile, b: FahrtbuchZeile) => (a.spiel === L.id ? -1 : b.spiel === L.id ? 1 : a.spiel.localeCompare(b.spiel));
   const [wahl, setWahl] = useState<string | null>(null);
   const [monat, setMonat] = useState(heute.slice(0, 7));
+  const duelle = useDuelleImMonat(monat);
+  const duelleAm = (d: string) => duelle.filter((x) => x.tag === d);
   // poveznica dana (npr. iz e-pošte ili spremljena): otvori taj dan i njegov mjesec
   useEffect(() => {
     const d = new URLSearchParams(window.location.search).get(URL_PARAM);
@@ -137,6 +159,14 @@ export default function Fahrtenbuch({ liste, archiv }: { liste: FahrtbuchZeile[]
         {Array.from({ length: tage }, (_, k) => {
           const d = `${monat}-${String(k + 1).padStart(2, "0")}`;
           const fs = [...(proTag.get(d) ?? [])].sort(reihe);
+          const du = duelleAm(d).length;
+          if (!fs.length && du)
+            return (
+              <a key={d} href={link(d)} onClick={(ev) => waehlen(d, ev)} className={`fb-kal-tag leer mit-duell${d === heute ? " heute" : ""}${wahl === d ? " gewaehlt" : ""}`}>
+                <span className="fb-kal-nr">{k + 1}</span>
+                <span className="fb-kal-duell" aria-label={`${du} Duell${du > 1 ? "e" : ""}`}>⚔️</span>
+              </a>
+            );
           if (!fs.length)
             return (
               <span key={d} className={`fb-kal-tag leer${d === heute ? " heute" : ""}`}>
@@ -156,6 +186,11 @@ export default function Fahrtenbuch({ liste, archiv }: { liste: FahrtbuchZeile[]
             >
               <span className="fb-kal-nr">{k + 1}</span>
               <span className="fb-kal-km">{f.hin.radar ? "📸" : Math.round(f.km ?? 0)}</span>
+              {du > 0 && (
+                <span className="fb-kal-duell" aria-label={`${du} Duell${du > 1 ? "e" : ""}`}>
+                  ⚔️
+                </span>
+              )}
               {mehrereLigen && (
                 <span className="fb-kal-ligen">
                   {fs.map((x) => (
@@ -174,6 +209,11 @@ export default function Fahrtenbuch({ liste, archiv }: { liste: FahrtbuchZeile[]
           ) : (
             fahrten.map((e) => <TagFahrt key={e.spiel} e={e} offen={archiv || e.datum >= g} mitLiga={mehrereLigen} />)
           )}
+          {duelleAm(wahl).map((x) => (
+            <p key={x.id} className="fb-duell klein">
+              ⚔️ Duell gegen <b>{x.gegner ?? "Fahrgast"}</b> · {x.punkte_ich} : {x.punkte_gegner} {duellErgebnis(x.ergebnis)}
+            </p>
+          ))}
         </div>
       )}
     </>
@@ -224,12 +264,13 @@ function Detail({ datum, spiel, liga }: { datum: string; spiel: string; liga: Li
   if (!f || !liga) return <p className="leise klein">Lädt …</p>;
   return (
     <div className="fb-detail">
-      <Teil teil={f.hin} von={f.von} liga={liga} />
+      <Teil teil={f.hin} von={f.von} liga={liga} datum={datum} spiel={spiel} />
     </div>
   );
 }
 
-function Teil({ teil, von, liga }: { teil: ServerTeil; von: string; liga: Liga }) {
+// Sprint 23: sponzor vozila na dan te vožnje (povijest ostaje – zakup po datumu)
+function Teil({ teil, von, liga, datum, spiel }: { teil: ServerTeil; von: string; liga: Liga; datum: string; spiel: string }) {
   const ende = teil.ende;
   const name = (id: string) => liga.ST[id]?.name ?? id;
   return (
@@ -255,6 +296,7 @@ function Teil({ teil, von, liga }: { teil: ServerTeil; von: string; liga: Liga }
             <span className="fb-km">{e?.km ? `+${Math.round(e.km)} km` : "0 km"}</span>
             <span className="fb-info">
               {k + 1} · {fz?.name ?? "kein Treffer"} · <b>{antwort}</b>
+              {e?.antwort != null && <SponsorFuer spiel={spiel} fahrzeug={fz?.id} datum={datum} kurz />}
             </span>
           </li>
         );

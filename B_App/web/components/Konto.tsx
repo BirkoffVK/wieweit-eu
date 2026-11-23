@@ -1,10 +1,18 @@
 "use client";
-// Račun igrača (Sprint 02, odluka 17. 11. 2026): prijava samo e-poštom, 6-znamenkastim kodom (bez lozinke).
+// Račun igrača (Sprint 02, odluka 17. 11. 2026): prijava e-poštom, 6-znamenkastim kodom (bez lozinke).
+// Sprint 25-0 (odluka Kresimira 23. 11. 2026): uz to prijava Googleom – isti tok, bez koda (lib/server.ts, oauth*).
 // Bez prijave igra se anonimno na ovom uređaju; s računom su službene vožnje na svim uređajima.
 import { useEffect, useState } from "react";
-import { SERVER_AKTIV, abmelden, codeBestaetigen, codeSenden, kontoLaden, type CodeArt, type Konto } from "@/lib/server";
+import { SERVER_AKTIV, abmelden, codeBestaetigen, codeSenden, kontoLaden, oauthRueckkehr, oauthStarten, type CodeArt, type Konto } from "@/lib/server";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+// Sprint 25-0: Google odbija prijavu u preglednicima unutar aplikacija (Instagram, TikTok, Facebook …) – ondje se gumb
+// ne prikazuje i ostaje e-pošta s kodom (pravilo iz B_App/CLAUDE.md: prijava mora raditi i u tim preglednicima).
+const IN_APP = /FBAN|FBAV|FB_IAB|Instagram|TikTok|musical_ly|Bytedance|Snapchat|Line\/|; wv\)/i;
+const googleMoeglich = () => typeof navigator !== "undefined" && !IN_APP.test(navigator.userAgent);
+// službeni Googleov znak (preuzeo Kresimir s developers.google.com/identity/branding-guidelines), datoteka se ne mijenja
+const GOOGLE_ZEICHEN = `${process.env.NEXT_PUBLIC_WIEWEIT_BASEPATH ?? ""}/anmelden/google-g.png`;
 
 // Obavijest nakon prijave na postojeći račun (18. 11. 2026, odluka Kresimira): stranica se osvježi odmah,
 // a poruka ostaje u prozoru dok je igrač ne zatvori (OK) – ne nestaje sama. Sprema se u sessionStorage prije
@@ -36,8 +44,8 @@ export const ANSICHT_EVENT = "wieweit:ansicht";
 // Odjeljci se iscrtavaju tek nakon učitavanja (profilLaden, kontoLaden …), pa se čeka da element postoji i da se
 // raspored smiri; tek onda pomak (bez glatkog pomicanja uz prefers-reduced-motion). Igrač koji sam pomiče stranicu
 // prekida skok. Isto radi adresa ?ansicht=fahrgast&bereich=abo (Spiel.tsx).
-export type FahrgastBereich = "konto" | "abo" | "fahrtenbuch" | "bilanz" | "name" | "heimat" | "daten";
-export const FAHRGAST_BEREICHE: FahrgastBereich[] = ["konto", "abo", "fahrtenbuch", "bilanz", "name", "heimat", "daten"];
+export type FahrgastBereich = "konto" | "abo" | "fahrtenbuch" | "erfolge" | "bilanz" | "name" | "heimat" | "daten";
+export const FAHRGAST_BEREICHE: FahrgastBereich[] = ["konto", "abo", "fahrtenbuch", "erfolge", "bilanz", "name", "heimat", "daten"];
 let bereichLauf = 0;
 
 export function bereichZeigen(bereich: string) {
@@ -147,6 +155,23 @@ export function KontoHinweis() {
     try {
       setText(sessionStorage.getItem(HINWEIS_KEY));
     } catch {}
+    // Sprint 25-0: povratak s Googlea – poruka u istom prozoru (ostaje do OK)
+    if (SERVER_AKTIV)
+      oauthRueckkehr()
+        .then((stand) => {
+          const t =
+            stand === "verbunden"
+              ? "Gespeichert ✓ Deine Fahrten sind jetzt mit deinem Google-Konto verbunden."
+              : stand === "angemeldet"
+                ? anmeldeHinweis(null)
+                : stand === "fehler"
+                  ? "Die Anmeldung mit Google hat nicht geklappt. Versuch es noch einmal oder nimm deine E-Mail."
+                  : null;
+          if (!t) return;
+          hinweisMerken(t);
+          setText(t);
+        })
+        .catch(() => {});
   }, []);
   if (!text) return null;
   function schliessen() {
@@ -236,6 +261,18 @@ export function KontoBox({ kompakt = false, titel = false }: { kompakt?: boolean
     }
   }
 
+  // Sprint 25-0: odlazak na Google; pri uspjehu se stranica napušta, pa se „laeuft“ vraća samo kod greške
+  async function mitGoogle() {
+    setLaeuft(true);
+    setMeldung(null);
+    try {
+      await oauthStarten("google");
+    } catch (err) {
+      setMeldung(err instanceof Error ? err.message : String(err));
+      setLaeuft(false);
+    }
+  }
+
   // A4: odjava s porukom i čistim stanjem; adresa bez ?ansicht=… → nakon osvježavanja Heute s porukom (KontoHinweis)
   async function abmeldenJetzt() {
     setLaeuft(true);
@@ -286,6 +323,15 @@ export function KontoBox({ kompakt = false, titel = false }: { kompakt?: boolean
     {kopf(fertig ? "Konto" : "Anmelden")}
     <div className="konto-box">
       {fertig && <p className="konto-ok">{fertig}</p>}
+      {!fertig && !art && googleMoeglich() && (
+        <>
+          <button className="knopf google-knopf" type="button" disabled={laeuft} onClick={mitGoogle}>
+            <img src={GOOGLE_ZEICHEN} alt="" width={40} height={40} />
+            <span>Mit Google anmelden</span>
+          </button>
+          <hr className="konto-trenner" />
+        </>
+      )}
       {!fertig && !art && (
         <p className="leise klein">
           Mit deiner E-Mail meldest du dich an oder legst ein Konto an – wir schicken dir einen Code. Kein Passwort, kein Newsletter. Ohne

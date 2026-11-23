@@ -1,99 +1,169 @@
-# Wie weit? – stanje projekta (20. 11. 2026, 09:35)
+# Wie weit? – stanje projekta (23. 11. 2026, 18:30 – nakon procjene UI/UX, nove numeracije sprintova i novog sažetka)
 
-Projektna mapa: `C:\B_U_26\wieweit-eu` (A_Doku = dokumentacija, B_App = sadržaj i igra). Glavni dokument: `A_Doku/AA_Strategija/wie-weit-projekt-sazetak.md`. Pravila za rad: `B_App/CLAUDE.md`. Web stranica studija: `C:\B_U_26\website` (aktivna: `dabrory-games-web/`).
-Ovo stanje postoji dvaput: u projektu (`claude/wieweit-stanje.md`) i na disku (`A_Doku/AA_Strategija/wie-weit-stanje.md`) – sadržaj je isti.
-**Koncept i sprintovi: `A_Doku/AC_Sprint/` – README, 00_MASTERPLAN, sprintovi 01–10.** Dokumente je predložio ChatGPT; **odluke se donose zajedno s Kresimirom** (pravilo u `AC_Sprint/README.md`): prije sprinta Claude prolazi pretpostavljena pravila, potvrđeno se upisuje s oznakom „odluka Kresimira, datum“. Stanje provedbe na kraju svakog sprint dokumenta i u tablici u `AC_Sprint/README.md`.
+Projektna mapa: `C:\B_U_26\wieweit-eu` (A_Doku = dokumentacija, B_App = sadržaj i igra). Glavni dokument:
+`A_Doku/AA_Strategija/wie-weit-projekt-sazetak.md`. Pravila za rad: `B_App/CLAUDE.md`. Web stranica studija:
+`C:\B_U_26\website` (aktivna: `dabrory-games-web/`).
+Sažetak je 23. 11. napisan iznova (načela projekta, igra danas, zarada, prijava, put do objave); verzija od 16. 11. je u
+`A_Doku/AA_Strategija/arhive/wie-weit-projekt-sazetak_2026-11-16.md`.
+Ovo stanje postoji dvaput: u projektu (`claude/wieweit-stanje.md`) i na disku (`A_Doku/AA_Strategija/wie-weit-stanje.md`)
+– sadržaj je isti. Prethodna verzija (20. 11.): `A_Doku/AA_Strategija/arhive/wie-weit-stanje_2026-11-20.md`.
+**Sprintovi: `A_Doku/AC_Sprint/`** – u korijenu sprintovi koji slijede (25–36), gotovi u `Done/`, neizvršeni nacrti u `Arhive-Not-Done/`,
+zlatna pravila i prompti za duel-pitanja u `KORIJEN-Sprint-21/`; tablica stanja u `README.md`, redoslijed u `PLAN_sljedeci_sprintovi.md`
+(u projektu `claude/wieweit-sljedeci-sprintovi.md`). Odluke se donose zajedno s Kresimirom („odluka Kresimira, datum“);
+prijedlog Claude nije odluka.
 
-## Način rada s Claudeom
-- **Ne testirati (build, preglednik, testovi iz sprintova) ako Kresimir to izričito ne traži.** Nakon koraka Claude napiše **što Kresimir treba testirati** (testne liste na kraju sprint dokumenata); Kresimir testira sam (`npm run mobil`, prije toga zaustaviti server). Claude pokreće samo `tsc --noEmit`, `deno check`, parser za SQL i generatore (plan, build-data, pruefen, supabase:sync, `tools/orte_plz.py`, `npm run daten` u worker). U **svom kontejneru** Claude provjerava migracije na lokalnom Postgresu 16 (`/tmp/pgdata`, port 5499, korisnik postgres, baza `t5` s testnim podacima; `03e_zeitplan` se preskače jer traži pg_cron/Vault), Worker (`wrangler dev` + lažni Supabase) i editor (playwright, lažna baza/Wikipedija) – to nije test igre kod Kresimira.
-- **Git radi samo Kresimir** – Claude ne pokreće ni `git status`. Ništa ne commitati ni pushati. Deploy na Supabase, SQL u SQL Editoru, `npm install` i upload/deploy pokreće Kresimir.
-- **Rad s PC-a:** mape `wieweit-eu` i `website` su spojene; male izmjene Claude radi izravno (`device_bash`, python read-modify-write, md5 prije/poslije); nove/veće datoteke: kontejner → `/mnt/user-data/outputs` → `device_commit_files` (**prije prepisivanja datoteke koja je mijenjana i izravno na uređaju: najprije je stageati natrag** – inače se izgubi izmjena). Brisanje nije dozvoljeno (premještanje u `_tmp` je u redu). Na uređaju (Linux VM) postoji `node` – Claude njime smije pokrenuti probne (`--trocken`) i jednokratne skripte nad sadržajem. `tsc` na uređaju: `node node_modules/typescript/bin/tsc --noEmit -p .` (web/, worker/).
-- **Windows Controlled Folder Access** ponekad blokira upis u `website\dabrory-games-web` – tada datoteku ostaviti u `website\_tmp\…`.
-- **Tajne** (`sb_secret_…`, lozinka baze, Scaleway/Zoho ključevi, `WIEWEIT_CRON_SECRET`, kasnije Anthropic API ključ) nikad u chat; secret samo u `web/.env.local`, nikad s prefiksom `NEXT_PUBLIC_`.
-- **Supabase CLI:** `--remote=fjbgvvpywfjjprdkdnxv`; kod `secrets set` je zadano odabrano **No** → strelicom na Yes.
-- **Testmodus ostaje** (`TESTMODUS` u `Spiel.tsx`; secret `WIEWEIT_TESTMODUS=1`; prije puštanja isključiti oboje).
+## Ukratko – gdje smo
+- **Nova numeracija i mape (odluka Kresimira 23. 11., 17:52):** sprintovi koji slijede su **25–36** – 25 greške i tekstovi · 26 mobitel ·
+  27 prvi dolazak · 28 Tagesbilanz · 29 navigacija i struktura · 30 Duell V2 · 31 pristupačnost i izgled · 32 Reisen / Bahnhöfe i ostatak ·
+  33 test s ljudima i njemački tekstovi (prije „21b“) · 34 završna UX korekcija i odluka „ide / ne ide“ (novo) · 35 SEO, privatnost, operativa
+  (prije 07) · 36 migracija, QA, lansiranje (prije 08). Novi dokumenti spajaju Claudeovu procjenu, **ChatGPT-ovu reviziju** (pročitana 23. 11.;
+  njezine dopune su u dokumentima kao prijedlozi) i odluke Kresimira. **Sprintovi 20, 22, 23 i 24 uzeti su kao istestirani** – napomene
+  „čeka test“ niže su time zastarjele. U starijim dijelovima ovog dokumenta brojevi 29–31, 21b, 07 i 08 su stari.
+- **Odluke Kresimira 23. 11. (18:11) – načela projekta:** prvo mobitel · pravilo 1.7 (svaka riječ mora zaslužiti mjesto) · Duell kao drugi
+  stup igre · „ako smo besplatni, onda smo besplatni“ (zarada od sponzora na vozilima) · put do objave 25 → 36 s testom s ljudima i odlukom
+  „ide / ne ide“ · pristupačnost kao dio izrade. Sve je u novom sažetku, odjeljak 1.
+- **Prijava (odluka Kresimira 23. 11., 18:11):** uz e-poštu s kodom dolazi i prijava **Googleom i Appleom** („to je danas standard“) – zamjenjuje
+  „bez Googlea i Applea“ od 17. 11. **Dodatak 25-0** (`AC_Sprint/25-0_Sprint_Prijava_Google_Apple.md`, odluka 18:30): Google odmah, prije Sprinta 25 – **ugrađen 23. 11.** (Google Cloud projekt „Wie weit“ na računu dabrory.games@gmail.com, stanje „Testing“; Supabase: Google-davatelj, „Allow manual linking“, Redirect URLs), **na računalu radi (test Kresimira 23. 11.)**; na mobitelu u kućnoj mreži povratak s Googlea završi na `localhost` – odluka: provjeriti na pravoj domeni (Sprint 36; dokument, odj. 8.1); ostale točke testne liste otvorene; Apple kad bude plaćen račun, prije Sprinta 33; bez prenumeriranja. Apple traži plaćeni Apple Developer račun i tajni ključ koji se obnavlja
+  svakih 6 mjeseci; Google ne radi u preglednicima unutar aplikacija (Instagram, TikTok), pa e-pošta ostaje; Facebook nije odlučen (traži provjeru tvrtke kod Mete).
+- **Sprintovi 01–18 gotovi i istestirani** (Kresimir 23. 11.). **Sve migracije do `20261124110000_sprint23_sponsoren.sql`
+  izvršene, `npm run supabase:sponsoren` pokrenut, `fahrt` deployan** (23. 11.). Pravo testiranje s više korisnika tek kad prva verzija ode na internet.
+- **Sprint 19 Duell ✅** (23. 11.): izazivač odmah igra cijeli duel (5 × 3, bira područja), protivnik kasnije ista pitanja;
+  20 s po pitanju; rezultat kad su oba gotova; i za goste; nakon duela Revanche / Teilen / poziv u ligu.
+- **Regio lige besplatne uz prijavu** (odluka 23. 11.: „ako smo besplatni, onda smo besplatni“ – posjete → sponzori).
+- **Sprint 20 Bahnpunkte i Erfolge ✅ izveden (23. 11.)** – migracije i deploy gotovi; `npm run supabase:erfolge` i test
+  (lista u `20_…`, odj. 8). Prijedlozi Claude (bonus 10/25/50, Rarität od 10 vožnji, Tagessieger samo Bundesliga,
+  Knapp daneben ≥ 95 %) potvrđeni.
+- **Sprint 22 Statistika i Mediadaten ✅ izveden (23. 11.)** – admin „Statistik“ (aktivni = vožnja ili duel, dan / tjedan /
+  mjesec, povratak D1/D7/D30, Regio kao približne regije, CSV, ispis u PDF), noćni snimak; Cloudflare Web Analytics
+  pripremljen (token prazan do objave). Migracije izvršene (23. 11.); **čeka test** (lista u `22_…`, odj. 10).
+- **Sprint 23 Sponzori na vozilima ✅ izveden (23. 11.)** – mjesto = vozilo u ligi; logo + „Anzeige“ nakon odgovora,
+  u Tagesbilanzu, legendi i Fahrtenbuchu; „Dein Logo hier?“; **povijest ostaje** (knjiga zakupa se nikad ne briše);
+  prikazi iz vožnji, klikovi, admin izvještaj i ponuda mjesta. Migracija i `supabase:sponsoren` (testni zakup Musterfirma)
+  gotovi (23. 11.); **čeka test** (lista u `23_…`, odj. 4).
+- **Sprint 24 Zvuk ✅ izveden (23. 11.)** – 17 zvukova koje je generirao Claude (`web/public/klang/`, zamjenjivi po imenu),
+  🔊/🔇 u zaglavlju i Mehr; vozilo / Signalstörung, cilj, radar, Erfolg, duel. Bez migracije i deploya; čeka test (`24_…`, odj. 4).
+- **Sprint 21 – procjena UI/UX gotova (23. 11., tri kruga)**: mapa `A_Doku/AC_Sprint/Arhive-Not-Done/Sprint21 - prva kontrola/`
+  (README, izvještaj, odluke, pravilo za tekst, sprint-dokumenti 25–31, 37 snimaka). 87 nalaza; **jedan težine 4: igra se
+  ruši pri povratku iz Regio lige u Bundesligu (O1, prvo u Sprintu 25)**; prema zlatnim pravilima 🟢 4 · 🟡 15 · 🔴 6.
+  Sprint 25 čeka Kresimirov znak. Iz prvog kruga: Najvažnije: nema uvoda za novog igrača; nakon vožnje se ne vide Bahnpunkte, usporedba je pogrešna i
+  **u bazi nema aktivnih Erfolga** (provjeriti, `npm run supabase:erfolge`); na mobitelu skrolanje do „Nächste Frage“;
+  Teilen na dnu, duel skriven; tekstovi još kažu „Regio mit dem Abo“. **Nalazi i sprintovi 25–31 prihvaćeni (Kresimir
+  23. 11.)**; dodan prolaz po tekstu (odj. 7: previše teksta, cilj oko trećine). Odluke 23. 11. nakon drugog i trećeg kruga:
+  duel po rundama kad su oba igrača online; teme duela = 24 grupe Kataloga (jednom ponuđena se u duelu ne ponavlja);
+  **zlatno pravilo 1.7 – tekst u igri** („može li se bez te riječi?“). **Sprint 25 još ne kreće – čeka Kresimirov znak.**
+- **Redoslijed (odluka Kresimira 23. 11.):** sprintovi 25 → 36 redom (25–32 ispravci iz procjene, 33 test s ljudima, 34 završna korekcija, 35 i 36 objava). **Ne žurimo online** – sve lokalno, na internet tek u 35/36.
+- **Duel-pitanja:** dva prolaza (Gemini prvi popis, ChatGPT QA; prompti `19a_Prompt_V9_1_…` i `…_2_…` u `KORIJEN-Sprint-21/`); kad Kresimir javi
+  da su pitanja u Excelu, ona su odobrena → `npm run duell -- --freigabe` (iz `B_App/editor`); u `eingang/` samo `_QA.xlsx`.
 - Javno ne ide dok sve nije istestirano. Marketinga još nema.
 
-## Hosting i e-pošta – odluke
-1. **Cloudflare + Supabase (Frankfurt)**; pravila provodi baza. Jedan Cloudflare **Worker „wieweit“** (`B_App/worker/`) služi statičnu igru i slaže javne stranice `/de/reisen/*`, `/de/bahnhof/*`, `sitemap.xml`, `robots.txt` iz baze (javni ključ, samo zbirni podaci); `/de/regio/…` rezervirano.
-2. **Provjera odgovora na serveru** – popisi odgovora ne idu u preglednik.
-3. **Računi na dabrory.games.** (Cloudflare račun je još na Nova.rjesenja@gmail – kasnije premjestiti.)
-4. **E-pošta ✅ (18. 11.):** Scaleway TEM (`noreply@mail.wieweit.com`), moderacija → `kontakt@wieweit.com`, ljudska pošta Zoho Mail Free (EU).
-- Troškovi: `claude/wieweit-kosten-erloese.md` (≈ 50–100 €/mj kod 10 000 igrača dnevno; realna konverzija 2–5 %). Moderacija preko Haiku API-ja ≈ 2–4 $/mj kod 10 000 igrača; procjena težine cijelog Kataloga: Haiku ≈ 0,30 $, Sonnet ≈ 6 $.
+## Način rada s Claudeom
+- **Ne testirati (build, preglednik, testovi iz sprintova) ako Kresimir to izričito ne traži.** Nakon koraka Claude
+  napiše **što Kresimir treba testirati** (testne liste na kraju sprint dokumenata); Kresimir testira sam
+  (`npm run mobil`, prije toga zaustaviti server). Claude pokreće samo `tsc --noEmit`, `deno check`, parser za SQL i
+  generatore. U **svom kontejneru** Claude provjerava migracije na lokalnom Postgresu 16 (`/tmp/pgdata`, port 5499,
+  baza `t5`; `03e_zeitplan` se preskače – pg_cron/Vault), Worker (`wrangler dev` + lažni Supabase) i editor
+  (playwright) – to nije test igre kod Kresimira.
+- **Git radi samo Kresimir** – Claude ne pokreće ni `git status`. Deploy na Supabase/Cloudflare, SQL u SQL Editoru,
+  `npm install` pokreće Kresimir.
+- **Rad s PC-a:** mape `wieweit-eu` i `website` su spojene; male izmjene izravno (`device_bash`, python
+  read-modify-write, md5 prije/poslije); veće datoteke: kontejner → `/mnt/user-data/outputs` → `device_commit_files`
+  (datoteku mijenjanu na uređaju prije prepisivanja najprije stageati natrag). **Ništa se ne briše** (premještanje u
+  `_tmp` je u redu). `tsc` na uređaju: `node node_modules/typescript/bin/tsc --noEmit -p .` (web/, worker/).
+  **Pouka 23. 11.:** `device_commit_files` čita spremljenu kopiju iz outputs, koja kasni nekoliko sekundi – nakon izmjene
+  u outputs pričekati i poslije commita provjeriti md5 na uređaju; istu datoteku ne mijenjati naizmjence preko
+  `device_bash` i commita (stara verzija može pregaziti novu).
+- **Windows Controlled Folder Access** ponekad blokira upis u `website\dabrory-games-web` – tada u `website\_tmp\…`.
+- **Tajne** (`sb_secret_…`, lozinka baze, Scaleway/Zoho/Paddle ključevi, `WIEWEIT_CRON_SECRET`, Anthropic API ključ)
+  nikad u chat; secret samo u `web/.env.local`, nikad s prefiksom `NEXT_PUBLIC_`.
+- **Supabase CLI:** `--remote=fjbgvvpywfjjprdkdnxv`; kod `secrets set` je zadano **No** → strelicom na Yes.
+- **Testmodus ostaje** (`TESTMODUS` u `Spiel.tsx`; secret `WIEWEIT_TESTMODUS=1`; prije puštanja isključiti oboje).
+- Tekstovi u igri njemački („du“); **zlatna pravila UI/UX** (`KORIJEN-Sprint-21/21_Sprint_VAZNO_UI_UX_procjena.md`, odj. 1) vrijede za
+  svaki sprint.
 
-## DNS / Scaleway / logo
+## Hosting, e-pošta, plaćanje
+- **Cloudflare + Supabase (Frankfurt)** (wieweit-dev, ref `fjbgvvpywfjjprdkdnxv`; dev projekt se briše pri pravom
+  startu). Pravila provodi baza; provjera odgovora na serveru (Edge Function `fahrt`). Worker „wieweit“
+  (`B_App/worker/`) služi igru i slaže javne stranice (`/de/reisen/*`, `/de/bahnhof/*`, `/de/regio/…`, sitemap, robots).
+- Računi na dabrory.games (Cloudflare račun još na Nova.rjesenja@gmail – kasnije premjestiti).
+- **E-pošta:** Scaleway TEM (`noreply@mail.wieweit.com`, **API ključ istječe 18. 11. 2027.**), ljudska pošta Zoho Mail
+  Free (`kontakt@wieweit.com`). **E-pošta samo kad mora** (kod za prijavu) – odluka 22. 11.; otvoreno: e-poruka o kraju
+  probe (`probeErinnern`) – odlučuje se u fazi pretplate.
 - DNS wieweit.com: Zoho MX/SPF/DKIM, `_dmarc p=none`; `mail.` Scaleway. Web (wieweit.com/www) još nije povezan.
-- Scaleway: projekt `wieweit`, TEM Verified; **API ključ istječe 18. 11. 2027.**
-- Dabrory logo i stranica: Worker „dabrory-games“. Wie weit? logo ✅.
+- **Paddle:** Abo 3,99 €/mj ili 29,99 €/god, proba 14 dana, otkaz jednim klikom – ugrađeno (06b), testirano u sandboxu.
+- Troškovi: `claude/wieweit-kosten-erloese.md` (≈ 50–100 €/mj kod 10 000 igrača dnevno; konverzija 2–5 %).
+  Ideja besplatno + sponzori (vozila kao reklamna mjesta): `claude/wieweit-ideja-besplatno-sponzori.md`.
 
-## Sprintovi 02–05 ✅
-- **02 Supabase** (wieweit-dev, ref `fjbgvvpywfjjprdkdnxv`): baza, Edge Function `fahrt` (deploy `npx supabase functions deploy fahrt --remote=fjbgvvpywfjjprdkdnxv --use-api --no-verify-jwt` iz `B_App`), račun e-poštom, Fahrgast.
-- **03** odgovori, moderacija (admin lokalno, `python -m http.server 8090`), preračun, rijetkost od 50 vožnji, pg_cron.
-- **04 Reisen:** jedan kandidat po pitanju, puni popis nakon zatvaranja dana, javni podaci (`reisen_konst()`), „Im Vergleich“, navigacija, Worker `/de/reisen/`.
-- **05 stanice:** `/de/bahnhof/…` (migracija 05b – **Kresimir još treba pokrenuti**), 30 novih tekstova stanica čekaju odobrenje. Kasnije 05f.
-- **Testni podaci:** `npm run testdaten` u `web/` (`--loeschen`).
+## Sprintovi – pregled
+| Sprint | Sadržaj | Stanje |
+|---|---|---|
+| 01–05 | Tagesdreieck, identitet i službena vožnja, odgovori/moderacija/preračun, Reisen, stanice | ✅ |
+| 06 | Fahrtenbuch (kalendar, prava pristupa) i pretplata (Paddle) | ✅ ugrađeno; cijene/opseg konačno u fazi pretplate |
+| 09 | Editor-aplikacija (uvoz, posjećenost, moderacija → YAML, Katalog, kontinuirano bodovanje) | ✅ |
+| 10 | Regio – 5 regija (Nord, Ost, West, Südwest, Bayern), 6 pitanja, bez Rückfahrta | ✅ (Regio pitanja: sadržaj u tijeku) |
+| 11 | Izdanja (e01), freigabe/veroeffentlicht | ✅ |
+| 12 | Jedna aplikacija za sve lige (izbornik liga, Rückfahrt uklonjen) | ✅ |
+| 13 | Pozivnice i privatne lige | ✅ |
+| 14–15 | UX pregled i UX sprint (Konto/Anmelden, Freundesliga, Mehr, gumbi 44 px) | ✅ |
+| 16 | Bahnhöfe – stranice kolodvora (171 tekst, 252 slike) | ✅ |
+| 17 | Reisen – dnevne stranice za sve lige | ✅ |
+| 18 | Freundesligen (granice 3/10, „Deine Mitspieler“, blokiranje) | ✅ |
+| **19** | **Duell** | ✅ (tok „cijeli duel odjednom“, 20 s, gosti, nakon duela) |
+| **20** | **Bahnpunkte i Erfolge** | ✅ gotov, uzet kao istestiran (23. 11.) |
+| **22** | **Statistika i Mediadaten** (admin) | ✅ gotov, uzet kao istestiran (23. 11.) |
+| **23** | **Sponzori na vozilima** | ✅ gotov, uzet kao istestiran (23. 11.) |
+| **24** | **Zvuk** | ✅ gotov, uzet kao istestiran (23. 11.) |
+| 21 | **VAŽNO:** cjelovita procjena UI/UX | ✅ gotova 23. 11. (mapa `Arhive-Not-Done/Sprint21 - prva kontrola/`), nalazi prihvaćeni |
+| 25–32 | Ispravci iz procjene (greške i tekstovi · mobitel · prvi dolazak · Tagesbilanz · navigacija · Duell V2 · pristupačnost · Reisen / Bahnhöfe i ostatak) – dokumenti u korijenu `AC_Sprint/` | 25 čeka Kresimirov znak |
+| 33 / 34 | Test s pravim ljudima i njemački tekstovi / završna UX korekcija i odluka „ide / ne ide“ | nakon 25–32 |
+| – | Pretplata, opseg besplatnog/plaćenog | odgođeno; odlučiti prije Sprinta 35 (prijedlog) |
+| 35 / 36 | SEO, privatnost, operativa / migracija, QA, lansiranje (prije 07 / 08) | nakon 34 (tada prvi put online) |
 
-## Sprint 09 – Editor ✅ 09a–09f (19. 11.) – detalji i testne liste: `A_Doku/AC_Sprint/09_Editor_Aplikacija.md`
-- **Tijek:** Excel od ChatGPT-a (`content/source-liste/`) → `npm run import` → **YAML u gitu** `content/katalog/GG/GG.PP.QQ.yaml` (+ `gruppen.yaml`); uvoz se ponavlja i ne pregazi uređeno. Uvezeno: grupe 01–06 = 360 pitanja, 11 615 odgovora (Katalog: 1440 pitanja, 24 grupe).
-- **Posjećenost:** `npm run pageviews` (de.wikipedia, 60 dana, 50 članaka po zahtjevu; 8524 od 11 615 odgovora izmjereno). Samo početna rijetkost; konačno odlučuju igrači; bez članka = 0,95.
-- **Editor:** `npm run editor` → http://localhost:8095: Pitanja (filtri, uređivanje, 🚀, lakoća, skupni status, izvoz za ChatGPT), Područja (prijedlog 24 → 8 čeka „Preuzmi prijedlog“ + „Spremi“), Moderacija (Dauerhaft/Alias iz baze u YAML), Alati (zalihe; uvoz, posjećenost, pruefen, plan, data, supabase:tage probno/pravo).
-- **Rakete i lakoća:** Claude je za svih 360 pitanja izabrao 2 Rakete i dao `leichtigkeit` 1–10.
-- **09e – igra:** **kontinuirano bodovanje za sva pitanja** (km = trasa × (1,5 % + 11 % × r), `RECHEN_VERSION = 2`, vozilo samo prikaz, Raketa fiksna); Katalog u plan/build/pruefen preko `web/scripts/katalog.mjs` – id `kat_GG_PP_QQ`, samo `status: bereit`, prednost pred starim kategorijama (miješa se), svako pitanje samo jednom, jedno dnevno iz podgrupe, težina percentili 4 : 2 : 1 iz lakoće. **Treba deploy funkcije `fahrt`.**
-- Sadržajne greške u listama (Bondi Beach, Strasbourg, Rügen, duplikati ŽSSK/ZSSK, „Sonderpreis Baumarkt“ …) upisane u `09_…`.
+## Sprint 19 Duell – `A_Doku/AC_Sprint/Done/19_Sprint_Duell.md`
+- **Tok (odluke 23. 11.):** izazivač odmah igra cijeli duel (5 rundi × 3 pitanja, sam bira područja), protivnik dobiva
+  izazov tek tada i igra **ista pitanja** kad hoće; **20 s po pitanju**, bez odgovora = netočno; rezultat i tuđi odgovori
+  tek kad su oba gotova; rok 24 h po igraču; Elo za sve duele; **i gosti** (prekidač `gaeste`); otvoreni duel odmah.
+- **Nakon duela:** ⚔️ Revanche, 📤 Teilen, 👥 poziv protivnika u Freundesligu (u igri, `liga_direkt_einladungen`).
+- **Pitanja:** 52 testna u bazi; Gemini (prompt `19a_Prompt_V9_1_…`) → ChatGPT QA (`19a_Prompt_V9_2_…`) →
+  `_QA.xlsx` u `content/duell/eingang/` → `npm run duell -- --freigabe` (editor/) → `npm run supabase:duell` (web/).
+- Migracije 19b + 19c (`…110000_gaeste`, `…120000_ganz`, `…130000_zeitlimit`, `…140000_danach`) izvršene.
 
-## Sprint 10 – Regio – `A_Doku/AC_Sprint/10_Regio.md`
-- **Odluke (19. 11.):** Regio igre u paketu pretplate, svaka sa svojim kolodvorima i kartom, pitanja regionalna + opća, svatko igra svaku. Naziv **Regio**, oznake `de-regio-<ime>`, URL `/de/regio/<ime>/…`, statistika po igri + ukupno.
-- **5 regija (odluka Kresimira 19. 11., 23:55):** **Nord** (SH, HH, HB, NI) · **Ost** (Berlin + bivši DDR: BB, MV, SN, ST, TH) · **West** (NRW, RLP, Saarland) · **Südwest** (BW, Hessen) · **Bayern**. Prijašnji nacrt s 10 liga ostaje samo kao povijest u `06_…`.
-- **10a ✅ (noć 19./20. 11.):** migracija `20261120090000_sprint10a_regio.sql` (tablica `spiele`, FK `daily_offers.country`, javne funkcije s `p_spiel default 'de'`; provjereno lokalno – identični rezultati prije/poslije), `fahrt` po izdanju (zasad samo `de`), igra `SPIEL`, `supabase-tage --spiel`, Worker `/de/regio/…` „uskoro“. **Treba pokrenuti migraciju.** Za igrače se ništa ne mijenja.
-- **Odluke 20. 11.:** kolodvori potvrđeni (`content/routen/orte_regio.yaml`, 171 novo mjesto; ukupno Nord 49, Ost 55, West 51, Südwest 49, Bayern 48). Po regiji **1440 Regio pitanja** po istim kategorijama (ChatGPT, isti Excel format). Regio: **6 pitanja, bez Rückfahrta** (Kresimirova ideja); glavna igra zasad ostaje 8 + 8 s Rückfahrtom (otvoreno).
-- **10b ✅ (20. 11. prijepodne):**
-  - **Igre i podaci:** `content/spiele.yaml` (igre, zemlje, start = Tag 1, `regio_regeln`).
-  - **Mreže:** `tools/netz.py regio`.
-  - **Karte:** `tools/karte_regio.py` (izrez karte DE).
-  - **Plan:** `npm run plan:regio`; Tagesdreieck 300–400 km, 6 pitanja 3 : 2 : 1. Trenutno 40 **testnih** dana po regiji s posuđenim općim pitanjima (`--opce`, `test_opce`).
-  - **Igra po igri:**
-    - lokalno `npm run regio -- nord mobil`;
-    - oznaka „Regio Nord“, „Nur Hinfahrt“, spremanje po igri;
-    - Mehr → Spiele;
-    - `npm run build:alle` → `out/de/regio/<ime>/`.
-  - **Server `fahrt`:**
-    - SPIELDATEN po igri, `country` = igra;
-    - Rückfahrt u Regio igri odbijen;
-    - cron po igri.
-  - **Ostalo:**
-    - migracija `20261120150000_sprint10b_regio_spiele.sql` (5 redaka, aktiv = false);
-    - `supabase:tage --spiel nord [--test]`;
-    - editor `--regio nord` (uvoz, posjećenost, editor, moderacija).
-  - **Provjere:** za glavnu igru podaci i `rules_version` ostali su identični; `tsc` i `deno check` prolaze.
-  - Detalji i testna lista: `10_Regio.md`.
-- **Otvoreno:** glavna igra (8 + 8 ili manje bez Rückfahrta?), stvarni start Regio igara, Fahrgast po igri, premium provjera (Sprint 06), lokalna pitanja i tekstovi za nove kolodvore, Worker stranice po regiji.
+## Sprint 20 Bahnpunkte i Erfolge – `A_Doku/AC_Sprint/Done/20_Sprint_Bodovi_Postignuca.md`
+- **Odluke 23. 11.:** Bahnpunkte (vožnja km÷10, cilj +20, 7 dana zaredom +50, Raketa +10, priznat odgovor +15, duel
+  30/15/5, Tagessieger u Freundeslizi +10); razine s nazivima vozila vide i drugi; svih ~30 postignuća + tajna (ukupno 50);
+  značke uz ime (do 3); svaka Regio liga vlastiti popis + ukupan zbroj; mjesečna tablica u Freundeslizi; bez unazad.
+- **Izvedeno:** `content/erfolge.yaml` → `npm run supabase:erfolge`; baza računa sve sama (`fortschritt_berechnen`,
+  okidači + noćni cron); prikaz: Fahrgast „Erfolge & Bahnpunkte“, Tagesbilanz „+… Bahnpunkte“, razina/značke uz ime,
+  Freundesliga „Monat“. Lokalno 38 provjera, 0 grešaka; `tsc` prolazi.
 
-## Sljedeći koraci
-1. **Kresimir (20. 11.):** testne liste u `09_…` (09a–d, 09e) i `10_…` (10a, **10b**); SQL Editor: migracije 05b, 10a, 10b; `npm run supabase:sync` + deploy `fahrt`; editor: „Preuzmi prijedlog“ + „Spremi područja“, prva pitanja „spremno“, greške u listama; ručni test 04/05; tekstovi stanica; ChatGPT: grupe 07–24, zatim Regio pitanja po regiji (`content/source-liste/regio/<regija>/`).
-2. Zatim po dogovoru: Sprint 06 (Fahrtenbuch, cijene – „s odmornom glavom“), 05f, 07, 08.
-3. ChatGPT paralelno: grupe 07–24 (format kao 01–06).
-4. **Posao prije objave** – popis u `08_…` (admin, Worker deploy i domene, `INDEXIEREN="1"`, Fahrtenbuch-prava na serveru, Turnstile, Supabase Pro, Testmodus isključiti, email rate limit, anonimni profili, testni podaci, migracija 10a).
+## Sadržaj (paralelno)
+- Katalog Bundesliga: izdanje e01, 24 grupe / 1440 pitanja; Regio pitanja po regiji; rezerva ≈ 150 dana.
+- Posao: ChatGPT grupe i Regio pitanja → čišćenje ovdje prije uvoza; Wikipedia-provjera (~7500 pitanja, ne čeka se);
+  češljanje ponavljanja Regio ↔ Bundesliga; duel-pitanja (Sprint 19).
 
-## Koncept (AC_Sprint)
-- **Tagesdreieck** (3 stanice, 6 smjerova); **jedna službena vožnja** po identitetu i danu; „Nur zum Spaß“ bez zapisa.
-- **Danas + jučer besplatno**, starije = **Meine Fahrtenbuch** (pretplata, cijena otvorena); Regio u paketu.
-- **Sprintovi:** 01–05 ✅ · 09 ✅ · 10 🟡 (10a ✅, 10b ✅ – čeka test i Regio pitanja) · 06 Fahrtenbuch i pretplata · 07 SEO, privatnost, operativa · 08 migracija, QA, lansiranje.
+## Posao prije objave (popis u `36_Sprint_Migracija_QA_Lansiranje.md`, prije `08_…`)
+Admin online, Worker deploy i domene, `INDEXIEREN="1"` (Google tek nakon prvog Tagesdreiecka), Fahrtenbuch-prava na
+serveru, Turnstile, Supabase Pro, Testmodus isključiti, email rate limit, anonimni profili, testni podaci van, pravni
+tekstovi (na kraju), novi Supabase projekt umjesto dev, testna duel-pitanja van (`npm run supabase:duell -- --ohne-test`),
+testni sponzor van (`npm run supabase:sponsoren -- --ohne-test`), token Cloudflare Web Analytics.
 
-## Odluke Kresimira uz AC_Sprint (17. 11. 2026)
-1. Tipfeleri i sinonimi → trajni aliasi; novi točni odgovori vrijede taj dan, u stalni popis tek uz odobrenje.
-2. ~~Glasanje~~ – otpada 19. 11.
-3. Testovi iz sprintova se ne pokreću; Claude piše popis za ručni test.
-4. Git samo Kresimir.
-5. Rijetkost konačna tek u ponoć.
-6. Naplata Paddle (vjerojatno); pravni tekstovi na kraju.
-7. Moderacija: Kresimir samo odobrava; admin gotov lokalno.
-
-## Igra – pravila
-- **Bodovanje kontinuirano** (09e); **radar iznad 110 %** (samo s Raketama). Duljine popisa: otvorene 100+, ostale 30+, `komplett` bez minimuma. Stil: svatko zna 3–5 odgovora. Cilj: pitanja se ne ponavljaju (Katalog: svako jednom).
-- Rückfahrt: 4 h (poslije 19:30 → 1 h), start do 23:30 (Europe/Berlin), drugim putem, Streckenmeister.
+## Igra – pravila (sažetak)
+- **Tagesdreieck** (3 stanice dnevno); **jedna službena vožnja** po identitetu i danu (kod dvije vrijedi starija);
+  „Nur zum Spaß“ bez zapisa. **Bundesliga: samo Hinfahrt, 8 pitanja; Regio lige: 6 pitanja** (Rückfahrt uklonjen).
+- **Bodovanje kontinuirano** (km = trasa × (1,5 % + 11 % × rijetkost), `RECHEN_VERSION = 2`); vozilo samo prikaz;
+  **radar iznad 110 %** (samo s Raketama). Rijetkost konačna u ponoć; početna iz Wikipedia-posjećenosti.
+- Novi točni odgovori vrijede taj dan, u stalni popis uz odobrenje; tipfeleri/sinonimi = trajni aliasi; moderacija:
+  Kresimir odobrava (admin lokalno, LLM-pomoć).
+- Pitanja se ne ponavljaju (Katalog: svako jednom); javno po pitanju samo najčešći odgovori.
+- **Danas + jučer besplatno**, starije dane s pretplatom; **Regio lige besplatne uz prijavu** (23. 11.); Freundesligen:
+  svaki prijavljeni smije osnovati i pozvati (bez Aboa samo danas/jučer); načelo: **prosječni igrač ne treba pretplatu**,
+  „ako smo besplatni, onda smo besplatni“.
 
 ## Prototip (`B_App/web`, `B_App/worker`, `B_App/editor`)
-- web: `npm run mobil`; `npm run build` (`build:alle` za objavu s Regio); `npm run regio -- nord mobil`; `npm run plan:regio`; `npm run pruefen`; `npm run plan` (`-- --ueberschreiben`); `npm run supabase:tage` (`-- --trocken`, `-- --spiel de`); `npm run supabase:sync`; `npm run testdaten`.
+- web: `npm run mobil`; `npm run build` / `build:alle`; `npm run plan` / `plan:regio`; `npm run pruefen`;
+  `npm run supabase:tage` (`-- --trocken`, `-- --spiel <igra>`); `npm run supabase:sync`; `npm run testdaten`
+  (`--loeschen`).
 - worker: `npm run dev` (localhost:8787), `npm run deploy` (samo kod objave).
-- editor: `npm run editor` (8095), `npm run import`, `npm run pageviews` (za Regio `-- --regio nord`).
-- Funkcija `fahrt`: akcije antwort, hin, rueck, fahrt, kandidat, tagesstand, zusammenfuehren, profil, konto_loeschen, preracun (+ cron); `spiel` (zadano `de`).
+- editor: `npm run editor` (8095), `npm run import`, `npm run pageviews` (`-- --regio <ime>`), **`npm run duell`**.
+- web: **`npm run supabase:duell`** (`-- --trocken`, `-- --ohne-test`) – duel-pitanja u bazu; **`npm run supabase:erfolge`** (`-- --trocken`) – Erfolge, razine i polja liga u bazu + preračun; **`npm run supabase:sponsoren`** (`-- --trocken`, `-- --ohne-test`) – zakupi sponzora (`content/sponsoren.yaml`).
+- Edge Function `fahrt`: deploy `npx supabase functions deploy fahrt --remote=fjbgvvpywfjjprdkdnxv --use-api
+  --no-verify-jwt` iz `B_App`. Detalji akcija i naredbi: `B_App/CLAUDE.md`.

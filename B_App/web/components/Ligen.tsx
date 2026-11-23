@@ -4,16 +4,24 @@
 // - liga = tablica nad Bundesligom; bez Aboa danas i jučer, s Aboom i stariji dani
 // - pozivnica: kod od 6 znakova, poveznica …/?einladung=KOD; članovi vide samo nadimke
 // Prava provjerava baza (funkcije liga_*, einladung_*); ovdje je samo prikaz.
+// Sprint 19c (odluke Kresimira 22. 11. 2026): Duell živi ovdje – oznaka „Du bist dran“ na vrhu, odjeljak „Duelle“ između
+// liga i „Deine Mitspieler“, izazov iz kartice Mitspielera; otvoren duel zamjenjuje popis (components/Duell.tsx).
 // Sprint 15 (odluka Kresimira 20. 11. 2026): igrač ih vidi kao „Freundesliga“ / „Freundesligen“ (Bundesliga = glavna igra,
 // Regio-Liga = regionalna igra); u kodu, bazi i URL-u imena ostaju (ligen, liga_*, ?ansicht=ligen, ?einladung=).
 import { Fragment, useCallback, useEffect, useState } from "react";
 import { Fuss, Kopf } from "./Teile";
 import { fahrgastOeffnen } from "./Konto";
+import { DuellAnsicht, DuellDranHinweis, DuellTeil, useMeineDuelle } from "./Duell";
+import { LigaMonatTabelle, StufeMarke, useSpielerInfo } from "./Erfolge";
 import { HAUPT } from "@/lib/liga";
 import { km2Text, kmText, prozText } from "@/lib/spieldaten";
 import {
   SERVER_AKTIV,
+  duellHerausfordern,
   einladungInfo,
+  ligaEinladungAntworten,
+  meineLigaEinladungen,
+  type LigaDirektEinladung,
   einladungsLink,
   ligaBeitreten,
   ligaErstellen,
@@ -44,6 +52,11 @@ export function LigenAnsicht({ nav, einladung, einladungFertig }: { nav: React.R
   const [daten, setDaten] = useState<MeineLigen | null | undefined>(undefined);
   const [fehler, setFehler] = useState<string | null>(null);
   const [offen, setOffen] = useState<string | null>(null); // otvorena liga
+  const [duellOffen, setDuellOffenRoh] = useState<string | null>(null); // otvoren duel (Sprint 19c)
+  const setDuellOffen = (id: string | null) => {
+    setDuellOffenRoh(id);
+    window.scrollTo(0, 0);
+  };
 
   const laden = useCallback(
     () =>
@@ -61,6 +74,7 @@ export function LigenAnsicht({ nav, einladung, einladungFertig }: { nav: React.R
   useEffect(() => {
     if (SERVER_AKTIV) laden();
   }, [laden]);
+  const duelle = useMeineDuelle(SERVER_AKTIV && !!daten); // 19c: i gosti (odluka Kresimira 23. 11. 2026)
 
   if (!SERVER_AKTIV)
     return (
@@ -71,7 +85,7 @@ export function LigenAnsicht({ nav, einladung, einladungFertig }: { nav: React.R
 
   const liga = offen ? daten?.ligen.find((l) => l.id === offen) : undefined;
   return (
-    <Rahmen nav={nav}>
+    <Rahmen nav={nav} titel={duellOffen ? "⚔️ Duell" : undefined}>
       {einladung && (
         <EinladungKarte
           code={einladung}
@@ -81,26 +95,40 @@ export function LigenAnsicht({ nav, einladung, einladungFertig }: { nav: React.R
           }}
         />
       )}
+      {duellOffen && (
+        <DuellAnsicht
+          key={duellOffen}
+          id={duellOffen}
+          oeffnen={setDuellOffen}
+          zurueck={() => {
+            setDuellOffen(null);
+            duelle.laden();
+          }}
+        />
+      )}
+      {!duellOffen && daten && !liga && <DirektEinladungen fertig={(ligaId) => laden().then(() => ligaId && setOffen(ligaId))} />}
+      {!duellOffen && daten && !liga && <DuellDranHinweis d={duelle.d} oeffnen={setDuellOffen} />}
       {daten === undefined && <p className="leise">Lädt …</p>}
       {fehler && <p className="meldung">{fehler.includes("meine_ligen") ? "Freundesligen kommen bald." : fehler}</p>}
-      {daten && liga ? (
+      {duellOffen ? null : daten && liga ? (
         <LigaDetail liga={liga} angemeldet={daten.angemeldet} zurueck={() => setOffen(null)} geaendert={laden} />
       ) : daten ? (
         <>
           <LigenListe daten={daten} oeffnen={setOffen} geaendert={laden} />
-          <MitspielerTeil daten={daten} oeffnen={setOffen} />
+          <DuellTeil d={duelle.d} fehler={duelle.fehler} oeffnen={setDuellOffen} />
+          <MitspielerTeil daten={daten} oeffnen={setOffen} duellOeffnen={setDuellOffen} />
         </>
       ) : null}
     </Rahmen>
   );
 }
 
-function Rahmen({ nav, children }: { nav: React.ReactNode; children: React.ReactNode }) {
+function Rahmen({ nav, children, titel = "Freundesligen" }: { nav: React.ReactNode; children: React.ReactNode; titel?: string }) {
   return (
     <main className="seite ohne-karte">
       <Kopf nav={nav} />
       <section className="karte-text">
-        <h2 className="ansicht-titel">Freundesligen</h2>
+        <h2 className="ansicht-titel">{titel}</h2>
         {children}
       </section>
       <Fuss />
@@ -190,6 +218,57 @@ function EinladungKarte({ code, fertig }: { code: string; fertig: (ligaId: strin
       )}
       {meldung && <p className="meldung">{meldung}</p>}
     </div>
+  );
+}
+
+// ---------- Sprint 19c: pozivnica u Freundesligu iz duela (u igri – s nasumičnim protivnikom nema drugog kontakta) ----------
+function DirektEinladungen({ fertig }: { fertig: (ligaId: string | null) => void }) {
+  const [liste, setListe] = useState<LigaDirektEinladung[]>([]);
+  const [meldung, setMeldung] = useState<string | null>(null);
+  const [laeuft, setLaeuft] = useState(false);
+  const laden = useCallback(
+    () =>
+      meineLigaEinladungen()
+        .then((x) => setListe(x ?? []))
+        .catch(() => setListe([])),
+    []
+  );
+  useEffect(() => {
+    laden();
+  }, [laden]);
+  async function antworten(e: LigaDirektEinladung, ja: boolean) {
+    setLaeuft(true);
+    setMeldung(null);
+    try {
+      const r = await ligaEinladungAntworten(e.id, ja);
+      await laden();
+      if (ja) fertig(r.liga_id);
+    } catch (err) {
+      setMeldung(text(err));
+    } finally {
+      setLaeuft(false);
+    }
+  }
+  if (!liste.length && !meldung) return null;
+  return (
+    <>
+      {liste.map((e) => (
+        <div key={e.id} className="einladung">
+          <p>
+            <b>{e.von}</b> lädt dich{e.aus_duell ? " nach eurem Duell" : ""} in die Freundesliga <b>„{e.liga}“</b> ein · {e.mitglieder} Mitspieler
+          </p>
+          <div className="zeile">
+            <button className="knopf haupt" disabled={laeuft} onClick={() => antworten(e, true)}>
+              Mitspielen
+            </button>
+            <button className="knopf" disabled={laeuft} onClick={() => antworten(e, false)}>
+              Nein danke
+            </button>
+          </div>
+        </div>
+      ))}
+      {meldung && <p className="meldung">{meldung}</p>}
+    </>
   );
 }
 
@@ -302,8 +381,9 @@ function LigenListe({ daten, oeffnen, geaendert }: { daten: MeineLigen; oeffnen:
 // blokiranje (L3: blokirani ostaje vidljiv u tablici zajedničke lige; duel – Sprint 19); 🟢 samo uz dozvolu (L4); nikad e-pošta
 const heimatText = (m: Mitspieler) => m.heimat_ort || (m.heimat_station ? station(m.heimat_station) : "");
 
-function MitspielerTeil({ daten, oeffnen }: { daten: MeineLigen; oeffnen: (id: string) => void }) {
+function MitspielerTeil({ daten, oeffnen, duellOeffnen }: { daten: MeineLigen; oeffnen: (id: string) => void; duellOeffnen: (id: string) => void }) {
   const [d, setD] = useState<MeineMitspieler | null>(null);
+  const [duellMeldung, setDuellMeldung] = useState<{ user: string; text: string } | null>(null);
   const [fehler, setFehler] = useState<string | null>(null);
   const [offen, setOffen] = useState<string | null>(null);
   const [frage, setFrage] = useState<string | null>(null);
@@ -320,10 +400,20 @@ function MitspielerTeil({ daten, oeffnen }: { daten: MeineLigen; oeffnen: (id: s
   useEffect(() => {
     laden();
   }, [laden, daten]);
+  const infoM = useSpielerInfo(d?.mitspieler.map((m) => m.user) ?? []); // Sprint 20: razina i značke
   if (fehler) return fehler.includes("meine_mitspieler") ? null : <p className="meldung">{fehler}</p>;
   if (!d) return null;
   const aktiv = d.mitspieler.filter((m) => m.ligen.length);
   const nurBlockiert = d.mitspieler.filter((m) => !m.ligen.length);
+  // Sprint 19c: izazov na duel (baza provjerava zajedničku ligu, račun, blokadu i granicu 5)
+  async function herausfordern(m: Mitspieler) {
+    setDuellMeldung(null);
+    try {
+      duellOeffnen(await duellHerausfordern(m.user));
+    } catch (e) {
+      setDuellMeldung({ user: m.user, text: text(e) });
+    }
+  }
   async function blockieren(m: Mitspieler, an: boolean) {
     try {
       if (an) await spielerBlockieren(m.user);
@@ -344,7 +434,7 @@ function MitspielerTeil({ daten, oeffnen }: { daten: MeineLigen; oeffnen: (id: s
               <button className="mitspieler-kopf" onClick={() => setOffen(offen === m.user ? null : m.user)} aria-expanded={offen === m.user}>
                 <span>
                   {m.online && <span className="online-punkt" title="gerade online" aria-label="gerade online" />}
-                  <b>{m.name}</b>
+                  <b>{m.name}</b> <StufeMarke stufe={infoM[m.user]?.stufe} abzeichen={infoM[m.user]?.abzeichen} />
                   {m.gast && <span className="leise klein"> · Gast</span>}
                   {m.blockiert && <span className="leise klein"> · blockiert</span>}
                 </span>
@@ -364,6 +454,13 @@ function MitspielerTeil({ daten, oeffnen }: { daten: MeineLigen; oeffnen: (id: s
                       </Fragment>
                     ))}
                   </p>
+                  {/* 19c (odluka Kresimira 23. 11. 2026): i gosti; ako je baza opet „samo s računom“, poruka dolazi s poslužitelja */}
+                  {!m.blockiert && (
+                    <button className="knopf klein haupt duell-knopf" onClick={() => herausfordern(m)}>
+                      ⚔️ Zum Duell herausfordern
+                    </button>
+                  )}
+                  {duellMeldung?.user === m.user && <p className="meldung klein">{duellMeldung.text}</p>}
                   {m.blockiert ? (
                     <button className="knopf klein" onClick={() => blockieren(m, false)}>
                       Blockierung aufheben
@@ -429,6 +526,7 @@ function LigaDetail({ liga, angemeldet, zurueck, geaendert }: { liga: MeineLiga;
   const [ok, setOk] = useState<string | null>(null);
   const [frage, setFrage] = useState<null | "verlassen" | "link" | { entfernen: string; name: string }>(null);
   const [umbenennen, setUmbenennen] = useState<string | null>(null);
+  const [monatAnsicht, setMonatAnsicht] = useState(false); // Sprint 20: mjesečna tablica Bahnpunkte
 
   const laden = useCallback(
     (d?: string) =>
@@ -477,6 +575,7 @@ function LigaDetail({ liga, angemeldet, zurueck, geaendert }: { liga: MeineLiga;
   const istGestern = tab && heute && tab.datum === tagPlus(heute, -1);
   const besitzer = liga.rolle === "besitzer";
   const gefahren = tab?.zeilen.filter((z) => z.gefahren).length ?? 0;
+  const infoL = useSpielerInfo(tab?.zeilen.map((z) => z.user) ?? []); // Sprint 20: razina i značke uz ime
 
   return (
     <div className="liga-detail">
@@ -488,13 +587,16 @@ function LigaDetail({ liga, angemeldet, zurueck, geaendert }: { liga: MeineLiga;
       </h3>
 
       <div className="liga-tage">
-        <button className={istHeute ? "an" : ""} onClick={() => heute && laden(heute)}>
+        <button className={istHeute && !monatAnsicht ? "an" : ""} onClick={() => (setMonatAnsicht(false), heute && laden(heute))}>
           Heute
         </button>
-        <button className={istGestern ? "an" : ""} onClick={() => heute && laden(tagPlus(heute, -1))}>
+        <button className={istGestern && !monatAnsicht ? "an" : ""} onClick={() => (setMonatAnsicht(false), heute && laden(tagPlus(heute, -1)))}>
           Gestern
         </button>
-        {tab?.premium && datum && (
+        <button className={monatAnsicht ? "an" : ""} onClick={() => setMonatAnsicht(true)}>
+          Monat
+        </button>
+        {!monatAnsicht && tab?.premium && datum && (
           <>
             <button onClick={() => laden(tagPlus(datum, -1))} aria-label="Früherer Tag">
               ‹
@@ -506,7 +608,8 @@ function LigaDetail({ liga, angemeldet, zurueck, geaendert }: { liga: MeineLiga;
           </>
         )}
       </div>
-      {!tab?.premium && (
+      {monatAnsicht && <LigaMonatTabelle liga={liga.id} />}
+      {!monatAnsicht && !tab?.premium && (
         <p className="leise klein">
           Ältere Tage und die ganze Liga-Geschichte gibt es mit dem Abo.{" "}
           <button className="link-knopf" onClick={() => fahrgastOeffnen("abo")}>
@@ -515,7 +618,7 @@ function LigaDetail({ liga, angemeldet, zurueck, geaendert }: { liga: MeineLiga;
         </p>
       )}
 
-      {tab && (
+      {tab && !monatAnsicht && (
         <>
           <p className="leise klein">
             {tagText(tab.datum)} · {gefahren} von {tab.zeilen.length} gefahren
@@ -527,7 +630,7 @@ function LigaDetail({ liga, angemeldet, zurueck, geaendert }: { liga: MeineLiga;
                 <span className="lt-name">
                   <span>
                     {z.name}
-                    {z.besitzer ? " 👑" : ""}
+                    {z.besitzer ? " 👑" : ""} <StufeMarke stufe={infoL[z.user]?.stufe} abzeichen={infoL[z.user]?.abzeichen} />
                     {z.gast ? <span className="lt-gast">Gast</span> : null}
                   </span>
                   {z.gefahren && z.von && z.nach && !z.radar ? (

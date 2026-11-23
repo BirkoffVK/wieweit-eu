@@ -14,7 +14,10 @@
   "vars": {
     "SUPABASE_URL": "https://fjbgvvpywfjjprdkdnxv.supabase.co",
     // "1" tek kod objave (posao prije objave, Sprint 08): do tada sve stranice noindex i robots.txt Disallow
-    "INDEXIEREN": "0"
+    "INDEXIEREN": "0",
+    // Sprint 22: token Cloudflare Web Analytics (javni, stoji u stranici; Cloudflare → Web Analytics → Add a site).
+    // Prazno = stranice Reisen/Bahnhof bez brojanja posjeta (lokalno uvijek prazno). Postavlja se kod objave (Sprint 07/08).
+    "CF_ANALYTICS_TOKEN": ""
   }
   // SUPABASE_PUBLISHABLE_KEY (javni ključ, sb_publishable_…): lokalno .dev.vars (piše scripts/vorbereiten.mjs iz web/.env.local),
   // kod objave šalje ga scripts/deploy.mjs (--var). Tajni ključ Worker nikad ne treba.

@@ -10,6 +10,10 @@
 <body>
   <header>
     <h1>Wie weit? <span>Admin</span></h1>
+    <nav id="nav" hidden>
+      <button id="nav-moderation" class="leise">Moderation</button>
+      <button id="nav-statistik" class="leise">Statistik</button>
+    </nav>
     <div id="kopf-rechts" hidden>
       <span id="offen-zahl" class="badge" title="offene Antworten">0</span>
       <button id="abmelden" class="leise">Abmelden</button>
@@ -68,10 +72,73 @@
       </div>
       <div id="liste"></div>
     </section>
+
+    <!-- 4. Statistik (Sprint 22): nur Summen pro Tag, keine einzelnen Spieler -->
+    <section id="statistik" hidden>
+      <div class="filter st-filter">
+        <label>von <input id="st-von" type="date" min="2026-11-16"></label>
+        <label>bis <input id="st-bis" type="date" min="2026-11-16"></label>
+        <label>Gruppierung
+          <select id="st-gruppe">
+            <option value="tag" selected>Tag</option>
+            <option value="woche">Woche</option>
+            <option value="monat">Monat</option>
+          </select>
+        </label>
+        <label>Spiel
+          <select id="st-spiel"><option value="alle" selected>Alle Spiele</option></select>
+        </label>
+        <span class="st-schnell">
+          <button class="leise" data-st-tage="7">7 Tage</button>
+          <button class="leise" data-st-tage="30">30 Tage</button>
+          <button class="leise" data-st-tage="90">90 Tage</button>
+          <button class="leise" data-st-tage="0">seit Start</button>
+        </span>
+        <button id="st-laden" class="leise">Neu laden</button>
+        <button id="st-csv">CSV (Excel)</button>
+        <button id="st-druck">Drucken / PDF</button>
+      </div>
+      <h2 id="st-titel" class="st-titel"></h2>
+      <p id="st-stand" class="leise"></p>
+      <div id="st-kacheln" class="kacheln"></div>
+      <div class="st-block">
+        <h3 id="st-diagramm-titel"></h3>
+        <div id="st-diagramm"></div>
+      </div>
+      <div class="st-block">
+        <h3>Verlauf</h3>
+        <div class="st-scroll"><table id="st-tabelle" class="st-tab"></table></div>
+      </div>
+      <div class="st-block">
+        <h3>Spiele im Zeitraum</h3>
+        <p class="leise">Regio-Ligen zeigen ungefähr, aus welcher Region gespielt wird (Wohnort wird nicht erfasst).</p>
+        <table id="st-spiele" class="st-tab"></table>
+      </div>
+      <div class="st-block">
+        <h3>Sponsoren (Sprint 23)</h3>
+        <p class="leise">Anzeigen = so oft wurde das Fahrzeug in offiziellen Fahrten vergeben (nach der Antwort und in der
+          Tagesbilanz gezeigt). Klicks = Klicks auf das Logo. Zeitraum wie oben; heute live.</p>
+        <div class="st-scroll"><table id="sp-buchungen" class="st-tab"></table></div>
+        <h3 class="sp-zwischen">Plätze und Angebot</h3>
+        <p class="leise">Jedes Fahrzeug in jeder Liga ist ein Platz. Anzeigen im Zeitraum – auch für freie Plätze (Argument für den Verkauf).</p>
+        <div class="st-scroll"><table id="sp-angebot" class="st-tab"></table></div>
+      </div>
+      <div class="st-block st-hinweis">
+        <h3>Besuche, Seitenaufrufe, Länder, Geräte</h3>
+        <p class="leise">Kommen aus <b>Cloudflare Web Analytics</b> (ohne Cookies) – erst wenn das Spiel online ist:
+          <a href="https://dash.cloudflare.com/?to=/:account/web-analytics" target="_blank" rel="noopener noreferrer">Dashboard öffnen</a>.</p>
+        <p class="leise">Gespeicherte Tage werden jede Nacht berechnet (gestern und vorgestern).
+          <button id="st-neu" class="leise">Zeitraum neu berechnen</button></p>
+      </div>
+    </section>
+
+    <!-- Sprint 23: Bericht für einen Sponsor (nur zum Drucken / PDF) -->
+    <section id="sp-bericht" class="sp-bericht" hidden></section>
   </main>
 
   <script src="vendor/supabase.js"></script>
   <script src="config.js"></script>
   <script src="admin.js"></script>
+  <script src="statistik.js"></script>
 </body>
 </html>

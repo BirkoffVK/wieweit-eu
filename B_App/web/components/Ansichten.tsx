@@ -4,6 +4,7 @@
 import { useEffect, useState } from "react";
 import Karte from "./Karte";
 import ThemeSchalter from "./ThemeSchalter";
+import KlangSchalter from "./KlangSchalter";
 import { Fuss, Kopf, TestTag } from "./Teile";
 import { anteilDeutschland } from "@/lib/felder";
 import { D, DE_KM2, FM, KARTE, REGIO, SPEICHER_PREFIX, SPIELE, SPIEL_ID, ST, km2Text, prozText } from "@/lib/spieldaten";
@@ -325,6 +326,10 @@ export function MehrAnsicht({ nav, tagNr, wechsleTag }: { nav: React.ReactNode; 
         <div className="zeile mehr-zeile">
           <span>Helles / dunkles Design</span>
           <ThemeSchalter />
+        </div>
+        <div className="zeile mehr-zeile">
+          <span>Ton an / aus</span>
+          <KlangSchalter />
         </div>
 
         <h3 className="abstand">Fahrplanänderungen</h3>

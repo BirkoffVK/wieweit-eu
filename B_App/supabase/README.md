@@ -110,7 +110,7 @@ U Supabase načinu:
 ## Sprint 02 – račun (e-pošta s kodom)
 
 Odluke Kresimira (17. 11. 2026):
-- **Prijava samo e-poštom, 6-znamenkastim kodom** (bez lozinke). Google/Apple tek ako ih igrači budu tražili.
+- **Prijava e-poštom, 6-znamenkastim kodom** (bez lozinke). **Od 23. 11. 2026 (Sprint 25-0) i Googleom**; Apple slijedi.
   Igra ostaje igriva bez računa (anonimno, na jednom uređaju).
 - **Spajanje:** isti dan na dva identiteta → službena ostaje **ranije dovršena** vožnja; mlađa ostaje spremljena kao
   „nicht offiziell“ (`journeys.superseded_at`) i ne broji se nigdje.
@@ -125,6 +125,11 @@ Tok (`web/lib/server.ts`, `web/components/Konto.tsx` – u „Mehr“ i kratko u
    sesija ovog uređaja dokazuje vlasništvo (`zusammenfuehren`) → `merge_accounts` prebaci vožnje na račun.
    Ako se prekine, spajanje se ponovi pri sljedećem otvaranju igre.
 3. „Abmelden“ → uređaj dalje igra anonimno.
+4. **Google (Sprint 25-0):** isti tok bez koda – gost → `linkIdentity` (isti identitet postaje račun); ako taj Google-račun
+   ili ista e-pošta već ima račun → `signInWithOAuth` i spajanje kao u točki 2. Postavke u Supabaseu: Authentication →
+   Sign In / Providers → Google (Client ID i Secret iz Google Cloud projekta „Wie weit“), **„Allow manual linking“ uključeno**,
+   URL Configuration → Redirect URLs (lokalno `http://localhost:3000/**`, `http://127.0.0.1:3000/**`, adresa računala u kućnoj mreži).
+   Kod objave: novi projekt = nova Callback URL u Google klijentu i `https://wieweit.com/**`. Detalji: `A_Doku/AC_Sprint/25-0_Sprint_Prijava_Google_Apple.md`.
 
 Migracija: `migrations/20261117200000_sprint02_konto.sql` (`superseded_at`, partial unique index, `merge_accounts`,
 nove verzije `complete_hin` / `complete_rueck`). Edge Function: akcija `zusammenfuehren`.
@@ -178,7 +183,7 @@ Tvrtke i uredi (Großkunden-PLZ, bez točnosti u GeoNamesu) se izbacuju.
 
 ## Sprint 03a – red za pregled odgovora (moderacija)
 
-Migracija `migrations/20261118170000_sprint03a_moderation.sql` (odluke Kresimira 17.–18. 11. 2026, `A_Doku/AC_Sprint/03_…`):
+Migracija `migrations/20261118170000_sprint03a_moderation.sql` (odluke Kresimira 17.–18. 11. 2026, `A_Doku/AC_Sprint/Done/03_…`):
 
 | tablica | sadržaj |
 |---|---|
@@ -250,7 +255,7 @@ funkcije `stats_berechnen`, `recalc_tag`) i `20261118210100_sprint03e_zeitplan.s
 
 ## Sprint 03g – LLM-pomoć u adminu
 
-Migracija `migrations/20261118230000_sprint03g_llm.sql` (odluke Kresimira 18. 11. 2026, `A_Doku/AC_Sprint/03_…`):
+Migracija `migrations/20261118230000_sprint03g_llm.sql` (odluke Kresimira 18. 11. 2026, `A_Doku/AC_Sprint/Done/03_…`):
 - `answer_reviews`: stupci prijedloga (`vorschlag`, `vorschlag_antwort`, `vorschlag_sicher`, `vorschlag_grund`, …).
 - `review_entscheiden(...)` – jedna funkcija za sve odluke (admin, LLM; `p_via`), `admin_decide` je samo poziva;
   `pending` = poništavanje („zurück“).
@@ -266,7 +271,7 @@ Migracija `migrations/20261118230000_sprint03g_llm.sql` (odluke Kresimira 18. 11
 
 ## Sprint 04a – jedan kandidat po pitanju
 
-Migracija `migrations/20261119100000_sprint04a_kandidat.sql` (odluke Kresimira 19. 11. 2026, `A_Doku/AC_Sprint/04_…`, toč. 17):
+Migracija `migrations/20261119100000_sprint04a_kandidat.sql` (odluke Kresimira 19. 11. 2026, `A_Doku/AC_Sprint/Done/04_…`, toč. 17):
 - Po pitanju igrač kandidira **najviše jedan** nepriznati upis za ulazak na popis; bira ga **nakon vožnje**
   (akcija `kandidat` u funkciji `fahrt` → `kandidat_waehlen`). Rok: do kraja dana igre, samo službena vožnja.
 - `journey_answers`: `kandidat_upisi` (zamrznuti popis nepriznatih upisa, računa okidač prije upisa; `null` = redak prije 04a),
@@ -295,7 +300,7 @@ sljedećeg dana (Europe/Berlin; zadnja Rückfahrt: start do 23:30 + najviše 45 
 
 ## Sprint 04c – javni podaci (Reisen) i Tagesstand
 
-Migracija `migrations/20261119120000_sprint04c_reisen.sql` (odluke Kresimira 19. 11. 2026, `A_Doku/AC_Sprint/04_…`):
+Migracija `migrations/20261119120000_sprint04c_reisen.sql` (odluke Kresimira 19. 11. 2026, `A_Doku/AC_Sprint/Done/04_…`):
 - **Javno (anon ključ, Cloudflare Worker 04f):** `reisen_tag(datum)` (stranica dana), `reisen_uebersicht()` (`/de/reisen`),
   `reisen_archiv(monat?)` (arhiva, sitemap). Samo zbirni podaci **zatvorenih** dana (od 00:15 sljedećeg dana, `reisen_offen`);
   danas i budućnost → `null` (404).
@@ -317,7 +322,7 @@ Migracija `migrations/20261119120000_sprint04c_reisen.sql` (odluke Kresimira 19.
 
 ## Sprint 05b – stranice stanica
 
-Migracija `migrations/20261119140000_sprint05b_bahnhof.sql` (odluke Kresimira 19. 11. 2026, `A_Doku/AC_Sprint/05_…`):
+Migracija `migrations/20261119140000_sprint05b_bahnhof.sql` (odluke Kresimira 19. 11. 2026, `A_Doku/AC_Sprint/Done/05_…`):
 - `bahnhof_seite(id)` (anon): dani u trokutu (zatvoreni), `heute` (danas u trokutu, bez pitanja), statistika iz službenih vožnji
   zatvorenih dana – polazište, cilj, „durchfahren“ (polje stanice u `hin_result/rueck_result.ids`, a nije polazište ni cilj),
   Endstation Hinfahrta (bez geblitzt) – ispod 5 „<5“; broj fahrgasta s tim Heimatbahnhofom; lokalna pitanja stanice koja su
@@ -333,7 +338,7 @@ Migracija `migrations/20261119140000_sprint05b_bahnhof.sql` (odluke Kresimira 19
 
 ## Sprint 10a – Regio-spremno (izdanja igre)
 
-Migracija `migrations/20261120090000_sprint10a_regio.sql` (odluke Kresimira 19. 11. 2026, `A_Doku/AC_Sprint/10_Regio.md`):
+Migracija `migrations/20261120090000_sprint10a_regio.sql` (odluke Kresimira 19. 11. 2026, `A_Doku/AC_Sprint/Done/10_Regio.md`):
 - **`public.spiele`:** popis izdanja igre (`id`, `name`, `art` haupt/regio, `premium`, `aktiv`, `reihenfolge`, `pfad`).
   - Zasad samo `de` („Wie weit?“, `/de/`). Javno čitljiva samo aktivna izdanja (RLS).
 - **`daily_offers.country`** ostaje ime stupca, ali je sada strani ključ na `spiele.id` (izdanje igre: `de`, kasnije `de-regio-<ime>`).
@@ -402,7 +407,7 @@ npm run testdaten -- --loeschen    # sve testno van; statistika pravih dana pono
 ## Otvoreno (kasnije u Sprintu 03)
 
 - Provjera ponoćnog preračuna · javni sažeci (Sprint 04).
-- Prije objave (objava admina, Turnstile, Supabase Pro, Testmodus …): popis u `A_Doku/AC_Sprint/08_…` → „Posao prije objave“.
+- Prije objave (objava admina, Turnstile, Supabase Pro, Testmodus …): popis u `A_Doku/AC_Sprint/36_…` → „Posao prije objave“.
 
 ## Sprint 06a – Fahrtenbuch (20. 11. 2026)
 

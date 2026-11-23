@@ -593,6 +593,10 @@ h3 { font-size: 1.05rem; margin: 0 0 4px; }
 .fg-spruenge button { flex: none; border: 1px solid var(--linie); background: var(--flaeche); color: inherit; border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
 .fg-titel { margin: 4px 0 0; }
 .konto-form { flex-wrap: wrap; }
+/* Sprint 25-0: gumb „Mit Google anmelden“ – Googleova neutralna tema (podloga #F2F2F2, tekst #1F1F1F), službeni znak 40 × 40 px */
+.google-knopf { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; min-height: 48px; padding: 4px 16px 4px 4px; background: #F2F2F2; color: #1F1F1F; border-color: #F2F2F2; }
+.google-knopf img { width: 40px; height: 40px; flex: none; }
+.konto-trenner { width: 100%; margin: 2px 0; border: 0; border-top: 1px solid var(--linie); }
 .konto-label { flex-basis: 100%; font-size: 0.85rem; font-weight: 600; color: var(--leise); }
 [id^="fg-"] { scroll-margin-top: 12px; }
 @media (min-width: 900px) { [id^="fg-"] { scroll-margin-top: 84px; } }
@@ -605,3 +609,131 @@ h3 { font-size: 1.05rem; margin: 0 0 4px; }
 .bahnhof-link { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; }
 .bahnhof-link:hover { text-decoration-color: currentColor; }
 .fb-tag-kopf .bahnhof-link, .ergebnis-schild .bahnhof-link { font-weight: inherit; }
+
+/* Sprint 19c – Duell (prikaz u „Freunde“; ✓/✗ uz boju – ne samo boja; dodirne površine ≥ 44 px) */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.navi-emoji { position: relative; }
+.navi-marke { position: absolute; top: -4px; right: -12px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--rot);
+  color: #fff; font-size: 0.68rem; font-weight: 700; line-height: 18px; text-align: center; }
+.duell-dran-hinweis { width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; padding: 10px 12px; min-height: 44px; margin: 0 0 14px;
+  border: 2px solid var(--gelb); border-radius: 12px; background: var(--flaeche); color: inherit; font: inherit; cursor: pointer; }
+.duell-dran-hinweis > span:nth-child(2) { flex: 1; }
+.duell-teil .knopf.haupt { margin: 4px 0; }
+.duell-liste { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.duell-liste button { width: 100%; display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center; text-align: left; padding: 10px 12px; min-height: 44px;
+  border: 1px solid var(--linie); border-radius: 12px; background: var(--flaeche); color: inherit; font: inherit; cursor: pointer; }
+.duell-liste button.dran { border: 2px solid var(--gelb); }
+.duell-liste-name { display: flex; flex-direction: column; min-width: 0; }
+.duell-liste-stand { font-weight: 700; font-variant-numeric: tabular-nums; }
+.duell-liste button > [aria-hidden] { font-size: 1.3rem; color: var(--leise); }
+.duell-suche { border: 1px solid var(--linie); border-radius: 12px; padding: 10px 12px; margin: 6px 0; background: var(--flaeche-2); display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.duell-suche p { margin: 0; }
+.duell-suche-punkt { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--teal-hell); animation: duell-puls 1.2s ease-in-out infinite; }
+@keyframes duell-puls { 50% { opacity: 0.25; } }
+@media (prefers-reduced-motion: reduce) { .duell-suche-punkt { animation: none; } }
+.duell-offen-angebot { border-top: 1px solid var(--linie); padding-top: 8px; margin-top: 4px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.duell-knopf { margin: 4px 0; }
+.duell { display: flex; flex-direction: column; gap: 10px; }
+.duell > .link-knopf { align-self: flex-start; }
+.duell-kopf { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; padding: 10px 12px; border: 1px solid var(--linie); border-radius: 14px; background: var(--flaeche); }
+.duell-kopf > div { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.duell-kopf > .rechts { text-align: right; }
+.duell-stand { font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.duell-aktion { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.duell-aktion p { margin: 0; }
+.duell-ergebnis { font-size: 1.25rem; font-weight: 700; }
+.duell-ergebnis.sieg { color: var(--gelb-text); }
+.duell-gebiete { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 420px; }
+.duell-gebiete .knopf { text-align: left; min-height: 52px; font-size: 1.05rem; }
+.duell-frage { display: flex; flex-direction: column; gap: 10px; }
+.duell-frage > p { margin: 0; }
+.duell-zeit { position: relative; height: 26px; border-radius: 999px; background: var(--flaeche-2); border: 1px solid var(--linie); overflow: hidden; }
+.duell-zeit span { position: absolute; inset: 0 auto 0 0; background: var(--teal-hell); transition: width 0.2s linear; }
+.duell-zeit span.knapp { background: var(--rot); }
+.duell-zeit b { position: relative; display: block; text-align: center; line-height: 24px; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .duell-zeit span { transition: none; } }
+.duell-frage-text { margin: 4px 0; font-size: 1.2rem; line-height: 1.35; }
+.duell-antworten { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.duell-antworten button { width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; padding: 12px 14px; min-height: 52px;
+  border: 2px solid var(--linie); border-radius: 12px; background: var(--flaeche); color: inherit; font: inherit; font-weight: 600; cursor: pointer; touch-action: manipulation; }
+.duell-antworten button:disabled { cursor: default; opacity: 1; }
+.duell-antworten button.gewaehlt { border-color: var(--teal-hell); }
+.duell-antworten button.richtig { border-color: #3FAD6A; background: color-mix(in srgb, #3FAD6A 14%, var(--flaeche)); }
+.duell-antworten button.falsch { border-color: var(--rot); background: color-mix(in srgb, var(--rot) 12%, var(--flaeche)); }
+.duell-marke { width: 1.2em; flex: none; font-weight: 700; }
+.duell-erklaerung { margin: 4px 4px 0 calc(1.2em + 24px); color: var(--leise); }
+.duell-urteil { margin: 0; font-weight: 700; font-size: 1.05rem; }
+.duell-runden { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.duell-runden > li > button { width: 100%; display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 8px 12px; min-height: 44px;
+  border: 1px solid var(--linie); border-radius: 12px; background: var(--flaeche); color: inherit; font: inherit; cursor: pointer; }
+.duell-runden > li > button:disabled { cursor: default; opacity: 1; }
+.duell-r-mitte { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.duell-r-punkte { display: flex; gap: 4px; }
+.duell-r-punkte i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; font-weight: 700; background: var(--flaeche-2); color: var(--leise); }
+.duell-r-punkte i.r { background: #3FAD6A; color: #fff; }
+.duell-r-punkte i.f { background: var(--rot); color: #fff; }
+.duell-r-detail { border: 1px solid var(--linie); border-top: 0; border-radius: 0 0 12px 12px; padding: 8px 12px; background: var(--flaeche); }
+.duell-r-frage + .duell-r-frage { border-top: 1px solid var(--linie); margin-top: 8px; padding-top: 8px; }
+.duell-r-frage p { margin: 0 0 4px; }
+.duell-r-frage ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.duell-r-frage li { display: flex; flex-direction: column; }
+.duell-r-frage li.richtig > span:first-child { font-weight: 700; color: #3FAD6A; }
+.fb-kal-duell { font-size: 0.65rem; line-height: 1; }
+.fb-kal-tag.mit-duell { border-style: solid; opacity: 1; cursor: pointer; text-decoration: none; color: inherit; }
+.fb-duell { margin: 6px 0 0; }
+/* Sprint 19c – nakon duela */
+.duell-danach { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.duell-danach p { margin: 0; }
+.duell-einladen { border: 1px dashed var(--linie); border-radius: 12px; padding: 8px 12px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.duell-einladen select { min-height: 44px; border-radius: 10px; border: 1px solid var(--linie); background: var(--flaeche); color: inherit; font: inherit; padding: 0 10px; }
+.duell-warten { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; border-top: 1px solid var(--linie); padding-top: 8px; }
+.duell-warten p { margin: 0; }
+
+/* Sprint 20 – Bahnpunkte i Erfolge */
+.stufe-marke { display: inline-flex; gap: 2px; margin-left: 4px; font-size: 0.9em; vertical-align: 1px; }
+.stufe-marke .abzeichen { opacity: 0.9; }
+.erfolge { display: flex; flex-direction: column; gap: 8px; }
+.bp-kopf { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--linie); border-radius: 14px; background: var(--flaeche); }
+.bp-stufe { font-size: 2.2rem; line-height: 1; }
+.bp-text { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
+.bp-balken { position: relative; height: 10px; border-radius: 999px; background: var(--flaeche-2); border: 1px solid var(--linie); overflow: hidden; }
+.bp-balken > span { position: absolute; inset: 0 auto 0 0; background: var(--gelb); }
+.bp-balken.klein { display: block; height: 6px; margin: 2px 0; }
+.erfolg-gruppe h4 { margin: 6px 0 4px; font-size: 0.95rem; }
+.erfolg-gitter { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.erfolg { width: 100%; height: 100%; display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 8px 10px; min-height: 44px;
+  border: 1px solid var(--linie); border-radius: 12px; background: var(--flaeche); color: inherit; font: inherit; cursor: pointer; }
+.erfolg:disabled { cursor: default; opacity: 1; }
+.erfolg.nein { background: var(--flaeche-2); }
+.erfolg.nein .erfolg-emoji { filter: grayscale(1); opacity: 0.55; }
+.erfolg.ja.bronze { border-color: #C58B4E; }
+.erfolg.ja.silber { border-color: #9AA3A6; }
+.erfolg.ja.gold { border-color: var(--gelb); border-width: 2px; }
+.erfolg.gewaehlt { box-shadow: 0 0 0 3px #F4B41E66; }
+.erfolg-emoji { font-size: 1.6rem; line-height: 1.1; }
+.erfolg-name { font-weight: 700; font-size: 0.9rem; }
+.erfolg-text { font-size: 0.78rem; color: var(--leise); }
+.erfolg-info { font-size: 0.78rem; font-variant-numeric: tabular-nums; margin-top: auto; }
+.bp-letzte summary { cursor: pointer; color: var(--leise); font-size: 0.92rem; }
+.bp-letzte ul { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.bp-letzte li { display: flex; justify-content: space-between; gap: 10px; }
+.bp-heute { display: flex; flex-direction: column; gap: 4px; margin: 6px 0 10px; }
+.bp-heute-kopf { width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; padding: 10px 12px; min-height: 44px;
+  border: 2px solid var(--gelb); border-radius: 12px; background: var(--flaeche); color: inherit; font: inherit; cursor: pointer; }
+.bp-heute-kopf > span:nth-child(2) { flex: 1; }
+.bp-heute-kopf > span:first-child { font-size: 1.5rem; }
+.bp-neu { list-style: none; margin: 0; padding: 0 4px; display: flex; flex-direction: column; gap: 2px; font-size: 0.92rem; }
+
+/* ---------- Sprint 23: sponzor uz vozilo (vozilo ostaje neutralno; oznaka „Anzeige“) ---------- */
+.sponsor { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; line-height: 1.2; color: var(--leise); text-decoration: none; vertical-align: middle; }
+a.sponsor:hover .sp-name, a.sponsor:focus-visible .sp-name { text-decoration: underline; }
+.sp-logo { height: 20px; width: auto; max-width: 96px; object-fit: contain; display: block; }
+.sponsor.kurz .sp-logo { height: 16px; max-width: 64px; }
+.sp-anzeige { font-size: 0.62rem; letter-spacing: 0.04em; text-transform: uppercase; border: 1px solid var(--linie); border-radius: 4px; padding: 0 4px; }
+.fahrt-kopf > .sponsor { display: flex; width: fit-content; margin: -4px 0 10px; min-height: 32px; }
+.fb-info .sponsor { margin-left: 6px; }
+.leg-item .sponsor.kurz { flex-direction: column; gap: 1px; margin-top: 2px; }
+.leg-item .sponsor.kurz .sp-logo { height: 14px; max-width: 100%; }
+.sp-frei { margin: 6px 0 10px; font-size: 0.78rem; }
+.sp-frei a { color: var(--leise); }

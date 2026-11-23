@@ -8,6 +8,7 @@ const nextConfig = {
   images: { unoptimized: true },
   ...(basePath ? { basePath } : {}),
   // dev server smije se otvoriti s mobitela u kućnoj mreži (npm run dev -- -H 0.0.0.0)
-  allowedDevOrigins: ["192.168.*.*", "10.*.*.*", "172.*.*.*"],
+  // 127.0.0.1: drugi „origin“ na istom računalu = zaseban gost uz prijavljenog igrača (test duela, 21a)
+  allowedDevOrigins: ["192.168.*.*", "10.*.*.*", "172.*.*.*", "127.0.0.1"],
 };
 export default nextConfig;

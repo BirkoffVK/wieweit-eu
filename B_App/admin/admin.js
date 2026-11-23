@@ -9,7 +9,7 @@ const sb = supabase.createClient(WIEWEIT_ADMIN.url, WIEWEIT_ADMIN.key, {
 });
 
 const $ = (id) => document.getElementById(id);
-const ANSICHTEN = ["login", "mfa", "enroll", "queue"];
+const ANSICHTEN = ["login", "mfa", "enroll", "queue", "statistik"];
 const VORSCHLAG_TEXT = { alias: "Alias", neu: "neu richtig", falsch: "falsch" };
 const STATUS_TEXT = { pending: "offen", heute: "heute gültig", dauerhaft: "dauerhaft", alias: "Alias", falsch: "falsch" };
 let mfaFaktor = null;
@@ -18,6 +18,10 @@ let ladeTimer = null;
 function zeige(name) {
   for (const a of ANSICHTEN) $(a).hidden = a !== name;
   $("kopf-rechts").hidden = name === "login";
+  // Sprint 22: Moderation ↔ Statistik (samo kad je admin prijavljen)
+  $("nav").hidden = !["queue", "statistik"].includes(name);
+  $("nav-moderation").classList.toggle("aktiv", name === "queue");
+  $("nav-statistik").classList.toggle("aktiv", name === "statistik");
 }
 
 function meldung(text, fehler = false) {

@@ -7,7 +7,7 @@
 // u igri mijenja adresu bez ponovnog učitavanja. Kasnije: /liga/<kod> (privatna liga), /duell/<kod> (dvoboj).
 // Rückfahrt je izbačen (odluka 20. 11. 2026); stari kod: B_App/web/_tmp/Spiel-vor-refaktoringa-2026-11-20.tsx.txt.
 import { useCallback, useEffect, useState } from "react";
-import { SERVER_AKTIV, meinStatus, onlineMelden, zusammenfuehren, type AboStatus } from "@/lib/server";
+import { DUELL_EVENT, SERVER_AKTIV, duellDran, meinStatus, onlineMelden, zusammenfuehren, type AboStatus } from "@/lib/server";
 import { D, REGIO, SPIEL_ID } from "@/lib/spieldaten";
 import { LIGA_EVENT, ligaAusUrl, ligaLaden, ligaSetzen, type Liga } from "@/lib/liga";
 import { ABO_EVENT } from "@/lib/abo";
@@ -44,6 +44,31 @@ function useOnlineMelden() {
       document.removeEventListener("visibilitychange", melden);
     };
   }, []);
+}
+
+// Sprint 19c: „Du bist dran“ (duel) – broj na 👥 Freunde; pri otvaranju, povratku u karticu, svake 2 min i nakon radnje u duelu.
+// Gost i baza bez Sprinta 19b: 0 bez greške.
+function useDuellDran(): number {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (!SERVER_AKTIV) return;
+    const laden = () => {
+      if (document.visibilityState === "visible")
+        duellDran()
+          .then((x) => setN(x ?? 0))
+          .catch(() => setN(0));
+    };
+    laden();
+    const t = window.setInterval(laden, 2 * 60 * 1000);
+    document.addEventListener("visibilitychange", laden);
+    window.addEventListener(DUELL_EVENT, laden);
+    return () => {
+      window.clearInterval(t);
+      document.removeEventListener("visibilitychange", laden);
+      window.removeEventListener(DUELL_EVENT, laden);
+    };
+  }, []);
+  return n;
 }
 
 export default function Spiel({ startLiga }: { startLiga?: string }) {
@@ -141,6 +166,7 @@ function SpielAnsicht() {
     window.history.replaceState(null, "", `${window.location.pathname}${q.toString() ? `?${q}` : ""}`);
   };
   const [fokus, setFokus] = useState(false); // dok je pitanje otvoreno, navigacija se skriva
+  const duellDranZahl = useDuellDran();
   // ikona računa u zaglavlju traži prikaz (npr. „mehr“)
   useEffect(() => {
     const f = (e: Event) => {
@@ -181,6 +207,7 @@ function SpielAnsicht() {
         window.scrollTo(0, 0);
       }}
       versteckt={fokus && ansicht === "heute"}
+      marke={{ ligen: duellDranZahl }}
     />
   );
   // za ovaj dan još nema plana ili plan nije valjan Tagesdreieck

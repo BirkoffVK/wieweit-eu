@@ -223,6 +223,115 @@ export async function zusammenfuehren(): Promise<{ verschoben: number; nicht_off
   return erg;
 }
 
+// ---------- Sprint 25-0: prijava Googleom (odluka Kresimira 23. 11. 2026) ----------
+// Isti tok kao e-pošta, samo bez koda:
+// - gost → linkIdentity: isti identitet postaje račun (povijest ostaje); traži „Allow manual linking“ u Supabaseu;
+// - Google-račun (ili ista e-pošta) već ima račun → signInWithOAuth → vožnje ovog uređaja spaja zusammenfuehren()
+//   pri sljedećem otvaranju igre (Spiel.tsx), kao kod prijave kodom.
+// Povratak s Googlea je novo učitavanje stranice; što se čekalo, piše u localStorage (OAUTH_KEY, vrijedi 15 min).
+export type OAuthAnbieter = "google";
+export type OAuthStand = "verbunden" | "angemeldet" | "fehler" | "unterwegs" | null;
+type OAuthWartet = { art: CodeArt; anbieter: OAuthAnbieter; zeit: number };
+const OAUTH_KEY = "wieweit-oauth";
+
+// greška u adresi pri učitavanju stranice (Supabase je šalje u upitu i u hashu) – pročitati prije nego što je klijent obradi
+const START_FEHLER = (() => {
+  if (typeof window === "undefined") return null;
+  const q = new URLSearchParams(window.location.search);
+  const h = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+  const lies = (k: string) => q.get(k) ?? h.get(k);
+  const error = lies("error");
+  if (!error) return null;
+  return { error, code: lies("error_code") ?? "", text: lies("error_description") ?? "" };
+})();
+
+function oauthMerken(w: OAuthWartet | null) {
+  try {
+    if (w) localStorage.setItem(OAUTH_KEY, JSON.stringify(w));
+    else localStorage.removeItem(OAUTH_KEY);
+  } catch {}
+}
+function oauthLesen(): OAuthWartet | null {
+  try {
+    const w = JSON.parse(localStorage.getItem(OAUTH_KEY) ?? "null") as OAuthWartet | null;
+    if (w && Date.now() - w.zeit < 15 * 60 * 1000) return w;
+  } catch {}
+  oauthMerken(null);
+  return null;
+}
+// povratak na istu stranicu, bez upita (adresa mora biti u Supabase → URL Configuration → Redirect URLs)
+const oauthZiel = () => window.location.origin + window.location.pathname;
+
+function altMerken(s: { refresh_token: string; user: { id: string } }) {
+  try {
+    localStorage.setItem(ALT_KEY, JSON.stringify({ refresh_token: s.refresh_token, uid: s.user.id }));
+  } catch {}
+}
+
+// dodir na „Mit Google anmelden“: preglednik odlazi na Google (funkcija se pri uspjehu ne vraća na ovu stranicu)
+export async function oauthStarten(anbieter: OAuthAnbieter): Promise<void> {
+  await sitzung();
+  const { data } = await sb().auth.getSession();
+  const s = data.session;
+  const redirectTo = oauthZiel();
+  if (s?.user.is_anonymous) {
+    oauthMerken({ art: "verbinden", anbieter, zeit: Date.now() });
+    const { error } = await sb().auth.linkIdentity({ provider: anbieter, options: { redirectTo } });
+    if (!error) return;
+    // povezivanje nije moguće (npr. isključeno u Supabaseu): obična prijava, vožnje gosta spajaju se nakon povratka
+    altMerken(s);
+  }
+  oauthMerken({ art: "anmelden", anbieter, zeit: Date.now() });
+  const { error } = await sb().auth.signInWithOAuth({ provider: anbieter, options: { redirectTo } });
+  if (error) {
+    oauthMerken(null);
+    throw new ServerFehler(error.message, error.status ?? 0);
+  }
+}
+
+// pri otvaranju igre (KontoHinweis): je li ovo povratak s Googlea i kako je završio
+// verbunden = gost je postao račun · angemeldet = prijava na postojeći račun bez vožnji za spajanje ·
+// unterwegs = račun već postoji, preglednik ide još jednom na Google (prijava) · fehler · null = ništa za javiti
+export async function oauthRueckkehr(): Promise<OAuthStand> {
+  const w = oauthLesen();
+  if (!w) return null;
+  await sitzung();
+  const { data } = await sb().auth.getSession();
+  const s = data.session;
+  // adresa bez ostataka prijave
+  try {
+    const url = new URL(window.location.href);
+    ["error", "error_code", "error_description"].forEach((k) => url.searchParams.delete(k));
+    if (/(^#|&)(error|access_token)=/.test(url.hash)) url.hash = "";
+    window.history.replaceState(window.history.state, "", url.toString());
+  } catch {}
+  const f = START_FEHLER;
+  if (!f) {
+    oauthMerken(null);
+    if (!s || s.user.is_anonymous) return null; // odustao prije Googlea (tipka „natrag“)
+    if (w.art === "verbinden") return "verbunden";
+    // spajanje vožnji, poruku i osvježavanje preuzima Spiel.tsx (zusammenfuehren), ako ima što spojiti
+    let alt = false;
+    try {
+      alt = !!localStorage.getItem(ALT_KEY);
+    } catch {}
+    return alt ? null : "angemeldet";
+  }
+  const vorhanden = f.code === "identity_already_exists" || /already|exists|registered/i.test(`${f.code} ${f.text}`);
+  if (w.art === "verbinden" && vorhanden && s?.user.is_anonymous) {
+    // Google-račun već ima račun u igri → prijava na njega; vožnje gosta spajaju se nakon povratka
+    altMerken(s);
+    oauthMerken({ art: "anmelden", anbieter: w.anbieter, zeit: Date.now() });
+    const { error } = await sb().auth.signInWithOAuth({ provider: w.anbieter, options: { redirectTo: oauthZiel() } });
+    if (!error) return "unterwegs";
+    try {
+      localStorage.removeItem(ALT_KEY);
+    } catch {}
+  }
+  oauthMerken(null);
+  return f.error === "access_denied" ? null : "fehler"; // access_denied = igrač je na Googleu odustao
+}
+
 // odjava: na ovom uređaju igra dalje anonimno (nova anonimna sesija pri sljedećem pozivu)
 export async function abmelden(): Promise<void> {
   await sb().auth.signOut();
@@ -355,10 +464,11 @@ export async function datenExport(): Promise<Record<string, unknown>> {
   const u = s.session?.user;
   // 06a: odgovori i događaji starijih vožnji su u tablicama zaključani (Fahrtenbuch) – izvoz ide preko daten_export,
   // koji uvijek vraća sve vlastito (DSGVO)
-  const [profil, fahrten, ex] = await Promise.all([
+  const [profil, fahrten, ex, fs] = await Promise.all([
     sb().from("profiles").select("*").maybeSingle(),
     sb().from("journeys").select("*, daily_offers(game_date, country)").order("hin_completed_at"),
     sb().rpc("daten_export"),
+    sb().rpc("daten_export_fortschritt"), // Sprint 20: Bahnpunkte i Erfolge (bez migracije 20: prazno)
   ]);
   const fehler = profil.error ?? fahrten.error ?? ex.error;
   if (fehler) throw new ServerFehler(fehler.message, 0);
@@ -376,6 +486,7 @@ export async function datenExport(): Promise<Record<string, unknown>> {
     rechte: x.rechte ?? [],
     freundesligen: x.freundesligen ?? [], // Sprint 18
     blockiert: x.blockiert ?? [],
+    fortschritt: fs.error ? null : fs.data, // Sprint 20
   };
 }
 
@@ -472,3 +583,188 @@ export function onlineMelden(): void {
 // poveznica pozivnice (radi lokalno, u kućnoj mreži i online; kasnije ljepše /liga/<kod> preko Workera)
 export const einladungsLink = (code: string) => `${window.location.origin}/?einladung=${code}`;
 
+
+// ---------- Sprint 19: Duell (odluke Kresimira 20. i 22. 11. 2026) – sve preko funkcija baze duell_* ----------
+// Rješenje pitanja ne stiže prije odgovora (duell_frage bez „richtig“); vrijeme (20 s) mjeri server.
+export type DuellBereich = "geografie" | "natur" | "essen" | "sport" | "kultur" | "wissenschaft" | "alltag" | "offen" | "regional";
+export type DuellStatus = "angefragt" | "angebot" | "offen" | "laeuft" | "beendet" | "abgelaufen" | "abgelehnt" | "zurueckgezogen" | "abgebrochen";
+export type DuellErgebnis = "sieg" | "niederlage" | "remis" | null;
+export type DuellSchritt =
+  | { schritt: "annehmen" | "bestaetigen" | "warten" | "fertig" }
+  | { schritt: "waehlen"; runde: number; angebot: DuellBereich[] }
+  | { schritt: "frage"; runde: number; pos: number; bereich: DuellBereich };
+export type DuellWertung = { rating: number; duelle: number; siege: number; remis: number; niederlagen: number };
+export type DuellListeZeile = {
+  id: string;
+  art: "liga" | "zufall" | "offen";
+  status: DuellStatus;
+  runde: number;
+  liga: string | null;
+  gegner: { user: string; name: string } | null;
+  dran: boolean;
+  schritt: DuellSchritt["schritt"];
+  frist: string | null;
+  punkte_ich: number;
+  punkte_gegner: number | null;
+  ergebnis: DuellErgebnis;
+  elo_diff: number | null;
+  erstellt: string;
+  beendet: string | null;
+};
+export type MeineDuelle = {
+  grenzen: { gleichzeitig: number; aktiv: number; premium: boolean };
+  wertung: DuellWertung;
+  dran: number;
+  suche: boolean;
+  duelle: DuellListeZeile[];
+};
+export type DuellRundeFrage = {
+  frage: string;
+  typ: "dazu" | "nicht_dazu";
+  antworten: { text: string; richtig: boolean; erklaerung: string }[];
+  meine: number | null;
+  gegner: number | null;
+};
+export type DuellRunde = {
+  nr: number;
+  bereich: DuellBereich;
+  eroeffner_ich: boolean;
+  ich: boolean[];
+  gegner: boolean[] | null; // null = skriveno dok ne odigram tu rundu
+  fragen: DuellRundeFrage[] | null; // pregled tek kad sam odigrao rundu
+};
+export type DuellDetail = {
+  id: string;
+  art: "liga" | "zufall" | "offen";
+  status: DuellStatus;
+  liga: string | null;
+  ich: { name: string; rating: number };
+  gegner: { user: string; name: string; rating: number } | null;
+  ich_eroeffne_runde_1: boolean;
+  schritt: DuellSchritt;
+  frist: string | null;
+  angebot_bis: string | null;
+  punkte_ich: number;
+  punkte_gegner: number | null; // null = skriveno dok oba ne završe
+  ergebnis: DuellErgebnis;
+  elo_vorher: number | null;
+  elo_nachher: number | null;
+  erstellt: string;
+  beendet: string | null;
+  runden: DuellRunde[];
+};
+export type DuellFrage =
+  | {
+      schritt: DuellSchritt;
+      runde: number;
+      pos: number;
+      bereich: DuellBereich;
+      frage: string;
+      typ: "dazu" | "nicht_dazu";
+      schwierigkeit: string | null;
+      antworten: string[];
+      sekunden: number | null; // null = bez vremenskog ograničenja (odluka 23. 11. 2026)
+    }
+  | { schritt: DuellSchritt; duell: DuellDetail };
+export type DuellAntwort = {
+  runde: number;
+  pos: number;
+  richtig: boolean;
+  zu_spaet: boolean;
+  deine: number | null;
+  richtige: number;
+  erklaerungen: string[];
+  schritt: DuellSchritt;
+  punkte_ich: number;
+};
+export type DuellSuche =
+  | { status: "warten"; sekunden: number; offen_moeglich: boolean }
+  | { status: "gefunden"; duell: string; gegner?: { name: string; rating: number }; bis: string; ich_bestaetigt: boolean }
+  | { status: "start"; duell: string }
+  | { status: "abgebrochen" | "weg" };
+export type DuellTag = { id: string; tag: string; gegner: string; punkte_ich: number; punkte_gegner: number; ergebnis: Exclude<DuellErgebnis, null> };
+
+// nakon svake radnje u duelu: oznaka „Du bist dran“ u navigaciji se osvježi
+export const DUELL_EVENT = "wieweit:duell";
+const duellGeaendert = <T,>(p: Promise<T>) =>
+  p.then((r) => {
+    if (typeof window !== "undefined") window.dispatchEvent(new Event(DUELL_EVENT));
+    return r;
+  });
+
+export const meineDuelle = () => rpc<MeineDuelle>("meine_duelle");
+export const duellDetail = (duell: string) => rpc<DuellDetail>("duell_detail", { p_duell: duell });
+export const duellHerausfordern = (user: string) => duellGeaendert(rpc<string>("duell_herausfordern", { p_user: user }));
+export const duellAnnehmen = (duell: string) => duellGeaendert(rpc<DuellDetail>("duell_annehmen", { p_duell: duell }));
+export const duellAblehnen = (duell: string) => duellGeaendert(rpc<null>("duell_ablehnen", { p_duell: duell }));
+export const duellSuchen = () => rpc<DuellSuche>("duell_suchen");
+export const duellBestaetigen = (duell: string, ja: boolean) => duellGeaendert(rpc<DuellSuche>("duell_bestaetigen", { p_duell: duell, p_ja: ja }));
+export const duellSucheBeenden = () => rpc<null>("duell_suche_beenden");
+export const duellOffenErstellen = () => duellGeaendert(rpc<string>("duell_offen_erstellen"));
+export const duellRundeWaehlen = (duell: string, bereich: DuellBereich) =>
+  rpc<DuellFrage>("duell_runde_waehlen", { p_duell: duell, p_bereich: bereich });
+export const duellFrage = (duell: string) => rpc<DuellFrage>("duell_frage", { p_duell: duell });
+export const duellAntworten = (duell: string, runde: number, pos: number, antwort: number | null) =>
+  duellGeaendert(rpc<DuellAntwort>("duell_antworten", { p_duell: duell, p_runde: runde, p_pos: pos, p_antwort: antwort }));
+export const duellDran = () => rpc<number>("duell_dran");
+export const duellFahrtenbuch = (von: string, bis: string) => rpc<DuellTag[]>("duell_fahrtenbuch", { p_von: von, p_bis: bis });
+// ---------- Sprint 19c: nakon duela (odluka Kresimira 23. 11. 2026) – Revanche, poziv u Freundesligu iz duela ----------
+export type EinladbareLigen = { angemeldet: boolean; gemeinsam: boolean; ligen: { id: string; name: string; eingeladen: boolean }[] };
+export type LigaDirektEinladung = { id: string; liga: string; von: string; mitglieder: number; aus_duell: boolean };
+export const duellRevanche = (duell: string) => duellGeaendert(rpc<string>("duell_revanche", { p_duell: duell }));
+export const duellEinladbareLigen = (duell: string) => rpc<EinladbareLigen>("duell_einladbare_ligen", { p_duell: duell });
+export const duellLigaEinladen = (duell: string, liga: string) => rpc<null>("duell_liga_einladen", { p_duell: duell, p_liga: liga });
+export const meineLigaEinladungen = () => rpc<LigaDirektEinladung[]>("meine_liga_einladungen");
+export const ligaEinladungAntworten = (id: string, ja: boolean) => rpc<{ liga_id: string | null }>("liga_einladung_antworten", { p_id: id, p_ja: ja });
+
+// ---------- Sprint 20: Bahnpunkte i Erfolge (odluke Kresimira 23. 11. 2026) – računa baza, ovdje samo čitanje ----------
+export type BahnStufe = { id: string; name: string; emoji: string; ab: number; naechste?: { id: string; name: string; emoji: string; ab: number } | null };
+export type ErfolgEintrag = {
+  id: string;
+  spiel: string; // liga ili 'global'
+  gruppe: string;
+  stufe: "bronze" | "silber" | "gold";
+  punkte: number;
+  ab: number;
+  geheim: boolean;
+  name: string;
+  text: string;
+  emoji: string;
+  wert: number | null;
+  erreicht: string | null;
+};
+export type MeinFortschritt = {
+  summe: number;
+  stufe: BahnStufe;
+  monat: number;
+  pro_spiel: Record<string, number>;
+  letzte: { spiel: string; quelle: string; punkte: number; am: string; erfolg: string | null }[];
+  spiele: string[];
+  erfolge: ErfolgEintrag[];
+  abzeichen: string[];
+};
+export type SpielerInfo = Record<string, { summe: number; stufe: BahnStufe; abzeichen: { emoji: string; name: string }[] }>;
+export type LigaMonat = { monat: string; zeilen: { user: string; name: string; ich: boolean; punkte: number; stufe: BahnStufe }[] };
+export type FahrtPunkte = {
+  punkte: number;
+  posten: { quelle: string; punkte: number }[];
+  neue_erfolge: { id: string; name: string; emoji: string; punkte: number }[];
+  summe: number;
+  stufe: BahnStufe;
+};
+export const FORTSCHRITT_EVENT = "wieweit:fortschritt";
+export const meinFortschritt = () => rpc<MeinFortschritt | null>("mein_fortschritt");
+export const abzeichenSetzen = (liste: string[]) =>
+  rpc<string[]>("abzeichen_setzen", { p_liste: liste }).then((r) => {
+    if (typeof window !== "undefined") window.dispatchEvent(new Event(FORTSCHRITT_EVENT));
+    return r;
+  });
+export const spielerInfo = (users: string[]) => rpc<SpielerInfo>("spieler_info", { p_users: users });
+export const ligaMonat = (liga: string, monat?: string) => rpc<LigaMonat>("liga_monat", { p_liga: liga, p_monat: monat ?? null });
+export const fahrtPunkte = (spiel: string, datum: string) => rpc<FahrtPunkte>("fahrt_punkte", { p_spiel: spiel, p_datum: datum });
+
+// ---------- Sprint 23: sponzori na vozilima (lib/sponsoren.ts) ----------
+export type SponsorBuchung = { id: string; fahrzeug: string; name: string; url: string | null; logo: string; von: string; bis: string };
+export type SponsorDaten = { frei_hinweis: boolean; kontakt_url: string | null; buchungen: SponsorBuchung[] };
+export const sponsorenLaden = (spiel: string) => rpc<SponsorDaten>("sponsoren", { p_spiel: spiel });
+export const sponsorKlickMelden = (id: string) => rpc<null>("sponsor_klick", { p_id: id });

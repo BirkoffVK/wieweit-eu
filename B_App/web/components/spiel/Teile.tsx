@@ -4,12 +4,15 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Karte, { type FelderZustand, type Kamera, type Strecke } from "../Karte";
 import ThemeSchalter from "../ThemeSchalter";
+import KlangSchalter from "../KlangSchalter";
 import { HilfeKnopf, KontoKnopf } from "../Konto";
 import { Marke } from "../Teile";
 import LigaWahl from "../LigaWahl";
 import type { Ergebnis, PfadPunkt, Regeln } from "@/lib/typen";
 import { fahrzeugById, kleinAufPfad, ortNahe } from "@/lib/netz";
-import { D } from "@/lib/spieldaten";
+import { D, SPIEL_ID } from "@/lib/spieldaten";
+import { SponsorFrei, SponsorMarke } from "../Sponsor";
+import { sponsorAm, useSponsoren } from "@/lib/sponsoren";
 import type { Speicher } from "./allgemein";
 
 // zaglavlje igre dana: marka, navigacija, liga, Tag, (km uživo), pomoć, račun, tema.
@@ -25,6 +28,7 @@ export function SpielKopf({ nav, tagNr, extra, liga = true }: { nav: React.React
         {extra}
         <HilfeKnopf />
         <KontoKnopf />
+        <KlangSchalter />
         <ThemeSchalter />
       </div>
     </header>
@@ -97,23 +101,33 @@ export function StadtKarte({ id, name }: { id: string; name: string }) {
   );
 }
 
-export function Legende({ R, faktor }: { R: Regeln; faktor: number }) {
+// Sprint 23: s datumom se uz vozilo prikazuje sponzor toga dana; ispod legende „Dein Logo hier?“ za slobodna mjesta
+export function Legende({ R, faktor, datum }: { R: Regeln; faktor: number; datum?: string }) {
+  const sp = useSponsoren(datum ? SPIEL_ID : null);
+  const alle = [...R.fahrzeuge, R.jackpot];
   return (
+    <>
     <div className="legende">
-      {[...R.fahrzeuge, R.jackpot].map((f) => (
-        <div key={f.id} className="leg-item">
-          <span className="leg-emoji" style={{ borderColor: f.farbe }}>
-            {f.emoji}
-          </span>
-          <span className="leg-name">{f.name}</span>
-          <span className="leg-km">+{Math.round(f.km * faktor)}</span>
-        </div>
-      ))}
+      {alle.map((f) => {
+        const b = datum ? sponsorAm(sp, f.id, datum) : null;
+        return (
+          <div key={f.id} className="leg-item">
+            <span className="leg-emoji" style={{ borderColor: f.farbe }}>
+              {f.emoji}
+            </span>
+            <span className="leg-name">{f.name}</span>
+            <span className="leg-km">+{Math.round(f.km * faktor)}</span>
+            {b && <SponsorMarke b={b} kurz />}
+          </div>
+        );
+      })}
       <div className="leg-pfeil">
         <span>häufige Antwort</span>
         <span>seltene Antwort →</span>
       </div>
     </div>
+    {datum && <SponsorFrei d={sp} fahrzeuge={alle.map((f) => f.id)} datum={datum} />}
+    </>
   );
 }
 

@@ -1,0 +1,50 @@
+# 27 — Sprint: Prvi dolazak
+
+> **Stanje:** nije započet – čeka Kresimirov znak. Nova verzija od 23. 11. 2026; **stari broj: 27**.
+> **Izvori** (sve u `Arhive-Not-Done/Sprint21 - prva kontrola/`): Claudeova procjena `01_Nalazi_cjeloviti_izvjestaj.md`
+> (oznake nalaza i brojevi snimaka `21a_snimke/` su iz tog izvještaja), odluke `02_Odluke_Kresimira.md`,
+> ChatGPT-ova revizija `ChatGPT/000-UX revizija projekta „Wie weit.md`.
+> Nalazi i prijedlozi iz procjene prepisani su doslovno; promijenjeni su samo brojevi sprintova (nova numeracija 25–36).
+> Zlatna pravila: `KORIJEN-Sprint-21/21_Sprint_VAZNO_UI_UX_procjena.md` (odjeljak 1, uključujući 1.7).
+
+## 1. Cilj
+Novi igrač za nekoliko sekundi shvaća što radi: pravilo iznad izbora, kratki uvod, pojmovi objašnjeni tamo gdje se prvi put pojave.
+
+**Opseg:** 4 nalaza (težina 4: 0 · 3: 1 · 2: 3 · 1: 0) · veličina: srednji.
+
+## 2. Odluke Kresimira koje vrijede za ovaj sprint
+- **B5:** nakon odgovora pokazati koliko je odgovor rijedak (Kresimir 23. 11.).
+
+## 3. Nalazi i prijedlozi (redom kojim se rade)
+Težina: 4 katastrofa · 3 veći · 2 manji · 1 kozmetika.
+
+| # | T | Nalaz | Prijedlog |
+|---|---|---|---|
+| A1 | **3** | Novi igrač vidi odmah „Woher fährst du?“ i tri kolodvora. Rečenica koja objašnjava igru („8 Fragen – je seltener deine Antwort, desto weiter …“) je ispod karte, na mobitelu ≈ 1000 px niže (01, 02). (1.6 onboarding, heuristika 10) | Pri prvom dolasku kratki uvod u 3 koraka s primjerom (pitanje → rijedak odgovor → brže vozilo → osvojena polja), „Los geht's“. Glavno pravilo u jednoj rečenici **iznad** izbora kolodvora. |
+| A3 | 2 | Pojmovi bez objašnjenja: „Tagesdreieck“, „Felder“, u zaglavlju tijekom vožnje „2.099 km² · 4 %“ (04). (heuristika 2) | Kratki opis pri prvom pojavljivanju; u zaglavlju „erobert“ uz broj. |
+| A5 | 2 | „Dein Logo hier? Sponsor werden“ stoji na početnom zaslonu svakom novom igraču (02). (heuristika 8) | Maknuti s početnog zaslona; ostaviti u Tagesbilanzu i dodati u Mehr („Werben bei Wie weit?“). |
+| B5 | 2 | Nakon odgovora vidi se vozilo, ali ne i **koliko je odgovor bio rijedak** – a to je srž igre. (heuristika 1, 1.6 povratna informacija) | Uz vozilo kratko „selten / häufig“ ili postotak (ako se smije pokazati prije ponoći – odluka). |
+
+## 4. Dopune iz revizije
+Iz ChatGPT-ove revizije (23. 11. 2026). ChatGPT je radio iz dokumenata i 37 snimaka, ne iz koda ni iz pokrenute igre – stavke označene „novo“ treba prvo provjeriti u igri. Sve je **prijedlog** dok Kresimir ne odluči.
+
+- **Uvod – dva prijedloga, treba odluka Kresimira.**
+  - Procjena (A1, prihvaćeno 23. 11.): uvod u 3 koraka s primjerom **i** pravilo u jednoj rečenici iznad izbora.
+  - ChatGPT: prvo **samo** rečenica „Seltene Antworten bringen dich weiter.“ iznad izbora (ista je u strožem prolazu teksta, `03_…`);
+    uvod u 3 koraka dodati tek ako test s ljudima (Sprint 33) pokaže da igru ne razumiju.
+- **TEXT-02 (novo, T 2):** pri kraćenju ne zamjenjivati riječ ikonom koju igrač ne poznaje; nepoznata ikona dobiva natpis.
+
+## 5. Kriteriji prihvaćanja (prijedlog; testira Kresimir)
+- Glavno pravilo vidljivo je na 360 px bez skrolanja, iznad izbora kolodvora.
+- Novi igrač prije prve vožnje svojim riječima kaže „rijedak odgovor = dalje“ (provjera u Sprintu 33).
+- Nakon odgovora vidi se koliko je odgovor bio rijedak.
+
+## 6. Otvoreno za Kresimira
+1. Uvod: 3 koraka odmah, ili prvo samo rečenica (vidi 4).
+2. B5: riječ („selten / häufig“) ili postotak – i smije li se pokazati prije ponoći, dok rijetkost još nije konačna.
+
+## 7. Uz to
+Uvod mora poštovati pravilo 1.7 – tri kratka koraka, bez odlomaka.
+
+## 8. Pravila izvedbe
+Kao svaki sprint: prije početka proći otvorena pitanja s Kresimirom (prijedlog nije odluka); kopije prije izmjena u `_tmp`, ništa se ne briše, git i deploy samo Kresimir, bez testiranja bez izričite dozvole; na kraju „Što je ugrađeno“ i testna lista za Kresimira.

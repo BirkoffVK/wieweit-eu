@@ -12,6 +12,7 @@ import { KontoBox, bereichZeigen, hinweisMerken, type FahrgastBereich } from "./
 import { RegelnKnopf, StatistikTeil, type FahrtZeile } from "./Ansichten";
 import Fahrtenbuch, { type FahrtbuchZeile } from "./Fahrtenbuch";
 import { AboTeil } from "./Abo";
+import { ErfolgeTeil } from "./Erfolge";
 import { ABO_EVENT } from "@/lib/abo";
 import { anteilDeutschland } from "@/lib/felder";
 import { zonenDatum } from "@/lib/fahrt";
@@ -39,6 +40,7 @@ const SPRUENGE: [FahrgastBereich, string][] = [
   ["konto", "Konto"],
   ["abo", "Abo"],
   ["fahrtenbuch", "Fahrtenbuch"],
+  ["erfolge", "Erfolge"], // Sprint 20
   ["bilanz", "Bilanz"],
   ["name", "Profil"],
   ["daten", "Daten"],
@@ -109,6 +111,11 @@ export function FahrgastAnsicht({ nav }: { nav: React.ReactNode }) {
                 <Fahrtenbuch liste={fahrtZeilen(fahrten)} archiv={archiv} />
               </>
             )}
+            {/* Sprint 20 (odluke Kresimira 23. 11. 2026): Bahnpunkte, razina, Erfolge po ligi, značke */}
+            <h3 className="abstand" id="fg-erfolge">
+              Erfolge &amp; Bahnpunkte
+            </h3>
+            <ErfolgeTeil />
             {/* Sprint 12: bilanca aktivne lige, Fahrtenbuch svih liga */}
             <BilanzTeil fahrten={fahrten && fahrten.filter((f) => f.spiel === SPIEL_ID)} anonym={konto?.anonym ?? true} />
             {!profil && !fehler && <p className="leise">Lädt …</p>}

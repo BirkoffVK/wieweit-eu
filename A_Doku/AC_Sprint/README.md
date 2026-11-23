@@ -2,24 +2,60 @@
 
 Ovaj direktorij definira prijelaz prototipa **Wie Weit?** iz dnevne igre sa šest ponuđenih stanica u portal putovanja zasnovan na **tri istaknute stanice dnevno**, službenoj dnevnoj vožnji, javnim stranicama putovanja i stanica te privatnom proizvodu **Meine Fahrtenbuch**.
 
-## Redoslijed izvođenja
+## Kako je mapa složena (od 23. 11. 2026)
 
-1. [00 — Glavni plan](00_MASTERPLAN_Tagesdreieck_Reisen_Fahrtenbuch.md)
-2. [01 — Tagesdreieck: tri stanice dnevno](01_Sprint_Tagesdreieck_3_Stanice.md)
-3. [02 — Identitet i prva službena vožnja](02_Sprint_Backend_Identitet_Prva_Sluzbena_Voznja.md)
-4. [03 — Odgovori, moderacija, preračun i live podaci](03_Sprint_Odgovori_Moderacija_Preracun_Live.md)
-5. [04 — Reisen, jučerašnji dan i glasanje](04_Sprint_Reisen_Jucerasnji_Dan_Glasanje.md)
-6. [05 — Javne stranice stanica](05_Sprint_Stanice_Stranice_Statistike.md)
-7. [06 — Meine Fahrtenbuch i pretplata](06_Sprint_Meine_Fahrtenbuch_Pretplata.md)
-8. [07 — SEO, privatnost, sigurnost i operativa](07_Sprint_SEO_Privatnost_Operativa.md)
-9. [08 — Migracija, QA i lansiranje](08_Sprint_Migracija_QA_Lansiranje.md)
-10. [09 — Editor-aplikacija](09_Editor_Aplikacija.md)
-11. [10 — Regio](10_Regio.md)
-12. [11 — Izdanja i objava](11_Izdanja_i_objava.md)
-13. [12 — Jedna aplikacija za sve lige](12_Jedna_aplikacija_lige.md)
-14. [13 — Pozivnice i privatne lige](13_Pozivnice_i_lige.md)
-15. [14 — UX pregled](14_UX_pregled.md)
-16. [15 — Sprint UX: račun, početni zaslon, Freundesliga](15_Sprint_UX_Konto_Freundesliga.md)
+| Mapa | Što je unutra |
+|---|---|
+| korijen `AC_Sprint/` | sprintovi koji se tek izvršavaju, redom (25–36); ovaj README, `PLAN_sljedeci_sprintovi.md`, `IDEJA_besplatno_sponzori.md` |
+| `Done/` | završeni i istestirani sprintovi: 00 (glavni plan), 01–06, 09–20, 22–24 |
+| `KORIJEN-Sprint-21/` | dokumenti koji vrijede stalno: zlatna pravila UI/UX (`21_Sprint_VAZNO_UI_UX_procjena.md`) i dva prompta za duel-pitanja (`19a_Prompt_V9_…`) |
+| `Arhive-Not-Done/` | neizvršeni nacrti kao izvorni materijal: mapa `Sprint21 - prva kontrola/` (procjena, 87 nalaza, odluke, snimke, stari nacrti 25–31, ChatGPT-ova revizija) te stari 07 i 08 |
+| `_tmp/` | kopije prije izmjena – ništa se ne briše |
+
+## Sprintovi koji slijede (nova numeracija – odluka Kresimira 23. 11. 2026)
+
+| Novi | Sprint | Dokument | Stari broj | Nalaza |
+|---|---|---|---|---|
+| 25-0 | **Dodatak:** prijava Googleom (odmah), zatim Appleom (kad bude račun; prije 33) | `25-0_Sprint_Prijava_Google_Apple.md` | novo – odluka 23. 11., bez prenumeriranja | – |
+| 25 | Greške, netočni i suvišni tekstovi | `25_Sprint_Greske_i_tekstovi.md` | 25 | 27 |
+| 26 | Tok vožnje i duela na mobitelu | `26_Sprint_Tok_na_mobitelu.md` | 26 | 13 |
+| 27 | Prvi dolazak | `27_Sprint_Prvi_dolazak.md` | 27 | 4 |
+| 28 | Tagesbilanz i „što sad?“ | `28_Sprint_Tagesbilanz_sto_sad.md` | 28 | 8 |
+| 29 | Navigacija i struktura | `29_Sprint_Navigacija_i_struktura.md` | 29, prvi dio (29a) | 9 |
+| 30 | Duell V2 | `30_Sprint_Duell_V2.md` | 29, drugi dio (29b) | 6 |
+| 31 | Pristupačnost i dosljedan izgled | `31_Sprint_Pristupacnost_i_izgled.md` | 30 | 8 |
+| 32 | Reisen i Bahnhöfe + ostatak pregleda | `32_Sprint_Reisen_Bahnhoefe_ostatak.md` | 31 | 8 |
+| 33 | Test s pravim ljudima i njemački tekstovi | `33_Sprint_Test_s_ljudima_i_njemacki.md` | 21b | – |
+| 34 | Završna UX korekcija i odluka „ide / ne ide“ | `34_Sprint_Zavrsna_UX_korekcija.md` | novo (u ChatGPT-ovoj reviziji: 32) | – |
+| 35 | SEO, privatnost, sigurnost i operativa | `35_Sprint_SEO_Privatnost_Operativa.md` | 07 | – |
+| 36 | Migracija, QA i lansiranje | `36_Sprint_Migracija_QA_Lansiranje.md` | 08 | – |
+
+- 83 nalaza procjene su u Sprintovima 25–32, svaki točno jednom. Izvan sprintova (4): F3 (što pretplata nudi – odgođeno), E5 (nestaje s testnim
+  pitanjima), H2 (brzina – Sprint 35), M4 (primjeri u Regio pitanjima – za autore pitanja).
+- Novi dokumenti spajaju Claudeovu procjenu, ChatGPT-ovu reviziju i odluke Kresimira. Što je iz revizije, u svakom je dokumentu u odjeljku
+  „Dopune iz revizije“ i vrijedi kao **prijedlog** dok Kresimir ne odluči; otvorena pitanja su na kraju dokumenta.
+- ChatGPT-ovi sprintovi 32–36 iz prve verzije (pisani bez uvida u procjenu) nisu preuzeti – ChatGPT ih je u reviziji sam povukao.
+- U gotovim i arhiviranim dokumentima brojevi sprintova i putanje ostaju **stari**.
+- Sprint 25 čeka Kresimirov znak.
+
+## Gotovi sprintovi – izvorni redoslijed (mapa `Done/`)
+
+1. [00 — Glavni plan](Done/00_MASTERPLAN_Tagesdreieck_Reisen_Fahrtenbuch.md)
+2. [01 — Tagesdreieck: tri stanice dnevno](Done/01_Sprint_Tagesdreieck_3_Stanice.md)
+3. [02 — Identitet i prva službena vožnja](Done/02_Sprint_Backend_Identitet_Prva_Sluzbena_Voznja.md)
+4. [03 — Odgovori, moderacija, preračun i live podaci](Done/03_Sprint_Odgovori_Moderacija_Preracun_Live.md)
+5. [04 — Reisen, jučerašnji dan i glasanje](Done/04_Sprint_Reisen_Jucerasnji_Dan_Glasanje.md)
+6. [05 — Javne stranice stanica](Done/05_Sprint_Stanice_Stranice_Statistike.md)
+7. [06 — Meine Fahrtenbuch i pretplata](Done/06_Sprint_Meine_Fahrtenbuch_Pretplata.md)
+8. [07 — SEO, privatnost, sigurnost i operativa](Arhive-Not-Done/07_Sprint_SEO_Privatnost_Operativa.md) → novi **Sprint 35**
+9. [08 — Migracija, QA i lansiranje](Arhive-Not-Done/08_Sprint_Migracija_QA_Lansiranje.md) → novi **Sprint 36**
+10. [09 — Editor-aplikacija](Done/09_Editor_Aplikacija.md)
+11. [10 — Regio](Done/10_Regio.md)
+12. [11 — Izdanja i objava](Done/11_Izdanja_i_objava.md)
+13. [12 — Jedna aplikacija za sve lige](Done/12_Jedna_aplikacija_lige.md)
+14. [13 — Pozivnice i privatne lige](Done/13_Pozivnice_i_lige.md)
+15. [14 — UX pregled](Done/14_UX_pregled.md)
+16. [15 — Sprint UX: račun, početni zaslon, Freundesliga](Done/15_Sprint_UX_Konto_Freundesliga.md)
 
 ## Pravilo odluka
 
@@ -53,9 +89,16 @@ Claude prije svakog sprinta mora ponovno pročitati aktualni kod i provjeriti `g
 | 16 Bahnhöfe | 🔧 izveden 22. 11. (Claude, samo tsc) – 171 tekst i 252 slike odobreni, migracija 16 izvršena; ✅ Kresimir testirao 22. 11. 2026: sve OK | 22. 11. 2026 |
 | 17 Reisen | 🔧 izveden 22. 11. (Claude, samo tsc; odluke R1–R7) – dnevne stranice za sve lige, kartice kolodvora, „Regio heute“, „Am selben Tag“, napomena o km; ✅ Kresimir testirao 22. 11. 2026: sve OK | 22. 11. 2026 |
 | 18 Freundesligen | 🔧 izveden 22. 11. (Claude, tsc + SQL lokalno; odluke L1–L5) – granice 3/10, „Deine Mitspieler“, blokiranje, online uz dozvolu; ✅ migracija izvršena, Kresimir testirao 22. 11. 2026: radi sve | 22. 11. 2026 |
-| 19 Duell | 🔧 sve odluke 22. 11. (5 × 3, 20 s, rok 24 h → poništenje, samo prijavljeni, nasumično online + potvrda / otvoreni duel, Elo svi dueli, do 5 istodobnih, bez e-pošte); 19a pitanja ✅ (prompt `19a_…` v3 + 3.1, uvoz `npm run duell`, 50 testnih) – ChatGPT pravi pakete; 19b baza i 19c igra slijede | 22. 11. 2026 |
-| 20 Bodovi i postignuća | 📝 nacrt za razgovor (B1–B4, E1–E5) | 22. 11. 2026 |
-| 21 VAŽNO: procjena UI/UX | 📝 zlatna pravila UI/UX (vrijede za svaki sprint); izvedba nakon 16–20 | 22. 11. 2026 |
+| 19 Duell | 🔧 sve odluke 22. 11.; 19a pitanja ✅ (prompt `19a_…`, uvoz `npm run duell`, 52 testna); 19b baza ✅ (migracija 19b + zeitplan izvršeni 23. 11., `npm run supabase:duell` – 52 pitanja u bazi; lokalno 78 provjera, 0 grešaka); **19c igra ✅ ugrađeno** (23. 11.: i za goste – `…110000_…_gaeste.sql`; **novi tok: cijeli duel odjednom, protivnik ista pitanja, 20 s po pitanju, rezultat kad su oba gotova** – `…120000_…_ganz.sql` + `…130000_…_zeitlimit.sql`; nakon duela Revanche / Teilen / poziv u ligu – `…140000_…_danach.sql`; otvoreni duel odmah; 👥 Freunde: Duelle, izazov iz Mitspielera, nasumično/otvoreni duel, 20 s, objašnjenja, pregled rundi, broj „Du bist dran“, ⚔️ u Fahrtenbuchu; Claude: tsc) – čeka Kresimirov test (lista u `19_…`, odj. 8) | 23. 11. 2026 |
+| 20 Bodovi i postignuća | ✅ izveden 23. 11. (Claude, tsc + SQL lokalno 38 provjera): Bahnpunkte, 8 razina vozila, 50 Erfolga (po ligi + Duell & Freunde + 11 tajnih), značke uz ime, mjesečna tablica u Freundeslizi, „+… Bahnpunkte“ u Tagesbilanzu; migracije `…160000_sprint20_…` + `…160100_sprint20_zeitplan.sql`, `npm run supabase:erfolge`; **Regio besplatno uz prijavu** (`…150000_regio_kostenlos.sql`) – čeka migracije, deploy `fahrt` i test (lista u `20_…`, odj. 8) | 23. 11. 2026 |
+| 21 VAŽNO: procjena UI/UX | ✅ procjena izvedena 23. 11. (Claude, tri kruga u pregledniku): 87 nalaza, ocjena prema zlatnim pravilima, zlatno pravilo 1.7 (tekst), prijedlozi sprintova 25–31 – sve u mapi `Arhive-Not-Done/Sprint21 - prva kontrola/`; Sprint 25 čeka Kresimirov znak | 23. 11. 2026 |
+| 24 Zvuk | ✅ izveden 23. 11. (Claude, tsc): 17 generiranih zvukova (`web/public/klang/`, generator `tools/klang_erzeugen.py`), `lib/klang.ts` (Web Audio), 🔊/🔇 u zaglavlju i Mehr; vozilo / Signalstörung, cilj, radar, Erfolg, duel (otkucaji, točno/netočno, pobjeda/poraz) – bez migracije i deploya; čeka test (lista u `24_…`, odj. 4) | 23. 11. 2026 |
+| 23 Sponzori na vozilima | ✅ izveden 23. 11. (Claude, tsc + SQL lokalno 33 provjere): mjesto = vozilo u ligi, logo + „Anzeige“ nakon odgovora / Tagesbilanz / legenda / Fahrtenbuch, „Dein Logo hier?“, knjiga zakupa koja se nikad ne briše (povijest ostaje), prikazi iz vožnji i klikovi, admin izvještaj + ponuda mjesta; `content/sponsoren.yaml` → `npm run supabase:sponsoren` – migracija i `supabase:sponsoren` gotovi 23. 11.; čeka test (lista u `23_…`, odj. 4) | 23. 11. 2026 |
+| 22 Statistika i Mediadaten | ✅ izveden 23. 11. (Claude, tsc + SQL lokalno 32 provjere): admin „Statistik“ (dan / tjedan / mjesec, povratak D1/D7/D30, igre, CSV, ispis u PDF), noćni snimak `statistik_tag`, Cloudflare Web Analytics pripremljen (token prazan) – migracije izvršene 23. 11.; čeka test (lista u `22_…`, odj. 10) | 23. 11. 2026 |
+
+**Kresimir 23. 11. 2026: svi gotovi sprintovi (01–18) istestirani** – oznake „čeka test / migraciju“ u retcima iznad su time zastarjele; otvoren je samo Sprint 19 Duell (19b + 19c ugrađeni 23. 11. – čeka test).
+
+**Kresimir 23. 11. 2026 (17:52): sprintovi 20, 22, 23 i 24 uzeti su kao istestirani** – svi sprintovi 01–06, 09–20 i 22–24 su u mapi `Done/`; dokument 21 (zlatna pravila) je u `KORIJEN-Sprint-21/`. Putanje u tablici iznad su iz vremena izvedbe.
 
 Redoslijed i otvorena pitanja: `PLAN_sljedeci_sprintovi.md`; ideja o modelu besplatno + sponzori: `IDEJA_besplatno_sponzori.md`.
 

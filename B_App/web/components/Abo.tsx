@@ -258,46 +258,36 @@ function ProbeWahl({
 }
 
 // Regio igra bez prava: umjesto igre kratka stranica (server ionako odbija vožnju – 403)
-// Sprint 15 (F, 20. 11. 2026): cijena (lib/abo.ts), proba za gosta i glavni gumb prema stanju:
-// gost → Anmelden (Fahrgast · Konto); prijavljen s mogućom probom → 14 Tage gratis testen; inače → Zum Abo (Fahrgast · Abo)
+// Odluka Kresimira 23. 11. 2026: Regio lige su BESPLATNE uz prijavu (e-pošta) – „ako smo besplatni, onda smo besplatni“.
+// Gost vidi poziv na prijavu; prijavljeni ovdje ne dolazi (recht 'spiel' = prijavljen). Abo/proba ostaju za fazu pretplate.
 export function RegioSperre({ status, nav }: { status: AboStatus | null; nav: React.ReactNode }) {
   const name = regioName(SPIEL_ID);
   const angemeldet = !!status?.angemeldet;
-  const probe = angemeldet && !!status?.probe_moeglich && status?.heimat_regio !== SPIEL_ID;
   return (
     <main className="seite ohne-karte">
       <Kopf nav={nav} />
-    <section className="karte-text">
-      <h2 className="ansicht-titel">{name}</h2>
-      <p>
-        Die Regio-Ligen gibt es mit dem Abo: {nbsp(ABO_PREISE.monat)} im Monat oder {nbsp(ABO_PREISE.jahr)} im Jahr, jederzeit mit einem Klick kündbar. Jeden
-        Tag {D.regeln.fragen_pro_tag ?? 6} Fragen aus der Region, eigene Bahnhöfe und Karte.
-      </p>
-      {!angemeldet && <p className="leise">Du kannst eine Regio-Liga 14 Tage gratis testen – dafür brauchst du ein Konto mit E-Mail.</p>}
-      {probe && <p className="leise">Du kannst {name} auch 14 Tage gratis testen – ohne Zahlungsdaten.</p>}
-      {status?.heimat_regio === SPIEL_ID && <p className="leise">Das ist deine Heimat-Liga – sie gehört zum Abo.</p>}
-      {status?.probe?.aktiv && status.probe.regio !== SPIEL_ID && (
-        <p className="leise">Deine Probe gilt für {regioName(status.probe.regio)}.</p>
-      )}
-      <div className="zeile">
-        {!angemeldet ? (
-          <button className="knopf haupt" onClick={() => fahrgastOeffnen("konto")}>
-            Anmelden
+      <section className="karte-text">
+        <h2 className="ansicht-titel">{name}</h2>
+        <p>
+          Die Regio-Ligen sind <b>kostenlos</b> – du brauchst nur ein Konto mit E-Mail. Jeden Tag {D.regeln.fragen_pro_tag ?? 6} Fragen aus der Region,
+          eigene Bahnhöfe und Karte.
+        </p>
+        {angemeldet && <p className="leise">Lade die Seite neu, falls die Liga noch gesperrt ist.</p>}
+        <div className="zeile">
+          {!angemeldet ? (
+            <button className="knopf haupt" onClick={() => fahrgastOeffnen("konto")}>
+              Kostenlos anmelden
+            </button>
+          ) : (
+            <button className="knopf haupt" onClick={() => window.location.reload()}>
+              Neu laden
+            </button>
+          )}
+          <button className="knopf" onClick={() => window.dispatchEvent(new CustomEvent(LIGA_EVENT, { detail: "de" }))}>
+            Zur Bundesliga
           </button>
-        ) : probe ? (
-          <button className="knopf haupt" onClick={() => fahrgastOeffnen("abo")}>
-            🎟️ 14 Tage gratis testen
-          </button>
-        ) : (
-          <button className="knopf haupt" onClick={() => fahrgastOeffnen("abo")}>
-            Zum Abo
-          </button>
-        )}
-        <button className="knopf" onClick={() => window.dispatchEvent(new CustomEvent(LIGA_EVENT, { detail: "de" }))}>
-          Zur Bundesliga
-        </button>
-      </div>
-    </section>
+        </div>
+      </section>
       <Fuss />
     </main>
   );

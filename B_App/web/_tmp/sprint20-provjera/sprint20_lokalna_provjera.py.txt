@@ -1,0 +1,147 @@
+"""Lokalna provjera Sprinta 20 (Bahnpunkte i Erfolge)."""
+import json, sys, uuid, datetime as dt
+import psycopg2
+
+DB = dict(host="/tmp", port=5499, user="postgres", dbname="t5")
+con = psycopg2.connect(**DB); con.autocommit = True
+adm = con.cursor()
+FEHLER = []
+def ok(c, m):
+    print(("  ✓ " if c else "  ✗ ") + m)
+    if not c: FEHLER.append(m)
+def q(sql, *a):
+    adm.execute(sql, a)
+    try: return adm.fetchall()
+    except psycopg2.ProgrammingError: return None
+def user(email=None, anon=False):
+    u = str(uuid.uuid4()); q("insert into auth.users (id, email, is_anonymous) values (%s,%s,%s)", u, email, anon); return u
+class S:
+    def __init__(s, u):
+        s.c = psycopg2.connect(**DB); s.c.autocommit = True; cur = s.c.cursor()
+        cur.execute("select set_config('request.jwt.claim.sub', %s, false)", (u,)); cur.execute("set role authenticated")
+    def rpc(s, fn, *a):
+        ph = ", ".join("%s::uuid[]" if isinstance(x, list) and fn == "spieler_info" else "%s" for x in a)
+        cur = s.c.cursor(); cur.execute(f"select public.{fn}({ph})", a); return cur.fetchone()[0]
+
+heute = q("select public.game_today()")[0][0]
+_tag = [1000]
+def offer(spiel, datum, stations=("hamburg", "muenchen", "berlin")):
+    r = q("select id from daily_offers where country=%s and game_date=%s", spiel, datum)
+    if r: return r[0][0]
+    _tag[0] += 1
+    return q("""insert into daily_offers (country, game_date, day_no, stations, plan_version, rules_version, public_day, status)
+                values (%s,%s,%s,%s,'t','t','{}','published') returning id""", spiel, datum, _tag[0], list(stations))[0][0]
+def fahrt(owner, spiel, datum, km, proz=50, station="hannover", ziel="muenchen", radar=False, roh=None, ids=("hamburg", "hannover"),
+          raketen=0, alle=False, origin="hamburg", start=None):
+    o = offer(spiel, datum)
+    hr = {"km": km, "proz": proz, "station": station, "radar": radar, "roh": roh if roh is not None else km, "ids": list(ids), "km2": 1, "moeglich": 2}
+    ts = start or (dt.datetime.now(dt.timezone.utc).isoformat() if datum == heute else dt.datetime.combine(datum, dt.time(12, 0)).isoformat() + "+01:00")
+    j = q("""insert into journeys (owner_id, daily_offer_id, origin, destination, calc_version, hin_result, hin_request_id, hin_started_at, hin_completed_at)
+             values (%s,%s,%s,%s,2,%s,%s,%s,%s) returning id""", owner, o, origin, ziel, json.dumps(hr), str(uuid.uuid4()), ts, ts)[0][0]
+    for p in range(1, 9):
+        veh = "rakete" if p <= raketen else "zug"
+        q("""insert into journey_answers (journey_id, direction, position, question_id, recognition, rules_version, answer_index, vehicle, km)
+             values (%s,'hin',%s,%s,'genau','t',%s,%s,10)""", j, p, f"kat_{datum}_{p}", (p if (alle or p <= 5) else None), veh)
+    return j
+
+uA, uB, uC = user("a@t.de"), user("b@t.de"), user("c@t.de")
+A, B, C = S(uA), S(uB), S(uC)
+q("update profiles set heimat_station='hamburg' where id=%s", uA)
+
+print("1) Vožnje → Bahnpunkte i postignuća po ligi")
+tage = [heute - dt.timedelta(days=i) for i in range(8, 0, -1)]   # 8 dana zaredom do jučer
+for i, d in enumerate(tage):
+    fahrt(uA, "de", d, 400 + i * 10, ids=("hamburg", "hannover", "bremen") if i else ("hamburg",))
+j_ziel = fahrt(uA, "de", heute, 900, proz=100, station="muenchen", roh=903, raketen=2, alle=True,
+               ids=("hamburg", "hannover", "kassel", "nuernberg", "muenchen"))
+f = A.rpc("mein_fortschritt")
+erreicht = {(e["id"], e["spiel"]) for e in f["erfolge"] if e["erreicht"]}
+ok(("erste_fahrt", "de") in erreicht and ("fahrten_7", "de") in erreicht, "Erste Fahrt + Stammgast (9 vožnji)")
+ok(("serie_7", "de") in erreicht, "Serie 7 dana")
+ok(("ziel_1", "de") in erreicht and ("rakete_1", "de") in erreicht and ("perfekt", "de") in erreicht, "Ziel, Rakete, Volltreffer")
+ok(("doppelrakete", "de") in erreicht and ("punktlandung", "de") in erreicht and ("heimspiel", "de") in erreicht, "tajna: Doppelrakete, Punktlandung, Heimspiel")
+ok(("geblitzt", "de") not in erreicht, "bez radara nema Geblitzt")
+posten = {(b["quelle"]) for b in f["letzte"]}
+soll_km = sum(round((400 + i * 10) / 10) for i in range(8)) + 90
+rows = q("select quelle, sum(punkte) from punkte_buchungen where user_id=%s group by quelle", uA)
+d = dict(rows)
+ok(d.get("fahrt") == soll_km, f"vožnje km÷10 = {d.get('fahrt')} (očekivano {soll_km})")
+ok(d.get("ziel") == 20 and d.get("rakete") == 20 and d.get("serie") == 50, f"cilj 20, 2 Rakete 20, Serie (9 dana → jedan 7.) 50: {d}")
+ok(f["summe"] == sum(d.values()), f"zbroj {f['summe']} = zbroj stavki")
+ok(f["stufe"]["id"] in ("fahrrad", "bus", "auto") and f["stufe"]["naechste"] is not None, f"razina {f['stufe']['name']} → sljedeća {f['stufe']['naechste']['name']}")
+fp = A.rpc("fahrt_punkte", "de", heute)
+ok(fp["punkte"] == 90 + 20 + 20 and any(e["id"] == "ziel_1" for e in fp["neue_erfolge"]), f"Tagesbilanz danas: +{fp['punkte']} i novi postignuća {[e['name'] for e in fp['neue_erfolge']]}")
+
+print("2) Preračun, radar, zamijenjena vožnja")
+q("update journeys set hin_result = jsonb_set(hin_result, '{km}', '1000') where id=%s", j_ziel)
+ok(q("select punkte from punkte_buchungen where user_id=%s and quelle='fahrt' and ref=%s", uA, str(j_ziel))[0][0] == 100, "preračun km → bodovi ispravljeni (900→1000 km = 100)")
+jr = fahrt(uB, "de", heute, 2000, radar=True, raketen=3)
+fb = B.rpc("mein_fortschritt")
+eb = {(e["id"], e["spiel"]) for e in fb["erfolge"] if e["erreicht"]}
+ok(("geblitzt", "de") in eb and fb["summe"] == 0 + sum(e["punkte"] for e in fb["erfolge"] if e["erreicht"]), "radar: Geblitzt (0 bodova), vožnja ne donosi bodove")
+ok(not any(e["name"] == "Doppelrakete" for e in fb["erfolge"]), "B: tajno postignuće koje nije postigao je skriveno")
+hid = [e for e in fb["erfolge"] if e["geheim"] and not e["erreicht"]]
+ok(hid and all(e["name"] == "Geheimer Erfolg" and e["emoji"] == "❓" for e in hid), "nepostignuta tajna: „Geheimer Erfolg“ ❓")
+q("update journeys set superseded_at = now() where id=%s", jr)
+ok(q("select count(*) from punkte_buchungen where user_id=%s and quelle in ('fahrt','rakete')", uB)[0][0] == 0, "zamijenjena vožnja: bez bodova vožnje")
+
+print("3) Regio liga: vlastiti popis, ukupan zbroj")
+fahrt(uA, "de-regio-nord", heute, 300, ids=("hannover",), origin="hannover", ziel="bremen")
+f = A.rpc("mein_fortschritt")
+ok(any(e["id"] == "erste_fahrt" and e["spiel"] == "de-regio-nord" and e["erreicht"] for e in f["erfolge"]), "Regio Nord ima vlastiti „Erste Fahrt“")
+ok("de-regio-nord" in f["spiele"] and f["pro_spiel"].get("de-regio-nord", 0) > 0, f"zbroj po ligi: {f['pro_spiel']}")
+ok(f["summe"] == sum(f["pro_spiel"].values()), "ukupan zbroj = zbroj svih liga")
+
+print("4) Freundesliga: Tagessieger, mjesečna tablica, Mitspieler")
+lg = A.rpc("liga_erstellen", "Test-Liga")
+B.rpc("liga_beitreten", lg["code"]); C.rpc("liga_beitreten", lg["code"])
+d1 = tage[-1]
+fahrt(uB, "de", d1, 300, proz=40); fahrt(uC, "de", d1, 200, proz=30)
+q("update journeys set hin_result = jsonb_set(hin_result, '{proz}', '80') where owner_id=%s and daily_offer_id=%s", uA, offer("de", d1))
+f = A.rpc("mein_fortschritt")
+ok(any(e["id"] == "liga_tagessieg" and e["erreicht"] for e in f["erfolge"]), "A: Tagessieger (3 vozača, najdalje)")
+ok(q("select punkte from punkte_buchungen where user_id=%s and quelle='liga'", uA)[0][0] == 10, "Tagessieger +10")
+ok(any(e["id"] == "liga_gegruendet" and e["erreicht"] for e in f["erfolge"]) and any(e["id"] == "liga_beigetreten" and e["erreicht"] for e in f["erfolge"]), "Gründer + Mitspieler (liga)")
+m = A.rpc("liga_monat", lg["id"], None)
+ok(m["zeilen"][0]["ich"] and len(m["zeilen"]) == 3 and m["zeilen"][0]["punkte"] >= m["zeilen"][1]["punkte"], f"mjesečna tablica: {[(z['name'][-4:], z['punkte']) for z in m['zeilen']]}")
+info = B.rpc("spieler_info", [uA, uC])
+ok(uA in info and info[uA]["stufe"]["name"] and "summe" in info[uA], "spieler_info: razina člana lige")
+uX = user("x@t.de"); X = S(uX)
+ok(X.rpc("spieler_info", [uA]) == {}, "spieler_info: strani igrač ne vidi ništa")
+
+print("5) Duel: pobjeda, savršen duel, neriješeno")
+dd = q("""insert into duelle (art, spieler_a, spieler_b, status, punkte_a, punkte_b) values ('liga', %s, %s, 'laeuft', 15, 9) returning id""", uA, uB)[0][0]
+q("update duelle set status='beendet', ergebnis='a', beendet=now() where id=%s", dd)
+f = A.rpc("mein_fortschritt")
+ok(any(e["id"] == "duell_sieg_1" and e["erreicht"] for e in f["erfolge"]) and any(e["id"] == "duell_perfekt" and e["erreicht"] for e in f["erfolge"]), "Erster Duellsieg + Perfektes Duell")
+ok(q("select punkte from punkte_buchungen where user_id=%s and quelle='duell'", uA)[0][0] == 30 and q("select punkte from punkte_buchungen where user_id=%s and quelle='duell'", uB)[0][0] == 5, "duel: pobjeda 30, poraz 5")
+d2 = q("""insert into duelle (art, spieler_a, spieler_b, status, punkte_a, punkte_b) values ('liga', %s, %s, 'laeuft', 7, 7) returning id""", uC, uB)[0][0]
+q("update duelle set status='beendet', ergebnis='remis', beendet=now() where id=%s", d2)
+ok(any(e["id"] == "gleichstand" and e["erreicht"] for e in C.rpc("mein_fortschritt")["erfolge"]), "tajno: Gleichstand")
+
+print("6) Značke uz ime")
+r = A.rpc("abzeichen_setzen", ["duell_perfekt@global", "ziel_1@de", "nicht_da@de"])
+ok(r == ["duell_perfekt@global", "ziel_1@de"], f"samo postignute: {r}")
+try:
+    A.rpc("abzeichen_setzen", ["erste_fahrt@de", "ziel_1@de", "rakete_1@de", "perfekt@de"]); ok(False, "više od 3 odbijeno")
+except psycopg2.Error:
+    ok(True, "više od 3 značke odbijeno")
+info = B.rpc("spieler_info", [uA])
+ok([a["name"] for a in info[uA]["abzeichen"]] == ["Perfektes Duell", "Angekommen"], "spieler_info: značke drugih")
+
+print("7) Noćni izračun, sigurnost okidača, DSGVO")
+ok(q("select public.fortschritt_nacht()")[0][0] >= 3, "fortschritt_nacht radi")
+q("update fortschritt_konfig set punkte = punkte - 'ziel' where id=1")   # namjerno pokvareno: null iznos
+try:
+    fahrt(uC, "de", heute, 500, station="muenchen")
+    ok(True, "greška u izračunu ne zaustavlja vožnju (okidač je siguran)")
+except psycopg2.Error as e:
+    ok(False, f"vožnja pala zbog izračuna: {e.pgerror}")
+q("update fortschritt_konfig set punkte = punkte || '{\"ziel\":20}' where id=1")
+ex = A.rpc("daten_export_fortschritt")
+ok(len(ex["bahnpunkte"]) > 0 and len(ex["erfolge"]) > 0, "DSGVO izvoz: Bahnpunkte i Erfolge")
+ok(A.rpc("mein_fortschritt")["monat"] > 0, "zbroj ovog mjeseca")
+
+print(f"\nGotovo: {len(FEHLER)} grešaka")
+for x in FEHLER: print("  -", x)
+sys.exit(1 if FEHLER else 0)

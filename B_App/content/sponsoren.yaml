@@ -1,0 +1,31 @@
+# Wie weit? – sponzorska mjesta na vozilima (Sprint 23, odluke Kresimira 23. 11. 2026).
+# Mjesto = jedno vozilo u jednoj ligi (spiel × fahrzeug). U bazu: iz B_App/web `npm run supabase:sponsoren`
+# (`-- --trocken` = samo provjera, `-- --ohne-test` = bez testnih zakupa; prije objave), zatim deploy igre (logo).
+#
+# PRAVILA (povijest vožnji ostaje: vožnja od 23. 11. sa Schnellzugom zauvijek pokazuje sponzora toga dana):
+# - zakup se NIKAD ne briše iz ove datoteke. Greška ili otkaz prije početka → `storniert: true`;
+#   bivši sponzor ne želi biti u starim vožnjama → `archiv_ausblenden: true`.
+# - kad je zakup počeo (von ≤ danas), ne mijenjaju se spiel, fahrzeug, von ni logo (ni sadržaj datoteke logotipa).
+#   Novi logo / novo mjesto = NOVI zakup s novim id-em. Smiju se mijenjati: name, url, bis.
+# - logo: datoteka u B_App/web/public/sponsoren/ (svg, png, webp, jpg), najbolje vodoravan, ~ 3:1, prozirna pozadina;
+#   svaki zakup svoje ime datoteke, postojeća datoteka se nikad ne prepisuje.
+# - isto mjesto se ne smije preklapati u vremenu.
+# - id: mala slova, brojke i crtice, jedinstven zauvijek (npr. firma-schnellzug-de-2026-12).
+# - fahrzeug: zu_fuss, fahrrad, bus, auto, zug, schnellzug, flugzeug, rakete (content/regeln.yaml)
+# - spiel: de, de-regio-nord, de-regio-ost, de-regio-west, de-regio-suedwest, de-regio-bayern (content/spiele.yaml)
+
+einstellungen:
+  frei_hinweis: true            # „Dein Logo hier? Sponsor werden“ u Tagesbilanzu i legendi (false = ne prikazuje se)
+  kontakt_url: "mailto:kontakt@wieweit.com?subject=Sponsor%20bei%20Wie%20weit%3F"
+
+buchungen:
+  # Testni zakup (izmišljena tvrtka, za lokalni test) – prije objave: npm run supabase:sponsoren -- --ohne-test
+  - id: test-musterfirma-schnellzug-de
+    test: true
+    spiel: de
+    fahrzeug: schnellzug
+    name: "Musterfirma"
+    url: "https://example.com"
+    logo: "test-musterfirma.svg"
+    von: 2026-11-16
+    bis: 2026-12-31

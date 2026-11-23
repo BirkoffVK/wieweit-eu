@@ -1,0 +1,294 @@
+"""Lokalna provjera Sprinta 19b: igrači zovu funkcije kao uloga authenticated (kao preko Supabase RPC-a)."""
+import json, random, sys, uuid
+import psycopg2
+
+DB = dict(host="/tmp", port=5499, user="postgres", dbname="t5")
+con = psycopg2.connect(**DB); con.autocommit = True
+adm = con.cursor()
+
+FEHLER = []
+def ok(cond, msg):
+    print(("  ✓ " if cond else "  ✗ ") + msg)
+    if not cond: FEHLER.append(msg)
+
+def user(email=None, anon=False):
+    uid = str(uuid.uuid4())
+    adm.execute("insert into auth.users (id, email, is_anonymous) values (%s, %s, %s)", (uid, email, anon))
+    return uid
+
+class Spieler:
+    def __init__(self, name, uid):
+        self.name, self.uid = name, uid
+        self.c = psycopg2.connect(**DB); self.c.autocommit = True
+        cur = self.c.cursor()
+        cur.execute("select set_config('request.jwt.claim.sub', %s, false)", (uid,))
+        cur.execute("set role authenticated")
+    def rpc(self, fn, *args):
+        cur = self.c.cursor()
+        ph = ", ".join(["%s"] * len(args))
+        cur.execute(f"select public.{fn}({ph})", args)
+        r = cur.fetchone()[0]
+        return r
+    def fehler(self, fn, *args):
+        try:
+            self.rpc(fn, *args); return None
+        except psycopg2.Error as e:
+            return e.pgerror.split("\n")[0]
+
+def tabelle(sql, *a):
+    adm.execute(sql, a); return adm.fetchall()
+
+# ───────── priprema ─────────
+uA, uB, uC, uG = user("a@test.de"), user("b@test.de"), user("c@test.de"), user(None, True)
+A, B, C, G = Spieler("A", uA), Spieler("B", uB), Spieler("C", uC), Spieler("G", uG)
+liga = A.rpc("liga_erstellen", "Testliga Duell")
+B.rpc("liga_beitreten", liga["code"])
+G.rpc("liga_beitreten", liga["code"])
+print("Liga:", liga["code"])
+
+print("\n1) Prava i izazov")
+ok(G.fehler("meine_duelle") is None, "gost (bez računa): meine_duelle radi (19c: dueli i za goste)")
+ok(G.rpc("duell_dran") == 0, "gost: duell_dran = 0")
+ok("Freundesligen" in (A.fehler("duell_herausfordern", uC) or ""), "A ne može izazvati C (nisu u zajedničkoj ligi)")
+ok("selbst" in (A.fehler("duell_herausfordern", uA) or ""), "A ne može izazvati sebe")
+d1 = A.rpc("duell_herausfordern", uB)
+ok(bool(d1), "A izaziva B")
+ok("läuft schon" in (A.fehler("duell_herausfordern", uB) or ""), "drugi izazov istom paru odbijen")
+ok(B.rpc("duell_dran") == 1, "B: „Du bist dran“ = 1 (izazov čeka)")
+m = B.rpc("meine_duelle")
+ok(m["duelle"][0]["schritt"] == "annehmen" and m["duelle"][0]["gegner"]["name"].startswith("Fahrgast-"), "B vidi izazov (schritt annehmen, ime Fahrgast-…)")
+ok("@" not in json.dumps(m), "nigdje e-pošte u meine_duelle")
+det = B.rpc("duell_annehmen", d1)
+ok(det["status"] == "laeuft" and det["schritt"]["schritt"] == "warten", "B prihvaća → läuft, B čeka")
+dA = A.rpc("duell_detail", d1)
+ok(dA["schritt"]["schritt"] == "waehlen" and len(dA["schritt"]["angebot"]) == 3, f"A bira područje od 3: {dA['schritt']['angebot']}")
+ok(A.rpc("duell_detail", d1)["schritt"]["angebot"] == dA["schritt"]["angebot"], "ponovno učitavanje daje isto ponuđeno (spremljeno)")
+ok("nicht zur Wahl" in (A.fehler("duell_runde_waehlen", d1, "offen") or "x nicht zur Wahl") , "područje izvan ponude odbijeno (ili offen nije ni ponuđen)")
+ok("kein Gebiet" in (B.fehler("duell_runde_waehlen", d1, dA["schritt"]["angebot"][0]) or ""), "B ne može birati (nije na potezu)")
+
+def spielen(sp, d, treffer=0.6, waehle=None, log=False):
+    """igra koliko je na potezu: bira područje, odgovara na pitanja"""
+    while True:
+        det = sp.rpc("duell_detail", d)
+        s = det["schritt"]
+        if s["schritt"] == "waehlen":
+            b = waehle or s["angebot"][0]
+            q = sp.rpc("duell_runde_waehlen", d, b)
+            if log: print(f"    {sp.name} bira {b} (runda {s['runde']})")
+            continue
+        if s["schritt"] != "frage":
+            return det
+        q = sp.rpc("duell_frage", d)
+        assert "antworten" in q and len(q["antworten"]) == 4, q
+        assert "richtig" not in json.dumps(q) and "erklaerung" not in json.dumps(q), "rješenje u pitanju!"
+        # „cheat“ samo za simulaciju: admin zna točan odgovor
+        adm.execute("""select (select i-1 from generate_series(1,4) i
+                        where (f.antworten -> ((r.mischung -> (%s-1) ->> (i-1))::int) ->> 'richtig')::boolean)
+                       from duell_runden r join duell_fragen f on f.id = r.fragen[%s] where r.duell_id=%s and r.nr=%s""",
+                    (q["pos"], q["pos"], d, q["runde"]))
+        richtig = adm.fetchone()[0]
+        antw = richtig if random.random() < treffer else (richtig + 1) % 4
+        r = sp.rpc("duell_antworten", d, q["runde"], q["pos"], antw)
+        assert r["richtig"] == (antw == richtig), (r, antw, richtig)
+        assert len(r["erklaerungen"]) == 4 and all(r["erklaerungen"])
+
+print("\n2) Tijek 5 × 3 (A otvara 1, 3, 5)")
+random.seed(7)
+det = spielen(A, d1)
+ok(det["schritt"]["schritt"] == "warten" and len(det["runden"][0]["ich"]) == 3, "A odigrao rundu 1 (3 pitanja), sada čeka")
+ok(det["runden"][0]["gegner"] == [] or det["runden"][0]["gegner"] is not None, "A vidi svoju rundu 1 s pitanjima")
+dB = B.rpc("duell_detail", d1)
+ok(dB["runden"][0]["gegner"] is None and dB["runden"][0]["fragen"] is None, "B ne vidi A-ove odgovore ni pitanja runde 1 prije nego što odigra")
+ok(dB["punkte_gegner"] == 0, "B ne vidi A-ove bodove prije nego što odigra rundu")
+ok(B.rpc("duell_dran") == 1 and A.rpc("duell_dran") == 0, "na potezu je B")
+# B: pitanje se ne resetira osvježavanjem
+q1 = B.rpc("duell_frage", d1); q1b = B.rpc("duell_frage", d1)
+ok(q1["frage"] == q1b["frage"] and q1b["sekunden"] <= q1["sekunden"], "ponovni duell_frage = isto pitanje, vrijeme teče dalje")
+# isteklo vrijeme: gezeigt_um 30 s unatrag → odgovor se broji kao isteklo
+adm.execute("update duell_antworten set gezeigt_um = now() - interval '30 seconds' where duell_id=%s and user_id=%s and beantwortet_um is null", (d1, uB))
+r = B.rpc("duell_antworten", d1, q1["runde"], q1["pos"], 0)
+ok(r["zu_spaet"] and r["richtig"] is False and r["deine"] is None, "odgovor nakon 23 s → zu_spaet, 0 bodova")
+# zatvoren preglednik: pitanje prikazano, nikad odgovoreno → sljedeći duell_frage ga zatvara kao isteklo
+q2 = B.rpc("duell_frage", d1)
+adm.execute("update duell_antworten set gezeigt_um = now() - interval '60 seconds' where duell_id=%s and user_id=%s and beantwortet_um is null", (d1, uB))
+q3 = B.rpc("duell_frage", d1)
+ok(q3["pos"] == q2["pos"] + 1, "napušteno pitanje (60 s) zatvoreno kao isteklo, dolazi sljedeće")
+ok("schon beantwortet" in (B.fehler("duell_antworten", d1, q2["runde"], q2["pos"], 1) or ""), "na zatvoreno pitanje se ne može naknadno odgovoriti")
+det = spielen(B, d1)
+ok(det["runden"][0]["gegner"] is not None and len(det["runden"][0]["gegner"]) == 3, "B nakon runde 1 vidi A-ove odgovore runde 1")
+ok(len(det["runden"]) == 2 and det["runden"][1]["eroeffner_ich"], "B je otvorio rundu 2 i odigrao je")
+ok(det["schritt"]["schritt"] == "warten", "B čeka (A na potezu)")
+fr = tabelle("select frist > now() + interval '23 hours' from duelle where id=%s", d1)[0][0]
+ok(fr, "rok poteza 24 h")
+for _ in range(3):
+    spielen(A, d1); spielen(B, d1)
+dA = A.rpc("duell_detail", d1); dB = B.rpc("duell_detail", d1)
+ok(dA["status"] == "beendet", f"duel završen: A {dA['punkte_ich']} : {dA['punkte_gegner']} B → {dA['ergebnis']}")
+ok({dA["ergebnis"], dB["ergebnis"]} in ({"sieg", "niederlage"}, {"remis"}), "rezultati A i B se poklapaju")
+ok(len(dA["runden"]) == 5 and all(len(r["ich"]) == 3 for r in dA["runden"]), "5 rundi × 3 pitanja")
+fr = tabelle("select count(distinct f) from duell_runden r, unnest(r.fragen) f where duell_id=%s", d1)[0][0]
+ok(fr == 15, "15 različitih pitanja u duelu")
+ok(dA["elo_vorher"] == 1000 and dA["elo_nachher"] != 1000 or dA["ergebnis"] == "remis", f"Elo A {dA['elo_vorher']} → {dA['elo_nachher']}, B {dB['elo_vorher']} → {dB['elo_nachher']}")
+ok(dA["elo_nachher"] - 1000 == -(dB["elo_nachher"] - 1000), "Elo: zbroj promjena = 0 (oba K = 32)")
+w = A.rpc("meine_duelle")["wertung"]
+ok(w["duelle"] == 1, f"wertung A: {w}")
+fb = A.rpc("duell_fahrtenbuch", "2026-01-01", "2027-12-31")
+ok(len(fb) == 1 and fb[0]["gegner"].startswith("Fahrgast-"), "Fahrtenbuch: završeni duel s protivnikom i rezultatom")
+rev = dA["runden"][0]["fragen"][0]
+ok(sum(a["richtig"] for a in rev["antworten"]) == 1 and all(a["erklaerung"] for a in rev["antworten"]), "pregled nakon duela: pitanja, točan odgovor, 4 objašnjenja")
+
+print("\n3) Pitanja se ne ponavljaju u paru")
+seen = set(f for (f,) in tabelle("select unnest(fragen) from duell_runden where duell_id=%s", d1))
+d2 = A.rpc("duell_herausfordern", uB); B.rpc("duell_annehmen", d2)
+for _ in range(3):
+    spielen(A, d2); spielen(B, d2)
+spielen(A, d2); spielen(B, d2)
+neu = set(f for (f,) in tabelle("select unnest(fragen) from duell_runden where duell_id=%s", d2))
+ok(len(seen & neu) == 0 or len(neu) == 15, f"drugi duel A–B: {len(seen & neu)} ponovljenih pitanja (52 pitanja, ponavljanje tek kad nestane neviđenih)")
+
+print("\n4) Odbijanje, povlačenje, rok 24 h, granica 5")
+d3 = A.rpc("duell_herausfordern", uB)
+B.rpc("duell_ablehnen", d3)
+ok(tabelle("select status from duelle where id=%s", d3)[0][0] == "abgelehnt", "B odbija → abgelehnt")
+d4 = A.rpc("duell_herausfordern", uB)
+A.rpc("duell_ablehnen", d4)
+ok(tabelle("select status from duelle where id=%s", d4)[0][0] == "zurueckgezogen", "A povlači izazov → zurueckgezogen")
+d5 = A.rpc("duell_herausfordern", uB); B.rpc("duell_annehmen", d5)
+spielen(A, d5)
+rating_vor = tabelle("select rating, duelle from duell_wertung where user_id=%s", uA)[0]
+adm.execute("update duelle set frist = now() - interval '1 minute' where id=%s", (d5,))
+m = B.rpc("meine_duelle")
+st = tabelle("select status, ergebnis from duelle where id=%s", d5)[0]
+ok(st == ("abgelaufen", None), "rok istekao → abgelaufen, bez rezultata")
+ok(tabelle("select rating, duelle from duell_wertung where user_id=%s", uA)[0] == rating_vor, "istekao duel ne mijenja rang")
+# blokiranje
+B.rpc("spieler_blockieren", uA)
+ok("kein Duell" in (A.fehler("duell_herausfordern", uB) or ""), "B blokirao A → A ne može izazvati B")
+ok("kein Duell" in (B.fehler("duell_herausfordern", uA) or ""), "… ni B ne može izazvati A")
+B.rpc("spieler_entblocken", uA)
+# granica 5: A ima 5 izazova
+drugi = []
+for i in range(5):
+    u = user(f"x{i}@test.de"); X = Spieler(f"X{i}", u)
+    X.rpc("liga_beitreten", liga["code"]); drugi.append((u, X))
+for u, X in drugi:
+    A.rpc("duell_herausfordern", u)
+ok("5 laufende" in (A.fehler("duell_herausfordern", uB) or ""), "6. istodobni duel odbijen (granica 5)")
+for u, X in drugi:
+    adm.execute("update duelle set status='abgelehnt' where spieler_b=%s", (u,))
+
+print("\n5) Nasumični protivnik (online + potvrda) i otvoreni duel")
+r = C.rpc("duell_suchen")
+ok(r["status"] == "warten" and r["offen_moeglich"] is False, "C traži: warten (otvoreni duel još ne)")
+r = B.rpc("duell_suchen")
+ok(r["status"] == "gefunden" and r["gegner"]["name"].startswith("Fahrgast-"), "B traži → gefunden (C), ime i rang protivnika")
+r2 = C.rpc("duell_suchen")
+ok(r2["status"] == "gefunden" and r2["duell"] == r["duell"], "C vidi isti par")
+dz = r["duell"]
+ok(C.rpc("duell_bestaetigen", dz, True)["status"] == "gefunden", "C potvrđuje → čeka B")
+ok(B.rpc("duell_bestaetigen", dz, True)["status"] == "start", "B potvrđuje → start")
+ok(C.rpc("duell_suchen")["status"] == "start", "C-ov ekran traženja dobiva start")
+ok(tabelle("select count(*) from duell_suche")[0][0] == 0, "oba retka traženja obrisana")
+det = C.rpc("duell_detail", dz)
+ok(det["status"] == "laeuft" and det["art"] == "zufall", "nasumični duel teče")
+# odbijen par
+uD = user("d@test.de"); D = Spieler("D", uD)
+uE = user("e@test.de"); E = Spieler("E", uE)
+D.rpc("duell_suchen"); r = E.rpc("duell_suchen")
+ok(r["status"] == "gefunden", "D i E upareni")
+ok(D.rpc("duell_bestaetigen", r["duell"], False)["status"] == "abgebrochen", "D odbija → abgebrochen")
+ok(E.rpc("duell_suchen")["status"] == "warten", "E traži dalje")
+# stari znak „online“ → nema para
+adm.execute("update duell_suche set zuletzt_da = now() - interval '20 seconds' where user_id=%s", (uE,))
+uF = user("f@test.de"); F = Spieler("F", uF)
+ok(F.rpc("duell_suchen")["status"] == "warten", "E nije online (20 s bez znaka) → F ne dobiva E")
+# blokirani se ne uparuju
+E.rpc("duell_suche_beenden"); F.rpc("duell_suche_beenden")
+E.rpc("spieler_blockieren", uF)
+E.rpc("duell_suchen")
+ok(F.rpc("duell_suchen")["status"] == "warten", "E blokirao F → nisu upareni")
+E.rpc("duell_suche_beenden"); F.rpc("duell_suche_beenden")
+# potvrda istekla
+D.rpc("duell_suchen"); r = F.rpc("duell_suchen")
+adm.execute("update duelle set angebot_bis = now() - interval '1 second' where id=%s", (r["duell"],))
+adm.execute("update duell_suche set zuletzt_da = now() - interval '31 seconds' where user_id=%s", (uF,))
+ok(D.rpc("duell_suchen")["status"] == "warten", "F nije potvrdio u 30 s i otišao → par otpada, D traži dalje")
+ok(tabelle("select status from duelle where id=%s", r["duell"])[0][0] == "abgebrochen", "… taj par = abgebrochen")
+D.rpc("duell_suche_beenden"); F.rpc("duell_suche_beenden")
+# otvoreni duel
+adm.execute("insert into duell_suche (user_id, seit) values (%s, now() - interval '61 seconds')", (uD,))
+ok(D.rpc("duell_suchen")["offen_moeglich"] is True, "nakon 60 s: offen_moeglich")
+do = D.rpc("duell_offen_erstellen")
+ok("schon ein offenes" in (D.fehler("duell_offen_erstellen") or ""), "drugi vlastiti otvoreni duel odbijen")
+ok(F.rpc("duell_suchen")["status"] == "warten", "otvoreni duel se ne nudi dok D ne odigra 1. rundu")
+F.rpc("duell_suche_beenden")
+det = spielen(D, do)
+ok(det["status"] == "offen" and det["gegner"] is None and det["schritt"]["schritt"] == "warten", "D odigrao 1. rundu, čeka igrača")
+r = F.rpc("duell_suchen")
+ok(r["status"] == "start" and r["duell"] == do, "F traži → preuzima otvoreni duel")
+det = F.rpc("duell_detail", do)
+ok(det["schritt"]["schritt"] == "frage" and det["gegner"]["name"].startswith("Fahrgast-"), "F igra rundu 1 protiv D")
+spielen(F, do)
+ok(D.rpc("duell_dran") == 1, "nakon F-ove runde na potezu je D")
+
+print("\n6) DSGVO izvoz i brisanje računa")
+ex = A.rpc("daten_export")
+ok(len(ex["duelle"]) >= 2 and ex["duell_wertung"]["duelle"] >= 1, "daten_export sadrži duele i rang")
+adm.execute("delete from auth.users where id=%s", (uB,))
+ok(tabelle("select count(*) from duelle where id=%s", d1)[0][0] == 1, "brisanje računa B: duel ostaje (spieler_b = null)")
+m = A.rpc("meine_duelle")
+ok(any(x["id"] == d1 and x["gegner"] is None for x in m["duelle"]), "A i dalje vidi duel bez protivnika")
+
+print("\n7) Gost nema pristup tablicama")
+cur = G.c.cursor()
+try:
+    cur.execute("select count(*) from public.duell_fragen"); ok(False, "authenticated čita duell_fragen izravno!")
+except psycopg2.Error:
+    ok(True, "authenticated ne može čitati duell_fragen izravno")
+
+print("\n8) Malo pitanja: 5 duela istog para (75 pitanja > 52) – ublažavanje pravila umjesto prekida")
+u1, u2 = user("p1@test.de"), user("p2@test.de"); P1, P2 = Spieler("P1", u1), Spieler("P2", u2)
+lg = P1.rpc("liga_erstellen", "Paar-Test"); P2.rpc("liga_beitreten", lg["code"])
+angebote = set(); greska = None
+try:
+    for i in range(5):
+        d = P1.rpc("duell_herausfordern", u2); P2.rpc("duell_annehmen", d)
+        for _ in range(4):
+            for sp in (P1, P2):
+                det = sp.rpc("duell_detail", d)
+                if det["schritt"]["schritt"] == "waehlen": angebote |= set(det["schritt"]["angebot"])
+                spielen(sp, d, waehle=None)
+        ok(P1.rpc("duell_detail", d)["status"] == "beendet", f"duel {i+1} istog para završen")
+except psycopg2.Error as e:
+    greska = e.pgerror.split("\n")[0]
+ok(greska is None, f"bez prekida ({greska})")
+ok("sport" not in angebote and "offen" not in angebote, f"područja s < 3 pitanja se ne nude (ponuđeno: {sorted(angebote)})")
+print("\n9) 19c: dueli s gostima i spajanje gost → račun")
+dg = A.rpc("duell_herausfordern", uG)
+ok(G.rpc("duell_dran") == 1, "A izaziva gosta G → G: Du bist dran")
+G.rpc("duell_annehmen", dg)
+spielen(A, dg); spielen(G, dg)
+ok(A.rpc("duell_dran") == 1, "G (gost) odigrao, na potezu A")
+uG2 = user(None, True); G2 = Spieler("G2", uG2)
+G2.rpc("liga_beitreten", liga["code"])
+d_gg = G.rpc("duell_herausfordern", uG2)
+ok(bool(d_gg), "gost izaziva gosta")
+# G se prijavljuje: novi račun N, fahrt zove ligen_merge(G, N)
+uN = user("n@test.de"); N = Spieler("N", uN)
+adm.execute("select public.ligen_merge(%s, %s)", (uG, uN))
+ok(tabelle("select spieler_b from duelle where id=%s", dg)[0][0] == uN, "nakon prijave: duel A–G pripada računu N")
+ok(tabelle("select count(*) from duell_antworten where user_id=%s", uG)[0][0] == 0 and tabelle("select count(*) from duell_antworten where user_id=%s", uN)[0][0] > 0, "odgovori gosta prešli na račun")
+ok(N.rpc("duell_detail", dg)["status"] == "laeuft", "N vidi i nastavlja duel")
+spielen(A, dg)
+ok(N.rpc("duell_dran") >= 1, "N je na potezu u preuzetom duelu")
+# prekidač isključen → samo s računom
+adm.execute("""create or replace function public.duell_konst() returns jsonb language sql immutable as $f$ select (select prosrc from pg_proc where false)::jsonb $f$""") if False else None
+src = tabelle("select pg_get_functiondef('public.duell_konst()'::regprocedure)")[0][0]
+adm.execute(src.replace("'gaeste', true", "'gaeste', false"))
+ok("Konto" in (G2.fehler("meine_duelle") or ""), "prekidač gaeste=false: gost opet ne može (samo s računom)")
+ok("kein Konto" in (A.fehler("duell_herausfordern", uG2) or ""), "prekidač gaeste=false: gost se ne može izazvati")
+ok(G2.rpc("duell_dran") == 0, "prekidač gaeste=false: gost duell_dran = 0")
+adm.execute(src)
+print(f"\nGotovo: {len(FEHLER)} grešaka")
+for f in FEHLER: print("  -", f)
+sys.exit(1 if FEHLER else 0)

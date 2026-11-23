@@ -172,6 +172,7 @@ fragen:
     nr: 9
     katalog_code: ""
     gruppe: "Tiere"
+    bereich: "natur"   # Sprint 19b: test-grupa bez Kataloga
     begriff_code: ""
     begriff: "Fledermaus"
     typ: "dazu"
@@ -212,6 +213,7 @@ fragen:
     nr: 11
     katalog_code: ""
     gruppe: "Wissen & Natur"
+    bereich: "wissenschaft"   # Sprint 19b: test-grupa bez Kataloga
     begriff_code: ""
     begriff: "Merkur"
     typ: "dazu"
@@ -232,6 +234,7 @@ fragen:
     nr: 12
     katalog_code: ""
     gruppe: "Wissen & Natur"
+    bereich: "wissenschaft"   # Sprint 19b: test-grupa bez Kataloga
     begriff_code: ""
     begriff: "Argon"
     typ: "dazu"
@@ -372,6 +375,7 @@ fragen:
     nr: 19
     katalog_code: ""
     gruppe: "Sport"
+    bereich: "sport"   # Sprint 19b: test-grupa bez Kataloga
     begriff_code: ""
     begriff: "Biathlon"
     typ: "dazu"
@@ -392,6 +396,7 @@ fragen:
     nr: 20
     katalog_code: ""
     gruppe: "Kunst & Farben"
+    bereich: "kultur"   # Sprint 19b: test-grupa bez Kataloga
     begriff_code: ""
     begriff: "Grün"
     typ: "dazu"
@@ -492,6 +497,7 @@ fragen:
     nr: 25
     katalog_code: ""
     gruppe: "Wissen & Natur"
+    bereich: "wissenschaft"   # Sprint 19b: test-grupa bez Kataloga
     begriff_code: ""
     begriff: "Asien"
     typ: "dazu"
@@ -552,6 +558,7 @@ fragen:
     nr: 28
     katalog_code: ""
     gruppe: "Tiere"
+    bereich: "natur"   # Sprint 19b: test-grupa bez Kataloga
     begriff_code: ""
     begriff: "Fledermaus"
     typ: "nicht_dazu"
@@ -612,6 +619,7 @@ fragen:
     nr: 31
     katalog_code: ""
     gruppe: "Wissen & Natur"
+    bereich: "wissenschaft"   # Sprint 19b: test-grupa bez Kataloga
     begriff_code: ""
     begriff: "Mars"
     typ: "nicht_dazu"
@@ -632,6 +640,7 @@ fragen:
     nr: 32
     katalog_code: ""
     gruppe: "Wissen & Natur"
+    bereich: "wissenschaft"   # Sprint 19b: test-grupa bez Kataloga
     begriff_code: ""
     begriff: "Kupfer"
     typ: "nicht_dazu"
@@ -852,6 +861,7 @@ fragen:
     nr: 43
     katalog_code: ""
     gruppe: "Tiere"
+    bereich: "natur"   # Sprint 19b: test-grupa bez Kataloga
     begriff_code: ""
     begriff: "Spinne"
     typ: "nicht_dazu"
@@ -912,6 +922,7 @@ fragen:
     nr: 46
     katalog_code: ""
     gruppe: "Sport"
+    bereich: "sport"   # Sprint 19b: test-grupa bez Kataloga
     begriff_code: ""
     begriff: "Eishockey"
     typ: "nicht_dazu"
@@ -972,6 +983,7 @@ fragen:
     nr: 49
     katalog_code: ""
     gruppe: "Wissen & Natur"
+    bereich: "wissenschaft"   # Sprint 19b: test-grupa bez Kataloga
     begriff_code: ""
     begriff: "Schwefel"
     typ: "nicht_dazu"
@@ -992,6 +1004,7 @@ fragen:
     nr: 50
     katalog_code: ""
     gruppe: "Wissen & Natur"
+    bereich: "wissenschaft"   # Sprint 19b: test-grupa bez Kataloga
     begriff_code: ""
     begriff: "April"
     typ: "nicht_dazu"
@@ -1005,4 +1018,44 @@ fragen:
     quelle: "de.wikipedia: Monat"
     status: "ok"
     hinweis: "Testfrage (Claude)"
+    freigabe: true
+  - id: duell_test-001_051
+    liga: "de-regio-nord"
+    paket: "test-001"
+    nr: 51
+    katalog_code: ""
+    gruppe: "Regional"
+    begriff_code: ""
+    begriff: "Norderney"
+    typ: "dazu"
+    frage: "Welche dieser Inseln gehört zu Niedersachsen?"
+    schwierigkeit: "mittel"
+    antworten:
+      - { text: "Sylt", richtig: false, erklaerung: "Sylt gehört zu Schleswig-Holstein." }
+      - { text: "Norderney", richtig: true, erklaerung: "Norderney ist eine Ostfriesische Insel in Niedersachsen." }
+      - { text: "Rügen", richtig: false, erklaerung: "Rügen gehört zu Mecklenburg-Vorpommern." }
+      - { text: "Helgoland", richtig: false, erklaerung: "Helgoland gehört zu Schleswig-Holstein." }
+    quelle: "de.wikipedia: Norderney"
+    status: "ok"
+    hinweis: "Testfrage (Claude, Sprint 19b)"
+    freigabe: true
+  - id: duell_test-001_052
+    liga: "de-regio-bayern"
+    paket: "test-001"
+    nr: 52
+    katalog_code: ""
+    gruppe: "Regional"
+    begriff_code: ""
+    begriff: "Titisee"
+    typ: "nicht_dazu"
+    frage: "Welcher dieser Seen liegt NICHT in Bayern?"
+    schwierigkeit: "mittel"
+    antworten:
+      - { text: "Chiemsee", richtig: false, erklaerung: "Der Chiemsee liegt in Oberbayern und ist der größte See Bayerns." }
+      - { text: "Titisee", richtig: true, erklaerung: "Der Titisee liegt im Schwarzwald, Baden-Württemberg." }
+      - { text: "Ammersee", richtig: false, erklaerung: "Der Ammersee liegt in Oberbayern, westlich von München." }
+      - { text: "Starnberger See", richtig: false, erklaerung: "Der Starnberger See liegt in Oberbayern, südlich von München." }
+    quelle: "de.wikipedia: Titisee"
+    status: "ok"
+    hinweis: "Testfrage (Claude, Sprint 19b)"
     freigabe: true

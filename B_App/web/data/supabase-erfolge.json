@@ -1,0 +1,2677 @@
+{
+  "stufen": [
+    {
+      "id": "fuss",
+      "name": "zu Fuß",
+      "emoji": "🚶",
+      "ab": 0
+    },
+    {
+      "id": "fahrrad",
+      "name": "Fahrrad",
+      "emoji": "🚲",
+      "ab": 100
+    },
+    {
+      "id": "bus",
+      "name": "Bus",
+      "emoji": "🚌",
+      "ab": 300
+    },
+    {
+      "id": "auto",
+      "name": "Auto",
+      "emoji": "🚗",
+      "ab": 700
+    },
+    {
+      "id": "zug",
+      "name": "Zug",
+      "emoji": "🚆",
+      "ab": 1500
+    },
+    {
+      "id": "schnellzug",
+      "name": "Schnellzug",
+      "emoji": "🚄",
+      "ab": 3000
+    },
+    {
+      "id": "flugzeug",
+      "name": "Flugzeug",
+      "emoji": "✈️",
+      "ab": 6000
+    },
+    {
+      "id": "rakete",
+      "name": "Rakete",
+      "emoji": "🚀",
+      "ab": 12000
+    }
+  ],
+  "punkte": {
+    "fahrt_km_teiler": 10,
+    "ziel": 20,
+    "serie_7": 50,
+    "rakete": 10,
+    "antwort_anerkannt": 15,
+    "duell_sieg": 30,
+    "duell_remis": 15,
+    "duell_niederlage": 5,
+    "liga_tagessieg": 10,
+    "min_fahrten_tag": 10
+  },
+  "erfolge": [
+    {
+      "id": "erste_fahrt",
+      "scope": "liga",
+      "gruppe": "Fahrten",
+      "emoji": "🎫",
+      "stufe": "bronze",
+      "punkte": 10,
+      "metrik": "fahrten",
+      "ab": 1,
+      "name": "Erste Fahrt",
+      "text": "Deine erste offizielle Fahrt."
+    },
+    {
+      "id": "fahrten_7",
+      "scope": "liga",
+      "gruppe": "Fahrten",
+      "emoji": "🚉",
+      "stufe": "bronze",
+      "punkte": 10,
+      "metrik": "fahrten",
+      "ab": 7,
+      "name": "Stammgast",
+      "text": "7 offizielle Fahrten."
+    },
+    {
+      "id": "fahrten_30",
+      "scope": "liga",
+      "gruppe": "Fahrten",
+      "emoji": "🚆",
+      "stufe": "silber",
+      "punkte": 25,
+      "metrik": "fahrten",
+      "ab": 30,
+      "name": "Pendler",
+      "text": "30 offizielle Fahrten."
+    },
+    {
+      "id": "fahrten_100",
+      "scope": "liga",
+      "gruppe": "Fahrten",
+      "emoji": "🚄",
+      "stufe": "gold",
+      "punkte": 50,
+      "metrik": "fahrten",
+      "ab": 100,
+      "name": "Vielfahrer",
+      "text": "100 offizielle Fahrten."
+    },
+    {
+      "id": "fahrten_365",
+      "scope": "liga",
+      "gruppe": "Fahrten",
+      "emoji": "🗓️",
+      "stufe": "gold",
+      "punkte": 100,
+      "metrik": "fahrten",
+      "ab": 365,
+      "name": "Jahreskarte",
+      "text": "365 offizielle Fahrten."
+    },
+    {
+      "id": "serie_7",
+      "scope": "liga",
+      "gruppe": "Fahrten",
+      "emoji": "🔥",
+      "stufe": "bronze",
+      "punkte": 10,
+      "metrik": "serie_max",
+      "ab": 7,
+      "name": "Eine Woche am Stück",
+      "text": "7 Tage hintereinander gefahren."
+    },
+    {
+      "id": "serie_30",
+      "scope": "liga",
+      "gruppe": "Fahrten",
+      "emoji": "🔥",
+      "stufe": "silber",
+      "punkte": 25,
+      "metrik": "serie_max",
+      "ab": 30,
+      "name": "Ein Monat am Stück",
+      "text": "30 Tage hintereinander gefahren."
+    },
+    {
+      "id": "serie_100",
+      "scope": "liga",
+      "gruppe": "Fahrten",
+      "emoji": "🔥",
+      "stufe": "gold",
+      "punkte": 50,
+      "metrik": "serie_max",
+      "ab": 100,
+      "name": "Unaufhaltsam",
+      "text": "100 Tage hintereinander gefahren."
+    },
+    {
+      "id": "ziel_1",
+      "scope": "liga",
+      "gruppe": "Strecke",
+      "emoji": "🏁",
+      "stufe": "bronze",
+      "punkte": 10,
+      "metrik": "ziele",
+      "ab": 1,
+      "name": "Angekommen",
+      "text": "Zum ersten Mal das Ziel erreicht."
+    },
+    {
+      "id": "ziel_10",
+      "scope": "liga",
+      "gruppe": "Strecke",
+      "emoji": "🏁",
+      "stufe": "silber",
+      "punkte": 25,
+      "metrik": "ziele",
+      "ab": 10,
+      "name": "Zielsicher",
+      "text": "10-mal das Ziel erreicht."
+    },
+    {
+      "id": "km_1000",
+      "scope": "liga",
+      "gruppe": "Strecke",
+      "emoji": "🛤️",
+      "stufe": "bronze",
+      "punkte": 10,
+      "metrik": "km",
+      "ab": 1000,
+      "name": "1.000 Kilometer",
+      "text": "Insgesamt 1.000 km gefahren."
+    },
+    {
+      "id": "km_10000",
+      "scope": "liga",
+      "gruppe": "Strecke",
+      "emoji": "🛤️",
+      "stufe": "silber",
+      "punkte": 25,
+      "metrik": "km",
+      "ab": 10000,
+      "name": "10.000 Kilometer",
+      "text": "Insgesamt 10.000 km gefahren."
+    },
+    {
+      "id": "km_100000",
+      "scope": "liga",
+      "gruppe": "Strecke",
+      "emoji": "🛤️",
+      "stufe": "gold",
+      "punkte": 50,
+      "metrik": "km",
+      "ab": 100000,
+      "name": "100.000 Kilometer",
+      "text": "Insgesamt 100.000 km gefahren."
+    },
+    {
+      "id": "flaeche_25",
+      "scope": "liga",
+      "gruppe": "Strecke",
+      "emoji": "🗺️",
+      "stufe": "bronze",
+      "punkte": 10,
+      "metrik": "flaeche_proz",
+      "ab": 25,
+      "name": "Ein Viertel erobert",
+      "text": "25 % der Karte erobert."
+    },
+    {
+      "id": "flaeche_50",
+      "scope": "liga",
+      "gruppe": "Strecke",
+      "emoji": "🗺️",
+      "stufe": "silber",
+      "punkte": 25,
+      "metrik": "flaeche_proz",
+      "ab": 50,
+      "name": "Halbe Karte",
+      "text": "50 % der Karte erobert."
+    },
+    {
+      "id": "flaeche_75",
+      "scope": "liga",
+      "gruppe": "Strecke",
+      "emoji": "🗺️",
+      "stufe": "silber",
+      "punkte": 25,
+      "metrik": "flaeche_proz",
+      "ab": 75,
+      "name": "Drei Viertel",
+      "text": "75 % der Karte erobert."
+    },
+    {
+      "id": "flaeche_100",
+      "scope": "liga",
+      "gruppe": "Strecke",
+      "emoji": "🗺️",
+      "stufe": "gold",
+      "punkte": 50,
+      "metrik": "flaeche_proz",
+      "ab": 100,
+      "name": "Alles erobert",
+      "text": "Die ganze Karte erobert."
+    },
+    {
+      "id": "alle_laender",
+      "scope": "liga",
+      "gruppe": "Strecke",
+      "emoji": "🧭",
+      "stufe": "silber",
+      "punkte": 25,
+      "metrik": "laender_alle",
+      "ab": 1,
+      "name": "Überall gewesen",
+      "text": "In jedem Bundesland der Karte mindestens ein Feld erobert."
+    },
+    {
+      "id": "land_ganz",
+      "scope": "liga",
+      "gruppe": "Strecke",
+      "emoji": "👑",
+      "stufe": "gold",
+      "punkte": 50,
+      "metrik": "land_ganz",
+      "ab": 1,
+      "name": "Landesmeister",
+      "text": "Alle Felder eines Bundeslandes erobert."
+    },
+    {
+      "id": "rakete_1",
+      "scope": "liga",
+      "gruppe": "Antworten",
+      "emoji": "🚀",
+      "stufe": "bronze",
+      "punkte": 10,
+      "metrik": "raketen",
+      "ab": 1,
+      "name": "Erste Rakete",
+      "text": "Zum ersten Mal eine Rakete gezündet."
+    },
+    {
+      "id": "rakete_10",
+      "scope": "liga",
+      "gruppe": "Antworten",
+      "emoji": "🚀",
+      "stufe": "silber",
+      "punkte": 25,
+      "metrik": "raketen",
+      "ab": 10,
+      "name": "Raketenstart",
+      "text": "10 Raketen gezündet."
+    },
+    {
+      "id": "rakete_50",
+      "scope": "liga",
+      "gruppe": "Antworten",
+      "emoji": "🚀",
+      "stufe": "gold",
+      "punkte": 50,
+      "metrik": "raketen",
+      "ab": 50,
+      "name": "Raketenwissenschaft",
+      "text": "50 Raketen gezündet."
+    },
+    {
+      "id": "perfekt",
+      "scope": "liga",
+      "gruppe": "Antworten",
+      "emoji": "✨",
+      "stufe": "silber",
+      "punkte": 25,
+      "metrik": "perfekt",
+      "ab": 1,
+      "name": "Volltreffer",
+      "text": "Bei allen Fragen einer Fahrt eine anerkannte Antwort."
+    },
+    {
+      "id": "seltenste",
+      "scope": "liga",
+      "gruppe": "Antworten",
+      "emoji": "💎",
+      "stufe": "silber",
+      "punkte": 25,
+      "metrik": "seltenste",
+      "ab": 1,
+      "name": "Rarität",
+      "text": "Die seltenste Antwort des Tages gegeben."
+    },
+    {
+      "id": "antwort_anerkannt",
+      "scope": "liga",
+      "gruppe": "Antworten",
+      "emoji": "✍️",
+      "stufe": "bronze",
+      "punkte": 10,
+      "metrik": "antworten_anerkannt",
+      "ab": 1,
+      "name": "Mitautor",
+      "text": "Eine eingereichte Antwort wurde in die Liste aufgenommen."
+    },
+    {
+      "id": "bahnhoefe_10",
+      "scope": "liga",
+      "gruppe": "Bahnhöfe",
+      "emoji": "🚏",
+      "stufe": "bronze",
+      "punkte": 10,
+      "metrik": "bahnhoefe",
+      "ab": 10,
+      "name": "Bahnhofskenner",
+      "text": "10 verschiedene Bahnhöfe befahren."
+    },
+    {
+      "id": "bahnhoefe_40",
+      "scope": "liga",
+      "gruppe": "Bahnhöfe",
+      "emoji": "🚏",
+      "stufe": "silber",
+      "punkte": 25,
+      "metrik": "bahnhoefe",
+      "ab": 40,
+      "name": "Streckenkundig",
+      "text": "40 verschiedene Bahnhöfe befahren."
+    },
+    {
+      "id": "bahnhoefe_alle",
+      "scope": "liga",
+      "gruppe": "Bahnhöfe",
+      "emoji": "🚏",
+      "stufe": "gold",
+      "punkte": 50,
+      "metrik": "bahnhoefe_alle",
+      "ab": 1,
+      "name": "Alle Bahnhöfe",
+      "text": "Jeden Bahnhof der Karte befahren."
+    },
+    {
+      "id": "heimat_dreieck",
+      "scope": "liga",
+      "gruppe": "Bahnhöfe",
+      "emoji": "🏡",
+      "stufe": "bronze",
+      "punkte": 10,
+      "metrik": "heimat_dreieck",
+      "ab": 1,
+      "name": "Heimvorteil",
+      "text": "Dein Heimatbahnhof war im Tagesdreieck – und du bist gefahren."
+    },
+    {
+      "id": "duell_sieg_1",
+      "scope": "global",
+      "gruppe": "Duell",
+      "emoji": "⚔️",
+      "stufe": "bronze",
+      "punkte": 10,
+      "metrik": "duell_siege",
+      "ab": 1,
+      "name": "Erster Duellsieg",
+      "text": "Dein erstes Duell gewonnen."
+    },
+    {
+      "id": "duell_sieg_10",
+      "scope": "global",
+      "gruppe": "Duell",
+      "emoji": "⚔️",
+      "stufe": "silber",
+      "punkte": 25,
+      "metrik": "duell_siege",
+      "ab": 10,
+      "name": "Duellant",
+      "text": "10 Duelle gewonnen."
+    },
+    {
+      "id": "duell_sieg_50",
+      "scope": "global",
+      "gruppe": "Duell",
+      "emoji": "⚔️",
+      "stufe": "gold",
+      "punkte": 50,
+      "metrik": "duell_siege",
+      "ab": 50,
+      "name": "Duellmeister",
+      "text": "50 Duelle gewonnen."
+    },
+    {
+      "id": "duell_serie_5",
+      "scope": "global",
+      "gruppe": "Duell",
+      "emoji": "🏆",
+      "stufe": "silber",
+      "punkte": 25,
+      "metrik": "duell_serie_max",
+      "ab": 5,
+      "name": "Siegesserie",
+      "text": "5 Duelle hintereinander gewonnen."
+    },
+    {
+      "id": "duell_perfekt",
+      "scope": "global",
+      "gruppe": "Duell",
+      "emoji": "💯",
+      "stufe": "gold",
+      "punkte": 50,
+      "metrik": "duell_perfekt",
+      "ab": 1,
+      "name": "Perfektes Duell",
+      "text": "Alle 15 Fragen eines Duells richtig."
+    },
+    {
+      "id": "liga_beigetreten",
+      "scope": "global",
+      "gruppe": "Freundesliga",
+      "emoji": "👥",
+      "stufe": "bronze",
+      "punkte": 10,
+      "metrik": "ligen",
+      "ab": 1,
+      "name": "Mitspieler",
+      "text": "In einer Freundesliga dabei."
+    },
+    {
+      "id": "liga_gegruendet",
+      "scope": "global",
+      "gruppe": "Freundesliga",
+      "emoji": "🏗️",
+      "stufe": "bronze",
+      "punkte": 10,
+      "metrik": "ligen_gegruendet",
+      "ab": 1,
+      "name": "Gründer",
+      "text": "Eine Freundesliga gegründet."
+    },
+    {
+      "id": "liga_tagessieg",
+      "scope": "global",
+      "gruppe": "Freundesliga",
+      "emoji": "🥇",
+      "stufe": "silber",
+      "punkte": 25,
+      "metrik": "liga_tagessiege",
+      "ab": 1,
+      "name": "Tagessieger",
+      "text": "An einem Tag am weitesten in deiner Freundesliga (ab 3 Fahrten)."
+    },
+    {
+      "id": "ligen_3",
+      "scope": "global",
+      "gruppe": "Freundesliga",
+      "emoji": "🎪",
+      "stufe": "silber",
+      "punkte": 25,
+      "metrik": "ligen",
+      "ab": 3,
+      "name": "Vereinsmeier",
+      "text": "In 3 Freundesligen dabei."
+    },
+    {
+      "id": "mitspieler_10",
+      "scope": "global",
+      "gruppe": "Freundesliga",
+      "emoji": "🫶",
+      "stufe": "silber",
+      "punkte": 25,
+      "metrik": "mitspieler",
+      "ab": 10,
+      "name": "Gesellig",
+      "text": "10 Mitspieler in deinen Freundesligen."
+    },
+    {
+      "id": "mitternacht",
+      "scope": "liga",
+      "gruppe": "Geheim",
+      "emoji": "🌙",
+      "stufe": "bronze",
+      "punkte": 5,
+      "geheim": true,
+      "metrik": "mitternacht",
+      "ab": 1,
+      "name": "Fahrt um Mitternacht",
+      "text": "Eine Fahrt zwischen 23:55 und 0:05 Uhr gestartet."
+    },
+    {
+      "id": "fruehaufsteher",
+      "scope": "liga",
+      "gruppe": "Geheim",
+      "emoji": "🌅",
+      "stufe": "bronze",
+      "punkte": 5,
+      "geheim": true,
+      "metrik": "fruehaufsteher",
+      "ab": 1,
+      "name": "Frühaufsteher",
+      "text": "Eine offizielle Fahrt zwischen 4 und 6 Uhr morgens."
+    },
+    {
+      "id": "geblitzt",
+      "scope": "liga",
+      "gruppe": "Geheim",
+      "emoji": "📸",
+      "stufe": "bronze",
+      "punkte": 0,
+      "geheim": true,
+      "metrik": "geblitzt",
+      "ab": 1,
+      "name": "Geblitzt",
+      "text": "Zu schnell unterwegs – vom Radar erwischt."
+    },
+    {
+      "id": "punktlandung",
+      "scope": "liga",
+      "gruppe": "Geheim",
+      "emoji": "🎯",
+      "stufe": "silber",
+      "punkte": 10,
+      "geheim": true,
+      "metrik": "punktlandung",
+      "ab": 1,
+      "name": "Punktlandung",
+      "text": "Das Ziel genau getroffen – kaum ein Kilometer zu viel."
+    },
+    {
+      "id": "knapp_daneben",
+      "scope": "liga",
+      "gruppe": "Geheim",
+      "emoji": "🤏",
+      "stufe": "bronze",
+      "punkte": 5,
+      "geheim": true,
+      "metrik": "knapp_daneben",
+      "ab": 1,
+      "name": "Knapp daneben",
+      "text": "Fast am Ziel – über 95 % geschafft, aber nicht angekommen."
+    },
+    {
+      "id": "doppelrakete",
+      "scope": "liga",
+      "gruppe": "Geheim",
+      "emoji": "🎆",
+      "stufe": "silber",
+      "punkte": 10,
+      "geheim": true,
+      "metrik": "doppelrakete",
+      "ab": 1,
+      "name": "Doppelrakete",
+      "text": "Zwei Raketen in einer Fahrt."
+    },
+    {
+      "id": "einsamer_wolf",
+      "scope": "liga",
+      "gruppe": "Geheim",
+      "emoji": "🐺",
+      "stufe": "silber",
+      "punkte": 10,
+      "geheim": true,
+      "metrik": "einsamer_wolf",
+      "ab": 1,
+      "name": "Einsamer Wolf",
+      "text": "Als Einzige(r) des Tages eine anerkannte Antwort gegeben."
+    },
+    {
+      "id": "heimspiel",
+      "scope": "liga",
+      "gruppe": "Geheim",
+      "emoji": "🏠",
+      "stufe": "bronze",
+      "punkte": 5,
+      "geheim": true,
+      "metrik": "heimspiel",
+      "ab": 1,
+      "name": "Heimspiel",
+      "text": "Von deinem Heimatbahnhof losgefahren."
+    },
+    {
+      "id": "feiertag",
+      "scope": "liga",
+      "gruppe": "Geheim",
+      "emoji": "🎄",
+      "stufe": "bronze",
+      "punkte": 5,
+      "geheim": true,
+      "metrik": "feiertag",
+      "ab": 1,
+      "name": "Feiertagsfahrer",
+      "text": "An Weihnachten oder Neujahr gefahren."
+    },
+    {
+      "id": "gleichstand",
+      "scope": "global",
+      "gruppe": "Geheim",
+      "emoji": "🤝",
+      "stufe": "bronze",
+      "punkte": 5,
+      "geheim": true,
+      "metrik": "duell_remis",
+      "ab": 1,
+      "name": "Gleichstand",
+      "text": "Ein Duell unentschieden beendet."
+    },
+    {
+      "id": "aufholjagd",
+      "scope": "global",
+      "gruppe": "Geheim",
+      "emoji": "💪",
+      "stufe": "silber",
+      "punkte": 10,
+      "geheim": true,
+      "metrik": "aufholjagd",
+      "ab": 1,
+      "name": "Aufholjagd",
+      "text": "Ein Duell gewonnen, obwohl du nach 3 Runden hinten lagst."
+    }
+  ],
+  "felder": [
+    {
+      "spiel": "de-regio-bayern",
+      "id": "0",
+      "km2": 1485,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "1",
+      "km2": 1090,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "2",
+      "km2": 2624,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "3",
+      "km2": 2174,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "4",
+      "km2": 2081,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "5",
+      "km2": 1865,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "6",
+      "km2": 1947,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "7",
+      "km2": 1862,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "8",
+      "km2": 1589,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "9",
+      "km2": 787,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "10",
+      "km2": 370,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "11",
+      "km2": 1163,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "12",
+      "km2": 761,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "13",
+      "km2": 357,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "14",
+      "km2": 1492,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "15",
+      "km2": 1268,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "16",
+      "km2": 1203,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "17",
+      "km2": 806,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "18",
+      "km2": 1466,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "19",
+      "km2": 1007,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "20",
+      "km2": 1053,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "21",
+      "km2": 995,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "22",
+      "km2": 1734,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "23",
+      "km2": 759,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "24",
+      "km2": 1704,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "25",
+      "km2": 1531,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "26",
+      "km2": 1807,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "27",
+      "km2": 2222,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "28",
+      "km2": 1595,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "29",
+      "km2": 904,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "30",
+      "km2": 927,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "31",
+      "km2": 453,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "32",
+      "km2": 2116,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "33",
+      "km2": 1522,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "34",
+      "km2": 1566,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "35",
+      "km2": 1184,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "36",
+      "km2": 1960,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "37",
+      "km2": 2431,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "38",
+      "km2": 1903,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "39",
+      "km2": 1723,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "40",
+      "km2": 1328,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "41",
+      "km2": 1441,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "42",
+      "km2": 1474,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "43",
+      "km2": 2311,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "44",
+      "km2": 1861,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "45",
+      "km2": 1276,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "46",
+      "km2": 1318,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-bayern",
+      "id": "47",
+      "km2": 1314,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "0",
+      "km2": 1365,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "1",
+      "km2": 729,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "2",
+      "km2": 1706,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "3",
+      "km2": 1650,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "4",
+      "km2": 1883,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "5",
+      "km2": 1958,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "6",
+      "km2": 545,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "7",
+      "km2": 1692,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "8",
+      "km2": 1341,
+      "bl": "DE-SH"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "9",
+      "km2": 1565,
+      "bl": "DE-SH"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "10",
+      "km2": 1016,
+      "bl": "DE-SH"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "11",
+      "km2": 400,
+      "bl": "DE-SH"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "12",
+      "km2": 1644,
+      "bl": "DE-HH"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "13",
+      "km2": 2184,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "14",
+      "km2": 1655,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "15",
+      "km2": 1038,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "16",
+      "km2": 705,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "17",
+      "km2": 1281,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "18",
+      "km2": 1570,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "19",
+      "km2": 696,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "20",
+      "km2": 956,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "21",
+      "km2": 1460,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "22",
+      "km2": 2122,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "23",
+      "km2": 1702,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "24",
+      "km2": 2248,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "25",
+      "km2": 2919,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "26",
+      "km2": 2092,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "27",
+      "km2": 768,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "28",
+      "km2": 587,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "29",
+      "km2": 1082,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "30",
+      "km2": 1036,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "31",
+      "km2": 711,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "32",
+      "km2": 1468,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "33",
+      "km2": 1899,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "34",
+      "km2": 1005,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "35",
+      "km2": 1914,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "36",
+      "km2": 1905,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "37",
+      "km2": 1069,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "38",
+      "km2": 1222,
+      "bl": "DE-SH"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "39",
+      "km2": 907,
+      "bl": "DE-SH"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "40",
+      "km2": 1334,
+      "bl": "DE-SH"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "41",
+      "km2": 792,
+      "bl": "DE-SH"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "42",
+      "km2": 973,
+      "bl": "DE-SH"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "43",
+      "km2": 1186,
+      "bl": "DE-SH"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "44",
+      "km2": 768,
+      "bl": "DE-SH"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "45",
+      "km2": 1393,
+      "bl": "DE-SH"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "46",
+      "km2": 736,
+      "bl": "DE-SH"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "47",
+      "km2": 657,
+      "bl": "DE-SH"
+    },
+    {
+      "spiel": "de-regio-nord",
+      "id": "48",
+      "km2": 392,
+      "bl": "DE-SH"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "0",
+      "km2": 2530,
+      "bl": "DE-SN"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "1",
+      "km2": 1254,
+      "bl": "DE-SN"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "2",
+      "km2": 2244,
+      "bl": "DE-SN"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "3",
+      "km2": 1784,
+      "bl": "DE-SN"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "4",
+      "km2": 1142,
+      "bl": "DE-SN"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "5",
+      "km2": 1795,
+      "bl": "DE-MV"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "6",
+      "km2": 2281,
+      "bl": "DE-MV"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "7",
+      "km2": 2158,
+      "bl": "DE-MV"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "8",
+      "km2": 665,
+      "bl": "DE-MV"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "9",
+      "km2": 2208,
+      "bl": "DE-BB"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "10",
+      "km2": 1552,
+      "bl": "DE-BB"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "11",
+      "km2": 1961,
+      "bl": "DE-BB"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "12",
+      "km2": 2835,
+      "bl": "DE-BB"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "13",
+      "km2": 3378,
+      "bl": "DE-ST"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "14",
+      "km2": 2121,
+      "bl": "DE-ST"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "15",
+      "km2": 3222,
+      "bl": "DE-ST"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "16",
+      "km2": 831,
+      "bl": "DE-ST"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "17",
+      "km2": 1225,
+      "bl": "DE-TH"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "18",
+      "km2": 904,
+      "bl": "DE-TH"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "19",
+      "km2": 2386,
+      "bl": "DE-TH"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "20",
+      "km2": 2132,
+      "bl": "DE-BB"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "21",
+      "km2": 1877,
+      "bl": "DE-MV"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "22",
+      "km2": 2015,
+      "bl": "DE-MV"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "23",
+      "km2": 1652,
+      "bl": "DE-MV"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "24",
+      "km2": 2411,
+      "bl": "DE-MV"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "25",
+      "km2": 2708,
+      "bl": "DE-MV"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "26",
+      "km2": 1725,
+      "bl": "DE-MV"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "27",
+      "km2": 1091,
+      "bl": "DE-MV"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "28",
+      "km2": 2768,
+      "bl": "DE-MV"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "29",
+      "km2": 2777,
+      "bl": "DE-BB"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "30",
+      "km2": 2428,
+      "bl": "DE-BB"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "31",
+      "km2": 935,
+      "bl": "DE-BB"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "32",
+      "km2": 1587,
+      "bl": "DE-BB"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "33",
+      "km2": 2593,
+      "bl": "DE-BB"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "34",
+      "km2": 3295,
+      "bl": "DE-BB"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "35",
+      "km2": 3639,
+      "bl": "DE-BB"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "36",
+      "km2": 967,
+      "bl": "DE-BB"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "37",
+      "km2": 3734,
+      "bl": "DE-ST"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "38",
+      "km2": 2075,
+      "bl": "DE-ST"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "39",
+      "km2": 1035,
+      "bl": "DE-ST"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "40",
+      "km2": 1680,
+      "bl": "DE-ST"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "41",
+      "km2": 1634,
+      "bl": "DE-ST"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "42",
+      "km2": 1585,
+      "bl": "DE-TH"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "43",
+      "km2": 1074,
+      "bl": "DE-TH"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "44",
+      "km2": 1183,
+      "bl": "DE-TH"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "45",
+      "km2": 2784,
+      "bl": "DE-TH"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "46",
+      "km2": 2669,
+      "bl": "DE-TH"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "47",
+      "km2": 2089,
+      "bl": "DE-TH"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "48",
+      "km2": 1958,
+      "bl": "DE-SN"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "49",
+      "km2": 1623,
+      "bl": "DE-SN"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "50",
+      "km2": 938,
+      "bl": "DE-SN"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "51",
+      "km2": 1519,
+      "bl": "DE-SN"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "52",
+      "km2": 2099,
+      "bl": "DE-SN"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "53",
+      "km2": 921,
+      "bl": "DE-SN"
+    },
+    {
+      "spiel": "de-regio-ost",
+      "id": "54",
+      "km2": 2912,
+      "bl": "DE-SN"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "0",
+      "km2": 1284,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "1",
+      "km2": 513,
+      "bl": "DE-HE"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "2",
+      "km2": 518,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "3",
+      "km2": 1407,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "4",
+      "km2": 1082,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "5",
+      "km2": 1888,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "6",
+      "km2": 1138,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "7",
+      "km2": 1630,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "8",
+      "km2": 736,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "9",
+      "km2": 1153,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "10",
+      "km2": 1058,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "11",
+      "km2": 466,
+      "bl": "DE-HE"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "12",
+      "km2": 796,
+      "bl": "DE-HE"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "13",
+      "km2": 2005,
+      "bl": "DE-HE"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "14",
+      "km2": 1764,
+      "bl": "DE-HE"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "15",
+      "km2": 2110,
+      "bl": "DE-HE"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "16",
+      "km2": 1221,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "17",
+      "km2": 923,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "18",
+      "km2": 1215,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "19",
+      "km2": 698,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "20",
+      "km2": 843,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "21",
+      "km2": 917,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "22",
+      "km2": 1595,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "23",
+      "km2": 482,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "24",
+      "km2": 1472,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "25",
+      "km2": 1574,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "26",
+      "km2": 1235,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "27",
+      "km2": 566,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "28",
+      "km2": 558,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "29",
+      "km2": 1268,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "30",
+      "km2": 993,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "31",
+      "km2": 1576,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "32",
+      "km2": 939,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "33",
+      "km2": 1355,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "34",
+      "km2": 1764,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "35",
+      "km2": 940,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "36",
+      "km2": 912,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "37",
+      "km2": 586,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "38",
+      "km2": 1167,
+      "bl": "DE-HE"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "39",
+      "km2": 1544,
+      "bl": "DE-HE"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "40",
+      "km2": 1881,
+      "bl": "DE-HE"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "41",
+      "km2": 915,
+      "bl": "DE-HE"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "42",
+      "km2": 1503,
+      "bl": "DE-HE"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "43",
+      "km2": 964,
+      "bl": "DE-HE"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "44",
+      "km2": 1555,
+      "bl": "DE-HE"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "45",
+      "km2": 1283,
+      "bl": "DE-HE"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "46",
+      "km2": 1736,
+      "bl": "DE-HE"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "47",
+      "km2": 264,
+      "bl": "DE-HE"
+    },
+    {
+      "spiel": "de-regio-suedwest",
+      "id": "48",
+      "km2": 944,
+      "bl": "DE-HE"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "0",
+      "km2": 1073,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "1",
+      "km2": 658,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "2",
+      "km2": 623,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "3",
+      "km2": 456,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "4",
+      "km2": 1360,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "5",
+      "km2": 822,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "6",
+      "km2": 1950,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "7",
+      "km2": 990,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "8",
+      "km2": 1755,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "9",
+      "km2": 2105,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "10",
+      "km2": 445,
+      "bl": "DE-RP"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "11",
+      "km2": 2208,
+      "bl": "DE-RP"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "12",
+      "km2": 2227,
+      "bl": "DE-RP"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "13",
+      "km2": 1207,
+      "bl": "DE-RP"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "14",
+      "km2": 642,
+      "bl": "DE-SL"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "15",
+      "km2": 579,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "16",
+      "km2": 787,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "17",
+      "km2": 304,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "18",
+      "km2": 528,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "19",
+      "km2": 1046,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "20",
+      "km2": 1264,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "21",
+      "km2": 680,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "22",
+      "km2": 1150,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "23",
+      "km2": 983,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "24",
+      "km2": 1382,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "25",
+      "km2": 1485,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "26",
+      "km2": 1070,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "27",
+      "km2": 1237,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "28",
+      "km2": 581,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "29",
+      "km2": 968,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "30",
+      "km2": 1644,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "31",
+      "km2": 1184,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "32",
+      "km2": 1304,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "33",
+      "km2": 1315,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "34",
+      "km2": 737,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "35",
+      "km2": 1011,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "36",
+      "km2": 1136,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "37",
+      "km2": 1266,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "38",
+      "km2": 238,
+      "bl": "DE-RP"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "39",
+      "km2": 738,
+      "bl": "DE-RP"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "40",
+      "km2": 488,
+      "bl": "DE-RP"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "41",
+      "km2": 1239,
+      "bl": "DE-RP"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "42",
+      "km2": 1072,
+      "bl": "DE-RP"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "43",
+      "km2": 1124,
+      "bl": "DE-RP"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "44",
+      "km2": 1959,
+      "bl": "DE-RP"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "45",
+      "km2": 1510,
+      "bl": "DE-RP"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "46",
+      "km2": 2500,
+      "bl": "DE-RP"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "47",
+      "km2": 1099,
+      "bl": "DE-RP"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "48",
+      "km2": 793,
+      "bl": "DE-RP"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "49",
+      "km2": 1115,
+      "bl": "DE-SL"
+    },
+    {
+      "spiel": "de-regio-west",
+      "id": "50",
+      "km2": 1046,
+      "bl": "DE-SL"
+    },
+    {
+      "spiel": "de",
+      "id": "0",
+      "km2": 7383,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de",
+      "id": "1",
+      "km2": 6320,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de",
+      "id": "2",
+      "km2": 4796,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de",
+      "id": "3",
+      "km2": 8847,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de",
+      "id": "4",
+      "km2": 7048,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de",
+      "id": "5",
+      "km2": 5082,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de",
+      "id": "6",
+      "km2": 4990,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de",
+      "id": "7",
+      "km2": 7344,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de",
+      "id": "8",
+      "km2": 3973,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de",
+      "id": "9",
+      "km2": 2701,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de",
+      "id": "10",
+      "km2": 2604,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de",
+      "id": "11",
+      "km2": 2290,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de",
+      "id": "12",
+      "km2": 3392,
+      "bl": "DE-BY"
+    },
+    {
+      "spiel": "de",
+      "id": "13",
+      "km2": 2564,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de",
+      "id": "14",
+      "km2": 1678,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de",
+      "id": "15",
+      "km2": 2074,
+      "bl": "DE-RP"
+    },
+    {
+      "spiel": "de",
+      "id": "16",
+      "km2": 2345,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de",
+      "id": "17",
+      "km2": 5931,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de",
+      "id": "18",
+      "km2": 2409,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de",
+      "id": "19",
+      "km2": 4037,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de",
+      "id": "20",
+      "km2": 5116,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de",
+      "id": "21",
+      "km2": 4339,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de",
+      "id": "22",
+      "km2": 3437,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de",
+      "id": "23",
+      "km2": 4001,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de",
+      "id": "24",
+      "km2": 2935,
+      "bl": "DE-BW"
+    },
+    {
+      "spiel": "de",
+      "id": "25",
+      "km2": 2099,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de",
+      "id": "26",
+      "km2": 2944,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de",
+      "id": "27",
+      "km2": 3607,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de",
+      "id": "28",
+      "km2": 3964,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de",
+      "id": "29",
+      "km2": 3327,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de",
+      "id": "30",
+      "km2": 3613,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de",
+      "id": "31",
+      "km2": 5174,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de",
+      "id": "32",
+      "km2": 2661,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de",
+      "id": "33",
+      "km2": 4872,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de",
+      "id": "34",
+      "km2": 4645,
+      "bl": "DE-NW"
+    },
+    {
+      "spiel": "de",
+      "id": "35",
+      "km2": 6757,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de",
+      "id": "36",
+      "km2": 5021,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de",
+      "id": "37",
+      "km2": 4527,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de",
+      "id": "38",
+      "km2": 5813,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de",
+      "id": "39",
+      "km2": 3793,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de",
+      "id": "40",
+      "km2": 6968,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de",
+      "id": "41",
+      "km2": 4089,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de",
+      "id": "42",
+      "km2": 2194,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de",
+      "id": "43",
+      "km2": 4321,
+      "bl": "DE-HE"
+    },
+    {
+      "spiel": "de",
+      "id": "44",
+      "km2": 1708,
+      "bl": "DE-HE"
+    },
+    {
+      "spiel": "de",
+      "id": "45",
+      "km2": 3904,
+      "bl": "DE-HE"
+    },
+    {
+      "spiel": "de",
+      "id": "46",
+      "km2": 4750,
+      "bl": "DE-HE"
+    },
+    {
+      "spiel": "de",
+      "id": "47",
+      "km2": 5976,
+      "bl": "DE-HE"
+    },
+    {
+      "spiel": "de",
+      "id": "48",
+      "km2": 3637,
+      "bl": "DE-SN"
+    },
+    {
+      "spiel": "de",
+      "id": "49",
+      "km2": 5880,
+      "bl": "DE-SN"
+    },
+    {
+      "spiel": "de",
+      "id": "50",
+      "km2": 3502,
+      "bl": "DE-SN"
+    },
+    {
+      "spiel": "de",
+      "id": "51",
+      "km2": 4172,
+      "bl": "DE-SN"
+    },
+    {
+      "spiel": "de",
+      "id": "52",
+      "km2": 2420,
+      "bl": "DE-SN"
+    },
+    {
+      "spiel": "de",
+      "id": "53",
+      "km2": 2127,
+      "bl": "DE-RP"
+    },
+    {
+      "spiel": "de",
+      "id": "54",
+      "km2": 4650,
+      "bl": "DE-RP"
+    },
+    {
+      "spiel": "de",
+      "id": "55",
+      "km2": 5571,
+      "bl": "DE-RP"
+    },
+    {
+      "spiel": "de",
+      "id": "56",
+      "km2": 4308,
+      "bl": "DE-RP"
+    },
+    {
+      "spiel": "de",
+      "id": "57",
+      "km2": 4765,
+      "bl": "DE-SH"
+    },
+    {
+      "spiel": "de",
+      "id": "58",
+      "km2": 3675,
+      "bl": "DE-SH"
+    },
+    {
+      "spiel": "de",
+      "id": "59",
+      "km2": 3767,
+      "bl": "DE-SH"
+    },
+    {
+      "spiel": "de",
+      "id": "60",
+      "km2": 594,
+      "bl": "DE-SH"
+    },
+    {
+      "spiel": "de",
+      "id": "61",
+      "km2": 4950,
+      "bl": "DE-MV"
+    },
+    {
+      "spiel": "de",
+      "id": "62",
+      "km2": 6980,
+      "bl": "DE-MV"
+    },
+    {
+      "spiel": "de",
+      "id": "63",
+      "km2": 10077,
+      "bl": "DE-MV"
+    },
+    {
+      "spiel": "de",
+      "id": "64",
+      "km2": 2951,
+      "bl": "DE-MV"
+    },
+    {
+      "spiel": "de",
+      "id": "65",
+      "km2": 3982,
+      "bl": "DE-BB"
+    },
+    {
+      "spiel": "de",
+      "id": "66",
+      "km2": 5824,
+      "bl": "DE-BB"
+    },
+    {
+      "spiel": "de",
+      "id": "67",
+      "km2": 3406,
+      "bl": "DE-BB"
+    },
+    {
+      "spiel": "de",
+      "id": "68",
+      "km2": 7852,
+      "bl": "DE-BB"
+    },
+    {
+      "spiel": "de",
+      "id": "69",
+      "km2": 7519,
+      "bl": "DE-ST"
+    },
+    {
+      "spiel": "de",
+      "id": "70",
+      "km2": 3786,
+      "bl": "DE-ST"
+    },
+    {
+      "spiel": "de",
+      "id": "71",
+      "km2": 5631,
+      "bl": "DE-ST"
+    },
+    {
+      "spiel": "de",
+      "id": "72",
+      "km2": 3828,
+      "bl": "DE-ST"
+    },
+    {
+      "spiel": "de",
+      "id": "73",
+      "km2": 4692,
+      "bl": "DE-TH"
+    },
+    {
+      "spiel": "de",
+      "id": "74",
+      "km2": 4432,
+      "bl": "DE-TH"
+    },
+    {
+      "spiel": "de",
+      "id": "75",
+      "km2": 4513,
+      "bl": "DE-TH"
+    },
+    {
+      "spiel": "de",
+      "id": "76",
+      "km2": 5230,
+      "bl": "DE-BB"
+    },
+    {
+      "spiel": "de",
+      "id": "77",
+      "km2": 5077,
+      "bl": "DE-SH"
+    },
+    {
+      "spiel": "de",
+      "id": "78",
+      "km2": 5587,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de",
+      "id": "79",
+      "km2": 4247,
+      "bl": "DE-NI"
+    },
+    {
+      "spiel": "de",
+      "id": "80",
+      "km2": 2343,
+      "bl": "DE-SL"
+    }
+  ]
+}
