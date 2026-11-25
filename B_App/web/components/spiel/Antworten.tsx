@@ -7,6 +7,7 @@ import { fahrzeugFuer } from "@/lib/netz";
 import { kmFuer } from "@/lib/fahrt";
 import { D } from "@/lib/spieldaten";
 
+import { t, fmtZahl, tId } from "@/lib/texte";
 // svi valjani odgovori jednog pitanja (vozilo, km na ovoj trasi), igračev označen; pretraga
 export function AntwortListe({
   f,
@@ -21,12 +22,22 @@ export function AntwortListe({
 }) {
   const R = D.regeln;
   const [suche, setSuche] = useState("");
+  const [fzWahl, setFzWahl] = useState<string | null>(null); // Test 24. 11. 2026: filter po vozilu (kao dokle.eu)
   // redoslijed po km (Sprint 09e: kontinuirano iz rijetkosti; Raketa na kraju)
   const zeilen = f.antworten
     .flatMap((a, idx) => (a ? [{ a, idx, f: fahrzeugFuer(a, R), km: kmFuer(a, R, faktor).km }] : []))
     .sort((x, y) => x.km - y.km || x.a.s - y.a.s);
   const q = normalisieren(suche);
-  const sichtbar = q ? zeilen.filter((z) => [z.a.n, ...z.a.a].some((t) => normalisieren(t).includes(q))) : zeilen;
+  const sichtbar = (q ? zeilen.filter((z) => [z.a.n, ...z.a.a].some((t) => normalisieren(t).includes(q))) : zeilen).filter(
+    (z) => !fzWahl || z.f.id === fzWahl
+  );
+  // vozila u popisu (redom kao u pravilima) s brojem odgovora
+  const fahrzeuge = [...R.fahrzeuge, R.jackpot]
+    .map((fz) => ({ fz, n: zeilen.filter((z) => z.f.id === fz.id).length }))
+    .filter((x) => x.n > 0);
+  // udio igrača: od ponoći za cijeli popis (konačno), dok dan traje samo za vlastiti odgovor (današnje stanje)
+  const anteil = (z: (typeof zeilen)[number]) => (z.a.p != null ? z.a.p : z.idx === e?.antwort ? e?.anteil : undefined);
+  const mitAnteil = zeilen.some((z) => z.a.p != null);
   return (
         <div className="details">
           {e?.kandidatur ? (
@@ -35,29 +46,55 @@ export function AntwortListe({
             <ul className="pruefung">
               {e.pruefung.map((p, k) => (
                 <li key={k} className={p.status}>
-                  „{p.text}“ –{" "}
-                  {p.status === "offen" ? "⏳ wird geprüft" : p.status === "anerkannt" ? `✓ anerkannt${p.als && p.als !== p.text ? ` als ${p.als}` : ""}` : "✗ nicht anerkannt"}
+                  {t("antwort.zitat", { text: p.text })} –{" "}
+                  {pruefText(p.status, p.als && p.als !== p.text ? p.als : null)}
                 </li>
               ))}
             </ul>
           ) : e?.versuche?.length ? (
-            <p className="leise">Abgelehnt: {e.versuche.map((v) => v.text).join(", ")}</p>
+            <p className="leise">{t("antwort.abgelehnt", { liste: e.versuche.map((v) => v.text).join(", ") })}</p>
           ) : null}
-          {f.nur_eigene ? (
-            <p className="leise klein">
-              Alle {f.anzahl_antworten ? `${f.anzahl_antworten} ` : ""}gültigen Antworten siehst du nach Mitternacht.
-            </p>
-          ) : (
-            <input className="suche" placeholder={`Suche in ${zeilen.length} Antworten`} value={suche} onChange={(ev) => setSuche(ev.target.value)} />
+          {/* Sprint 25 (tekst): „ab Mitternacht“ stoji jednom iznad popisa, ne uz svaki redak */}
+          {f.nur_eigene ? null : (
+            <>
+              {/* Test 24. 11. 2026 (odluka Kresimira, kao dokle.eu): filter po vozilu s brojem odgovora */}
+              {fahrzeuge.length > 1 && (
+                <div className="aa-filter" role="group" aria-label={t("antwort.filter_aria")}>
+                  <button type="button" className={fzWahl == null ? "an" : ""} aria-pressed={fzWahl == null} onClick={() => setFzWahl(null)}>
+                    {t("antwort.alle", { n: zeilen.length })}
+                  </button>
+                  {fahrzeuge.map(({ fz, n }) => (
+                    <button
+                      key={fz.id}
+                      type="button"
+                      className={fzWahl === fz.id ? "an" : ""}
+                      aria-pressed={fzWahl === fz.id}
+                      title={tId("fahrzeug.", fz.id, fz.name)}
+                      onClick={() => setFzWahl(fzWahl === fz.id ? null : fz.id)}
+                    >
+                      {fz.emoji} {n}
+                    </button>
+                  ))}
+                </div>
+              )}
+              <input className="suche" placeholder={t("antwort.suche", { n: zeilen.length })} value={suche} onChange={(ev) => setSuche(ev.target.value)} />
+              {mitAnteil && <p className="leise klein aa-legende">{t("antwort.legende")}</p>}
+            </>
           )}
           <ul className="alle-antworten">
-            {sichtbar.map((z) => (
-              <li key={z.idx} className={z.idx === e?.antwort ? "deine" : ""}>
-                <span className="aa-emoji">{z.f.emoji}</span>
-                <span className="aa-name">{z.a.n}</span>
-                <span className="aa-km">+{Math.round(z.km)}</span>
-              </li>
-            ))}
+            {sichtbar.map((z) => {
+              const p = anteil(z);
+              return (
+                <li key={z.idx} className={z.idx === e?.antwort ? "deine" : ""}>
+                  <span className="aa-emoji">{z.f.emoji}</span>
+                  <span className="aa-name">{z.a.n}</span>
+                  <span className="aa-p" title={z.a.p != null ? t("antwort.anteil") : t("antwort.anteil_jetzt")}>
+                    {p != null ? prozKurz(p) : ""}
+                  </span>
+                  <span className="aa-km">+{Math.round(z.km)}</span>
+                </li>
+              );
+            })}
           </ul>
         </div>
   );
@@ -68,6 +105,7 @@ export function AntwortListe({
 function Kandidatur({ e, einreichen }: { e: Ergebnis; einreichen?: (nr: number) => Promise<void> }) {
   const [laeuft, setLaeuft] = useState<number | null>(null);
   const [fehler, setFehler] = useState<string | null>(null);
+  const [frage, setFrage] = useState<number | null>(null); // Test 24. 11. 2026: odabrani upis čeka potvrdu „Senden“
   const k = e.kandidatur;
   if (!k || !k.upisi.length) return null;
   const gewaehlt = k.nr != null ? k.upisi.find((u) => u.nr === k.nr) : undefined;
@@ -79,11 +117,11 @@ function Kandidatur({ e, einreichen }: { e: Ergebnis; einreichen?: (nr: number) 
       <div className="kandidatur">
         <ul className="pruefung">
           <li className={st}>
-            Eingereicht{k.auto ? " (deine einzige Antwort)" : ""}: „{gewaehlt.text}“ –{" "}
-            {st === "offen" ? "⏳ wird geprüft" : st === "anerkannt" ? `✓ anerkannt${p?.als && p.als !== gewaehlt.text ? ` als ${p.als}` : ""}` : "✗ nicht anerkannt"}
+            {k.auto ? t("antwort.eingereicht_auto", { text: gewaehlt.text }) : t("antwort.eingereicht", { text: gewaehlt.text })} –{" "}
+            {pruefText(st, p?.als && p.als !== gewaehlt.text ? p.als : null)}
           </li>
         </ul>
-        {rest.length ? <p className="leise klein">Nicht eingereicht: {rest.map((u) => u.text).join(", ")}</p> : null}
+        {rest.length ? <p className="leise klein">{t("antwort.nicht_eingereicht", { liste: rest.map((u) => u.text).join(", ") })}</p> : null}
       </div>
     );
   }
@@ -102,21 +140,52 @@ function Kandidatur({ e, einreichen }: { e: Ergebnis; einreichen?: (nr: number) 
     return (
       <div className="kandidatur">
         <p className="klein">
-          Nicht auf der Liste. Reiche <b>eine</b> Antwort zur Prüfung ein – danach sind die anderen gesperrt. Möglich bis Mitternacht.
+          {t("antwort.nicht_auf_liste")}
         </p>
+        {/* Test 24. 11. 2026 (Kresimir): kratko „Prüfen“, zatim još jednom potvrda „Senden“ / „Abbrechen“ */}
         <ul className="kandidat-wahl">
-          {k.upisi.map((u) => (
-            <li key={u.nr}>
-              <span>„{u.text}“</span>
-              <button className="knopf klein" disabled={laeuft != null} onClick={() => void klick(u.nr)}>
-                {laeuft === u.nr ? "…" : "Zur Prüfung einreichen"}
-              </button>
-            </li>
-          ))}
+          {k.upisi.map((u) =>
+            frage === u.nr ? (
+              <li key={u.nr} className="kandidat-frage">
+                <span>
+                  {t("antwort.senden_frage", { text: u.text })}
+                </span>
+                <span className="kandidat-knoepfe">
+                  <button className="knopf haupt klein" disabled={laeuft != null} onClick={() => void klick(u.nr)}>
+                    {laeuft === u.nr ? "…" : t("antwort.senden")}
+                  </button>
+                  <button className="knopf klein" disabled={laeuft != null} onClick={() => setFrage(null)}>
+                    {t("allgemein.abbrechen")}
+                  </button>
+                </span>
+              </li>
+            ) : (
+              <li key={u.nr}>
+                <span>{t("antwort.zitat", { text: u.text })}</span>
+                <button className="knopf klein" disabled={laeuft != null || frage != null} onClick={() => setFrage(u.nr)}>
+                  {t("antwort.pruefen")}
+                </button>
+              </li>
+            )
+          )}
         </ul>
         {fehler ? <p className="meldung klein">{fehler}</p> : null}
       </div>
     );
   }
-  return <p className="leise">Nicht eingereicht: {k.upisi.map((u) => u.text).join(", ")}</p>;
+  return <p className="leise">{t("antwort.nicht_eingereicht", { liste: k.upisi.map((u) => u.text).join(", ") })}</p>;
+}
+
+// Test 24. 11. 2026: udio kratko („3 %“, „0,4 %“, „<0,1 %“)
+// status prijavljenog odgovora (Sprint 37: tekst iz texte/)
+function pruefText(status: string, als: string | null | undefined): string {
+  if (status === "offen") return t("antwort.wird_geprueft");
+  if (status === "anerkannt") return als ? t("antwort.anerkannt_als", { als }) : t("antwort.anerkannt");
+  return t("antwort.nicht_anerkannt");
+}
+
+function prozKurz(x: number): string {
+  const p = x * 100;
+  if (p > 0 && p < 0.1) return t("antwort.unter_0_1");
+  return t("allgemein.prozent", { n: fmtZahl(p, { maximumFractionDigits: p < 10 ? 1 : 0 }) });
 }

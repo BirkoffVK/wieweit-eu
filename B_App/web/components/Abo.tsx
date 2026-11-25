@@ -6,24 +6,27 @@
 // Ovdje je samo prikaz – prava provjeravaju baza (mein_status, recht) i Edge funkcije.
 import { useCallback, useEffect, useState } from "react";
 import { ABO_EVENT, ABO_PREISE, KAUF_BEREIT, kaufen } from "@/lib/abo";
-import { D, SPIELE, SPIEL_ID } from "@/lib/spieldaten";
+import { D, SPIELE, SPIEL_ID, ST } from "@/lib/spieldaten";
 import { fahrgastOeffnen } from "./Konto";
-import { LIGA_EVENT } from "@/lib/liga";
+import { LIGA_EVENT, ligaInfo, regioWiederOffen } from "@/lib/liga";
 import { Fuss, Kopf } from "./Teile";
+import Karte from "./Karte";
+import { heutigerTag } from "./spiel/allgemein";
 import { aboVerwalten, kaeufer, meinStatus, probeStarten, type AboStatus } from "@/lib/server";
 
+import { t, tx, fmtDatum, aktuelleZone } from "@/lib/texte";
 const text = (e: unknown) => (e instanceof Error ? e.message : String(e));
-const datum = (iso: string | null | undefined) =>
-  iso ? new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", day: "numeric", month: "long", year: "numeric" }).format(new Date(iso)) : "";
+const datum = (iso: string | null | undefined) => // Sprint 37: format jezika i zona igre
+  iso ? fmtDatum(iso, { day: "numeric", month: "long", year: "numeric" }) : "";
 // preostali dani po kalendaru (Europe/Berlin), ne po satima – inače sat koji malo kasni daje „15“ umjesto 14
 const berlinTag = (ms: number) => {
-  const d = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin" }).format(new Date(ms)); // JJJJ-MM-DD
+  const d = new Intl.DateTimeFormat("en-CA", { timeZone: aktuelleZone() }).format(new Date(ms)); // JJJJ-MM-DD (zona igre)
   return Date.parse(`${d}T12:00:00Z`) / 86400000;
 };
 const tageBis = (iso: string | null | undefined) => (iso ? Math.max(0, Math.round(berlinTag(Date.parse(iso)) - berlinTag(Date.now()))) : 0);
 const regioName = (id: string | null | undefined) => {
   const s = SPIELE.find((x) => x.id === id);
-  return s ? `Regio ${s.kurz || s.name}` : id ?? "";
+  return s ? t("liga.regio_name", { kurz: s.kurz || s.name }) : id ?? "";
 };
 const REGIO_SPIELE = SPIELE.filter((s) => s.art === "regio");
 const nbsp = (s: string) => s.replace(/ /g, " "); // „3,99 €“ ne lomi se između broja i valute
@@ -32,39 +35,44 @@ export function aboGeaendert() {
   window.dispatchEvent(new CustomEvent(ABO_EVENT));
 }
 
-export function AboTeil({ anonym }: { anonym: boolean }) {
+export function AboTeil({ anonym, mitTitel }: { anonym: boolean; mitTitel?: boolean }) {
   const [st, setSt] = useState<AboStatus | null | undefined>(undefined);
   const [meldung, setMeldung] = useState<string | null>(null);
   const [ok, setOk] = useState<string | null>(null);
   const [laeuft, setLaeuft] = useState(false);
   const [probeWahl, setProbeWahl] = useState(false);
+  const [kauf, setKauf] = useState(false); // Test 24. 11. 2026: „Abo“ otvara cijene
 
   const laden = useCallback(() => meinStatus().then(setSt).catch(() => setSt(null)), []);
   useEffect(() => {
     laden();
   }, [laden, anonym]);
 
-  if (st === undefined) return <p className="leise">Lädt …</p>;
-  if (st === null) return <p className="leise">Das Abo kommt bald.</p>;
+  if (!st) return null;
 
   const abo = st.abo;
   const aboAktiv = !!abo?.aktiv;
   const probeAktiv = !!st.probe?.aktiv && !aboAktiv;
+  // Sprint 25 (N1) je skrivao blok igraču bez Aboa. Test 24. 11. 2026 (odluka Kresimira): uvijek jedno od tri stanja,
+  // isto složeno – bez Aboa „Abo“, s Aboom „Abo kündigen“, nakon otkaza „Doch behalten“; taj gumb je uvijek zelen.
+  void probeWahl;
+  void setProbeWahl;
+  void probe;
 
   // nakon checkouta: Paddle šalje webhook – čekamo do ~40 s da baza upiše Abo
   async function nachKauf() {
-    setOk("Danke! Die Zahlung ist angekommen – dein Abo wird freigeschaltet …");
+    setOk(t("abo.danke"));
     for (let i = 0; i < 20; i++) {
       await new Promise((r) => setTimeout(r, 2000));
       const s = await meinStatus().catch(() => null);
       if (s?.abo?.aktiv) {
         setSt(s);
-        setOk("Dein Abo ist aktiv. Gute Fahrt!");
+        setOk(t("abo.aktiv_gute_fahrt"));
         aboGeaendert();
         return;
       }
     }
-    setOk("Die Zahlung ist angekommen. Die Freischaltung dauert gerade etwas länger – schau in ein paar Minuten noch einmal hier vorbei.");
+    setOk(t("abo.dauert_laenger"));
   }
 
   async function abschliessen(plan: "monat" | "jahr") {
@@ -73,7 +81,7 @@ export function AboTeil({ anonym }: { anonym: boolean }) {
     setLaeuft(true);
     try {
       const k = await kaeufer();
-      if (!k) throw new Error("Für das Abo brauchst du ein Konto mit E-Mail – melde dich oben unter „Anmelden“ an.");
+      if (!k) throw new Error(t("abo.konto_noetig"));
       await kaufen(plan, k, nachKauf);
     } catch (e) {
       setMeldung(text(e));
@@ -83,14 +91,27 @@ export function AboTeil({ anonym }: { anonym: boolean }) {
   }
 
   // Kündigungsbutton: izravno na Paddleov obrazac otkaza (bez traženja po portalu)
-  async function portal(was: "kuendigen" | "verwalten") {
+  // Sprint 32 (N4, odluka Kresimira 24. 11. 2026): Paddle u novoj kartici – igra ostaje otvorena; prozor se otvara odmah
+  // (prije čekanja na poveznicu, inače ga preglednik blokira), a Abo se osvježi kad se igrač vrati
+  async function portal(was: "kuendigen" | "verwalten" | "uebersicht") {
     setMeldung(null);
     setLaeuft(true);
+    const w = window.open("about:blank", "_blank");
     try {
       const l = await aboVerwalten();
-      window.location.href = (was === "kuendigen" ? l.kuendigen : l.zahlungsart) ?? l.uebersicht;
+      const url = (was === "kuendigen" ? l.kuendigen : was === "verwalten" ? l.zahlungsart : null) ?? l.uebersicht;
+      if (w) w.location.href = url;
+      else window.location.href = url;
+      const zurueck = () => {
+        if (document.visibilityState !== "visible") return;
+        document.removeEventListener("visibilitychange", zurueck);
+        laden();
+      };
+      document.addEventListener("visibilitychange", zurueck);
     } catch (e) {
+      w?.close();
       setMeldung(text(e));
+    } finally {
       setLaeuft(false);
     }
   }
@@ -102,7 +123,7 @@ export function AboTeil({ anonym }: { anonym: boolean }) {
       const s = await probeStarten(regio);
       setSt(s);
       setProbeWahl(false);
-      setOk(`Deine Probe läuft bis ${datum(s.probe?.bis)}. Viel Spaß mit ${regioName(regio)}!`);
+      setOk(t("abo.probe_laeuft", { bis: datum(s.probe?.bis), liga: regioName(regio) }));
       aboGeaendert();
     } catch (e) {
       setMeldung(text(e));
@@ -115,90 +136,82 @@ export function AboTeil({ anonym }: { anonym: boolean }) {
     <>
       <div className="zeile abo-preise">
         <button className="knopf haupt" disabled={laeuft || !KAUF_BEREIT} onClick={() => abschliessen("monat")}>
-          {ABO_PREISE.monat} / Monat
+          {t("abo.pro_monat", { preis: ABO_PREISE.monat })}
         </button>
         <button className="knopf haupt" disabled={laeuft || !KAUF_BEREIT} onClick={() => abschliessen("jahr")}>
-          {ABO_PREISE.jahr} / Jahr
+          {t("abo.pro_jahr", { preis: ABO_PREISE.jahr })}
         </button>
       </div>
       <p className="leise klein">
-        Verlängert sich automatisch, jederzeit mit einem Klick kündbar. Bezahlung über Paddle (Karte, PayPal, Apple Pay, Google Pay); in der
-        Schweiz in CHF. {!KAUF_BEREIT && "Der Kauf wird gerade eingerichtet."}
+        {t("abo.bezahlung_hinweis")}
+        {" "}{!KAUF_BEREIT && t("abo.kauf_eingerichtet")}
       </p>
     </>
   );
 
+  const gekuendigt = aboAktiv && !!abo?.gekuendigt_zum;
+  const eigenes = aboAktiv && abo?.quelle === "abo";
+  const plan = abo?.quelle === "abo" ? (abo.plan === "jahr" ? t("abo.plan_jahr", { preis: ABO_PREISE.jahr }) : abo.plan === "monat" ? t("abo.plan_monat", { preis: ABO_PREISE.monat }) : "") : t("abo.plan_test");
   return (
-    <div className="abo">
-      {aboAktiv && abo ? (
-        <>
-          <p>
-            <b>✅ Abo aktiv</b>
-            {abo.quelle === "abo" ? (abo.plan === "jahr" ? ` · Jahresabo ${ABO_PREISE.jahr}` : abo.plan === "monat" ? ` · Monatsabo ${ABO_PREISE.monat}` : "") : " · Test"}
-          </p>
-          {abo.status === "grace" && <p className="leise klein">Zahlung wird geprüft – dein Abo bleibt solange offen.</p>}
-          {abo.gekuendigt_zum ? (
-            <p className="leise klein">Gekündigt zum {datum(abo.gekuendigt_zum)} – bis dahin bleibt alles offen. Deine Daten bleiben gespeichert.</p>
-          ) : (
-            abo.quelle === "abo" && <p className="leise klein">Alle Regio-Ligen und dein ganzes Fahrtenbuch sind offen.</p>
-          )}
-          {abo.quelle === "abo" && (
-            <div className="zeile">
-              {!abo.gekuendigt_zum && (
-                <button className="knopf" disabled={laeuft} onClick={() => portal("kuendigen")}>
-                  Abo kündigen
-                </button>
-              )}
-              <button className="knopf" disabled={laeuft} onClick={() => portal("verwalten")}>
-                Zahlung &amp; Rechnungen
-              </button>
-            </div>
-          )}
-        </>
-      ) : (
-        <>
-          {probeAktiv && st.probe ? (
-            <p>
-              <b>🎟️ Probe bis {datum(st.probe.bis)}</b> · {regioName(st.probe.regio)}
-              <br />
-              <span className="leise klein">Dein Fahrtenbuch ist in der Probe ganz offen. Danach spielst du die Bundesliga wie bisher kostenlos weiter – es wird nichts abgebucht.</span>
-            </p>
-          ) : abo && !abo.aktiv ? (
-            <p className="leise">Dein Abo ist am {datum(abo.bis)} abgelaufen. Deine Fahrten sind weiter gespeichert.</p>
-          ) : (
-            <p className="leise">
-              Mit dem Abo: alle Regio-Ligen, dein ganzes Fahrtenbuch mit allen Details, mehr Freundesligen und ihre ganze Geschichte. Die Bundesliga
-              bleibt kostenlos.
-            </p>
-          )}
-
-          {anonym || !st.angemeldet ? (
-            <p className="leise klein">
-              Für Probe und Abo brauchst du ein Konto mit E-Mail.{" "}
-              <button className="link-knopf" onClick={() => fahrgastOeffnen("konto")}>
-                Jetzt anmelden
-              </button>
-            </p>
+    <div className="konto-box abo" id="fg-abo">
+      {mitTitel ? null : null}
+      <p className="abo-status">
+        {aboAktiv && abo ? (
+          gekuendigt ? (
+            <>
+              {tx("abo.gekuendigt", { bis: <b key="b">{t("abo.abo_bis", { datum: datum(abo.gekuendigt_zum) })}</b> })}
+            </>
           ) : (
             <>
-              {st.probe_moeglich && !probeWahl && (
-                <button className="knopf" disabled={laeuft} onClick={() => setProbeWahl(true)}>
-                  🎟️ 14 Tage gratis testen
-                </button>
-              )}
-              {st.probe_moeglich && probeWahl && (
-                <ProbeWahl st={st} laeuft={laeuft} waehlen={probe} abbrechen={() => setProbeWahl(false)} />
-              )}
-              {probeAktiv && (
-                <p className="leise klein">
-                  Du hast noch {tageBis(st.probe?.bis)} Probetage – du kannst auch später abschließen. Wenn du jetzt abschließt, endet die Probe und das Abo
-                  beginnt sofort.
-                </p>
-              )}
-              {kaufKnoepfe}
+              <b>{t("abo.aktiv")}</b>
+              {plan}
             </>
+          )
+        ) : probeAktiv && st.probe ? (
+          <>
+            {tx("abo.probe_bis", { probe: <b key="p">{t("abo.probe")}</b>, datum: datum(st.probe.bis) })}
+          </>
+        ) : abo && !abo.aktiv ? (
+          <>
+            {tx("abo.abgelaufen", { kein: <b key="k">{t("abo.kein_abo")}</b>, datum: datum(abo.bis) })}
+          </>
+        ) : (
+          <b>{t("abo.kein_abo")}</b>
+        )}
+      </p>
+      {aboAktiv && abo?.status === "grace" && <p className="leise klein">{t("abo.grace")}</p>}
+      {eigenes ? (
+        gekuendigt ? (
+          // Sprint 32 (N2): otkaz se može poništiti u Paddle portalu
+          <button className="knopf gruen" disabled={laeuft} onClick={() => portal("uebersicht")}>
+            {t("abo.doch_behalten")}
+          </button>
+        ) : (
+          <button className="knopf gruen" disabled={laeuft} onClick={() => portal("kuendigen")}>
+            {t("abo.kuendigen")}
+          </button>
+        )
+      ) : aboAktiv ? null : (
+        <button className="knopf gruen" aria-expanded={kauf} onClick={() => setKauf(!kauf)}>
+          {t("abo.abo")}
+        </button>
+      )}
+      {!aboAktiv && kauf && (
+        <>
+          <p className="leise klein">{t("abo.mit_dem_abo")}</p>
+          {anonym || !st.angemeldet ? (
+            <p className="leise klein">
+              {t("abo.konto_oben")}
+            </p>
+          ) : (
+            kaufKnoepfe
           )}
         </>
+      )}
+      {abo?.quelle === "abo" && (
+        <button className="knopf" disabled={laeuft} onClick={() => portal("verwalten")}>
+          {t("abo.zahlung_rechnungen")}
+        </button>
       )}
       {ok && <p className="ok">{ok}</p>}
       {meldung && <p className="meldung">{meldung}</p>}
@@ -206,6 +219,7 @@ export function AboTeil({ anonym }: { anonym: boolean }) {
   );
 }
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 function ProbeWahl({
   st,
   laeuft,
@@ -220,38 +234,38 @@ function ProbeWahl({
   if (!st.heimat)
     return (
       <p className="leise klein">
-        Trage zuerst deine Heimat ein – deine Heimat-Liga gibt es mit dem Abo, für die Probe wählst du eine andere Regio-Liga.{" "}
+        {t("abo.probe_heimat_zuerst")}{" "}
         <button className="link-knopf" onClick={() => fahrgastOeffnen("heimat")}>
-          Heimat eintragen
+          {t("abo.heimat_eintragen")}
         </button>{" "}
         <button className="knopf klein" onClick={abbrechen}>
-          Zurück
+          {t("allgemein.zurueck")}
         </button>
       </p>
     );
   return (
     <div className="probe-wahl">
       <p className="leise klein">
-        14 Tage, ohne Zahlungsdaten, einmal pro Konto. Wähle eine Regio-Liga
-        {st.heimat_regio ? ` – ${regioName(st.heimat_regio)} (deine Heimat) gibt es mit dem Abo` : ""}:
+        {t("abo.probe_waehle")}
+        {st.heimat_regio ? t("abo.probe_heimat_mit_abo", { liga: regioName(st.heimat_regio) }) : ""}:
       </p>
       <ul className="spiele-liste">
         {REGIO_SPIELE.map((s) => (
           <li key={s.id}>
             {s.id === st.heimat_regio ? (
               <span className="leise">
-                Regio {s.kurz} · 🏠 mit Abo
+                {t("abo.regio_heimat_mit_abo", { kurz: s.kurz })}
               </span>
             ) : (
               <button className="knopf klein" disabled={laeuft} onClick={() => waehlen(s.id)}>
-                Regio {s.kurz}
+                {t("liga.regio_name", { kurz: s.kurz })}
               </button>
             )}
           </li>
         ))}
       </ul>
       <button className="knopf klein" onClick={abbrechen}>
-        Abbrechen
+        {t("allgemein.abbrechen")}
       </button>
     </div>
   );
@@ -260,31 +274,49 @@ function ProbeWahl({
 // Regio igra bez prava: umjesto igre kratka stranica (server ionako odbija vožnju – 403)
 // Odluka Kresimira 23. 11. 2026: Regio lige su BESPLATNE uz prijavu (e-pošta) – „ako smo besplatni, onda smo besplatni“.
 // Gost vidi poziv na prijavu; prijavljeni ovdje ne dolazi (recht 'spiel' = prijavljen). Abo/proba ostaju za fazu pretplate.
-export function RegioSperre({ status, nav }: { status: AboStatus | null; nav: React.ReactNode }) {
+export function RegioSperre({ status, nav, geschlossen = false }: { status: AboStatus | null; nav: React.ReactNode; geschlossen?: boolean }) {
   const name = regioName(SPIEL_ID);
+  // Test 24. 11. 2026 (odluka Kresimira): liga je otvorena samo na dan kad trokut Bundeslige prolazi kroz regiju
+  const wieder = geschlossen ? regioWiederOffen(ligaInfo(SPIEL_ID)) : null;
   const angemeldet = !!status?.angemeldet;
+  // Sprint 31 (F4, odluka Kresimira 24. 11. 2026): gost vidi današnji trokut i kartu regije kao mamac
+  const tag = D.tage[heutigerTag() - 1];
   return (
-    <main className="seite ohne-karte">
+    <main className="seite">
       <Kopf nav={nav} />
+      {tag && (
+        <div className="karte-rahmen">
+          <Karte netz={D.netz} felder={D.felder} zustand={{}} pfad={null} kamera="ganz" vonIds={tag.stationen} />
+        </div>
+      )}
       <section className="karte-text">
-        <h2 className="ansicht-titel">{name}</h2>
-        <p>
-          Die Regio-Ligen sind <b>kostenlos</b> – du brauchst nur ein Konto mit E-Mail. Jeden Tag {D.regeln.fragen_pro_tag ?? 6} Fragen aus der Region,
-          eigene Bahnhöfe und Karte.
-        </p>
-        {angemeldet && <p className="leise">Lade die Seite neu, falls die Liga noch gesperrt ist.</p>}
+        <h1 className="ansicht-titel">{name}</h1>
+        {tag && !geschlossen && (
+          <p>
+            {tx("regio.heute", { stationen: <b key="s">{tag.stationen.map((id) => ST[id]?.name ?? id).join(" · ")}</b> })}
+          </p>
+        )}
+        {geschlossen ? (
+          <p>
+            {t("regio.geschlossen")}
+            {wieder ? (wieder === "morgen" ? t("regio.wieder_morgen") : t("regio.wieder_am", { datum: wieder })) : "."}
+          </p>
+        ) : (
+          <p>{t("regio.kostenlos", { n: D.regeln.fragen_pro_tag ?? 6 })}</p>
+        )}
+        {angemeldet && !geschlossen && <p className="leise">{t("regio.neu_laden_hinweis")}</p>}
         <div className="zeile">
-          {!angemeldet ? (
+          {geschlossen ? null : !angemeldet ? (
             <button className="knopf haupt" onClick={() => fahrgastOeffnen("konto")}>
-              Kostenlos anmelden
+              {t("regio.anmelden_mitspielen")}
             </button>
           ) : (
             <button className="knopf haupt" onClick={() => window.location.reload()}>
-              Neu laden
+              {t("fehler.neu_laden")}
             </button>
           )}
           <button className="knopf" onClick={() => window.dispatchEvent(new CustomEvent(LIGA_EVENT, { detail: "de" }))}>
-            Zur Bundesliga
+            {t("spiel.zur_bundesliga")}
           </button>
         </div>
       </section>

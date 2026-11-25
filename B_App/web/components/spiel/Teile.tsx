@@ -1,6 +1,7 @@
 "use client";
 // Sprint 12 – sitni dijelovi igre dana (iz starog Spiel.tsx): zaglavlje igre, karta s natpisom, legenda, brojač pitanja,
 // odbrojavanje do sutra, stanje spremanja, tekst pitanja.
+import { Tipp } from "../Tipp";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Karte, { type FelderZustand, type Kamera, type Strecke } from "../Karte";
 import ThemeSchalter from "../ThemeSchalter";
@@ -15,16 +16,20 @@ import { SponsorFrei, SponsorMarke } from "../Sponsor";
 import { sponsorAm, useSponsoren } from "@/lib/sponsoren";
 import type { Speicher } from "./allgemein";
 
+import { t, tx, tId } from "@/lib/texte";
 // zaglavlje igre dana: marka, navigacija, liga, Tag, (km uživo), pomoć, račun, tema.
 // liga = false usred vožnje (pitanja): promjena lige bi prekinula vožnju, a na mobitelu nema mjesta.
 export function SpielKopf({ nav, tagNr, extra, liga = true }: { nav: React.ReactNode; tagNr: number; extra?: React.ReactNode; liga?: boolean }) {
   return (
-    <header className="kopf">
+    // Sprint 26 (B6): usred vožnje (liga = false) na mobitelu samo logo bez natpisa
+    <header className={liga ? "kopf" : "kopf fahrt"}>
+      {/* Sprint 31 (G5): jedan h1 po prikazu – za čitač zaslona */}
+      <h1 className="sr">{t("kopf.sr_titel", { n: tagNr })}</h1>
       <Marke />
       {nav}
       <div className="kopf-info">
         {liga && <LigaWahl />}
-        <span className="kopf-tag">Tag {tagNr}</span>
+        <span className="kopf-tag">{t("spiel.tag_nr", { n: tagNr })}</span>
         {extra}
         <HilfeKnopf />
         <KontoKnopf />
@@ -48,44 +53,59 @@ export function KartenRahmen(props: {
   reichweite?: { faktor: number; ziel: number } | null;
   ich?: string;
   extra?: React.ReactNode; // npr. gumb Replay preko karte
+  // Test 24. 11. 2026 (odluka Kresimira): ista mala karta kao kod pitanja (bez prekidača kamere; Wegweiser crta pozivatelj ispod karte)
+  mini?: boolean;
+  klasse?: string; // dodatna klasa okvira (npr. bilanz-karte: na mobitelu niža karta)
 }) {
-  const { pfad, strecken, zustand, km, klein, kamera, setKamera, hier, schild, reichweite, ich, extra } = props;
+  const { pfad, strecken, zustand, km, klein, kamera, setKamera, hier, schild, reichweite, ich, extra, mini, klasse } = props;
   return (
-    <div className="karte-rahmen">
-      <Karte netz={D.netz} felder={D.felder} zustand={zustand} pfad={pfad} km={km} strecken={strecken} klein={klein} kamera={kamera} ich={ich} />
+    <div className={["karte-rahmen", mini ? "mini-karte" : "", klasse ?? ""].join(" ").trim()}>
+      <Karte netz={D.netz} felder={D.felder} zustand={zustand} pfad={pfad} km={km} strecken={strecken} klein={klein} kamera={mini ? "folgt" : kamera} ich={ich} fuellen={mini} />
       {extra}
       <div className="k-ortsschild">
         <b>{hier}</b>
         <span>{schild}</span>
       </div>
-      {reichweite && (
-        <div className="k-wegweiser">
-          <small>Mit der nächsten Antwort</small>
-          {[...D.regeln.fahrzeuge, D.regeln.jackpot].reverse().map((f) => {
-            const plus = f.km * reichweite.faktor;
-            const ziel = Math.min(reichweite.ziel, km + plus);
-            return (
-              <div key={f.id}>
-                <span>
-                  {f.emoji} {ortNahe(pfad, klein, ziel)}
-                </span>
-                <b>{Math.round(plus)}</b>
-              </div>
-            );
-          })}
-        </div>
-      )}
-      {setKamera && (
+      {reichweite && !mini && <Wegweiser pfad={pfad} klein={klein} km={km} reichweite={reichweite} />}
+      {setKamera && !mini && (
         <div className="k-kamera">
           <button className={kamera === "folgt" ? "an" : ""} onClick={() => setKamera("folgt")}>
-            Kamera folgt
+            {t("karte.kamera_folgt")}
           </button>
           <button className={kamera === "ganz" ? "an" : ""} onClick={() => setKamera("ganz")}>
-            Ganze Strecke
+            {t("karte.ganze_strecke")}
           </button>
         </div>
       )}
     </div>
+  );
+}
+
+// Sprint 26 (B2, odluka Kresimira 24. 11. 2026): „Mit der nächsten Antwort“ zatvoren po zadanom – karta ostaje vidljiva
+export function Wegweiser({ pfad, klein, km, reichweite }: { pfad: PfadPunkt[]; klein: ReturnType<typeof kleinAufPfad>; km: number; reichweite: { faktor: number; ziel: number } }) {
+  const [offen, setOffen] = useState(false);
+  if (!offen)
+    return (
+      <button className="k-wegweiser zu" onClick={() => setOffen(true)} aria-expanded={false}>
+        {t("karte.wie_weit_komme_ich")}
+      </button>
+    );
+  return (
+    <button className="k-wegweiser" onClick={() => setOffen(false)} aria-expanded={true} aria-label={t("allgemein.schliessen")}>
+      <small>{t("karte.naechste_antwort")}</small>
+      {[...D.regeln.fahrzeuge, D.regeln.jackpot].reverse().map((f) => {
+        const plus = f.km * reichweite.faktor;
+        const ziel = Math.min(reichweite.ziel, km + plus);
+        return (
+          <div key={f.id}>
+            <span>
+              {f.emoji} {ortNahe(pfad, klein, ziel)}
+            </span>
+            <b>{Math.round(plus)}</b>
+          </div>
+        );
+      })}
+    </button>
   );
 }
 
@@ -102,7 +122,8 @@ export function StadtKarte({ id, name }: { id: string; name: string }) {
 }
 
 // Sprint 23: s datumom se uz vozilo prikazuje sponzor toga dana; ispod legende „Dein Logo hier?“ za slobodna mjesta
-export function Legende({ R, faktor, datum }: { R: Regeln; faktor: number; datum?: string }) {
+// Sprint 27 (A5): ohneFrei = bez „Dein Logo hier?“ (početni zaslon); logotipi zakupljenih sponzora ostaju
+export function Legende({ R, faktor, datum, ohneFrei = false }: { R: Regeln; faktor: number; datum?: string; ohneFrei?: boolean }) {
   const sp = useSponsoren(datum ? SPIEL_ID : null);
   const alle = [...R.fahrzeuge, R.jackpot];
   return (
@@ -115,36 +136,44 @@ export function Legende({ R, faktor, datum }: { R: Regeln; faktor: number; datum
             <span className="leg-emoji" style={{ borderColor: f.farbe }}>
               {f.emoji}
             </span>
-            <span className="leg-name">{f.name}</span>
-            <span className="leg-km">+{Math.round(f.km * faktor)}</span>
+            {/* Sprint 26 (B7): naziv samo kao tooltip / čitač zaslona; „+79 km“ s jedinicom */}
+            <span className="sr">{tId("fahrzeug.", f.id, f.name)}</span>
+            <span className="leg-km" title={tId("fahrzeug.", f.id, f.name)}>
+              {t("einheit.plus_km", { n: Math.round(f.km * faktor) })}
+            </span>
             {b && <SponsorMarke b={b} kurz />}
           </div>
         );
       })}
       <div className="leg-pfeil">
-        <span>häufige Antwort</span>
-        <span>seltene Antwort →</span>
+        <span>{t("legende.haeufig")}</span>
+        <Tipp text={t("tipp.legende")} label={t("tipp.legende_label")} />
+        <span>{t("legende.selten")}</span>
       </div>
     </div>
-    {datum && <SponsorFrei d={sp} fahrzeuge={alle.map((f) => f.id)} datum={datum} />}
+    {datum && !ohneFrei && <SponsorFrei d={sp} fahrzeuge={alle.map((f) => f.id)} datum={datum} />}
     </>
   );
 }
 
 // broj pitanja i točke napretka (vozilo po odgovoru)
-export function FragenZaehler({ i, n, erg, fertig }: { i: number; n: number; erg: Ergebnis[]; fertig?: boolean }) {
+// Test 24. 11. 2026: rechts = npr. mali gumb „Nächste Frage“ u istom retku (kao „Preskoči“ kod dokle.eu)
+export function FragenZaehler({ i, n, erg, fertig, rechts }: { i: number; n: number; erg: Ergebnis[]; fertig?: boolean; rechts?: React.ReactNode }) {
   const R = D.regeln;
   return (
     <div className="zaehler">
       <span className="zaehler-nr">
-        Frage <b>{i + 1}</b>/{n}
+        {tx("zaehler.frage", { i: <b key="i">{i + 1}</b>, n })}
       </span>
-      <span className="zaehler-punkte" aria-hidden>
-        {Array.from({ length: n }, (_, k) => {
-          const f = k < i || (fertig && k === i) ? fahrzeugById(erg[k]?.fahrzeug, R) : null;
-          const cls = k < i || (fertig && k === i) ? "erledigt" : k === i ? "jetzt" : "";
-          return <span key={k} className={cls} style={f ? { background: f.farbe, borderColor: f.farbe } : undefined} />;
-        })}
+      <span className="zaehler-rechts">
+        {rechts}
+        <span className="zaehler-punkte" aria-hidden>
+          {Array.from({ length: n }, (_, k) => {
+            const f = k < i || (fertig && k === i) ? fahrzeugById(erg[k]?.fahrzeug, R) : null;
+            const cls = k < i || (fertig && k === i) ? "erledigt" : k === i ? "jetzt" : "";
+            return <span key={k} className={cls} style={f ? { background: f.farbe, borderColor: f.farbe } : undefined} />;
+          })}
+        </span>
       </span>
     </div>
   );
@@ -161,7 +190,7 @@ export function Countdown() {
   const min = Math.max(0, Math.round((morgen.getTime() - jetzt) / 60000));
   return (
     <span className="countdown">
-      Neue Fahrkarten in {Math.floor(min / 60)} h {min % 60} min
+      {t("countdown.neue_fahrkarten", { h: Math.floor(min / 60), m: min % 60 })}
     </span>
   );
 }
@@ -171,7 +200,6 @@ export function SpeicherHinweis({
   s,
   meldung,
   wiederholen,
-  stand,
   nb,
   nbOk,
 }: {
@@ -183,39 +211,39 @@ export function SpeicherHinweis({
   nbOk?: () => void;
 }) {
   const text: Partial<Record<Speicher, string>> = {
-    pruefe: "☁️ Verbinde mit dem Server …",
-    sendet: "☁️ Wird gespeichert …",
-    offiziell: "✅ Offizielle Fahrt gespeichert",
-    anderes: "ℹ️ Deine offizielle Fahrt wurde bereits auf einem anderen Gerät abgeschlossen.",
-    spass: "🎈 Nur zum Spaß – diese Runde zählt nicht.",
-    offline: "⚠️ Keine Verbindung zum Server.",
-    fehler: "⚠️ Nicht gespeichert.",
+    // Sprint 25 (tekst, pravilo 1.7): uspjeh je očekivano stanje – riječi samo kad nije spremljeno; bez „Stand“
+    pruefe: t("speicher.pruefe"),
+    sendet: t("speicher.sendet"),
+    anderes: t("speicher.anderes"),
+    spass: t("speicher.spass"),
+    offline: t("speicher.offline"),
+    fehler: t("speicher.fehler"),
   };
-  if (!text[s]) return null;
+  if (!text[s] && !(nb && nbOk)) return null;
   const art = s === "offiziell" ? "ok" : s === "fehler" || s === "offline" ? "fehler" : s === "spass" || s === "anderes" ? "spass" : "";
-  const zeit = stand && (s === "offiziell" || s === "anderes") ? new Date(stand).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) : null;
   return (
     <>
       {nb && nbOk && (
         <div className="speicher-hinweis ok">
-          <span>🔄 Deine Fahrt wurde nachberechnet – wir haben deine Antworten geprüft. Details im Fahrtenbuch.</span>
+          <span>{t("speicher.nachberechnet")}</span>
           <button className="knopf" onClick={nbOk}>
-            OK
+            {t("allgemein.ok")}
           </button>
         </div>
       )}
+      {text[s] && (
       <div className={`speicher-hinweis ${art}`}>
         <span>
           {text[s]}
-          {zeit ? ` · Stand: ${zeit}` : ""}
           {meldung && (s === "fehler" || s === "offline") ? ` ${meldung}` : ""}
         </span>
         {wiederholen && (
           <button className="knopf" onClick={wiederholen}>
-            Erneut senden
+            {t("speicher.erneut_senden")}
           </button>
         )}
       </div>
+      )}
     </>
   );
 }

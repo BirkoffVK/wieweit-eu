@@ -1,6 +1,6 @@
 # „Wie weit?“ – sažetak projekta
 
-*Stanje: 23. 11. 2026 · Gewerbe: dabrory.games · Domene: wieweit.com (glavna), wieweit.eu, wieweit.at, wieweit.ch*
+*Stanje: 25. 11. 2026 · Gewerbe: dabrory.games · Domene: wieweit.com (glavna), wieweit.eu, wieweit.at, wieweit.ch*
 
 Dnevna web-igra za njemačko govorno područje po uzoru na hrvatsku igru **Dokle?** (dokle.eu). Svaki dan tri kolodvora i osam pitanja;
 točan odgovor koji je dalo manje igrača vozi dalje po karti željezničke mreže. Uz dnevnu vožnju igra ima Regio lige,
@@ -56,7 +56,10 @@ Zlatna pravila UI/UX u cijelosti: `../AC_Sprint/KORIJEN-Sprint-21/21_Sprint_VAZN
 - **Brojke za prodaju** (Sprint 22): statistika u adminu; javno tek kad se imamo čime hvaliti.
 - **Bez AdSensea**; partnerske poveznice možda kasnije.
 - **Pretplata** (ugrađeno, Paddle, testirano u sandboxu): 3,99 € mjesečno ili 29,99 € godišnje, proba 14 dana, otkaz jednim klikom.
-  Danas otvara starije dane Fahrtenbucha i povijest liga. **Što nudi nakon što su Regio lige besplatne – otvoreno.**
+  Danas otvara starije dane Fahrtenbucha i povijest liga. **Cijena 3,99 €/mj. potvrđena 25. 11.** Duel nosi pretplatu:
+  Fahrscheini (besplatni 7 dana, iz Aboa 300–400 mjesečno, paket 2000 za ~30 € samo za pretplatnike kad potroše svoje);
+  pretplatnik smije ista pitanja igrati ponovno bez ulaska u rezultat; ostatak paketa otvoren
+  (`../AC_Sprint/IDEJA_Duell_drugi_kviz.md`, odjeljak 7).
 - **Troškovi:** ≈ 50–100 € mjesečno kod 10 000 igrača dnevno; realan udio pretplatnika 2–5 %.
 
 ---
@@ -113,18 +116,30 @@ Zlatna pravila UI/UX u cijelosti: `../AC_Sprint/KORIJEN-Sprint-21/21_Sprint_VAZN
 | 34 | Završna UX korekcija i odluka „ide / ne ide“ |
 | 35 | SEO, privatnost, sigurnost i operativa |
 | 36 | Migracija, QA i lansiranje – prvi put na internetu |
+| **37** | **Izvlačenje teksta iz koda – temelj za više jezika; izvršava se prvi, prije 33** |
 
-Sprintovi 25–32 ispravljaju 83 nalaza procjene UI/UX od 23. 11. Sprintovi 01–24 su završeni (`../AC_Sprint/Done/`).
-Tržište: prvo Njemačka; Austrija i Švicarska kasnije, kao vlastite mreže – zato adrese počinju s `/de/`.
+Sprintovi 25–32 ispravljaju 83 nalaza procjene UI/UX od 23. 11. Sprintovi 01–32 su završeni i istestirani (`../AC_Sprint/Done/`,
+stanje 25. 11.). Tržište: prvo Njemačka; ostali jezici i države poslije – vidi odjeljak 7a.
+
+## 7a. Jezici i države (odluka Kresimira 25. 11. 2026)
+
+- Cilj: više država i više izvornih govornika – **ista mehanika i isto sučelje, drugi jezik sučelja i pitanja**.
+- **Svaki jezik igra na karti svoje zemlje** (francuski – Francuska, talijanski – Italija, turski – Turska …).
+- **Njemačka, Austrija i Švicarska su tri zasebna jezika** (de-DE, de-AT, de-CH), svaki sa svojom kartom – svatko voli vidjeti „svoj“ njemački.
+- **Promjena dana prema vremenskoj zoni domicilne države** svake igre.
+- **Igrači se grupiraju po jeziku, ne po državi** u kojoj žive; za svaki jezik posebni popisi pitanja – samo tako je igra fer.
+- **Freundesliga je unutar jednog jezika**; jedan igrač smije igrati više jezika/država.
+- PWA: igra se instalira s iste stranice, sa sučeljem na jeziku korisnika.
+- Prvi korak: **Sprint 37 – izvlačenje teksta iz koda**, izvršava se prije svega ostalog (`../AC_Sprint/37_Sprint_Izvlacenje_teksta.md`).
 
 ---
 
 ## 8. Otvorena strateška pitanja
 
-1. Što pretplata nudi nakon što su Regio lige besplatne (prijedlog: odlučiti prije Sprinta 35).
+1. Što pretplata nudi uz Fahrscheine (cijena 3,99 € potvrđena; ostatak paketa – `IDEJA_Duell_drugi_kviz.md`, odjeljak 7.4).
 2. Facebook prijava – da ili ne (Google i Apple su u dodatku 25-0).
 3. Kako doći do prvih 1.000 igrača (TikTok, Instagram, lokalni mediji) – marketinga još nema.
-4. Austrija i Švicarska – kada.
+4. Redoslijed jezika i država (de-AT, de-CH, fr-FR …) i adrese po jeziku – kada (odjeljak 7a).
 5. Aplikacija u trgovinama – da ili ne, i kada.
 6. BFSG – vrijedi li izuzeće za najmanje tvrtke (pravna provjera prije objave).
 

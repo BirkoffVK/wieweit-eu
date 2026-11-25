@@ -1,12 +1,14 @@
 "use client";
-import { useId } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 // Sprint 12: karta AKTIVNE lige (lib/liga.ts, živa vrijednost – čita se pri iscrtavanju)
-import { KARTE } from "@/lib/liga";
+import { KARTE, type KarteDaten } from "@/lib/liga";
 import type { Feld, KleinAufPfad, Netz, PfadPunkt } from "@/lib/typen";
 import { linie, position, stationMap, stueck } from "@/lib/netz";
 
+import { t } from "@/lib/texte";
 export type Segment = { von: number; bis: number; farbe: string; rueck?: boolean };
-export type Kamera = "folgt" | "ganz";
+// Test 24. 11. 2026: "dreieck" = kadar oko dnevnog trokuta (početna, mala karta 3 : 2)
+export type Kamera = "folgt" | "ganz" | "dreieck";
 export type Strecke = { pfad: PfadPunkt[]; segmente?: Segment[]; rueck?: boolean };
 // stanje polja na karti: osvojeno na Hin / Rück, moguće na trenutnoj trasi
 export type FelderZustand = { hin?: Iterable<string>; rueck?: Iterable<string>; moeglich?: Iterable<string>; frueher?: Iterable<string> };
@@ -26,15 +28,19 @@ type Props = {
   nachIds?: string[];
   gewaehlt?: { von: string; nach: string };
   ich?: string; // ikona vozila na položaju igrača (emoji); bez nje točka
+  // Sprint 37-02: obris karte (npr. Freundesliga uvijek Njemačka, i kad je aktivna Regio liga); bez toga obris aktivne lige
+  karte?: KarteDaten;
+  // dopuna 37-02: boja polja (npr. statistika lige – boja člana koji je polje najčešće osvojio)
+  feldFarben?: Record<string, string>;
   fuellen?: boolean; // ispuni okvir (izreže rubove) umjesto da cijela slika stane – za malu kartu iznad pitanja
 };
 
 const SEITE = 3 / 4;
 
-function rahmen(cx: number, cy: number, w: number) {
+function rahmen(cx: number, cy: number, w: number, K: KarteDaten = KARTE) {
   const h = w / SEITE;
-  const x = Math.max(0, Math.min(KARTE.w - w, cx - w / 2));
-  const y = Math.max(0, Math.min(KARTE.h - h, cy - h / 2));
+  const x = Math.max(0, Math.min(K.w - w, cx - w / 2));
+  const y = Math.max(0, Math.min(K.h - h, cy - h / 2));
   return `${x.toFixed(1)} ${y.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`;
 }
 
@@ -55,25 +61,63 @@ export default function Karte({
   gewaehlt,
   fuellen = false,
   ich,
+  karte,
+  feldFarben,
 }: Props) {
+  const K = karte ?? KARTE;
   const clipId = "de-" + useId().replace(/:/g, "");
+  // Test 24. 11. 2026 (Kresimir): kadar „dreieck“ (cijela trasa) prema stvarnom obliku okvira – na računalu je okvir
+  // uspravan, na mobitelu širok; mjeri se veličina karte (ResizeObserver)
+  const svgRef = useRef<SVGSVGElement>(null);
+  const [seite, setSeite] = useState(3 / 2);
+  useEffect(() => {
+    const el = svgRef.current;
+    if (!el || kamera !== "dreieck" || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(([e]) => {
+      const { width, height } = e.contentRect;
+      if (width > 0 && height > 0) setSeite((alt) => (Math.abs(alt - width / height) > 0.02 ? width / height : alt));
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [kamera]);
   const st = stationMap(netz);
   const linien: Strecke[] = strecken ?? (pfad ? [{ pfad, segmente }] : []);
   const pos = pfad ? position(pfad, km) : null;
   const naPfadu = new Set(linien.flatMap((l) => l.pfad.map((p) => p.id)));
   const zoom = kamera === "folgt" && pos;
-  const s = zoom ? 0.6 : 1;
+  let s = zoom ? 0.6 : 1;
   const hin = new Set(zustand.hin ?? []);
   const rueck = new Set(zustand.rueck ?? []);
   const moeglich = new Set(zustand.moeglich ?? []);
   const frueher = new Set(zustand.frueher ?? []);
 
   let viewBox: string;
-  if (zoom && pos) viewBox = rahmen(pos.x, pos.y, 250);
-  else {
+  // točke dnevnog trokuta: sve tri trase, odabrana trasa i istaknute stanice
+  const dreieckPunkte =
+    kamera === "dreieck"
+      ? [...dreieck.flat(), ...linien.flatMap((l) => l.pfad), ...[...vonIds, ...nachIds].map((id) => st[id]).filter(Boolean)]
+      : [];
+  if (zoom && pos) viewBox = rahmen(pos.x, pos.y, 250, K);
+  else if (dreieckPunkte.length) {
+    // Test 24. 11. 2026 (zahtjev Kresimira): cijeli trokut u kadru, okvir 3 : 2 (desno mjesto za imena)
+    const xs = dreieckPunkte.map((p) => p.x), ys = dreieckPunkte.map((p) => p.y);
+    let minX = Math.min(...xs) - 25, minY = Math.min(...ys) - 22;
+    let w = Math.max(...xs) + 80 - minX, h = Math.max(...ys) + 22 - minY;
+    const A = seite;
+    if (w / h < A) {
+      minX -= (h * A - w) / 2;
+      w = h * A;
+    } else {
+      minY -= (w / A - h) / 2;
+      h = w / A;
+    }
+    viewBox = `${minX.toFixed(1)} ${minY.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`;
+    const alleX = netz.orte.map((o) => o.x);
+    s = Math.max(0.6, Math.min(1, w / (Math.max(...alleX) - Math.min(...alleX) + 90)));
+  } else {
     const xs = netz.orte.map((o) => o.x), ys = netz.orte.map((o) => o.y);
     const minX = Math.min(...xs) - 20, maxX = Math.max(...xs) + 70, minY = Math.min(...ys) - 25, maxY = Math.max(...ys) + 25;
-    viewBox = rahmen((minX + maxX) / 2, (minY + maxY) / 2, Math.max(maxX - minX, (maxY - minY) * SEITE));
+    viewBox = rahmen((minX + maxX) / 2, (minY + maxY) / 2, Math.max(maxX - minX, (maxY - minY) * SEITE), K);
   }
 
   const beschriften = new Set<string>([...vonIds, ...nachIds, ...naPfadu]);
@@ -88,7 +132,7 @@ export default function Karte({
   };
 
   return (
-    <svg className="karte" viewBox={viewBox} preserveAspectRatio={fuellen ? "xMidYMid slice" : "xMidYMid meet"} role="img" aria-label="Netzplan">
+    <svg ref={svgRef} className="karte" viewBox={viewBox} preserveAspectRatio={fuellen ? "xMidYMid slice" : "xMidYMid meet"} role="img" aria-label={t("karte.netzplan")}>
       <defs>
         <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
           <feGaussianBlur stdDeviation="4" result="b" />
@@ -98,16 +142,16 @@ export default function Karte({
           </feMerge>
         </filter>
         <clipPath id={clipId}>
-          {KARTE.laender.map((l) => (
+          {K.laender.map((l) => (
             <path key={l.name} d={l.d} />
           ))}
         </clipPath>
       </defs>
-      <rect x="0" y="0" width={KARTE.w} height={KARTE.h} className="k-meer" />
-      {KARTE.nachbarn.map((n) => (
+      <rect x="0" y="0" width={K.w} height={K.h} className="k-meer" />
+      {K.nachbarn.map((n) => (
         <path key={n.name} d={n.d} className="k-nachbar" />
       ))}
-      {KARTE.laender.map((l) => (
+      {K.laender.map((l) => (
         <path key={l.name} d={l.d} className="k-land" />
       ))}
       {felder.length > 0 && (
@@ -119,11 +163,12 @@ export default function Karte({
               hin.has(f.id) ? "hin" : rueck.has(f.id) ? "rueck" : frueher.has(f.id) ? "frueher" : "",
               moeglich.has(f.id) && !hin.has(f.id) && !rueck.has(f.id) ? "moeglich" : "",
             ].join(" ");
-            return <path key={f.id} d={f.d} className={cls} style={{ strokeWidth: 1.6 * s }} />;
+            const farbe = feldFarben?.[f.id];
+            return <path key={f.id} d={f.d} className={cls} style={farbe ? { strokeWidth: 1.6 * s, fill: farbe, fillOpacity: 0.8 } : { strokeWidth: 1.6 * s }} />;
           })}
         </g>
       )}
-      {KARTE.seen.map((x) => (
+      {K.seen.map((x) => (
         <path key={x.name} d={x.d} className="k-see" />
       ))}
       {netz.kanten.map(([a, b]) => (

@@ -1,4 +1,4 @@
-# Wie weit? – stanje projekta (23. 11. 2026, 18:30 – nakon procjene UI/UX, nove numeracije sprintova i novog sažetka)
+# Wie weit? – stanje projekta (24. 11. 2026 – Sprintovi 25–32 ugrađeni, čekaju Kresimirov test)
 
 Projektna mapa: `C:\B_U_26\wieweit-eu` (A_Doku = dokumentacija, B_App = sadržaj i igra). Glavni dokument:
 `A_Doku/AA_Strategija/wie-weit-projekt-sazetak.md`. Pravila za rad: `B_App/CLAUDE.md`. Web stranica studija:
@@ -13,6 +13,24 @@ zlatna pravila i prompti za duel-pitanja u `KORIJEN-Sprint-21/`; tablica stanja 
 prijedlog Claude nije odluka.
 
 ## Ukratko – gdje smo
+- **24. 11. 2026: Sprintovi 25–32 ugrađeni** (Claude, u jednom danu, uz odluke Kresimira prije svakog sprinta – dokumenti
+  `AC_Sprint/25…32_*.md`, odjeljci „Odluke Kresimira 24. 11.“, „Što je ugrađeno“ i testna lista; u projektu
+  `claude/25…31_Sprint_odluke_Kresimira.md`). **Kresimir testira sve zajedno na kraju** (odluka 24. 11.). Igra nije pokretana;
+  `tsc` (web, worker) prolazi; sve migracije izvedene redom na lokalnom Postgresu 16 u Claudeovu kontejneru.
+- **Za Kresimira prije testa – SQL Editor, redom:** `20261124120000_sprint28_vergleich.sql` · `20261124130000_sprint28_duell_link.sql` ·
+  `20261124140000_sprint29_gast_name.sql` · `20261124150000_sprint30_duell_v2.sql`; zatim **deploy `fahrt`** (iz `B_App`; prije toga
+  `npm run supabase:sync` u `web/` – `erkennen.ts`, `fahrt.ts`, `_shared/fahrgast.ts`) i **`npm run supabase:duell`** (teme duela).
+- **Najvažnije promjene:** pad pri promjeni lige (O1) i Bahnpunkte/usporedba odmah nakon vožnje (C1/C2) ispravljeni; tekst u igri
+  skraćen po pravilu 1.7 (stroži prolaz); Regio „kostenlos mit Konto“, Abo samo za pretplatnike, bez „Zum Abo“; gumb za dalje fiksno
+  na mobitelu, tipkanje od prve sekunde (5 s + 30 s); uvod u 3 koraka; **km² samo u detaljima**, zaglavlje tijekom vožnje bez
+  rezultata, na karti km do cilja; rijetkost odgovora riječju; Tagesbilanz: Teilen + tri sljedeća koraka; usporedba od 10 vožnji +
+  vlastiti prosjek; **izazov prijatelju poveznicom** (`?duell=KOD`); ikona i slika za dijeljenje, manifest; **Duell u navigaciji**
+  (umjesto Karte), tipka „natrag“ radi, Fahrgast preslagan (Erfolge prvi, Konto na dnu); zadano ime **„Gast-123456“**; **Duell V2**
+  (jedan gumb, po rundama kad su oba online, 24 teme Kataloga); temelj izgleda (5 veličina slova, uloge boja), vlastite dvobojne
+  ikone, kontrast i 44 px; tražilica kolodvora, Paddle u novoj kartici, „Doch behalten“.
+- **Sljedeće:** Kresimirov test 25–32 → **Sprint 33** (test s ljudima i njemački tekstovi – vodi Kresimir; Claude priprema list) →
+  34 (završna korekcija, „ide / ne ide“) → 35 / 36 (prvi put online). Prije 35 odluka o pretplati (F3).
+
 - **Nova numeracija i mape (odluka Kresimira 23. 11., 17:52):** sprintovi koji slijede su **25–36** – 25 greške i tekstovi · 26 mobitel ·
   27 prvi dolazak · 28 Tagesbilanz · 29 navigacija i struktura · 30 Duell V2 · 31 pristupačnost i izgled · 32 Reisen / Bahnhöfe i ostatak ·
   33 test s ljudima i njemački tekstovi (prije „21b“) · 34 završna UX korekcija i odluka „ide / ne ide“ (novo) · 35 SEO, privatnost, operativa
@@ -113,7 +131,7 @@ prijedlog Claude nije odluka.
 | **23** | **Sponzori na vozilima** | ✅ gotov, uzet kao istestiran (23. 11.) |
 | **24** | **Zvuk** | ✅ gotov, uzet kao istestiran (23. 11.) |
 | 21 | **VAŽNO:** cjelovita procjena UI/UX | ✅ gotova 23. 11. (mapa `Arhive-Not-Done/Sprint21 - prva kontrola/`), nalazi prihvaćeni |
-| 25–32 | Ispravci iz procjene (greške i tekstovi · mobitel · prvi dolazak · Tagesbilanz · navigacija · Duell V2 · pristupačnost · Reisen / Bahnhöfe i ostatak) – dokumenti u korijenu `AC_Sprint/` | 25 čeka Kresimirov znak |
+| 25–32 | Ispravci iz procjene (greške i tekstovi · mobitel · prvi dolazak · Tagesbilanz · navigacija · Duell V2 · pristupačnost · Reisen / Bahnhöfe i ostatak) – dokumenti u korijenu `AC_Sprint/` | ✅ ugrađeno 24. 11. – čeka Kresimirov test; 4 nove migracije + deploy `fahrt` + `supabase:duell` |
 | 33 / 34 | Test s pravim ljudima i njemački tekstovi / završna UX korekcija i odluka „ide / ne ide“ | nakon 25–32 |
 | – | Pretplata, opseg besplatnog/plaćenog | odgođeno; odlučiti prije Sprinta 35 (prijedlog) |
 | 35 / 36 | SEO, privatnost, operativa / migracija, QA, lansiranje (prije 07 / 08) | nakon 34 (tada prvi put online) |

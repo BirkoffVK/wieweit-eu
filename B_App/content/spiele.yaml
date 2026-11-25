@@ -6,9 +6,11 @@
 # karta (web/data/karte_<id>.json, tools/karte_regio.py) i polja samo unutar tih zemalja.
 # start = datum dana 1 (Tag 1) te igre – igra, plan i supabase:tage broje dane od njega.
 # Regio: start je zasad 20. 11. 2026 (za test); prije objave postaviti stvarni početak.
+# sprache = jezik sučelja i pitanja (Sprint 37, odluka Kresimira 25. 11. 2026: igrači se grupiraju po jeziku; de-DE, de-AT, de-CH,
+#   fr-FR …); zeitzone = vremenska zona domicilne države (promjena dana u ponoć). Regio igre bez tih polja nasljeđuju ih od glavne igre.
 # Svaka igra u jednom retku (čita i tools/netz.py, bez YAML biblioteke).
 spiele:
-  - { id: de, name: "Wie weit?", art: haupt, pfad: "/", start: "2026-11-16" }
+  - { id: de, name: "Wie weit?", art: haupt, pfad: "/", start: "2026-11-16", sprache: de-DE, zeitzone: Europe/Berlin }
   - { id: de-regio-nord, name: "Wie weit? Regio Nord", kurz: "Nord", art: regio, regio: nord, liga: R1, pfad: "/de/regio/nord/", start: "2026-11-20", laender: [SH, HH, HB, NI] }
   - { id: de-regio-ost, name: "Wie weit? Regio Ost", kurz: "Ost", art: regio, regio: ost, pfad: "/de/regio/ost/", start: "2026-11-20", laender: [BE, BB, MV, SN, ST, TH] }
   - { id: de-regio-west, name: "Wie weit? Regio West", kurz: "West", art: regio, regio: west, pfad: "/de/regio/west/", start: "2026-11-20", laender: [NW, RP, SL] }

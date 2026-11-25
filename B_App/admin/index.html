@@ -4,19 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Wie weit? – Admin</title>
+  <title data-t="admin.titel">Wie weit? – Admin</title>
   <link rel="stylesheet" href="admin.css">
 </head>
 <body>
   <header>
-    <h1>Wie weit? <span>Admin</span></h1>
+    <h1>Wie weit? <span data-t="admin.admin">Admin</span></h1>
     <nav id="nav" hidden>
-      <button id="nav-moderation" class="leise">Moderation</button>
-      <button id="nav-statistik" class="leise">Statistik</button>
+      <button id="nav-moderation" class="leise" data-t="admin.moderation"></button>
+      <button id="nav-statistik" class="leise" data-t="admin.statistik"></button>
     </nav>
     <div id="kopf-rechts" hidden>
-      <span id="offen-zahl" class="badge" title="offene Antworten">0</span>
-      <button id="abmelden" class="leise">Abmelden</button>
+      <span id="offen-zahl" class="badge" data-t-title="admin.offene_antworten">0</span>
+      <button id="abmelden" class="leise" data-t="konto.abmelden"></button>
     </div>
   </header>
 
@@ -25,49 +25,49 @@
 
     <!-- 1. Anmeldung: E-Mail + Passwort -->
     <form id="login" class="karte" method="post" hidden>
-      <h2>Anmelden</h2>
-      <label>E-Mail <input id="login-email" type="email" autocomplete="username" required></label>
-      <label>Passwort <input id="login-pw" type="password" autocomplete="current-password" required></label>
-      <button type="submit">Weiter</button>
+      <h2 data-t="konto.anmelden"></h2>
+      <label><span data-t="konto.email"></span> <input id="login-email" type="email" autocomplete="username" required></label>
+      <label><span data-t="admin.passwort"></span> <input id="login-pw" type="password" autocomplete="current-password" required></label>
+      <button type="submit" data-t="allgemein.weiter"></button>
     </form>
 
     <!-- 2a. zweiter Faktor: Code aus der Authenticator-App -->
     <form id="mfa" class="karte" method="post" hidden>
-      <h2>Code aus der Authenticator-App</h2>
-      <label>6-stelliger Code <input id="mfa-code" inputmode="numeric" autocomplete="one-time-code" pattern="\d{6}" maxlength="6" required></label>
-      <button type="submit">Bestätigen</button>
+      <h2 data-t="admin.mfa_titel"></h2>
+      <label><span data-t="admin.code_6"></span> <input id="mfa-code" inputmode="numeric" autocomplete="one-time-code" pattern="\d{6}" maxlength="6" required></label>
+      <button type="submit" data-t="konto.bestaetigen"></button>
     </form>
 
     <!-- 2b. erstes Mal: Authenticator-App einrichten -->
     <form id="enroll" class="karte" method="post" hidden>
-      <h2>Authenticator-App einrichten (einmalig)</h2>
-      <p>QR-Code mit der App scannen (z. B. Google Authenticator, Microsoft Authenticator, Aegis) und den Code eingeben.</p>
-      <img id="enroll-qr" alt="QR-Code">
-      <p class="leise">Ohne Kamera: Schlüssel <code id="enroll-secret"></code></p>
-      <label>6-stelliger Code <input id="enroll-code" inputmode="numeric" autocomplete="one-time-code" pattern="\d{6}" maxlength="6" required></label>
-      <button type="submit">Einrichten</button>
+      <h2 data-t="admin.enroll_titel"></h2>
+      <p data-t="admin.enroll_text"></p>
+      <img id="enroll-qr" alt="" data-t-alt="admin.qr_code">
+      <p class="leise"><span data-t="admin.ohne_kamera"></span> <code id="enroll-secret"></code></p>
+      <label><span data-t="admin.code_6"></span> <input id="enroll-code" inputmode="numeric" autocomplete="one-time-code" pattern="\d{6}" maxlength="6" required></label>
+      <button type="submit" data-t="admin.einrichten"></button>
     </form>
 
     <!-- 3. Warteschlange -->
     <section id="queue" hidden>
       <details id="llm" class="llm" open>
-        <summary><b>LLM-Hilfe</b> <span class="leise">– Prompt kopieren → in LLM einfügen → Antwort hier einfügen → Anwenden</span></summary>
+        <summary><b data-t="admin.llm_hilfe"></b> <span class="leise" data-t="admin.llm_hinweis"></span></summary>
         <div id="llm-gruppen"></div>
       </details>
       <div class="filter">
-        <label>Status
+        <label><span data-t="admin.status"></span>
           <select id="f-status">
-            <option value="pending" selected>Offen</option>
-            <option value="erledigt">Erledigt (alle)</option>
-            <option value="heute">Heute gültig</option>
-            <option value="dauerhaft">Dauerhaft</option>
-            <option value="alias">Alias</option>
-            <option value="falsch">Falsch</option>
-            <option value="">Alle</option>
+            <option value="pending" selected data-t="admin.f_offen"></option>
+            <option value="erledigt" data-t="admin.f_erledigt"></option>
+            <option value="heute" data-t="admin.k_heute"></option>
+            <option value="dauerhaft" data-t="admin.k_dauerhaft"></option>
+            <option value="alias" data-t="admin.v_alias"></option>
+            <option value="falsch" data-t="admin.k_falsch"></option>
+            <option value="" data-t="bahnhof.alle"></option>
           </select>
         </label>
-        <label>ab Datum <input id="f-ab" type="date"></label>
-        <button id="neu-laden" class="leise">Neu laden</button>
+        <label><span data-t="admin.ab_datum"></span> <input id="f-ab" type="date"></label>
+        <button id="neu-laden" class="leise" data-t="fehler.neu_laden"></button>
         <span id="stand" class="leise"></span>
       </div>
       <div id="liste"></div>
@@ -76,27 +76,27 @@
     <!-- 4. Statistik (Sprint 22): nur Summen pro Tag, keine einzelnen Spieler -->
     <section id="statistik" hidden>
       <div class="filter st-filter">
-        <label>von <input id="st-von" type="date" min="2026-11-16"></label>
-        <label>bis <input id="st-bis" type="date" min="2026-11-16"></label>
-        <label>Gruppierung
+        <label><span data-t="admin.von"></span> <input id="st-von" type="date" min="2026-11-16"></label>
+        <label><span data-t="admin.bis"></span> <input id="st-bis" type="date" min="2026-11-16"></label>
+        <label><span data-t="admin.gruppierung"></span>
           <select id="st-gruppe">
-            <option value="tag" selected>Tag</option>
-            <option value="woche">Woche</option>
-            <option value="monat">Monat</option>
+            <option value="tag" selected data-t="admin.sp_tag"></option>
+            <option value="woche" data-t="admin.woche"></option>
+            <option value="monat" data-t="ligen.monat"></option>
           </select>
         </label>
-        <label>Spiel
-          <select id="st-spiel"><option value="alle" selected>Alle Spiele</option></select>
+        <label><span data-t="admin.spiel"></span>
+          <select id="st-spiel"><option value="alle" selected data-t="admin.alle_spiele"></option></select>
         </label>
         <span class="st-schnell">
-          <button class="leise" data-st-tage="7">7 Tage</button>
-          <button class="leise" data-st-tage="30">30 Tage</button>
-          <button class="leise" data-st-tage="90">90 Tage</button>
-          <button class="leise" data-st-tage="0">seit Start</button>
+          <button class="leise" data-st-tage="7" data-t="admin.t7"></button>
+          <button class="leise" data-st-tage="30" data-t="admin.t30"></button>
+          <button class="leise" data-st-tage="90" data-t="admin.t90"></button>
+          <button class="leise" data-st-tage="0" data-t="admin.seit_start"></button>
         </span>
-        <button id="st-laden" class="leise">Neu laden</button>
-        <button id="st-csv">CSV (Excel)</button>
-        <button id="st-druck">Drucken / PDF</button>
+        <button id="st-laden" class="leise" data-t="fehler.neu_laden"></button>
+        <button id="st-csv" data-t="admin.csv_excel"></button>
+        <button id="st-druck" data-t="admin.drucken"></button>
       </div>
       <h2 id="st-titel" class="st-titel"></h2>
       <p id="st-stand" class="leise"></p>
@@ -106,29 +106,28 @@
         <div id="st-diagramm"></div>
       </div>
       <div class="st-block">
-        <h3>Verlauf</h3>
+        <h3 data-t="admin.verlauf"></h3>
         <div class="st-scroll"><table id="st-tabelle" class="st-tab"></table></div>
       </div>
       <div class="st-block">
-        <h3>Spiele im Zeitraum</h3>
-        <p class="leise">Regio-Ligen zeigen ungefähr, aus welcher Region gespielt wird (Wohnort wird nicht erfasst).</p>
+        <h3 data-t="admin.spiele_zeitraum"></h3>
+        <p class="leise" data-t="admin.spiele_hinweis"></p>
         <table id="st-spiele" class="st-tab"></table>
       </div>
       <div class="st-block">
-        <h3>Sponsoren (Sprint 23)</h3>
-        <p class="leise">Anzeigen = so oft wurde das Fahrzeug in offiziellen Fahrten vergeben (nach der Antwort und in der
-          Tagesbilanz gezeigt). Klicks = Klicks auf das Logo. Zeitraum wie oben; heute live.</p>
+        <h3 data-t="admin.sponsoren_titel"></h3>
+        <p class="leise" data-t="admin.sponsoren_hinweis"></p>
         <div class="st-scroll"><table id="sp-buchungen" class="st-tab"></table></div>
-        <h3 class="sp-zwischen">Plätze und Angebot</h3>
-        <p class="leise">Jedes Fahrzeug in jeder Liga ist ein Platz. Anzeigen im Zeitraum – auch für freie Plätze (Argument für den Verkauf).</p>
+        <h3 class="sp-zwischen" data-t="admin.plaetze"></h3>
+        <p class="leise" data-t="admin.plaetze_hinweis"></p>
         <div class="st-scroll"><table id="sp-angebot" class="st-tab"></table></div>
       </div>
       <div class="st-block st-hinweis">
-        <h3>Besuche, Seitenaufrufe, Länder, Geräte</h3>
-        <p class="leise">Kommen aus <b>Cloudflare Web Analytics</b> (ohne Cookies) – erst wenn das Spiel online ist:
-          <a href="https://dash.cloudflare.com/?to=/:account/web-analytics" target="_blank" rel="noopener noreferrer">Dashboard öffnen</a>.</p>
-        <p class="leise">Gespeicherte Tage werden jede Nacht berechnet (gestern und vorgestern).
-          <button id="st-neu" class="leise">Zeitraum neu berechnen</button></p>
+        <h3 data-t="admin.besuche"></h3>
+        <p class="leise"><span data-t="admin.besuche_a"></span> <b>Cloudflare Web Analytics</b> <span data-t="admin.besuche_b"></span>
+          <a href="https://dash.cloudflare.com/?to=/:account/web-analytics" target="_blank" rel="noopener noreferrer" data-t="admin.dashboard"></a>.</p>
+        <p class="leise"><span data-t="admin.nacht_hinweis"></span>
+          <button id="st-neu" class="leise" data-t="admin.zeitraum_neu"></button></p>
       </div>
     </section>
 
@@ -138,6 +137,7 @@
 
   <script src="vendor/supabase.js"></script>
   <script src="config.js"></script>
+  <script src="texte.js"></script>
   <script src="admin.js"></script>
   <script src="statistik.js"></script>
 </body>

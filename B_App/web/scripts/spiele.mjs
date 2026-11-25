@@ -70,7 +70,7 @@ export function spielKonfig(CONTENT, id) {
   if (!sp) throw new Error(`nepoznata igra ${id}`);
   const basis = lies(CONTENT, "regeln.yaml");
   const alt = lies(CONTENT, "routen/orte.yaml").orte;
-  const info = { id: sp.id, name: sp.name, kurz: sp.kurz ?? sp.name, art: sp.art, pfad: sp.pfad, start: String(sp.start ?? "2026-11-16") };
+  const info = { id: sp.id, name: sp.name, kurz: sp.kurz ?? sp.name, art: sp.art, pfad: sp.pfad, start: String(sp.start ?? "2026-11-16"), ...spracheZone(spiele, sp) };
   if (sp.art !== "regio") {
     return {
       ...info,
@@ -102,5 +102,24 @@ export function spielKonfig(CONTENT, id) {
 }
 
 // za izbor igre u aplikaciji
+// Sprint 37: jezik i vremenska zona igre; Regio igra bez vlastitih polja nasljeđuje ih od glavne igre (art: haupt)
+export function spracheZone(spiele, sp) {
+  const haupt = spiele.find((s) => s.art === "haupt") ?? {};
+  return {
+    sprache: String(sp.sprache ?? haupt.sprache ?? "de-DE"),
+    zeitzone: String(sp.zeitzone ?? haupt.zeitzone ?? "Europe/Berlin"),
+  };
+}
+
 export const spieleListe = (CONTENT) =>
-  spieleLaden(CONTENT).spiele.map((s) => ({ id: s.id, name: s.name, kurz: s.kurz ?? s.name, art: s.art, pfad: s.pfad, start: String(s.start ?? "2026-11-16") }));
+  // Test 24. 11. 2026: laender – Regio liga je otvorena kad je kolodvor dnevnog trokuta Bundeslige u njezinoj regiji
+  spieleLaden(CONTENT).spiele.map((s) => ({
+    id: s.id,
+    name: s.name,
+    kurz: s.kurz ?? s.name,
+    art: s.art,
+    pfad: s.pfad,
+    start: String(s.start ?? "2026-11-16"),
+    ...spracheZone(spieleLaden(CONTENT).spiele, s),
+    ...(Array.isArray(s.laender) ? { laender: s.laender } : {}),
+  }));

@@ -5,12 +5,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Karte, { type FelderZustand, type Kamera, type Strecke } from "../Karte";
 import { Fuss, TestTag } from "../Teile";
-import { ANSICHT_EVENT } from "../Konto";
 import type { Ergebnis, Frage } from "@/lib/typen";
-import { erkennen, indexBauen } from "@/lib/erkennen";
+import { erkennen, indexBauen, normalisieren } from "@/lib/erkennen";
 import { fahrzeugById, kleinAufPfad, ortBei, pfadAusIds, pfadFinden } from "@/lib/netz";
-import { eroberteIds, feldFolge, flaeche, moeglicheIds, wertung } from "@/lib/felder";
-import { ergebnisLoeschen, ergebnisSpeichern, ergebnisseLaden, heuteDatum } from "@/lib/speicher";
+import { eroberteIds, feldFolge, moeglicheIds } from "@/lib/felder";
+import { ergebnisLoeschen, ergebnisSpeichern, heuteDatum } from "@/lib/speicher";
 import { hinEndeBerechnen, hinPfad, kmFuer, summe, testAntwort as testAntwortAus, type Ende } from "@/lib/fahrt";
 import {
   SERVER_AKTIV,
@@ -23,9 +22,10 @@ import {
   serverKandidat,
   type ServerFahrt,
 } from "@/lib/server";
-import { D, FM, SPEICHER_PREFIX, SPIEL_ID, ST, km2Text, kmText, prozText } from "@/lib/spieldaten";
+import { D, FM, SPEICHER_PREFIX, SPIEL_ID, ST, kmText, prozText } from "@/lib/spieldaten";
 import { zieleVon } from "@/lib/dreieck";
 import {
+  HEUTE_EVENT,
   LEER,
   TESTMODUS,
   hinFragen,
@@ -40,11 +40,53 @@ import {
   type Phase,
   type Speicher,
 } from "./allgemein";
-import { FragenZaehler, FrageText, KartenRahmen, Legende, SpeicherHinweis, SpielKopf, StadtKarte } from "./Teile";
-import Tagesbilanz from "./Tagesbilanz";
+import { FragenZaehler, FrageText, KartenRahmen, Legende, SpeicherHinweis, SpielKopf, StadtKarte, Wegweiser } from "./Teile";
+import Tagesbilanz, { kannPruefen } from "./Tagesbilanz";
+import { DuellKarte, DuellLeiste } from "./HeuteDuell";
 import { SponsorFuer } from "../Sponsor";
 import { fahrzeugKlang, klang, klangVorladen } from "@/lib/klang";
 import { BahnhofLink } from "../BahnhofLink";
+import { Tipp } from "../Tipp"; // Sprint 27 (A3) ⓘ, od 25. 11. 2026 zajednička komponenta
+
+import { t, tx, fmtZahl, tId } from "@/lib/texte";
+const INTRO_KEY = "wieweit:intro:gesehen";
+
+// Sprint 27 (A1, odluka Kresimira 24. 11. 2026): uvod u 3 koraka s primjerom; pravilo 1.7 – po jedna kratka rečenica
+function Einfuehrung({ fertig }: { fertig: () => void }) {
+  return (
+    <section className="einfuehrung" aria-labelledby="einf-titel">
+      <h2 id="einf-titel">{t("intro.titel")}</h2>
+      <ol>
+        <li>
+          <span aria-hidden>❓</span> {t("intro.p1")}
+        </li>
+        <li>
+          <span aria-hidden>🚀</span> {t("intro.p2")}
+        </li>
+        <li>
+          <span aria-hidden>🗺️</span> {t("intro.p3")}
+        </li>
+      </ol>
+      <button className="knopf haupt gross" onClick={fertig}>
+        {t("intro.los")}
+      </button>
+    </section>
+  );
+}
+
+// Sprint 27 (B5, odluka Kresimira 24. 11. 2026): rijetkost odgovora riječju; tijekom dana to je međustanje (konačno u ponoć)
+// Test 24. 11. 2026: „0,4 % der Fahrgäste“ (udio današnjih vožnji s tim odgovorom)
+function anteilText(x: number): string {
+  const p = x * 100;
+  if (p > 0 && p < 0.1) return t("fahrt.anteil_unter");
+  return t("fahrt.anteil", { n: fmtZahl(p, { maximumFractionDigits: p < 10 ? 1 : 0 }) });
+}
+
+function seltenWort(a: { s: number } | undefined, jackpot: boolean): string {
+  if (jackpot) return t("selten.rakete");
+  const s = a?.s ?? 0;
+  return s >= 0.8 ? t("selten.sehr_selten") : s >= 0.55 ? t("selten.selten") : s >= 0.3 ? t("selten.mittel") : t("selten.haeufig");
+}
 
 export default function Partie({
   tagNr,
@@ -66,6 +108,18 @@ export default function Partie({
   const [sel, setSel] = useState({ von: tag.stationen[0], nach: zieleVon(tag, tag.stationen[0])[0] });
   const [gewaehlt, setGewaehlt] = useState({ von: false, nach: false });
   const [phase, setPhase] = useState<Phase>("start");
+  // Varijanta C (odluka Kresimira 25. 11. 2026): poslije današnje vožnje početna je C2 (Duell gore, vožnja u jednom retku);
+  // Tagesbilanz se otvara odmah po završetku vožnje i iz retka „Fahrt erledigt“, „Heute“ u navigaciji vraća na C2
+  const [bilanz, setBilanz] = useState(false);
+  const bilanzZeigen = (an: boolean) => {
+    setBilanz(an);
+    window.scrollTo(0, 0);
+  };
+  useEffect(() => {
+    const f = () => setBilanz(false);
+    window.addEventListener(HEUTE_EVENT, f);
+    return () => window.removeEventListener(HEUTE_EVENT, f);
+  }, []);
   const [i, setI] = useState(0);
   const [erg, setErg] = useState<Ergebnis[]>([]);
   const [pos, setPos] = useState(0); // km duž trase od početka
@@ -79,8 +133,43 @@ export default function Partie({
   const [vorschlag, setVorschlag] = useState<number | null>(null);
   const [testInfo, setTestInfo] = useState<string | null>(null); // Testmodus: zašto je unos prihvaćen/odbijen
   const [kamera, setKamera] = useState<Kamera>("folgt");
+  // Sprint 27 (A1): uvod pri prvom dolasku (jednom po pregledniku)
+  const [introGesehen, setIntroGesehen] = useState(true); // nakon učitavanja (bez neslaganja s prerenderom)
+  useEffect(() => {
+    try {
+      if (!localStorage.getItem(INTRO_KEY)) setIntroGesehen(false);
+    } catch {}
+  }, []);
+  const introFertig = () => {
+    try {
+      localStorage.setItem(INTRO_KEY, "1");
+    } catch {}
+    setIntroGesehen(true);
+  };
   const [tippt, setTippt] = useState(false); // polje za unos u fokusu (na mobitelu: tipkovnica otvorena)
+  // Test 24. 11. 2026 (Kresimir, Android): kad se otvori tipkovnica, karta i redak „wo“ nestanu, a preglednik zadrži stari
+  // pomak – pitanje i polje odu iznad vidljivog dijela. Zato se tada stranica vrati na vrh (pitanje + polje ostaju vidljivi),
+  // i još jednom kad tipkovnica promijeni visinu prozora (visualViewport) – samo na dodirnim zaslonima
+  useEffect(() => {
+    if (!tippt || !window.matchMedia("(pointer: coarse) and (max-width: 899px)").matches) return;
+    const nachOben = () => window.scrollTo({ top: 0, behavior: "auto" });
+    const raf = requestAnimationFrame(nachOben);
+    const t = window.setTimeout(nachOben, 350);
+    const vv = window.visualViewport;
+    vv?.addEventListener("resize", nachOben);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(t);
+      vv?.removeEventListener("resize", nachOben);
+    };
+  }, [tippt]);
   const posVor = useRef(0);
+  // Test 24. 11. 2026 (odluke Kresimira): bez međuzaslona – nakon odgovora odmah sljedeće pitanje; vozilo vozi na maloj karti
+  // za vrijeme čitanja, a ispod karte stoji obavijest o prethodnom odgovoru (rezultat + novi kolodvori)
+  const [anim, setAnim] = useState<{ idx: number; bis: number; nr: number } | null>(null);
+  const [hinweisAlt, setHinweisAlt] = useState<{ i: number; neu: string[]; ziel: boolean } | null>(null);
+  const posAnimRef = useRef(0);
+  const weiterRef = useRef<() => void>(() => {});
   // ---------- Supabase (Sprint 02c) ----------
   const heute = tagNr === heutigerTag();
   const datum = datumFuerTag(tagNr);
@@ -90,10 +179,15 @@ export default function Partie({
   const [serverMeldung, setServerMeldung] = useState<string | null>(null);
   const [offiziell, setOffiziell] = useState(false);
   // 04e: kratke upute na Heute samo dok igrač nema nijednu vožnju (odluka Kresimira 19. 11. 2026), zatim samo „?“
-  const [neu] = useState(() => Object.keys(ergebnisseLaden()).length === 0);
   const [spass, setSpass] = useState(false);
   const [offen, setOffen] = useState<Offen | null>(null);
   const [prueft, setPrueft] = useState(false); // čeka se prepoznavanje sa servera
+  // Test 24. 11. 2026 (odluke Kresimira): udio igrača koji su danas dali isti odgovor (sa servera, po pitanju)
+  const [anteile, setAnteile] = useState<Record<number, number>>({});
+  // i pregled upisa kao kod dokle.eu: ispod polja „→ Kölner Dom“ kad se upis prizna kao alias ili s ispravkom
+  const [vorschau, setVorschau] = useState<string | null>(null);
+  // Test 24. 11. 2026 (transparentnost): rezultat pri dolasku i je li dan zatvoren (sa servera)
+  const [startInfo, setStartInfo] = useState<{ start: ServerFahrt["hin_start"]; endgueltig: boolean } | null>(null);
   const [vorschlagName, setVorschlagName] = useState<string | null>(null);
   // refovi: vrijednosti koje trebaju asinkroni pozivi i speichern bez zastarjelog stanja
   const zust = useRef({ offiziell: false, spass: false, offen: null as Offen | null });
@@ -204,6 +298,7 @@ export default function Partie({
 
   // službena vožnja sa servera postaje stanje igre (i na drugom uređaju)
   function uebernehmen(f: ServerFahrt, s: Speicher) {
+    setStartInfo({ start: f.hin_start ?? null, endgueltig: !!f.endgueltig }); // Test 24. 11. 2026: prije/poslije preračuna
     const hp = hinPfad(D.netz, tag, f.von, f.nach);
     fuellen(hinFragen(tag, hp), f.hin.fragen);
     offiziellSetzen(true);
@@ -343,17 +438,50 @@ export default function Partie({
         neu[i] = { ...e, antwort: idx, fahrzeug: fz ? fz.id : null, km: plus, bei, zeit: new Date().toISOString(), ...info };
         return neu;
       });
+      const neuPos = Math.min(L, pos + plus);
       posVor.current = pos;
-      setPosZiel(Math.min(L, pos + plus));
+      setPosZiel(neuPos);
       setVorschlag(null);
       setMeldung(null);
       setEingabe("");
       setKamera("folgt");
-      setPhase("fahrt");
       fahrzeugKlang(fz ? fz.id : null); // Sprint 24: zvuk vozila ili „Signalstörung“
+      // Test 24. 11. 2026 (odluka Kresimira, po uzoru na dokle.eu): nakon odgovora velika karta s vožnjom i zvukom, ispod
+      // kartica rezultata i „Nächste Frage“ – sljedeće pitanje tek na dodir (prijašnji tok „odmah sljedeće pitanje“ je vraćen)
+      void neuPos;
+      setAnim(null);
+      setPhase("fahrt");
     },
-    [frage, R, faktor, i, pos, L, pfad, klein]
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [frage, R, faktor, i, pos, L, pfad, klein, fragen.length, hinFolge]
   );
+
+  // vožnja na maloj karti za vrijeme sljedećeg pitanja (neovisno o fazi)
+  posAnimRef.current = posAnim;
+  useEffect(() => {
+    if (!anim) return;
+    const ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!aktiv || ruhig) {
+      setPosAnim(anim.bis);
+      setAnim(null);
+      return;
+    }
+    const von = posAnimRef.current,
+      bis = anim.bis;
+    const dauer = Math.min(2400, 500 + (Math.abs(bis - von) * 12) / Math.max(0.5, faktor));
+    const t0 = performance.now();
+    let raf = 0;
+    const schritt = (t: number) => {
+      const p = Math.min(1, (t - t0) / dauer);
+      const e = 1 - Math.pow(1 - p, 3);
+      setPosAnim(von + (bis - von) * e);
+      if (p < 1) raf = requestAnimationFrame(schritt);
+      else setAnim(null);
+    };
+    raf = requestAnimationFrame(schritt);
+    return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [anim?.nr, aktiv]);
 
   useEffect(() => {
     if (phase === "lesen" && jetzt >= deadline) {
@@ -363,8 +491,9 @@ export default function Partie({
     } else if (phase === "frage" && jetzt >= deadline && deadline > 0) abschliessen(null);
   }, [jetzt, deadline, phase, R.zeit_pro_frage_s, abschliessen]);
 
+  // Sprint 26 (A4, odluka Kresimira 24. 11. 2026): polje otvoreno već za vrijeme čitanja; 30 s kreće nakon 5 s
   useEffect(() => {
-    if (phase === "frage") eingabeRef.current?.focus();
+    if (phase === "lesen" || phase === "frage") eingabeRef.current?.focus();
   }, [phase, vorschlag]);
 
   // vožnja
@@ -377,9 +506,12 @@ export default function Partie({
       setPhase("karte");
       return;
     }
+    let weg = 0;
     const von = posAnim,
       bis = posZiel;
-    const dauer = Math.min(2400, 500 + (Math.abs(bis - von) * 12) / Math.max(0.5, faktor));
+    // Sprint 31: „smanji pokrete“ → bez animacije vožnje
+    const ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const dauer = ruhig ? 1 : Math.min(2400, 500 + (Math.abs(bis - von) * 12) / Math.max(0.5, faktor));
     const t0 = performance.now();
     let raf = 0;
     const schritt = (t: number) => {
@@ -393,7 +525,10 @@ export default function Partie({
       }
     };
     raf = requestAnimationFrame(schritt);
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(weg);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase, aktiv]);
 
@@ -410,6 +545,16 @@ export default function Partie({
     setJetzt(Date.now());
   }
 
+  // Sprint 26 (B4): za vrijeme animacije vožnje dodir odmah dovrši vožnju i ide dalje
+  function weiterJetzt() {
+    if (phase === "fahrt") {
+      setPosAnim(posZiel);
+      setPos(posZiel);
+    }
+    weiter();
+  }
+
+  weiterRef.current = weiter;
   function weiter() {
     if (i + 1 < fragen.length) return frageStarten(i + 1);
     const e = hinEndeBerechnen(summe(erg), { netz: D.netz, pfad, folge: hinFolge, FM, R, von: sel.von });
@@ -418,6 +563,7 @@ export default function Partie({
     setPos(p);
     setPosAnim(p);
     setPhase("ende");
+    setBilanz(true); // varijanta C: odmah po vožnji Tagesbilanz
     if (e.radar) klang("radar");
     else if (e.station === sel.nach) klang("ziel"); // Sprint 24: stigao na cilj
     speichern({ von: sel.von, nach: sel.nach, hin: erg, hinEnde: e, phase: "ende" });
@@ -454,10 +600,10 @@ export default function Partie({
 
   // 04a: službena vožnja – nakon vožnje igrač kandidira jedan nepriznati upis po pitanju (odluka Kresimira 19. 11. 2026);
   // „Nur zum Spaß“ ne
-  const nichtGefundenText = (t: string) =>
+  const nichtGefundenText = (txt: string) =>
     SERVER_AKTIV && heute && !zust.current.spass
-      ? `„${t}“ ist nicht auf der Liste. Nach der Fahrt kannst du eine Antwort zur Prüfung einreichen.`
-      : `„${t}“ ist nicht auf der Liste.`;
+      ? t("fahrt.zaehlt_nicht", { text: txt })
+      : t("fahrt.zaehlt_nicht", { text: txt });
 
   function versuchMerken(text: string) {
     setErg((alt) => {
@@ -487,26 +633,52 @@ export default function Partie({
         hin_ende: null,
       });
       // u međuvremenu je isteklo vrijeme ili je pitanje zamijenjeno
-      if (lauf.current.phase !== "frage" || lauf.current.i !== jetzt.i) return;
+      // Sprint 26 (A4): odgovor smije stići i za vrijeme čitanja
+      if ((lauf.current.phase !== "frage" && lauf.current.phase !== "lesen") || lauf.current.i !== jetzt.i) return;
       setTestInfo(r.grund ?? null);
       if (r.typ === "treffer") {
         f.antworten[r.idx] = r.antwort;
+        if (typeof r.anteil === "number") setAnteile((a) => ({ ...a, [jetzt.i]: r.anteil! }));
         abschliessen(r.idx, { eingabe: text, korrigiert: r.korrigiert, erkennung: r.grund, ...(ja ? { ja: true } : {}) });
       } else if (r.typ === "vorschlag") {
         setVorschlagName(r.name);
         setVorschlag(r.idx);
-      } else if (r.typ === "mehrdeutig") setMeldung(`Mehrdeutig: ${r.namen.join(" oder ")}? Bitte genauer.`);
+      } else if (r.typ === "mehrdeutig") setMeldung(t("fahrt.mehrdeutig", { liste: r.namen.join(t("fahrt.oder")) }));
       else {
         versuchMerken(text);
         setMeldung(nichtGefundenText(text));
         setEingabe("");
       }
     } catch (e) {
-      if (lauf.current.phase === "frage") setMeldung(e instanceof Error ? e.message : "Keine Verbindung zum Server");
+      if (lauf.current.phase === "frage") setMeldung(e instanceof Error ? e.message : t("fehler.keine_verbindung"));
     } finally {
       setPrueft(false);
     }
   }
+
+  // pregled upisa: ~0,4 s nakon zadnjeg slova pita server (isto prepoznavanje kao „Senden“, ništa se ne sprema)
+  useEffect(() => {
+    setVorschau(null);
+    const text = eingabe.trim();
+    if (!frage || (phase !== "lesen" && phase !== "frage") || vorschlag != null || text.length < 2 || (TESTMODUS && /^\d+$/.test(text))) return;
+    const f = frage;
+    const zeigen = (name: string, korrigiert: boolean) => {
+      if (eingabeRef.current?.value.trim() !== text) return;
+      if (korrigiert || normalisieren(name) !== normalisieren(text)) setVorschau(`→ ${name}`);
+    };
+    const t = window.setTimeout(() => {
+      if (SERVER_AKTIV) {
+        serverAntwort({ datum, richtung: "hin", von: sel.von, nach: sel.nach, position: i + 1, frage_id: f.id, eingabe: text, hin_ende: null })
+          .then((r) => r.typ === "treffer" && zeigen(r.name, r.korrigiert))
+          .catch(() => {});
+      } else if (index) {
+        const r = erkennen(text, index);
+        if (r.typ === "treffer") zeigen(f.antworten[r.idx].n, r.korrigiert);
+      }
+    }, 400);
+    return () => window.clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [eingabe, phase, i, vorschlag]);
 
   function senden(ev: React.FormEvent) {
     ev.preventDefault();
@@ -528,7 +700,7 @@ export default function Partie({
     setTestInfo(r.grund);
     if (r.typ === "treffer") abschliessen(r.idx, { eingabe: text, korrigiert: r.korrigiert, erkennung: r.grund });
     else if (r.typ === "vorschlag") setVorschlag(r.idx);
-    else if (r.typ === "mehrdeutig") setMeldung(`Mehrdeutig: ${r.idxs.map((x) => frage.antworten[x].n).join(" oder ")}? Bitte genauer.`);
+    else if (r.typ === "mehrdeutig") setMeldung(t("fahrt.mehrdeutig", { liste: r.idxs.map((x) => frage.antworten[x].n).join(t("fahrt.oder")) }));
     else {
       versuchMerken(text);
       setMeldung(nichtGefundenText(text));
@@ -546,7 +718,7 @@ export default function Partie({
       }
       setVorschlagName(null);
     }
-    if (ja) abschliessen(vorschlag, { eingabe: eingabe.trim(), korrigiert: true, erkennung: `Meinst du – ja (${testInfo ?? ""})`, ja: true });
+    if (ja) abschliessen(vorschlag, { eingabe: eingabe.trim(), korrigiert: true, erkennung: `Meinst du – ja (${testInfo ?? ""})` /* texte:ignore – interna bilješka prepoznavanja */, ja: true });
     else {
       versuchMerken(eingabe.trim());
       setMeldung(nichtGefundenText(eingabe.trim()));
@@ -571,13 +743,12 @@ export default function Partie({
   }
 
   // ---------- karta: trasa, dionice po vozilu, polja ----------
-  const live = phase === "fahrt" || phase === "karte" ? { idx: i, pos: posAnim } : null;
+  const live = phase === "fahrt" || phase === "karte" ? { idx: i, pos: posAnim } : anim ? { idx: anim.idx, pos: posAnim } : null;
   const strecken: Strecke[] = [{ pfad, segmente: segmenteAus(erg, i, L, R, live) }];
   if (phase === "ende") strecken[0] = { pfad, segmente: segmenteAus(erg, erg.length, L, R, null) };
   const zustand: FelderZustand = hinEnde
     ? { hin: hinEnde.ids }
     : { hin: eroberteIds(hinFolge, posAnim), moeglich: moeglicheIds(hinFolge) };
-  const liveWertung = !hinEnde ? wertung(hinFolge, posAnim, FM) : null;
   const hier = ortBei(pfad, klein, posAnim);
   // ikona na karti: vozilo koje upravo vozi, inače zadnje korišteno
   const ich = fahrzeugById((phase === "fahrt" || phase === "karte" ? erg[i] : erg[i - 1])?.fahrzeug, R)?.emoji ?? "🚆";
@@ -588,7 +759,7 @@ export default function Partie({
       nav={nav}
       tagNr={tagNr}
       liga={phase === "start" || phase === "ende"}
-      extra={phase !== "start" && liveWertung ? <span className="km">{`${km2Text(liveWertung.km2)} · ${prozText(liveWertung.proz)}`}</span> : null}
+      // Sprint 27 (odluka Kresimira 24. 11. 2026): tijekom vožnje bez rezultata u zaglavlju – rezultat tek u Tagesbilanzu
     />
   );
 
@@ -606,18 +777,26 @@ export default function Partie({
 
   // ---------- Start: Tagesdreieck ----------
   if (phase === "start") {
-    const moeglich = flaeche(moeglicheIds(hinFolge), FM);
     const bereit = gewaehlt.von && gewaehlt.nach;
     return (
       <main className="seite">
         {kopf}
+        {/* Sprint 27 (A1, odluka Kresimira 24. 11. 2026): pri prvom dolasku uvod u 3 koraka */}
+        {!introGesehen && <Einfuehrung fertig={introFertig} />}
         <section className="fahrkarte dreieck-wahl">
           <div className="fk-kopf">
-            <span>Tagesdreieck · Tag {tagNr}</span>
-            <span className="leise">Eine Fahrt pro Tag</span>
+            <span>
+              {t("start.tagesdreieck_tag", { n: tagNr })} <Tipp text={t("start.dreieck_info")} label={t("start.dreieck_info_label")} />
+            </span>
+            <span className="leise">
+              {t("start.eine_fahrt")}
+              <Tipp text={t("tipp.eine_fahrt")} label={t("tipp.was_ist", { name: t("start.eine_fahrt") })} />
+            </span>
           </div>
+          {/* Sprint 25 (tekst, pravilo 1.7): jedina rečenica pravila, iznad izbora */}
+          <p className="fk-regel">{t("start.regel")}</p>
           <div className="dw-schritt" id="dw-von-titel">
-            <span className="dw-nr">1</span> Woher fährst du?
+            <span className="dw-nr">1</span> {t("start.woher")}
           </div>
           <div className="dw-reihe" role="radiogroup" aria-labelledby="dw-von-titel">
             {tag.stationen.map((v) => {
@@ -644,7 +823,7 @@ export default function Partie({
             })}
           </div>
           <div className={gewaehlt.von ? "dw-schritt" : "dw-schritt aus"} id="dw-nach-titel">
-            <span className="dw-nr">2</span> Wohin?
+            <span className="dw-nr">2</span> {t("start.wohin")}
           </div>
           <div className="dw-reihe zwei" role="radiogroup" aria-labelledby="dw-nach-titel">
             {gewaehlt.von ? (
@@ -668,9 +847,7 @@ export default function Partie({
                   </button>
                 );
               })
-            ) : (
-              <p className="leise klein dw-hinweis">Wähle zuerst deinen Startbahnhof – die anderen beiden sind deine möglichen Ziele.</p>
-            )}
+            ) : null}
           </div>
           {bereit && (
             <div className="fk-info">
@@ -679,8 +856,8 @@ export default function Partie({
                 <BahnhofLink id={sel.von} name={ST[sel.von].name} /> → <BahnhofLink id={sel.nach} name={ST[sel.nach].name} />
               </div>
               <b>{kmText(L)}</b>
-              {trasse?.ueber.length ? <> über {trasse.ueber.map((u) => ST[u].name).join(", ")}</> : null} · {pfad.length - 2} Zwischenhalte ·{" "}
-              <b>{hinFolge.length} Felder</b> · {km2Text(moeglich)}
+              {trasse?.ueber.length ? <> {t("bilanz.ueber")} {trasse.ueber.map((u) => ST[u].name).join(", ")}</> : null} · {t("start.zwischenhalte", { n: pfad.length - 2 })} ·{" "}
+              <b>{t("start.n_felder", { n: hinFolge.length })}</b> <Tipp text={t("start.felder_info")} label={t("start.felder_info_label")} />
             </div>
           )}
         </section>
@@ -688,28 +865,31 @@ export default function Partie({
             na mobitelu vidljiv bez pomicanja; na ≥ 900 px karta je lijevo, desno kartica → gumb → ostalo */}
         <section className="abfahrt-block">
           {SERVER_AKTIV && offiziell && (
-            <p className="speicher-hinweis spass">🎈 Deine offizielle Fahrt für heute ist gespeichert – jede weitere Runde ist nur zum Spaß.</p>
+            <p className="speicher-hinweis spass">{t("start.schon_gefahren")}</p>
           )}
-          {SERVER_AKTIV && !heute && <p className="speicher-hinweis spass">🎈 Offiziell zählt nur der heutige Tag – dieser Tag nur zum Spaß.</p>}
-          {SERVER_AKTIV && speicher === "offline" && <p className="speicher-hinweis fehler">⚠️ Keine Verbindung zum Server – du kannst trotzdem fahren.</p>}
+          {SERVER_AKTIV && !heute && <p className="speicher-hinweis spass">{t("start.nur_spass_heute")}</p>}
+          {SERVER_AKTIV && speicher === "offline" && <p className="speicher-hinweis fehler">{t("start.offline")}</p>}
           <button className="knopf haupt gross" onClick={hinStarten} disabled={!bereit || speicher === "pruefe"}>
             {speicher === "pruefe"
-              ? "Verbinde …"
+              ? t("start.verbinde")
               : bereit
-                ? `Abfahrt in ${ST[sel.von].name}`
+                ? t("start.abfahrt_in", { ort: ST[sel.von].name })
                 : gewaehlt.von
-                  ? "Wähle dein Ziel"
-                  : "Wähle deinen Startbahnhof"}
+                  ? t("start.waehle_ziel")
+                  : t("start.waehle_start")}
           </button>
         </section>
-        <div className="karte-rahmen">
+        {/* Varijanta C1 (odluka Kresimira 25. 11. 2026): prije vožnje vožnja dominira, Duell kao traka ispod */}
+        <DuellLeiste aktiv={aktiv} />
+        {/* Test 24. 11. 2026 (zahtjev Kresimira): karta na početnoj upola manja i samo oko dnevnog trokuta */}
+        <div className="karte-rahmen start-karte">
           <Karte
             netz={D.netz}
             felder={D.felder}
             zustand={bereit ? { moeglich: moeglicheIds(hinFolge) } : {}}
             pfad={bereit ? pfad : null}
             km={0}
-            kamera="ganz"
+            kamera="dreieck"
             dreieck={dreieckPfade.filter((d) => !bereit || d.key !== paarKey(sel.von, sel.nach)).map((d) => d.pfad)}
             vonIds={tag.stationen}
             nachIds={gewaehlt.von ? zieleVon(tag, sel.von) : []}
@@ -717,16 +897,7 @@ export default function Partie({
           />
         </div>
         <section className="karte-text">
-          {neu && (
-            <p>
-              {fragen.length} Fragen – je <b>seltener</b> deine Antwort, desto weiter Richtung {bereit ? ST[sel.nach].name : "Ziel"}. Jedes Feld, in das dein Zug
-              einfährt, gehört dir.{" "}
-              <button className="link-knopf" onClick={() => window.dispatchEvent(new CustomEvent(ANSICHT_EVENT, { detail: "regeln" }))}>
-                Mehr: So funktioniert&apos;s
-              </button>
-            </p>
-          )}
-          <Legende R={R} faktor={faktor} datum={datumFuerTag(tagNr)} />
+          <Legende R={R} faktor={faktor} datum={datumFuerTag(tagNr)} ohneFrei />
           {TESTMODUS && <TestTag tagNr={tagNr} wechsleTag={wechsleTag} />}
         </section>
         <Fuss />
@@ -740,45 +911,58 @@ export default function Partie({
     const gesamt = lesen ? R.lesezeit_s : R.zeit_pro_frage_s;
     const anteil = posAnim / Math.max(1, L);
     return (
-      <main className="seite">
+      // Sprint 26 (B3/MOB-04): dok igrač tipka (tipkovnica otvorena), pitanje i polje su glavni – karta i redak „Selten gewinnt“ se skrivaju
+      <main className={tippt ? "seite tippt" : "seite"}>
         {kopf}
         <div className="fortschritt" aria-hidden>
           <div style={{ width: `${Math.min(100, Math.max(0, anteil * 100))}%` }} />
         </div>
         <p className="wo">
-          <span className="etikett">Selten gewinnt</span>
-          {SERVER_AKTIV && spass && <span className="etikett hell">Nur zum Spaß</span>}
-          in {hier}
-          {frage.code && <span className="etikett hell">Frage zu {frage.ort}</span>}
-          {TESTMODUS && !frage.code && frage.schwierigkeit && <span className="etikett hell">Test: {frage.schwierigkeit}</span>}
+          <span className="etikett">{t("frage.selten_gewinnt")}</span>
+          {SERVER_AKTIV && spass && <span className="etikett hell">{t("frage.nur_spass")}</span>}
+          {t("frage.in_ort", { ort: hier })}
+          {frage.code && <span className="etikett hell">{t("frage.frage_zu", { ort: frage.ort })}</span>}
+          {TESTMODUS && !frage.code && frage.schwierigkeit && <span className="etikett hell">{t("test.schwierigkeit", { s: frage.schwierigkeit })}</span>}
         </p>
         <div className={tippt ? "karte-rahmen mini-karte klein" : "karte-rahmen mini-karte"}>
           <Karte netz={D.netz} felder={D.felder} zustand={zustand} pfad={pfad} km={posAnim} strecken={strecken} klein={klein} kamera="folgt" fuellen ich={ich} />
         </div>
         <section className="frage-box">
-          <FragenZaehler i={i} n={fragen.length} erg={erg} />
+          {/* Test 24. 11. 2026 (Kresimir, po uzoru na dokle.eu): „Nächste Frage“ mali gumb gore uz brojač, jedan */}
+          <FragenZaehler
+            i={i}
+            n={fragen.length}
+            erg={erg}
+            rechts={
+              vorschlag == null ? (
+                <button type="button" className="knopf-pille" disabled={prueft} onClick={() => abschliessen(null)}>
+                  {t("frage.naechste")}
+                </button>
+              ) : null
+            }
+          />
           <FrageText text={frage.frage} />
           {frage.grenzen && <p className="grenzen">{frage.grenzen}</p>}
           {TESTMODUS && (
-            <p className="leise klein">
-              Test: {[...R.fahrzeuge, R.jackpot].map((f) => `${f.km} ${f.emoji}`).join(" · ")} · 0 = nichts
+            <p className="leise klein test-zeile">
+              {t("test.fahrzeuge", { liste: [...R.fahrzeuge, R.jackpot].map((f) => `${f.km} ${f.emoji}`).join(" · ") })}
             </p>
           )}
           <div className={lesen ? "uhr lesen" : rest < 8 ? "uhr knapp" : "uhr"}>
-            <div style={{ width: `${(rest / gesamt) * 100}%` }} />
-            <span>{lesen ? `Gleich geht's los … ${Math.ceil(rest)}` : `${Math.ceil(rest)} s`}</span>
+            <div style={{ width: `${lesen ? 100 : (rest / gesamt) * 100}%` }} />
+            <span>{t("einheit.sekunden", { n: lesen ? R.zeit_pro_frage_s : Math.ceil(rest) })}</span>
           </div>
           {vorschlag != null ? (
             <div className="vorschlag" onKeyDown={(e) => e.key === "Escape" && vorschlagAntwort(false)}>
               <p>
-                Meinst du <b>{vorschlagName ?? frage.antworten[vorschlag]?.n}</b>?
+                {tx("frage.meinst_du", { name: <b key="n">{vorschlagName ?? frage.antworten[vorschlag]?.n}</b> })}
               </p>
               <div className="zeile">
                 <button className="knopf haupt" autoFocus onClick={() => vorschlagAntwort(true)}>
-                  Ja
+                  {t("allgemein.ja")}
                 </button>
                 <button className="knopf" onClick={() => vorschlagAntwort(false)}>
-                  Nein
+                  {t("allgemein.nein")}
                 </button>
               </div>
             </div>
@@ -792,23 +976,25 @@ export default function Partie({
                   setMeldung(null);
                 }}
                 onFocus={() => setTippt(true)}
-                onBlur={() => setTippt(false)}
-                disabled={lesen}
-                placeholder={lesen ? "Lies die Frage …" : "Deine Antwort"}
+                // Sprint 26 (B3): s odgodom – inače bi se karta pojavila između dodira i klika na „Senden“ i pomaknula gumb
+                onBlur={() => window.setTimeout(() => document.activeElement !== eingabeRef.current && setTippt(false), 300)}
+                placeholder={t("frage.deine_antwort")}
                 autoComplete="off"
                 autoCorrect="off"
                 autoCapitalize="off"
                 spellCheck={false}
                 enterKeyHint="send"
               />
-              <button className="knopf haupt" disabled={lesen || !eingabe.trim() || prueft}>
-                {prueft ? "…" : "Senden"}
+              <button className="knopf haupt" disabled={!eingabe.trim() || prueft}>
+                {prueft ? "…" : t("antwort.senden")}
               </button>
             </form>
           )}
+          {vorschau && !meldung && <p className="vorschau">{vorschau}</p>}
           {meldung && <p className="meldung">{meldung}</p>}
-          {TESTMODUS && testInfo && <p className="leise klein">Test · Erkennung: {testInfo}</p>}
-          {ergebnis?.versuche?.length ? <p className="versuche">Abgelehnt: {ergebnis.versuche.map((v) => v.text).join(", ")}</p> : null}
+          {TESTMODUS && testInfo && <p className="leise klein">{t("test.erkennung", { info: testInfo })}</p>}
+          {ergebnis?.versuche?.length ? <p className="versuche">{t("antwort.abgelehnt", { liste: ergebnis.versuche.map((v) => v.text).join(", ") })}</p> : null}
+          {/* „Nächste Frage“ (odustajanje = Signalstörung) je gore uz brojač; do kraja vremena može se i dalje upisivati */}
         </section>
       </main>
     );
@@ -819,32 +1005,10 @@ export default function Partie({
     const e = ergebnis;
     const fz = fahrzeugById(e?.fahrzeug, R);
     const zuende = i + 1 >= fragen.length;
-    const neuKm2 = flaeche(neuJetzt, FM);
     return (
-      <main className="seite">
+      <main className="seite fahrt-seite">
         {kopf}
-        <section className="fahrt-kopf">
-          <FragenZaehler i={i} n={fragen.length} erg={erg} fertig />
-          {fz && e?.antwort != null && frage.antworten[e.antwort] ? (
-            <p className={fz.id === R.jackpot.id ? "jackpot" : ""}>
-              <span className="emoji">{fz.emoji}</span> <b>{frage.antworten[e.antwort].n}</b> · {fz.name} · <span className="plus">+{kmText(e.km)}</span>
-              {" · "}
-              <span className="plus">{neuJetzt.length ? `+${km2Text(neuKm2)}` : "kein neues Feld"}</span>
-            </p>
-          ) : (
-            <p>
-              <span className="emoji">⚠️</span> Signalstörung – der Zug steht.
-            </p>
-          )}
-          {/* Sprint 23: sponzor vozila toga dana (vozilo ostaje neutralno) */}
-          {fz && e?.antwort != null && frage.antworten[e.antwort] ? <SponsorFuer spiel={SPIEL_ID} fahrzeug={fz.id} datum={datumFuerTag(tagNr)} /> : null}
-          {e?.korrigiert && e.eingabe && e.antwort != null && frage.antworten[e.antwort] && (
-            <p className="korrektur">
-              ✓ Gezählt als <b>{frage.antworten[e.antwort].n}</b> – du hast „{e.eingabe}“ geschrieben.
-            </p>
-          )}
-          {TESTMODUS && e?.erkennung && <p className="leise klein">Test · Erkennung: {e.erkennung}</p>}
-        </section>
+        {/* Test 24. 11. 2026 (odluka Kresimira, po uzoru na dokle.eu): velika karta s vožnjom, ispod kartica rezultata */}
         <KartenRahmen
           pfad={pfad}
           strecken={strecken}
@@ -854,32 +1018,99 @@ export default function Partie({
           kamera={kamera}
           setKamera={setKamera}
           hier={hier}
-          schild={`${kmText(posAnim)} ab ${ST[sel.von].name}`}
+          // Sprint 27 (A3): na karti koliko je još do cilja
+          schild={posAnim >= L ? t("fahrt.ziel_erreicht_schild") : t("fahrt.noch_bis", { km: kmText(Math.max(0, L - posAnim)), ort: ST[sel.nach].name })}
           reichweite={phase === "karte" && i + 1 < fragen.length ? { faktor, ziel: L } : null}
           ich={ich}
         />
-        {phase === "karte" && (
-          <section className="karte-text">
-            {neuJetzt.map((id) => (
-              <StadtKarte key={id} id={id} name={ST[id].name} />
-            ))}
-            {!neuJetzt.length && <p className="leise">Noch {kmText(L - pos)} bis {ST[sel.nach].name}.</p>}
-            {liveWertung && (
-              <p className="flaeche-zeile">
-                <span>
-                  Erobert: <b>{km2Text(liveWertung.km2)}</b>
-                </span>
-                <span>
-                  <b>{prozText(liveWertung.proz)}</b> von {km2Text(liveWertung.moeglich)}
-                </span>
-              </p>
-            )}
-            {pos >= L && <p className="ziel-text">Ziel erreicht! Alle Felder der Strecke gehören dir.</p>}
-            <button className="knopf haupt" onClick={weiter}>
-              {zuende ? "Zur Tagesbilanz" : "Nächste Frage"}
-            </button>
-          </section>
-        )}
+        {/* Sprint 31: rezultat odgovora najavljen čitaču zaslona */}
+        <section className="fahrt-kopf frage-box" aria-live="polite">
+          <FragenZaehler i={i} n={fragen.length} erg={erg} fertig />
+          <p className="fahrt-frage">{frage.frage}</p>
+          {fz && e?.antwort != null && frage.antworten[e.antwort] ? (
+            <p className={fz.id === R.jackpot.id ? "jackpot" : ""}>
+              {/* Test 24. 11. 2026 (odluka Kresimira, kao dokle.eu): udio igrača s istim odgovorom danas; dok ga server nema –
+                  riječ rijetkosti (Sprint 27 B5); Rakete ostaje „Rakete“ */}
+              <span className="emoji" title={tId("fahrzeug.", fz.id, fz.name)}>
+                {fz.emoji}
+              </span>{" "}
+              <b>{frage.antworten[e.antwort].n}</b> ·{" "}
+              <span className="selten-wort">
+                {fz.id !== R.jackpot.id && anteile[i] != null ? anteilText(anteile[i]) : seltenWort(frage.antworten[e.antwort], fz.id === R.jackpot.id)}
+              </span>{" "}
+              · <span className="plus">+{kmText(e.km)}</span>
+            </p>
+          ) : (
+            <p>
+              <span className="emoji">⚠️</span> {t("fahrt.signalstoerung")}
+            </p>
+          )}
+          {/* Sprint 23: sponzor vozila toga dana (vozilo ostaje neutralno) */}
+          {fz && e?.antwort != null && frage.antworten[e.antwort] ? <SponsorFuer spiel={SPIEL_ID} fahrzeug={fz.id} datum={datumFuerTag(tagNr)} /> : null}
+          {TESTMODUS && e?.erkennung && <p className="leise klein">{t("test.erkennung", { info: e.erkennung })}</p>}
+          {/* Test 24. 11. 2026 (odluka Kresimira): gumb u kartici, na istom mjestu kao nakon krivog upisa (ne više u traci dolje);
+              odmah vidljiv, dodir za vrijeme animacije preskače vožnju; ispod njega ništa ne gura gumb */}
+          <button className="knopf haupt gross" onClick={weiterJetzt}>
+            {zuende ? t("fahrt.zur_tagesbilanz") : t("frage.naechste")}
+          </button>
+          {/* Test 24. 11. 2026 (Kresimir): na mobitelu umjesto kartica gradova jedan redak (bez skrolanja) */}
+          {phase === "karte" && (neuJetzt.length > 0 || pos >= L) && (
+            <p className="fahrt-neu leise klein">
+              {neuJetzt.length > 0 ? t("fahrt.neu", { liste: neuJetzt.map((id) => ST[id].name).join(" · ") }) : ""}
+              {neuJetzt.length > 0 && pos >= L ? " · " : ""}
+              {pos >= L ? t("fahrt.ziel_erreicht") : ""}
+            </p>
+          )}
+          {phase === "karte" && (neuJetzt.length > 0 || pos >= L) && (
+            <div className="karte-text">
+              {neuJetzt.map((id) => (
+                <StadtKarte key={id} id={id} name={ST[id].name} />
+              ))}
+              {pos >= L && <p className="ziel-text">{t("fahrt.ziel_erreicht")}</p>}
+            </div>
+          )}
+        </section>
+      </main>
+    );
+  }
+
+  // ---------- Varijanta C2: poslije današnje vožnje ----------
+  if (heute && !bilanz) {
+    const proz = hinEnde?.proz ?? 0;
+    const pruefen = !!kandidat && erg.some(kannPruefen);
+    return (
+      <main className="seite heute-nach">
+        {kopf}
+        <DuellKarte aktiv={aktiv} />
+        <button className="heute-erledigt" onClick={() => bilanzZeigen(true)}>
+          <span className="he-haken" aria-hidden>
+            ✓
+          </span>
+          <span className="he-text">
+            <b>
+              {t("heute.fahrt_erledigt")} · {hinEnde?.radar ? t("heute.geblitzt") : prozText(proz)}
+            </b>
+            <span className="leise klein">
+              {ST[sel.von].name} → {ST[sel.nach].name}
+              {hinEnde?.radar ? "" : ` · ${kmText(hinEnde?.km ?? 0)}`}
+            </span>
+            {pruefen && <span className="kandidat-marke">{t("bilanz.marke_pruefen")}</span>}
+          </span>
+          <span className="he-link">{t("bilanz.tagesbilanz")} ›</span>
+        </button>
+        {hinweis}
+        <KartenRahmen
+          pfad={pfad}
+          strecken={strecken}
+          zustand={zustand}
+          km={hinEnde?.radar ? 0 : (hinEnde?.km ?? 0)}
+          klein={klein}
+          kamera="dreieck"
+          hier={ST[hinEnde?.station ?? sel.von].name}
+          schild={t("bilanz.erobert", { proz: prozText(proz) })}
+          klasse="heute-nach-karte"
+        />
+        <Fuss />
       </main>
     );
   }
@@ -903,8 +1134,40 @@ export default function Partie({
       nav={nav}
       aktiv={aktiv}
       hinweis={hinweis}
+      speicher={speicher}
       kandidat={kandidat}
+      start={startInfo}
+      zurueck={heute ? () => bilanzZeigen(false) : undefined}
     />
   );
 }
 
+// Test 24. 11. 2026 (odluke Kresimira): obavijest o prethodnom odgovoru ispod karte – jedan redak rezultata, sponzor vozila,
+// kartice novih kolodvora i „Ziel erreicht!“; čitač zaslona je najavljuje
+function AntwortHinweis({ f, e, neu, ziel, datum }: { f: Frage; e: Ergebnis | undefined; neu: string[]; ziel: boolean; datum: string }) {
+  const R = D.regeln;
+  const fz = fahrzeugById(e?.fahrzeug, R);
+  const a = e?.antwort != null ? f.antworten[e.antwort] : undefined;
+  const jackpot = fz?.id === R.jackpot.id;
+  return (
+    <section className="antwort-hinweis" aria-live="polite">
+      {fz && a ? (
+        <p className={jackpot ? "jackpot" : ""}>
+          <span className="emoji" title={tId("fahrzeug.", fz.id, fz.name)}>
+            {fz.emoji}
+          </span>{" "}
+          <b>{a.n}</b> · <span className="selten-wort">{seltenWort(a, jackpot)}</span> · <span className="plus">+{kmText(e!.km)}</span>
+        </p>
+      ) : (
+        <p>
+          <span className="emoji">⚠️</span> {t("fahrt.signalstoerung")}
+        </p>
+      )}
+      {fz && a ? <SponsorFuer spiel={SPIEL_ID} fahrzeug={fz.id} datum={datum} /> : null}
+      {neu.map((id) => (
+        <StadtKarte key={id} id={id} name={ST[id].name} />
+      ))}
+      {ziel && <p className="ziel-text">{t("fahrt.ziel_erreicht")}</p>}
+    </section>
+  );
+}

@@ -4,19 +4,22 @@
 "use client";
 import { logoUrl, sponsorAm, sponsorKlick, useSponsoren, type SponsorBuchung, type SponsorDaten } from "@/lib/sponsoren";
 
+import { t } from "@/lib/texte";
 export function SponsorMarke({ b, kurz = false }: { b: SponsorBuchung; kurz?: boolean }) {
   const inhalt = (
     <>
-      {!kurz && <span className="sp-praes">präsentiert von</span>}
+      {!kurz && <span className="sp-praes">{t("sponsor.praesentiert_von")}</span>}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className="sp-logo" src={logoUrl(b)} alt={b.name} loading="lazy" />
       {!kurz && <span className="sp-name">{b.name}</span>}
-      <span className="sp-anzeige">Anzeige</span>
+      {/* Sprint 31 (G7): u legendi umjesto sitnog loga ime (CSS) */}
+      {kurz && <span className="sp-name-kurz">{b.name}</span>}
+      <span className="sp-anzeige">{t("sponsor.anzeige")}</span>
     </>
   );
   if (!b.url)
     return (
-      <span className={`sponsor${kurz ? " kurz" : ""}`} title={`präsentiert von ${b.name} (Anzeige)`}>
+      <span className={`sponsor${kurz ? " kurz" : ""}`} title={t("sponsor.titel", { name: b.name })}>
         {inhalt}
       </span>
     );
@@ -26,7 +29,7 @@ export function SponsorMarke({ b, kurz = false }: { b: SponsorBuchung; kurz?: bo
       href={b.url}
       target="_blank"
       rel="sponsored noopener noreferrer"
-      title={`präsentiert von ${b.name} (Anzeige)`}
+      title={t("sponsor.titel", { name: b.name })}
       onClick={(ev) => {
         ev.stopPropagation(); // ne otvara/zatvara redak u Tagesbilanzu
         sponsorKlick(b);
@@ -51,7 +54,7 @@ export function SponsorFrei({ d, fahrzeuge, datum }: { d: SponsorDaten | null; f
   return (
     <p className="sp-frei">
       <a href={d.kontakt_url} target="_blank" rel="noopener noreferrer">
-        Dein Logo hier? Sponsor werden
+        {t("sponsor.frei")}
       </a>
     </p>
   );

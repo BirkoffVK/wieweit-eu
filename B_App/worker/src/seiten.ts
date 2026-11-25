@@ -2,6 +2,7 @@
 // Podaci dolaze iz baze (reisen_tag / reisen_uebersicht / reisen_archiv – pragovi su već primijenjeni u bazi).
 // Javno samo zbirni podaci; osobni okvir „Deine Fahrt“ puni preglednik (klient.ts), nikad ovaj HTML.
 import daten from "./daten.json";
+import { t as T, tn as Tn, aktuelleSprache, aktuelleZone, tGruppe } from "./texte";
 
 export type Zelle = number | string;
 export type Histo = { n: number; radar: number; avg: number | null; max: number | null; bins: number[] };
@@ -67,7 +68,7 @@ export const LIGEN = daten.spiele as Liga[];
 export const HAUPT = LIGEN.find((s) => s.art === "haupt") ?? LIGEN[0];
 const regioName = (s: Liga) => s.id.replace(/^de-regio-/, "");
 export const reisenBasis = (s: Liga) => (s.art === "haupt" ? "/de/reisen/" : `/de/regio/${regioName(s)}/reisen/`);
-export const ligaTitel = (s: Liga) => (s.art === "haupt" ? "Bundesliga" : `Regio ${s.kurz}`);
+export const ligaTitel = (s: Liga) => (s.art === "haupt" ? T("liga.bundesliga") : T("liga.regio_name", { kurz: s.kurz }));
 export const ligaAusRegio = (ime: string) => LIGEN.find((s) => s.art === "regio" && regioName(s) === ime) ?? null;
 type OrtVoll = { n: string; tx?: string; g?: string; s: Record<string, [number, number, number | null]> };
 const OV = daten.orte as unknown as Record<string, OrtVoll>;
@@ -77,22 +78,22 @@ const MEDIEN = daten.medien as unknown as Record<string, { bild?: { src: string 
 export const esc = (t: unknown) =>
   String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] as string);
 export const name = (id: string) => ST[id]?.n ?? ORTE[id]?.n ?? id;
-export const zahl = (n: number) => n.toLocaleString("de-DE");
-const proz = (x: number | null | undefined) => (x == null ? "–" : `${Math.round(x)} %`);
+export const zahl = (n: number) => n.toLocaleString(aktuelleSprache());
+const proz = (x: number | null | undefined) => (x == null ? "–" : T("allgemein.prozent", { n: Math.round(x) }));
 export const zelle = (z: Zelle | undefined) => (typeof z === "number" ? zahl(z) : esc(z ?? "–"));
 // 05c: poveznica na stranicu stanice (slug = ID s „-“)
 export const slug = (id: string) => id.replace(/_/g, "-");
 export const bahnhofLink = (id: string) => (ORTE[id] ? `<a href="/de/bahnhof/${slug(id)}/">${esc(name(id))}</a>` : esc(name(id)));
 
 export function datumLang(iso: string) {
-  return new Intl.DateTimeFormat("de-DE", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(
+  return new Intl.DateTimeFormat(aktuelleSprache(), { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(
     new Date(`${iso}T12:00:00Z`)
   );
 }
 export const datumKurz = (iso: string) =>
-  new Intl.DateTimeFormat("de-DE", { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
+  new Intl.DateTimeFormat(aktuelleSprache(), { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
 const monatName = (ym: string) =>
-  new Intl.DateTimeFormat("de-DE", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${ym}-15T12:00:00Z`));
+  new Intl.DateTimeFormat(aktuelleSprache(), { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${ym}-15T12:00:00Z`));
 const dreieck = (st: string[]) => st.map(name).join(" · ");
 const dreieckLinks = (st: string[]) => st.map(bahnhofLink).join(" · ");
 
@@ -100,7 +101,10 @@ const dreieckLinks = (st: string[]) => st.map(bahnhofLink).join(" · ");
 // Sprint 16 (O1, odluka Kresimira 21. 11. 2026: stranice izgledaju kao igra): isto zaglavlje (marka, navigacija
 // Heute · Freunde · Reisen · Karte · Mehr, ?, 👤, tema), isto podnožje; bild/jsonld za SEO (H), fotos = napomena o izvoru
 type Kopf = { titel: string; beschreibung: string; pfad: string; index: boolean; aktiv?: "reisen"; bild?: string; jsonld?: object; fotos?: boolean };
-const THEMA_JS = `(function(){var b=document.getElementById("thema");if(!b)return;function s(){var d=document.documentElement.dataset.theme==="dunkel";b.textContent=d?"\u2600\uFE0F":"\uD83C\uDF19";b.setAttribute("aria-label",d?"Helles Design":"Dunkles Design")}s();b.addEventListener("click",function(){var n=document.documentElement.dataset.theme==="dunkel"?"hell":"dunkel";document.documentElement.dataset.theme=n;try{localStorage.setItem("wieweit:theme",n)}catch(e){}s()})})();`;
+const themaJs = () => `(function(){var b=document.getElementById("thema");if(!b)return;function s(){var d=document.documentElement.dataset.theme==="dunkel";b.textContent=d?"\u2600\uFE0F":"\uD83C\uDF19";b.setAttribute("aria-label",d?${JSON.stringify(T("schalter.design_hell"))}:${JSON.stringify(T("schalter.design_dunkel"))})}s();b.addEventListener("click",function(){var n=document.documentElement.dataset.theme==="dunkel"?"hell":"dunkel";document.documentElement.dataset.theme=n;try{localStorage.setItem("wieweit:theme",n)}catch(e){}s()})})();`;
+
+// Sprint 32 (K6): prijavljeni igrač i na stranicama Workera vidi da je prijavljen – samo iz pohrane preglednika, bez poziva serveru
+const kontoJs = () => `(function(){try{var a=document.getElementById("konto-link");var j=JSON.parse(localStorage.getItem("wieweit-auth")||"null");if(a&&j&&j.user&&!j.user.is_anonymous){a.textContent="\uD83D\uDC64\u2713";a.setAttribute("aria-label",${JSON.stringify(T("worker.fahrgast_angemeldet"))})}}catch(e){}})();`;
 
 export function rahmen(u: Umgebung, k: Kopf, inhalt: string, mitFahrt = false): string {
   const robots = u.indexieren && k.index ? "index, follow" : "noindex, follow";
@@ -113,10 +117,13 @@ export function rahmen(u: Umgebung, k: Kopf, inhalt: string, mitFahrt = false): 
         fz: Object.fromEntries([...daten.fahrzeuge.map((f) => [f.id, f.e]), [daten.jackpot.id, daten.jackpot.e]]),
         fs: daten.fahrzeuge.map((f) => [f.ab, f.e]),
         j: daten.jackpot.e,
+        tx: tGruppe("klient."), // Sprint 37: tekstovi skripte u pregledniku (klient.ts)
+        sprache: aktuelleSprache(),
+        zone: aktuelleZone(),
       }).replace(/</g, "\\u003c")}</script><script src="/de/reisen/fahrt.js" defer></script>`
     : "";
   return `<!DOCTYPE html>
-<html lang="de" data-theme="hell">
+<html lang="${aktuelleSprache().slice(0, 2)}" data-theme="hell">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -128,7 +135,8 @@ export function rahmen(u: Umgebung, k: Kopf, inhalt: string, mitFahrt = false): 
 <meta property="og:description" content="${esc(k.beschreibung)}">
 <meta property="og:url" content="${esc(kanon)}">
 <meta property="og:type" content="website">
-${k.bild ? `<meta property="og:image" content="${esc(u.origin + k.bild)}">` : ""}
+<meta property="og:image" content="${esc(u.origin + (k.bild || "/og.png"))}">${/* Sprint 28 (H1): zadana slika za dijeljenje */ ""}
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" hreflang="de-DE" href="${esc(kanon)}">
 <link rel="alternate" hreflang="de-AT" href="${esc(kanon)}">
 <link rel="alternate" hreflang="de-CH" href="${esc(kanon)}">
@@ -142,26 +150,26 @@ ${k.jsonld ? `<script type="application/ld+json">${JSON.stringify(k.jsonld).repl
 </head>
 <body>
 <header class="kopf">
-  <a class="marke" href="/" aria-label="Wie weit? – zur Startseite"><img class="marke-logo" src="/wieweit-logo.svg" alt="" width="20" height="25"><span>Wie weit<span class="gelb">?</span></span></a>
-  <nav class="navi" aria-label="Navigation">
-    <a href="/"><span class="e" aria-hidden="true">🎫</span><span>Heute</span></a>
-    <a href="/?ansicht=ligen"><span class="e" aria-hidden="true">👥</span><span>Freunde</span></a>
-    <a href="/de/reisen/" class="${k.aktiv === "reisen" ? "an" : ""}"${k.aktiv === "reisen" ? ' aria-current="page"' : ""}><span class="e" aria-hidden="true">🚆</span><span>Reisen</span></a>
-    <a href="/?ansicht=karte"><span class="e" aria-hidden="true">🗺️</span><span>Karte</span></a>
-    <a href="/?ansicht=mehr"><span class="e" aria-hidden="true">⚙️</span><span>Mehr</span></a>
+  <a class="marke" href="/" aria-label="${esc(T("kopf.zur_startseite"))}"><img class="marke-logo" src="/wieweit-logo.svg" alt="" width="20" height="25"><span>Wie weit<span class="gelb">?</span></span></a>
+  <nav class="navi" aria-label="${esc(T("navi.aria"))}">
+    <a href="/"><span class="e" aria-hidden="true">🎫</span><span>${esc(T("navi.heute"))}</span></a>
+    <a href="/?ansicht=ligen"><span class="e" aria-hidden="true">👥</span><span>${esc(T("navi.freunde"))}</span></a>
+    <a href="/?ansicht=duell"><span class="e" aria-hidden="true">⚔️</span><span>${esc(T("navi.duell"))}</span></a>
+    <a href="/de/reisen/" class="${k.aktiv === "reisen" ? "an" : ""}"${k.aktiv === "reisen" ? ' aria-current="page"' : ""}><span class="e" aria-hidden="true">🚆</span><span>${esc(T("navi.reisen"))}</span></a>
+    <a href="/?ansicht=mehr"><span class="e" aria-hidden="true">⚙️</span><span>${esc(T("navi.mehr"))}</span></a>
   </nav>
   <div class="kopf-rechts">
-    <a class="rund" href="/?ansicht=regeln" title="So funktioniert's" aria-label="So funktioniert's">?</a>
-    <a class="rund" href="/?ansicht=fahrgast" title="Fahrgast" aria-label="Fahrgast">👤</a>
-    <button class="rund thema-knopf" id="thema" type="button" title="Design wechseln" aria-label="Dunkles Design">🌙</button>
+    <a class="rund" href="/?ansicht=regeln" title="${esc(T("hilfe.so_funktionierts"))}" aria-label="${esc(T("hilfe.so_funktionierts"))}">?</a>
+    <a class="rund" id="konto-link" href="/?ansicht=fahrgast" title="${esc(T("pfad.fahrgast"))}" aria-label="${esc(T("pfad.fahrgast"))}">👤</a>
+    <button class="rund thema-knopf" id="thema" type="button" title="${esc(T("schalter.design_wechseln"))}" aria-label="${esc(T("schalter.design_dunkel"))}">🌙</button>
   </div>
 </header>
 <main class="inhalt">
 ${inhalt}
 </main>
-<footer class="fuss"><img src="/dabrory-d.svg" alt="" width="26" height="21"> <span>Ein Spiel von <a href="https://dabrory.games">dabrory.games</a> · Prototyp · <a href="/de/reisen/archiv/">Archiv</a> · <a href="/de/bahnhof/">Bahnhöfe</a></span>
-<span class="quellen">Karte: Natural Earth · Orte: GeoNames (CC BY 4.0)${k.fotos ? " · Fotos: Wikimedia Commons" : ""}</span></footer>
-<script>${THEMA_JS}</script>
+<footer class="fuss"><img src="/dabrory-d.svg" alt="" width="26" height="21"> <span>${T("worker.fuss", { studio: '<a href="https://dabrory.games">dabrory.games</a>', archiv: `<a href="/de/reisen/archiv/">${esc(T("worker.archiv"))}</a>`, bahnhoefe: `<a href="/de/bahnhof/">${esc(T("worker.bahnhoefe"))}</a>` })}</span>
+<span class="quellen">${esc(T("fuss.quellen"))}${k.fotos ? esc(T("worker.fotos_commons")) : ""}</span></footer>
+<script>${themaJs()}${kontoJs()}</script>
 ${cfg}
 ${u.analyticsToken ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="${esc(JSON.stringify({ token: u.analyticsToken }))}"></script>` : ""}
 </body>
@@ -169,7 +177,8 @@ ${u.analyticsToken ? `<script defer src="https://static.cloudflareinsights.com/b
 }
 
 // zahtjev Kresimira 22. 11. 2026: km su naše zračne udaljenosti (tools/netz.py), ne stvarne duljine pruge
-export const KM_HINWEIS = "Kilometer bei Wie weit? sind unsere eigene Berechnung: Luftlinie von Bahnhof zu Bahnhof, entlang der Strecke addiert – keine echten Gleislängen.";
+// Sprint 25 (tekst, pravilo 1.7): kraće; zahtjev Kresimira 22. 11. 2026 (km = zračna linija) ostaje
+export const kmHinweis = () => T("worker.km_hinweis");
 
 // ---------- karta trokuta (Sprint 17: po ligi – položaji i osnovna karta lige) ----------
 function karte(t: { stationen: string[]; trassen: TagDaten["trassen"] }, liga: Liga = HAUPT): string {
@@ -231,7 +240,7 @@ function ortKarten(stationen: string[]): { html: string; fotos: boolean } {
       if (bild) fotos = true;
       return `<a class="ort-karte" href="/de/bahnhof/${slug(id)}/">${bild ? `<img src="${esc(bild.src)}" alt="" loading="lazy" width="320" height="200">` : ""}<span class="ort-text">${
         o.g ? `<span class="leise klein">${esc(o.g)}</span>` : ""
-      }<b>${esc(o.n)}</b>${o.tx ? `<span class="klein">${esc(ersterSatz(o.tx))}</span>` : ""}<span class="klein ort-mehr">Zum Bahnhof ›</span></span></a>`;
+      }<b>${esc(o.n)}</b>${o.tx ? `<span class="klein">${esc(ersterSatz(o.tx))}</span>` : ""}<span class="klein ort-mehr">${esc(T("worker.zum_bahnhof"))}</span></span></a>`;
     })
     .join("");
   return { html: `<div class="ort-karten">${karten}</div>`, fotos };
@@ -247,9 +256,9 @@ export function karteSvg(): string {
 // ---------- dijelovi ----------
 function histogramm(h: Histo): string {
   const max = Math.max(1, ...h.bins);
-  return `<div class="histo" role="img" aria-label="Verteilung der Ergebnisse, ${h.n} Fahrten">${h.bins
-    .map((n, i) => `<div style="height:${((100 * n) / max).toFixed(1)}%" title="${i * 5}–${i * 5 + 5} %: ${n}"></div>`)
-    .join("")}</div><div class="histo-achse"><span>0 %</span><span>25 %</span><span>50 %</span><span>75 %</span><span>100 %</span></div>`;
+  return `<div class="histo" role="img" aria-label="${esc(T("vergleich.verteilung_aria", { n: h.n }))}">${h.bins
+    .map((n, i) => `<div style="height:${((100 * n) / max).toFixed(1)}%" title="${esc(T("vergleich.bin_titel", { von: i * 5, bis: i * 5 + 5, n }))}"></div>`)
+    .join("")}</div><div class="histo-achse">${[0, 25, 50, 75, 100].map((p) => `<span>${esc(T("allgemein.prozent", { n: p }))}</span>`).join("")}</div>`;
 }
 
 function strecken(t: TagDaten): string {
@@ -262,45 +271,46 @@ function strecken(t: TagDaten): string {
   ]
     .map(([x, y]) => {
       const s = tr[`${x}>${y}`] ?? tr[`${y}>${x}`];
-      return `<li>${bahnhofLink(x)} – ${bahnhofLink(y)}${s ? `: ${zahl(s.km)} km${s.ueber.length ? ` über ${s.ueber.map(bahnhofLink).join(", ")}` : ""}` : ""}</li>`;
+      return `<li>${bahnhofLink(x)} – ${bahnhofLink(y)}${s ? `: ${esc(T("einheit.km", { n: zahl(s.km) }))}${s.ueber.length ? ` ${esc(T("bilanz.ueber"))} ${s.ueber.map(bahnhofLink).join(", ")}` : ""}` : ""}</li>`;
     })
     .join("")}</ul>`;
 }
 
 export function frageKarte(f: Frage, mitStat: boolean): string {
-  const nr = `${f.richtung === "hin" ? "H" : "R"}${f.position}${f.lokal && f.ort ? ` · ${esc(f.ort)}` : ""}`;
+  // Sprint 25 (K2): bez internih oznaka H1 … H8; ostaje samo mjesto lokalnog pitanja
+  const nr = f.lokal && f.ort ? esc(f.ort) : "";
   const quote =
     mitStat && f.treffer != null
       ? f.treffer_prozent != null
-        ? `${zahl(f.treffer_prozent)} % fanden eine Antwort`
-        : `${zahl(f.treffer)} von ${zahl(f.fahrten)} fanden eine Antwort`
+        ? T("worker.prozent_fanden", { n: zahl(f.treffer_prozent) })
+        : T("worker.von_fanden", { n: zahl(f.treffer), von: zahl(f.fahrten) })
       : "";
   const top =
     mitStat && f.top?.length
-      ? `<p class="leise klein" style="margin:6px 0 0">Am häufigsten genannt:</p><ol class="top">${f.top
+      ? `<p class="leise klein" style="margin:6px 0 0">${esc(T("worker.am_haeufigsten"))}</p><ol class="top">${f.top
           .slice(0, 3) // O5 (odluka Kresimira 21. 11. 2026): javno 3 najčešća – baza od migracije 16 vraća samo 3
-          .map((a) => `<li>${esc(a.antwort)}${a.prozent != null ? ` <span class="p">· ${zahl(a.prozent)} %</span>` : ""}</li>`)
+          .map((a) => `<li>${esc(a.antwort)}${a.prozent != null ? ` <span class="p">· ${esc(T("allgemein.prozent", { n: zahl(a.prozent) }))}</span>` : ""}</li>`)
           .join("")}</ol>`
       : "";
-  return `<li><div class="frage-kopf"><span class="frage-text">${esc(f.frage)}</span><span class="frage-nr">${nr}</span></div>
+  return `<li><div class="frage-kopf"><span class="frage-text">${esc(f.frage)}</span>${nr ? `<span class="frage-nr">${nr}</span>` : ""}</div>
 ${f.grenzen ? `<p class="leise klein" style="margin:2px 0 0">${esc(f.grenzen)}</p>` : ""}
-<p class="leise klein" style="margin:4px 0 0">${zahl(f.anzahl_antworten)} gültige Antworten${quote ? ` · ${quote}` : ""}</p>${top}</li>`;
+<p class="leise klein" style="margin:4px 0 0">${esc(T("worker.gueltige_antworten", { n: zahl(f.anzahl_antworten) }))}${quote ? ` · ${esc(quote)}` : ""}</p>${top}</li>`;
 }
 
 function schwersteKarte(f: Frage | null, titel: string): string {
   if (!f || f.treffer == null) return "";
-  const wert = f.treffer_prozent != null ? `nur ${zahl(f.treffer_prozent)} %` : `nur ${zahl(f.treffer)} von ${zahl(f.fahrten)}`;
+  const wert = f.treffer_prozent != null ? T("worker.nur_prozent", { n: zahl(f.treffer_prozent) }) : T("worker.nur_von", { n: zahl(f.treffer), von: zahl(f.fahrten) });
   return `<section class="kachel"><p class="caps">${esc(titel)}</p><p class="frage-text" style="margin:4px 0">${esc(f.frage)}</p>
-<p class="leise klein">${wert} der Fahrgäste fanden eine gültige Antwort (${zahl(f.anzahl_antworten)} wären möglich gewesen).</p></section>`;
+<p class="leise klein">${esc(T("worker.schwerste_text", { wert, n: zahl(f.anzahl_antworten) }))}</p></section>`;
 }
 
 // ---------- stranica dana: /de/reisen/YYYY-MM-DD/ i /de/regio/<ime>/reisen/YYYY-MM-DD/ ----------
 export function seiteTag(u: Umgebung, t: TagDaten, liga: Liga = HAUPT, amSelbenTag: Liga[] = []): string {
   const regio = liga.art !== "haupt";
   const basis = reisenBasis(liga);
-  const spielName = regio ? `Wie weit? ${ligaTitel(liga)}` : "Wie weit?";
-  const titel = `${spielName} am ${datumKurz(t.datum)} ${t.datum.slice(0, 4)} – ${dreieck(t.stationen)}`;
-  const beschreibung = `${regio ? `${ligaTitel(liga)} · ` : ""}Tag ${t.tag}: ${dreieck(t.stationen)}. ${t.statistik_ok ? `${zahl(t.fahrten)} offizielle Fahrten, ` : ""}die Fragen des Tages und die häufigsten Antworten.`;
+  const spielName = regio ? T("worker.spielname_regio", { liga: ligaTitel(liga) }) : T("meta.seitenname");
+  const titel = T("worker.tag_titel", { spiel: spielName, datum: datumKurz(t.datum), jahr: t.datum.slice(0, 4), dreieck: dreieck(t.stationen) });
+  const beschreibung = `${regio ? `${ligaTitel(liga)} · ` : ""}${T("worker.tag_beschreibung", { n: t.tag, dreieck: dreieck(t.stationen), fahrten: t.statistik_ok ? T("worker.tag_beschreibung_fahrten", { n: zahl(t.fahrten) }) : "" })}`;
   const st = t.statistik;
   // pitanje koje taj dan nitko nije dobio (zadano mjesto zamijenila su lokalna pitanja) se ne prikazuje (19. 11. 2026)
   const gestellt = (f: Frage) => t.fahrten === 0 || f.fahrten > 0;
@@ -308,33 +318,33 @@ export function seiteTag(u: Umgebung, t: TagDaten, liga: Liga = HAUPT, amSelbenT
   const rueck = t.fragen.filter((f) => f.richtung === "rueck" && gestellt(f));
   const statistik =
     t.statistik_ok && st
-      ? `<section class="kachel"><h2>Unterwegs an diesem Tag</h2>
-<div class="zahlen"><div><b>${zahl(t.fahrten)}</b><span>offizielle Fahrten</span></div>${st.rueck ? `<div><b>${zahl(st.rueck)}</b><span>mit Rückfahrt</span></div>` : ""}<div><b>${zelle(st.meister)}</b><span>🏅 Streckenmeister</span></div></div>
-<h3>Hinfahrt: wie weit sind alle gekommen?</h3>${histogramm(st.hin)}
-<p class="leise klein">Ø ${proz(st.hin.avg)} · Bestwert ${proz(st.hin.max)} · 📸 geblitzt: ${zelle(st.radar_hin)}</p>
-${st.rueck_hist ? `<h3>Rückfahrt</h3>${histogramm(st.rueck_hist)}<p class="leise klein">Ø ${proz(st.rueck_hist.avg)} · Bestwert ${proz(st.rueck_hist.max)} · 📸 geblitzt: ${zelle(st.radar_rueck)}</p>` : ""}
-<h3>Gewählte Strecken</h3><table class="tabelle">${Object.entries(st.richtungen)
+      ? `<section class="kachel"><h2>${esc(T("worker.unterwegs"))}</h2>
+<div class="zahlen"><div><b>${zahl(t.fahrten)}</b><span>${esc(T("worker.offizielle_fahrten"))}</span></div>${st.rueck ? `<div><b>${zahl(st.rueck)}</b><span>${esc(T("worker.mit_rueckfahrt"))}</span></div>` : ""}<div><b>${zelle(st.meister)}</b><span>${esc(T("worker.streckenmeister"))}</span></div></div>
+<h3>${esc(T("worker.hinfahrt_wie_weit"))}</h3>${histogramm(st.hin)}
+<p class="leise klein">${esc(T("worker.histo_info", { avg: proz(st.hin.avg), max: proz(st.hin.max) }))}${zelle(st.radar_hin)}</p>
+${st.rueck_hist ? `<h3>${esc(T("worker.rueckfahrt"))}</h3>${histogramm(st.rueck_hist)}<p class="leise klein">${esc(T("worker.histo_info", { avg: proz(st.rueck_hist.avg), max: proz(st.rueck_hist.max) }))}${zelle(st.radar_rueck)}</p>` : ""}
+<h3>${esc(T("worker.gewaehlte_strecken"))}</h3><table class="tabelle">${Object.entries(st.richtungen)
           .sort((x, y) => x[0].localeCompare(y[0]))
           .map(([r, n]) => {
             const [v, z] = r.split(">");
             return `<tr><td>${esc(name(v))} → ${esc(name(z))}</td><td>${zelle(n)}</td></tr>`;
           })
           .join("")}</table></section>`
-      : `<section class="kachel"><h2>Unterwegs an diesem Tag</h2><p>Weniger als ${zahl(t.konst.min_tag)} offizielle Fahrten – zu wenig für eine Statistik.</p></section>`;
+      : `<section class="kachel"><h2>${esc(T("worker.unterwegs"))}</h2><p>${esc(T("worker.zu_wenig", { n: zahl(t.konst.min_tag) }))}</p></section>`;
 
-  const blaettern = `<nav class="blaettern">${t.vortag ? `<a class="knopf zweit" href="${basis}${t.vortag}/">‹ ${esc(datumKurz(t.vortag))}</a>` : "<span></span>"}<a class="knopf zweit" href="${basis}archiv/">Archiv</a>${
-    t.folgetag ? `<a class="knopf zweit" href="${basis}${t.folgetag}/">${esc(datumKurz(t.folgetag))} ›</a>` : `<a class="knopf" href="${esc(liga.pfad)}">Heute spielen</a>`
+  const blaettern = `<nav class="blaettern">${t.vortag ? `<a class="knopf zweit" href="${basis}${t.vortag}/">‹ ${esc(datumKurz(t.vortag))}</a>` : "<span></span>"}<a class="knopf zweit" href="${basis}archiv/">${esc(T("worker.archiv"))}</a>${
+    t.folgetag ? `<a class="knopf zweit" href="${basis}${t.folgetag}/">${esc(datumKurz(t.folgetag))} ›</a>` : `<a class="knopf" href="${esc(liga.pfad)}">${esc(T("worker.heute_spielen"))}</a>`
   }</nav>`;
   // R6 (odluka Kresimira 22. 11. 2026): isti dan u ostalim ligama (samo zatvoreni dani)
   const selben = amSelbenTag.length
-    ? `<section class="am-selben"><h2>Am selben Tag</h2><nav class="pillen" aria-label="Andere Ligen">${amSelbenTag
+    ? `<section class="am-selben"><h2>${esc(T("worker.am_selben_tag"))}</h2><nav class="pillen" aria-label="${esc(T("worker.andere_ligen"))}">${amSelbenTag
         .map((s) => `<a href="${reisenBasis(s)}${t.datum}/">${esc(ligaTitel(s))}</a>`)
         .join("")}</nav></section>`
     : "";
   const orte = ortKarten(t.stationen);
   // R7: BreadcrumbList (Reisen › Liga › Datum)
   const krumen = [
-    { name: "Reisen", item: `${u.origin}/de/reisen/` },
+    { name: T("navi.reisen"), item: `${u.origin}/de/reisen/` },
     ...(regio ? [{ name: ligaTitel(liga), item: `${u.origin}${basis}` }] : []),
     { name: datumLang(t.datum), item: `${u.origin}${basis}${t.datum}/` },
   ];
@@ -344,19 +354,19 @@ ${st.rueck_hist ? `<h3>Rückfahrt</h3>${histogramm(st.rueck_hist)}<p class="leis
     itemListElement: krumen.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.name, item: x.item })),
   };
 
-  const inhalt = `<p class="caps">Reisen${regio ? ` · ${esc(ligaTitel(liga))}` : ""} · Tag ${t.tag}</p>
+  const inhalt = `<p class="caps">${esc(T("navi.reisen"))}${regio ? ` · ${esc(ligaTitel(liga))}` : ""} · ${esc(T("spiel.tag_nr", { n: t.tag }))}</p>
 <h1>${esc(datumLang(t.datum))}</h1>
-<p class="leise">Tagesdreieck: <b>${dreieckLinks(t.stationen)}</b></p>
-${t.endgueltig ? "" : `<p class="hinweis klein">Stand ${esc(new Date(t.stand).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" }))} Uhr – bis heute Nacht können sich die Zahlen noch ändern (geprüfte Antworten werden nachberechnet).</p>`}
+<p class="leise">${esc(T("bilanz.tagesdreieck"))} <b>${dreieckLinks(t.stationen)}</b></p>
+${t.endgueltig ? "" : `<p class="hinweis klein">${esc(T("worker.vorlaeufig"))}</p>`}
 ${orte.html}
 <section class="kachel" id="deine-fahrt" data-datum="${t.datum}" data-spiel="${esc(liga.id)}" hidden></section>
 <div class="raster">
-  <div><section class="kachel">${karte(t, liga)}<h3>Die drei Strecken</h3>${strecken(t)}<p class="leise klein">${KM_HINWEIS}</p></section></div>
-  <div>${statistik}${t.statistik_ok ? schwersteKarte(t.schwerste, "Schwerste Frage") : ""}</div>
+  <div><section class="kachel">${karte(t, liga)}<h3>${esc(T("worker.drei_strecken"))}</h3>${strecken(t)}<p class="leise klein">${esc(kmHinweis())}</p></section></div>
+  <div>${statistik}${t.statistik_ok ? schwersteKarte(t.schwerste, T("worker.schwerste_frage")) : ""}</div>
 </div>
-<h2>${rueck.length ? "Hinfahrt – die Fragen" : "Die Fragen"}</h2><ol class="fragen">${hin.map((f) => frageKarte(f, t.statistik_ok)).join("")}</ol>
-${rueck.length ? `<h2>Rückfahrt – die Fragen</h2><ol class="fragen">${rueck.map((f) => frageKarte(f, t.statistik_ok)).join("")}</ol>` : "" /* od Sprinta 06a samo Hinfahrt */}
-<p class="leise klein" style="margin-top:12px">Öffentlich zeigen wir nur die häufigsten Antworten. Wer an diesem Tag gefahren ist, sieht oben alle gültigen Antworten seiner Fragen.</p>
+<h2>${esc(rueck.length ? T("worker.hin_fragen") : T("worker.die_fragen"))}</h2><ol class="fragen">${hin.map((f) => frageKarte(f, t.statistik_ok)).join("")}</ol>
+${rueck.length ? `<h2>${esc(T("worker.rueck_fragen"))}</h2><ol class="fragen">${rueck.map((f) => frageKarte(f, t.statistik_ok)).join("")}</ol>` : "" /* od Sprinta 06a samo Hinfahrt */}
+<p class="leise klein" style="margin-top:12px">${esc(T("worker.oeffentlich_hinweis"))}</p>
 ${selben}
 ${blaettern}`;
   const bild = t.stationen.map((id) => MEDIEN[id]?.bild?.src).find(Boolean);
@@ -370,21 +380,21 @@ ${blaettern}`;
 
 // ---------- početna: /de/reisen/ ----------
 function gesternBerlin(): string {
-  const heute = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date());
+  const heute = new Intl.DateTimeFormat("sv-SE", { timeZone: aktuelleZone() }).format(new Date()); // Sprint 37: zona igre
   const d = new Date(`${heute}T12:00:00Z`);
   d.setUTCDate(d.getUTCDate() - 1);
   return d.toISOString().slice(0, 10);
 }
 
 function tagZeile(t: ArchivTag, liga: Liga = HAUPT): string {
-  return `<li><a href="${reisenBasis(liga)}${t.datum}/"><span><b>${esc(datumKurz(t.datum))}</b> <span class="leise klein">· Tag ${t.tag}</span><br><span class="klein">${esc(
+  return `<li><a href="${reisenBasis(liga)}${t.datum}/"><span><b>${esc(datumKurz(t.datum))}</b> <span class="leise klein">· ${esc(T("spiel.tag_nr", { n: t.tag }))}</span><br><span class="klein">${esc(
     dreieck(t.stationen)
-  )}</span></span><span class="leise klein">${t.fahrten != null ? `${zahl(t.fahrten)} Fahrten` : ""}</span></a></li>`;
+  )}</span></span><span class="leise klein">${t.fahrten != null ? esc(T("worker.n_fahrten", { n: zahl(t.fahrten) })) : ""}</span></a></li>`;
 }
 
 // pilule lige (kao na /de/bahnhof/): Bundesliga + 5 Regio liga
 function ligaPillen(aktiv: Liga, ziel: (s: Liga) => string): string {
-  return `<nav class="pillen" aria-label="Liga">${LIGEN.map(
+  return `<nav class="pillen" aria-label="${esc(T("fahrgast.liga_aria"))}">${LIGEN.map(
     (s) => `<a href="${ziel(s)}" class="${s.id === aktiv.id ? "an" : ""}"${s.id === aktiv.id ? ' aria-current="page"' : ""}>${esc(ligaTitel(s))}</a>`
   ).join("")}</nav>`;
 }
@@ -394,10 +404,10 @@ export type RegioHeute = { liga: Liga; heute: Uebersicht["heute"] }[];
 function regioHeuteBlock(regio: RegioHeute): string {
   const mit = regio.filter((r) => r.heute);
   if (!mit.length) return "";
-  return `<h2>Regio heute</h2><div class="liga-karten">${mit
+  return `<h2>${esc(T("worker.regio_heute"))}</h2><div class="liga-karten">${mit
     .map(
-      (r) => `<section class="kachel"><p class="caps">${esc(ligaTitel(r.liga))} · Tag ${r.heute!.tag}</p><p style="margin:4px 0 8px"><b>${esc(dreieck(r.heute!.stationen))}</b></p>
-<p class="liga-links"><a class="knopf" href="${esc(r.liga.pfad)}">Jetzt spielen</a> <a class="knopf zweit" href="${reisenBasis(r.liga)}">Reisen</a></p></section>`
+      (r) => `<section class="kachel"><p class="caps">${esc(ligaTitel(r.liga))} · ${esc(T("spiel.tag_nr", { n: r.heute!.tag }))}</p><p style="margin:4px 0 8px"><b>${esc(dreieck(r.heute!.stationen))}</b></p>
+<p class="liga-links"><a class="knopf" href="${esc(r.liga.pfad)}">${esc(T("worker.jetzt_spielen"))}</a> <a class="knopf zweit" href="${reisenBasis(r.liga)}">${esc(T("navi.reisen"))}</a></p></section>`
     )
     .join("")}</div>`;
 }
@@ -406,35 +416,35 @@ export function seiteUebersicht(u: Umgebung, d: Uebersicht, liga: Liga = HAUPT, 
   const istRegio = liga.art !== "haupt";
   const basis = reisenBasis(liga);
   const heute = d.heute
-    ? `<section class="kachel"><p class="caps">Heute · Tag ${d.heute.tag}</p><h1>${esc(dreieck(d.heute.stationen))}</h1>
-<p class="leise">Wähle deinen Start, fahre los – je seltener deine Antwort, desto weiter kommst du.</p><a class="knopf" href="${esc(liga.pfad)}">Jetzt spielen</a></section>`
+    ? `<section class="kachel"><p class="caps">${esc(T("navi.heute"))} · ${esc(T("spiel.tag_nr", { n: d.heute.tag }))}</p><h1>${esc(dreieck(d.heute.stationen))}</h1>
+<p class="leise">${esc(T("worker.waehle_start"))}</p><a class="knopf" href="${esc(liga.pfad)}">${esc(T("worker.jetzt_spielen"))}</a></section>`
     : "";
   const g = d.gestern;
   const gestern = g
-    ? `<section class="kachel"><p class="caps">${g.datum === gesternBerlin() ? "Gestern" : "Zuletzt"} unterwegs · Tag ${g.tag}</p><h2 style="margin-top:4px"><a href="${basis}${g.datum}/">${esc(dreieck(g.stationen))}</a></h2>
-<p class="leise">${esc(datumLang(g.datum))}${g.fahrten != null ? ` · ${zahl(g.fahrten)} offizielle Fahrten` : ""}</p>
+    ? `<section class="kachel"><p class="caps">${esc(g.datum === gesternBerlin() ? T("worker.gestern_unterwegs") : T("worker.zuletzt_unterwegs"))} · ${esc(T("spiel.tag_nr", { n: g.tag }))}</p><h2 style="margin-top:4px"><a href="${basis}${g.datum}/">${esc(dreieck(g.stationen))}</a></h2>
+<p class="leise">${esc(datumLang(g.datum))}${g.fahrten != null ? ` · ${esc(T("worker.n_offizielle_fahrten", { n: zahl(g.fahrten) }))}` : ""}</p>
 <div id="deine-fahrt" data-datum="${g.datum}" data-spiel="${esc(liga.id)}" data-kompakt data-link="${basis}${g.datum}/" hidden></div>
-<a class="knopf zweit" href="${basis}${g.datum}/">Zum Tag</a></section>${schwersteKarte(g.schwerste, "Schwerste Frage gestern")}`
+<a class="knopf zweit" href="${basis}${g.datum}/">${esc(T("worker.zum_tag"))}</a></section>${schwersteKarte(g.schwerste, T("worker.schwerste_gestern"))}`
     : "";
-  const letzte = d.letzte.length ? `<h2>Letzte Tage</h2><ol class="tage">${d.letzte.map((t) => tagZeile(t, liga)).join("")}</ol>` : "";
+  const letzte = d.letzte.length ? `<h2>${esc(T("worker.letzte_tage"))}</h2><ol class="tage">${d.letzte.map((t) => tagZeile(t, liga)).join("")}</ol>` : "";
   const monate = d.monate.length
-    ? `<h2>Archiv</h2><p>${d.monate
+    ? `<h2>${esc(T("worker.archiv"))}</h2><p>${d.monate
         .map((m) => `<a href="${basis}archiv/#m-${m.monat}">${esc(monatName(m.monat))}</a> <span class="leise klein">(${m.tage})</span>`)
         .join(" · ")}</p>`
     : "";
   const bahnhoefe = istRegio
-    ? `<h2>Bahnhöfe</h2><p>Alle Bahnhöfe der ${esc(ligaTitel(liga))} – mit Geschichten, Statistik und den Tagen im Tagesdreieck. <a href="/de/bahnhof/?liga=${esc(liga.id)}">Zu den Bahnhöfen</a></p>`
-    : `<h2>Bahnhöfe</h2><p>Alle ${Object.keys(ORTE).length} Bahnhöfe von Wie weit? (Bundesliga und Regio-Ligen) – mit Geschichten, Statistik und den Tagen im Tagesdreieck. <a href="/de/bahnhof/">Zu den Bahnhöfen</a></p>`;
-  const inhalt = `<p class="caps">Reisen${istRegio ? ` · ${esc(ligaTitel(liga))}` : ""}</p>${ligaPillen(liga, reisenBasis)}${heute}${gestern}${
+    ? `<h2>${esc(T("worker.bahnhoefe"))}</h2><p>${esc(T("worker.bahnhoefe_regio", { liga: ligaTitel(liga) }))} <a href="/de/bahnhof/?liga=${esc(liga.id)}">${esc(T("worker.zu_den_bahnhoefen"))}</a></p>`
+    : `<h2>${esc(T("worker.bahnhoefe"))}</h2><p>${esc(T("worker.bahnhoefe_alle", { n: Object.keys(ORTE).length }))} <a href="/de/bahnhof/">${esc(T("worker.zu_den_bahnhoefen"))}</a></p>`;
+  const inhalt = `<p class="caps">${esc(T("navi.reisen"))}${istRegio ? ` · ${esc(ligaTitel(liga))}` : ""}</p>${ligaPillen(liga, reisenBasis)}${heute}${gestern}${
     istRegio ? "" : regioHeuteBlock(regio)
-  }${letzte}${monate}${bahnhoefe}${!d.gestern ? `<p class="leise">Die erste Reise erscheint hier, sobald der erste Tag vorbei ist.</p>` : ""}`;
+  }${letzte}${monate}${bahnhoefe}${!d.gestern ? `<p class="leise">${esc(T("worker.erste_reise"))}</p>` : ""}`;
   return rahmen(
     u,
     {
-      titel: istRegio ? `Reisen – Wie weit? ${ligaTitel(liga)}` : "Reisen – Wie weit? das tägliche Bahn-Quiz",
+      titel: istRegio ? T("worker.reisen_titel_regio", { liga: ligaTitel(liga) }) : T("worker.reisen_titel"),
       beschreibung: istRegio
-        ? `Alle Tage der ${ligaTitel(liga)}: das Tagesdreieck, die Bahnhöfe, die Fragen und die häufigsten Antworten jedes Tages.`
-        : "Alle Tage von Wie weit?: das Tagesdreieck, die Fragen und die häufigsten Antworten jedes Tages.",
+        ? T("worker.reisen_beschreibung_regio", { liga: ligaTitel(liga) })
+        : T("worker.reisen_beschreibung"),
       pfad: basis,
       index: true,
       aktiv: "reisen",
@@ -449,16 +459,16 @@ export function seiteArchiv(u: Umgebung, tage: ArchivTag[], liga: Liga = HAUPT):
   const istRegio = liga.art !== "haupt";
   const nachMonat = new Map<string, ArchivTag[]>();
   for (const t of tage) nachMonat.set(t.datum.slice(0, 7), [...(nachMonat.get(t.datum.slice(0, 7)) ?? []), t]);
-  const inhalt = `<p class="caps">Reisen${istRegio ? ` · ${esc(ligaTitel(liga))}` : ""}</p><h1>Archiv</h1>${ligaPillen(liga, (s) => `${reisenBasis(s)}archiv/`)}${
+  const inhalt = `<p class="caps">${esc(T("navi.reisen"))}${istRegio ? ` · ${esc(ligaTitel(liga))}` : ""}</p><h1>${esc(T("worker.archiv"))}</h1>${ligaPillen(liga, (s) => `${reisenBasis(s)}archiv/`)}${
     tage.length
       ? [...nachMonat.entries()].map(([m, ts]) => `<h2 id="m-${m}">${esc(monatName(m))}</h2><ol class="tage">${ts.map((t) => tagZeile(t, liga)).join("")}</ol>`).join("")
-      : `<p class="leise">Noch keine abgeschlossenen Tage.</p>`
+      : `<p class="leise">${esc(T("worker.noch_keine_tage"))}</p>`
   }`;
   return rahmen(
     u,
     {
-      titel: istRegio ? `Archiv – Wie weit? ${ligaTitel(liga)}` : "Archiv – Wie weit?",
-      beschreibung: istRegio ? `Alle bisherigen Tage der ${ligaTitel(liga)} nach Monaten.` : "Alle bisherigen Tage von Wie weit? nach Monaten.",
+      titel: istRegio ? T("worker.archiv_titel_regio", { liga: ligaTitel(liga) }) : T("worker.archiv_titel"),
+      beschreibung: istRegio ? T("worker.archiv_beschreibung_regio", { liga: ligaTitel(liga) }) : T("worker.archiv_beschreibung"),
       pfad: `${reisenBasis(liga)}archiv/`,
       index: true,
       aktiv: "reisen",
@@ -471,8 +481,8 @@ export function seiteArchiv(u: Umgebung, tage: ArchivTag[], liga: Liga = HAUPT):
 export function seiteNichtGefunden(u: Umgebung, pfad: string, text: string): string {
   return rahmen(
     u,
-    { titel: "Nicht gefunden – Wie weit?", beschreibung: text, pfad, index: false, aktiv: "reisen" },
-    `<h1>Diese Reise gibt es (noch) nicht</h1><p>${esc(text)}</p><p><a class="knopf" href="/de/reisen/">Zu den Reisen</a> <a class="knopf zweit" href="/">Heute spielen</a></p>`
+    { titel: T("worker.nicht_gefunden_titel"), beschreibung: text, pfad, index: false, aktiv: "reisen" },
+    `<h1>${esc(T("worker.reise_gibt_es_nicht"))}</h1><p>${esc(text)}</p><p><a class="knopf" href="/de/reisen/">${esc(T("worker.zu_den_reisen"))}</a> <a class="knopf zweit" href="/">${esc(T("worker.heute_spielen"))}</a></p>`
   );
 }
 

@@ -32,12 +32,17 @@ od najtežeg.
 - **Millerovo pravilo:** u glavi držimo samo nekoliko stvari odjednom → grupirati informacije.
 - **Doherty:** odgovor ispod 0,4 s djeluje trenutno; sporije prekida tok.
 - **Gestalt-načela:** što je blizu ili izgleda slično, oko vidi kao cjelinu → raspored kartica i razmaci.
+- **Mjerila projekta (odluka Kresimira 24. 11. 2026, Sprint 31):** dodirna površina **najmanje 44 × 44 px** (Apple/Google;
+  WCAG 2.2 AA traži 24 px – mi strože, zbog starijih igrača); **slova najmanje 12 px** (ljestvica od 5 veličina u
+  `globals.css`: `--fs-xs` 12 px … `--fs-xl`); boje, razmaci i zaobljenja samo iz varijabli „temelja izgleda“.
 
 ### 1.3 Pristupačnost – WCAG 2.2, razina AA
 - Kontrast teksta **najmanje 4,5 : 1** (veliki tekst i elementi sučelja 3 : 1).
 - Sve dostupno **tipkovnicom i čitačem zaslona**.
 - **Ne oslanjati se samo na boju.**
 - Poštovati **„smanji pokrete“** (prefers-reduced-motion).
+- **Mjerilo projekta (24. 11. 2026):** kontrast običnog teksta **4,5 : 1 u svijetloj i tamnoj temi** (provjeriti i sitne natpise);
+  fokus uvijek vidljiv i **nikad zaklonjen** fiksnim dijelovima (2.4.11); **jedan `h1` po prikazu**, naslovi redom.
 - U Njemačkoj od lipnja 2025. vrijedi zakon o pristupačnosti (BFSG) za digitalne usluge prema potrošačima; male tvrtke
   (Kleinstunternehmen) su za usluge, koliko znamo, izuzete – **provjeriti prije objave** (Claude nije pravnik). Pravila se
   svejedno isplati poštovati: koriste svima, i starijim igračima.
@@ -88,6 +93,18 @@ pravno obvezno, i ono što igri daje šarm (kartice gradova).
 6. **Pokret prstom samo uz gumb** koji radi isto.
 
 Test na pravom mobitelu ide u testnu listu svakog sprinta koji mijenja zaslon.
+
+### 1.9 Objašnjenja preko ⓘ (Tipp)
+> Odluka Kresimira 25. 11. 2026: „uvodimo na sva mjesta u app i obavezno za nove stranice i opcije koje će doći“.
+
+**Pojam koji igraču nije odmah jasan objašnjava se jednom rečenicom iza ⓘ – ne stalnim tekstom na ekranu (pravilo 1.7).**
+
+1. Jedna zajednička komponenta `Tipp` (`web/components/Tipp.tsx`): dodir ili klik otvara oblačić, jer na mobitelu nema „prelaska mišem“.
+2. Otvoren je najviše jedan; zatvara se dodirom izvan, tipkom Esc, drugim ⓘ ili pomicanjem stranice.
+3. Tekst i oznaka za čitač zaslona uvijek u datoteci jezika (`tipp.*`); jedna kratka rečenica, najviše dvije.
+4. Dodirna površina 44 px; ⓘ nikad unutar gumba ili poveznice.
+5. **Obavezno za svaku novu stranicu i opciju:** pri izradi se pita koji pojmovi trebaju ⓘ – i ništa više (ⓘ nije mjesto za upute).
+6. Oblačići se ne otvaraju sami (vodič pri prvom dolasku je posebna stvar – uvod u 3 koraka).
 
 ---
 

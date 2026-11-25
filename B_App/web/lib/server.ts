@@ -7,6 +7,7 @@ import type { Antwort, Ergebnis, Frage } from "./typen";
 import type { Ende } from "./fahrt";
 import { D, SPIEL_ID } from "./spieldaten";
 
+import { t, tId, textDa } from "./texte";
 const URL_ = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 const KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "";
 export const SERVER_AKTIV = !!URL_ && !!KEY && process.env.NEXT_PUBLIC_WIEWEIT_LOKAL !== "1";
@@ -34,7 +35,7 @@ export function sitzung(): Promise<void> {
       const { data } = await sb().auth.getSession();
       if (data.session) return;
       const { error } = await sb().auth.signInAnonymously();
-      if (error) throw new ServerFehler(`Anmeldung fehlgeschlagen: ${error.message}`, 0);
+      if (error) throw new ServerFehler(t("server.anmeldung_fehlgeschlagen", { grund: error.message }), 0);
     })().catch((e) => {
       sitzungP = null;
       throw e;
@@ -57,14 +58,17 @@ async function rufen<T>(body: Record<string, unknown>): Promise<T> {
   void _s;
   const { data, error } = await sb().functions.invoke("fahrt", { body: spiel === "de" ? rest : { ...rest, spiel } });
   if (error) {
-    let msg = "Keine Verbindung zum Server";
+    let msg = t("fehler.keine_verbindung");
     let status = 0;
     const ctx = (error as { context?: Response }).context;
     if (ctx && typeof ctx.json === "function") {
       status = ctx.status;
       try {
         const j = await ctx.json();
-        if (j?.fehler) msg = j.fehler;
+        // Sprint 37: server šalje kod (+ vrijednosti), tekst je na jeziku igre; poruke iz baze dolaze kao tekst
+        const k = typeof j?.code === "string" ? `server.${j.code}` : "";
+        if (k && textDa(k)) msg = t(k, j.werte);
+        else if (j?.fehler) msg = j.fehler;
       } catch {
         // tijelo nije JSON
       }
@@ -86,7 +90,8 @@ export function neueId(): string {
 
 // ---------- tipovi odgovora servera ----------
 export type ServerErkennung =
-  | { typ: "treffer"; idx: number; name: string; antwort: Antwort; fahrzeug: string; korrigiert: boolean; grund?: string }
+  // anteil (Test 24. 11. 2026): udio današnjih vožnji s tim odgovorom (0–1), kad dan ima dovoljno vožnji
+  | { typ: "treffer"; idx: number; name: string; antwort: Antwort; fahrzeug: string; korrigiert: boolean; grund?: string; anteil?: number }
   | { typ: "vorschlag"; idx: number; name: string; grund?: string }
   | { typ: "mehrdeutig"; idxs: number[]; namen: string[]; grund?: string }
   | { typ: "nichts"; grund?: string };
@@ -101,6 +106,9 @@ export type ServerFahrt = {
   hin_fertig: number;
   rueck_fenster: { ab: number; bis: number | null };
   hin: ServerTeil;
+  // Test 24. 11. 2026 (transparentnost): rezultat pri dolasku na cilj i je li dan zatvoren (km konačni)
+  hin_start?: { km: number | null; km2: number | null; proz: number | null; station: string | null; radar: boolean } | null;
+  endgueltig?: boolean;
   rueck: ServerTeil | null;
   nachberechnet?: string | null; // 03d: vrijeme zadnjeg preračuna (obavijest u igri)
 };
@@ -192,7 +200,7 @@ export async function codeSenden(email: string): Promise<CodeArt> {
 export async function codeBestaetigen(email: string, code: string, art: CodeArt): Promise<{ verschoben: number; nicht_offiziell: number } | null> {
   const token = code.replace(/\s/g, "");
   const { error } = await sb().auth.verifyOtp({ email, token, type: art === "verbinden" ? "email_change" : "email" });
-  if (error) throw new ServerFehler(error.message.includes("expired") ? "Der Code ist abgelaufen oder falsch." : error.message, error.status ?? 0);
+  if (error) throw new ServerFehler(error.message.includes("expired") ? t("server.code_abgelaufen") : error.message, error.status ?? 0);
   if (art === "verbinden") return null;
   return zusammenfuehren();
 }
@@ -348,8 +356,11 @@ export type Profil = {
   heimat_ort: string | null;
   heimat_region: string | null; // „DE|BW“
   online_zeigen?: boolean; // Sprint 18 (L4): oznaka „online“ za Mitspieler, zadano isključeno
+  statistik_privat?: boolean; // Sprint 37-03: detaljna statistika skrivena od drugih
 };
-export const anzeigeName = (p: Pick<Profil, "fahrgast_nr" | "spitzname">) => p.spitzname || `Fahrgast-${p.fahrgast_nr}`;
+// Sprint 29 (odluka Kresimira 24. 11. 2026): zadano ime „Gast-“ + zadnjih 6 znamenki (u bazi ostaje 8)
+export const zadanoIme = (nr: string) => `Gast-${nr.slice(-6)}`;
+export const anzeigeName = (p: Pick<Profil, "fahrgast_nr" | "spitzname">) => p.spitzname || zadanoIme(p.fahrgast_nr);
 
 export async function profilLaden(): Promise<Profil | null> {
   await sitzung();
@@ -358,7 +369,7 @@ export async function profilLaden(): Promise<Profil | null> {
   if (!uid) return null;
   const { data, error } = await sb()
     .from("profiles")
-    .select("fahrgast_nr, spitzname, heimat_station, heimat_ort, heimat_region, online_zeigen")
+    .select("*") // Sprint 37-03: i statistik_privat (bez migracije stupca nema – zato *)
     .eq("id", uid)
     .maybeSingle();
   if (error) throw new ServerFehler(error.message, 0);
@@ -477,7 +488,7 @@ export async function datenExport(): Promise<Record<string, unknown>> {
   const ereignisse = { data: x.ereignisse ?? [] };
   return {
     erstellt: new Date().toISOString(),
-    spiel: "Wie weit? (wieweit.com) – ein Spiel von dabrory.games",
+    spiel: "Wie weit? (wieweit.com) – ein Spiel von dabrory.games", // texte:ignore – oznaka u izvozu podataka (DSGVO)
     konto: { email: u?.email ?? null, anonym: !!u?.is_anonymous, erstellt: u?.created_at ?? null },
     profil: profil.data,
     fahrten: fahrten.data,
@@ -491,6 +502,9 @@ export async function datenExport(): Promise<Record<string, unknown>> {
 }
 
 // briše korisnika i sve njegove podatke na serveru; uređaj zatim kreće kao novi anonimni putnik
+// Test 24. 11. 2026: samo u Testmodusu (server provjerava WIEWEIT_TESTMODUS) – današnje vožnje svih liga i današnji bodovi
+export const heuteLoeschen = () => rufen<{ geloescht: number }>({ aktion: "heute_loeschen" });
+
 export async function kontoLoeschen(): Promise<void> {
   await rufen<{ geloescht: boolean }>({ aktion: "konto_loeschen" });
   try {
@@ -503,7 +517,8 @@ export async function kontoLoeschen(): Promise<void> {
 async function rpc<T>(ime: string, args: Record<string, unknown> = {}): Promise<T> {
   await sitzung();
   const { data, error } = await sb().rpc(ime, args);
-  if (error) throw new ServerFehler(error.message, 400);
+  // Sprint 37-04: poruke o Fahrscheinima dolaze kao kod („fs:keine“, „fs:konto“) → tekst iz datoteke jezika
+  if (error) throw new ServerFehler(tId("fahrscheine.fehler_", /^fs:(\w+)$/.exec(error.message)?.[1], error.message), 400);
   return data as T;
 }
 export type LigaGrenzen = { erstellen: number; mitglied: number; mitglieder_pro_liga: number; premium: boolean };
@@ -535,6 +550,8 @@ export type LigaTabelle = {
   premium: boolean;
   ich_besitzer: boolean;
   zeilen: LigaZeile[];
+  spiel?: string; // Sprint 37-02 (dopuna): igra prikazanog dana (Bundesliga ili Regio)
+  spiele?: string[]; // Bundesliga + Regio lige otvorene taj dan (iste za sve)
 };
 export const meineLigen = () => rpc<MeineLigen>("meine_ligen");
 export const ligaErstellen = (name: string) => rpc<{ id: string; code: string }>("liga_erstellen", { p_name: name });
@@ -543,7 +560,70 @@ export const ligaBeitreten = (code: string) => rpc<{ liga_id: string; neu: boole
 export const ligaVerlassen = (liga: string) => rpc<null>("liga_verlassen", { p_liga: liga });
 export const ligaVerwalten = (liga: string, aktion: "umbenennen" | "link_neu" | "entfernen", wert?: string) =>
   rpc<{ name?: string; code?: string }>("liga_verwalten", { p_liga: liga, p_aktion: aktion, p_wert: wert ?? null });
-export const ligaTabelle = (liga: string, datum?: string) => rpc<LigaTabelle>("liga_tabelle", { p_liga: liga, p_datum: datum ?? null });
+export const ligaTabelle = (liga: string, datum?: string, spiel?: string | null) =>
+  rpc<LigaTabelle>("liga_tabelle", { p_liga: liga, p_datum: datum ?? null, ...(spiel ? { p_spiel: spiel } : {}) });
+// Sprint 37-02 (odluka Kresimira 25. 11. 2026): stanje dana po ligi i statistika lige (server reže po razini)
+export type LigaHeute = Record<
+  string,
+  {
+    gefahren: number;
+    mitglieder: number;
+    ich_gefahren: boolean;
+    ich_platz: number | null;
+    // dopuna 4 (redak lige): tvoj % danas, mjesto jučer, mjesto u mjesecu, tko vodi danas, Regio lige koje su članovi danas vozili
+    ich_proz?: number | null;
+    platz_gestern?: number | null;
+    monat_platz?: number | null;
+    vorne?: { name: string; proz: number; ich: boolean } | null;
+    regio?: string[];
+  }
+>;
+export type LigaStatZeile = {
+  user: string;
+  name: string;
+  ich: boolean;
+  tage: number;
+  schnitt: number | null;
+  beste: number | null;
+  siege: number;
+  serie: number;
+  serie_max: number;
+};
+export type LigaStatistik = {
+  zeitraum: "monat" | "alle";
+  von: string | null;
+  tage: number;
+  mitglieder: LigaStatZeile[];
+  rekord: { name: string; proz: number; tag: string } | null;
+  spiel?: string; // dopuna 37-02: igra statistike (Bundesliga ili Regio)
+  spiele?: string[]; // igre koje su članovi vozili u razdoblju (prvo Bundesliga)
+  heute?: string;
+  fahrten?: [string, string, string, string, number][]; // dopuna 3: [igrač, dan, od, do, km] – karta lige
+};
+export const meineLigenHeute = () => rpc<LigaHeute>("meine_ligen_heute");
+// dopuna 5 (odluke Kresimira 25. 11. 2026): odgovori člana u tablici dana – samo Konto; Konto samo danas, Abo svi dani;
+// danas tek nakon vlastite vožnje (server provodi pravila i javlja kod: liga_antworten_konto / _nur_heute / _erst_fahren)
+export type LigaAntwort = {
+  pos: number;
+  frage: string;
+  eingabe: string;
+  antwort: string | null;
+  fahrzeug: string | null;
+  km: number;
+  anteil: number | null;
+  gleich: boolean;
+  // dopuna 6 (25. 11. 2026): usporedba na istom pitanju – bez migracije 20261125235000 nema ih
+  liga_platz?: number;
+  liga_n?: number;
+  liga_beste?: { antwort: string; km: number } | null;
+  haeufigste?: { antwort: string; anteil: number } | null;
+  ohne?: number | null;
+};
+export type LigaAntworten = { von: string; nach: string; antworten: LigaAntwort[] };
+export const ligaAntworten = (liga: string, user: string, datum: string, spiel?: string | null) =>
+  rpc<LigaAntworten>("liga_antworten", { p_liga: liga, p_user: user, p_datum: datum, ...(spiel ? { p_spiel: spiel } : {}) });
+export const ligaStatistik = (liga: string, spiel?: string | null) =>
+  rpc<LigaStatistik>("liga_statistik", { p_liga: liga, ...(spiel ? { p_spiel: spiel } : {}) });
 // ---------- Sprint 18: Freundesligen – Mitspieler, blokiranje, online (odluke Kresimira 22. 11. 2026, L2–L5) ----------
 export type Mitspieler = {
   user: string;
@@ -559,6 +639,30 @@ export type MeineMitspieler = { online_zeigen: boolean | null; mitspieler: Mitsp
 export const meineMitspieler = () => rpc<MeineMitspieler>("meine_mitspieler");
 export const spielerBlockieren = (user: string) => rpc<null>("spieler_blockieren", { p_user: user });
 export const spielerEntblocken = (user: string) => rpc<null>("spieler_entblocken", { p_user: user });
+// Sprint 37-03 (odluke Kresimira 25. 11. 2026): kartica igrača – server reže po razini (gast/konto/abo), blizini i privatnosti
+export type SpielerKarteDaten = {
+  user: string;
+  name: string;
+  ich: boolean;
+  gast: boolean;
+  sicht: "gast" | "konto" | "abo";
+  stufe: BahnStufe | null;
+  abzeichen: { emoji: string; name: string }[];
+  duell: DuellWertung;
+  ligen: { id: string; name: string }[];
+  blockiert: boolean;
+  duell_offen: string | null;
+  bahnpunkte?: number | null;
+  heimat?: string | null;
+  heimat_station?: string | null;
+  h2h?: { s: number; r: number; n: number } | null;
+  heute?: { von: string; nach: string; station: string | null; km: number | null; radar: boolean; proz: number | null } | null;
+  privat: boolean;
+  details?: { fahrten: number; schnitt: number | null; beste: number | null; treffer: number | null; thema: { bereich: string; n: number; r: number } | null } | null;
+};
+export const spielerKarte = (user: string) => rpc<SpielerKarteDaten>("spieler_karte", { p_user: user });
+export const statistikPrivatEinstellen = (an: boolean) => rpc<boolean>("statistik_privat_einstellen", { p_an: an });
+export const SPIELER_GEAENDERT = "wieweit:spieler-geaendert"; // blokada iz kartice – popis Mitspieler se osvježi
 // online: igra javlja „tu sam“ samo ako je igrač oznaku uključio (oznaka zapamćena na uređaju – bez nepotrebnih poziva)
 const ONLINE_KEY = "wieweit:online";
 function onlineMerken(an: boolean) {
@@ -586,7 +690,8 @@ export const einladungsLink = (code: string) => `${window.location.origin}/?einl
 
 // ---------- Sprint 19: Duell (odluke Kresimira 20. i 22. 11. 2026) – sve preko funkcija baze duell_* ----------
 // Rješenje pitanja ne stiže prije odgovora (duell_frage bez „richtig“); vrijeme (20 s) mjeri server.
-export type DuellBereich = "geografie" | "natur" | "essen" | "sport" | "kultur" | "wissenschaft" | "alltag" | "offen" | "regional";
+// Sprint 30: tema duela = grupa Kataloga „01“…„24“ (stara područja ostaju za stara/testna pitanja)
+export type DuellBereich = string;
 export type DuellStatus = "angefragt" | "angebot" | "offen" | "laeuft" | "beendet" | "abgelaufen" | "abgelehnt" | "zurueckgezogen" | "abgebrochen";
 export type DuellErgebnis = "sieg" | "niederlage" | "remis" | null;
 export type DuellSchritt =
@@ -637,6 +742,8 @@ export type DuellDetail = {
   id: string;
   art: "liga" | "zufall" | "offen";
   status: DuellStatus;
+  modus?: "ganz" | "runden"; // Sprint 30: „runden“ = oba online, izmjena po rundama
+  runde?: number;
   liga: string | null;
   ich: { name: string; rating: number };
   gegner: { user: string; name: string; rating: number } | null;
@@ -692,7 +799,47 @@ const duellGeaendert = <T,>(p: Promise<T>) =>
     return r;
   });
 
+// Varijanta C (25. 11. 2026): otvoriti prikaz Duell – određeni duel (id) ili odmah traženje protivnika (suchen).
+// Sprint 37-03: ovdje (ne u Duell.tsx), da ga kartica igrača može koristiti bez kružnog uvoza
+export type DuellOeffnen = { id?: string; suchen?: boolean };
+export const DUELL_OEFFNEN = "wieweit:duell-oeffnen";
+export const duellOeffnen = (o: DuellOeffnen) => window.dispatchEvent(new CustomEvent<DuellOeffnen>(DUELL_OEFFNEN, { detail: o }));
 export const meineDuelle = () => rpc<MeineDuelle>("meine_duelle");
+// Sprint 37-01 (odluka Kresimira 25. 11. 2026): profil, statistika i ljestvica – server vraća samo ono što razina (gast/konto/abo) smije
+export type DuellStufe = "gast" | "konto" | "abo";
+export type DuellThemaStat = { bereich: string; n: number; r: number };
+export type DuellGegnerStat = { user: string; name: string; s: number; r: number; n: number; rolle: "lieblings" | "angst" | null };
+export type DuellProfil = {
+  stufe: DuellStufe;
+  wertung: DuellWertung;
+  platz?: number | null;
+  rangliste_fehlt?: number;
+  quote?: number | null; // 0…1
+  zeit_ms?: number | null;
+  serie?: number;
+  serie_max?: number;
+  rating_max?: number;
+  perfekt?: number;
+  perfekt_duelle?: number;
+  verlauf?: number[];
+  themen?: DuellThemaStat[];
+  gegner?: DuellGegnerStat[];
+};
+export type DuellGegnerProfil = { fremd: true; wertung: DuellWertung; thema: DuellThemaStat | null; h2h: { s: number; r: number; n: number } };
+export type DuellRangZeile = { platz: number; user?: string; name: string; rating: number; ich: boolean };
+export type DuellRangliste = {
+  gast?: boolean;
+  liste?: DuellRangZeile[];
+  ich?: { platz: number; rating: number } | null;
+  gesamt?: number;
+  min?: number;
+  ligen?: { id: string; name: string }[];
+  suche?: boolean; // lista su pogoci traženja (do 20), ne top 10
+};
+export const duellProfil = () => rpc<DuellProfil>("duell_profil");
+export const duellGegnerProfil = (user: string) => rpc<DuellGegnerProfil>("duell_profil", { p_user: user });
+export const duellRangliste = (liga: string | null, suche?: string) =>
+  rpc<DuellRangliste>("duell_rangliste", { ...(liga ? { p_liga: liga } : {}), ...(suche && suche.trim().length >= 2 ? { p_suche: suche.trim() } : {}) });
 export const duellDetail = (duell: string) => rpc<DuellDetail>("duell_detail", { p_duell: duell });
 export const duellHerausfordern = (user: string) => duellGeaendert(rpc<string>("duell_herausfordern", { p_user: user }));
 export const duellAnnehmen = (duell: string) => duellGeaendert(rpc<DuellDetail>("duell_annehmen", { p_duell: duell }));
@@ -701,6 +848,11 @@ export const duellSuchen = () => rpc<DuellSuche>("duell_suchen");
 export const duellBestaetigen = (duell: string, ja: boolean) => duellGeaendert(rpc<DuellSuche>("duell_bestaetigen", { p_duell: duell, p_ja: ja }));
 export const duellSucheBeenden = () => rpc<null>("duell_suche_beenden");
 export const duellOffenErstellen = () => duellGeaendert(rpc<string>("duell_offen_erstellen"));
+// Sprint 28 (E3): izazov poveznicom (…/?duell=KOD)
+export const duellLinkErstellen = () => duellGeaendert(rpc<{ duell: string; code: string }>("duell_link_erstellen"));
+export const duellLinkCode = (duell: string) => rpc<string | null>("duell_link_code", { p_duell: duell });
+export const duellLinkAnnehmen = (code: string) => duellGeaendert(rpc<string>("duell_link_annehmen", { p_code: code }));
+export const duellLinkUrl = (code: string) => `${typeof window !== "undefined" ? window.location.origin : "https://wieweit.com"}/?duell=${code}`;
 export const duellRundeWaehlen = (duell: string, bereich: DuellBereich) =>
   rpc<DuellFrage>("duell_runde_waehlen", { p_duell: duell, p_bereich: bereich });
 export const duellFrage = (duell: string) => rpc<DuellFrage>("duell_frage", { p_duell: duell });
@@ -711,6 +863,26 @@ export const duellFahrtenbuch = (von: string, bis: string) => rpc<DuellTag[]>("d
 // ---------- Sprint 19c: nakon duela (odluka Kresimira 23. 11. 2026) – Revanche, poziv u Freundesligu iz duela ----------
 export type EinladbareLigen = { angemeldet: boolean; gemeinsam: boolean; ligen: { id: string; name: string; eingeladen: boolean }[] };
 export type LigaDirektEinladung = { id: string; liga: string; von: string; mitglieder: number; aus_duell: boolean };
+// ---------- Sprint 37-04: Fahrscheine (odluke Kresimira 24./25. 11. 2026) – dodjela, trošenje i povrat računa baza ----------
+export type FahrscheinPosten = { art: "frei" | "abo" | "paket"; anzahl: number; bis: string | null };
+export type FahrscheineStand =
+  | { angemeldet: false }
+  | {
+      angemeldet: true;
+      gesamt: number;
+      frei: number;
+      abo: number;
+      paket: number;
+      frei_max: number;
+      start: number;
+      frei_tage: number;
+      ist_abo: boolean;
+      posten: FahrscheinPosten[];
+      heute: { fahrten: boolean; duell: boolean; plus: number };
+      paket_menge: number;
+      paket_kaufbar: boolean;
+    };
+export const fahrscheineStand = () => rpc<FahrscheineStand>("fahrscheine_stand");
 export const duellRevanche = (duell: string) => duellGeaendert(rpc<string>("duell_revanche", { p_duell: duell }));
 export const duellEinladbareLigen = (duell: string) => rpc<EinladbareLigen>("duell_einladbare_ligen", { p_duell: duell });
 export const duellLigaEinladen = (duell: string, liga: string) => rpc<null>("duell_liga_einladen", { p_duell: duell, p_liga: liga });

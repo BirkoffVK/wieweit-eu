@@ -1,10 +1,24 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
+import { t, aktuelleSprache } from "@/lib/texte";
 export const metadata: Metadata = {
-  title: "Wie weit? – das tägliche Bahn-Quiz",
-  description: "Eine Fahrt am Tag mit acht Fragen – Bundesliga und Regio-Ligen. Je seltener deine Antwort, desto weiter fährt dein Zug – und desto mehr Fläche eroberst du.",
+  title: t("meta.titel"),
+  description: t("meta.beschreibung"),
   robots: { index: false, follow: false }, // prototip: ne indeksirati
+  // Sprint 28 (H1, odluka Kresimira 24. 11. 2026): slika za dijeljenje, ikone i manifest („Zum Home-Bildschirm“)
+  metadataBase: new URL("https://wieweit.com"),
+  manifest: "/manifest.webmanifest",
+  icons: { icon: [{ url: "/icon-192.png", sizes: "192x192", type: "image/png" }], apple: "/apple-touch-icon.png" },
+  openGraph: {
+    type: "website",
+    locale: aktuelleSprache().replace("-", "_"), // Sprint 37: jezik glavne igre
+    siteName: t("meta.seitenname"),
+    title: t("meta.titel"),
+    description: t("meta.og_beschreibung"),
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: t("meta.titel") }],
+  },
+  twitter: { card: "summary_large_image", images: ["/og.png"] },
 };
 
 export const viewport: Viewport = {
@@ -26,7 +40,7 @@ const themaSkript = `try{document.documentElement.dataset.theme=localStorage.get
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="de" data-theme="hell" suppressHydrationWarning>
+    <html lang={aktuelleSprache().slice(0, 2)} data-theme="hell" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themaSkript }} />
       </head>

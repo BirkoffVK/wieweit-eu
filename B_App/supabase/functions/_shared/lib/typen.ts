@@ -1,5 +1,6 @@
 // AUTOMATSKI KOPIRANO iz web/lib/ (npm run supabase:sync) – ne uređivati ovdje.
-export type Antwort = { n: string; a: string[]; s: number; j?: number };
+// p (Test 24. 11. 2026): udio igrača s tim odgovorom (0–1) – sa servera, konačno nakon ponoći
+export type Antwort = { n: string; a: string[]; s: number; j?: number; p?: number };
 
 export type Frage = {
   id: string;
@@ -65,7 +66,7 @@ export type Tag = {
 };
 
 // Sprint 10b: izdanje igre (content/spiele.yaml)
-export type SpielInfo = { id: string; name: string; kurz: string; art: string; pfad: string; start?: string };
+export type SpielInfo = { id: string; name: string; kurz: string; art: string; pfad: string; start?: string; laender?: string[] };
 
 export type Spieldaten = {
   generiert: string;
@@ -97,6 +98,10 @@ export type Ergebnis = {
   pruefung?: { text: string; status: "offen" | "anerkannt" | "abgelehnt"; als?: string }[]; // status neprepoznatih upisa (03d)
   // 04a: nepriznati upisi pitanja; igrač kandidira jedan (nr), auto = jedini upis; offen = još se smije izabrati
   kandidatur?: { upisi: { nr: number; text: string }[]; nr: number | null; auto?: boolean; offen: boolean };
+  // Test 24. 11. 2026 (transparentnost): km i vozilo pri dolasku, kad ih je preračun promijenio; današnji udio igrača
+  km_start?: number;
+  fahrzeug_start?: string | null;
+  anteil?: number;
 };
 
 export type Modus = "hin" | "rueck";

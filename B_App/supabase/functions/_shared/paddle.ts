@@ -9,7 +9,7 @@ export const PADDLE_LIVE = Deno.env.get("PADDLE_UMGEBUNG") === "live";
 const API = PADDLE_LIVE ? "https://api.paddle.com" : "https://sandbox-api.paddle.com";
 
 export class PaddleFehler extends Error {
-  constructor(public status: number, msg: string) {
+  constructor(public status: number, msg: string, public werte?: Record<string, string | number>) {
     super(msg);
   }
 }
@@ -17,7 +17,7 @@ export class PaddleFehler extends Error {
 // poziv Paddle API-ja (JSON); greška → PaddleFehler s kratkim opisom (bez tajni)
 export async function paddleApi<T>(pfad: string, body?: unknown): Promise<T> {
   const key = Deno.env.get("PADDLE_API_KEY");
-  if (!key) throw new PaddleFehler(503, "Abo-Verwaltung ist noch nicht eingerichtet (PADDLE_API_KEY).");
+  if (!key) throw new PaddleFehler(503, "paddle_nicht_eingerichtet"); // Sprint 37: kod, tekst u igri
   const res = await fetch(`${API}${pfad}`, {
     method: body === undefined ? "GET" : "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
@@ -26,7 +26,7 @@ export async function paddleApi<T>(pfad: string, body?: unknown): Promise<T> {
   const txt = await res.text();
   if (!res.ok) {
     console.error("paddle", res.status, txt.slice(0, 500));
-    throw new PaddleFehler(502, `Paddle antwortet nicht (${res.status}).`);
+    throw new PaddleFehler(502, "paddle_antwortet_nicht", { status: res.status });
   }
   return JSON.parse(txt) as T;
 }

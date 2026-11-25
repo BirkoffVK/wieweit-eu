@@ -6,11 +6,14 @@ Ovaj direktorij definira prijelaz prototipa **Wie Weit?** iz dnevne igre sa šes
 
 | Mapa | Što je unutra |
 |---|---|
-| korijen `AC_Sprint/` | sprintovi koji se tek izvršavaju, redom (25–36); ovaj README, `PLAN_sljedeci_sprintovi.md`, `IDEJA_besplatno_sponzori.md` |
-| `Done/` | završeni i istestirani sprintovi: 00 (glavni plan), 01–06, 09–20, 22–24 |
+| korijen `AC_Sprint/` | sprintovi koji se tek izvršavaju, redom (25-0, 37 – izvršava se prvi, 37-01, 37-02, 37-03, 37-04, zatim 33–36); ovaj README, `PLAN_sljedeci_sprintovi.md`, `IDEJA_besplatno_sponzori.md` |
+| `Done/` | završeni i istestirani sprintovi: 00 (glavni plan), 01–06, 09–20, 22–32 (25–32 premješteni 25. 11. 2026) |
 | `KORIJEN-Sprint-21/` | dokumenti koji vrijede stalno: zlatna pravila UI/UX (`21_Sprint_VAZNO_UI_UX_procjena.md`) i dva prompta za duel-pitanja (`19a_Prompt_V9_…`) |
 | `Arhive-Not-Done/` | neizvršeni nacrti kao izvorni materijal: mapa `Sprint21 - prva kontrola/` (procjena, 87 nalaza, odluke, snimke, stari nacrti 25–31, ChatGPT-ova revizija) te stari 07 i 08 |
 | `_tmp/` | kopije prije izmjena – ništa se ne briše |
+
+**Podsprintovi (odluka Kresimira 25. 11. 2026):** novi posao uz postojeći sprint dobiva broj tog sprinta + „-01“, „-02“ …
+(npr. `37-01_Sprint_Duell_Statistik.md`), da brojevi sprintova ostanu pod kontrolom.
 
 ## Sprintovi koji slijede (nova numeracija – odluka Kresimira 23. 11. 2026)
 
@@ -25,6 +28,11 @@ Ovaj direktorij definira prijelaz prototipa **Wie Weit?** iz dnevne igre sa šes
 | 30 | Duell V2 | `30_Sprint_Duell_V2.md` | 29, drugi dio (29b) | 6 |
 | 31 | Pristupačnost i dosljedan izgled | `31_Sprint_Pristupacnost_i_izgled.md` | 30 | 8 |
 | 32 | Reisen i Bahnhöfe + ostatak pregleda | `32_Sprint_Reisen_Bahnhoefe_ostatak.md` | 31 | 8 |
+| **37** | **Izvršava se prvi:** izvlačenje teksta iz koda – temelj za više jezika (**izveden 25. 11., čeka test**; popis tekstova iz baze: `37a_…`) | `37_Sprint_Izvlacenje_teksta.md` | novo – odluka 25. 11.: sljedeći broj po redu, 33–36 ostaju | – |
+| 37-01 | Duell – statistika, ljestvica i razine Gast · Konto · Abo (**izveden 25. 11., čeka test**; migracija u SQL Editoru) | `37-01_Sprint_Duell_Statistik.md` | novo – 25. 11. | – |
+| 37-02 | Freunde – stanje dana, karta vožnji svih članova, statistika lige (**izveden 25. 11., čeka test**; migracija u SQL Editoru) | `37-02_Sprint_Freunde_Karte_Statistik.md` | novo – 25. 11. | – |
+| 37-03 | Kartica igrača (svuda ista), izazov na duel svima, skrivanje detaljne statistike (**izveden 25. 11., čeka test**; migracija) | `37-03_Sprint_Kartica_igraca.md` | novo – 25. 11. | – |
+| 37-04 | Fahrscheini: 5 + dnevno +1/+1 (7 dana, najviše 10), Abo 300 mjesečno (postavka), paket 2000 za 30 €; trošenje/povrat u bazi (**izveden 25. 11., čeka test**; migracija) | `37-04_Sprint_Fahrscheine.md` | novo – 25. 11. | – |
 | 33 | Test s pravim ljudima i njemački tekstovi | `33_Sprint_Test_s_ljudima_i_njemacki.md` | 21b | – |
 | 34 | Završna UX korekcija i odluka „ide / ne ide“ | `34_Sprint_Zavrsna_UX_korekcija.md` | novo (u ChatGPT-ovoj reviziji: 32) | – |
 | 35 | SEO, privatnost, sigurnost i operativa | `35_Sprint_SEO_Privatnost_Operativa.md` | 07 | – |
@@ -36,7 +44,7 @@ Ovaj direktorij definira prijelaz prototipa **Wie Weit?** iz dnevne igre sa šes
   „Dopune iz revizije“ i vrijedi kao **prijedlog** dok Kresimir ne odluči; otvorena pitanja su na kraju dokumenta.
 - ChatGPT-ovi sprintovi 32–36 iz prve verzije (pisani bez uvida u procjenu) nisu preuzeti – ChatGPT ih je u reviziji sam povukao.
 - U gotovim i arhiviranim dokumentima brojevi sprintova i putanje ostaju **stari**.
-- Sprint 25 čeka Kresimirov znak.
+- Sprintovi 25–32 izvršeni i istestirani (Kresimir, 25. 11. 2026), dokumenti u `Done/`. Sljedeći: **37** (izvlačenje teksta) – prije početka zajedno proći otvorena pravila (odjeljak 7).
 
 ## Gotovi sprintovi – izvorni redoslijed (mapa `Done/`)
 

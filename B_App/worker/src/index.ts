@@ -45,6 +45,7 @@ import {
   type Uebersicht,
   type Umgebung,
 } from "./seiten";
+import { t as T } from "./texte";
 
 export interface Env {
   ASSETS: Fetcher;
@@ -120,12 +121,12 @@ async function seite(req: Request, env: Env, u: Umgebung, pfad: string, liga: st
   const b = pfad.match(BAHNHOF);
   if (b) {
     const id = b[1].replace(/-/g, "_");
-    if (!istBahnhof(id)) return antwort(seiteNichtGefunden(u, pfad, "Diesen Bahnhof gibt es bei Wie weit? nicht."), "text/html", STUNDE, 404);
+    if (!istBahnhof(id)) return antwort(seiteNichtGefunden(u, pfad, T("worker.bahnhof_fehlt")), "text/html", STUNDE, 404);
     // jedna stranica po mjestu: podaci iz svake lige u kojoj je mjesto (najviše 2 poziva: Bundesliga + jedna Regio liga)
     const ligen = ligenVon(id);
     const r = await Promise.all(ligen.map((s) => rpc<BahnhofDaten | null>(env, "bahnhof_seite", mitSpiel({ p_id: id }, s.id)).catch(() => null)));
     const proLiga = Object.fromEntries(ligen.map((s, i) => [s.id, r[i]]));
-    if (!r.some(Boolean)) return antwort(seiteNichtGefunden(u, pfad, "Diesen Bahnhof gibt es bei Wie weit? nicht."), "text/html", 2 * MIN, 404);
+    if (!r.some(Boolean)) return antwort(seiteNichtGefunden(u, pfad, T("worker.bahnhof_fehlt")), "text/html", 2 * MIN, 404);
     return antwort(seiteBahnhof(u, id, proLiga), "text/html", STUNDE);
   }
   const z = reisenZiel(pfad);
@@ -147,11 +148,11 @@ async function seite(req: Request, env: Env, u: Umgebung, pfad: string, liga: st
       rpc<TagDaten | null>(env, "reisen_tag", mitSpiel({ p_datum: z.datum }, z.liga.id)),
       ...andere.map((l) => rpc<ArchivTag[]>(env, "reisen_archiv", mitSpiel({ p_monat: z.datum!.slice(0, 7) }, l.id)).catch(() => [] as ArchivTag[])),
     ]);
-    if (!t) return antwort(seiteNichtGefunden(u, pfad, "Ein Tag erscheint hier, sobald er vorbei ist – kurz nach Mitternacht."), "text/html", 2 * MIN, 404);
+    if (!t) return antwort(seiteNichtGefunden(u, pfad, T("worker.tag_kommt")), "text/html", 2 * MIN, 404);
     const amSelbenTag = andere.filter((_, i) => (a[i] ?? []).some((x) => x.datum === z.datum));
     return antwort(seiteTag(u, t, z.liga, amSelbenTag), "text/html", t.endgueltig ? 24 * STUNDE : 30 * MIN);
   }
-  return antwort(seiteNichtGefunden(u, pfad, "Diese Seite gibt es nicht."), "text/html", 2 * MIN, 404);
+  return antwort(seiteNichtGefunden(u, pfad, T("worker.seite_fehlt")), "text/html", 2 * MIN, 404);
 }
 
 export default {
@@ -188,7 +189,7 @@ export default {
     // Regio (10b): objavljena Regio igra je u statičnim datotekama (assets); ovamo dolazi samo ono čega nema
     if (REGIO.test(pfad) && !reisenRegio) {
       const uR: Umgebung = { origin: url.origin, supabaseUrl: env.SUPABASE_URL, publishableKey: "", indexieren: false };
-      return antwort(seiteNichtGefunden(uR, pfad, "Wie weit? Regio – diese Region kommt bald."), "text/html", 10 * MIN, 404);
+      return antwort(seiteNichtGefunden(uR, pfad, T("worker.region_bald")), "text/html", 10 * MIN, 404);
     }
 
     const istSeite = pfad.startsWith("/de/reisen/") || reisenRegio || pfad.startsWith("/de/bahnhof/") || pfad === "/sitemap.xml" || pfad === "/robots.txt";
@@ -218,7 +219,7 @@ export default {
       return r;
     } catch (e) {
       console.error("reisen", pfad, e);
-      return new Response("Die Reisen sind gerade nicht erreichbar – bitte später noch einmal versuchen.", {
+      return new Response(T("worker.nicht_erreichbar"), {
         status: 503,
         headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", "Retry-After": "60" },
       });

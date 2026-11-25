@@ -1,0 +1,183 @@
+"use client";
+// Sprint 37-02 (odluka Kresimira 25. 11. 2026, A_Doku/AC_Sprint/37-02_Sprint_Freunde_Karte_Statistik.md):
+// Freundesliga – kartica lige (mjesto danas/u mjesecu, „Zusammen erobert“), karta vožnji svih članova, statistika lige.
+// Freundesliga je uvijek nad glavnom igrom: karta, trase i polja iz HAUPT (i kad je aktivna Regio liga).
+// Trase i osvojena polja računaju se u igri iz dnevne tablice (od, do, km) – isto kao za vlastitu vožnju.
+import { SpielerName } from "./SpielerKarte";
+import { useEffect, useMemo, useState } from "react";
+import Karte, { type Strecke } from "./Karte";
+import { Tipp } from "./Tipp";
+import { HAUPT } from "@/lib/liga";
+import { hinPfad } from "@/lib/fahrt";
+import { anteilDeutschland, eroberteIds, feldFolge } from "@/lib/felder";
+import { heutigerTagFuer } from "./spiel/allgemein";
+import { ligaMonat, ligaStatistik, type LigaStatistik, type LigaTabelle } from "@/lib/server";
+import type { PfadPunkt, Tag } from "@/lib/typen";
+import { prozText } from "@/lib/spieldaten";
+
+import { t } from "@/lib/texte";
+// boje vožnji redom tablice dana (dovoljno različite i u tamnoj temi)
+const FARBEN = ["#1C6E8C", "#E8743B", "#3FAD6A", "#9B5DE5", "#D64545", "#C99A06", "#FF4FA3", "#2A8DB0", "#6B8E23", "#A0522D", "#4B6CB7", "#8A949A"];
+const SIVO = "#B9C3C3";
+const tageZwischen = (a: string, b: string) => Math.round((Date.parse(`${a}T12:00:00Z`) - Date.parse(`${b}T12:00:00Z`)) / 86400000);
+
+type Linie = { user: string; name: string; ich: boolean; farbe: string; pfad: PfadPunkt[]; km: number; ids: string[] };
+export type LigaTag = { tag: Tag | undefined; linien: Linie[]; alle: string[]; zusammen: number | null };
+
+export function useLigaTag(tab: LigaTabelle | null): LigaTag | null {
+  return useMemo(() => {
+    if (!tab) return null;
+    const nr = heutigerTagFuer(HAUPT.D.spiel?.start) - tageZwischen(tab.heute, tab.datum);
+    const tag = HAUPT.D.tage[nr - 1];
+    if (!tag) return { tag: undefined, linien: [], alle: [], zusammen: null };
+    const linien: Linie[] = [];
+    const alle = new Set<string>();
+    for (const z of tab.zeilen) {
+      if (!z.gefahren || z.radar || !z.von || !z.nach) continue;
+      try {
+        const pfad = hinPfad(HAUPT.D.netz, tag, z.von, z.nach);
+        if (pfad.length < 2) continue;
+        const km = Math.min(z.km ?? 0, pfad[pfad.length - 1].km);
+        const ids = eroberteIds(feldFolge(HAUPT.D.netz, pfad), km);
+        ids.forEach((id) => alle.add(id));
+        linien.push({ user: z.user, name: z.name, ich: z.ich, farbe: FARBEN[linien.length % FARBEN.length], pfad, km, ids });
+      } catch {
+        // trasa se ne može složiti (stari plan dana) – vožnja samo u tablici
+      }
+    }
+    return { tag, linien, alle: [...alle], zusammen: alle.size ? anteilDeutschland(alle, HAUPT.FM, HAUPT.flaeche).proz : null };
+  }, [tab]);
+}
+
+// kartica lige: mjesto danas, mjesto u mjesecu (Bahnpunkte), zajedno osvojeno
+export function LigaKopf({ ligaId, tab, lt }: { ligaId: string; tab: LigaTabelle | null; lt: LigaTag | null }) {
+  const [monatPlatz, setMonatPlatz] = useState<number | null>(null);
+  useEffect(() => {
+    ligaMonat(ligaId)
+      .then((m) => {
+        const i = m.zeilen.findIndex((z) => z.ich);
+        setMonatPlatz(i >= 0 && m.zeilen[i].punkte > 0 ? m.zeilen.filter((z) => z.punkte > m.zeilen[i].punkte).length + 1 : null);
+      })
+      .catch(() => setMonatPlatz(null));
+  }, [ligaId]);
+  if (!tab) return null;
+  const istHeute = tab.datum === tab.heute;
+  const gefahren = tab.zeilen.filter((z) => z.gefahren).length;
+  const ichIdx = tab.zeilen.findIndex((z) => z.ich && z.gefahren);
+  const ich = ichIdx >= 0 ? tab.zeilen[ichIdx] : null;
+  // isto mjesto kod jednakog postotka (kao u statistici)
+  const platz = ich ? tab.zeilen.filter((z) => z.gefahren && (z.radar ? 0 : (z.proz ?? 0)) > (ich.radar ? 0 : (ich.proz ?? 0))).length + 1 : null;
+  const kacheln: [string, string, string][] = [
+    [platz ? t("ligen.k_platz_wert", { n: platz }) : "–", istHeute ? t("ligen.k_heute") : t("ligen.k_tag"), t("tipp.liga_platz_tag")],
+    [monatPlatz ? t("ligen.k_platz_wert", { n: monatPlatz }) : "–", t("ligen.monat"), t("tipp.liga_platz_monat")],
+    [lt?.zusammen != null ? prozText(lt.zusammen) : "–", t("ligen.k_zusammen"), t("tipp.liga_zusammen")],
+  ];
+  return (
+    <div className="liga-kopf">
+      <ul className="dp-kacheln">
+        {kacheln.map(([wert, name, tipp]) => (
+          <li key={name}>
+            <b>{wert}</b>
+            <small className="leise">
+              {name}
+              <Tipp text={tipp} label={t("tipp.was_ist", { name })} />
+            </small>
+          </li>
+        ))}
+      </ul>
+      <p className="leise klein">{t("ligen.k_zeile", { m: tab.zeilen.length, n: gefahren })}</p>
+    </div>
+  );
+}
+
+// karta dana: vožnje svih članova u bojama; dodir na ime ističe jednu vožnju
+export function LigaKarte({ lt }: { lt: LigaTag | null }) {
+  const [fokus, setFokus] = useState<string | null>(null);
+  if (!lt?.tag) return null;
+  if (!lt.linien.length) return <p className="leise klein">{t("ligen.karte_leer")}</p>;
+  const f = fokus && lt.linien.some((l) => l.user === fokus) ? fokus : null;
+  const reihe = f ? [...lt.linien.filter((l) => l.user !== f), ...lt.linien.filter((l) => l.user === f)] : lt.linien;
+  const strecken: Strecke[] = reihe.map((l) => ({ pfad: l.pfad, segmente: [{ von: 0, bis: l.km, farbe: f && l.user !== f ? SIVO : l.farbe }] }));
+  const felder = f ? (lt.linien.find((l) => l.user === f)?.ids ?? []) : lt.alle;
+  return (
+    <>
+      <div className="karte-rahmen liga-karte">
+        <Karte netz={HAUPT.D.netz} felder={HAUPT.D.felder} karte={HAUPT.karte} zustand={{ hin: felder }} pfad={null} strecken={strecken} kamera="dreieck" vonIds={lt.tag.stationen} />
+      </div>
+      <div className="liga-legende" role="group" aria-label={t("ligen.karte_legende")}>
+        {lt.linien.map((l) => (
+          <button key={l.user} className={f === l.user ? "an" : ""} aria-pressed={f === l.user} onClick={() => setFokus(f === l.user ? null : l.user)}>
+            <span className="ll-punkt" style={{ background: l.farbe }} aria-hidden />
+            {l.ich ? <b>{l.name}</b> : l.name}
+          </button>
+        ))}
+        <Tipp text={t("tipp.liga_karte")} label={t("tipp.liga_karte_label")} />
+      </div>
+    </>
+  );
+}
+
+// statistika lige (Gast/Konto: tekući mjesec, Abo: sve – odlučuje server)
+export function LigaStatistikTab({ ligaId }: { ligaId: string }) {
+  const [s, setS] = useState<LigaStatistik | null>(null);
+  const [fehler, setFehler] = useState(false);
+  useEffect(() => {
+    ligaStatistik(ligaId)
+      .then((x) => {
+        setS(x);
+        setFehler(false);
+      })
+      .catch(() => setFehler(true));
+  }, [ligaId]);
+  if (fehler) return <p className="leise klein">{t("fehler.keine_verbindung")}</p>;
+  if (!s) return <p className="leise">{t("allgemein.laedt")}</p>;
+  const mit = s.mitglieder.filter((m) => m.tage > 0);
+  if (!mit.length) return <p className="leise klein">{t("ligen.st_leer")}</p>;
+  const maxSiege = mit.reduce((a, m) => (m.siege > a.siege ? m : a), mit[0]);
+  const maxSerie = mit.reduce((a, m) => (m.serie_max > a.serie_max ? m : a), mit[0]);
+  const kacheln: [string, string, string, string][] = [
+    [s.rekord ? prozText(s.rekord.proz) : "–", s.rekord?.name ?? "", t("ligen.st_rekord"), t("tipp.liga_rekord")],
+    [String(maxSiege.siege), maxSiege.siege ? maxSiege.name : "", t("ligen.st_siege_meiste"), t("tipp.liga_siege")],
+    [String(maxSerie.serie_max), maxSerie.serie_max ? maxSerie.name : "", t("ligen.st_serie_laengste"), t("tipp.liga_serie")],
+  ];
+  return (
+    <div className="dp-statistik">
+      <p className="leise klein">{s.zeitraum === "monat" ? t("ligen.st_monat") : t("ligen.st_alle")}</p>
+      <ul className="dp-kacheln">
+        {kacheln.map(([wert, wer, name, tipp]) => (
+          <li key={name}>
+            <b>{wert}</b>
+            {wer && <span className="klein ls-wer">{wer}</span>}
+            <small className="leise">
+              {name}
+              <Tipp text={tipp} label={t("tipp.was_ist", { name })} />
+            </small>
+          </li>
+        ))}
+      </ul>
+      <div className="ls-tabelle" role="table" aria-label={t("ligen.st_tabelle")}>
+        <div className="ls-zeile ls-kopf leise klein" role="row">
+          <span role="columnheader" />
+          <span role="columnheader">{t("ligen.st_tage")}</span>
+          <span role="columnheader">
+            {t("ligen.st_schnitt")}
+            <Tipp text={t("tipp.liga_schnitt")} label={t("tipp.was_ist", { name: t("ligen.st_schnitt") })} />
+          </span>
+          <span role="columnheader">{t("ligen.st_siege")}</span>
+          <span role="columnheader">{t("ligen.st_serie")}</span>
+        </div>
+        {mit.map((m) => (
+          <div key={m.user} className={m.ich ? "ls-zeile ich" : "ls-zeile"} role="row">
+            <span role="cell" className="ls-name">
+              <SpielerName user={m.user} name={m.name} />
+            </span>
+            <span role="cell">{m.tage}</span>
+            <span role="cell">{m.schnitt != null ? prozText(m.schnitt) : "–"}</span>
+            <span role="cell">{m.siege}</span>
+            <span role="cell">{m.serie}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}

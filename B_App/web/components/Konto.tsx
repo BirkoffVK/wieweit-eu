@@ -2,9 +2,11 @@
 // Račun igrača (Sprint 02, odluka 17. 11. 2026): prijava e-poštom, 6-znamenkastim kodom (bez lozinke).
 // Sprint 25-0 (odluka Kresimira 23. 11. 2026): uz to prijava Googleom – isti tok, bez koda (lib/server.ts, oauth*).
 // Bez prijave igra se anonimno na ovom uređaju; s računom su službene vožnje na svim uređajima.
+import { IconKonto } from "./Icons";
 import { useEffect, useState } from "react";
 import { SERVER_AKTIV, abmelden, codeBestaetigen, codeSenden, kontoLaden, oauthRueckkehr, oauthStarten, type CodeArt, type Konto } from "@/lib/server";
 
+import { t, tn, tx } from "@/lib/texte";
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 // Sprint 25-0: Google odbija prijavu u preglednicima unutar aplikacija (Instagram, TikTok, Facebook …) – ondje se gumb
@@ -22,11 +24,11 @@ const HINWEIS_KEY = "wieweit-konto-hinweis";
 export function anmeldeHinweis(r: { verschoben: number; nicht_offiziell: number } | null): string {
   const basis =
     r && r.verschoben > 0
-      ? "Angemeldet ✓ Deine Fahrten von diesem Gerät wurden übernommen."
-      : "Angemeldet ✓ Deine offiziellen Fahrten sind jetzt auf allen Geräten gespeichert.";
+      ? t("konto.angemeldet_uebernommen")
+      : t("konto.angemeldet_gespeichert");
   const n = r?.nicht_offiziell ?? 0;
   if (!n) return basis;
-  return `${basis} ${n} ${n === 1 ? "Fahrt gilt" : "Fahrten gelten"} jetzt als „nicht offiziell“, weil du am selben Tag schon früher gefahren bist.`;
+  return `${basis} ${tn("konto.nicht_offiziell", n)}`;
 }
 
 export function hinweisMerken(text: string) {
@@ -48,8 +50,22 @@ export type FahrgastBereich = "konto" | "abo" | "fahrtenbuch" | "erfolge" | "bil
 export const FAHRGAST_BEREICHE: FahrgastBereich[] = ["konto", "abo", "fahrtenbuch", "erfolge", "bilanz", "name", "heimat", "daten"];
 let bereichLauf = 0;
 
+// Test 24. 11. 2026 (odluka Kresimira): Konto, Abo i podaci su u dijalogu „Konto“ na Fahrgastu – skok na njih otvara dijalog
+export const KONTO_DIALOG_EVENT = "wieweit:konto-dialog";
+let kontoWunsch = false;
+export function kontoDialogWunschHolen(): boolean {
+  const w = kontoWunsch;
+  kontoWunsch = false;
+  return w;
+}
+
 export function bereichZeigen(bereich: string) {
   if (!FAHRGAST_BEREICHE.includes(bereich as FahrgastBereich)) return;
+  if (bereich === "konto" || bereich === "abo" || bereich === "daten") {
+    kontoWunsch = true; // Fahrgast ga pročita pri otvaranju, ako još nije na zaslonu
+    window.dispatchEvent(new Event(KONTO_DIALOG_EVENT));
+    return;
+  }
   const lauf = ++bereichLauf;
   const start = Date.now();
   let abbruch = false;
@@ -104,8 +120,8 @@ export function HilfeKnopf() {
   return (
     <button
       className="thema hilfe-knopf"
-      title="So funktioniert's"
-      aria-label="So funktioniert's"
+      title={t("hilfe.so_funktionierts")}
+      aria-label={t("hilfe.so_funktionierts")}
       onClick={() => window.dispatchEvent(new CustomEvent(ANSICHT_EVENT, { detail: "regeln" }))}
     >
       ?
@@ -125,16 +141,16 @@ export function KontoKnopf() {
   }, []);
   if (!SERVER_AKTIV || !konto) return null;
   const an = !konto.anonym;
-  const titel = an ? `Konto: ${konto.email}` : "Anmelden";
+  const titel = an ? t("konto.konto_email", { email: konto.email }) : t("konto.anmelden");
   return (
     <button
       className={`thema konto-knopf${an ? " an" : " gast"}`}
-      title={an ? `Angemeldet als ${konto.email}` : "Anmelden – deine Fahrten auf allen Geräten"}
+      title={an ? t("konto.angemeldet_als_titel", { email: konto.email }) : t("konto.anmelden_titel")}
       aria-label={titel}
       onClick={() => (an ? fahrgastOeffnen() : fahrgastOeffnen("konto"))}
     >
       <span className="konto-figur" aria-hidden>
-        👤
+        <IconKonto />
       </span>
       {an ? (
         <span className="konto-haken" aria-hidden>
@@ -142,7 +158,7 @@ export function KontoKnopf() {
         </span>
       ) : (
         <span className="konto-text" aria-hidden>
-          Anmelden
+          {t("konto.anmelden")}
         </span>
       )}
     </button>
@@ -159,17 +175,17 @@ export function KontoHinweis() {
     if (SERVER_AKTIV)
       oauthRueckkehr()
         .then((stand) => {
-          const t =
+          const txt =
             stand === "verbunden"
-              ? "Gespeichert ✓ Deine Fahrten sind jetzt mit deinem Google-Konto verbunden."
+              ? t("konto.google_verbunden")
               : stand === "angemeldet"
                 ? anmeldeHinweis(null)
                 : stand === "fehler"
-                  ? "Die Anmeldung mit Google hat nicht geklappt. Versuch es noch einmal oder nimm deine E-Mail."
+                  ? t("konto.google_fehler")
                   : null;
-          if (!t) return;
-          hinweisMerken(t);
-          setText(t);
+          if (!txt) return;
+          hinweisMerken(txt);
+          setText(txt);
         })
         .catch(() => {});
   }, []);
@@ -185,7 +201,7 @@ export function KontoHinweis() {
       <div className="konto-hinweis" onClick={(e) => e.stopPropagation()}>
         <p className="konto-ok">{text}</p>
         <button className="knopf haupt" onClick={schliessen} autoFocus>
-          OK
+          {t("allgemein.ok")}
         </button>
       </div>
     </div>
@@ -211,19 +227,30 @@ export function KontoBox({ kompakt = false, titel = false }: { kompakt?: boolean
       .catch(() => setKonto(null));
   }, []);
 
+  // Test 24. 11. 2026: povratak s Googlea tipkom „natrag“ – gumbi opet uključeni (vidi mitGoogle)
+  useEffect(() => {
+    const zurueck = () => setLaeuft(false);
+    const sichtbar = () => document.visibilityState === "visible" && setLaeuft(false);
+    window.addEventListener("pageshow", zurueck);
+    document.addEventListener("visibilitychange", sichtbar);
+    return () => {
+      window.removeEventListener("pageshow", zurueck);
+      document.removeEventListener("visibilitychange", sichtbar);
+    };
+  }, []);
   if (!SERVER_AKTIV || !konto) return null;
 
-  const kopf = (t: string) =>
+  const kopf = (ueberschrift: string) =>
     titel ? (
       <h3 id="fg-konto" className="fg-titel">
-        {t}
+        {ueberschrift}
       </h3>
     ) : null;
 
   async function senden(ev?: React.FormEvent) {
     ev?.preventDefault();
     const e = email.trim().toLowerCase();
-    if (!EMAIL.test(e)) return setMeldung("Bitte eine gültige E-Mail-Adresse eingeben.");
+    if (!EMAIL.test(e)) return setMeldung(t("konto.email_ungueltig"));
     setLaeuft(true);
     setMeldung(null);
     try {
@@ -239,7 +266,7 @@ export function KontoBox({ kompakt = false, titel = false }: { kompakt?: boolean
 
   async function bestaetigen(ev: React.FormEvent) {
     ev.preventDefault();
-    if (!art || !/^\d{6,10}$/.test(code.replace(/\s/g, ""))) return setMeldung("Bitte den Code aus der E-Mail eingeben.");
+    if (!art || !/^\d{6,10}$/.test(code.replace(/\s/g, ""))) return setMeldung(t("konto.code_eingeben"));
     setLaeuft(true);
     setMeldung(null);
     try {
@@ -247,7 +274,7 @@ export function KontoBox({ kompakt = false, titel = false }: { kompakt?: boolean
       if (art === "verbinden") {
         // isti igrač, sada s e-poštom: povijest je već tu
         setKonto({ anonym: false, email });
-        setFertig("Gespeichert ✓ Deine Fahrten sind jetzt mit deiner E-Mail verbunden.");
+        setFertig(t("konto.email_verbunden"));
       } else {
         // poruka se pokaže nakon osvježavanja (KontoHinweis) i ostaje do OK; igra učitava službene vožnje računa
         hinweisMerken(anmeldeHinweis(r));
@@ -261,17 +288,22 @@ export function KontoBox({ kompakt = false, titel = false }: { kompakt?: boolean
     }
   }
 
-  // Sprint 25-0: odlazak na Google; pri uspjehu se stranica napušta, pa se „laeuft“ vraća samo kod greške
+  // Sprint 25-0: odlazak na Google; pri uspjehu se stranica napušta, pa se „laeuft“ vraća samo kod greške.
+  // Test 24. 11. 2026 (Kresimir, mobitel): ako igrač s Googlea dođe natrag tipkom „natrag“, preglednik vrati stranicu iz
+  // memorije sa starim stanjem – gumbi su ostali isključeni („Code senden“ nije radio dok se dijalog ne otvori ponovo).
+  // Zato se „laeuft“ vraća i kad se stranica opet pokaže, i ako odlazak na Google za nekoliko sekundi ne uspije.
   async function mitGoogle() {
     setLaeuft(true);
     setMeldung(null);
     try {
       await oauthStarten("google");
+      window.setTimeout(() => setLaeuft(false), 5000);
     } catch (err) {
       setMeldung(err instanceof Error ? err.message : String(err));
       setLaeuft(false);
     }
   }
+
 
   // A4: odjava s porukom i čistim stanjem; adresa bez ?ansicht=… → nakon osvježavanja Heute s porukom (KontoHinweis)
   async function abmeldenJetzt() {
@@ -281,7 +313,7 @@ export function KontoBox({ kompakt = false, titel = false }: { kompakt?: boolean
       await abmelden();
       kontoSpeicherLeeren();
       hinweisMerken(
-        "Abgemeldet ✓ Du spielst auf diesem Gerät jetzt als Gast. Deine Fahrten bleiben in deinem Konto gespeichert – melde dich wieder an, um sie zu sehen."
+        t("konto.abgemeldet")
       );
       window.location.href = window.location.pathname;
     } catch (err) {
@@ -290,19 +322,20 @@ export function KontoBox({ kompakt = false, titel = false }: { kompakt?: boolean
     }
   }
 
+  // Sprint 25 (M3): prijavljeni ne vidi blok računa u Tagesbilanzu – samo u Fahrgast → Konto
+  if (!konto.anonym && kompakt) return null;
   if (!konto.anonym)
     return (
       <>
-        {kopf("Konto")}
+        {kopf(t("konto.konto"))}
         <div className="konto-box">
           {fertig && <p className="konto-ok">{fertig}</p>}
           <p>
-            Angemeldet als <b>{konto.email}</b>. Deine offiziellen Fahrten sind auf allen Geräten gespeichert.
+            {tx("konto.angemeldet_als", { email: <b key="e">{konto.email}</b> })}
           </p>
           <button className="knopf" disabled={laeuft} onClick={abmeldenJetzt}>
-            {laeuft ? "…" : "Abmelden"}
+            {laeuft ? "…" : t("konto.abmelden")}
           </button>
-          <p className="leise klein">Nach dem Abmelden spielst du auf diesem Gerät als Gast weiter. Deine Fahrten bleiben in deinem Konto gespeichert.</p>
           {meldung && <p className="meldung">{meldung}</p>}
         </div>
       </>
@@ -311,37 +344,34 @@ export function KontoBox({ kompakt = false, titel = false }: { kompakt?: boolean
   if (!offen)
     return (
       <div className="konto-box kompakt">
-        <span>📱 Deine Fahrten auf allen Geräten – mit E-Mail anmelden, ohne Passwort.</span>
+        {/* Sprint 25 (tekst, pravilo 1.7): jedan gumb govori oboje */}
         <button className="knopf" onClick={() => setOffen(true)}>
-          Anmelden
+          {t("konto.fahrten_sichern")}
         </button>
       </div>
     );
 
   return (
     <>
-    {kopf(fertig ? "Konto" : "Anmelden")}
+    {kopf(fertig ? t("konto.konto") : t("konto.anmelden"))}
     <div className="konto-box">
       {fertig && <p className="konto-ok">{fertig}</p>}
       {!fertig && !art && googleMoeglich() && (
         <>
           <button className="knopf google-knopf" type="button" disabled={laeuft} onClick={mitGoogle}>
             <img src={GOOGLE_ZEICHEN} alt="" width={40} height={40} />
-            <span>Mit Google anmelden</span>
+            <span>{t("konto.mit_google")}</span>
           </button>
           <hr className="konto-trenner" />
         </>
       )}
       {!fertig && !art && (
-        <p className="leise klein">
-          Mit deiner E-Mail meldest du dich an oder legst ein Konto an – wir schicken dir einen Code. Kein Passwort, kein Newsletter. Ohne
-          Anmeldung spielst du als Gast auf diesem Gerät.
-        </p>
+        <p className="leise klein">{t("konto.kein_passwort")}</p>
       )}
       {!art && !fertig && (
         <form className="eingabe konto-form" onSubmit={senden}>
           <label className="konto-label" htmlFor={kompakt ? "konto-email-k" : "konto-email"}>
-            E-Mail
+            {t("konto.email")}
           </label>
           <input
             id={kompakt ? "konto-email-k" : "konto-email"}
@@ -351,19 +381,19 @@ export function KontoBox({ kompakt = false, titel = false }: { kompakt?: boolean
               setEmail(e.target.value);
               setMeldung(null);
             }}
-            placeholder="deine@email.de"
+            placeholder={t("konto.email_platzhalter")}
             autoComplete="email"
             inputMode="email"
           />
           <button className="knopf haupt" disabled={laeuft || !email.trim()}>
-            {laeuft ? "…" : "Code senden"}
+            {laeuft ? "…" : t("konto.code_senden")}
           </button>
         </form>
       )}
       {art && (
         <>
           <p>
-            Wir haben dir einen Code an <b>{email}</b> geschickt. Schau auch im Spam-Ordner nach.
+            {tx("konto.code_geschickt", { email: <b key="e">{email}</b> })}
           </p>
           <form className="eingabe" onSubmit={bestaetigen}>
             <input
@@ -378,12 +408,12 @@ export function KontoBox({ kompakt = false, titel = false }: { kompakt?: boolean
               maxLength={12}
             />
             <button className="knopf haupt" disabled={laeuft || !code.trim()}>
-              {laeuft ? "…" : "Bestätigen"}
+              {laeuft ? "…" : t("konto.bestaetigen")}
             </button>
           </form>
           <div className="zeile konto-links">
             <button className="knopf" type="button" disabled={laeuft} onClick={() => senden()}>
-              Neuen Code senden
+              {t("konto.neuer_code")}
             </button>
             <button
               className="knopf"
@@ -394,7 +424,7 @@ export function KontoBox({ kompakt = false, titel = false }: { kompakt?: boolean
                 setCode("");
               }}
             >
-              Andere E-Mail
+              {t("konto.andere_email")}
             </button>
           </div>
         </>

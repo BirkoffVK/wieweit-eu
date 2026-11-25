@@ -126,6 +126,9 @@ section#deine-fahrt h2 { margin: 0 0 6px; }
 .liga-abz { display: inline-flex; gap: 2px; vertical-align: 1px; }
 .liga-abz i { font-style: normal; font-weight: 700; font-size: 0.62rem; line-height: 1; padding: 2px 3px; border-radius: 3px; background: var(--flaeche-2); color: var(--leise); }
 .az { margin: 6px 0 4px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.heute-ligen { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.bhf-suche input { width: 100%; max-width: 420px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--linie); border-radius: 12px; font: inherit; background: var(--flaeche); color: inherit; }
 .az summary { cursor: pointer; color: var(--leise); font-weight: 600; }
 .az .bahnhof-liste { margin-top: 8px; }
 .tag-ohne { display: flex; justify-content: space-between; gap: 10px; background: var(--flaeche); border: 1px solid var(--linie); border-radius: 12px; padding: 10px 14px; }

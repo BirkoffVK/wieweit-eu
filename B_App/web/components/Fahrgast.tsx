@@ -6,9 +6,11 @@
 // - bilanca iz službenih vožnji na serveru; izvoz podataka i brisanje računa (DSGVO)
 // - od 04e (odluka Kresimira 19. 11. 2026) ovdje je i statistika (prije kartica Statistik): Ø, najbolji dan, popis vožnji;
 //   u lokalnom prototipu (bez servera) statistika iz preglednika; gumb „So funktioniert's“
-import { useEffect, useMemo, useState } from "react";
+import { Tipp } from "./Tipp";
+import { PfadZeile } from "./Pfad";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Fuss, Kopf } from "./Teile";
-import { KontoBox, bereichZeigen, hinweisMerken, type FahrgastBereich } from "./Konto";
+import { ANSICHT_EVENT, KONTO_DIALOG_EVENT, KontoBox, hinweisMerken, kontoDialogWunschHolen } from "./Konto";
 import { RegelnKnopf, StatistikTeil, type FahrtZeile } from "./Ansichten";
 import Fahrtenbuch, { type FahrtbuchZeile } from "./Fahrtenbuch";
 import { AboTeil } from "./Abo";
@@ -16,7 +18,8 @@ import { ErfolgeTeil } from "./Erfolge";
 import { ABO_EVENT } from "@/lib/abo";
 import { anteilDeutschland } from "@/lib/felder";
 import { zonenDatum } from "@/lib/fahrt";
-import { D, DE_KM2, FM, REGIO, SPIEL_ID, ST, prozText } from "@/lib/spieldaten";
+import { D, SPIEL_ID, prozText } from "@/lib/spieldaten";
+import { L, LIGEN, ligaLaden, ligaName, type Liga } from "@/lib/liga";
 import { LAENDER, REGIONEN, regionName } from "@/lib/regionen";
 import {
   SERVER_AKTIV,
@@ -29,22 +32,18 @@ import {
   profilLaden,
   profilSpeichern,
   onlineEinstellen,
+  statistikPrivatEinstellen,
+  zadanoIme,
+  meinStatus,
+  meineLigen,
   type Konto,
   type MeineFahrt,
   type Profil,
 } from "@/lib/server";
 
+import { t, tn, tx, aktuelleSprache, aktuelleZone, fmtZahl } from "@/lib/texte";
 const text = (e: unknown) => (e instanceof Error ? e.message : String(e));
-// Sprint 15 (B2, prijedlog Claude, potvrdio Kresimir 20. 11. 2026): brzi skokovi ispod naslova
-const SPRUENGE: [FahrgastBereich, string][] = [
-  ["konto", "Konto"],
-  ["abo", "Abo"],
-  ["fahrtenbuch", "Fahrtenbuch"],
-  ["erfolge", "Erfolge"], // Sprint 20
-  ["bilanz", "Bilanz"],
-  ["name", "Profil"],
-  ["daten", "Daten"],
-];
+// Test 24. 11. 2026: traka skokova (SPRUENGE) maknuta – stranica je kraća; id-ovi fg-… ostaju za bereichZeigen
 type ProfilTeil = Partial<Omit<Profil, "fahrgast_nr">>;
 
 export function FahrgastAnsicht({ nav }: { nav: React.ReactNode }) {
@@ -53,11 +52,22 @@ export function FahrgastAnsicht({ nav }: { nav: React.ReactNode }) {
   const [fahrten, setFahrten] = useState<MeineFahrt[] | null>(null);
   const [archiv, setArchiv] = useState(false); // 06a: pravo na detalje starijih vožnji
   const [fehler, setFehler] = useState<string | null>(null);
+  const [kontoOffen, setKontoOffen] = useState(false);
+  // dijalog „Konto“ otvaraju i poveznice s drugih mjesta (npr. „Jetzt anmelden“) – bereichZeigen("konto" | "abo" | "daten")
+  useEffect(() => {
+    if (kontoDialogWunschHolen()) setKontoOffen(true);
+    const auf = () => {
+      kontoDialogWunschHolen();
+      setKontoOffen(true);
+    };
+    window.addEventListener(KONTO_DIALOG_EVENT, auf);
+    return () => window.removeEventListener(KONTO_DIALOG_EVENT, auf);
+  }, []);
 
   useEffect(() => {
     if (!SERVER_AKTIV) return;
     profilLaden()
-      .then((p) => (p ? setProfil(p) : setFehler("Dein Fahrgast-Profil wurde nicht gefunden.")))
+      .then((p) => (p ? setProfil(p) : setFehler(t("fahrgast.profil_nicht_gefunden"))))
       .catch((e) => setFehler(text(e)));
     kontoLaden()
       .then(setKonto)
@@ -78,56 +88,49 @@ export function FahrgastAnsicht({ nav }: { nav: React.ReactNode }) {
     <main className="seite ohne-karte">
       <Kopf nav={nav} />
       <section className="karte-text">
-        <h2 className="ansicht-titel">Fahrgast</h2>
+        {/* Test 24. 11. 2026 (Kresimir): Spitzname desno u retku naslova; „✓ angemeldet“ maknut (kvačica je u zaglavlju) */}
+        <PfadZeile
+          titel={t("pfad.fahrgast")}
+          rechts={
+            SERVER_AKTIV && profil ? (
+              <>
+                <b>{anzeigeName(profil)}</b>
+                {/* Test 24. 11. 2026 (odluka Kresimira): Konto, Abo, Zahlung & Rechnungen i podaci u dijalogu */}
+                {/* Test 24. 11. 2026 (Kresimir): „Konto & Abo“ zeleno, isti zeleni kao gumb stanja Aboa u dijalogu */}
+                <button className="knopf klein gruen" onClick={() => setKontoOffen(true)} aria-haspopup="dialog">
+                  {t("fahrgast.konto_abo")}
+                </button>
+              </>
+            ) : null
+          }
+        />
         {!SERVER_AKTIV ? (
           <>
-            <p className="leise">Im lokalen Prototyp (ohne Server) gibt es keine Fahrgast-Daten – hier deine Fahrten auf diesem Gerät.</p>
+            <p className="leise">{t("fahrgast.lokal")}</p>
             <StatistikTeil />
-            <h3 className="abstand">Hilfe</h3>
+            <h3 className="abstand">{t("fahrgast.hilfe")}</h3>
             <RegelnKnopf />
           </>
         ) : (
           <>
             {/* Sprint 15 (B1, prijedlog Claude, potvrdio Kresimir 20. 11. 2026): Konto · Abo · Fahrtenbuch · Bilanz ·
                 Name · Heimat · Daten · Hilfe; svaki odjeljak ima id fg-… (skokovi, Konto.tsx bereichZeigen) */}
-            <nav className="fg-spruenge" aria-label="Bereiche">
-              {SPRUENGE.map(([b, name]) => (
-                <button key={b} type="button" onClick={() => bereichZeigen(b)}>
-                  {name}
-                </button>
-              ))}
-            </nav>
+            {/* Test 24. 11. 2026 (odluke Kresimira): bez trake skokova i bez naslova s objašnjenjima – stranica je kraća.
+                Redoslijed: kartica bodova (→ stranica Erfolge) · 6 liga (2 × 3) · Fahrtenbuch i Bilanz odabrane lige · Profil … */}
             {fehler && <p className="meldung">{fehler}</p>}
-            <KontoBox titel />
-            <h3 className="abstand" id="fg-abo">
-              Abo
-            </h3>
-            <AboTeil anonym={konto?.anonym ?? true} />
-            {fahrten && (
-              <>
-                <h3 className="abstand" id="fg-fahrtenbuch">
-                  Fahrtenbuch
-                </h3>
-                <Fahrtenbuch liste={fahrtZeilen(fahrten)} archiv={archiv} />
-              </>
-            )}
-            {/* Sprint 20 (odluke Kresimira 23. 11. 2026): Bahnpunkte, razina, Erfolge po ligi, značke */}
-            <h3 className="abstand" id="fg-erfolge">
-              Erfolge &amp; Bahnpunkte
-            </h3>
-            <ErfolgeTeil />
-            {/* Sprint 12: bilanca aktivne lige, Fahrtenbuch svih liga */}
-            <BilanzTeil fahrten={fahrten && fahrten.filter((f) => f.spiel === SPIEL_ID)} anonym={konto?.anonym ?? true} />
-            {!profil && !fehler && <p className="leise">Lädt …</p>}
+            <div id="fg-erfolge">
+              <ErfolgeTeil karte />
+            </div>
+            {fahrten ? <FahrtenTeil fahrten={fahrten} archiv={archiv} /> : <p className="leise">{t("allgemein.laedt")}</p>}
+            {!profil && !fehler && <p className="leise">{t("allgemein.laedt")}</p>}
             {profil && (
               <>
                 <NameTeil profil={profil} setProfil={setProfil} />
                 <HeimatTeil profil={profil} setProfil={setProfil} />
               </>
             )}
-            <DatenTeil anonym={konto?.anonym ?? true} />
-            <h3 className="abstand">Hilfe</h3>
-            <RegelnKnopf />
+            {/* Test 24. 11. 2026: Konto, Abo i podaci više nisu na dnu – u dijalogu „Konto“ (gumb gore); „Hilfe“ maknuta */}
+            {kontoOffen && <KontoDialog anonym={konto?.anonym ?? true} zu={() => setKontoOffen(false)} />}
           </>
         )}
       </section>
@@ -152,7 +155,7 @@ function NameTeil({ profil, setProfil }: { profil: Profil; setProfil: (p: Profil
       const p = await profilSpeichern({ spitzname: neu });
       setProfil(p);
       setWert(p.spitzname ?? "");
-      setOk(p.spitzname ? "Gespeichert ✓" : `Du heißt wieder Fahrgast-${p.fahrgast_nr}.`);
+      setOk(p.spitzname ? t("allgemein.gespeichert") : t("fahrgast.heisst_wieder", { name: zadanoIme(p.fahrgast_nr) }));
     } catch (e) {
       setMeldung(text(e));
     } finally {
@@ -160,18 +163,13 @@ function NameTeil({ profil, setProfil }: { profil: Profil; setProfil: (p: Profil
     }
   }
 
+  // Test 24. 11. 2026 (odluke Kresimira): bez naslova; polje i „Online-Status zeigen“ u retku, ispod „Speichern“ i „Entfernen“
+  // (Entfernen = opet zadano ime „Gast-…“)
   return (
     <>
-      <h3 className="abstand" id="fg-name">
-        Dein Name im Spiel
-      </h3>
-      <div className="konto-box">
-        <p className="fg-name">{anzeigeName(profil)}</p>
-        <p className="leise klein">
-          So sehen dich andere in deinen Freundesligen. Deinen echten Namen fragen wir nie. Ohne Spitzname heißt du
-          Fahrgast-{profil.fahrgast_nr}.
-        </p>
-        <form className="eingabe" onSubmit={(e) => speichern(wert.trim() || null, e)}>
+      <div className="konto-box abstand" id="fg-name">
+        <form className="fg-name-form" onSubmit={(e) => speichern(wert.trim() || null, e)}>
+          <div className="fg-name-reihe">
           <input
             value={wert}
             onChange={(e) => {
@@ -179,22 +177,25 @@ function NameTeil({ profil, setProfil }: { profil: Profil; setProfil: (p: Profil
               setMeldung(null);
               setOk(null);
             }}
-            placeholder="Spitzname (3–20 Zeichen)"
+            placeholder={t("fahrgast.spitzname")}
+            aria-label={t("fahrgast.spitzname_aria")}
             maxLength={20}
             autoComplete="nickname"
           />
-          <button className="knopf haupt" disabled={laeuft || wert.trim() === (profil.spitzname ?? "")}>
-            {laeuft ? "…" : "Speichern"}
-          </button>
+          <OnlineSchalter profil={profil} setProfil={setProfil} />
+          <PrivatSchalter profil={profil} setProfil={setProfil} />
+          </div>
+          <div className="zeile">
+            <button className="knopf haupt" disabled={laeuft || wert.trim() === (profil.spitzname ?? "")}>
+              {laeuft ? "…" : t("allgemein.speichern")}
+            </button>
+            <button className="knopf" type="button" disabled={laeuft || !profil.spitzname} onClick={() => speichern(null)}>
+              {t("fahrgast.entfernen")}
+            </button>
+          </div>
         </form>
-        {profil.spitzname && (
-          <button className="knopf" type="button" disabled={laeuft} onClick={() => speichern(null)}>
-            Spitzname entfernen
-          </button>
-        )}
         {ok && <p className="konto-ok">{ok}</p>}
         {meldung && <p className="meldung">{meldung}</p>}
-        <OnlineSchalter profil={profil} setProfil={setProfil} />
       </div>
     </>
   );
@@ -219,9 +220,37 @@ function OnlineSchalter({ profil, setProfil }: { profil: Profil; setProfil: (p: 
     <>
       <label className="schalter-zeile">
         <input type="checkbox" checked={!!profil.online_zeigen} disabled={laeuft} onChange={(e) => umschalten(e.target.checked)} />
-        <span>Online-Status zeigen</span>
+        <span>{t("fahrgast.online_zeigen")}</span>
       </label>
-      <p className="leise klein">Mitspieler aus deinen Freundesligen sehen dann 🟢, wenn du gerade spielst. Standard: aus.</p>
+      {meldung && <p className="meldung">{meldung}</p>}
+    </>
+  );
+}
+
+// Sprint 37-03 (odluka Kresimira 25. 11. 2026): detaljnu statistiku igrač smije sakriti od drugih, osnovnu ne
+function PrivatSchalter({ profil, setProfil }: { profil: Profil; setProfil: (p: Profil) => void }) {
+  const [laeuft, setLaeuft] = useState(false);
+  const [meldung, setMeldung] = useState<string | null>(null);
+  async function umschalten(an: boolean) {
+    setLaeuft(true);
+    setMeldung(null);
+    try {
+      setProfil({ ...profil, statistik_privat: await statistikPrivatEinstellen(an) });
+    } catch (e) {
+      setMeldung(e instanceof Error ? e.message : String(e));
+    } finally {
+      setLaeuft(false);
+    }
+  }
+  return (
+    <>
+      <label className="schalter-zeile">
+        <input type="checkbox" checked={!!profil.statistik_privat} disabled={laeuft} onChange={(e) => umschalten(e.target.checked)} />
+        <span>
+          {t("fahrgast.statistik_privat")}
+          <Tipp text={t("tipp.statistik_privat")} label={t("tipp.was_ist", { name: t("fahrgast.statistik_privat") })} />
+        </span>
+      </label>
       {meldung && <p className="meldung">{meldung}</p>}
     </>
   );
@@ -231,7 +260,7 @@ function OnlineSchalter({ profil, setProfil }: { profil: Profil; setProfil: (p: 
 function HeimatTeil({ profil, setProfil }: { profil: Profil; setProfil: (p: Profil) => void }) {
   const [laeuft, setLaeuft] = useState(false);
   const [meldung, setMeldung] = useState<string | null>(null);
-  const stationen = useMemo(() => [...D.netz.orte].sort((a, b) => a.name.localeCompare(b.name, "de")), []);
+  const stationen = useMemo(() => [...D.netz.orte].sort((a, b) => a.name.localeCompare(b.name, aktuelleSprache())), []);
   const zuhause = !profil.heimat_station && !profil.heimat_ort;
 
   async function speichern(p: ProfilTeil) {
@@ -248,42 +277,25 @@ function HeimatTeil({ profil, setProfil }: { profil: Profil; setProfil: (p: Prof
 
   return (
     <>
-      <h3 className="abstand" id="fg-heimat">
-        Heimat
-      </h3>
-      <div className="konto-box">
-        <p>
-          {zuhause ? (
-            <>
-              🏠 <b>Zuhause</b> – keine Angaben.
-            </>
-          ) : (
-            <>
-              {profil.heimat_station && (
-                <>
-                  🚉 <b>{ST[profil.heimat_station]?.name ?? profil.heimat_station}</b>{" "}
-                  {/* 05d: poveznica na stranicu stanice (Worker, /de/bahnhof/…) – odluka Kresimira 19. 11. 2026 */}
-                  <a className="klein" href={`/de/bahnhof/${profil.heimat_station.replace(/_/g, "-")}/`}>
-                    Bahnhofsseite
-                  </a>
-                </>
-              )}
-              {profil.heimat_station && profil.heimat_ort && " · "}
-              {profil.heimat_ort && (
-                <>
-                  📍 <b>{profil.heimat_ort}</b> <span className="leise">({regionName(profil.heimat_region)})</span>
-                </>
-              )}
-            </>
-          )}
-        </p>
-        <p className="leise klein">
-          Freiwillig. Wir speichern nur den Bahnhof und/oder den Ort mit Bundesland bzw. Kanton – keine Adresse, keine Postleitzahl.
-        </p>
+      {/* Test 24. 11. 2026 (Kresimir): bez naslova „Heimat“ i bez ponovljenog sažetka – izbor sam pokazuje kolodvor;
+          poveznica na stranicu kolodvora ostaje uz polje, spremljeno mjesto stoji uz pretragu */}
+      <div className="konto-box abstand" id="fg-heimat">
         <label className="fg-feld">
-          <span>Heimatbahnhof</span>
+          <span>
+            {t("fahrgast.heimatbahnhof")}
+            <Tipp text={t("tipp.heimat")} label={t("tipp.was_ist", { name: t("fahrgast.heimatbahnhof") })} />
+            {profil.heimat_station && (
+              <>
+                {" · "}
+                {/* 05d: poveznica na stranicu stanice (Worker, /de/bahnhof/…) – odluka Kresimira 19. 11. 2026 */}
+                <a className="klein" href={`/de/bahnhof/${profil.heimat_station.replace(/_/g, "-")}/`}>
+                  {t("fahrgast.bahnhofsseite")}
+                </a>
+              </>
+            )}
+          </span>
           <select value={profil.heimat_station ?? ""} disabled={laeuft} onChange={(e) => speichern({ heimat_station: e.target.value || null })}>
-            <option value="">– keiner –</option>
+            <option value="">{t("fahrgast.keiner")}</option>
             {stationen.map((s) => (
               <option key={s.id} value={s.id}>
                 {s.name}
@@ -291,11 +303,16 @@ function HeimatTeil({ profil, setProfil }: { profil: Profil; setProfil: (p: Prof
             ))}
           </select>
         </label>
+        {profil.heimat_ort && (
+          <p className="klein">
+            📍 <b>{profil.heimat_ort}</b> <span className="leise">({regionName(profil.heimat_region)})</span>
+          </p>
+        )}
         <OrtSuche disabled={laeuft} onWahl={(ort, region) => speichern({ heimat_ort: ort, heimat_region: region })} />
         <div className="zeile">
           {profil.heimat_ort && (
             <button className="knopf" type="button" disabled={laeuft} onClick={() => speichern({ heimat_ort: null, heimat_region: null })}>
-              Ort entfernen
+              {t("fahrgast.ort_entfernen")}
             </button>
           )}
           {!zuhause && (
@@ -305,7 +322,7 @@ function HeimatTeil({ profil, setProfil }: { profil: Profil; setProfil: (p: Prof
               disabled={laeuft}
               onClick={() => speichern({ heimat_station: null, heimat_ort: null, heimat_region: null })}
             >
-              Zurück zu „Zuhause“
+              {t("fahrgast.heimat_loeschen")}
             </button>
           )}
         </div>
@@ -373,19 +390,19 @@ function OrtSuche({ disabled, onWahl }: { disabled: boolean; onWahl: (ort: strin
 
   return (
     <div className="fg-feld">
-      <span>Ort (freiwillig)</span>
+      <span>{t("fahrgast.ort_freiwillig")}</span>
       <div className="fg-ort">
-        <select value={land} disabled={disabled} onChange={(e) => setLand(e.target.value)} aria-label="Land">
+        <select value={land} disabled={disabled} onChange={(e) => setLand(e.target.value)} aria-label={t("fahrgast.land")}>
           {Object.entries(LAENDER).map(([k, v]) => (
             <option key={k} value={k}>
               {v}
             </option>
           ))}
         </select>
-        <input value={q} disabled={disabled} onChange={(e) => setQ(e.target.value)} placeholder="Ort oder PLZ" inputMode="search" autoComplete="off" />
+        <input value={q} disabled={disabled} onChange={(e) => setQ(e.target.value)} placeholder={t("fahrgast.ort_oder_plz")} inputMode="search" autoComplete="off" />
       </div>
-      {laden && <p className="leise klein">Ortsliste wird geladen …</p>}
-      {fehler && <p className="meldung">Die Ortsliste konnte nicht geladen werden.</p>}
+      {laden && <p className="leise klein">{t("fahrgast.ortsliste_laedt")}</p>}
+      {fehler && <p className="meldung">{t("fahrgast.ortsliste_fehler")}</p>}
       {treffer.length > 0 && (
         <ul className="fg-treffer">
           {treffer.map(({ e: [ort, r, plz] }) => (
@@ -409,9 +426,9 @@ function OrtSuche({ disabled, onWahl }: { disabled: boolean; onWahl: (ort: strin
         </ul>
       )}
       {q.trim().length >= 2 && !laden && !fehler && ORT_CACHE[land] && treffer.length === 0 && (
-        <p className="leise klein">Kein Ort gefunden.</p>
+        <p className="leise klein">{t("fahrgast.kein_ort")}</p>
       )}
-      <p className="leise klein">Ortsliste: GeoNames (CC BY 4.0)</p>
+      <p className="leise klein">{t("fahrgast.ortsliste_quelle")}</p>
     </div>
   );
 }
@@ -444,10 +461,10 @@ function fahrtZeilen(alle: MeineFahrt[]): FahrtbuchZeile[] {
     .sort((a, b) => b.datum.localeCompare(a.datum));
 }
 
-function bilanz(alle: MeineFahrt[]) {
+function bilanz(alle: MeineFahrt[], liga: Liga) {
   const off = alle.filter((f) => !f.superseded_at);
   const ids = off.flatMap((f) => [...(f.hin_result?.ids ?? []), ...(f.rueck_result?.ids ?? [])]);
-  const g = anteilDeutschland(ids, FM, DE_KM2);
+  const g = anteilDeutschland(ids, liga.FM, liga.flaeche);
   const tage = [...new Set(off.map((f) => f.datum).filter(Boolean))].sort();
   let best = 0;
   let lauf = 0;
@@ -459,7 +476,7 @@ function bilanz(alle: MeineFahrt[]) {
     vorher = n;
   }
   // tekući niz vrijedi ako je zadnja službena vožnja danas ili jučer
-  const aktuell = vorher !== null && tagNr(zonenDatum(Date.now())) - vorher <= 1 ? lauf : 0;
+  const aktuell = vorher !== null && tagNr(zonenDatum(Date.now(), aktuelleZone())) - vorher <= 1 ? lauf : 0;
   return {
     fahrten: off.length,
     weiteste: Math.max(0, ...off.map((f) => (f.hin_result?.radar ? 0 : (f.hin_result?.km ?? 0) + (f.rueck_result?.km ?? 0)))),
@@ -479,69 +496,92 @@ function bilanz(alle: MeineFahrt[]) {
   };
 }
 
-function BilanzTeil({ fahrten, anonym }: { fahrten: MeineFahrt[] | null; anonym: boolean }) {
-  if (!fahrten)
-    return (
-      <>
-        <h3 className="abstand" id="fg-bilanz">
-          Deine Bilanz
-        </h3>
-        <p className="leise">Lädt …</p>
-      </>
-    );
-  const b = bilanz(fahrten);
+// Test 24. 11. 2026 (odluke Kresimira): 6 liga u dva reda po tri; odabrana liga mijenja Fahrtenbuch i Bilanz
+function FahrtenTeil({ fahrten, archiv }: { fahrten: MeineFahrt[]; archiv: boolean }) {
+  const [spiel, setSpiel] = useState(SPIEL_ID);
+  const [liga, setLiga] = useState<Liga | null>(L);
+  useEffect(() => {
+    if (spiel === L.id) return setLiga(L);
+    setLiga(null);
+    let weg = false;
+    ligaLaden(spiel)
+      .then((x) => !weg && setLiga(x))
+      .catch(() => !weg && setLiga(null));
+    return () => {
+      weg = true;
+    };
+  }, [spiel]);
+  const meine = fahrten.filter((f) => f.spiel === spiel);
   return (
     <>
-      <h3 className="abstand" id="fg-bilanz">
-        Deine Bilanz
-      </h3>
-      <div className="stat-kacheln">
+      {LIGEN.length > 1 && (
+        <div className="mehr-raster" id="fg-fahrtenbuch" role="tablist" aria-label={t("fahrgast.liga_aria")}>
+          {LIGEN.map((s) => (
+            <button key={s.id} role="tab" aria-selected={s.id === spiel} className={s.id === spiel ? "knopf haupt" : "knopf"} onClick={() => setSpiel(s.id)}>
+              {/* Test 24. 11. 2026 (odluka Kresimira): na uskom ekranu kratko („Nord“), „Regio“ se podrazumijeva */}
+              <span className="name-lang">{ligaName(s)}</span>
+              <span className="name-kurz">{s.art === "regio" ? s.kurz || ligaName(s) : ligaName(s)}</span>
+            </button>
+          ))}
+        </div>
+      )}
+      <Fahrtenbuch key={spiel} liste={fahrtZeilen(meine)} archiv={archiv} />
+      {liga && liga.id === spiel ? <BilanzTeil fahrten={meine} liga={liga} /> : <p className="leise">{t("allgemein.laedt")}</p>}
+    </>
+  );
+}
+
+function BilanzTeil({ fahrten, liga }: { fahrten: MeineFahrt[]; liga: Liga }) {
+  const b = bilanz(fahrten, liga);
+  const regio = liga.info.art === "regio";
+  return (
+    <>
+      {/* Test 24. 11. 2026: bez naslova „Deine Bilanz · …“ – liga je odabrana gumbom iznad; 9. polje = Deine Karte */}
+      <div className="stat-kacheln" id="fg-bilanz">
         <div>
           <b>{b.fahrten}</b>
-          <span>Offizielle Fahrten</span>
+          <span>{t("stat.offizielle_fahrten")}</span>
         </div>
         <div>
-          <b>{Math.round(b.weiteste).toLocaleString("de-DE")} km</b>
-          <span>Weiteste Fahrt</span>
+          <b>{t("einheit.km", { n: fmtZahl(Math.round(b.weiteste)) })}</b>
+          <span>{t("stat.weiteste_fahrt")}</span>
         </div>
         <div>
           <b>{prozText(b.proz)}</b>
-          <span>{REGIO ? `${D.spiel?.kurz ?? "Region"} erobert` : "Deutschland erobert"}</span>
+          <span>{regio ? t("stat.region_erobert", { region: liga.info.kurz || t("stat.region") }) : t("stat.land_erobert")}</span>
         </div>
         <div>
           <b>{b.aktuell}</b>
-          <span>Serie (Tage)</span>
+          <span>{t("stat.serie")}</span>
         </div>
         <div>
           <b>{b.best}</b>
-          <span>Längste Serie</span>
+          <span>{t("stat.laengste_serie")}</span>
         </div>
         <div>
           <b>{b.geblitzt}</b>
-          <span>📸 Geblitzt</span>
+          <span>{t("stat.geblitzt")}</span>
         </div>
         <div>
           <b>{prozText(b.schnitt)}</b>
-          <span>Ø pro Tag</span>
+          <span>{t("stat.schnitt_tag")}</span>
         </div>
         <div>
           <b>{prozText(b.besterTag)}</b>
-          <span>Bester Tag</span>
+          <span>{t("stat.bester_tag")}</span>
         </div>
-        <div>
-          <b>{Math.round(b.km2 / 1000).toLocaleString("de-DE")}k</b>
-          <span>km² gesamt</span>
-        </div>
+        {/* Sprint 29 (D1): Karte više nije u navigaciji – ovdje (prikazuje kartu lige iz zaglavlja) */}
+        <button type="button" className="stat-karte" onClick={() => window.dispatchEvent(new CustomEvent(ANSICHT_EVENT, { detail: "karte" }))}>
+          <b aria-hidden>🗺️</b>
+          <span>{t("pfad.deine_karte")}</span>
+        </button>
       </div>
       {b.nichtOffiziell > 0 && (
         <p className="leise klein">
-          Dazu {b.nichtOffiziell} {b.nichtOffiziell === 1 ? "Fahrt" : "Fahrten"} „nicht offiziell“ (am selben Tag schon früher gefahren) – zählen nicht.
+          {/* Sprint 25 (J7): gramatika + kraće */}
+          {tn("stat.nicht_offiziell", b.nichtOffiziell)}
         </p>
       )}
-      <p className="leise klein">
-        Gezählt werden deine offiziellen Fahrten auf dem Server
-        {anonym ? " – bisher nur von diesem Gerät. Mit deiner E-Mail siehst du sie auf allen Geräten." : "."}
-      </p>
     </>
   );
 }
@@ -551,6 +591,18 @@ function DatenTeil({ anonym }: { anonym: boolean }) {
   const [frage, setFrage] = useState(false);
   const [laeuft, setLaeuft] = useState(false);
   const [meldung, setMeldung] = useState<string | null>(null);
+  // Sprint 32 (N3): prije brisanja reći što biva s Aboom i s ligama koje igrač organizira – kako poslužitelj stvarno radi
+  // (laufendes Abo: brisanje se odbija dok se ne otkaže; vlastite Freundesligen: organizacija ide sljedećem članu)
+  const [folgen, setFolgen] = useState<{ abo: boolean; ligen: number } | null>(null);
+  useEffect(() => {
+    if (!frage) return;
+    Promise.all([meinStatus().catch(() => null), meineLigen().catch(() => null)]).then(([st, l]) =>
+      setFolgen({
+        abo: !!st?.abo?.aktiv && st.abo.quelle === "abo" && !st.abo.gekuendigt_zum,
+        ligen: l?.ligen.filter((x) => x.rolle === "besitzer").length ?? 0,
+      })
+    );
+  }, [frage]);
 
   async function herunterladen() {
     setLaeuft(true);
@@ -560,7 +612,7 @@ function DatenTeil({ anonym }: { anonym: boolean }) {
       const url = URL.createObjectURL(new Blob([JSON.stringify(d, null, 2)], { type: "application/json" }));
       const a = document.createElement("a");
       a.href = url;
-      a.download = `wieweit-meine-daten-${zonenDatum(Date.now())}.json`;
+      a.download = `wieweit-meine-daten-${zonenDatum(Date.now(), aktuelleZone())}.json`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -581,7 +633,8 @@ function DatenTeil({ anonym }: { anonym: boolean }) {
       try {
         for (const k of Object.keys(localStorage)) if (k.startsWith("wieweit")) localStorage.removeItem(k);
       } catch {}
-      hinweisMerken("Gelöscht ✓ Dein Konto und alle deine Fahrten sind entfernt. Du spielst jetzt als neuer Fahrgast.");
+      // Sprint 25 (N6): gost nije imao račun
+      hinweisMerken(anonym ? t("daten.geloescht_profil") : t("daten.geloescht_konto"));
       window.location.href = "/";
     } catch (e) {
       setMeldung(text(e));
@@ -589,19 +642,12 @@ function DatenTeil({ anonym }: { anonym: boolean }) {
     }
   }
 
-  const was = anonym ? "Meine Daten löschen" : "Konto löschen";
+  const was = anonym ? t("daten.meine_daten_loeschen") : t("daten.konto_loeschen");
   return (
     <>
-      <h3 className="abstand" id="fg-daten">
-        Deine Daten
-      </h3>
-      <div className="konto-box">
-        <p className="leise klein">
-          Alles, was der Server über dich speichert: Fahrgast-Name, Heimat, deine offiziellen Fahrten und Antworten
-          {anonym ? "" : " und deine E-Mail-Adresse"}.
-        </p>
+      <div className="konto-box" id="fg-daten">
         <button className="knopf" type="button" disabled={laeuft} onClick={herunterladen}>
-          Meine Daten herunterladen
+          {t("daten.herunterladen")}
         </button>
         {!frage ? (
           <button className="knopf" type="button" disabled={laeuft} onClick={() => setFrage(true)}>
@@ -610,15 +656,21 @@ function DatenTeil({ anonym }: { anonym: boolean }) {
         ) : (
           <div className="fg-loeschen">
             <p>
-              <b>Wirklich löschen?</b> {anonym ? "Dein Fahrgast-Profil" : "Dein Konto, dein Fahrgast-Name"} und alle deine Fahrten werden
-              endgültig gelöscht – auf dem Server und auf diesem Gerät. Das lässt sich nicht rückgängig machen.
+              {tx(anonym ? "daten.wirklich_profil" : "daten.wirklich_konto", { frage: <b key="f">{t("daten.wirklich_loeschen")}</b> })}
+              
             </p>
+            {folgen?.abo && <p className="meldung klein">{t("daten.abo_zuerst")}</p>}
+            {folgen && folgen.ligen > 0 && (
+              <p className="leise klein">
+                {tn("daten.ligen_gehen", folgen.ligen)}
+              </p>
+            )}
             <div className="zeile">
               <button className="knopf" type="button" disabled={laeuft} onClick={() => setFrage(false)}>
-                Abbrechen
+                {t("allgemein.abbrechen")}
               </button>
               <button className="knopf fg-rot" type="button" disabled={laeuft} onClick={loeschen}>
-                {laeuft ? "…" : "Endgültig löschen"}
+                {laeuft ? "…" : t("daten.endgueltig_loeschen")}
               </button>
             </div>
           </div>
@@ -626,5 +678,36 @@ function DatenTeil({ anonym }: { anonym: boolean }) {
         {meldung && <p className="meldung">{meldung}</p>}
       </div>
     </>
+  );
+}
+
+// Test 24. 11. 2026 (odluka Kresimira): dijalog „Konto“ – prijava/odjava, Abo (kündigen; „Doch behalten“ samo nakon otkaza;
+// Zahlung & Rechnungen), Meine Daten herunterladen, brisanje. Zatvara se s ✕, Esc ili dodirom izvan okvira.
+function KontoDialog({ anonym, zu }: { anonym: boolean; zu: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const d = ref.current;
+    if (d && !d.open) d.showModal();
+  }, []);
+  return (
+    <dialog
+      ref={ref}
+      className="konto-dialog"
+      aria-labelledby="konto-dialog-titel"
+      onClose={zu}
+      onClick={(e) => {
+        if (e.target === ref.current) ref.current?.close();
+      }}
+    >
+      <div className="konto-dialog-kopf">
+        <h2 id="konto-dialog-titel">{t("fahrgast.konto_abo")}</h2>
+        <button className="pfad-zurueck" onClick={() => ref.current?.close()} aria-label={t("allgemein.schliessen")}>
+          ✕
+        </button>
+      </div>
+      <KontoBox />
+      <AboTeil anonym={anonym} />
+      <DatenTeil anonym={anonym} />
+    </dialog>
   );
 }

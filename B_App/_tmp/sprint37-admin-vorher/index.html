@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Wie weit? – Admin</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header>
+    <h1>Wie weit? <span>Admin</span></h1>
+    <nav id="nav" hidden>
+      <button id="nav-moderation" class="leise">Moderation</button>
+      <button id="nav-statistik" class="leise">Statistik</button>
+    </nav>
+    <div id="kopf-rechts" hidden>
+      <span id="offen-zahl" class="badge" title="offene Antworten">0</span>
+      <button id="abmelden" class="leise">Abmelden</button>
+    </div>
+  </header>
+
+  <main>
+    <p id="meldung" class="meldung" hidden></p>
+
+    <!-- 1. Anmeldung: E-Mail + Passwort -->
+    <form id="login" class="karte" method="post" hidden>
+      <h2>Anmelden</h2>
+      <label>E-Mail <input id="login-email" type="email" autocomplete="username" required></label>
+      <label>Passwort <input id="login-pw" type="password" autocomplete="current-password" required></label>
+      <button type="submit">Weiter</button>
+    </form>
+
+    <!-- 2a. zweiter Faktor: Code aus der Authenticator-App -->
+    <form id="mfa" class="karte" method="post" hidden>
+      <h2>Code aus der Authenticator-App</h2>
+      <label>6-stelliger Code <input id="mfa-code" inputmode="numeric" autocomplete="one-time-code" pattern="\d{6}" maxlength="6" required></label>
+      <button type="submit">Bestätigen</button>
+    </form>
+
+    <!-- 2b. erstes Mal: Authenticator-App einrichten -->
+    <form id="enroll" class="karte" method="post" hidden>
+      <h2>Authenticator-App einrichten (einmalig)</h2>
+      <p>QR-Code mit der App scannen (z. B. Google Authenticator, Microsoft Authenticator, Aegis) und den Code eingeben.</p>
+      <img id="enroll-qr" alt="QR-Code">
+      <p class="leise">Ohne Kamera: Schlüssel <code id="enroll-secret"></code></p>
+      <label>6-stelliger Code <input id="enroll-code" inputmode="numeric" autocomplete="one-time-code" pattern="\d{6}" maxlength="6" required></label>
+      <button type="submit">Einrichten</button>
+    </form>
+
+    <!-- 3. Warteschlange -->
+    <section id="queue" hidden>
+      <details id="llm" class="llm" open>
+        <summary><b>LLM-Hilfe</b> <span class="leise">– Prompt kopieren → in LLM einfügen → Antwort hier einfügen → Anwenden</span></summary>
+        <div id="llm-gruppen"></div>
+      </details>
+      <div class="filter">
+        <label>Status
+          <select id="f-status">
+            <option value="pending" selected>Offen</option>
+            <option value="erledigt">Erledigt (alle)</option>
+            <option value="heute">Heute gültig</option>
+            <option value="dauerhaft">Dauerhaft</option>
+            <option value="alias">Alias</option>
+            <option value="falsch">Falsch</option>
+            <option value="">Alle</option>
+          </select>
+        </label>
+        <label>ab Datum <input id="f-ab" type="date"></label>
+        <button id="neu-laden" class="leise">Neu laden</button>
+        <span id="stand" class="leise"></span>
+      </div>
+      <div id="liste"></div>
+    </section>
+
+    <!-- 4. Statistik (Sprint 22): nur Summen pro Tag, keine einzelnen Spieler -->
+    <section id="statistik" hidden>
+      <div class="filter st-filter">
+        <label>von <input id="st-von" type="date" min="2026-11-16"></label>
+        <label>bis <input id="st-bis" type="date" min="2026-11-16"></label>
+        <label>Gruppierung
+          <select id="st-gruppe">
+            <option value="tag" selected>Tag</option>
+            <option value="woche">Woche</option>
+            <option value="monat">Monat</option>
+          </select>
+        </label>
+        <label>Spiel
+          <select id="st-spiel"><option value="alle" selected>Alle Spiele</option></select>
+        </label>
+        <span class="st-schnell">
+          <button class="leise" data-st-tage="7">7 Tage</button>
+          <button class="leise" data-st-tage="30">30 Tage</button>
+          <button class="leise" data-st-tage="90">90 Tage</button>
+          <button class="leise" data-st-tage="0">seit Start</button>
+        </span>
+        <button id="st-laden" class="leise">Neu laden</button>
+        <button id="st-csv">CSV (Excel)</button>
+        <button id="st-druck">Drucken / PDF</button>
+      </div>
+      <h2 id="st-titel" class="st-titel"></h2>
+      <p id="st-stand" class="leise"></p>
+      <div id="st-kacheln" class="kacheln"></div>
+      <div class="st-block">
+        <h3 id="st-diagramm-titel"></h3>
+        <div id="st-diagramm"></div>
+      </div>
+      <div class="st-block">
+        <h3>Verlauf</h3>
+        <div class="st-scroll"><table id="st-tabelle" class="st-tab"></table></div>
+      </div>
+      <div class="st-block">
+        <h3>Spiele im Zeitraum</h3>
+        <p class="leise">Regio-Ligen zeigen ungefähr, aus welcher Region gespielt wird (Wohnort wird nicht erfasst).</p>
+        <table id="st-spiele" class="st-tab"></table>
+      </div>
+      <div class="st-block">
+        <h3>Sponsoren (Sprint 23)</h3>
+        <p class="leise">Anzeigen = so oft wurde das Fahrzeug in offiziellen Fahrten vergeben (nach der Antwort und in der
+          Tagesbilanz gezeigt). Klicks = Klicks auf das Logo. Zeitraum wie oben; heute live.</p>
+        <div class="st-scroll"><table id="sp-buchungen" class="st-tab"></table></div>
+        <h3 class="sp-zwischen">Plätze und Angebot</h3>
+        <p class="leise">Jedes Fahrzeug in jeder Liga ist ein Platz. Anzeigen im Zeitraum – auch für freie Plätze (Argument für den Verkauf).</p>
+        <div class="st-scroll"><table id="sp-angebot" class="st-tab"></table></div>
+      </div>
+      <div class="st-block st-hinweis">
+        <h3>Besuche, Seitenaufrufe, Länder, Geräte</h3>
+        <p class="leise">Kommen aus <b>Cloudflare Web Analytics</b> (ohne Cookies) – erst wenn das Spiel online ist:
+          <a href="https://dash.cloudflare.com/?to=/:account/web-analytics" target="_blank" rel="noopener noreferrer">Dashboard öffnen</a>.</p>
+        <p class="leise">Gespeicherte Tage werden jede Nacht berechnet (gestern und vorgestern).
+          <button id="st-neu" class="leise">Zeitraum neu berechnen</button></p>
+      </div>
+    </section>
+
+    <!-- Sprint 23: Bericht für einen Sponsor (nur zum Drucken / PDF) -->
+    <section id="sp-bericht" class="sp-bericht" hidden></section>
+  </main>
+
+  <script src="vendor/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+  <script src="statistik.js"></script>
+</body>
+</html>

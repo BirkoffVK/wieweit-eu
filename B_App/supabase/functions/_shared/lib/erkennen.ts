@@ -109,7 +109,9 @@ export function indexBauen(frage: Frage): Index {
   const schluessel = new Map<string, number[]>();
   const proRoh = new Map<string, Eintrag>();
   frage.antworten.forEach((a, i) => {
-    for (const roh of [a.n, ...a.a]) {
+    // Sprint 25 (O1): prije ponoći server vraća samo vlastiti odgovor, ostala mjesta su null
+    if (!a) return;
+    for (const roh of [a.n, ...(a.a ?? [])]) {
       const k = normalisieren(roh);
       if (!k) continue;
       const liste = schluessel.get(k) || [];

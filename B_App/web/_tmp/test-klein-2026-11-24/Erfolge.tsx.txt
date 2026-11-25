@@ -1,0 +1,391 @@
+"use client";
+// Sprint 20 – Bahnpunkte i Erfolge (odluke Kresimira 23. 11. 2026, A_Doku/AC_Sprint/20_Sprint_Bodovi_Postignuca.md 5a):
+// - Bahnpunkte motiviraju i pokazuju znanje i upornost; razine s nazivima vozila vide i drugi igrači; ništa se ne kupuje
+// - svaka liga (Bundesliga, svaka Regio liga) ima svoj popis postignuća; „Duell & Freunde“ je zajednički; ukupan zbroj za sve
+// - tajna postignuća su „❓“ dok se ne postignu; do 3 značke uz ime (tipka na postignuti Erfolg)
+// - mjesečna tablica Bahnpunkte u Freundeslizi
+// Sve računa baza (fortschritt_berechnen); ovdje je samo prikaz.
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { klang } from "@/lib/klang";
+import { ANSICHT_EVENT, fahrgastOeffnen } from "./Konto";
+import { Fuss, Kopf } from "./Teile";
+import { PfadZeile } from "./Pfad";
+import { ligaInfo, ligaName } from "@/lib/liga";
+import {
+  FORTSCHRITT_EVENT,
+  SERVER_AKTIV,
+  abzeichenSetzen,
+  fahrtPunkte,
+  ligaMonat,
+  meinFortschritt,
+  spielerInfo,
+  type BahnStufe,
+  type ErfolgEintrag,
+  type FahrtPunkte as FahrtPunkteT,
+  type LigaMonat as LigaMonatT,
+  type MeinFortschritt,
+  type SpielerInfo,
+} from "@/lib/server";
+
+const text = (e: unknown) => (e instanceof Error ? e.message : String(e));
+const zahl = (n: number) => Math.round(n).toLocaleString("de-DE");
+const spielName = (s: string) => (s === "global" ? "Duell & Freunde" : ligaName(ligaInfo(s)) || s);
+const datumKurz = (iso: string) => new Date(iso).toLocaleDateString("de-DE", { day: "numeric", month: "numeric", year: "2-digit" });
+const QUELLE: Record<string, string> = {
+  fahrt: "Fahrt",
+  ziel: "Ziel erreicht",
+  serie: "7 Tage am Stück",
+  rakete: "Raketen",
+  antwort: "Antwort anerkannt",
+  duell: "Duell",
+  liga: "Tagessieg in der Freundesliga",
+  erfolg: "Erfolg",
+};
+
+// razina uz ime (emoji + naziv za čitač zaslona)
+export function StufeMarke({ stufe, abzeichen }: { stufe?: BahnStufe | null; abzeichen?: { emoji: string; name: string }[] }) {
+  if (!stufe && !abzeichen?.length) return null;
+  return (
+    <span className="stufe-marke">
+      {stufe && (
+        <span title={`Stufe: ${stufe.name}`} aria-label={`Stufe ${stufe.name}`}>
+          {stufe.emoji}
+        </span>
+      )}
+      {abzeichen?.map((a, i) => (
+        <span key={i} className="abzeichen" title={a.name} aria-label={`Abzeichen ${a.name}`}>
+          {a.emoji}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+// razina i značke drugih igrača (Freundesliga, Mitspieler) – jedan upit za cijeli popis
+export function useSpielerInfo(users: string[]): SpielerInfo {
+  const [info, setInfo] = useState<SpielerInfo>({});
+  const kljuc = [...new Set(users)].sort().join(",");
+  useEffect(() => {
+    if (!SERVER_AKTIV || !kljuc) return;
+    let weg = false;
+    const laden = () =>
+      spielerInfo(kljuc.split(","))
+        .then((x) => !weg && setInfo(x ?? {}))
+        .catch(() => !weg && setInfo({})); // bez migracije 20: bez oznaka
+    laden();
+    window.addEventListener(FORTSCHRITT_EVENT, laden);
+    return () => {
+      weg = true;
+      window.removeEventListener(FORTSCHRITT_EVENT, laden);
+    };
+  }, [kljuc]);
+  return info;
+}
+
+// ───────────────────────── Fahrgast: odjeljak „Erfolge & Bahnpunkte“ ─────────────────────────
+// Test 24. 11. 2026 (odluka Kresimira): Erfolge & Bahnpunkte kao vlastita stranica (‹ Fahrgast › Erfolge);
+// na Fahrgastu ostaje samo kartica bodova, dodir je otvara
+export function ErfolgeAnsicht({ nav }: { nav: React.ReactNode }) {
+  return (
+    <main className="seite ohne-karte">
+      <Kopf nav={nav} />
+      <section className="karte-text">
+        <PfadZeile titel="Erfolge" />
+        <ErfolgeTeil />
+      </section>
+      <Fuss />
+    </main>
+  );
+}
+
+export function ErfolgeTeil({ karte = false }: { karte?: boolean }) {
+  const [f, setF] = useState<MeinFortschritt | null | undefined>(undefined);
+  const [fehler, setFehler] = useState<string | null>(null);
+  const [spiel, setSpiel] = useState<string>("de");
+  const [meldung, setMeldung] = useState<string | null>(null);
+  const laden = useCallback(
+    () =>
+      meinFortschritt()
+        .then((x) => {
+          setF(x);
+          setFehler(null);
+        })
+        .catch((e) => {
+          setF(null);
+          setFehler(text(e));
+        }),
+    []
+  );
+  useEffect(() => {
+    laden();
+  }, [laden]);
+
+  const namen = useMemo(() => Object.fromEntries((f?.erfolge ?? []).map((e) => [e.id, e])), [f]);
+  // Sprint 29 („nema nigdje prikaza Erfolge“, Kresimir 24. 11.): odjeljak nikad ne nestaje bez riječi
+  if (fehler && /mein_fortschritt/.test(fehler)) return <p className="leise">Erfolge sind noch nicht eingerichtet.</p>;
+  if (fehler) return <p className="meldung">{fehler}</p>;
+  if (f === undefined) return <p className="leise">Lädt …</p>;
+  if (!f) return <p className="leise">Noch keine Erfolge – fahr deine erste Fahrt.</p>;
+  if (karte) {
+    const n0 = f.stufe.naechste;
+    const a0 = n0 ? Math.min(100, ((f.summe - f.stufe.ab) / Math.max(1, n0.ab - f.stufe.ab)) * 100) : 100;
+    return (
+      <button type="button" className="bp-kopf bp-knopf" onClick={() => window.dispatchEvent(new CustomEvent(ANSICHT_EVENT, { detail: "erfolge" }))}>
+        <BpInhalt f={f} anteil={a0} />
+        <span className="bp-pfeil" aria-hidden>
+          ›
+        </span>
+      </button>
+    );
+  }
+
+  const tabs = [...f.spiele, "global"];
+  const liste = f.erfolge.filter((e) => e.spiel === spiel);
+  const gruppen = [...new Set(liste.map((e) => e.gruppe))];
+  const erreicht = liste.filter((e) => e.erreicht).length;
+  const n = f.stufe.naechste;
+  const anteil = n ? Math.min(100, ((f.summe - f.stufe.ab) / Math.max(1, n.ab - f.stufe.ab)) * 100) : 100;
+
+  async function abzeichen(e: ErfolgEintrag) {
+    if (!f || !e.erreicht) return;
+    const key = `${e.id}@${e.spiel}`;
+    const neu = f.abzeichen.includes(key) ? f.abzeichen.filter((x) => x !== key) : [...f.abzeichen, key];
+    if (neu.length > 3) {
+      setMeldung("Höchstens 3 Abzeichen – nimm zuerst eines heraus.");
+      return;
+    }
+    setMeldung(null);
+    try {
+      const r = await abzeichenSetzen(neu);
+      setF({ ...f, abzeichen: r });
+    } catch (err) {
+      setMeldung(text(err));
+    }
+  }
+
+  return (
+    <div className="erfolge">
+      <div className="bp-kopf">
+        <BpInhalt f={f} anteil={anteil} />
+      </div>
+      {Object.keys(f.pro_spiel).length > 0 && (
+        <p className="leise klein">
+          {Object.entries(f.pro_spiel)
+            .sort(([a], [b]) => (a === "de" ? -1 : b === "de" ? 1 : a === "global" ? 1 : b === "global" ? -1 : a.localeCompare(b)))
+            .map(([s, p]) => `${spielName(s)} ${zahl(p)}`)
+            .join(" · ")}
+        </p>
+      )}
+
+      {/* Test 24. 11. 2026: lige kao gumbi u redovima po 3 (kao na Fahrgastu) */}
+      <div className="mehr-raster" role="tablist" aria-label="Erfolge nach Liga">
+        {tabs.map((s) => (
+          <button key={s} role="tab" aria-selected={s === spiel} className={s === spiel ? "knopf haupt" : "knopf"} onClick={() => setSpiel(s)}>
+            {spielName(s)}
+          </button>
+        ))}
+      </div>
+      {/* Sprint 25 (tekst): broj; uputa o značkama tek kad postoji prvi Erfolg. Test 24. 11.: bez „0 / 0“ kad popis nije učitan */}
+      {liste.length > 0 && (
+        <p className="leise klein">
+          {erreicht} / {liste.length} erreicht
+          {erreicht > 0 ? " · Tippe für ein Abzeichen (max. 3)." : ""}
+        </p>
+      )}
+      {gruppen.map((g) => (
+        <div key={g} className="erfolg-gruppe">
+          <h4>{g}</h4>
+          <ul className="erfolg-gitter">
+            {liste
+              .filter((e) => e.gruppe === g)
+              .map((e) => {
+                const gewaehlt = f.abzeichen.includes(`${e.id}@${e.spiel}`);
+                const fortschritt = !e.erreicht && e.wert != null && e.ab > 1 ? Math.min(100, (e.wert / e.ab) * 100) : null;
+                return (
+                  <li key={e.id}>
+                    <button
+                      className={`erfolg ${e.erreicht ? "ja" : "nein"} ${e.stufe}${gewaehlt ? " gewaehlt" : ""}`}
+                      disabled={!e.erreicht}
+                      onClick={() => abzeichen(e)}
+                      aria-pressed={e.erreicht ? gewaehlt : undefined}
+                    >
+                      <span className="erfolg-emoji" aria-hidden>
+                        {e.emoji}
+                      </span>
+                      <span className="erfolg-name">
+                        {e.name}
+                        {gewaehlt && <span className="erfolg-stern" aria-label="als Abzeichen gewählt"> ★</span>}
+                      </span>
+                      <span className="erfolg-text">{e.text}</span>
+                      {e.erreicht ? (
+                        <span className="erfolg-info">
+                          ✓ {datumKurz(e.erreicht)}
+                          {e.punkte > 0 ? ` · +${e.punkte}` : ""}
+                        </span>
+                      ) : fortschritt != null ? (
+                        <span className="erfolg-info">
+                          <span className="bp-balken klein">
+                            <span style={{ width: `${fortschritt}%` }} />
+                          </span>
+                          {zahl(e.wert ?? 0)} / {zahl(e.ab)}
+                        </span>
+                      ) : (
+                        <span className="erfolg-info leise">{e.geheim ? "geheim" : "noch nicht"}</span>
+                      )}
+                    </button>
+                  </li>
+                );
+              })}
+          </ul>
+        </div>
+      ))}
+      {meldung && <p className="meldung klein">{meldung}</p>}
+      {f.letzte.length > 0 && (
+        <details className="bp-letzte">
+          <summary>Letzte Bahnpunkte</summary>
+          <ul>
+            {f.letzte.map((b, i) => (
+              <li key={i} className="klein">
+                <span>
+                  {b.quelle === "erfolg" && b.erfolg ? `${namen[b.erfolg]?.emoji ?? "🏅"} ${namen[b.erfolg]?.name ?? "Erfolg"}` : QUELLE[b.quelle] ?? b.quelle}
+                  <span className="leise"> · {spielName(b.spiel)} · {datumKurz(b.am)}</span>
+                </span>
+                <b>+{zahl(b.punkte)}</b>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </div>
+  );
+}
+
+// ───────────────────────── Tagesbilanz: „+57 Bahnpunkte“ i novi Erfolge ─────────────────────────
+export function FahrtPunkte({ spiel, datum }: { spiel: string; datum: string }) {
+  const [p, setP] = useState<FahrtPunkteT | null>(null);
+  useEffect(() => {
+    if (!SERVER_AKTIV) return;
+    let weg = false;
+    fahrtPunkte(spiel, datum)
+      .then((x) => {
+        if (weg) return;
+        setP(x);
+        // Sprint 24: fanfara za novi Erfolg – samo prvi put za taj dan
+        const k = `wieweit:klang:erfolg:${spiel}:${datum}`;
+        try {
+          if (x?.neue_erfolge?.length && !localStorage.getItem(k)) {
+            localStorage.setItem(k, "1");
+            window.setTimeout(() => klang("erfolg"), 1800); // nakon gonga cilja
+          }
+        } catch {}
+      })
+      .catch(() => !weg && setP(null));
+    return () => {
+      weg = true;
+    };
+  }, [spiel, datum]);
+  if (!p || (!p.punkte && !p.neue_erfolge.length)) return null;
+  return (
+    <div className="bp-heute">
+      <button className="bp-heute-kopf" onClick={() => fahrgastOeffnen("erfolge")}>
+        <span aria-hidden>{p.stufe.emoji}</span>
+        <span>
+          <b>+{zahl(p.punkte)} Bahnpunkte</b>
+          <span className="leise klein">
+            {" "}
+            · {zahl(p.summe)} gesamt · Stufe {p.stufe.name}
+          </span>
+        </span>
+        <span aria-hidden>›</span>
+      </button>
+      {p.neue_erfolge.length > 0 && (
+        <ul className="bp-neu">
+          {p.neue_erfolge.map((e) => (
+            <li key={e.id}>
+              <span aria-hidden>{e.emoji}</span> Neuer Erfolg: <b>{e.name}</b>
+              {e.punkte > 0 ? <span className="leise"> +{e.punkte}</span> : null}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+// ───────────────────────── Freundesliga: mjesečna tablica Bahnpunkte ─────────────────────────
+const MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+const monatPlus = (iso: string, n: number) => {
+  const d = new Date(Date.UTC(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)) - 1 + n, 1));
+  return d.toISOString().slice(0, 10);
+};
+export function LigaMonatTabelle({ liga }: { liga: string }) {
+  const [monat, setMonat] = useState<string | undefined>(undefined);
+  const [t, setT] = useState<LigaMonatT | null>(null);
+  const [fehler, setFehler] = useState<string | null>(null);
+  useEffect(() => {
+    ligaMonat(liga, monat)
+      .then((x) => {
+        setT(x);
+        setFehler(null);
+      })
+      .catch((e) => setFehler(text(e)));
+  }, [liga, monat]);
+  const info = useSpielerInfo(t?.zeilen.map((z) => z.user) ?? []);
+  if (fehler) return <p className="meldung">{/liga_monat/.test(fehler) ? "Die Monatstabelle kommt bald." : fehler}</p>;
+  if (!t) return <p className="leise">Lädt …</p>;
+  const jetzt = new Date().toISOString().slice(0, 7);
+  return (
+    <>
+      <div className="liga-tage">
+        <button onClick={() => setMonat(monatPlus(t.monat, -1))} aria-label="Früherer Monat">
+          ‹
+        </button>
+        <span className="leise klein">
+          {MONATE[Number(t.monat.slice(5, 7)) - 1]} {t.monat.slice(0, 4)}
+        </span>
+        <button disabled={t.monat.slice(0, 7) >= jetzt} onClick={() => setMonat(monatPlus(t.monat, 1))} aria-label="Späterer Monat">
+          ›
+        </button>
+      </div>
+      <ol className="liga-tabelle">
+        {t.zeilen.map((z, k) => (
+          <li key={z.user} className={z.ich ? "ich" : ""}>
+            <span className="lt-platz">{z.punkte > 0 ? k + 1 : "–"}</span>
+            <span className="lt-name">
+              <span>
+                {z.name} <StufeMarke stufe={z.stufe} abzeichen={info[z.user]?.abzeichen} />
+              </span>
+            </span>
+            <span className="lt-wert">
+              <b>{zahl(z.punkte)}</b>
+              <span className="leise klein">Bahnpunkte</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </>
+  );
+}
+
+// Test 24. 11. 2026 (Kresimir): „451 Bahnpunkte · Stufe Bus“ u jednom retku, traka i „noch … bis …“ ispod
+function BpInhalt({ f, anteil }: { f: MeinFortschritt; anteil: number }) {
+  const n = f.stufe.naechste;
+  return (
+    <>
+      <span className="bp-stufe" aria-hidden>
+        {f.stufe.emoji}
+      </span>
+      <span className="bp-text">
+        <span>
+          <b>{zahl(f.summe)} Bahnpunkte</b> · Stufe <b>{f.stufe.name}</b>
+        </span>
+        <span className="bp-balken" role="progressbar" aria-valuenow={Math.round(anteil)} aria-valuemin={0} aria-valuemax={100}>
+          <span style={{ width: `${anteil}%` }} />
+        </span>
+        <span className="leise klein">
+          {n ? `noch ${zahl(n.ab - f.summe)} bis ${n.emoji} ${n.name}` : "Höchste Stufe erreicht!"} · diesen Monat +{zahl(f.monat)}
+        </span>
+      </span>
+    </>
+  );
+}

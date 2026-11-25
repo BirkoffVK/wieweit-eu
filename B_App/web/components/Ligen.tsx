@@ -8,16 +8,22 @@
 // liga i „Deine Mitspieler“, izazov iz kartice Mitspielera; otvoren duel zamjenjuje popis (components/Duell.tsx).
 // Sprint 15 (odluka Kresimira 20. 11. 2026): igrač ih vidi kao „Freundesliga“ / „Freundesligen“ (Bundesliga = glavna igra,
 // Regio-Liga = regionalna igra); u kodu, bazi i URL-u imena ostaju (ligen, liga_*, ?ansicht=ligen, ?einladung=).
+import { ChipLeiste } from "./DuellProfil";
+import { SpielerName, spielerOeffnen } from "./SpielerKarte";
+import { Tipp } from "./Tipp";
+import { LigaAntwortenListe, LigaKarte, LigaKopf, LigaStatistikTab, useLigaTag } from "./LigaExtras";
+import { PfadZeile, type PfadSchritt } from "./Pfad";
 import { Fragment, useCallback, useEffect, useState } from "react";
 import { Fuss, Kopf } from "./Teile";
-import { fahrgastOeffnen } from "./Konto";
-import { DuellAnsicht, DuellDranHinweis, DuellTeil, useMeineDuelle } from "./Duell";
+import { ANSICHT_EVENT, fahrgastOeffnen } from "./Konto";
+import { DuellAnsicht, DuellTeil, useMeineDuelle } from "./Duell";
 import { LigaMonatTabelle, StufeMarke, useSpielerInfo } from "./Erfolge";
-import { HAUPT } from "@/lib/liga";
-import { km2Text, kmText, prozText } from "@/lib/spieldaten";
+import { HAUPT, LIGA_EVENT, SPIEL_ID, ligaInfo, ligaLaden, ligaName, type Liga } from "@/lib/liga";
+import { teilenMeldung, teilenOderKopieren } from "@/lib/teilen";
+import { kmText, prozText } from "@/lib/spieldaten";
 import {
   SERVER_AKTIV,
-  duellHerausfordern,
+  SPIELER_GEAENDERT,
   einladungInfo,
   ligaEinladungAntworten,
   meineLigaEinladungen,
@@ -26,6 +32,8 @@ import {
   ligaBeitreten,
   ligaErstellen,
   ligaTabelle,
+  meineLigenHeute,
+  type LigaHeute,
   ligaVerlassen,
   ligaVerwalten,
   meineLigen,
@@ -42,19 +50,42 @@ import {
   type Mitspieler,
 } from "@/lib/server";
 
+import { t, tn, tx, fmtDatum } from "@/lib/texte";
 const text = (e: unknown) => (e instanceof Error ? e.message : String(e));
-const tagText = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("de-DE", { weekday: "short", day: "numeric", month: "numeric" });
+const tagText = (iso: string) => fmtDatum(`${iso}T12:00:00Z`, { weekday: "short", day: "numeric", month: "numeric", timeZone: undefined });
 const tagPlus = (iso: string, n: number) => new Date(Date.parse(`${iso}T12:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
 // stanice Bundeslige (liga je uvijek nad glavnom igrom)
 const station = (id: string | null) => (id ? HAUPT.ST[id]?.name ?? id : "");
 
-export function LigenAnsicht({ nav, einladung, einladungFertig }: { nav: React.ReactNode; einladung?: string | null; einladungFertig?: () => void }) {
+export function LigenAnsicht({
+  nav,
+  einladung,
+  einladungFertig,
+  duellStart,
+  duellLinkFehler,
+  duellSuchen,
+  modus = "freunde",
+}: {
+  modus?: "freunde" | "duell"; // Sprint 29 (D1): „duell“ = vlastiti prikaz u navigaciji
+  nav: React.ReactNode;
+  einladung?: string | null;
+  einladungFertig?: () => void;
+  duellStart?: string | null; // Sprint 28 (E3): duel otvoren poveznicom
+  duellLinkFehler?: string | null;
+  duellSuchen?: boolean; // varijanta C: „Duell starten“ s početne – odmah traženje protivnika
+}) {
   const [daten, setDaten] = useState<MeineLigen | null | undefined>(undefined);
   const [fehler, setFehler] = useState<string | null>(null);
   const [offen, setOffen] = useState<string | null>(null); // otvorena liga
-  const [duellOffen, setDuellOffenRoh] = useState<string | null>(null); // otvoren duel (Sprint 19c)
+  const [duellTitel, setDuellTitel] = useState<string | null>(null); // „gegen Anna“ za put iznad otvorenog duela
+  const [freundeTab, setFreundeTab] = useState<"ligen" | "mitspieler">("ligen"); // Sprint 37-02: kartice umjesto naslova
+  const [duellOffen, setDuellOffenRoh] = useState<string | null>(duellStart ?? null); // otvoren duel (Sprint 19c)
+  useEffect(() => {
+    if (duellStart) setDuellOffenRoh(duellStart);
+  }, [duellStart]);
   const setDuellOffen = (id: string | null) => {
     setDuellOffenRoh(id);
+    setDuellTitel(null);
     window.scrollTo(0, 0);
   };
 
@@ -79,13 +110,30 @@ export function LigenAnsicht({ nav, einladung, einladungFertig }: { nav: React.R
   if (!SERVER_AKTIV)
     return (
       <Rahmen nav={nav}>
-        <p className="leise">Freundesligen gibt es nur mit Server – im lokalen Prototyp nicht.</p>
+        <p className="leise">{t("ligen.nur_mit_server")}</p>
       </Rahmen>
     );
 
   const liga = offen ? daten?.ligen.find((l) => l.id === offen) : undefined;
+  // Test 24. 11. 2026 (pravilo 1.1): otvoren duel ili liga – put „‹ Duell › gegen Anna“ / „‹ Freundesligen › Liga XY“
+  const duellZu = () => {
+    setDuellOffen(null);
+    duelle.laden();
+  };
+  const schritte = duellOffen
+    ? [{ text: modus === "duell" ? t("navi.duell") : t("ligen.freundesligen"), gehe: duellZu }]
+    : liga
+      ? [{ text: t("ligen.freundesligen"), gehe: () => setOffen(null) }]
+      : undefined;
+  const titel = duellOffen ? (duellTitel ?? t("navi.duell")) : liga ? liga.name : modus === "duell" ? t("bilanz.duell") : undefined;
   return (
-    <Rahmen nav={nav} titel={duellOffen ? "⚔️ Duell" : undefined}>
+    <Rahmen
+      nav={nav}
+      titel={titel}
+      schritte={schritte}
+      rechts={modus === "freunde" && !liga && !duellOffen ? <Tipp text={t("tipp.freundesliga")} label={t("tipp.freundesliga_label")} /> : undefined}
+    >
+      {duellLinkFehler && !duellOffen && <p className="meldung">{duellLinkFehler}</p>}
       {einladung && (
         <EinladungKarte
           code={einladung}
@@ -100,35 +148,45 @@ export function LigenAnsicht({ nav, einladung, einladungFertig }: { nav: React.R
           key={duellOffen}
           id={duellOffen}
           oeffnen={setDuellOffen}
-          zurueck={() => {
-            setDuellOffen(null);
-            duelle.laden();
-          }}
+          zurueck={duellZu}
+          meldeTitel={setDuellTitel}
         />
       )}
-      {!duellOffen && daten && !liga && <DirektEinladungen fertig={(ligaId) => laden().then(() => ligaId && setOffen(ligaId))} />}
-      {!duellOffen && daten && !liga && <DuellDranHinweis d={duelle.d} oeffnen={setDuellOffen} />}
-      {daten === undefined && <p className="leise">Lädt …</p>}
-      {fehler && <p className="meldung">{fehler.includes("meine_ligen") ? "Freundesligen kommen bald." : fehler}</p>}
-      {duellOffen ? null : daten && liga ? (
+      {modus === "freunde" && !duellOffen && daten && !liga && <DirektEinladungen fertig={(ligaId) => laden().then(() => ligaId && setOffen(ligaId))} />}
+      {/* Test 24. 11. 2026 (odluka Kresimira): traka „Du bist dran – Duell gegen …“ maknuta – isti duel je prvi na popisu i
+          istaknut žutim okvirom (komponenta DuellDranHinweis ostaje u Duell.tsx) */}
+      {daten === undefined && <p className="leise">{t("allgemein.laedt")}</p>}
+      {fehler && <p className="meldung">{fehler.includes("meine_ligen") ? t("ligen.kommen_bald") : fehler}</p>}
+      {duellOffen ? null : modus === "duell" ? (
+        daten ? <DuellTeil d={duelle.d} fehler={duelle.fehler} oeffnen={setDuellOffen} startSuche={duellSuchen} /> : null
+      ) : daten && liga ? (
         <LigaDetail liga={liga} angemeldet={daten.angemeldet} zurueck={() => setOffen(null)} geaendert={laden} />
       ) : daten ? (
         <>
-          <LigenListe daten={daten} oeffnen={setOffen} geaendert={laden} />
-          <DuellTeil d={duelle.d} fehler={duelle.fehler} oeffnen={setDuellOffen} />
-          <MitspielerTeil daten={daten} oeffnen={setOffen} duellOeffnen={setDuellOffen} />
+          <div className="duell-tabs zwei" role="tablist" aria-label={t("ligen.freundesligen")}>
+            {(["ligen", "mitspieler"] as const).map((k) => (
+              <button key={k} role="tab" aria-selected={freundeTab === k} className={freundeTab === k ? "an" : ""} onClick={() => setFreundeTab(k)}>
+                {t(k === "ligen" ? "ligen.tab_ligen" : "ligen.tab_mitspieler")}
+              </button>
+            ))}
+          </div>
+          {freundeTab === "ligen" ? (
+            <LigenListe daten={daten} oeffnen={setOffen} geaendert={laden} />
+          ) : (
+            <MitspielerTeil daten={daten} ohneTitel />
+          )}
         </>
       ) : null}
     </Rahmen>
   );
 }
 
-function Rahmen({ nav, children, titel = "Freundesligen" }: { nav: React.ReactNode; children: React.ReactNode; titel?: string }) {
+function Rahmen({ nav, children, titel, schritte, rechts }: { nav: React.ReactNode; children: React.ReactNode; titel?: string; schritte?: PfadSchritt[]; rechts?: React.ReactNode }) {
   return (
     <main className="seite ohne-karte">
       <Kopf nav={nav} />
       <section className="karte-text">
-        <h2 className="ansicht-titel">{titel}</h2>
+        <PfadZeile titel={titel ?? t("ligen.freundesligen")} schritte={schritte ?? []} rechts={rechts} />
         {children}
       </section>
       <Fuss />
@@ -151,13 +209,13 @@ function EinladungKarte({ code, fertig }: { code: string; fertig: (ligaId: strin
       .then((p) => setHatName(!!p?.spitzname))
       .catch(() => {});
   }, [code]);
-  if (!info) return <p className="leise">Einladung wird geprüft …</p>;
+  if (!info) return <p className="leise">{t("einladung.wird_geprueft")}</p>;
   if ("fehler" in info)
     return (
       <div className="einladung fehler">
         <p>{info.fehler}</p>
         <button className="knopf klein" onClick={() => fertig(null)}>
-          OK
+          {t("allgemein.ok")}
         </button>
       </div>
     );
@@ -166,10 +224,10 @@ function EinladungKarte({ code, fertig }: { code: string; fertig: (ligaId: strin
     return (
       <div className="einladung">
         <p>
-          Du bist schon in der Freundesliga <b>{info.name}</b>.
+          {tx("einladung.schon_dabei", { name: <b key="n">{info.name}</b> })}
         </p>
         <button className="knopf klein" onClick={() => fertig(info.liga_id)}>
-          Zur Liga
+          {t("einladung.zur_liga")}
         </button>
       </div>
     );
@@ -189,31 +247,28 @@ function EinladungKarte({ code, fertig }: { code: string; fertig: (ligaId: strin
   return (
     <div className="einladung">
       <p>
-        <b>{info.von}</b> lädt dich in die Freundesliga <b>„{info.name}“</b> ein · {info.mitglieder} Mitspieler
+        {/* Sprint 25 (L6, tekst): kratko; „Kostenlos, ohne Anmeldung“ ostaje – uklanja strah pred prvim dodirom */}
+        {tx("einladung.laedt_dich", { von: <b key="v">{info.von}</b>, liga: <b key="l">{t("antwort.zitat", { text: info.name })}</b> })}
       </p>
-      <p className="leise klein">
-        Jeden Tag dieselbe Fahrt wie alle in der Bundesliga – in eurer Freundesliga seht ihr, wer am weitesten gekommen ist. Kostenlos, ohne
-        Anmeldung.
-      </p>
+      <p className="leise klein">{t("einladung.kostenlos")}</p>
       {info.voll ? (
-        <p className="meldung">Diese Liga ist leider voll.</p>
+        <p className="meldung">{t("einladung.voll")}</p>
       ) : (
         <>
           {!hatName && (
             <label className="einladung-name">
-              <span className="leise klein">Dein Name in der Tabelle (Spitzname – nicht dein echter Name):</span>
-              <input value={name} onChange={(e) => setName(e.target.value)} maxLength={20} placeholder="z. B. Zugvogel" autoComplete="off" />
+              <span className="leise klein">{t("fahrgast.spitzname")}</span>
+              <input value={name} onChange={(e) => setName(e.target.value)} maxLength={20} placeholder={t("einladung.name_platzhalter")} autoComplete="off" />
             </label>
           )}
           <div className="zeile">
             <button className="knopf haupt" disabled={laeuft} onClick={mitspielen}>
-              {laeuft ? "…" : "Mitspielen"}
+              {laeuft ? "…" : t("einladung.mitspielen")}
             </button>
             <button className="knopf" disabled={laeuft} onClick={() => fertig(null)}>
-              Nein danke
+              {t("einladung.nein_danke")}
             </button>
           </div>
-          {!hatName && <p className="leise klein">Ohne Namen erscheinst du als „Fahrgast-…“.</p>}
         </>
       )}
       {meldung && <p className="meldung">{meldung}</p>}
@@ -255,14 +310,14 @@ function DirektEinladungen({ fertig }: { fertig: (ligaId: string | null) => void
       {liste.map((e) => (
         <div key={e.id} className="einladung">
           <p>
-            <b>{e.von}</b> lädt dich{e.aus_duell ? " nach eurem Duell" : ""} in die Freundesliga <b>„{e.liga}“</b> ein · {e.mitglieder} Mitspieler
+            {tx(e.aus_duell ? "einladung.direkt_duell" : "einladung.direkt", { von: <b key="v">{e.von}</b>, liga: <b key="l">{t("antwort.zitat", { text: e.liga })}</b>, n: e.mitglieder })}
           </p>
           <div className="zeile">
             <button className="knopf haupt" disabled={laeuft} onClick={() => antworten(e, true)}>
-              Mitspielen
+              {t("einladung.mitspielen")}
             </button>
             <button className="knopf" disabled={laeuft} onClick={() => antworten(e, false)}>
-              Nein danke
+              {t("einladung.nein_danke")}
             </button>
           </div>
         </div>
@@ -280,6 +335,13 @@ function LigenListe({ daten, oeffnen, geaendert }: { daten: MeineLigen; oeffnen:
   const [codeAktiv, setCodeAktiv] = useState<string | null>(null);
   const [laeuft, setLaeuft] = useState(false);
   const [meldung, setMeldung] = useState<string | null>(null);
+  const [codeOffen, setCodeOffen] = useState(false); // Sprint 37-02: polje za kod tek na dodir
+  const [heuteStand, setHeuteStand] = useState<LigaHeute | null>(null); // Sprint 37-02: stanje dana po ligi
+  useEffect(() => {
+    meineLigenHeute()
+      .then(setHeuteStand)
+      .catch(() => setHeuteStand(null)); // bez migracije 37-02: kao prije (broj članova)
+  }, [daten]);
   const g = daten.grenzen;
 
   async function erstellen(ev: React.FormEvent) {
@@ -304,73 +366,115 @@ function LigenListe({ daten, oeffnen, geaendert }: { daten: MeineLigen; oeffnen:
       {codeAktiv && <EinladungKarte code={codeAktiv} fertig={(id) => (setCodeAktiv(null), geaendert().then(() => id && oeffnen(id)))} />}
       {daten.ligen.length ? (
         <ul className="ligen-liste">
-          {daten.ligen.map((l) => (
-            <li key={l.id}>
-              <button onClick={() => oeffnen(l.id)}>
-                <b>{l.name}</b>
-                <span className="leise klein">
-                  {l.mitglieder} {l.mitglieder === 1 ? "Mitglied" : "Mitglieder"}
-                  {l.rolle === "besitzer" ? " · du organisierst" : l.besitzer ? ` · von ${l.besitzer}` : ""}
-                </span>
-                <span aria-hidden>›</span>
-              </button>
-            </li>
-          ))}
+          {daten.ligen.map((l) => {
+            // dopuna 4 (odluka Kresimira 25. 11. 2026): više informacija u istoj visini retka
+            const h = heuteStand?.[l.id];
+            const pfeil = h?.ich_platz && h.platz_gestern ? (h.ich_platz < h.platz_gestern ? "hoch" : h.ich_platz > h.platz_gestern ? "runter" : null) : null;
+            const teile: React.ReactNode[] = [];
+            if (h) {
+              teile.push(t("ligen.gefahren_kurz", { n: h.gefahren, von: h.mitglieder }));
+              if (h.ich_gefahren && h.ich_platz)
+                teile.push(
+                  <span key="p">
+                    {t("ligen.du_platz_kurz", { n: h.ich_platz })}
+                    {pfeil && (
+                      <span className={`lz-pfeil ${pfeil}`} aria-label={t(pfeil === "hoch" ? "ligen.besser_gestern" : "ligen.schlechter_gestern")}>
+                        {pfeil === "hoch" ? " ▲" : " ▼"}
+                      </span>
+                    )}
+                  </span>
+                );
+              if (h.monat_platz) teile.push(t("ligen.monat_platz", { n: h.monat_platz }));
+              if (h.vorne && !h.vorne.ich) teile.push(t("ligen.vorne", { name: h.vorne.name, proz: prozText(h.vorne.proz) }));
+              else if (l.rolle !== "besitzer" && l.besitzer) teile.push(<span key="o" className="lz-org">{l.besitzer}</span>);
+              for (const r of h.regio ?? []) teile.push(t("ligen.regio_plus", { name: ligaName(ligaInfo(r)) || r }));
+            } else {
+              teile.push(tn("ligen.mitglieder", l.mitglieder));
+              if (l.rolle !== "besitzer" && l.besitzer) teile.push(t("ligen.von", { name: l.besitzer }).replace(/^ · /, ""));
+            }
+            return (
+              <li key={l.id} className="lz">
+                <button onClick={() => oeffnen(l.id)}>
+                  <b>{l.name}</b>
+                  <span className="leise klein lz-info">
+                    {teile.map((x, i) => (
+                      <Fragment key={i}>
+                        {i > 0 && " · "}
+                        {x}
+                      </Fragment>
+                    ))}
+                  </span>
+                  <span className="lz-wert">{h?.ich_gefahren ? prozText(h.ich_proz ?? 0) : ""}</span>
+                  <span aria-hidden>›</span>
+                </button>
+                {h && !h.ich_gefahren && (
+                  <button
+                    className="lz-fahren"
+                    onClick={() =>
+                      SPIEL_ID === HAUPT.id
+                        ? window.dispatchEvent(new CustomEvent(ANSICHT_EVENT, { detail: "heute" }))
+                        : window.dispatchEvent(new CustomEvent(LIGA_EVENT, { detail: HAUPT.id }))
+                    }
+                  >
+                    {t("ligen.fahren")}
+                  </button>
+                )}
+              </li>
+            );
+          })}
         </ul>
       ) : (
-        <p className="leise">
-          Spiel jeden Tag mit Freunden, Familie oder Kollegen: alle fahren dieselbe Fahrt, eure Freundesliga zeigt, wer am weitesten gekommen ist.
-        </p>
+        <p className="leise">{t("ligen.leer")}</p>
       )}
 
-      <h3 className="abstand">Neue Freundesliga</h3>
-      {!daten.angemeldet ? (
-        <p className="leise klein">
-          Freundesligen gründen und Freunde einladen kannst du mit einem Konto (E-Mail).{" "}
-          <button className="link-knopf" onClick={() => fahrgastOeffnen("konto")}>
-            Jetzt anmelden
-          </button>
-        </p>
-      ) : !neuOffen ? (
-        <>
-          <button className="knopf" onClick={() => setNeuOffen(true)} disabled={daten.erstellt >= g.erstellen}>
-            ➕ Freundesliga gründen
-          </button>
-          <p className="leise klein">
-            {daten.erstellt} von {g.erstellen} eigenen Freundesligen{!g.premium ? " – mit dem Abo mehr" : ""}. Bis {g.mitglieder_pro_liga} Mitglieder pro Liga.
-          </p>
-        </>
-      ) : (
-        <form className="eingabe" onSubmit={erstellen}>
-          <input value={neuName} onChange={(e) => setNeuName(e.target.value)} maxLength={40} placeholder="Name, z. B. Büro Freiburg" autoFocus />
+      {/* Sprint 37-02: jedan red s dva gumba umjesto naslova „Neue Freundesliga“ i „Einladungscode“ */}
+      {daten.angemeldet && neuOffen ? (
+        <form className="eingabe abstand" onSubmit={erstellen}>
+          <input value={neuName} onChange={(e) => setNeuName(e.target.value)} maxLength={40} placeholder={t("ligen.name_platzhalter")} autoFocus />
           <button className="knopf haupt" disabled={laeuft || neuName.trim().length < 3}>
-            Gründen
+            {t("ligen.gruenden")}
+          </button>
+        </form>
+      ) : (
+        <div className="zeile abstand">
+          <button
+            className="knopf"
+            onClick={() => (daten.angemeldet ? setNeuOffen(true) : fahrgastOeffnen("konto"))}
+            disabled={daten.angemeldet && daten.erstellt >= g.erstellen}
+          >
+            {t("ligen.gruenden_knopf")}
+          </button>
+          <button className={codeOffen ? "knopf an" : "knopf"} aria-expanded={codeOffen} onClick={() => setCodeOffen(!codeOffen)}>
+            {t("ligen.code_eingeben")}
+          </button>
+        </div>
+      )}
+      {/* Sprint 25 (F2, pravilo 1.7): granica tek kad je dosegnuta, bez spominjanja Aboa */}
+      {daten.angemeldet && daten.erstellt >= g.erstellen && <p className="leise klein">{t("ligen.max_erstellt", { n: g.erstellen })}</p>}
+      {codeOffen && (
+        <form
+          className="eingabe"
+          onSubmit={(ev) => {
+            ev.preventDefault();
+            if (code.trim().length === 6) setCodeAktiv(code.trim().toUpperCase());
+          }}
+        >
+          <input
+            value={code}
+            onChange={(e) => setCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6))}
+            placeholder={t("ligen.code")}
+            aria-label={t("ligen.code_aria")}
+            autoComplete="off"
+            autoCapitalize="characters"
+            autoFocus
+          />
+          <button className="knopf" disabled={code.length !== 6}>
+            {t("ligen.beitreten")}
           </button>
         </form>
       )}
-
-      <h3 className="abstand">Einladungscode</h3>
-      <form
-        className="eingabe"
-        onSubmit={(ev) => {
-          ev.preventDefault();
-          if (code.trim().length === 6) setCodeAktiv(code.trim().toUpperCase());
-        }}
-      >
-        <input
-          value={code}
-          onChange={(e) => setCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6))}
-          placeholder="6 Zeichen, z. B. K7M2QX"
-          autoComplete="off"
-          autoCapitalize="characters"
-        />
-        <button className="knopf" disabled={code.length !== 6}>
-          Beitreten
-        </button>
-      </form>
-      <p className="leise klein">
-        Du bist in {daten.ligen.length} von {g.mitglied} möglichen Freundesligen{!g.premium ? " – mit dem Abo mehr" : ""}.
-      </p>
+      {/* Sprint 25 (F2): gost ne vidi granice; prijavljeni tek kad je granica dosegnuta */}
+      {daten.angemeldet && daten.ligen.length >= g.mitglied && <p className="leise klein">{t("ligen.max_mitglied", { n: g.mitglied })}</p>}
       {meldung && <p className="meldung">{meldung}</p>}
     </>
   );
@@ -381,12 +485,9 @@ function LigenListe({ daten, oeffnen, geaendert }: { daten: MeineLigen; oeffnen:
 // blokiranje (L3: blokirani ostaje vidljiv u tablici zajedničke lige; duel – Sprint 19); 🟢 samo uz dozvolu (L4); nikad e-pošta
 const heimatText = (m: Mitspieler) => m.heimat_ort || (m.heimat_station ? station(m.heimat_station) : "");
 
-function MitspielerTeil({ daten, oeffnen, duellOeffnen }: { daten: MeineLigen; oeffnen: (id: string) => void; duellOeffnen: (id: string) => void }) {
+function MitspielerTeil({ daten, ohneTitel }: { daten: MeineLigen; ohneTitel?: boolean }) {
   const [d, setD] = useState<MeineMitspieler | null>(null);
-  const [duellMeldung, setDuellMeldung] = useState<{ user: string; text: string } | null>(null);
   const [fehler, setFehler] = useState<string | null>(null);
-  const [offen, setOffen] = useState<string | null>(null);
-  const [frage, setFrage] = useState<string | null>(null);
   const laden = useCallback(
     () =>
       meineMitspieler()
@@ -400,25 +501,21 @@ function MitspielerTeil({ daten, oeffnen, duellOeffnen }: { daten: MeineLigen; o
   useEffect(() => {
     laden();
   }, [laden, daten]);
+  // Sprint 37-03: blokada iz kartice igrača – popis se osvježi
+  useEffect(() => {
+    window.addEventListener(SPIELER_GEAENDERT, laden);
+    return () => window.removeEventListener(SPIELER_GEAENDERT, laden);
+  }, [laden]);
   const infoM = useSpielerInfo(d?.mitspieler.map((m) => m.user) ?? []); // Sprint 20: razina i značke
   if (fehler) return fehler.includes("meine_mitspieler") ? null : <p className="meldung">{fehler}</p>;
   if (!d) return null;
   const aktiv = d.mitspieler.filter((m) => m.ligen.length);
   const nurBlockiert = d.mitspieler.filter((m) => !m.ligen.length);
-  // Sprint 19c: izazov na duel (baza provjerava zajedničku ligu, račun, blokadu i granicu 5)
-  async function herausfordern(m: Mitspieler) {
-    setDuellMeldung(null);
-    try {
-      duellOeffnen(await duellHerausfordern(m.user));
-    } catch (e) {
-      setDuellMeldung({ user: m.user, text: text(e) });
-    }
-  }
+  // Sprint 37-03: izazov i blokiranje su u kartici igrača; ovdje samo „Aufheben“ u popisu blokiranih
   async function blockieren(m: Mitspieler, an: boolean) {
     try {
       if (an) await spielerBlockieren(m.user);
       else await spielerEntblocken(m.user);
-      setFrage(null);
       await laden();
     } catch (e) {
       setFehler(text(e));
@@ -426,94 +523,42 @@ function MitspielerTeil({ daten, oeffnen, duellOeffnen }: { daten: MeineLigen; o
   }
   return (
     <>
-      <h3 className="abstand">Deine Mitspieler</h3>
+      {!ohneTitel && <h3 className="abstand">{t("mitspieler.titel")}</h3>}
       {aktiv.length ? (
         <ul className="mitspieler-liste">
           {aktiv.map((m) => (
             <li key={m.user}>
-              <button className="mitspieler-kopf" onClick={() => setOffen(offen === m.user ? null : m.user)} aria-expanded={offen === m.user}>
+              {/* Sprint 37-03: kartica igrača (svuda ista) umjesto rasklapanja */}
+              <button className="mitspieler-kopf" onClick={() => spielerOeffnen(m.user, m.name)} aria-haspopup="dialog">
                 <span>
-                  {m.online && <span className="online-punkt" title="gerade online" aria-label="gerade online" />}
+                  {m.online && <span className="online-punkt" title={t("mitspieler.online")} aria-label={t("mitspieler.online")} />}
                   <b>{m.name}</b> <StufeMarke stufe={infoM[m.user]?.stufe} abzeichen={infoM[m.user]?.abzeichen} />
-                  {m.gast && <span className="leise klein"> · Gast</span>}
-                  {m.blockiert && <span className="leise klein"> · blockiert</span>}
+                  {m.gast && <span className="leise klein">{t("mitspieler.gast_marke")}</span>}
+                  {m.blockiert && <span className="leise klein">{t("mitspieler.blockiert_marke")}</span>}
                 </span>
-                <span className="leise klein">{m.ligen.length === 1 ? m.ligen[0].name : `${m.ligen.length} gemeinsame Freundesligen`}</span>
+                <span className="leise klein">{m.ligen.length === 1 ? m.ligen[0].name : t("mitspieler.gemeinsame_ligen", { n: m.ligen.length })}</span>
               </button>
-              {offen === m.user && (
-                <div className="mitspieler-karte">
-                  {heimatText(m) && <p className="klein">Heimat: {heimatText(m)}</p>}
-                  <p className="klein">
-                    Gemeinsam in:{" "}
-                    {m.ligen.map((l, i) => (
-                      <Fragment key={l.id}>
-                        {i > 0 && ", "}
-                        <button className="link-knopf" onClick={() => oeffnen(l.id)}>
-                          {l.name}
-                        </button>
-                      </Fragment>
-                    ))}
-                  </p>
-                  {/* 19c (odluka Kresimira 23. 11. 2026): i gosti; ako je baza opet „samo s računom“, poruka dolazi s poslužitelja */}
-                  {!m.blockiert && (
-                    <button className="knopf klein haupt duell-knopf" onClick={() => herausfordern(m)}>
-                      ⚔️ Zum Duell herausfordern
-                    </button>
-                  )}
-                  {duellMeldung?.user === m.user && <p className="meldung klein">{duellMeldung.text}</p>}
-                  {m.blockiert ? (
-                    <button className="knopf klein" onClick={() => blockieren(m, false)}>
-                      Blockierung aufheben
-                    </button>
-                  ) : frage === m.user ? (
-                    <div className="mitspieler-frage">
-                      <p className="klein">
-                        <b>{m.name}</b> blockieren? {m.name} kann dich dann nicht zum Duell herausfordern und wird dir nie zufällig zugelost. In
-                        gemeinsamen Freundesligen bleibt {m.name} in der Tabelle. {m.name} erfährt davon nichts.
-                      </p>
-                      <div className="zeile">
-                        <button className="knopf klein" onClick={() => blockieren(m, true)}>
-                          Blockieren
-                        </button>
-                        <button className="knopf klein" onClick={() => setFrage(null)}>
-                          Abbrechen
-                        </button>
-                      </div>
-                    </div>
-                  ) : (
-                    <button className="knopf klein" onClick={() => setFrage(m.user)}>
-                      Blockieren
-                    </button>
-                  )}
-                </div>
-              )}
             </li>
           ))}
         </ul>
       ) : (
-        <p className="leise klein">Sobald jemand deiner Freundesliga beitritt, erscheint er hier – das sind deine Freunde im Spiel.</p>
+        <p className="leise klein">{t("mitspieler.noch_keine")}</p>
       )}
       {nurBlockiert.length > 0 && (
         <>
-          <p className="leise klein abstand">Blockiert (nicht mehr in deinen Freundesligen):</p>
+          <p className="leise klein abstand">{t("mitspieler.blockiert")}</p>
           <ul className="mitspieler-liste">
             {nurBlockiert.map((m) => (
               <li key={m.user} className="mitspieler-blockiert">
                 <span>{m.name}</span>
                 <button className="knopf klein" onClick={() => blockieren(m, false)}>
-                  Aufheben
+                  {t("mitspieler.aufheben")}
                 </button>
               </li>
             ))}
           </ul>
         </>
       )}
-      <p className="leise klein">
-        {d.online_zeigen ? "Deine Mitspieler sehen 🟢, wenn du gerade spielst." : "Dein Online-Status ist aus."}{" "}
-        <button className="link-knopf" onClick={() => fahrgastOeffnen("name")}>
-          Ändern
-        </button>
-      </p>
     </>
   );
 }
@@ -526,14 +571,20 @@ function LigaDetail({ liga, angemeldet, zurueck, geaendert }: { liga: MeineLiga;
   const [ok, setOk] = useState<string | null>(null);
   const [frage, setFrage] = useState<null | "verlassen" | "link" | { entfernen: string; name: string }>(null);
   const [umbenennen, setUmbenennen] = useState<string | null>(null);
-  const [monatAnsicht, setMonatAnsicht] = useState(false); // Sprint 20: mjesečna tablica Bahnpunkte
+  // Sprint 37-02: kartice Heute | Monat | Statistik (Monat = mjesečna tablica Bahnpunkte iz Sprinta 20)
+  const [ansicht, setAnsicht] = useState<"heute" | "monat" | "statistik">("heute");
+  const [antwortenOffen, setAntwortenOffen] = useState<string | null>(null); // dopuna 5: čiji su odgovori rasklopljeni
+  const monatAnsicht = ansicht === "monat";
 
+  // Sprint 37-02 (dopuna): igra prikazanog dana – Bundesliga (null) ili Regio liga otvorena taj dan
+  const [spiel, setSpiel] = useState<string | null>(null);
   const laden = useCallback(
-    (d?: string) =>
-      ligaTabelle(liga.id, d)
+    (d?: string, s: string | null = null) =>
+      ligaTabelle(liga.id, d, s)
         .then((t) => {
           setTab(t);
           setDatum(t.datum);
+          setSpiel(s);
           setMeldung(null);
         })
         .catch((e) => setMeldung(text(e))),
@@ -543,19 +594,40 @@ function LigaDetail({ liga, angemeldet, zurueck, geaendert }: { liga: MeineLiga;
     laden();
   }, [laden]);
 
+  // Sprint 29 (J8/L1): prije prve pozivnice nadimak – pozivnica nosi ime, ne broj
+  const [namePruefen, setNamePruefen] = useState<boolean | null>(null);
+  const [nameNeu, setNameNeu] = useState("");
+  const [nameFehler, setNameFehler] = useState<string | null>(null);
+  const [hatSpitzname, setHatSpitzname] = useState(true);
+  useEffect(() => {
+    profilLaden()
+      .then((p) => setHatSpitzname(!p || !!p.spitzname))
+      .catch(() => {});
+  }, []);
+  // bez čekanja prije dijeljenja (preglednik dopušta dijeljenje samo odmah nakon dodira)
+  function einladenKlick() {
+    if (!hatSpitzname && namePruefen === null) return setNamePruefen(true);
+    void einladen();
+  }
+  async function nameSpeichernUndEinladen(ueberspringen: boolean) {
+    setNameFehler(null);
+    try {
+      if (!ueberspringen && nameNeu.trim()) await profilSpeichern({ spitzname: nameNeu.trim() });
+      setNamePruefen(false);
+      await einladen();
+    } catch (e) {
+      setNameFehler(text(e));
+    }
+  }
   async function einladen() {
     if (!liga.code) return;
     const url = einladungsLink(liga.code);
-    const t = `Spiel mit mir „Wie weit?“ in der Freundesliga „${liga.name}“ – jeden Tag eine Fahrt, wer kommt am weitesten? ${url}`;
-    try {
-      if (navigator.share) await navigator.share({ title: "Wie weit? – Einladung", text: t, url });
-      else {
-        await navigator.clipboard.writeText(t);
-        setOk("Einladung kopiert – füge sie in WhatsApp, Signal oder eine E-Mail ein.");
-      }
-    } catch {
-      // abgebrochen
-    }
+    const txt = t("einladung.teilen_text", { liga: liga.name, url });
+    // odustao – ništa; dijeljenje nije moguće (http, nema geste …) – kopirati (lib/teilen)
+    const r = await teilenOderKopieren({ title: t("einladung.teilen_titel"), text: txt, url });
+    const m = teilenMeldung(r, t("einladung.kopiert"));
+    if (r === "kopiert" && m) setOk(m);
+    else if (m) setMeldung(m);
   }
   async function aktion(f: () => Promise<unknown>, danach?: string) {
     setMeldung(null);
@@ -564,7 +636,7 @@ function LigaDetail({ liga, angemeldet, zurueck, geaendert }: { liga: MeineLiga;
       setFrage(null);
       if (danach) setOk(danach);
       await geaendert();
-      await laden(datum);
+      await laden(datum, spiel);
     } catch (e) {
       setMeldung(text(e));
     }
@@ -572,89 +644,128 @@ function LigaDetail({ liga, angemeldet, zurueck, geaendert }: { liga: MeineLiga;
 
   const heute = tab?.heute;
   const istHeute = tab && tab.datum === tab.heute;
-  const istGestern = tab && heute && tab.datum === tagPlus(heute, -1);
   const besitzer = liga.rolle === "besitzer";
   const gefahren = tab?.zeilen.filter((z) => z.gefahren).length ?? 0;
   const infoL = useSpielerInfo(tab?.zeilen.map((z) => z.user) ?? []); // Sprint 20: razina i značke uz ime
+  // Sprint 37-02: trase i polja dana (karta, „Zusammen erobert“); Regio liga – njezina karta i kolodvori (učitaju se jednom)
+  const [spielLiga, setSpielLiga] = useState<Liga>(HAUPT);
+  const tabSpiel = tab?.spiel ?? HAUPT.id;
+  useEffect(() => {
+    if (tabSpiel === HAUPT.id) return setSpielLiga(HAUPT);
+    ligaLaden(tabSpiel)
+      .then(setSpielLiga)
+      .catch(() => setSpielLiga(HAUPT));
+  }, [tabSpiel]);
+  const lt = useLigaTag(tab, spielLiga);
+  const stationName = (id: string | null) => (id ? (spielLiga.ST[id]?.name ?? HAUPT.ST[id]?.name ?? id) : "");
+  const frueherErlaubt = !!datum && !!heute && (!!tab?.premium || datum > tagPlus(heute, -1));
 
   return (
     <div className="liga-detail">
-      <button className="link-knopf" onClick={zurueck}>
-        ‹ Alle Freundesligen
-      </button>
-      <h3>
-        {liga.name} <span className="leise klein">· {liga.mitglieder} {liga.mitglieder === 1 ? "Mitglied" : "Mitglieder"}</span>
-      </h3>
-
-      <div className="liga-tage">
-        <button className={istHeute && !monatAnsicht ? "an" : ""} onClick={() => (setMonatAnsicht(false), heute && laden(heute))}>
-          Heute
-        </button>
-        <button className={istGestern && !monatAnsicht ? "an" : ""} onClick={() => (setMonatAnsicht(false), heute && laden(tagPlus(heute, -1)))}>
-          Gestern
-        </button>
-        <button className={monatAnsicht ? "an" : ""} onClick={() => setMonatAnsicht(true)}>
-          Monat
-        </button>
-        {!monatAnsicht && tab?.premium && datum && (
-          <>
-            <button onClick={() => laden(tagPlus(datum, -1))} aria-label="Früherer Tag">
-              ‹
-            </button>
-            <span className="leise klein">{tagText(datum)}</span>
-            <button disabled={!heute || datum >= heute} onClick={() => laden(tagPlus(datum, 1))} aria-label="Späterer Tag">
-              ›
-            </button>
-          </>
-        )}
-      </div>
-      {monatAnsicht && <LigaMonatTabelle liga={liga.id} />}
-      {!monatAnsicht && !tab?.premium && (
-        <p className="leise klein">
-          Ältere Tage und die ganze Liga-Geschichte gibt es mit dem Abo.{" "}
-          <button className="link-knopf" onClick={() => fahrgastOeffnen("abo")}>
-            Zum Abo
+      {/* Sprint 37-02: kartica lige (mjesto danas i u mjesecu, zajedno osvojeno), zatim kartice */}
+      <LigaKopf ligaId={liga.id} tab={tab} lt={lt} />
+      <div className="duell-tabs" role="tablist" aria-label={liga.name}>
+        {(["heute", "monat", "statistik"] as const).map((k) => (
+          <button key={k} role="tab" aria-selected={ansicht === k} className={ansicht === k ? "an" : ""} onClick={() => setAnsicht(k)}>
+            {t(k === "heute" ? "ligen.tab_tag" : k === "monat" ? "ligen.monat" : "ligen.tab_statistik")}
           </button>
-        </p>
+        ))}
+      </div>
+      {/* Sprint 26 (J6): listanje dana „‹ datum ›“; Sprint 37-02: za sve (bez Aboa danas i jučer) */}
+      {ansicht === "heute" && datum && (
+        <div className="liga-tag-nav">
+          <button disabled={!frueherErlaubt} onClick={() => laden(tagPlus(datum, -1), null)} aria-label={t("ligen.frueherer_tag")}>
+            ‹
+          </button>
+          <b>{tagText(datum)}</b>
+          <button disabled={!heute || datum >= heute} onClick={() => laden(tagPlus(datum, 1), null)} aria-label={t("ligen.spaeterer_tag")}>
+            ›
+          </button>
+        </div>
       )}
+      {/* Sprint 37-02 (dopuna, odluka Kresimira 25. 11. 2026): za svaki dan prvo Bundesliga, zatim Regio lige otvorene taj dan */}
+      {ansicht === "heute" && tab?.spiele && tab.spiele.length > 1 && (
+        <ChipLeiste label={t("ligen.spiel_auswahl")} anzahl={tab.spiele.length}>
+          {tab.spiele.map((id) => (
+            <button key={id} className={tabSpiel === id ? "an" : ""} aria-pressed={tabSpiel === id} onClick={() => laden(datum, id === HAUPT.id ? null : id)}>
+              {ligaName(ligaInfo(id)) || id}
+            </button>
+          ))}
+        </ChipLeiste>
+      )}
+      {monatAnsicht && <LigaMonatTabelle liga={liga.id} />}
+      {ansicht === "statistik" && <LigaStatistikTab ligaId={liga.id} />}
+      {ansicht === "heute" && <LigaKarte key={`${datum}|${tabSpiel}`} lt={lt} />}
 
-      {tab && !monatAnsicht && (
+      {tab && ansicht === "heute" && (
         <>
-          <p className="leise klein">
-            {tagText(tab.datum)} · {gefahren} von {tab.zeilen.length} gefahren
-          </p>
+          <p className="leise klein">{t("ligen.gefahren_von", { n: gefahren, von: tab.zeilen.length })}</p>
           <ol className="liga-tabelle">
             {tab.zeilen.map((z, k) => (
               <li key={z.user} className={z.ich ? "ich" : ""}>
                 <span className="lt-platz">{z.gefahren ? k + 1 : "–"}</span>
                 <span className="lt-name">
                   <span>
-                    {z.name}
+                    <SpielerName user={z.user} name={z.name} />
                     {z.besitzer ? " 👑" : ""} <StufeMarke stufe={infoL[z.user]?.stufe} abzeichen={infoL[z.user]?.abzeichen} />
-                    {z.gast ? <span className="lt-gast">Gast</span> : null}
+                    {z.gast ? <span className="lt-gast">{t("mitspieler.gast")}</span> : null}
                   </span>
                   {z.gefahren && z.von && z.nach && !z.radar ? (
                     <span className="leise klein lt-strecke">
-                      {station(z.von)} → {station(z.nach)} · bis {station(z.station)}
+                      {t("ligen.strecke_bis", { von: stationName(z.von), nach: stationName(z.nach), bis: stationName(z.station) })}
                     </span>
                   ) : null}
+                  {/* dopuna 5: odgovori – samo Konto; Konto samo danas, Abo svi dani; danas tek nakon vlastite vožnje (server) */}
+                  {z.gefahren && angemeldet && (istHeute || tab.premium) && (
+                    <button
+                      className="link-knopf klein lt-auf"
+                      aria-expanded={antwortenOffen === z.user}
+                      onClick={() => setAntwortenOffen(antwortenOffen === z.user ? null : z.user)}
+                    >
+                      {t("ligen.antworten")} {antwortenOffen === z.user ? "▴" : "▾"}
+                    </button>
+                  )}
                 </span>
                 <span className="lt-wert">
-                  {!z.gefahren ? (
-                    <span className="leise">noch nicht</span>
+                  {!z.gefahren && z.ich && istHeute && tabSpiel === HAUPT.id ? (
+                    // Sprint 28 (L3): sljedeći korak u vlastitom retku
+                    <button className="knopf klein haupt" onClick={() => window.dispatchEvent(new CustomEvent(ANSICHT_EVENT, { detail: "heute" }))}>
+                      {t("ligen.heute_fahren")}
+                    </button>
+                  ) : !z.gefahren ? (
+                    <span className="leise">{t("erfolge.noch_nicht")}</span>
                   ) : z.radar ? (
-                    "📸 geblitzt"
+                    t("fahrtenbuch.geblitzt")
                   ) : (
                     <>
                       <b>{prozText(z.proz ?? 0)}</b>
                       <span className="leise klein">
-                        {kmText(z.km ?? 0)} · {km2Text(z.km2 ?? 0)}
+                        {kmText(z.km ?? 0)}
                       </span>
                     </>
                   )}
                 </span>
+                {antwortenOffen === z.user && datum && (
+                  <div className="lt-frage">
+                    <LigaAntwortenListe ligaId={liga.id} user={z.user} datum={datum} heute={tab.heute} spiel={spiel} L={spielLiga} />
+                  </div>
+                )}
+                {/* Sprint 26 (L5, odluka Kresimira 24. 11. 2026): pitanje u retku člana; „Abbrechen“ glavni, „Entfernen“ crven */}
+                {besitzer && !z.ich && frage && typeof frage === "object" && frage.entfernen === z.user && (
+                  <div className="liga-frage lt-frage">
+                    <p>{t("ligen.entfernen_frage", { name: z.name })}</p>
+                    <div className="zeile">
+                      <button className="knopf haupt" onClick={() => setFrage(null)}>
+                        {t("allgemein.abbrechen")}
+                      </button>
+                      <button className="knopf fg-rot" onClick={() => aktion(() => ligaVerwalten(liga.id, "entfernen", z.user))}>
+                        {t("fahrgast.entfernen")}
+                      </button>
+                    </div>
+                  </div>
+                )}
                 {besitzer && !z.ich && (
-                  <button className="lt-weg" title="Aus der Liga entfernen" onClick={() => setFrage({ entfernen: z.user, name: z.name })}>
+                  <button className="lt-weg" title={t("ligen.entfernen_titel")} onClick={() => setFrage({ entfernen: z.user, name: z.name })}>
                     ✕
                   </button>
                 )}
@@ -666,32 +777,43 @@ function LigaDetail({ liga, angemeldet, zurueck, geaendert }: { liga: MeineLiga;
 
       {angemeldet && liga.code ? (
         <div className="liga-einladen">
-          <button className="knopf haupt" onClick={einladen}>
-            👥 Freunde einladen
-          </button>
+          {namePruefen ? (
+            <div className="liga-frage">
+              <p>{t("ligen.name_frage")}</p>
+              <div className="eingabe">
+                <input value={nameNeu} onChange={(e) => setNameNeu(e.target.value)} maxLength={20} placeholder={t("fahrgast.spitzname")} aria-label={t("fahrgast.spitzname_aria")} autoFocus />
+                <button className="knopf haupt" disabled={nameNeu.trim().length < 3} onClick={() => nameSpeichernUndEinladen(false)}>
+                  {t("allgemein.weiter")}
+                </button>
+              </div>
+              <button className="link-knopf klein" onClick={() => nameSpeichernUndEinladen(true)}>
+                {t("allgemein.spaeter")}
+              </button>
+              {nameFehler && <p className="meldung klein">{nameFehler}</p>}
+            </div>
+          ) : (
+            <button className="knopf haupt" onClick={einladenKlick}>
+              {t("bilanz.freunde_einladen")}
+            </button>
+          )}
           <p className="leise klein">
-            Code <b className="liga-code">{liga.code}</b> · Gäste können ohne Anmeldung mitspielen.
+            {tx("ligen.code_zeile", { code: <b key="c" className="liga-code">{liga.code}</b> })}
           </p>
         </div>
       ) : !angemeldet ? (
-        <p className="leise klein">
-          Einladen kannst du mit einem Konto (E-Mail). Als Gast spielst du mit.{" "}
-          <button className="link-knopf" onClick={() => fahrgastOeffnen("konto")}>
-            Jetzt anmelden
-          </button>
-        </p>
+        <button className="link-knopf" onClick={() => fahrgastOeffnen("konto")}>
+          {t("ligen.zum_einladen_anmelden")}
+        </button>
       ) : null}
 
-      {frage && (
+      {(frage === "verlassen" || frage === "link") && (
         <div className="liga-frage">
           {frage === "verlassen" ? (
             <p>
-              Liga „{liga.name}“ verlassen?{besitzer ? " Die Organisation geht an das nächste Mitglied." : ""}
+              {t("ligen.verlassen_frage", { name: liga.name })}{besitzer ? t("ligen.organisation_geht") : ""}
             </p>
-          ) : frage === "link" ? (
-            <p>Neuen Einladungslink erstellen? Der alte Link und Code gelten dann nicht mehr.</p>
           ) : (
-            <p>{frage.name} aus der Liga entfernen?</p>
+            <p>{t("ligen.link_neu_frage")}</p>
           )}
           <div className="zeile">
             <button
@@ -699,31 +821,29 @@ function LigaDetail({ liga, angemeldet, zurueck, geaendert }: { liga: MeineLiga;
               onClick={() =>
                 frage === "verlassen"
                   ? aktion(() => ligaVerlassen(liga.id)).then(zurueck)
-                  : frage === "link"
-                    ? aktion(() => ligaVerwalten(liga.id, "link_neu"), "Neuer Einladungslink erstellt.")
-                    : aktion(() => ligaVerwalten(liga.id, "entfernen", frage.entfernen))
+                  : aktion(() => ligaVerwalten(liga.id, "link_neu"), t("ligen.link_neu_ok"))
               }
             >
-              Ja
+              {t("allgemein.ja")}
             </button>
             <button className="knopf" onClick={() => setFrage(null)}>
-              Abbrechen
+              {t("allgemein.abbrechen")}
             </button>
           </div>
         </div>
       )}
 
-      <h3 className="abstand">Liga</h3>
+      <h3 className="abstand">{t("fahrgast.liga_aria")}</h3>
       {besitzer && (
         <>
           {umbenennen === null ? (
             <div className="zeile">
               <button className="knopf klein" onClick={() => setUmbenennen(liga.name)}>
-                Umbenennen
+                {t("ligen.umbenennen")}
               </button>
               {angemeldet && (
                 <button className="knopf klein" onClick={() => setFrage("link")}>
-                  Neuer Einladungslink
+                  {t("ligen.link_neu")}
                 </button>
               )}
             </div>
@@ -736,13 +856,13 @@ function LigaDetail({ liga, angemeldet, zurueck, geaendert }: { liga: MeineLiga;
               }}
             >
               <input value={umbenennen} onChange={(e) => setUmbenennen(e.target.value)} maxLength={40} autoFocus />
-              <button className="knopf haupt">Speichern</button>
+              <button className="knopf haupt">{t("allgemein.speichern")}</button>
             </form>
           )}
         </>
       )}
       <button className="knopf klein" onClick={() => setFrage("verlassen")}>
-        Liga verlassen
+        {t("ligen.verlassen")}
       </button>
       {ok && <p className="ok">{ok}</p>}
       {meldung && <p className="meldung">{meldung}</p>}

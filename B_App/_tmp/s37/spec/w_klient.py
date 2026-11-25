@@ -1,0 +1,30 @@
+DATEI="klient.ts"
+JSON="../../web/texte/de-DE.json"
+R=[('// Napomena: bez backtickova i ${ } – kod je u template stringu.','// Napomena: bez backtickova i ${ } – kod je u template stringu.\n// Sprint 37: tekstovi dolaze iz cfg.tx (ključevi „klient.*“ iz web/texte/<jezik>.json, slaže seiten.ts → rahmen); T(ključ, vrijednosti).'),
+ ('  var spiel = el.getAttribute("data-spiel") || "de";\n','  var spiel = el.getAttribute("data-spiel") || "de";\n  function T(k, v) {\n    var s = (cfg.tx && cfg.tx["klient." + k]) || k;\n    if (v) for (var x in v) s = s.split("{" + x + "}").join(v[x]);\n    return s;\n  }\n'),
+ ('function proz(x) { return Math.round(Number(x) || 0) + " %"; }','function proz(x) { return T("prozent", { n: Math.round(Number(x) || 0) }); }'),
+ ('function heuteBerlin() { return new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date()); }','function heuteBerlin() { return new Intl.DateTimeFormat("sv-SE", { timeZone: cfg.zone || "Europe/Berlin" }).format(new Date()); }'),
+ ("zeige('<h2>Deine Fahrt</h2><p class=\"leise\">Öffne kurz <a href=\"/\">das Spiel</a> – danach siehst du hier deine Fahrt.</p>');","zeige(\"<h2>\" + T(\"deine_fahrt\") + '</h2><p class=\"leise\">' + T(\"oeffne_spiel\", { link: '<a href=\"/\">' + T(\"das_spiel\") + \"</a>\" }) + \"</p>\");"),
+ ("zeige('<h2>Deine Fahrt</h2><p>Du bist an diesem Tag gefahren: <b>' + esc(name(j.fahrt.von)) + \" → \" + esc(name(j.fahrt.nach)) + '</b>.</p><p>🔒 Alle Details siehst du mit <b>Meine Fahrtenbuch</b> – kommt bald.</p>');",
+  "zeige(\"<h2>\" + T(\"deine_fahrt\") + \"</h2><p>\" + T(\"gefahren\", { strecke: \"<b>\" + esc(name(j.fahrt.von)) + \" → \" + esc(name(j.fahrt.nach)) + \"</b>\" }) + \"</p><p>\" + T(\"details_abo\", { abo: \"<b>Meine Fahrtenbuch</b>\" }) + \"</p>\");"),
+ ('if (e.radar) return (rueck ? "Rück" : "Hin") + " 📸 geblitzt";','if (e.radar) return T(rueck ? "rueck_geblitzt" : "hin_geblitzt");'),
+ ('return (rueck ? "Rück " : "Hin ") + proz(e.proz) + " bis " + esc(name(e.station)) + (e.meister ? " 🏅" : "");','return T(rueck ? "rueck_bis" : "hin_bis", { proz: proz(e.proz), ort: esc(name(e.station)) }) + (e.meister ? " 🏅" : "");'),
+ ('var txt = p.status === "anerkannt" ? "✓ anerkannt" + (p.als && p.als !== p.text ? " als " + esc(p.als) : "")','var txt = p.status === "anerkannt" ? (p.als && p.als !== p.text ? T("anerkannt_als", { als: esc(p.als) }) : T("anerkannt"))'),
+ (': p.status === "abgelehnt" ? "✗ nicht anerkannt" : "⏳ wird geprüft";',': p.status === "abgelehnt" ? T("nicht_anerkannt") : T("wird_geprueft");'),
+ ("return '<div class=\"df-status ' + esc(p.status) + '\">Eingereicht: „' + esc(p.text) + '“ – ' + txt + \"</div>\";","return '<div class=\"df-status ' + esc(p.status) + '\">' + T(\"eingereicht\", { text: esc(p.text) }) + \" – \" + txt + \"</div>\";"),
+ ('"</b></span><span>+" + Math.round(Number(erg.km) || 0) + " km</span></div>";','"</b></span><span>" + T("plus_km", { n: Math.round(Number(erg.km) || 0) }) + "</span></div>";'),
+ ('String(x.n).localeCompare(String(y.n), "de")','String(x.n).localeCompare(String(y.n), cfg.sprache || "de")'),
+ ('h += "<details><summary>Alle " + alle.length + " gültigen Antworten</summary><ul>";','h += "<details><summary>" + T("alle_antworten", { n: alle.length }) + "</summary><ul>";'),
+ ("zeige('<p><b>Deine Fahrt gestern:</b> ' + proz(tag) + \" · \" + strecke + (link ? ' · <a href=\"' + esc(link) + '#deine-fahrt\">ansehen</a>' : \"\") + \"</p>\");","zeige(\"<p><b>\" + T(\"gestern\") + \"</b> \" + proz(tag) + \" · \" + strecke + (link ? ' · <a href=\"' + esc(link) + '#deine-fahrt\">' + T(\"ansehen\") + \"</a>\" : \"\") + \"</p>\");"),
+ ('var h = "<h2>Deine Fahrt</h2>";','var h = "<h2>" + T("deine_fahrt") + "</h2>";'),
+ ('h += "<p><b>" + strecke + "</b> · <b>" + proz(tag) + "</b> erobert</p>";','h += "<p><b>" + strecke + "</b> · " + T("erobert", { proz: "<b>" + proz(tag) + "</b>" }) + "</p>";'),
+ ('(f.rueck ? " · " + teilText(f.rueck, true) : " · ohne Rückfahrt")','(f.rueck ? " · " + teilText(f.rueck, true) : T("ohne_rueckfahrt"))'),
+ ('h += liste("Hinfahrt", f.hin) + liste("Rückfahrt", f.rueck);','h += liste(T("hinfahrt"), f.hin) + liste(T("rueckfahrt"), f.rueck);'),
+]
+K={"klient.prozent":"{n} %","klient.deine_fahrt":"Deine Fahrt","klient.oeffne_spiel":"Öffne kurz {link} – danach siehst du hier deine Fahrt.","klient.das_spiel":"das Spiel",
+"klient.gefahren":"Du bist an diesem Tag gefahren: {strecke}.","klient.details_abo":"🔒 Alle Details siehst du mit {abo} – kommt bald.","klient.hin_geblitzt":"Hin 📸 geblitzt",
+"klient.rueck_geblitzt":"Rück 📸 geblitzt","klient.hin_bis":"Hin {proz} bis {ort}","klient.rueck_bis":"Rück {proz} bis {ort}","klient.anerkannt":"✓ anerkannt","klient.anerkannt_als":"✓ anerkannt als {als}",
+"klient.nicht_anerkannt":"✗ nicht anerkannt","klient.wird_geprueft":"⏳ wird geprüft","klient.eingereicht":"Eingereicht: „{text}“","klient.plus_km":"+{n} km",
+"klient.alle_antworten":"Alle {n} gültigen Antworten","klient.gestern":"Deine Fahrt gestern:","klient.ansehen":"ansehen","klient.erobert":"{proz} erobert",
+"klient.ohne_rueckfahrt":" · ohne Rückfahrt","klient.hinfahrt":"Hinfahrt","klient.rueckfahrt":"Rückfahrt"}
+NOCHECK=True

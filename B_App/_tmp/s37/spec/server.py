@@ -1,0 +1,25 @@
+DATEI="lib/server.ts"
+IMPORT="t, textDa"
+R=[(37,'throw new ServerFehler(`Anmeldung fehlgeschlagen: ${error.message}`, 0);','throw new ServerFehler(t("server.anmeldung_fehlgeschlagen", { grund: error.message }), 0);'),
+ (60,'let msg = "Keine Verbindung zum Server";','let msg = t("fehler.keine_verbindung");'),
+ (67,'if (j?.fehler) msg = j.fehler;','// Sprint 37: server šalje kod (+ vrijednosti), tekst je na jeziku igre; poruke iz baze dolaze kao tekst\n        const k = typeof j?.code === "string" ? `server.${j.code}` : "";\n        if (k && textDa(k)) msg = t(k, j.werte);\n        else if (j?.fehler) msg = j.fehler;'),
+ (199,'error.message.includes("expired") ? "Der Code ist abgelaufen oder falsch." : error.message','error.message.includes("expired") ? t("server.code_abgelaufen") : error.message'),
+]
+K={"server.anmeldung_fehlgeschlagen":"Anmeldung fehlgeschlagen: {grund}","server.code_abgelaufen":"Der Code ist abgelaufen oder falsch.",
+"server.spiel_fehlt":"Dieses Spiel gibt es noch nicht","server.spiel_ungueltig":"Ungültiges Spiel","server.nicht_angemeldet":"Nicht angemeldet","server.sitzung_ungueltig":"Sitzung ungültig",
+"server.nur_admin_2fa":"Nur für Admin (mit zweitem Faktor)","server.nur_admin":"Nur für Admin","server.datum_fehlt":"Datum fehlt","server.tag_nicht_frei":"Dieser Tag ist noch nicht freigegeben",
+"server.kein_fahrplan":"Für diesen Tag gibt es keinen Fahrplan","server.tagesinhalt_fehlt":"Tagesinhalt fehlt","server.von_nach_falsch":"Von/Nach gehören nicht zum Tagesdreieck",
+"server.keine_rueckfahrt_spiel":"In diesem Spiel gibt es keine Rückfahrt","server.keine_rueckfahrt_heute":"Heute gibt es keine Rückfahrt","server.antworten_anzahl":"Es werden genau {n} Antworten erwartet",
+"server.frage_fehlt":"Frage gibt es nicht","server.fahrplan_veraltet":"Der Fahrplan im Spiel ist veraltet – bitte neu laden","server.request_id_fehlt":"request_id fehlt",
+"server.keine_hinfahrt":"Keine offizielle Hinfahrt für diesen Tag","server.rueck_gesperrt":"Die Rückfahrt ist noch gesperrt","server.rueck_vorbei":"Die Rückfahrt ist heute nicht mehr möglich",
+"server.archiv_abo":"Ältere Fahrten im Detail gibt es mit dem Abo.","server.regio_geschlossen":"Diese Regio-Liga ist heute geschlossen.",
+"server.regio_anmelden":"Regio-Ligen sind kostenlos – melde dich mit deiner E-Mail an.","server.kein_paddle_abo":"Du hast kein Abo über Paddle.","server.anfrage_ungueltig":"Ungültige Anfrage",
+"server.keine_fahrt":"Keine offizielle Fahrt für diesen Tag","server.datum_ungueltig":"Ungültiges Datum","server.tag_fehlt":"Tag nicht gefunden","server.kein_zugriff":"Kein Zugriff",
+"server.alt_token_fehlt":"alt_token fehlt","server.alte_sitzung":"Alte Sitzung ungültig","server.nur_anonym":"Nur anonyme Fahrten können übernommen werden",
+"server.spitzname_vergeben":"Dieser Spitzname ist schon vergeben.","server.profil_fehlt":"Profil fehlt","server.nur_testmodus":"Nur im Testmodus",
+"server.abo_laeuft":"Du hast ein laufendes Abo. Bitte kündige es zuerst (Fahrgast → Abo), dann kannst du das Konto löschen.","server.aktion_unbekannt":"Unbekannte Aktion",
+"server.nur_post":"Nur POST","server.serverfehler":"Serverfehler","server.bahnhof_unbekannt":"Diesen Bahnhof gibt es im Spiel nicht.",
+"server.paddle_nicht_eingerichtet":"Abo-Verwaltung ist noch nicht eingerichtet (PADDLE_API_KEY).","server.paddle_antwortet_nicht":"Paddle antwortet nicht ({status}).",
+"server.spitzname_ungueltig":"Ungültiger Spitzname","server.spitzname_laenge":"Der Spitzname braucht {min} bis {max} Zeichen.",
+"server.spitzname_zeichen":"Erlaubt sind Buchstaben, Ziffern, Leerzeichen, Punkt, Bindestrich und Unterstrich.","server.spitzname_reserviert":"Dieser Spitzname ist reserviert.",
+"server.spitzname_anderer":"Bitte wähle einen anderen Spitznamen.","server.ort_ungueltig":"Ungültiger Ort","server.ort_unbekannt":"Diesen Ort kennen wir nicht."}

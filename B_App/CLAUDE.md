@@ -64,6 +64,14 @@ B_App/
 
 ## Jezik
 
+- **Tekst sučelja nikad izravno u kodu (Sprint 37, odluka Kresimira 25. 11. 2026):** svaki tekst koji igrač vidi ide u
+  `web/texte/de-DE.json` i čita se preko `t()` / `tn()` / `tx()` (`web/lib/texte.ts`; Worker: `worker/src/texte.ts`, isti JSON).
+  Server (`fahrt`) šalje kod greške, ne tekst. Pravila i oblik: `web/texte/README.md`. Prije predaje sprinta: `npm run texte:pruefen`.
+- **Objašnjenja preko `Tipp` (odluka Kresimira 25. 11. 2026, zlatno pravilo 1.9):** pojam koji treba objašnjenje dobiva ⓘ
+  (`web/components/Tipp.tsx`) – dodir otvara oblačić s jednom rečenicom; tekst i oznaka (`aria-label`) u `de-DE.json` (`tipp.*`).
+  **Obavezno za svaku novu stranicu i opciju.** Nikad ⓘ unutar gumba/poveznice; objašnjenje ne stoji stalno na ekranu (pravilo 1.7).
+- Više jezika (odluka 25. 11. 2026): igrači se grupiraju po jeziku (de-DE, de-AT, de-CH, fr-FR …), svaki jezik ima svoju kartu i svoje
+  popise pitanja; jezik i zona igre su u `content/spiele.yaml` (`sprache`, `zeitzone`).
 - Igra, sadržaj i ključevi u YAML-u: **njemački** (`frage`, `antworten`, `seltenheit_start`).
 - Dokumentacija, komentari u kodu i komunikacija s Kresimirom: **hrvatski**.
 - Nazivi u kodu (varijable, funkcije): engleski ili njemački, dosljedno unutar datoteke.

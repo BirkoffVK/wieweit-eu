@@ -1,0 +1,28 @@
+DATEI="components/spiel/Teile.tsx"
+IMPORT="t, tx"
+R=[(25,'<h1 className="sr">Wie weit? · Tag {tagNr}</h1>','<h1 className="sr">{t("kopf.sr_titel", { n: tagNr })}</h1>'),
+ (30,'<span className="kopf-tag">Tag {tagNr}</span>','<span className="kopf-tag">{t("spiel.tag_nr", { n: tagNr })}</span>'),
+ (71,'Kamera folgt','{t("karte.kamera_folgt")}'),(74,'Ganze Strecke','{t("karte.ganze_strecke")}'),
+ (88,'Wie weit komme ich?','{t("karte.wie_weit_komme_ich")}'),
+ (92,'aria-label="Schließen"','aria-label={t("allgemein.schliessen")}'),
+ (93,'<small>Mit der nächsten Antwort ✕</small>','<small>{t("karte.naechste_antwort")}</small>'),
+ (140,'+{Math.round(f.km * faktor)} km','{t("einheit.plus_km", { n: Math.round(f.km * faktor) })}'),
+ (147,'<span>häufige Antwort</span>','<span>{t("legende.haeufig")}</span>'),
+ (148,'<span>seltene Antwort →</span>','<span>{t("legende.selten")}</span>'),
+ (163,'Frage <b>{i + 1}</b>/{n}','{tx("zaehler.frage", { i: <b key="i">{i + 1}</b>, n })}'),
+ (190,'Neue Fahrkarten in {Math.floor(min / 60)} h {min % 60} min','{t("countdown.neue_fahrkarten", { h: Math.floor(min / 60), m: min % 60 })}'),
+ (212,'pruefe: "☁️ Verbinde …",','pruefe: t("speicher.pruefe"),'),
+ (213,'sendet: "☁️ Speichern …",','sendet: t("speicher.sendet"),'),
+ (214,'anderes: "ℹ️ Heute schon auf einem anderen Gerät gefahren.",','anderes: t("speicher.anderes"),'),
+ (215,'spass: "🎈 Nur zum Spaß.",','spass: t("speicher.spass"),'),
+ (216,'offline: "⚠️ Offline.",','offline: t("speicher.offline"),'),
+ (217,'fehler: "⚠️ Nicht gespeichert.",','fehler: t("speicher.fehler"),'),
+ (225,'<span>🔄 Nachberechnet – Details im Fahrtenbuch.</span>','<span>{t("speicher.nachberechnet")}</span>'),
+ (227,'OK','{t("allgemein.ok")}'),
+ (239,'Erneut senden','{t("speicher.erneut_senden")}'),
+]
+K={"kopf.sr_titel":"Wie weit? · Tag {n}","karte.kamera_folgt":"Kamera folgt","karte.ganze_strecke":"Ganze Strecke","karte.wie_weit_komme_ich":"Wie weit komme ich?",
+"allgemein.schliessen":"Schließen","karte.naechste_antwort":"Mit der nächsten Antwort ✕","legende.haeufig":"häufige Antwort","legende.selten":"seltene Antwort →",
+"zaehler.frage":"Frage {i}/{n}","countdown.neue_fahrkarten":"Neue Fahrkarten in {h} h {m} min","speicher.pruefe":"☁️ Verbinde …","speicher.sendet":"☁️ Speichern …",
+"speicher.anderes":"ℹ️ Heute schon auf einem anderen Gerät gefahren.","speicher.spass":"🎈 Nur zum Spaß.","speicher.offline":"⚠️ Offline.","speicher.fehler":"⚠️ Nicht gespeichert.",
+"speicher.nachberechnet":"🔄 Nachberechnet – Details im Fahrtenbuch.","speicher.erneut_senden":"Erneut senden"}

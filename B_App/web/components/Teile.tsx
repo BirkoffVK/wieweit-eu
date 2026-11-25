@@ -6,6 +6,7 @@ import { ANSICHT_EVENT, HilfeKnopf, KontoKnopf } from "./Konto";
 import { D } from "@/lib/spieldaten";
 import LigaWahl from "./LigaWahl";
 
+import { t } from "@/lib/texte";
 // marka igre: stari Dabrory logo (točke i linije = mreža pruga) postaje znak „Wie weit?“ (odluka 18. 11. 2026)
 // Logo i naziv vode na „Heute“ (18. 11. 2026, odluka Kresimira) – bez ponovnog učitavanja, igra dana ostaje
 export function Marke() {
@@ -13,15 +14,15 @@ export function Marke() {
     <button
       type="button"
       className="marke"
-      aria-label="Wie weit? – zur Startseite"
+      aria-label={t("kopf.zur_startseite")}
       onClick={() => {
         window.dispatchEvent(new CustomEvent(ANSICHT_EVENT, { detail: "heute" }));
         window.scrollTo(0, 0);
       }}
     >
       <img className="marke-logo" src="/wieweit-logo.svg" alt="" width={20} height={25} />
-      <span>
-        Wie weit<span className="gelb">?</span>
+      <span className="marke-name">
+        Wie weit<span className="gelb">?</span>{/* texte:ignore – ime igre (marka) */}
       </span>
     </button>
   );
@@ -56,7 +57,7 @@ export function TestTag({
 }) {
   return (
     <div className="test-tag">
-      <span>Testmodus · Tag</span>
+      <span>{t("test.testmodus_tag")}</span>
       <select value={tagNr} onChange={(e) => wechsleTag(parseInt(e.target.value, 10))}>
         {D.tage.map((t) => (
           <option key={t.tag} value={t.tag}>
@@ -66,7 +67,7 @@ export function TestTag({
       </select>
       {zuruecksetzen && (
         <button className="test-reset" onClick={zuruecksetzen}>
-          Tag zurücksetzen
+          {t("test.tag_zuruecksetzen")}
         </button>
       )}
     </div>
@@ -77,8 +78,8 @@ export function Fuss() {
   return (
     <footer className="fuss">
       <img src="/dabrory-d.svg" alt="" width={26} height={21} /> {/* novi Dabrory „D“ (studio) */}
-      <span>Ein Spiel von dabrory.games · Prototyp</span>
-      <span className="quellen">Karte: Natural Earth · Orte: GeoNames (CC BY 4.0)</span>
+      <span>{t("fuss.ein_spiel_von")}</span>
+      <span className="quellen">{t("fuss.quellen")}</span>
     </footer>
   );
 }

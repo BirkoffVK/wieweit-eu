@@ -1,0 +1,31 @@
+# Izdanja igre (Sprint 10, odluke Kresimira 19./20. 11. 2026). Odgovara tablici public.spiele u bazi.
+# id "de" = glavna igra (pravila: regeln.yaml, plan: content/plan/de/).
+# Regio: liga = oznaka izvornih lista (content/source-liste/DE-<liga>/, šifre <liga>.GG.PP.QQ); R1 = Nord (odluka Kresimira 20. 11. 2026).
+# Regio: id de-regio-<ime>, URL /de/regio/<ime>/, plan content/plan/<id>/, pitanja content/katalog-regio/<regio>/.
+# laender = savezne zemlje regije: kolodvori iz orte.yaml (po polju land) + orte_regio.yaml (po polju regio),
+# karta (web/data/karte_<id>.json, tools/karte_regio.py) i polja samo unutar tih zemalja.
+# start = datum dana 1 (Tag 1) te igre – igra, plan i supabase:tage broje dane od njega.
+# Regio: start je zasad 20. 11. 2026 (za test); prije objave postaviti stvarni početak.
+# Svaka igra u jednom retku (čita i tools/netz.py, bez YAML biblioteke).
+spiele:
+  - { id: de, name: "Wie weit?", art: haupt, pfad: "/", start: "2026-11-16" }
+  - { id: de-regio-nord, name: "Wie weit? Regio Nord", kurz: "Nord", art: regio, regio: nord, liga: R1, pfad: "/de/regio/nord/", start: "2026-11-20", laender: [SH, HH, HB, NI] }
+  - { id: de-regio-ost, name: "Wie weit? Regio Ost", kurz: "Ost", art: regio, regio: ost, pfad: "/de/regio/ost/", start: "2026-11-20", laender: [BE, BB, MV, SN, ST, TH] }
+  - { id: de-regio-west, name: "Wie weit? Regio West", kurz: "West", art: regio, regio: west, pfad: "/de/regio/west/", start: "2026-11-20", laender: [NW, RP, SL] }
+  - { id: de-regio-suedwest, name: "Wie weit? Regio Südwest", kurz: "Südwest", art: regio, regio: suedwest, pfad: "/de/regio/suedwest/", start: "2026-11-20", laender: [BW, HE] }
+  - { id: de-regio-bayern, name: "Wie weit? Regio Bayern", kurz: "Bayern", art: regio, regio: bayern, pfad: "/de/regio/bayern/", start: "2026-11-20", laender: [BY] }
+
+# Pravila za svih 5 Regio igara (Claudeov prijedlog 20. 11. 2026 – Kresimir potvrđuje u testu).
+# Ostalo (vrijeme po pitanju, vozila, rijetkost …) kao u regeln.yaml; radar skaliran s ziel_km / 1000,
+# km vozila i Rakete još i s 8 / 6 pitanja (svaki odgovor nosi veći dio trase).
+regio_regeln:
+  fragen_pro_tag: 6           # 6 pitanja, samo Hinfahrt
+  rueckfahrt: false
+  ziel_km: 400                # trase Tagesdreiecka ≈ 300–380 km (glavna igra: 1000 / 700–1000)
+  km_anteil_min: 0.02         # kao glavna igra (0,015 kod 8 pitanja), preračunato na 6 pitanja
+  km_anteil_max: 0.1667       # 6 × najrjeđi odgovor = puna trasa
+  netz_max_km: 75             # najdulja veza u mreži regije (glavna igra 170)
+  dreieck_min_km: 300
+  dreieck_max_km: 400
+  dreieck_min_luft: 140       # stanice trokuta međusobno barem toliko zračno
+  schwierigkeit: { leicht: 3, mittel: 2, schwer: 1 }

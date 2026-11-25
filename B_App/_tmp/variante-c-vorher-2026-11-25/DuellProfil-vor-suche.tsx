@@ -1,0 +1,237 @@
+"use client";
+// Sprint 37-01 (odluka Kresimira 25. 11. 2026, A_Doku/AC_Sprint/37-01_Sprint_Duell_Statistik.md):
+// stranica Duell – kartica profila, kartice Duelle | Statistik | Rangliste, kartica protivnika u duelu.
+// Mobitel prvo: bez naslova odjeljaka, brojevi s malom oznakom. Što tko vidi odlučuje server (duell_profil, duell_rangliste).
+// Abo se ne reklamira (odluka 24. 11.): Konto ne vidi što bi Abo imao.
+import { useEffect, useState } from "react";
+import { DUELL_EVENT, duellGegnerProfil, duellProfil, duellRangliste, type DuellGegnerProfil, type DuellProfil, type DuellRangliste, type DuellThemaStat } from "@/lib/server";
+import { fahrgastOeffnen } from "./Konto";
+
+import { fmtZahl, t, tn } from "@/lib/texte";
+type ThemaText = (b: string) => string;
+const proz = (r: number, n: number) => (n ? Math.round((100 * r) / n) : 0);
+
+// profil se osvježava nakon svake radnje u duelu; bez migracije 37-01 → null (stranica radi kao prije)
+export function useDuellProfil(aktiv: boolean) {
+  const [p, setP] = useState<DuellProfil | null>(null);
+  useEffect(() => {
+    if (!aktiv) return;
+    const laden = () =>
+      duellProfil()
+        .then(setP)
+        .catch(() => setP(null));
+    laden();
+    window.addEventListener(DUELL_EVENT, laden);
+    return () => window.removeEventListener(DUELL_EVENT, laden);
+  }, [aktiv]);
+  return p;
+}
+
+// pobjede · remiji · porazi: traka + „13 S · 3 U · 13 N“
+function Bilanz({ s, r, n }: { s: number; r: number; n: number }) {
+  const summe = s + r + n;
+  if (!summe) return null;
+  return (
+    <div className="dp-bilanz">
+      <div className="dp-balken" aria-hidden>
+        {s > 0 && <span className="s" style={{ flexGrow: s }} />}
+        {r > 0 && <span className="r" style={{ flexGrow: r }} />}
+        {n > 0 && <span className="n" style={{ flexGrow: n }} />}
+      </div>
+      <span className="leise klein">{t("duell.st_sun", { s, r, n })}</span>
+    </div>
+  );
+}
+
+// mala krivulja ranga (bez osi; za čitač zaslona „von … auf …“)
+function Verlauf({ werte }: { werte: number[] }) {
+  if (werte.length < 2) return null;
+  const min = Math.min(...werte);
+  const max = Math.max(...werte);
+  const h = 32;
+  const punkte = werte.map((w, i) => `${((i / (werte.length - 1)) * 100).toFixed(2)},${(max === min ? h / 2 : h - 2 - ((w - min) / (max - min)) * (h - 4)).toFixed(2)}`).join(" ");
+  const steigt = werte[werte.length - 1] >= werte[0];
+  return (
+    <svg className={steigt ? "dp-verlauf hoch" : "dp-verlauf runter"} viewBox={`0 0 100 ${h}`} preserveAspectRatio="none" role="img" aria-label={t("duell.st_verlauf_sr", { a: werte[0], b: werte[werte.length - 1] })}>
+      <polyline points={punkte} fill="none" vectorEffect="non-scaling-stroke" />
+    </svg>
+  );
+}
+
+export function ProfilKarte({ p, rating, s, r, n }: { p: DuellProfil | null; rating: number; s: number; r: number; n: number }) {
+  return (
+    <div className="duell-profil">
+      <div className="dp-oben">
+        <span className="dp-rang">
+          <b>{rating}</b>
+          <small className="leise">{t("duell.st_rang")}</small>
+        </span>
+        {p?.verlauf ? <Verlauf werte={p.verlauf} /> : <span className="dp-luecke" />}
+        {p?.platz != null && (
+          <span className="dp-platz">
+            <b>{fmtZahl(p.platz)}.</b>
+            <small className="leise">{t("duell.st_platz")}</small>
+          </span>
+        )}
+      </div>
+      <Bilanz s={s} r={r} n={n} />
+    </div>
+  );
+}
+
+function GastHinweis() {
+  return (
+    <p className="leise klein">
+      {t("duell.st_gast")}{" "}
+      <button className="link-knopf" onClick={() => fahrgastOeffnen("konto")}>
+        {t("konto.anmelden")}
+      </button>
+    </p>
+  );
+}
+
+function ThemaZeile({ x, themaText }: { x: DuellThemaStat; themaText: ThemaText }) {
+  const q = proz(x.r, x.n);
+  return (
+    <li className="dp-thema" title={t("duell.st_thema_title", { r: x.r, n: x.n })}>
+      <span className="dp-thema-name">{themaText(x.bereich)}</span>
+      <span className="dp-thema-balken" aria-hidden>
+        <span style={{ width: `${q}%` }} />
+      </span>
+      <b>{q} %</b>
+    </li>
+  );
+}
+
+export function StatistikTab({ p, themaText }: { p: DuellProfil | null; themaText: ThemaText }) {
+  if (!p) return <p className="leise">{t("allgemein.laedt")}</p>;
+  if (p.stufe === "gast") return <GastHinweis />;
+  if (!p.wertung.duelle && p.quote == null) return <p className="leise klein">{t("duell.st_leer")}</p>;
+  const kacheln: [string, string][] = [
+    [p.quote != null ? `${Math.round(p.quote * 100)} %` : "–", t("duell.st_treffer")],
+    [p.zeit_ms != null ? t("duell.st_sekunden", { n: fmtZahl(p.zeit_ms / 1000, { maximumFractionDigits: 1 }) }) : "–", t("duell.st_zeit")],
+    [String(p.serie ?? 0), t("duell.st_serie")],
+    [String(p.serie_max ?? 0), t("duell.st_serie_max")],
+    [String(p.rating_max ?? p.wertung.rating), t("duell.st_rang_max")],
+    [String(p.perfekt ?? 0), t("duell.st_perfekt")],
+  ];
+  return (
+    <div className="dp-statistik">
+      <ul className="dp-kacheln">
+        {kacheln.map(([wert, name]) => (
+          <li key={name}>
+            <b>{wert}</b>
+            <small className="leise">{name}</small>
+          </li>
+        ))}
+      </ul>
+      {p.themen && p.themen.length > 0 && (
+        <ul className="dp-themen">
+          {p.themen.map((x) => (
+            <ThemaZeile key={x.bereich} x={x} themaText={themaText} />
+          ))}
+        </ul>
+      )}
+      {p.gegner && p.gegner.length > 0 && (
+        <ul className="dp-gegner">
+          {p.gegner.map((g) => (
+            <li key={g.user}>
+              <span className="dp-gegner-name">
+                <b>{g.name}</b>
+                {g.rolle && <small className="leise">{t(g.rolle === "lieblings" ? "duell.st_lieblingsgegner" : "duell.st_angstgegner")}</small>}
+              </span>
+              <span className="leise klein">{t("duell.st_sun", { s: g.s, r: g.r, n: g.n })}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+export function RanglisteTab({ p }: { p: DuellProfil | null }) {
+  const [liga, setLiga] = useState<string | null>(null);
+  const [rl, setRl] = useState<DuellRangliste | null>(null);
+  const [ligen, setLigen] = useState<{ id: string; name: string }[]>([]);
+  const [fehler, setFehler] = useState(false);
+  const gast = p?.stufe === "gast";
+  useEffect(() => {
+    if (gast) return;
+    setRl(null);
+    duellRangliste(liga)
+      .then((x) => {
+        setRl(x);
+        setFehler(false);
+        if (x.ligen) setLigen(x.ligen);
+      })
+      .catch(() => setFehler(true));
+  }, [liga, gast]);
+  if (gast || rl?.gast) return <GastHinweis />;
+  const liste = rl?.liste ?? [];
+  const ichDrin = liste.some((z) => z.ich);
+  return (
+    <div className="dp-rangliste">
+      {ligen.length > 0 && (
+        <div className="dp-chips" role="group" aria-label={t("duell.rl_auswahl")}>
+          <button className={liga == null ? "an" : ""} aria-pressed={liga == null} onClick={() => setLiga(null)}>
+            {t("duell.rl_alle")}
+          </button>
+          {ligen.map((l) => (
+            <button key={l.id} className={liga === l.id ? "an" : ""} aria-pressed={liga === l.id} onClick={() => setLiga(l.id)}>
+              {l.name}
+            </button>
+          ))}
+        </div>
+      )}
+      {fehler ? (
+        <p className="leise klein">{t("fehler.keine_verbindung")}</p>
+      ) : !rl ? (
+        <p className="leise">{t("allgemein.laedt")}</p>
+      ) : liste.length === 0 ? (
+        <p className="leise klein">{t("duell.rl_leer")}</p>
+      ) : (
+        <ol className="dp-rl-liste">
+          {liste.map((z, i) => (
+            <li key={i} className={z.ich ? "ich" : ""}>
+              <span className="dp-rl-platz">{z.platz}.</span>
+              <span className="dp-rl-name">{z.name}</span>
+              <b>{z.rating}</b>
+            </li>
+          ))}
+          {!ichDrin && rl.ich && (
+            <>
+              <li className="dp-rl-luecke" aria-hidden>
+                …
+              </li>
+              <li className="ich">
+                <span className="dp-rl-platz">{rl.ich.platz}.</span>
+                <span className="dp-rl-name">{t("duell.rl_du")}</span>
+                <b>{rl.ich.rating}</b>
+              </li>
+            </>
+          )}
+        </ol>
+      )}
+      {/* svi igrači: još nisi na ljestvici (manje od 10 završenih duela) */}
+      {rl && liga == null && !rl.ich && (p?.rangliste_fehlt ?? 0) > 0 && <p className="leise klein">{tn("duell.rl_noch_n", p?.rangliste_fehlt ?? 0)}</p>}
+    </div>
+  );
+}
+
+// kartica protivnika: jedan redak ispod zaglavlja duela
+export function GegnerZeile({ user, themaText }: { user: string; themaText: ThemaText }) {
+  const [g, setG] = useState<DuellGegnerProfil | null>(null);
+  useEffect(() => {
+    duellGegnerProfil(user)
+      .then(setG)
+      .catch(() => setG(null));
+  }, [user]);
+  if (!g) return null;
+  const w = g.wertung;
+  const teile: string[] = [];
+  if (w.duelle > 0) teile.push(t("duell.st_sun", { s: w.siege, r: w.remis, n: w.niederlagen }));
+  if (g.thema) teile.push(t("duell.gg_stark", { thema: themaText(g.thema.bereich) }));
+  if (g.h2h.s + g.h2h.r + g.h2h.n > 0) teile.push(t("duell.gg_gegeneinander", { s: g.h2h.s, n: g.h2h.n }));
+  if (!teile.length) return null;
+  return <p className="duell-gegner-info leise klein">{teile.join(" · ")}</p>;
+}

@@ -75,6 +75,19 @@ function bereichFinden(f) {
   return { bereich: "offen", warnung: `područje nepoznato (grupa „${f.gruppe ?? ""}“) → offen` };
 }
 
+// Sprint 30 (odluke Kresimira 23./24. 11. 2026): tema duela = grupa Kataloga „01“…„24“ (i za Regio – bez „regional“)
+function themaFinden(f) {
+  const kod = String(f.katalog_code ?? "").trim().replace(/^R\d+\./i, "").replace(/^kat_e\d+_/i, "").replace(/^kat_[a-z]+_/i, "");
+  const gg = kod.match(/^(\d{2})/)?.[1];
+  if (gg && GRUPPEN[gg]) return gg;
+  const n = norm(f.gruppe);
+  if (codeFuerName.has(n)) return codeFuerName.get(n);
+  const prva = n.split(" ")[0];
+  const kandidati = [...codeFuerName.entries()].filter(([name]) => prva && name.split(" ")[0] === prva);
+  if (kandidati.length === 1) return kandidati[0][1];
+  return null;
+}
+
 // ───────────── čitanje paketa ─────────────
 function yamlDateien(dir) {
   if (!fs.existsSync(dir)) return [];
@@ -111,9 +124,11 @@ for (const datei of yamlDateien(DUELL)) {
     ids.add(f.id);
     const b = bereichFinden(f);
     if (b.warnung) warnungen.push(`${f.id}: ${b.warnung}`);
+    const thema = themaFinden(f);
+    if (!thema) warnungen.push(`${f.id}: tema (grupa Kataloga) nepoznata – grupa „${f.gruppe ?? ""}“ (pitanje ide pod staro područje)`);
     fragen.push({
       id: f.id, liga: f.liga ?? p.liga ?? "de", paket: f.paket ?? p.paket ?? null, typ: f.typ, frage: f.frage,
-      bereich: b.bereich, schwierigkeit: f.schwierigkeit || null,
+      bereich: b.bereich, thema, schwierigkeit: f.schwierigkeit || null,
       antworten: a.map((x) => ({ text: String(x.text), richtig: x.richtig === true, erklaerung: String(x.erklaerung) })),
       quelle: f.quelle ?? null, test,
     });
@@ -122,12 +137,13 @@ for (const datei of yamlDateien(DUELL)) {
   }
 }
 
-const proBereich = Object.fromEntries(BEREICHE.map((b) => [b, fragen.filter((f) => f.bereich === b).length]));
+const proBereich = {};
+for (const f of fragen) proBereich[f.thema ?? f.bereich] = (proBereich[f.thema ?? f.bereich] ?? 0) + 1; // Sprint 30: po temi
 console.log(`supabase:duell: ${zaehl.ok} pitanja za bazu (od toga testnih ${zaehl.test}) · u datotekama ${zaehl.gesamt} · ` +
   `nije ok ${zaehl.status} · bez freigabe ${zaehl.ohne_freigabe} · s pogreškom ${zaehl.fehler}`);
-console.log(`supabase:duell: po području ${Object.entries(proBereich).map(([b, n]) => `${b} ${n}`).join(" · ")}`);
+console.log(`supabase:duell: po temi ${Object.entries(proBereich).map(([b, n]) => `${b} ${n}`).join(" · ")}`);
 const malo = Object.entries(proBereich).filter(([, n]) => n > 0 && n < 3).map(([b]) => b);
-if (malo.length) console.log(`supabase:duell: manje od 3 pitanja (područje se ne nudi): ${malo.join(", ")}`);
+if (malo.length) console.log(`supabase:duell: manje od 3 pitanja (tema se ne nudi): ${malo.join(", ")}`);
 for (const w of warnungen.slice(0, 30)) console.log(`  ! ${w}`);
 if (warnungen.length > 30) console.log(`  … još ${warnungen.length - 30}`);
 

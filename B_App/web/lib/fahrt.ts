@@ -120,6 +120,7 @@ export function testAntwort(f: Frage, zahl: number, faktor: number, R: Regeln): 
   let best: number | null = null;
   let bd = Infinity;
   f.antworten.forEach((a, idx) => {
+    if (!a) return; // Sprint 25 (O1): mjesta bez odgovora (null)
     const d = Math.abs(fahrzeugFuer(a, R).km - ziel.km);
     if (d < bd) {
       bd = d;

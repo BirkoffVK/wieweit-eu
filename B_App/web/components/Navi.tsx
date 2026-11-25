@@ -6,8 +6,12 @@
 // Sprint 15 (odluka Kresimira 20. 11. 2026): privatne lige = „Freundesligen“; u navigaciji kratko „Freunde“ (prijedlog Claude,
 // potvrdio Kresimir – „Freundesligen“ je predugo za 5 stavki na 360 px); prikaz se i dalje zove „ligen“.
 import { SPIEL_ID } from "@/lib/liga";
+import { IconDuell, IconFreunde, IconHeute, IconMehr, IconReisen } from "./Icons";
 
-export type Ansicht = "heute" | "ligen" | "karte" | "mehr" | "fahrgast" | "regeln";
+import { t, tn, type TextKey } from "@/lib/texte";
+// Test 24. 11. 2026: „erfolge“ = vlastita stranica Erfolge & Bahnpunkte (iz Fahrgasta)
+export type Ansicht = "heute" | "ligen" | "duell" | "karte" | "mehr" | "fahrgast" | "regeln" | "erfolge";
+export const ANSICHTEN: Ansicht[] = ["heute", "ligen", "duell", "karte", "mehr", "fahrgast", "regeln", "erfolge"];
 
 // lokalno (npm run mobil) nema Workera: NEXT_PUBLIC_WIEWEIT_REISEN_URL može pokazati npr. na `npx wrangler dev`
 export const REISEN_URL = process.env.NEXT_PUBLIC_WIEWEIT_REISEN_URL || "/de/reisen/";
@@ -17,19 +21,21 @@ export function reisenUrl(spielId: string = SPIEL_ID): string {
   return `${REISEN_URL.replace(/\/de\/reisen\/$/, "")}/de/regio/${spielId.slice("de-regio-".length)}/reisen/`;
 }
 
+// Sprint 29 (D1, odluka Kresimira 23. 11. 2026): „Duell“ u navigaciji umjesto „Karte“ (Karte je u Fahrgastu)
 const PUNKTE: ({ id: Ansicht; reisen?: undefined } | { id: "reisen"; reisen: true })[] = [
   { id: "heute" },
   { id: "ligen" },
+  { id: "duell" },
   { id: "reisen", reisen: true },
-  { id: "karte" },
   { id: "mehr" },
 ];
-const ANZEIGE: Record<string, { emoji: string; name: string }> = {
-  heute: { emoji: "🎫", name: "Heute" },
-  ligen: { emoji: "👥", name: "Freunde" },
-  reisen: { emoji: "🚆", name: "Reisen" },
-  karte: { emoji: "🗺️", name: "Karte" },
-  mehr: { emoji: "⚙️", name: "Mehr" },
+// Sprint 31 (NAV-01): vlastite ikone umjesto emojija
+const ANZEIGE: Record<string, { icon: React.ReactNode; name: TextKey }> = {
+  heute: { icon: <IconHeute className="navi-icon" />, name: "navi.heute" },
+  ligen: { icon: <IconFreunde className="navi-icon" />, name: "navi.freunde" },
+  duell: { icon: <IconDuell className="navi-icon" />, name: "navi.duell" },
+  reisen: { icon: <IconReisen className="navi-icon" />, name: "navi.reisen" },
+  mehr: { icon: <IconMehr className="navi-icon" />, name: "navi.mehr" },
 };
 
 // Sprint 19c: marke = broj na stavci (👥 Freunde: duela gdje si na potezu – „Du bist dran“, samo u igri, bez e-pošte)
@@ -45,18 +51,18 @@ export default function Navi({
   marke?: Partial<Record<Ansicht, number>>;
 }) {
   return (
-    <nav className={versteckt ? "navi versteckt" : "navi"} aria-label="Navigation">
+    <nav className={versteckt ? "navi versteckt" : "navi"} aria-label={t("navi.aria")}>
       {PUNKTE.map((p) => {
         const a = ANZEIGE[p.id];
         const zahl = p.reisen ? 0 : (marke?.[p.id as Ansicht] ?? 0);
         const inhalt = (
           <>
             <span className="navi-emoji" aria-hidden>
-              {a.emoji}
+              {a.icon}
               {zahl > 0 && <span className="navi-marke">{zahl > 9 ? "9+" : zahl}</span>}
             </span>
-            <span className="navi-name">{a.name}</span>
-            {zahl > 0 && <span className="sr">, du bist in {zahl} {zahl === 1 ? "Duell" : "Duellen"} dran</span>}
+            <span className="navi-name">{t(a.name)}</span>
+            {zahl > 0 && <span className="sr">{tn("navi.sr_dran", zahl)}</span>}
           </>
         );
         if (p.reisen)

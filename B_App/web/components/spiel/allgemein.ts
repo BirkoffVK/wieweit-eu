@@ -10,6 +10,8 @@ import type { HinPaket } from "@/lib/server";
 import { D, SPEICHER_PREFIX } from "@/lib/spieldaten";
 
 export const LEER = new Set<string>();
+// Varijanta C (25. 11. 2026): „Heute“ u navigaciji vraća s Tagesbilanza na početnu (C2)
+export const HEUTE_EVENT = "wieweit:heute";
 export const REPLAY_SCHRITT_MS = 750; // trajanje jednog odgovora u Replayu
 // Testmodus (prototip): kao odgovor se može upisati broj = km vozila (15, 30 … 175 ili skalirana vrijednost s karte), 0 = ništa.
 // Prije puštanja online staviti na false.

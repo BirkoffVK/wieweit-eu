@@ -13,6 +13,7 @@ import type { Spieldaten, SpielInfo } from "./typen";
 import { stationMap } from "./netz";
 import { feldMap } from "./felder";
 
+import { spracheSetzen, t } from "./texte";
 type Pfad = { name: string; d: string };
 export type KarteDaten = {
   w: number;
@@ -34,7 +35,7 @@ export type Liga = {
 };
 
 function bauen(D: Spieldaten, karte: KarteDaten): Liga {
-  const info: SpielInfo = D.spiel ?? { id: "de", name: "Wie weit?", kurz: "Deutschland", art: "haupt", pfad: "/" };
+  const info: SpielInfo = D.spiel ?? { id: "de", name: "Wie weit?", kurz: "Deutschland", art: "haupt", pfad: "/" }; // texte:ignore – zamjena kad podaci nemaju polje spiel
   return {
     id: info.id,
     info,
@@ -61,6 +62,7 @@ export let SPIEL_ID = HAUPT.id;
 export let REGIO = HAUPT.info.art === "regio";
 // ključevi u pregledniku po ligi (glavna igra ostaje "wieweit:de:…" – stari spremljeni dani ostaju)
 export let SPEICHER_PREFIX = `wieweit:${HAUPT.id}:`;
+spracheSetzen(HAUPT.info.sprache, HAUPT.info.zeitzone); // Sprint 37
 
 export function ligaSetzen(l: Liga) {
   L = l;
@@ -72,6 +74,7 @@ export function ligaSetzen(l: Liga) {
   SPIEL_ID = l.id;
   REGIO = l.info.art === "regio";
   SPEICHER_PREFIX = `wieweit:${l.id}:`;
+  spracheSetzen(l.info.sprache, l.info.zeitzone); // Sprint 37: jezik i zona aktivne igre
 }
 
 // ---------- učitavanje ----------
@@ -82,14 +85,47 @@ export function ligaInfo(id: string): SpielInfo | undefined {
   return LIGEN.find((s) => s.id === id);
 }
 
+// ---------- Test 24. 11. 2026 (odluka Kresimira): Regio liga otvorena samo na dan svog trokuta ----------
+// Regio liga je otvorena na dan kad je barem jedan od tri kolodvora dnevnog trokuta Bundeslige u njezinoj regiji
+// (savezne zemlje iz content/spiele.yaml → laender). Ostale su taj dan zatvorene za sve. Isto pravilo na serveru:
+// public.regio_offen() (migracija 20261124180000_regio_dreieck.sql).
+const START_DE = () => HAUPT.info.start ?? "2026-11-16";
+export function bundesligaTagHeute(): number {
+  const [j, m, d] = START_DE().split("-").map(Number);
+  const heute = new Date();
+  heute.setHours(0, 0, 0, 0);
+  return Math.round((heute.getTime() - new Date(j, m - 1, d).getTime()) / 86400000) + 1;
+}
+export function regioOffen(s: SpielInfo | undefined, tag = bundesligaTagHeute()): boolean {
+  if (!s || s.art !== "regio" || !s.laender?.length) return true; // stari podaci bez laender: ne zaključavati (server odlučuje)
+  const t = HAUPT.D.tage[tag - 1];
+  if (!t) return true;
+  return t.stationen.some((id) => {
+    const bl = HAUPT.FM[id]?.bl?.replace(/^DE-/, ""); // polja: „DE-BY“, spiele.yaml: „BY“
+    return !!bl && s.laender!.includes(bl);
+  });
+}
+// sljedeći dan kad je liga opet otvorena: „morgen“ ili „Do 26.11.“; null = nije u planu
+export function regioWiederOffen(s: SpielInfo | undefined): string | null {
+  const heute = bundesligaTagHeute();
+  for (let n = heute + 1; n <= HAUPT.D.tage.length; n++) {
+    if (!regioOffen(s, n)) continue;
+    if (n === heute + 1) return "morgen";
+    const [j, m, d] = START_DE().split("-").map(Number);
+    const dt = new Date(j, m - 1, d + n - 1);
+    return dt.toLocaleDateString("de-DE", { weekday: "short", day: "numeric", month: "numeric" });
+  }
+  return null;
+}
+
 export function ligaLaden(id: string): Promise<Liga> {
   let p = CACHE.get(id);
   if (!p) {
-    if (!ligaInfo(id)) return Promise.reject(new Error(`Diese Liga gibt es nicht: ${id}`));
+    if (!ligaInfo(id)) return Promise.reject(new Error(t("liga.gibt_es_nicht", { id })));
     p = (async () => {
       const holen = async (datei: string) => {
         const r = await fetch(`${BASIS}/daten/${datei}`);
-        if (!r.ok) throw new Error(`Liga konnte nicht geladen werden (${r.status}).`);
+        if (!r.ok) throw new Error(t("liga.laden_fehler", { status: r.status }));
         return r.json();
       };
       const [d, k] = await Promise.all([holen(`${id}.json`), holen(`karte_${id}.json`)]);
@@ -105,7 +141,7 @@ export function ligaLaden(id: string): Promise<Liga> {
 export const LIGA_EVENT = "wieweit:liga";
 
 // kratki naziv za izbornik i zaglavlje
-export const ligaName = (s: SpielInfo | undefined) => (!s ? "" : s.art === "regio" ? `Regio ${s.kurz || s.name}` : "Bundesliga");
+export const ligaName = (s: SpielInfo | undefined) => (!s ? "" : s.art === "regio" ? t("liga.regio_name", { kurz: s.kurz || s.name }) : t("liga.bundesliga"));
 
 // liga iz adrese: /de/regio/<ime>/ ili ?liga=<ime|id>; inače glavna igra
 export function ligaAusUrl(pfad: string, suche: string): string {

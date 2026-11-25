@@ -167,7 +167,7 @@ function bauen(S, mitPlan) {
 
   const spiel = {
     generiert: new Date().toISOString(),
-    spiel: { id: S.id, name: S.name, kurz: S.kurz, art: S.art, pfad: S.pfad, start: S.start },
+    spiel: { id: S.id, name: S.name, kurz: S.kurz, art: S.art, pfad: S.pfad, start: S.start, sprache: S.sprache, zeitzone: S.zeitzone }, // Sprint 37: jezik i zona
     spiele: spieleListe(CONTENT),
     regeln: {
       zeit_pro_frage_s: regeln.zeit_pro_frage_s,

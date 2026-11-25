@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Spiel from "@/components/Spiel";
 import { LIGEN } from "@/lib/liga";
 
+import { t } from "@/lib/texte";
 const regio = () => LIGEN.filter((s) => s.art === "regio");
 const ime = (pfad: string) => pfad.split("/").filter(Boolean).pop() ?? "";
 
@@ -15,7 +16,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ regio: string }> }): Promise<Metadata> {
   const { regio: r } = await params;
   const s = regio().find((x) => ime(x.pfad) === r);
-  return { title: s ? `${s.name} – tägliches Bahn-Quiz` : "Wie weit? Regio" };
+  return { title: s ? t("meta.regio_titel", { name: s.name }) : t("meta.regio_titel_leer") };
 }
 
 export default async function RegioSeite({ params }: { params: Promise<{ regio: string }> }) {

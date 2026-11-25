@@ -12,30 +12,25 @@ import { fahrzeugById } from "@/lib/netz";
 import { km2Text, prozText } from "@/lib/spieldaten";
 import { L, ligaInfo, ligaLaden, ligaName, type Liga } from "@/lib/liga";
 import { SERVER_AKTIV, duellFahrtenbuch, serverFahrt, type DuellTag, type ServerFahrt, type ServerTeil } from "@/lib/server";
-import { fahrgastOeffnen } from "./Konto";
 import { BahnhofLink } from "./BahnhofLink";
 import { SponsorFuer } from "./Sponsor";
 
-// Sprint 15 (A2): poveznica na odjeljak Abo u Fahrgastu
-const ZumAbo = () => (
-  <button className="link-knopf" onClick={() => fahrgastOeffnen("abo")}>
-    Zum Abo
-  </button>
-);
+import { t, tn, tx, aktuelleZone, fmtDatum, fmtZahl, tId } from "@/lib/texte";
+// Sprint 25 (odluka Kresimira 24. 11. 2026): bez spominjanja Aboa dok nema odluke o pretplati – samo činjenica
 
 export type FahrtbuchZeile = FahrtZeile & { spiel: string };
 
-const MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
-const monatName = (ym: string) => `${MONATE[Number(ym.slice(5, 7)) - 1] ?? ym} ${ym.slice(0, 4)}`;
-const datumText = (d: string) => `${Number(d.slice(8, 10))}.${Number(d.slice(5, 7))}.`;
+// Sprint 37: mjesec i godina u formatu jezika (Intl), dan.mjesec i kratice dana iz texte/
+const monatName = (ym: string) => fmtDatum(Date.UTC(Number(ym.slice(0, 4)), Number(ym.slice(5, 7)) - 1, 15), { month: "long", year: "numeric", timeZone: "UTC" });
+const datumText = (d: string) => t("datum.tag_monat", { t: Number(d.slice(8, 10)), m: Number(d.slice(5, 7)) });
 // službeni datum igre (Europe/Berlin) – isto pravilo kao na serveru: danas i jučer otvoreno
-const gestern = () => zonenDatum(Date.parse(`${zonenDatum(Date.now())}T12:00:00Z`) - 86400000);
+const gestern = () => zonenDatum(Date.parse(`${zonenDatum(Date.now(), aktuelleZone())}T12:00:00Z`) - 86400000, aktuelleZone()); // Sprint 37: zona igre
 
 // 06b (odluka Kresimira 20. 11. 2026): Fahrtenbuch kao mjesečni kalendar, svaki dan s poveznicom
 // (?ansicht=fahrgast&fahrt=JJJJ-MM-DD). Za starije dane bez Aboa samo koliko je daleko stigao (km); danas, jučer
 // i s Aboom/probom: relacija, rezultat i detalji (pitanja, odgovori, vozila).
-const WOCHE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
-const kmKurz = (km: number) => `${Math.round(km).toLocaleString("de-DE")} km`;
+const woche = () => t("datum.wochentage_kurz").split("|");
+const kmKurz = (km: number) => t("einheit.km", { n: fmtZahl(Math.round(km)) });
 const monatPlus = (ym: string, n: number) => {
   const d = new Date(Date.UTC(Number(ym.slice(0, 4)), Number(ym.slice(5, 7)) - 1 + n, 1));
   return d.toISOString().slice(0, 7);
@@ -82,10 +77,10 @@ function useDuelleImMonat(monat: string): DuellTag[] {
   }, [monat]);
   return d;
 }
-const duellErgebnis = (e: DuellTag["ergebnis"]) => (e === "sieg" ? "gewonnen" : e === "niederlage" ? "verloren" : "unentschieden");
+const duellErgebnis = (e: DuellTag["ergebnis"]) => (e === "sieg" ? t("fahrtenbuch.gewonnen") : e === "niederlage" ? t("fahrtenbuch.verloren") : t("fahrtenbuch.unentschieden"));
 
 export default function Fahrtenbuch({ liste, archiv }: { liste: FahrtbuchZeile[]; archiv: boolean }) {
-  const heute = zonenDatum(Date.now());
+  const heute = zonenDatum(Date.now(), aktuelleZone());
   const g = gestern();
   const proTag = new Map<string, FahrtbuchZeile[]>();
   for (const e of liste) proTag.set(e.datum, [...(proTag.get(e.datum) ?? []), e]);
@@ -103,13 +98,12 @@ export default function Fahrtenbuch({ liste, archiv }: { liste: FahrtbuchZeile[]
       setMonat(d.slice(0, 7));
     }
   }, []);
-  if (!liste.length) return <p className="leise">Noch keine offizielle Fahrt gespeichert.</p>;
+  if (!liste.length) return <p className="leise">{t("fahrtenbuch.noch_keine")}</p>;
 
   const erster = liste.reduce((m, e) => (e.datum < m ? e.datum : m), heute).slice(0, 7);
   const tage = new Date(Date.UTC(Number(monat.slice(0, 4)), Number(monat.slice(5, 7)), 0)).getUTCDate();
   const versatz = (new Date(`${monat}-01T12:00:00Z`).getUTCDay() + 6) % 7; // ponedjeljak = 0
   const imMonat = liste.filter((e) => e.datum.startsWith(monat)).length;
-  const gesperrt = liste.filter((e) => !archiv && e.datum < g).length;
   const mehrereLigen = new Set(liste.map((e) => e.spiel)).size > 1;
 
   const waehlen = (d: string, ev: React.MouseEvent) => {
@@ -126,29 +120,21 @@ export default function Fahrtenbuch({ liste, archiv }: { liste: FahrtbuchZeile[]
 
   return (
     <>
-      <p className="leise klein">
-        {liste.length} {liste.length === 1 ? "offizielle Fahrt" : "offizielle Fahrten"}
-        {mehrereLigen ? " in allen Ligen (B = Bundesliga, N/O/W/S/By = Regio)" : ""}. Tippe auf einen Tag. Die Zahl im Tag sind deine Kilometer.
-        {gesperrt > 0 && (
-          <>
-            {" "}
-            Ältere Tage: wie weit du gekommen bist – Fragen, Antworten und Strecke gibt es mit dem Abo. <ZumAbo />
-          </>
-        )}
-      </p>
+      {/* Test 24. 11. 2026 (Kresimir: tekst ispod naslova – treba li?): legenda maknuta; Fahrgast pokazuje jednu ligu,
+          broj vožnji stoji uz mjesec, a za stariji dan to piše kad ga se otvori */}
       <div className="fb-kal-kopf">
-        <button className="knopf klein" disabled={monat <= erster} onClick={() => setMonat(monatPlus(monat, -1))} aria-label="Vorheriger Monat">
+        <button className="knopf klein" disabled={monat <= erster} onClick={() => setMonat(monatPlus(monat, -1))} aria-label={t("fahrtenbuch.monat_zurueck")}>
           ‹
         </button>
         <b>
           {monatName(monat)} <span className="leise klein">· {imMonat}</span>
         </b>
-        <button className="knopf klein" disabled={monat >= heute.slice(0, 7)} onClick={() => setMonat(monatPlus(monat, 1))} aria-label="Nächster Monat">
+        <button className="knopf klein" disabled={monat >= heute.slice(0, 7)} onClick={() => setMonat(monatPlus(monat, 1))} aria-label={t("fahrtenbuch.monat_weiter")}>
           ›
         </button>
       </div>
       <div className="fb-kal">
-        {WOCHE.map((w) => (
+        {woche().map((w) => (
           <span key={w} className="fb-kal-wt">
             {w}
           </span>
@@ -164,7 +150,7 @@ export default function Fahrtenbuch({ liste, archiv }: { liste: FahrtbuchZeile[]
             return (
               <a key={d} href={link(d)} onClick={(ev) => waehlen(d, ev)} className={`fb-kal-tag leer mit-duell${d === heute ? " heute" : ""}${wahl === d ? " gewaehlt" : ""}`}>
                 <span className="fb-kal-nr">{k + 1}</span>
-                <span className="fb-kal-duell" aria-label={`${du} Duell${du > 1 ? "e" : ""}`}>⚔️</span>
+                <span className="fb-kal-duell" aria-label={tn("fahrtenbuch.duelle_aria", du)}>⚔️</span>
               </a>
             );
           if (!fs.length)
@@ -187,7 +173,7 @@ export default function Fahrtenbuch({ liste, archiv }: { liste: FahrtbuchZeile[]
               <span className="fb-kal-nr">{k + 1}</span>
               <span className="fb-kal-km">{f.hin.radar ? "📸" : Math.round(f.km ?? 0)}</span>
               {du > 0 && (
-                <span className="fb-kal-duell" aria-label={`${du} Duell${du > 1 ? "e" : ""}`}>
+                <span className="fb-kal-duell" aria-label={tn("fahrtenbuch.duelle_aria", du)}>
                   ⚔️
                 </span>
               )}
@@ -205,13 +191,13 @@ export default function Fahrtenbuch({ liste, archiv }: { liste: FahrtbuchZeile[]
       {wahl && (
         <div className="fb-tag">
           {!fahrten.length ? (
-            <p className="leise klein fb-tag-kopf">{datumText(wahl)}: an diesem Tag keine offizielle Fahrt.</p>
+            <p className="leise klein fb-tag-kopf">{t("fahrtenbuch.tag_keine_fahrt", { datum: datumText(wahl) })}</p>
           ) : (
             fahrten.map((e) => <TagFahrt key={e.spiel} e={e} offen={archiv || e.datum >= g} mitLiga={mehrereLigen} />)
           )}
           {duelleAm(wahl).map((x) => (
             <p key={x.id} className="fb-duell klein">
-              ⚔️ Duell gegen <b>{x.gegner ?? "Fahrgast"}</b> · {x.punkte_ich} : {x.punkte_gegner} {duellErgebnis(x.ergebnis)}
+              {tx("fahrtenbuch.duell_zeile", { gegner: <b key="g">{x.gegner ?? t("allgemein.fahrgast")}</b>, ich: x.punkte_ich, er: x.punkte_gegner, ergebnis: duellErgebnis(x.ergebnis) })}
             </p>
           ))}
         </div>
@@ -228,10 +214,10 @@ function TagFahrt({ e, offen, mitLiga }: { e: FahrtbuchZeile; offen: boolean; mi
     return (
       <p className="fb-tag-kopf">
         {titel}
-        <b>{datumText(e.datum)}</b> · {e.hin.radar ? "📸 geblitzt" : `${kmKurz(e.km ?? 0)} weit gekommen`}
+        <b>{datumText(e.datum)}</b> · {e.hin.radar ? t("fahrtenbuch.geblitzt") : t("fahrtenbuch.weit_gekommen", { km: kmKurz(e.km ?? 0) })}
         <br />
         <span className="leise klein fb-schloss">
-          🔒 Strecke, Fragen, Antworten und Fahrzeuge dieses Tages gibt es mit dem Abo. Deine Fahrt ist gespeichert und bleibt es auch. <ZumAbo />
+          {t("fahrtenbuch.aeltere_tage")}
         </span>
       </p>
     );
@@ -241,7 +227,7 @@ function TagFahrt({ e, offen, mitLiga }: { e: FahrtbuchZeile; offen: boolean; mi
         {titel}
         <b>{datumText(e.datum)}</b> <BahnhofLink id={e.von} name={name(e.von)} /> → <BahnhofLink id={e.nach} name={name(e.nach)} />
         <br />
-        <span className="leise klein">{e.hin.radar ? "📸 geblitzt" : `${kmKurz(e.km ?? 0)} · ${prozText(e.proz)} · ${km2Text(e.km2)}`}</span>
+        <span className="leise klein">{e.hin.radar ? t("fahrtenbuch.geblitzt") : `${kmKurz(e.km ?? 0)} · ${prozText(e.proz)} · ${km2Text(e.km2)}`}</span>
       </p>
       <Detail datum={e.datum} spiel={e.spiel} liga={liga} />
     </>
@@ -254,23 +240,40 @@ function Detail({ datum, spiel, liga }: { datum: string; spiel: string; liga: Li
   useEffect(() => {
     let weg = false;
     serverFahrt(datum, spiel)
-      .then((r) => !weg && (r.fahrt ? setF(r.fahrt) : setFehler("Für diesen Tag ist keine Fahrt gespeichert.")))
+      .then((r) => !weg && (r.fahrt ? setF(r.fahrt) : setFehler(t("fahrtenbuch.keine_fahrt_gespeichert"))))
       .catch((x) => !weg && setFehler(x instanceof Error ? x.message : String(x)));
     return () => {
       weg = true;
     };
   }, [datum, spiel]);
   if (fehler) return <p className="meldung klein">{fehler}</p>;
-  if (!f || !liga) return <p className="leise klein">Lädt …</p>;
+  if (!f || !liga) return <p className="leise klein">{t("allgemein.laedt")}</p>;
   return (
     <div className="fb-detail">
-      <Teil teil={f.hin} von={f.von} liga={liga} datum={datum} spiel={spiel} />
+      <Teil teil={f.hin} von={f.von} liga={liga} datum={datum} spiel={spiel} start={f.hin_start ?? null} endgueltig={!!f.endgueltig} />
     </div>
   );
 }
 
 // Sprint 23: sponzor vozila na dan te vožnje (povijest ostaje – zakup po datumu)
-function Teil({ teil, von, liga, datum, spiel }: { teil: ServerTeil; von: string; liga: Liga; datum: string; spiel: string }) {
+// Test 24. 11. 2026 (transparentnost): rezultat pri dolasku i km po pitanju prije preračuna
+function Teil({
+  teil,
+  von,
+  liga,
+  datum,
+  spiel,
+  start,
+  endgueltig,
+}: {
+  teil: ServerTeil;
+  von: string;
+  liga: Liga;
+  datum: string;
+  spiel: string;
+  start: ServerFahrt["hin_start"];
+  endgueltig: boolean;
+}) {
   const ende = teil.ende;
   const name = (id: string) => liga.ST[id]?.name ?? id;
   return (
@@ -281,7 +284,7 @@ function Teil({ teil, von, liga, datum, spiel }: { teil: ServerTeil; von: string
           <BahnhofLink id={von} name={name(von)} />
         </span>
         <span className="fb-km" />
-        <span className="fb-info">Abfahrt</span>
+        <span className="fb-info">{t("fahrt.abfahrt")}</span>
       </li>
       {teil.fragen.map((q, k) => {
         const e = teil.erg[k];
@@ -289,14 +292,20 @@ function Teil({ teil, von, liga, datum, spiel }: { teil: ServerTeil; von: string
         const antwort = e?.antwort != null ? (q.antworten[e.antwort]?.n ?? e.eingabe ?? "–") : e?.eingabe || "–";
         return (
           <li key={k} className="fb-frage">
-            <span className="fb-emoji" title={fz?.name ?? ""}>
+            <span className="fb-emoji" title={fz ? tId("fahrzeug.", fz.id, fz.name) : ""}>
               {fz?.emoji ?? "⏸️"}
             </span>
-            <span className="fb-ort">{q.frage}</span>
-            <span className="fb-km">{e?.km ? `+${Math.round(e.km)} km` : "0 km"}</span>
-            <span className="fb-info">
-              {k + 1} · {fz?.name ?? "kein Treffer"} · <b>{antwort}</b>
+            {/* Sprint 28 (J1): odgovor igrača najuočljiviji, km desno, pitanje sitno ispod u jednom redu */}
+            <span className="fb-ort fb-antwort">
+              {antwort}
               {e?.antwort != null && <SponsorFuer spiel={spiel} fahrzeug={fz?.id} datum={datum} kurz />}
+            </span>
+            <span className="fb-km">
+              {e?.km ? t("einheit.plus_km", { n: Math.round(e.km) }) : t("einheit.km", { n: 0 })}
+              {e?.km_start != null && <small>{t("fahrtenbuch.vorher", { n: Math.round(e.km_start) })}</small>}
+            </span>
+            <span className="fb-info fb-eine-zeile">
+              {k + 1} · {q.frage}
             </span>
           </li>
         );
@@ -304,11 +313,19 @@ function Teil({ teil, von, liga, datum, spiel }: { teil: ServerTeil; von: string
       <li className="fb-start">
         <span className="fb-emoji">{ende.radar ? "📸" : "🏁"}</span>
         <span className="fb-ort">
-          Endstation <BahnhofLink id={ende.station} name={name(ende.station)} />
+          {tx("fahrt.endstation", { ort: <BahnhofLink key="o" id={ende.station} name={name(ende.station)} /> })}
         </span>
         <span className="fb-km">{km2Text(ende.km2)}</span>
-        <span className="fb-info">{ende.radar ? "Geblitzt – Wertung 0" : `${prozText(ende.proz)} der möglichen Fläche`}</span>
+        <span className="fb-info">{ende.radar ? t("fahrtenbuch.geblitzt_wertung") : t("fahrtenbuch.der_moeglichen_flaeche", { proz: prozText(ende.proz) })}</span>
       </li>
+      {endgueltig && start && (Math.round(start.km ?? 0) !== Math.round(ende.km) || Math.round(start.proz ?? 0) !== Math.round(ende.proz)) ? (
+        <li className="fb-wende">
+          {t("fahrtenbuch.bei_ankunft", { km: fmtZahl(Math.round(start.km ?? 0)), proz: prozText(start.proz ?? 0) })}{" "}
+          {t("fahrtenbuch.km_proz", { km: fmtZahl(Math.round(ende.km)), proz: prozText(ende.proz) })}
+        </li>
+      ) : !endgueltig ? (
+        <li className="fb-wende">{t("fahrtenbuch.vorlaeufig")}</li>
+      ) : null}
     </ol>
   );
 }
