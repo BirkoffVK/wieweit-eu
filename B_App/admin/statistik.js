@@ -51,6 +51,8 @@ async function statistikLaden() {
   stDaten = data;
   stZeigen(data);
   spLaden().catch((e) => meldung(`${T("admin.sponsoren")}: ${e.message || e}`, true));
+  // Sprint 37-05: pregled Fahrscheina (einstellungen.js); bez migracije 37-05 samo poruka u bloku
+  if (typeof fsStatistikLaden === "function") fsStatistikLaden().catch(() => {});
 }
 
 function stKachel(titel, wert, unter) {

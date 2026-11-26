@@ -257,7 +257,9 @@ export const AENDERUNGEN: { datum: string; text: string }[] = [
 ];
 // texte:ignore-end
 
-export function MehrAnsicht({ nav, tagNr, wechsleTag }: { nav: React.ReactNode; tagNr: number; wechsleTag: (n: number) => void }) {
+// Odluka Kresimira 26. 11. 2026: stranica „Mehr“ izlazi iz navigacije – sve ostalo već postoji u zaglavlju (❓, 👤, 🔇, 🌙);
+// na dno Fahrgasta idu samo razvojni alati (Testmodus) i „Sponsor werden“; Impressum i Datenschutz su u podnožju.
+export function MehrTeil({ tagNr, wechsleTag }: { tagNr: number; wechsleTag: (n: number) => void }) {
   const [loeschen, setLoeschen] = useState(false);
   function allesLoeschen() {
     try {
@@ -293,35 +295,7 @@ export function MehrAnsicht({ nav, tagNr, wechsleTag }: { nav: React.ReactNode; 
     window.location.reload();
   }
   return (
-    <main className="seite ohne-karte">
-      <Kopf nav={nav} />
-      <section className="karte-text">
-        <h1 className="ansicht-titel">{t("navi.mehr")}</h1>
-
-        {/* Test 24. 11. 2026 (odluke Kresimira): Mehr zbijen – naslov i gumb u jednom redu; lige kao 6 gumba (2 × 3) bez naslova;
-            Ton i Design kao dva gumba an/aus; Werben na dnu. Redak o Freundesligen maknut (Freunde je u navigaciji). */}
-        {SERVER_AKTIV && (
-          <div className="mehr-reihe">
-            <h3>{t("pfad.fahrgast")}</h3>
-            <button className="knopf" onClick={() => window.dispatchEvent(new CustomEvent(ANSICHT_EVENT, { detail: "fahrgast" }))}>
-              {t("mehr.deine_daten")}
-            </button>
-          </div>
-        )}
-
-        <div className="mehr-reihe">
-          <h3>{t("mehr.regeln")}</h3>
-          <RegelnKnopf />
-        </div>
-
-        {/* Test 24. 11. 2026 (Kresimir): izbor lige samo gore u zaglavlju – u Mehr se ne ponavlja */}
-        <div className="mehr-raster zwei">
-          <KlangSchalter text />
-          <ThemeSchalter text />
-        </div>
-
-        {/* Sprint 25 (D5, odluka Kresimira 24. 11. 2026): „Fahrplanänderungen“ maknute do objave – popis AENDERUNGEN ostaje u kodu */}
-
+    <>
         {/* Sprint 15 (E2): razvojni alati samo u Testmodusu – jedan prekidač (TESTMODUS) prije objave uklanja sve */}
         {TESTMODUS && (
           <>
@@ -367,14 +341,9 @@ export function MehrAnsicht({ nav, tagNr, wechsleTag }: { nav: React.ReactNode; 
           </>
         )}
 
-        {/* Sprint 27 (A5): ponuda sponzorskih mjesta u Mehr; Test 24. 11.: prije Impressuma (vlastita stranica – razgovor nakon testiranja) */}
+        {/* Sprint 27 (A5): ponuda sponzorskih mjesta */}
         <WerbenZeile />
-
-        <h3 className="abstand">{t("mehr.impressum")}</h3>
-        <p className="leise">{t("mehr.impressum_text")}</p>
-      </section>
-      <Fuss />
-    </main>
+    </>
   );
 }
 

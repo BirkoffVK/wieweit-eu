@@ -1,7 +1,8 @@
 "use client";
 // Sprint 06b – Wie weit? Abo i proba (odluke Kresimira 20. 11. 2026, A_Doku/AC_Sprint/06_Sprint…, odjeljak 06b):
 // - Abo 3,99 €/mj ili 29,99 €/god preko Paddlea; prije kupnje prijava e-poštom; otkaz jednim klikom
-// - proba 14 dana bez kartice, jednom po računu: 1 Regio liga po izboru, ali ne domaća (Heimat)
+// - proba bez kartice, jednom po računu – Sprint 37-05 (odluka Kresimira 26. 11. 2026): 7 dana, bez Paddlea i bez izbora Regio lige
+//   (Regio je besplatan uz prijavu); pokazuje preglede kao Abo, inače obični Konto (granice liga i karte bez Aboa)
 // - bez lažne hitnosti; kupnja usred probe: igra iskreno kaže da proba završava
 // Ovdje je samo prikaz – prava provjeravaju baza (mein_status, recht) i Edge funkcije.
 import { useCallback, useEffect, useState } from "react";
@@ -28,7 +29,6 @@ const regioName = (id: string | null | undefined) => {
   const s = SPIELE.find((x) => x.id === id);
   return s ? t("liga.regio_name", { kurz: s.kurz || s.name }) : id ?? "";
 };
-const REGIO_SPIELE = SPIELE.filter((s) => s.art === "regio");
 const nbsp = (s: string) => s.replace(/ /g, " "); // „3,99 €“ ne lomi se između broja i valute
 
 export function aboGeaendert() {
@@ -116,14 +116,14 @@ export function AboTeil({ anonym, mitTitel }: { anonym: boolean; mitTitel?: bool
     }
   }
 
-  async function probe(regio: string) {
+  async function probe() {
     setMeldung(null);
     setLaeuft(true);
     try {
-      const s = await probeStarten(regio);
+      const s = await probeStarten();
       setSt(s);
       setProbeWahl(false);
-      setOk(t("abo.probe_laeuft", { bis: datum(s.probe?.bis), liga: regioName(regio) }));
+      setOk(t("abo.probe_laeuft", { bis: datum(s.probe?.bis) }));
       aboGeaendert();
     } catch (e) {
       setMeldung(text(e));
@@ -215,58 +215,6 @@ export function AboTeil({ anonym, mitTitel }: { anonym: boolean; mitTitel?: bool
       )}
       {ok && <p className="ok">{ok}</p>}
       {meldung && <p className="meldung">{meldung}</p>}
-    </div>
-  );
-}
-
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-function ProbeWahl({
-  st,
-  laeuft,
-  waehlen,
-  abbrechen,
-}: {
-  st: AboStatus;
-  laeuft: boolean;
-  waehlen: (regio: string) => void;
-  abbrechen: () => void;
-}) {
-  if (!st.heimat)
-    return (
-      <p className="leise klein">
-        {t("abo.probe_heimat_zuerst")}{" "}
-        <button className="link-knopf" onClick={() => fahrgastOeffnen("heimat")}>
-          {t("abo.heimat_eintragen")}
-        </button>{" "}
-        <button className="knopf klein" onClick={abbrechen}>
-          {t("allgemein.zurueck")}
-        </button>
-      </p>
-    );
-  return (
-    <div className="probe-wahl">
-      <p className="leise klein">
-        {t("abo.probe_waehle")}
-        {st.heimat_regio ? t("abo.probe_heimat_mit_abo", { liga: regioName(st.heimat_regio) }) : ""}:
-      </p>
-      <ul className="spiele-liste">
-        {REGIO_SPIELE.map((s) => (
-          <li key={s.id}>
-            {s.id === st.heimat_regio ? (
-              <span className="leise">
-                {t("abo.regio_heimat_mit_abo", { kurz: s.kurz })}
-              </span>
-            ) : (
-              <button className="knopf klein" disabled={laeuft} onClick={() => waehlen(s.id)}>
-                {t("liga.regio_name", { kurz: s.kurz })}
-              </button>
-            )}
-          </li>
-        ))}
-      </ul>
-      <button className="knopf klein" onClick={abbrechen}>
-        {t("allgemein.abbrechen")}
-      </button>
     </div>
   );
 }

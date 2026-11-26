@@ -1,0 +1,89 @@
+# Wie weit? – Erfolge (postignuća) i Bahnpunkte – Sprint 20, odluke Kresimira 23. 11. 2026
+# (A_Doku/AC_Sprint/20_Sprint_Bodovi_Postignuca.md, odjeljak 5a).
+# - scope: liga   = vrijedi zasebno za svaku ligu (Bundesliga i svaka Regio liga ima svoj popis)
+#          global = jednom za igrača (duel, Freundesligen)
+# - metrik + ab: postignuto kad je vrijednost metrike ≥ ab (metrike računa baza: public.fortschritt_berechnen)
+# - stufe: bronze | silber | gold; punkte = bonus Bahnpunkte kad je postignuto; geheim = vidi se tek kad je postignuto
+# - pragove podesiti po stvarnim podacima (odluka E1: „vidjet ćemo kako se ispunjavaju“)
+# U bazu: cd web && npm run supabase:erfolge   (promjena ovdje = promjena popisa, kao regeln.yaml)
+
+stufen:   # razine iz ukupnih Bahnpunkte (odluka B3: nazivi vozila, vide ih i drugi igrači)
+  - { id: fuss,       name: "zu Fuß",     emoji: "🚶", ab: 0 }
+  - { id: fahrrad,    name: "Fahrrad",    emoji: "🚲", ab: 100 }
+  - { id: bus,        name: "Bus",        emoji: "🚌", ab: 300 }
+  - { id: auto,       name: "Auto",       emoji: "🚗", ab: 700 }
+  - { id: zug,        name: "Zug",        emoji: "🚆", ab: 1500 }
+  - { id: schnellzug, name: "Schnellzug", emoji: "🚄", ab: 3000 }
+  - { id: flugzeug,   name: "Flugzeug",   emoji: "✈️", ab: 6000 }
+  - { id: rakete,     name: "Rakete",     emoji: "🚀", ab: 12000 }
+
+punkte:   # izvori Bahnpunkte (odluka B2; 26. 11. 2026 Kresimir: „smanji zaradu – ne želim milijunske brojeve“ → otprilike pola)
+  fahrt_km_teiler: 20       # službena vožnja: km ÷ 20 (prije ÷ 10)
+  ziel: 10                  # cilj dosegnut (prije 20)
+  serie_7: 25               # svaki 7. dan zaredom (po ligi; prije 50)
+  rakete: 5                 # po Raketi (prije 10)
+  antwort_anerkannt: 10     # predani neprepoznat odgovor priznat (prije 15)
+  duell_sieg: 15            # prije 30
+  duell_remis: 8            # prije 15
+  duell_niederlage: 3       # prije 5
+  liga_tagessieg: 5         # najdalje u Freundeslizi toga dana (≥ 3 vozača; prije 10)
+  min_fahrten_tag: 10       # „seltenste Antwort“ / „Einsamer Wolf“ tek od toliko službenih vožnji dana
+
+erfolge:
+  # ── Fahrten (po ligi) ──
+  - { id: erste_fahrt,   scope: liga, gruppe: Fahrten, emoji: "🎫", stufe: bronze, punkte: 10,  metrik: fahrten, ab: 1,   name: "Erste Fahrt",         text: "Deine erste offizielle Fahrt." }
+  - { id: fahrten_7,     scope: liga, gruppe: Fahrten, emoji: "🚉", stufe: bronze, punkte: 10,  metrik: fahrten, ab: 7,   name: "Stammgast",           text: "7 offizielle Fahrten." }
+  - { id: fahrten_30,    scope: liga, gruppe: Fahrten, emoji: "🚆", stufe: silber, punkte: 25,  metrik: fahrten, ab: 30,  name: "Pendler",             text: "30 offizielle Fahrten." }
+  - { id: fahrten_100,   scope: liga, gruppe: Fahrten, emoji: "🚄", stufe: gold,   punkte: 50,  metrik: fahrten, ab: 100, name: "Vielfahrer",          text: "100 offizielle Fahrten." }
+  - { id: fahrten_365,   scope: liga, gruppe: Fahrten, emoji: "🗓️", stufe: gold,   punkte: 100, metrik: fahrten, ab: 365, name: "Jahreskarte",         text: "365 offizielle Fahrten." }
+  - { id: serie_7,       scope: liga, gruppe: Fahrten, emoji: "🔥", stufe: bronze, punkte: 10,  metrik: serie_max, ab: 7,   name: "Eine Woche am Stück", text: "7 Tage hintereinander gefahren." }
+  - { id: serie_30,      scope: liga, gruppe: Fahrten, emoji: "🔥", stufe: silber, punkte: 25,  metrik: serie_max, ab: 30,  name: "Ein Monat am Stück",  text: "30 Tage hintereinander gefahren." }
+  - { id: serie_100,     scope: liga, gruppe: Fahrten, emoji: "🔥", stufe: gold,   punkte: 50,  metrik: serie_max, ab: 100, name: "Unaufhaltsam",        text: "100 Tage hintereinander gefahren." }
+  # ── Strecke (po ligi) ──
+  - { id: ziel_1,        scope: liga, gruppe: Strecke, emoji: "🏁", stufe: bronze, punkte: 10,  metrik: ziele, ab: 1,   name: "Angekommen",          text: "Zum ersten Mal das Ziel erreicht." }
+  - { id: ziel_10,       scope: liga, gruppe: Strecke, emoji: "🏁", stufe: silber, punkte: 25,  metrik: ziele, ab: 10,  name: "Zielsicher",          text: "10-mal das Ziel erreicht." }
+  - { id: km_1000,       scope: liga, gruppe: Strecke, emoji: "🛤️", stufe: bronze, punkte: 10,  metrik: km, ab: 1000,   name: "1.000 Kilometer",     text: "Insgesamt 1.000 km gefahren." }
+  - { id: km_10000,      scope: liga, gruppe: Strecke, emoji: "🛤️", stufe: silber, punkte: 25,  metrik: km, ab: 10000,  name: "10.000 Kilometer",    text: "Insgesamt 10.000 km gefahren." }
+  - { id: km_100000,     scope: liga, gruppe: Strecke, emoji: "🛤️", stufe: gold,   punkte: 50,  metrik: km, ab: 100000, name: "100.000 Kilometer",   text: "Insgesamt 100.000 km gefahren." }
+  - { id: flaeche_25,    scope: liga, gruppe: Strecke, emoji: "🗺️", stufe: bronze, punkte: 10,  metrik: flaeche_proz, ab: 25,  name: "Ein Viertel erobert", text: "25 % der Karte erobert." }
+  - { id: flaeche_50,    scope: liga, gruppe: Strecke, emoji: "🗺️", stufe: silber, punkte: 25,  metrik: flaeche_proz, ab: 50,  name: "Halbe Karte",         text: "50 % der Karte erobert." }
+  - { id: flaeche_75,    scope: liga, gruppe: Strecke, emoji: "🗺️", stufe: silber, punkte: 25,  metrik: flaeche_proz, ab: 75,  name: "Drei Viertel",        text: "75 % der Karte erobert." }
+  - { id: flaeche_100,   scope: liga, gruppe: Strecke, emoji: "🗺️", stufe: gold,   punkte: 50,  metrik: flaeche_proz, ab: 100, name: "Alles erobert",       text: "Die ganze Karte erobert." }
+  - { id: alle_laender,  scope: liga, gruppe: Strecke, emoji: "🧭", stufe: silber, punkte: 25,  metrik: laender_alle, ab: 1, name: "Überall gewesen",     text: "In jedem Bundesland der Karte mindestens ein Feld erobert." }
+  - { id: land_ganz,     scope: liga, gruppe: Strecke, emoji: "👑", stufe: gold,   punkte: 50,  metrik: land_ganz, ab: 1,    name: "Landesmeister",       text: "Alle Felder eines Bundeslandes erobert." }
+  # ── Antworten (po ligi) ──
+  - { id: rakete_1,      scope: liga, gruppe: Antworten, emoji: "🚀", stufe: bronze, punkte: 10, metrik: raketen, ab: 1,  name: "Erste Rakete",        text: "Zum ersten Mal eine Rakete gezündet." }
+  - { id: rakete_10,     scope: liga, gruppe: Antworten, emoji: "🚀", stufe: silber, punkte: 25, metrik: raketen, ab: 10, name: "Raketenstart",        text: "10 Raketen gezündet." }
+  - { id: rakete_50,     scope: liga, gruppe: Antworten, emoji: "🚀", stufe: gold,   punkte: 50, metrik: raketen, ab: 50, name: "Raketenwissenschaft", text: "50 Raketen gezündet." }
+  - { id: perfekt,       scope: liga, gruppe: Antworten, emoji: "✨", stufe: silber, punkte: 25, metrik: perfekt, ab: 1,  name: "Volltreffer",         text: "Bei allen Fragen einer Fahrt eine anerkannte Antwort." }
+  - { id: seltenste,     scope: liga, gruppe: Antworten, emoji: "💎", stufe: silber, punkte: 25, metrik: seltenste, ab: 1, name: "Rarität",            text: "Die seltenste Antwort des Tages gegeben." }
+  - { id: antwort_anerkannt, scope: liga, gruppe: Antworten, emoji: "✍️", stufe: bronze, punkte: 10, metrik: antworten_anerkannt, ab: 1, name: "Mitautor", text: "Eine eingereichte Antwort wurde in die Liste aufgenommen." }
+  # ── Bahnhöfe (po ligi) ──
+  - { id: bahnhoefe_10,  scope: liga, gruppe: Bahnhöfe, emoji: "🚏", stufe: bronze, punkte: 10, metrik: bahnhoefe, ab: 10, name: "Bahnhofskenner",   text: "10 verschiedene Bahnhöfe befahren." }
+  - { id: bahnhoefe_40,  scope: liga, gruppe: Bahnhöfe, emoji: "🚏", stufe: silber, punkte: 25, metrik: bahnhoefe, ab: 40, name: "Streckenkundig",   text: "40 verschiedene Bahnhöfe befahren." }
+  - { id: bahnhoefe_alle, scope: liga, gruppe: Bahnhöfe, emoji: "🚏", stufe: gold,  punkte: 50, metrik: bahnhoefe_alle, ab: 1, name: "Alle Bahnhöfe", text: "Jeden Bahnhof der Karte befahren." }
+  - { id: heimat_dreieck, scope: liga, gruppe: Bahnhöfe, emoji: "🏡", stufe: bronze, punkte: 10, metrik: heimat_dreieck, ab: 1, name: "Heimvorteil",   text: "Dein Heimatbahnhof war im Tagesdreieck – und du bist gefahren." }
+  # ── Duell (global) ──
+  - { id: duell_sieg_1,  scope: global, gruppe: Duell, emoji: "⚔️", stufe: bronze, punkte: 10, metrik: duell_siege, ab: 1,  name: "Erster Duellsieg",  text: "Dein erstes Duell gewonnen." }
+  - { id: duell_sieg_10, scope: global, gruppe: Duell, emoji: "⚔️", stufe: silber, punkte: 25, metrik: duell_siege, ab: 10, name: "Duellant",          text: "10 Duelle gewonnen." }
+  - { id: duell_sieg_50, scope: global, gruppe: Duell, emoji: "⚔️", stufe: gold,   punkte: 50, metrik: duell_siege, ab: 50, name: "Duellmeister",      text: "50 Duelle gewonnen." }
+  - { id: duell_serie_5, scope: global, gruppe: Duell, emoji: "🏆", stufe: silber, punkte: 25, metrik: duell_serie_max, ab: 5, name: "Siegesserie",    text: "5 Duelle hintereinander gewonnen." }
+  - { id: duell_perfekt, scope: global, gruppe: Duell, emoji: "💯", stufe: gold,   punkte: 50, metrik: duell_perfekt, ab: 1, name: "Perfektes Duell",  text: "Alle 15 Fragen eines Duells richtig." }
+  # ── Freundesliga (global) ──
+  - { id: liga_beigetreten, scope: global, gruppe: Freundesliga, emoji: "👥", stufe: bronze, punkte: 10, metrik: ligen, ab: 1,           name: "Mitspieler",  text: "In einer Freundesliga dabei." }
+  - { id: liga_gegruendet,  scope: global, gruppe: Freundesliga, emoji: "🏗️", stufe: bronze, punkte: 10, metrik: ligen_gegruendet, ab: 1, name: "Gründer",     text: "Eine Freundesliga gegründet." }
+  - { id: liga_tagessieg,   scope: global, gruppe: Freundesliga, emoji: "🥇", stufe: silber, punkte: 25, metrik: liga_tagessiege, ab: 1,  name: "Tagessieger", text: "An einem Tag am weitesten in deiner Freundesliga (ab 3 Fahrten)." }
+  - { id: ligen_3,          scope: global, gruppe: Freundesliga, emoji: "🎪", stufe: silber, punkte: 25, metrik: ligen, ab: 3,           name: "Vereinsmeier", text: "In 3 Freundesligen dabei." }
+  - { id: mitspieler_10,    scope: global, gruppe: Freundesliga, emoji: "🫶", stufe: silber, punkte: 25, metrik: mitspieler, ab: 10,     name: "Gesellig",    text: "10 Mitspieler in deinen Freundesligen." }
+  # ── Geheim (odluka E2; za šalu, malo ili nimalo bodova) ──
+  - { id: mitternacht,    scope: liga,   gruppe: Geheim, emoji: "🌙", stufe: bronze, punkte: 5,  geheim: true, metrik: mitternacht, ab: 1,    name: "Fahrt um Mitternacht", text: "Eine Fahrt zwischen 23:55 und 0:05 Uhr gestartet." }
+  - { id: fruehaufsteher, scope: liga,   gruppe: Geheim, emoji: "🌅", stufe: bronze, punkte: 5,  geheim: true, metrik: fruehaufsteher, ab: 1, name: "Frühaufsteher",       text: "Eine offizielle Fahrt zwischen 4 und 6 Uhr morgens." }
+  - { id: geblitzt,       scope: liga,   gruppe: Geheim, emoji: "📸", stufe: bronze, punkte: 0,  geheim: true, metrik: geblitzt, ab: 1,      name: "Geblitzt",            text: "Zu schnell unterwegs – vom Radar erwischt." }
+  - { id: punktlandung,   scope: liga,   gruppe: Geheim, emoji: "🎯", stufe: silber, punkte: 10, geheim: true, metrik: punktlandung, ab: 1,  name: "Punktlandung",        text: "Das Ziel genau getroffen – kaum ein Kilometer zu viel." }
+  - { id: knapp_daneben,  scope: liga,   gruppe: Geheim, emoji: "🤏", stufe: bronze, punkte: 5,  geheim: true, metrik: knapp_daneben, ab: 1, name: "Knapp daneben",       text: "Fast am Ziel – über 95 % geschafft, aber nicht angekommen." }
+  - { id: doppelrakete,   scope: liga,   gruppe: Geheim, emoji: "🎆", stufe: silber, punkte: 10, geheim: true, metrik: doppelrakete, ab: 1,  name: "Doppelrakete",        text: "Zwei Raketen in einer Fahrt." }
+  - { id: einsamer_wolf,  scope: liga,   gruppe: Geheim, emoji: "🐺", stufe: silber, punkte: 10, geheim: true, metrik: einsamer_wolf, ab: 1, name: "Einsamer Wolf",       text: "Als Einzige(r) des Tages eine anerkannte Antwort gegeben." }
+  - { id: heimspiel,      scope: liga,   gruppe: Geheim, emoji: "🏠", stufe: bronze, punkte: 5,  geheim: true, metrik: heimspiel, ab: 1,     name: "Heimspiel",           text: "Von deinem Heimatbahnhof losgefahren." }
+  - { id: feiertag,       scope: liga,   gruppe: Geheim, emoji: "🎄", stufe: bronze, punkte: 5,  geheim: true, metrik: feiertag, ab: 1,      name: "Feiertagsfahrer",     text: "An Weihnachten oder Neujahr gefahren." }
+  - { id: gleichstand,    scope: global, gruppe: Geheim, emoji: "🤝", stufe: bronze, punkte: 5,  geheim: true, metrik: duell_remis, ab: 1,   name: "Gleichstand",         text: "Ein Duell unentschieden beendet." }
+  - { id: aufholjagd,     scope: global, gruppe: Geheim, emoji: "💪", stufe: silber, punkte: 10, geheim: true, metrik: aufholjagd, ab: 1,    name: "Aufholjagd",          text: "Ein Duell gewonnen, obwohl du nach 3 Runden hinten lagst." }

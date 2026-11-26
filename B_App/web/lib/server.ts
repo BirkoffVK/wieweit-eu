@@ -450,9 +450,10 @@ export async function meinStatus(): Promise<AboStatus | null> {
   return data as AboStatus;
 }
 
-export async function probeStarten(regio: string): Promise<AboStatus> {
+// Sprint 37-05: proba bez izbora Regio lige (7 dana, postavka probe_tage)
+export async function probeStarten(): Promise<AboStatus> {
   await sitzung();
-  const { data, error } = await sb().rpc("probe_starten", { p_regio: regio });
+  const { data, error } = await sb().rpc("probe_starten", {});
   if (error) throw new ServerFehler(error.message, 400);
   return data as AboStatus;
 }
@@ -518,7 +519,12 @@ async function rpc<T>(ime: string, args: Record<string, unknown> = {}): Promise<
   await sitzung();
   const { data, error } = await sb().rpc(ime, args);
   // Sprint 37-04: poruke o Fahrscheinima dolaze kao kod („fs:keine“, „fs:konto“) → tekst iz datoteke jezika
-  if (error) throw new ServerFehler(tId("fahrscheine.fehler_", /^fs:(\w+)$/.exec(error.message)?.[1], error.message), 400);
+  // Sprint 37-05: i grupni izazov („gruppe:niemand“ → gruppe.fehler_niemand); 37-06: zamjena Bahnpunkte („bp:guthaben“)
+  if (error) {
+    const m = /^(fs|gruppe|bp):(\w+)$/.exec(error.message);
+    const praefix = m ? ({ fs: "fahrscheine.fehler_", gruppe: "gruppe.fehler_", bp: "erfolge.fehler_" } as const)[m[1] as "fs" | "gruppe" | "bp"] : null;
+    throw new ServerFehler(m && praefix ? tId(praefix, m[2], error.message) : error.message, 400);
+  }
   return data as T;
 }
 export type LigaGrenzen = { erstellen: number; mitglied: number; mitglieder_pro_liga: number; premium: boolean };
@@ -647,7 +653,7 @@ export type SpielerKarteDaten = {
   gast: boolean;
   sicht: "gast" | "konto" | "abo";
   stufe: BahnStufe | null;
-  abzeichen: { emoji: string; name: string }[];
+  abzeichen: AbzeichenInfo[];
   duell: DuellWertung;
   ligen: { id: string; name: string }[];
   blockiert: boolean;
@@ -864,7 +870,10 @@ export const duellFahrtenbuch = (von: string, bis: string) => rpc<DuellTag[]>("d
 export type EinladbareLigen = { angemeldet: boolean; gemeinsam: boolean; ligen: { id: string; name: string; eingeladen: boolean }[] };
 export type LigaDirektEinladung = { id: string; liga: string; von: string; mitglieder: number; aus_duell: boolean };
 // ---------- Sprint 37-04: Fahrscheine (odluke Kresimira 24./25. 11. 2026) – dodjela, trošenje i povrat računa baza ----------
-export type FahrscheinPosten = { art: "frei" | "abo" | "paket"; anzahl: number; bis: string | null };
+export type FahrscheinPosten = { art: "frei" | "abo" | "paket"; gruppe?: boolean; anzahl: number; bis: string | null };
+// Sprint 37-05: vremenski prozori (vrijeme u zoni igrača; „bis“ isključivo)
+export type FensterId = "fruehzug" | "pendlerzug" | "mittagszug" | "feierabendzug";
+export type Fenster = { id: FensterId; von: string; bis: string; art: "fahrten" | "gruppe"; wert: number };
 export type FahrscheineStand =
   | { angemeldet: false }
   | {
@@ -878,49 +887,188 @@ export type FahrscheineStand =
       frei_tage: number;
       ist_abo: boolean;
       posten: FahrscheinPosten[];
-      heute: { fahrten: boolean; duell: boolean; plus: number };
+      // Sprint 37-05: osnova za vožnje (fenster = uhvaćen jutarnji prozor), grupni prozori
+      heute: { fahrten: boolean; fenster?: FensterId | null; plus: number; mittagszug?: boolean; feierabendzug?: boolean; duell?: boolean };
       paket_menge: number;
       paket_kaufbar: boolean;
+      // Sprint 37-05 (bez migracije 37-05 polja nema)
+      gruppe?: { gesamt: number; frei: number; abo: number; paket: number; max: number; start: number; pro_karte: number };
+      abo_monat?: number;
+      abo_gruppe?: number;
+      zone?: string;
+      fenster?: Fenster[];
+      monat?: { erhalten: number; verbraucht: number; gruppe_erhalten: number; gruppe_verbraucht: number };
+      paket_gruppe?: number;
     };
-export const fahrscheineStand = () => rpc<FahrscheineStand>("fahrscheine_stand");
+export const fahrscheineStand = () => {
+  void zoneMelden();
+  return rpc<FahrscheineStand>("fahrscheine_stand");
+};
+
+// Sprint 37-05: vremenska zona prema IP adresi – Worker (/api/zone) je upisuje uz token igrača, jednom po učitavanju stranice.
+// Lokalno (npm run mobil) Workera nema: zahtjev ne uspije i vrijedi Europe/Berlin.
+let zoneGemeldet = false;
+async function zoneMelden(): Promise<void> {
+  if (zoneGemeldet || typeof window === "undefined" || !SERVER_AKTIV) return;
+  zoneGemeldet = true;
+  try {
+    const { data } = await sb().auth.getSession();
+    const token = data.session?.access_token;
+    if (!token || data.session?.user?.is_anonymous) return;
+    await fetch("/api/zone", { method: "POST", headers: { Authorization: `Bearer ${token}` } }); // texte:ignore – HTTP zaglavlje
+  } catch {}
+}
+
+// ---------- Sprint 37-05: grupni izazov u Freundeslizi (odluke Kresimira 26. 11. 2026) – 1 karta = do 5 protivnika, bez povrata, bez Elo ----------
+export type GruppeAngebot = {
+  angemeldet: boolean;
+  themen: string[];
+  anzahl_themen: number;
+  fragen_pro_thema: number;
+  pro_karte: number;
+  frist_h: number;
+  gruppenfahrscheine: number;
+  mitglieder: { user: string; name: string }[];
+};
+export type GruppeStatus = "wartet" | "offen" | "spielt" | "fertig" | "abgelehnt" | "abgelaufen";
+export type GruppeZeile = {
+  id: string;
+  erstellt: string;
+  status: "laeuft" | "beendet" | "abgelaufen";
+  themen: string[];
+  total: number;
+  von: string;
+  ich_herausforderer: boolean;
+  n: number;
+  fertig_n: number;
+  mein_status: GruppeStatus;
+  meine_frist: string | null;
+  meine_punkte: number | null;
+  mein_platz: number | null;
+  dran: boolean;
+};
+export type GruppeTeilnehmer = {
+  user: string;
+  name: string;
+  ich: boolean;
+  rolle: "herausforderer" | "gast";
+  status: GruppeStatus;
+  punkte: number | null;
+  zeit_ms: number | null;
+  platz: number | null;
+};
+export type GruppeDetail = {
+  id: string;
+  liga_id: string;
+  liga: string;
+  von: string;
+  ich_herausforderer: boolean;
+  status: GruppeZeile["status"];
+  erstellt: string;
+  themen: string[];
+  total: number;
+  kosten: number | null;
+  mein_status: GruppeStatus;
+  meine_frist: string | null;
+  beantwortet: number;
+  teilnehmer: GruppeTeilnehmer[];
+  fragen: // texte:ignore – naziv polja
+    | {
+        pos: number;
+        thema: string;
+        frage: string;
+        richtige: string;
+        meine: string | null;
+        ergebnisse: { user: string; richtig: boolean | null; zeit_ms: number | null }[];
+      }[]
+    | null;
+};
+export type GruppeFrage =
+  | { fertig: true; gruppe: GruppeDetail }
+  | { fertig: false; pos: number; total: number; thema: string; frage: string; typ: "dazu" | "nicht_dazu"; antworten: string[]; sekunden: number | null };
+export type GruppeAntwort = {
+  pos: number;
+  total: number;
+  richtig: boolean;
+  zu_spaet: boolean;
+  deine: number | null;
+  richtige: number;
+  fertig: boolean;
+  erklaerungen: string[];
+};
+export type GruppeStatistik = {
+  premium: boolean;
+  anzahl: number;
+  zeilen: { user: string; name: string; ich: boolean; spiele: number; siege: number; treffer: number | null; zeit_s: number | null }[];
+  themen: { thema: string; n: number; treffer: number }[];
+};
+export const gruppeAngebot = (liga: string) => rpc<GruppeAngebot>("gruppe_angebot", { p_liga: liga });
+export const gruppeErstellen = (liga: string, gegner: string[], themen: string[]) =>
+  duellGeaendert(rpc<string>("gruppe_erstellen", { p_liga: liga, p_gegner: gegner, p_themen: themen }));
+export const gruppeFrage = (gruppe: string) => rpc<GruppeFrage>("gruppe_frage", { p_gruppe: gruppe });
+export const gruppeAntworten = (gruppe: string, pos: number, antwort: number | null) =>
+  rpc<GruppeAntwort>("gruppe_antworten", { p_gruppe: gruppe, p_pos: pos, p_antwort: antwort }).then((r) => {
+    if (r.fertig && typeof window !== "undefined") window.dispatchEvent(new Event(DUELL_EVENT));
+    return r;
+  });
+export const gruppeDetail = (gruppe: string) => rpc<GruppeDetail>("gruppe_detail", { p_gruppe: gruppe });
+export const gruppeAblehnen = (gruppe: string) => duellGeaendert(rpc<null>("gruppe_ablehnen", { p_gruppe: gruppe }));
+export const ligaGruppen = (liga: string) => rpc<{ premium: boolean; liste: GruppeZeile[] }>("liga_gruppen", { p_liga: liga });
+export const ligaGruppenStatistik = (liga: string) => rpc<GruppeStatistik>("liga_gruppen_statistik", { p_liga: liga });
+export const gruppeDran = () => rpc<number>("gruppe_dran");
 export const duellRevanche = (duell: string) => duellGeaendert(rpc<string>("duell_revanche", { p_duell: duell }));
 export const duellEinladbareLigen = (duell: string) => rpc<EinladbareLigen>("duell_einladbare_ligen", { p_duell: duell });
 export const duellLigaEinladen = (duell: string, liga: string) => rpc<null>("duell_liga_einladen", { p_duell: duell, p_liga: liga });
 export const meineLigaEinladungen = () => rpc<LigaDirektEinladung[]>("meine_liga_einladungen");
 export const ligaEinladungAntworten = (id: string, ja: boolean) => rpc<{ liga_id: string | null }>("liga_einladung_antworten", { p_id: id, p_ja: ja });
 
-// ---------- Sprint 20: Bahnpunkte i Erfolge (odluke Kresimira 23. 11. 2026) – računa baza, ovdje samo čitanje ----------
-export type BahnStufe = { id: string; name: string; emoji: string; ab: number; naechste?: { id: string; name: string; emoji: string; ab: number } | null };
-export type ErfolgEintrag = {
+// ---------- Sprint 20 / 37-06: Bahnpunkte i Erfolge (odluke Kresimira 26. 11. 2026) – računa baza, ovdje samo čitanje ----------
+// razina igrača = „Stufe“ + broj; Erfolg = obitelj s razinama 1–8 (materijali Holz … Diamant), boja skupine, ikona
+export type BahnStufe = { nr: number; ab: number; naechste?: { nr: number; ab: number } | null };
+export type ErfolgGruppe = "fahren" | "wissen" | "karte" | "duell" | "gemeinsam" | "zuege" | "geheim";
+export type AbzeichenInfo = { ikona: string; gruppe: string; stufe: number | null; name: string };
+export type ErfolgFamilie = {
   id: string;
-  spiel: string; // liga ili 'global'
-  gruppe: string;
-  stufe: "bronze" | "silber" | "gold";
-  punkte: number;
-  ab: number;
+  gruppe: ErfolgGruppe;
+  ikona: string;
+  scope: "global" | "liga";
+  spiel: string; // 'global' ili liga (Karte)
   geheim: boolean;
-  name: string;
-  text: string;
-  emoji: string;
+  verdeckt: boolean; // tajni, još nije otkriven
+  name: string | null;
+  text: string | null; // {n} = prag razine
+  text_eins: string | null; // 37-07: tekst kad je prag 1
+  hinweis: string | null;
+  stufen: number[] | null;
+  punkte: number[] | null;
   wert: number | null;
-  erreicht: string | null;
+  stufe: number; // dosegnuta razina (0 = još nijedna)
+  erreicht: { stufe: number; am: string }[];
+  selten: Record<string, number> | null; // razina → % igrača
+  teile?: AndenkenTeil[] | null; // 37-07: stavke zbirke (Andenken)
 };
+export type AndenkenTeil = { id: string; ikona: string; geheim: boolean; verdeckt: boolean; name: string | null; text: string | null; hinweis: string | null; anzahl: number | null; erreicht: string | null }; // anzahl: koliko puta (37-07b)
 export type MeinFortschritt = {
   summe: number;
+  guthaben: number;
+  getauscht: number;
   stufe: BahnStufe;
   monat: number;
   pro_spiel: Record<string, number>;
-  letzte: { spiel: string; quelle: string; punkte: number; am: string; erfolg: string | null }[];
-  spiele: string[];
-  erfolge: ErfolgEintrag[];
+  letzte: { spiel: string; quelle: string; punkte: number; am: string; erfolg: string | null; stufe: number | null }[];
+  verlauf: { tag: string; quelle: string; punkte: number }[];
+  tausch_liste: { art: "fahrschein" | "gruppe"; anzahl: number; punkte: number; am: string }[];
+  familien: ErfolgFamilie[];
+  spieler: number;
   abzeichen: string[];
+  tausch: { fahrschein: number; gruppe: number; platz: number; platz_gruppe: number; tage: number; konto: boolean };
 };
-export type SpielerInfo = Record<string, { summe: number; stufe: BahnStufe; abzeichen: { emoji: string; name: string }[] }>;
+export type SpielerInfo = Record<string, { summe: number; stufe: BahnStufe; abzeichen: AbzeichenInfo[] }>;
 export type LigaMonat = { monat: string; zeilen: { user: string; name: string; ich: boolean; punkte: number; stufe: BahnStufe }[] };
 export type FahrtPunkte = {
   punkte: number;
   posten: { quelle: string; punkte: number }[];
-  neue_erfolge: { id: string; name: string; emoji: string; punkte: number }[];
+  neue_erfolge: { id: string; ikona: string; gruppe: string; name: string; stufe: number | null; teil: boolean; punkte: number }[];
   summe: number;
   stufe: BahnStufe;
 };
@@ -934,9 +1082,39 @@ export const abzeichenSetzen = (liste: string[]) =>
 export const spielerInfo = (users: string[]) => rpc<SpielerInfo>("spieler_info", { p_users: users });
 export const ligaMonat = (liga: string, monat?: string) => rpc<LigaMonat>("liga_monat", { p_liga: liga, p_monat: monat ?? null });
 export const fahrtPunkte = (spiel: string, datum: string) => rpc<FahrtPunkte>("fahrt_punkte", { p_spiel: spiel, p_datum: datum });
+// 37-06: Guthaben → besplatne karte (200 = 1 Fahrschein, 500 = 1 Gruppenfahrschein; iznosi iz admina)
+// Sprint 37-08 (odluke Kresimira 26. 11. 2026): proslava – najviše jedna dnevno (najviša nova razina + „weitere“)
+export type ErfolgeNeu = {
+  feiern: boolean;
+  anzahl: number;
+  bis?: string;
+  haupt?: { id: string; name: string; gruppe: string; ikona: string; teil: boolean; seite: string; stufe: number | null; prag: number | null; text: string };
+};
+export const ERFOLGE_PRUEFEN = "wieweit:erfolge-pruefen"; // nakon vožnje, duela … – proslava provjeri nove razine
+// bez postojeće sesije ništa (ne stvara gosta samo zbog provjere)
+export async function erfolgeNeu(): Promise<ErfolgeNeu | null> {
+  const { data } = await sb().auth.getSession();
+  if (!data.session) return null;
+  return rpc<ErfolgeNeu | null>("erfolge_neu");
+}
+export const erfolgeGefeiert = (bis: string | undefined) => rpc<null>("erfolge_gefeiert", { p_bis: bis ?? null });
+export const bahnpunkteTauschen = (art: "fahrschein" | "gruppe", anzahl: number) =>
+  rpc<{ guthaben: number; anzahl: number; punkte: number }>("bahnpunkte_tauschen", { p_art: art, p_anzahl: anzahl }).then((r) => {
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new Event(FORTSCHRITT_EVENT));
+      window.dispatchEvent(new Event(DUELL_EVENT)); // osvježi prikaz karata
+    }
+    return r;
+  });
 
 // ---------- Sprint 23: sponzori na vozilima (lib/sponsoren.ts) ----------
-export type SponsorBuchung = { id: string; fahrzeug: string; name: string; url: string | null; logo: string; von: string; bis: string };
+export type SponsorBuchung = { id: string; fahrzeug: string; name: string; url: string | null; logo: string; logo_url?: string | null; von: string; bis: string }; // 37-09: logo_url = Storage
+// Sprint 37-09: prikaz naslovnice (jednom po igraču, danu i ligi; vrsta uređaja mobil/desktop) – samo uz postojeću sesiju
+export async function startseiteGesehen(spiel: string, geraet: "mobil" | "desktop"): Promise<void> {
+  const { data } = await sb().auth.getSession();
+  if (!data.session) return;
+  await rpc<null>("startseite_gesehen", { p_spiel: spiel, p_geraet: geraet });
+}
 export type SponsorDaten = { frei_hinweis: boolean; kontakt_url: string | null; buchungen: SponsorBuchung[] };
 export const sponsorenLaden = (spiel: string) => rpc<SponsorDaten>("sponsoren", { p_spiel: spiel });
 export const sponsorKlickMelden = (id: string) => rpc<null>("sponsor_klick", { p_id: id });

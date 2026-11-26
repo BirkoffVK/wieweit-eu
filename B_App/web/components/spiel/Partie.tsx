@@ -3,6 +3,7 @@
 // Samo Hinfahrt (odluka Kresimira 20. 11. 2026). Podaci aktivne lige (lib/spieldaten.ts) čitaju se pri iscrtavanju.
 // Supabase način (02c, 03d, 04a): prepoznavanje na serveru, službena vožnja dana, osvježavanje, kandidatura.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { FahrzeugBild } from "../FahrzeugBild";
 import Karte, { type FelderZustand, type Kamera, type Strecke } from "../Karte";
 import { Fuss, TestTag } from "../Teile";
 import type { Ergebnis, Frage } from "@/lib/typen";
@@ -22,10 +23,9 @@ import {
   serverKandidat,
   type ServerFahrt,
 } from "@/lib/server";
-import { D, FM, SPEICHER_PREFIX, SPIEL_ID, ST, kmText, prozText } from "@/lib/spieldaten";
+import { D, FM, SPEICHER_PREFIX, SPIEL_ID, ST, kmText } from "@/lib/spieldaten";
 import { zieleVon } from "@/lib/dreieck";
 import {
-  HEUTE_EVENT,
   LEER,
   TESTMODUS,
   hinFragen,
@@ -40,15 +40,16 @@ import {
   type Phase,
   type Speicher,
 } from "./allgemein";
-import { FragenZaehler, FrageText, KartenRahmen, Legende, SpeicherHinweis, SpielKopf, StadtKarte, Wegweiser } from "./Teile";
-import Tagesbilanz, { kannPruefen } from "./Tagesbilanz";
-import { DuellKarte, DuellLeiste } from "./HeuteDuell";
+import { FragenZaehler, FrageText, KartenRahmen, Legende, SpeicherHinweis, SpielKopf, StadtKarte, StartZaehler, Wegweiser } from "./Teile";
+import { LigaLeiste } from "../LigaWahl";
+import Tagesbilanz from "./Tagesbilanz";
+import { DuellLeiste } from "./HeuteDuell";
 import { SponsorFuer } from "../Sponsor";
 import { fahrzeugKlang, klang, klangVorladen } from "@/lib/klang";
 import { BahnhofLink } from "../BahnhofLink";
 import { Tipp } from "../Tipp"; // Sprint 27 (A3) ⓘ, od 25. 11. 2026 zajednička komponenta
 
-import { t, tx, fmtZahl, tId } from "@/lib/texte";
+import { t, tx, fmtZahl } from "@/lib/texte";
 const INTRO_KEY = "wieweit:intro:gesehen";
 
 // Sprint 27 (A1, odluka Kresimira 24. 11. 2026): uvod u 3 koraka s primjerom; pravilo 1.7 – po jedna kratka rečenica
@@ -108,18 +109,7 @@ export default function Partie({
   const [sel, setSel] = useState({ von: tag.stationen[0], nach: zieleVon(tag, tag.stationen[0])[0] });
   const [gewaehlt, setGewaehlt] = useState({ von: false, nach: false });
   const [phase, setPhase] = useState<Phase>("start");
-  // Varijanta C (odluka Kresimira 25. 11. 2026): poslije današnje vožnje početna je C2 (Duell gore, vožnja u jednom retku);
-  // Tagesbilanz se otvara odmah po završetku vožnje i iz retka „Fahrt erledigt“, „Heute“ u navigaciji vraća na C2
-  const [bilanz, setBilanz] = useState(false);
-  const bilanzZeigen = (an: boolean) => {
-    setBilanz(an);
-    window.scrollTo(0, 0);
-  };
-  useEffect(() => {
-    const f = () => setBilanz(false);
-    window.addEventListener(HEUTE_EVENT, f);
-    return () => window.removeEventListener(HEUTE_EVENT, f);
-  }, []);
+  // Odluka Kresimira 26. 11. 2026: C2 uklonjen – poslije današnje vožnje početna je uvijek Tagesbilanz
   const [i, setI] = useState(0);
   const [erg, setErg] = useState<Ergebnis[]>([]);
   const [pos, setPos] = useState(0); // km duž trase od početka
@@ -563,7 +553,6 @@ export default function Partie({
     setPos(p);
     setPosAnim(p);
     setPhase("ende");
-    setBilanz(true); // varijanta C: odmah po vožnji Tagesbilanz
     if (e.radar) klang("radar");
     else if (e.station === sel.nach) klang("ziel"); // Sprint 24: stigao na cilj
     speichern({ von: sel.von, nach: sel.nach, hin: erg, hinEnde: e, phase: "ende" });
@@ -783,6 +772,8 @@ export default function Partie({
         {kopf}
         {/* Sprint 27 (A1, odluka Kresimira 24. 11. 2026): pri prvom dolasku uvod u 3 koraka */}
         {!introGesehen && <Einfuehrung fertig={introFertig} />}
+        {/* odluka Kresimira 26. 11. 2026 (18:48): izbor lige ovdje (samo danas otvorene), ne u zaglavlju */}
+        <LigaLeiste />
         <section className="fahrkarte dreieck-wahl">
           <div className="fk-kopf">
             <span>
@@ -895,11 +886,17 @@ export default function Partie({
             nachIds={gewaehlt.von ? zieleVon(tag, sel.von) : []}
             gewaehlt={gewaehlt.von ? { von: sel.von, nach: gewaehlt.nach ? sel.nach : "" } : undefined}
           />
+          {/* Sprint 37-09 (odluka Kresimira 26. 11. 2026): 8 vozila odmah ispod karte – najvidljivije mjesto; prodano vozilo = logo partnera */}
+          <div className="start-legende">
+            <Legende R={R} faktor={faktor} datum={datumFuerTag(tagNr)} ohneFrei />
+          </div>
         </div>
-        <section className="karte-text">
-          <Legende R={R} faktor={faktor} datum={datumFuerTag(tagNr)} ohneFrei />
-          {TESTMODUS && <TestTag tagNr={tagNr} wechsleTag={wechsleTag} />}
-        </section>
+        <StartZaehler aktiv={heute} />
+        {TESTMODUS && (
+          <section className="karte-text">
+            <TestTag tagNr={tagNr} wechsleTag={wechsleTag} />
+          </section>
+        )}
         <Fuss />
       </main>
     );
@@ -1031,8 +1028,8 @@ export default function Partie({
             <p className={fz.id === R.jackpot.id ? "jackpot" : ""}>
               {/* Test 24. 11. 2026 (odluka Kresimira, kao dokle.eu): udio igrača s istim odgovorom danas; dok ga server nema –
                   riječ rijetkosti (Sprint 27 B5); Rakete ostaje „Rakete“ */}
-              <span className="emoji" title={tId("fahrzeug.", fz.id, fz.name)}>
-                {fz.emoji}
+              <span className="emoji">
+                <FahrzeugBild f={fz} groesse={44} spiel={SPIEL_ID} datum={datumFuerTag(tagNr)} />
               </span>{" "}
               <b>{frage.antworten[e.antwort].n}</b> ·{" "}
               <span className="selten-wort">
@@ -1074,46 +1071,8 @@ export default function Partie({
     );
   }
 
-  // ---------- Varijanta C2: poslije današnje vožnje ----------
-  if (heute && !bilanz) {
-    const proz = hinEnde?.proz ?? 0;
-    const pruefen = !!kandidat && erg.some(kannPruefen);
-    return (
-      <main className="seite heute-nach">
-        {kopf}
-        <DuellKarte aktiv={aktiv} />
-        <button className="heute-erledigt" onClick={() => bilanzZeigen(true)}>
-          <span className="he-haken" aria-hidden>
-            ✓
-          </span>
-          <span className="he-text">
-            <b>
-              {t("heute.fahrt_erledigt")} · {hinEnde?.radar ? t("heute.geblitzt") : prozText(proz)}
-            </b>
-            <span className="leise klein">
-              {ST[sel.von].name} → {ST[sel.nach].name}
-              {hinEnde?.radar ? "" : ` · ${kmText(hinEnde?.km ?? 0)}`}
-            </span>
-            {pruefen && <span className="kandidat-marke">{t("bilanz.marke_pruefen")}</span>}
-          </span>
-          <span className="he-link">{t("bilanz.tagesbilanz")} ›</span>
-        </button>
-        {hinweis}
-        <KartenRahmen
-          pfad={pfad}
-          strecken={strecken}
-          zustand={zustand}
-          km={hinEnde?.radar ? 0 : (hinEnde?.km ?? 0)}
-          klein={klein}
-          kamera="dreieck"
-          hier={ST[hinEnde?.station ?? sel.von].name}
-          schild={t("bilanz.erobert", { proz: prozText(proz) })}
-          klasse="heute-nach-karte"
-        />
-        <Fuss />
-      </main>
-    );
-  }
+  // Varijanta C2 (Duell gore, vožnja u jednom retku) UKLONJENA – odluka Kresimira 26. 11. 2026: nakon vožnje početna je
+  // Tagesbilanz (gumb „Duell starten“ je ondje); prije vožnje ostaje C1 (vožnja + traka Duell)
 
   // ---------- Kraj dana ----------
   return (
@@ -1137,7 +1096,6 @@ export default function Partie({
       speicher={speicher}
       kandidat={kandidat}
       start={startInfo}
-      zurueck={heute ? () => bilanzZeigen(false) : undefined}
     />
   );
 }
@@ -1153,8 +1111,8 @@ function AntwortHinweis({ f, e, neu, ziel, datum }: { f: Frage; e: Ergebnis | un
     <section className="antwort-hinweis" aria-live="polite">
       {fz && a ? (
         <p className={jackpot ? "jackpot" : ""}>
-          <span className="emoji" title={tId("fahrzeug.", fz.id, fz.name)}>
-            {fz.emoji}
+          <span className="emoji">
+            <FahrzeugBild f={fz} groesse={44} spiel={SPIEL_ID} datum={datum} />
           </span>{" "}
           <b>{a.n}</b> · <span className="selten-wort">{seltenWort(a, jackpot)}</span> · <span className="plus">+{kmText(e!.km)}</span>
         </p>

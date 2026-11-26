@@ -90,10 +90,10 @@ export const BEREICH: Record<string, { emoji: string; name: TextKey }> = {
   regional: { emoji: "📍", name: "duell.bereich_regional" },
   ...THEMEN,
 };
-const bereichText = (b: DuellBereich | null | undefined) => (b ? `${BEREICH[b]?.emoji ?? ""} ${BEREICH[b] ? t(BEREICH[b].name) : b}` : "");
+export const bereichText = (b: DuellBereich | null | undefined) => (b ? `${BEREICH[b]?.emoji ?? ""} ${BEREICH[b] ? t(BEREICH[b].name) : b}` : "");
 
 // preostalo vrijeme roka (24 h) kratko: „noch 5 Std.“ / „noch 20 Min.“
-function fristText(frist: string | null): string {
+export function fristText(frist: string | null): string {
   if (!frist) return "";
   const ms = Date.parse(frist) - Date.now();
   if (ms <= 0) return t("duell.zeit_abgelaufen");

@@ -6,6 +6,7 @@
 // Sprint 12 (odluka 20. 11. 2026): SVE lige u jednom kalendaru – dan s oznakom po ligi, dodir otvara vožnje toga dana.
 // Imena stanica i vozila dolaze iz lige vožnje (ligaLaden; aktivna liga je već učitana).
 import { useEffect, useState } from "react";
+import { FahrzeugBild } from "./FahrzeugBild";
 import { type FahrtZeile } from "./Ansichten";
 import { zonenDatum } from "@/lib/fahrt";
 import { fahrzeugById } from "@/lib/netz";
@@ -293,7 +294,7 @@ function Teil({
         return (
           <li key={k} className="fb-frage">
             <span className="fb-emoji" title={fz ? tId("fahrzeug.", fz.id, fz.name) : ""}>
-              {fz?.emoji ?? "⏸️"}
+              {fz ? <FahrzeugBild f={fz} groesse={40} titel={false} spiel={spiel} datum={datum} /> : "⏸️"}
             </span>
             {/* Sprint 28 (J1): odgovor igrača najuočljiviji, km desno, pitanje sitno ispod u jednom redu */}
             <span className="fb-ort fb-antwort">

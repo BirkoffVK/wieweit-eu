@@ -7,7 +7,7 @@
 // u igri mijenja adresu bez ponovnog učitavanja. Kasnije: /liga/<kod> (privatna liga), /duell/<kod> (dvoboj).
 // Rückfahrt je izbačen (odluka 20. 11. 2026); stari kod: B_App/web/_tmp/Spiel-vor-refaktoringa-2026-11-20.tsx.txt.
 import { useCallback, useEffect, useRef, useState } from "react";
-import { DUELL_EVENT, SERVER_AKTIV, duellDran, duellLinkAnnehmen, meinStatus, onlineMelden, zusammenfuehren, type AboStatus } from "@/lib/server";
+import { DUELL_EVENT, SERVER_AKTIV, duellDran, gruppeDran, duellLinkAnnehmen, meinStatus, onlineMelden, zusammenfuehren, type AboStatus } from "@/lib/server";
 import { D, REGIO, SPIEL_ID } from "@/lib/spieldaten";
 import { LIGA_EVENT, ligaAusUrl, ligaInfo, ligaLaden, ligaSetzen, regioOffen, type Liga } from "@/lib/liga";
 import { ABO_EVENT } from "@/lib/abo";
@@ -17,16 +17,17 @@ import Navi, { ANSICHTEN, type Ansicht } from "./Navi";
 import { FahrgastAnsicht } from "./Fahrgast";
 import { ErfolgeAnsicht } from "./Erfolge";
 import { Fuss, Kopf, Marke, TestTag } from "./Teile";
-import { KarteAnsicht, MehrAnsicht, RegelnAnsicht } from "./Ansichten";
+import { KarteAnsicht, RegelnAnsicht } from "./Ansichten";
 import { LigenAnsicht } from "./Ligen";
 import { ANSICHT_EVENT, KontoHinweis, anmeldeHinweis, bereichZeigen, hinweisMerken } from "./Konto";
 import Partie from "./spiel/Partie";
 import { DUELL_OEFFNEN, type DuellOeffnen } from "./Duell";
 import { SpielerKarteHost } from "./SpielerKarte";
+import { ProslavaHost } from "./Proslava";
 import { PfadKontext, type PfadSchritt } from "./Pfad";
 
 // Test 24. 11. 2026: glavne stranice (donja navigacija) i imena u putu „‹ Mehr › Fahrgast“
-const OBEN: Ansicht[] = ["heute", "ligen", "duell", "mehr"];
+const OBEN: Ansicht[] = ["heute", "ligen", "duell"]; // 26. 11. 2026: bez „Mehr“
 const PFAD_NAME: Record<Ansicht, TextKey> = {
   heute: "navi.heute",
   ligen: "navi.freunde",
@@ -37,9 +38,8 @@ const PFAD_NAME: Record<Ansicht, TextKey> = {
   karte: "pfad.deine_karte",
   erfolge: "pfad.erfolge",
 };
-// stranica otvorena izravno (adresa, Reisen, e-pošta): Fahrgast i Regeln su pod Mehr, karta pod Fahrgast
-const standardPfad = (a: Ansicht): Ansicht[] =>
-  a === "fahrgast" || a === "regeln" ? ["mehr"] : a === "karte" || a === "erfolge" ? ["mehr", "fahrgast"] : [];
+// stranica otvorena izravno (adresa, Reisen, e-pošta): karta i Erfolge su pod Fahrgast (26. 11. 2026: „Mehr“ više nema)
+const standardPfad = (a: Ansicht): Ansicht[] => (a === "karte" || a === "erfolge" ? ["fahrgast"] : []);
 import { HEUTE_EVENT, TESTMODUS, heutigerTag } from "./spiel/allgemein";
 
 import { t, type TextKey } from "@/lib/texte";
@@ -69,13 +69,14 @@ function useOnlineMelden() {
 
 // Sprint 19c: „Du bist dran“ (duel) – broj na 👥 Freunde; pri otvaranju, povratku u karticu, svake 2 min i nakon radnje u duelu.
 // Gost i baza bez Sprinta 19b: 0 bez greške.
-function useDuellDran(): number {
+// Sprint 37-05: isti način i za grupne izazove (oznaka na 👥 Freunde); bez migracije 37-05 → 0
+function useDuellDran(abfrage: () => Promise<number> = duellDran): number {
   const [n, setN] = useState(0);
   useEffect(() => {
     if (!SERVER_AKTIV) return;
     const laden = () => {
       if (document.visibilityState === "visible")
-        duellDran()
+        abfrage()
           .then((x) => setN(x ?? 0))
           .catch(() => setN(0));
     };
@@ -210,6 +211,7 @@ function SpielAnsicht() {
   };
   const [fokus, setFokus] = useState(false); // dok je pitanje otvoreno, navigacija se skriva
   const duellDranZahl = useDuellDran();
+  const gruppeDranZahl = useDuellDran(gruppeDran);
   // ikona računa u zaglavlju traži prikaz (npr. „mehr“)
   // Sprint 29 (D2): svaki prikaz ima adresu (?ansicht=…) i unos u povijesti – tipka „natrag“ vraća prethodni prikaz
   const ansichtSetzen = useCallback((a: Ansicht, ersetzen = false, neuPfad?: Ansicht[]) => {
@@ -314,12 +316,12 @@ function SpielAnsicht() {
   const nav = (
     <Navi
       // na podstranici svijetli glavna stranica s koje je igrač došao
-      aktiv={OBEN.includes(ansicht) ? ansicht : (pfad[0] ?? "mehr")}
+      aktiv={OBEN.includes(ansicht) ? ansicht : (pfad[0] ?? ansicht)}
       setAktiv={navSetzen}
       // Test 24. 11. (Kresimir): i za vrijeme pitanja igrač smije otići (Heute, Freunde, Mehr …) – navigacija ostaje vidljiva;
       // na mobitelu se skriva samo dok je tipkovnica otvorena (CSS .seite.tippt)
       versteckt={false}
-      marke={{ duell: duellDranZahl }}
+      marke={{ duell: duellDranZahl, ligen: gruppeDranZahl }}
     />
   );
   // za ovaj dan još nema plana ili plan nije valjan Tagesdreieck
@@ -345,6 +347,8 @@ function SpielAnsicht() {
       <KontoHinweis />
       {/* Sprint 37-03: kartica igrača – otvara se s bilo kojeg imena */}
       <SpielerKarteHost />
+      {/* Sprint 37-08: proslava novog Erfolga – najviše jedna dnevno */}
+      <ProslavaHost />
       <div hidden={ansicht !== "heute"}>
         {planFehler ? null : !regio ? (
           <main className="seite">
@@ -371,8 +375,8 @@ function SpielAnsicht() {
       {ansicht === "duell" && <LigenAnsicht nav={nav} modus="duell" duellStart={duellStart} duellLinkFehler={duellLinkFehler} duellSuchen={duellSuchen} />}
       {ansicht === "karte" && <KarteAnsicht nav={nav} />}
       {ansicht === "regeln" && <RegelnAnsicht nav={nav} />}
-      {ansicht === "mehr" && <MehrAnsicht nav={nav} tagNr={tagNr} wechsleTag={wechsleTag} />}
-      {ansicht === "fahrgast" && <FahrgastAnsicht nav={nav} />}
+      {/* 26. 11. 2026: stara adresa ?ansicht=mehr vodi na Fahrgast (tamo su Test i „Sponsor werden“) */}
+      {(ansicht === "fahrgast" || ansicht === "mehr") && <FahrgastAnsicht nav={nav} tagNr={tagNr} wechsleTag={wechsleTag} />}
       {ansicht === "erfolge" && <ErfolgeAnsicht nav={nav} />}
     </PfadKontext.Provider>
   );

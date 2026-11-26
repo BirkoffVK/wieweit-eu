@@ -168,7 +168,8 @@ ${k.jsonld ? `<script type="application/ld+json">${JSON.stringify(k.jsonld).repl
 ${inhalt}
 </main>
 <footer class="fuss"><img src="/dabrory-d.svg" alt="" width="26" height="21"> <span>${T("worker.fuss", { studio: '<a href="https://dabrory.games">dabrory.games</a>', archiv: `<a href="/de/reisen/archiv/">${esc(T("worker.archiv"))}</a>`, bahnhoefe: `<a href="/de/bahnhof/">${esc(T("worker.bahnhoefe"))}</a>` })}</span>
-<span class="quellen">${esc(T("fuss.quellen"))}${k.fotos ? esc(T("worker.fotos_commons")) : ""}</span></footer>
+<span class="quellen">${esc(T("fuss.quellen"))}${k.fotos ? esc(T("worker.fotos_commons")) : ""}</span>
+<span class="fuss-recht"><a href="/impressum/">${esc(T("fuss.impressum"))}</a> · <a href="/datenschutz/">${esc(T("fuss.datenschutz"))}</a></span></footer>
 <script>${themaJs()}${kontoJs()}</script>
 ${cfg}
 ${u.analyticsToken ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="${esc(JSON.stringify({ token: u.analyticsToken }))}"></script>` : ""}
@@ -487,7 +488,7 @@ export function seiteNichtGefunden(u: Umgebung, pfad: string, text: string): str
 }
 
 // ---------- sitemap i robots ----------
-export function sitemap(u: Umgebung, tageProLiga: { liga: Liga; tage: ArchivTag[] }[], bahnhoefe: { id: string; zuletzt: string }[] = []): string {
+export function sitemap(u: Umgebung, tageProLiga: { liga: Liga; tage: ArchivTag[] }[], bahnhoefe: { id: string; zuletzt: string }[] = [], weitere: string[] = []): string {
   const urls = [
     { loc: "/", prio: "1.0" },
     { loc: "/de/bahnhof/", prio: "0.6" },
@@ -497,6 +498,7 @@ export function sitemap(u: Umgebung, tageProLiga: { liga: Liga; tage: ArchivTag[
       ...tage.filter((t) => t.index).map((t) => ({ loc: `${reisenBasis(liga)}${t.datum}/`, prio: "0.6", lastmod: t.datum })),
     ]),
     ...bahnhoefe.map((b) => ({ loc: `/de/bahnhof/${slug(b.id)}/`, prio: "0.7", lastmod: b.zuletzt })),
+    ...weitere.map((loc) => ({ loc, prio: "0.5" })), // Sprint 37-08: stranice Erfolga
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

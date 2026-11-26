@@ -1,6 +1,6 @@
 # 37-04 — Sprint: Fahrscheine (izazovi na duel)
 
-> **Stanje:** napisano i izvedeno 25. 11. 2026 (Claude), čeka Kresimirov test – odjeljci 7 i 8.
+> **Stanje:** napisano i izvedeno 25. 11. 2026 (Claude), **testirano 26. 11. 2026 (Kresimir: „radi sve ok“)**, zajedno s 37-04b. Dodjelu, zalihu i Abo mijenja 37-05.
 > **Izvor:** odluke Kresimira 24. i 25. 11. 2026 (`IDEJA_Duell_drugi_kviz.md` / projekt `Duell_drugi_kviz_odluke_Kresimira.md`,
 > odjeljci 2 i 7.2) i razgovor 25. 11. navečer („400 … možda je i 300 dovoljno, vidjet ćemo“; „2000 za 30 € je fer“).
 

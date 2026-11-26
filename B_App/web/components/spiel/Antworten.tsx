@@ -1,6 +1,7 @@
 "use client";
 // Sprint 12 – popis svih valjanih odgovora pitanja i kandidatura nepriznatog upisa (iz starog Spiel.tsx; 04a).
 import { useState } from "react";
+import { FahrzeugBild } from "../FahrzeugBild";
 import type { Ergebnis, Frage } from "@/lib/typen";
 import { normalisieren } from "@/lib/erkennen";
 import { fahrzeugFuer } from "@/lib/netz";
@@ -72,7 +73,7 @@ export function AntwortListe({
                       title={tId("fahrzeug.", fz.id, fz.name)}
                       onClick={() => setFzWahl(fzWahl === fz.id ? null : fz.id)}
                     >
-                      {fz.emoji} {n}
+                      <FahrzeugBild f={fz} groesse={26} titel={false} /> {n}
                     </button>
                   ))}
                 </div>
@@ -86,7 +87,7 @@ export function AntwortListe({
               const p = anteil(z);
               return (
                 <li key={z.idx} className={z.idx === e?.antwort ? "deine" : ""}>
-                  <span className="aa-emoji">{z.f.emoji}</span>
+                  <span className="aa-emoji"><FahrzeugBild f={z.f} groesse={30} /></span>
                   <span className="aa-name">{z.a.n}</span>
                   <span className="aa-p" title={z.a.p != null ? t("antwort.anteil") : t("antwort.anteil_jetzt")}>
                     {p != null ? prozKurz(p) : ""}

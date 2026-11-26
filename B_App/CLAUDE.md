@@ -286,7 +286,7 @@ Na Windowsu umjesto `python` po potrebi `py`.
 
 ## Jedna aplikacija za sve lige (Sprint 12, odluke Kresimira 20. 11. 2026)
 
-- Bundesliga i Regio lige su ista igra; liga se bira u igri (izbornik u zaglavlju), adrese `/` i `/de/regio/<ime>/`.
+- Bundesliga i Regio lige su ista igra; liga se bira na Heute (red tipki `LigaLeiste` – samo danas otvorene lige; izbornik u zaglavlju otpao 26. 11.), adrese `/` i `/de/regio/<ime>/`.
 - Aktivna liga: `web/lib/liga.ts` (žive vrijednosti, `ligaLaden`/`ligaSetzen`, `LIGA_EVENT`). Podatke lige čitati pri
   iscrtavanju ili u funkciji – **nikad u konstanti na razini modula**. Promjena lige iznova složi igru (`key = liga`).
 - Igra dana je u `web/components/spiel/` (Partie, Tagesbilanz, Antworten, Teile, allgemein); `components/Spiel.tsx` je ljuska.
@@ -360,13 +360,32 @@ lige – nikad e-poštu. Detalji: `A_Doku/AC_Sprint/Done/18_Sprint_Freundesligen
 - Igra (19c): `components/Duell.tsx` u prikazu 👥 Freunde (Ligen.tsx); `useDuellDran` (Spiel.tsx) → broj na Freunde
   (`Navi` prop `marke`); `DUELL_EVENT` nakon svake radnje; ⚔️ u Fahrtenbuchu (`duell_fahrtenbuch`).
 
-## Bahnpunkte i Erfolge (Sprint 20, odluke Kresimira 23. 11. 2026)
-- Popis i brojke u `content/erfolge.yaml` (razine vozila, iznosi, 50 Erfolga; scope `liga` = po ligi, `global` = Duell &
-  Freunde; `geheim`); u bazu `npm run supabase:erfolge` (web/, i polja svih liga) – promjena popisa = promjena te datoteke.
-- Sve računa baza: `fortschritt_berechnen(user)` (okidači na vožnjama, odgovorima, duelima, ligama, moderaciji; noćni cron).
-  Igra samo čita: `mein_fortschritt`, `spieler_info`, `liga_monat`, `fahrt_punkte`; značke `abzeichen_setzen` (do 3).
-- Prikaz: `components/Erfolge.tsx` (Fahrgast „Erfolge & Bahnpunkte“, Tagesbilanz `FahrtPunkte`, `StufeMarke` uz ime,
-  `LigaMonatTabelle`). Detalji: `A_Doku/AC_Sprint/Done/20_Sprint_Bodovi_Postignuca.md`.
+## Bahnpunkte i Erfolge (Sprint 20; preuređeno u 37-06, odluke Kresimira 26. 11. 2026)
+- **Jedna riječ = jedna stvar:** vozila (zu Fuß … Rakete) samo za odgovore u vožnji; razina igrača = **„Stufe“ + broj**
+  (prag n = `stufe_basis · (n − 1)^stufe_exponent`); razine Erfolga = **materijali** Holz · Stein · Kupfer · Bronze · Silber ·
+  Gold · Platin · Diamant (`stufe_mat.1…8`).
+- **Erfolg = obitelj s TOČNO 8 razina** (37-07, „uniformnost“; `erfolg_familien`: gruppe, metrik, stufen[8], punkte[8], text_eins, ikona);
+  **zbirka Andenken** = Erfolg čija je metrika **zbroj svih događaja** stavki (37-07b: prag 1 = svaki put, prag > 1 = jednom; `andenken_anzahl`;
+  razine 1 · 10 · 25 · 50 · 100 · 200 · 500 · 1000; stavke = retci sa `sammlung = 'andenken'`, 1 prag, bez Bahnpunkte, tajne s `hinweis`). Dosegnute razine `erfolg_stufen_erreicht` (nikad se ne brišu). Sve zajedno za sve lige. Katalog 15 + zbirka:
+  `A_Doku/AC_Sprint/37-07_Sprint_Erfolge_Katalog_v2.md` (pragovi iz simulacije prosječnog igrača). Preračun svih: u obrocima (`fortschritt_teil`).
+- **Brojke i tekstovi Erfolga žive u bazi** i podešavaju se u adminu („Erfolge“: `admin_erfolge`, `admin_erfolg_setzen`,
+  `admin_bp_setzen`, „Alle neu berechnen“ = `admin_fortschritt_neu`). `content/erfolge.yaml` je samo početno punjenje
+  (`npm run supabase:erfolge` dodaje nove, `-- --ueberschreiben` prepiše). Nazivi Erfolga nisu u datoteci jezika.
+- **Guthaben** = zarađeno − zamijenjeno (`bahnpunkte_tausch`); `bahnpunkte_tauschen(art, anzahl)`: 200 = 1 Fahrschein,
+  500 = 1 Gruppenfahrschein (`fahrscheine.grund = 'tausch'`, vrijede kao besplatne: rok i zaliha). Greške `bp:xxx` → `erfolge.fehler_xxx`.
+- Grupni izazov: +10 odigran, +20 1. mjesto (od 3 gotova), najviše 3 dnevno (izvor `gruppe`).
+- **Proslava (37-08): najviše jedna dnevno** – `ProslavaHost` (`components/Proslava.tsx`) pita `erfolge_neu()` (najviša nova razina +
+  „weitere“), nakon prikaza `erfolge_gefeiert(bis)`; baza pamti `profiles.erfolge_gesehen` i `profiles.proslava_tag`. Okidači: otvaranje,
+  promjena prikaza, povratak u karticu, duel, `ERFOLGE_PRUEFEN` (Tagesbilanz). Usred vožnje ne. Teilen → `/de/erfolge/<id>/`.
+- **Javna stranica Erfolga (37-08, Worker):** `/de/erfolge/`, `/de/erfolge/<id>/` iz `erfolge_oeffentlich()` (katalog + udio igrača,
+  zbirno, i anon; tajne stavke bez imena) – `worker/src/erfolge.ts`; u sitemapu.
+- Sve računa baza: `fortschritt_berechnen(user)` (okidači: vožnje, odgovori, duel, lige, moderacija, grupni izazov, karte iz
+  prozora; noćni cron). Igra čita `mein_fortschritt`, `spieler_info`, `liga_monat`, `fahrt_punkte`; značke `abzeichen_setzen`
+  (`familie@spiel`, do 3).
+- **Ikone (Blender):** izvor `A_Doku/AB_Art/blender/` (`ikone_svg.py` → `render_ikone.py`); u igri `web/public/erfolge/<ikona>.webp`
+  (podloga u boji skupine + slika), `erfolge/rand/<1–8>.webp` (rub = razina, slaže se preko), `ikonen/` (stufe, bahnpunkte,
+  fahrschein …), `fahrzeuge/`. Prikaz: `components/Erfolge.tsx` (`Abzeichen`, `StufeZeichen`, `StufeMarke`, stranica Erfolge,
+  `FahrtPunkte`, `LigaMonatTabelle`). Detalji: `A_Doku/AC_Sprint/37-06_Sprint_Erfolge_Bahnpunkte.md`.
 
 ## Statistika i Mediadaten (Sprint 22, odluke Kresimira 23. 11. 2026)
 - Za sada **samo admin** (`admin/statistik.js`, kartica „Statistik“); javna stranica tek kad se imamo čime hvaliti.
@@ -385,9 +404,32 @@ lige – nikad e-poštu. Detalji: `A_Doku/AC_Sprint/Done/18_Sprint_Freundesligen
   spiel, fahrzeug, von ni logo (baza odbija). Igra bira zakup po datumu vožnje (`lib/sponsoren.ts`, `components/Sponsor.tsx`).
 - Prikazi iz vožnji (`statistik_fahrzeug_tag`), klikovi `sponsor_klick` – samo zbrojevi; izvještaj u adminu (Statistik →
   Sponsoren). Detalji: `A_Doku/AC_Sprint/Done/23_Sprint_Sponzori_Vozila.md`.
+- **37-09 Partner (odluke 26. 11.):** prodaja **po tjednima (pon–ned) iz admina „Partner“** (`admin/partner.js`, `admin_partner*`);
+  logo u **Supabase Storage** (bucket `partner`, upis samo admin, bez prepisivanja; `sponsor_buchungen.logo_url`); prodano vozilo u
+  igri = **logo umjesto ikone** (`FahrzeugBild` + `spiel`/`datum`); 8 vozila **ispod karte na početnoj** (`.start-legende`).
+  Dogovor po zakupu: tjedna cijena, TKP, jamstvo (kombinacija). Brojke: prikaz u vožnji (po odgovoru), prikaz naslovnice
+  (`startseite_gesehen`, jednom po igraču/danu/ligi, mobil/desktop, sat → `partner_start`, `statistik_start_tag`), doseg, klikovi;
+  bez admina i testnih vožnji; dan −2 i stariji `fest` (ne prepisuje se); zakup kraj + 2 dana → `abschluss` (zaključan izvještaj).
+  PDF/CSV: izvještaj za partnera, osnova za račun (račun se izdaje izvan admina), svi zakupi, Mediadaten.
+  `content/sponsoren.yaml` samo još za testni zakup.
 
 ## Zvuk (Sprint 24, odluke Kresimira 23. 11. 2026)
 - Uključen od početka, tih i kratak; 🔊/🔇 u zaglavlju i u Mehr (izbor `wieweit:klang`); bez glazbe, vibracije i klizača.
 - Zvukovi = datoteke `web/public/klang/<ime>.mp3` (generirane: `tools/klang_erzeugen.py`; popis u `LIESMICH.md`) –
   bolja datoteka pod istim imenom zamjenjuje zvuk bez promjene koda. Kod: `lib/klang.ts` (`klang`, `fahrzeugKlang`).
 - Samo igra i duel (vozilo / Signalstörung, cilj, radar, Erfolg, duel); nikad Reisen, Bahnhöfe, admin, dijeljenje, gumbi.
+
+## Fahrscheine, Gruppenfahrscheine i prozori (Sprint 37-04 / 37-05, odluke Kresimira 24.–26. 11. 2026)
+- **Fahrschein** = jedan duel koji igrač pokreće (plaća samo pokretač; primljeni izazov uvijek besplatan); **Gruppenfahrschein** =
+  grupni izazov u Freundeslizi, 1 karta za do 5 protivnika, bez povrata, **bez Elo** (`gruppen_duelle`, `gruppen_teilnehmer`,
+  `gruppen_antworten`; funkcije `gruppe_*`, `liga_gruppen*`; prikaz `components/Gruppe.tsx`, kartica „Gruppe“ u Freundeslizi).
+- Besplatno: početak 5 + 2; osnova +1 za sve službene vožnje dana; **Frühzug / Pendlerzug** (sve vožnje dana započete i završene u
+  prozoru) množe osnovu; **Mittagszug / Feierabendzug** (završen duel u prozoru) +1 grupna; zaliha 10 / 5, rok 7 dana.
+  Abo 300 + 60 od dana sklapanja pretplate; paket 2000 + 600 bez roka. Proba: 7 dana, pregledi kao Abo, inače Konto.
+- **Prava:** `recht('premium')` = pregledi (Abo + proba); `recht('abo')` = samo pravi Abo (granice liga, karte iz Aboa, paket).
+- **Sve brojke i vremena** u `fahrschein_einstellungen` – mijenjaju se u adminu (**Einstellungen**, `admin/einstellungen.js`,
+  `admin_einstellung_setzen`), nikad u kodu. Pregled karata: admin → Statistik → „Fahrscheine“ (`admin_fahrscheine`).
+- **Vremenska zona igrača** (za prozore): Worker `POST /api/zone` uzima `request.cf.timezone` (IP) i upisuje `profiles.zeitzone`
+  preko `zeitzone_melden` s tajnom (`WIEWEIT_ZONE_GEHEIM` u Workeru = `server_geheimnisse.zone_worker` u bazi); bez nje Europe/Berlin.
+- Sve računa baza (`fahrscheine_auffuellen`, `fahrscheine_stand`, okidači); igra samo prikazuje (`components/Fahrscheine.tsx`).
+  Detalji: `A_Doku/AC_Sprint/37-04_Sprint_Fahrscheine.md`, `37-05_Sprint_Gruppenfahrscheine_Zeitfenster.md`.

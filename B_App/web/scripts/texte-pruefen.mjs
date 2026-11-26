@@ -14,7 +14,7 @@ import { adminTexteJs } from "./texte-admin.mjs";
 const WEB = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PRESKOCI = new Set(["lib/texte.ts", "lib/erkennen.ts", "lib/felder.ts", "lib/netz.ts", "lib/fahrt.ts", "lib/typen.ts", "lib/dreieck.ts", "lib/regionen.ts"]); // regionen.ts: generirani nazivi mjesta (GeoNames)
 // ključevi koji se slažu u kodu (npr. server.<kod>) – ne javljaju se kao nekorišteni
-const DINAMICKI = ["server.", "duell.thema_", "duell.bereich_", "fahrzeug.", "stufe.", "erfolg.", "erfolg_gruppe.", "klient.", "fahrscheine.fehler_"]; // klient.*: skripta Workera u pregledniku (T("…") bez prefiksa)
+const DINAMICKI = ["server.", "duell.thema_", "duell.bereich_", "fahrzeug.", "stufe_mat.", "erfolg_gruppe.", "erfolge.fehler_", "klient.", "fahrscheine.fehler_", "gruppe.fehler_", "admin.es_fehler_", "admin.es_bereich_", "admin.es_h_", "admin.ef_g_", "admin.ef_fehler_", "admin.eb_h_", "admin.pa_fehler_"]; // klient.*: skripta Workera u pregledniku (T("…") bez prefiksa)
 
 function datoteke(dir) {
   const out = [];
@@ -96,20 +96,14 @@ for (const f of fs.readdirSync(texteDir).filter((f) => f.endsWith(".json") && f 
   for (const k of Object.keys(j)) if (!(k in de)) visak.push(`${f}: ${k}`);
 }
 
-// 4) sadržaj: svako vozilo (regeln.yaml), stupanj i Erfolg (erfolge.yaml) mora imati tekst u de-DE (tekst po id-u)
+// 4) sadržaj: svako vozilo (regeln.yaml) mora imati tekst u de-DE (tekst po id-u)
 const sadrzaj = [];
 const CONTENT = path.resolve(WEB, "../content");
 for (const red of fs.readFileSync(path.join(CONTENT, "regeln.yaml"), "utf8").split(/\r?\n/)) {
   const m = /^\s*(?:- |jackpot: )\{ id: (\w+),.*\bname:/.exec(red);
   if (m && /ab_seltenheit|^jackpot/.test(red) && !(`fahrzeug.${m[1]}` in de)) sadrzaj.push(`regeln.yaml: fahrzeug.${m[1]}`);
 }
-for (const red of fs.readFileSync(path.join(CONTENT, "erfolge.yaml"), "utf8").split(/\r?\n/)) {
-  const m = /^\s*- \{ id: (\w+),/.exec(red);
-  if (!m) continue;
-  if (/\bscope:/.test(red)) {
-    for (const k of [`erfolg.${m[1]}.name`, `erfolg.${m[1]}.text`]) if (!(k in de)) sadrzaj.push(`erfolge.yaml: ${k}`);
-  } else if (/\bab:/.test(red) && !(`stufe.${m[1]}` in de)) sadrzaj.push(`erfolge.yaml: stufe.${m[1]}`);
-}
+// Erfolge (37-06): nazivi i tekstovi žive u bazi (admin → Erfolge), ne u datoteci jezika
 
 console.log(`Tekstova u de-DE.json: ${Object.keys(de).length}`);
 if (nalazi.length) console.log(`\nMoguć tekst u kodu (${nalazi.length}):\n  ` + nalazi.join("\n  "));

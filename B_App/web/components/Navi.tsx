@@ -27,7 +27,7 @@ const PUNKTE: ({ id: Ansicht; reisen?: undefined } | { id: "reisen"; reisen: tru
   { id: "ligen" },
   { id: "duell" },
   { id: "reisen", reisen: true },
-  { id: "mehr" },
+  // Odluka Kresimira 26. 11. 2026: „Mehr“ izlazi iz navigacije (sadržaj je u zaglavlju i na dnu Fahrgasta)
 ];
 // Sprint 31 (NAV-01): vlastite ikone umjesto emojija
 const ANZEIGE: Record<string, { icon: React.ReactNode; name: TextKey }> = {

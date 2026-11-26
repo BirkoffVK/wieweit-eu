@@ -2,23 +2,25 @@
 // Sprint 12 – sitni dijelovi igre dana (iz starog Spiel.tsx): zaglavlje igre, karta s natpisom, legenda, brojač pitanja,
 // odbrojavanje do sutra, stanje spremanja, tekst pitanja.
 import { Tipp } from "../Tipp";
+import { FahrzeugBild } from "../FahrzeugBild";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Karte, { type FelderZustand, type Kamera, type Strecke } from "../Karte";
 import ThemeSchalter from "../ThemeSchalter";
 import KlangSchalter from "../KlangSchalter";
 import { HilfeKnopf, KontoKnopf } from "../Konto";
 import { Marke } from "../Teile";
-import LigaWahl from "../LigaWahl";
 import type { Ergebnis, PfadPunkt, Regeln } from "@/lib/typen";
 import { fahrzeugById, kleinAufPfad, ortNahe } from "@/lib/netz";
 import { D, SPIEL_ID } from "@/lib/spieldaten";
 import { SponsorFrei, SponsorMarke } from "../Sponsor";
 import { sponsorAm, useSponsoren } from "@/lib/sponsoren";
 import type { Speicher } from "./allgemein";
+import { SERVER_AKTIV, startseiteGesehen } from "@/lib/server";
+import { heuteDatum } from "@/lib/speicher";
 
 import { t, tx, tId } from "@/lib/texte";
-// zaglavlje igre dana: marka, navigacija, liga, Tag, (km uživo), pomoć, račun, tema.
-// liga = false usred vožnje (pitanja): promjena lige bi prekinula vožnju, a na mobitelu nema mjesta.
+// zaglavlje igre dana: marka, navigacija, Tag, (km uživo), pomoć, račun, tema. Izbor lige je od 26. 11. na Heute (LigaLeiste).
+// liga = false usred vožnje (pitanja): na mobitelu samo logo bez natpisa.
 export function SpielKopf({ nav, tagNr, extra, liga = true }: { nav: React.ReactNode; tagNr: number; extra?: React.ReactNode; liga?: boolean }) {
   return (
     // Sprint 26 (B6): usred vožnje (liga = false) na mobitelu samo logo bez natpisa
@@ -28,7 +30,6 @@ export function SpielKopf({ nav, tagNr, extra, liga = true }: { nav: React.React
       <Marke />
       {nav}
       <div className="kopf-info">
-        {liga && <LigaWahl />}
         <span className="kopf-tag">{t("spiel.tag_nr", { n: tagNr })}</span>
         {extra}
         <HilfeKnopf />
@@ -99,7 +100,7 @@ export function Wegweiser({ pfad, klein, km, reichweite }: { pfad: PfadPunkt[]; 
         return (
           <div key={f.id}>
             <span>
-              {f.emoji} {ortNahe(pfad, klein, ziel)}
+              <FahrzeugBild f={f} groesse={22} titel={false} /> {ortNahe(pfad, klein, ziel)}
             </span>
             <b>{Math.round(plus)}</b>
           </div>
@@ -133,8 +134,8 @@ export function Legende({ R, faktor, datum, ohneFrei = false }: { R: Regeln; fak
         const b = datum ? sponsorAm(sp, f.id, datum) : null;
         return (
           <div key={f.id} className="leg-item">
-            <span className="leg-emoji" style={{ borderColor: f.farbe }}>
-              {f.emoji}
+            <span className="leg-emoji leg-bild">
+              <FahrzeugBild f={f} groesse={44} titel={false} spiel={datum ? SPIEL_ID : null} datum={datum} />
             </span>
             {/* Sprint 26 (B7): naziv samo kao tooltip / čitač zaslona; „+79 km“ s jedinicom */}
             <span className="sr">{tId("fahrzeug.", f.id, f.name)}</span>
@@ -273,4 +274,25 @@ export function FrageText({ text }: { text: string }) {
       {text}
     </h2>
   );
+}
+
+// Sprint 37-09 (odluke Kresimira 26. 11. 2026): prikaz naslovnice za partnere – jednom po igraču, danu i ligi (baza broji),
+// uz vrstu uređaja (samo „mobil“ / „desktop“, ništa osobno). Samo za pravi današnji dan (ne za dan iz Testmodusa).
+export function StartZaehler({ aktiv }: { aktiv: boolean }) {
+  useEffect(() => {
+    if (!aktiv || !SERVER_AKTIV) return;
+    const k = `wieweit:start:${SPIEL_ID}:${heuteDatum()}`;
+    try {
+      if (localStorage.getItem(k)) return;
+    } catch {}
+    const mobil = window.matchMedia("(max-width: 899px), (pointer: coarse)").matches;
+    startseiteGesehen(SPIEL_ID, mobil ? "mobil" : "desktop")
+      .then(() => {
+        try {
+          localStorage.setItem(k, "1");
+        } catch {}
+      })
+      .catch(() => {});
+  }, [aktiv]);
+  return null;
 }

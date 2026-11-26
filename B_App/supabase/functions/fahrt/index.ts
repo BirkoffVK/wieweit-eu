@@ -1144,57 +1144,9 @@ async function aktionCron(geheim: string) {
       } else bericht.mail = "schon gesendet";
     } else bericht.mail = "nichts offen";
   }
-  // 5. (06b, odluka 20. 11. 2026) jedan e-mail 3 dana prije kraja probe – samo danju (9–19 h), svakom jednom
-  if (stunde >= 9 && stunde <= 19) {
-    try {
-      bericht.probe_erinnerung = await probeErinnern();
-    } catch (e) {
-      bericht.probe_erinnerung = String(e instanceof Error ? e.message : e);
-    }
-  }
+  // 5. (06b) e-poruka pred kraj probe – UKLONJENO u Sprintu 37-05 (odluka Kresimira 26. 11. 2026): e-pošta samo za kod za prijavu
   console.log("cron", JSON.stringify(bericht));
   return bericht;
-}
-
-const DATUM_DE = (iso: string) =>
-  new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", day: "numeric", month: "long" }).format(new Date(iso));
-
-async function probeErinnern(): Promise<number> {
-  const jetzt = new Date();
-  const { data, error } = await admin
-    .from("entitlements")
-    .select("id, user_id, ends_at")
-    .eq("entitlement_key", "probe")
-    .eq("status", "active")
-    .is("erinnert_at", null)
-    .gt("ends_at", jetzt.toISOString())
-    .lte("ends_at", new Date(jetzt.getTime() + 3 * 86400000).toISOString())
-    .limit(50);
-  if (error) throw new Error(error.message);
-  let n = 0;
-  for (const p of data ?? []) {
-    // kupio je u međuvremenu Abo → nema podsjetnika
-    const { data: aktiv } = await admin
-      .from("entitlements").select("id").eq("user_id", p.user_id).eq("entitlement_key", "abo").in("status", ["active", "grace"]).limit(1);
-    const { data: u } = await admin.auth.admin.getUserById(p.user_id);
-    const email = u?.user?.email;
-    if (email && !aktiv?.length) {
-      const bis = DATUM_DE(p.ends_at);
-      await mailSenden(
-        `Deine Wie-weit?-Probe endet am ${bis}`,
-        `Hallo,\n\ndeine 14-tägige Probe von Wie weit? endet am ${bis}. Danach spielst du die Bundesliga wie bisher kostenlos ` +
-          `weiter. Es wird nichts abgebucht – für die Probe hast du keine Zahlungsdaten hinterlegt.\n\n` +
-          `Wenn du die Regio-Ligen und dein ganzes Fahrtenbuch behalten möchtest: das Abo kostet 3,99 € im Monat oder ` +
-          `29,99 € im Jahr und ist jederzeit mit einem Klick kündbar – im Spiel unter Fahrgast → Abo.\n\n` +
-          `https://wieweit.com/?ansicht=fahrgast&bereich=abo\n\nGute Fahrt!\nWie weit?`,
-        email,
-        "Wie weit?"
-      );
-      n++;
-    }
-    await admin.from("entitlements").update({ erinnert_at: new Date().toISOString() }).eq("id", p.id);
-  }
-  return n;
 }
 
 // deno-lint-ignore no-explicit-any

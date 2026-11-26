@@ -5,7 +5,7 @@
 // Sprint 37-04: redak „Fahrscheine“ (C1 broj u traci, C2 i Tagesbilanz redak ispod gumba; bez Fahrscheina gumb isključen).
 import { SERVER_AKTIV } from "@/lib/server";
 import { duellOeffnen, useMeineDuelle, zeileStatus } from "../Duell";
-import { FahrscheinHinweis, FahrscheinKurz, fsGesperrt, useFahrscheine } from "../Fahrscheine";
+import { FahrscheinHinweis, FahrscheinKurz, FensterZeile, fsGesperrt, useFahrscheine } from "../Fahrscheine";
 
 import { t, tn } from "@/lib/texte";
 const MAX = 3; // na početnoj najviše 3 duela „du bist dran“, ostalo u prikazu Duell
@@ -20,6 +20,7 @@ export function DuellLeiste({ aktiv }: { aktiv: boolean }) {
   const dran = d?.duelle.filter((x) => x.dran) ?? [];
   const erste = dran[0];
   return (
+    <>
     <button
       type="button"
       className={dran.length ? "heute-duell-leiste dran" : "heute-duell-leiste"}
@@ -44,6 +45,9 @@ export function DuellLeiste({ aktiv }: { aktiv: boolean }) {
         ›
       </span>
     </button>
+    {/* Sprint 37-05: sljedeći prozor (Frühzug, Pendlerzug …) – jedan redak ispod trake */}
+    <FensterZeile st={st} />
+    </>
   );
 }
 
@@ -63,6 +67,8 @@ export function DuellStartenKnopf({ aktiv }: { aktiv: boolean }) {
         {t("duell.starten")}
       </button>
       {fsGesperrt(st) && <FahrscheinHinweis st={st} />}
+      {/* Sprint 37-05: sljedeći prozor i u Tagesbilanzu (C2 je uklonjen 26. 11. 2026) */}
+      <FensterZeile st={st} />
     </>
   );
 }
@@ -103,6 +109,7 @@ export function DuellKarte({ aktiv }: { aktiv: boolean }) {
         {t("duell.starten")}
       </button>
       <FahrscheinHinweis st={st} />
+      <FensterZeile st={st} />
     </section>
   );
 }

@@ -1,678 +1,846 @@
 {
-  "stufen": [
-    {
-      "id": "fuss",
-      "name": "zu Fuß",
-      "emoji": "🚶",
-      "ab": 0
-    },
-    {
-      "id": "fahrrad",
-      "name": "Fahrrad",
-      "emoji": "🚲",
-      "ab": 100
-    },
-    {
-      "id": "bus",
-      "name": "Bus",
-      "emoji": "🚌",
-      "ab": 300
-    },
-    {
-      "id": "auto",
-      "name": "Auto",
-      "emoji": "🚗",
-      "ab": 700
-    },
-    {
-      "id": "zug",
-      "name": "Zug",
-      "emoji": "🚆",
-      "ab": 1500
-    },
-    {
-      "id": "schnellzug",
-      "name": "Schnellzug",
-      "emoji": "🚄",
-      "ab": 3000
-    },
-    {
-      "id": "flugzeug",
-      "name": "Flugzeug",
-      "emoji": "✈️",
-      "ab": 6000
-    },
-    {
-      "id": "rakete",
-      "name": "Rakete",
-      "emoji": "🚀",
-      "ab": 12000
-    }
-  ],
   "punkte": {
-    "fahrt_km_teiler": 10,
-    "ziel": 20,
-    "serie_7": 50,
-    "rakete": 10,
-    "antwort_anerkannt": 15,
-    "duell_sieg": 30,
-    "duell_remis": 15,
-    "duell_niederlage": 5,
-    "liga_tagessieg": 10,
-    "min_fahrten_tag": 10
+    "fahrt_km_teiler": 20,
+    "ziel": 10,
+    "serie_7": 25,
+    "rakete": 5,
+    "antwort_anerkannt": 10,
+    "duell_sieg": 15,
+    "duell_remis": 8,
+    "duell_niederlage": 3,
+    "liga_tagessieg": 5,
+    "gruppe_gespielt": 10,
+    "gruppe_sieg": 20,
+    "gruppe_min_fertig": 3,
+    "gruppe_max_tag": 3,
+    "min_fahrten_tag": 10,
+    "stufe_basis": 50,
+    "stufe_exponent": 1.6,
+    "tausch_fahrschein": 200,
+    "tausch_gruppe": 500
   },
-  "erfolge": [
+  "familien": [
     {
-      "id": "erste_fahrt",
-      "scope": "liga",
-      "gruppe": "Fahrten",
-      "emoji": "🎫",
-      "stufe": "bronze",
-      "punkte": 10,
+      "id": "fahrten",
+      "gruppe": "fahren",
       "metrik": "fahrten",
-      "ab": 1,
-      "name": "Erste Fahrt",
-      "text": "Deine erste offizielle Fahrt."
+      "name": "Fahrten",
+      "text": "{n} offizielle Fahrten.",
+      "stufen": [
+        5,
+        25,
+        75,
+        150,
+        300,
+        500,
+        750,
+        1000
+      ],
+      "scope": "global",
+      "punkte": [
+        5,
+        10,
+        20,
+        30,
+        50,
+        75,
+        100,
+        150
+      ]
     },
     {
-      "id": "fahrten_7",
-      "scope": "liga",
-      "gruppe": "Fahrten",
-      "emoji": "🚉",
-      "stufe": "bronze",
-      "punkte": 10,
-      "metrik": "fahrten",
-      "ab": 7,
-      "name": "Stammgast",
-      "text": "7 offizielle Fahrten."
-    },
-    {
-      "id": "fahrten_30",
-      "scope": "liga",
-      "gruppe": "Fahrten",
-      "emoji": "🚆",
-      "stufe": "silber",
-      "punkte": 25,
-      "metrik": "fahrten",
-      "ab": 30,
-      "name": "Pendler",
-      "text": "30 offizielle Fahrten."
-    },
-    {
-      "id": "fahrten_100",
-      "scope": "liga",
-      "gruppe": "Fahrten",
-      "emoji": "🚄",
-      "stufe": "gold",
-      "punkte": 50,
-      "metrik": "fahrten",
-      "ab": 100,
-      "name": "Vielfahrer",
-      "text": "100 offizielle Fahrten."
-    },
-    {
-      "id": "fahrten_365",
-      "scope": "liga",
-      "gruppe": "Fahrten",
-      "emoji": "🗓️",
-      "stufe": "gold",
-      "punkte": 100,
-      "metrik": "fahrten",
-      "ab": 365,
-      "name": "Jahreskarte",
-      "text": "365 offizielle Fahrten."
-    },
-    {
-      "id": "serie_7",
-      "scope": "liga",
-      "gruppe": "Fahrten",
-      "emoji": "🔥",
-      "stufe": "bronze",
-      "punkte": 10,
+      "id": "serie",
+      "gruppe": "fahren",
       "metrik": "serie_max",
-      "ab": 7,
-      "name": "Eine Woche am Stück",
-      "text": "7 Tage hintereinander gefahren."
+      "name": "Serie",
+      "text": "{n} Tage am Stück gefahren.",
+      "stufen": [
+        3,
+        7,
+        14,
+        21,
+        30,
+        50,
+        100,
+        200
+      ],
+      "scope": "global",
+      "punkte": [
+        5,
+        10,
+        20,
+        30,
+        50,
+        75,
+        100,
+        150
+      ]
     },
     {
-      "id": "serie_30",
-      "scope": "liga",
-      "gruppe": "Fahrten",
-      "emoji": "🔥",
-      "stufe": "silber",
-      "punkte": 25,
-      "metrik": "serie_max",
-      "ab": 30,
-      "name": "Ein Monat am Stück",
-      "text": "30 Tage hintereinander gefahren."
+      "id": "kilometer",
+      "gruppe": "fahren",
+      "metrik": "km",
+      "name": "Kilometer",
+      "text": "Insgesamt {n} km gefahren.",
+      "stufen": [
+        5000,
+        15000,
+        30000,
+        60000,
+        100000,
+        150000,
+        250000,
+        400000
+      ],
+      "scope": "global",
+      "punkte": [
+        5,
+        10,
+        20,
+        30,
+        50,
+        75,
+        100,
+        150
+      ]
     },
     {
-      "id": "serie_100",
-      "scope": "liga",
-      "gruppe": "Fahrten",
-      "emoji": "🔥",
-      "stufe": "gold",
-      "punkte": 50,
-      "metrik": "serie_max",
-      "ab": 100,
-      "name": "Unaufhaltsam",
-      "text": "100 Tage hintereinander gefahren."
-    },
-    {
-      "id": "ziel_1",
-      "scope": "liga",
-      "gruppe": "Strecke",
-      "emoji": "🏁",
-      "stufe": "bronze",
-      "punkte": 10,
+      "id": "ziel",
+      "gruppe": "fahren",
       "metrik": "ziele",
-      "ab": 1,
-      "name": "Angekommen",
-      "text": "Zum ersten Mal das Ziel erreicht."
+      "name": "Ziel erreicht",
+      "text": "{n}-mal das Ziel erreicht.",
+      "text_eins": "Zum ersten Mal das Ziel erreicht.",
+      "stufen": [
+        1,
+        5,
+        10,
+        20,
+        35,
+        50,
+        75,
+        100
+      ],
+      "scope": "global",
+      "punkte": [
+        5,
+        10,
+        20,
+        30,
+        50,
+        75,
+        100,
+        150
+      ]
     },
     {
-      "id": "ziel_10",
-      "scope": "liga",
-      "gruppe": "Strecke",
-      "emoji": "🏁",
-      "stufe": "silber",
-      "punkte": 25,
-      "metrik": "ziele",
-      "ab": 10,
-      "name": "Zielsicher",
-      "text": "10-mal das Ziel erreicht."
-    },
-    {
-      "id": "km_1000",
-      "scope": "liga",
-      "gruppe": "Strecke",
-      "emoji": "🛤️",
-      "stufe": "bronze",
-      "punkte": 10,
-      "metrik": "km",
-      "ab": 1000,
-      "name": "1.000 Kilometer",
-      "text": "Insgesamt 1.000 km gefahren."
-    },
-    {
-      "id": "km_10000",
-      "scope": "liga",
-      "gruppe": "Strecke",
-      "emoji": "🛤️",
-      "stufe": "silber",
-      "punkte": 25,
-      "metrik": "km",
-      "ab": 10000,
-      "name": "10.000 Kilometer",
-      "text": "Insgesamt 10.000 km gefahren."
-    },
-    {
-      "id": "km_100000",
-      "scope": "liga",
-      "gruppe": "Strecke",
-      "emoji": "🛤️",
-      "stufe": "gold",
-      "punkte": 50,
-      "metrik": "km",
-      "ab": 100000,
-      "name": "100.000 Kilometer",
-      "text": "Insgesamt 100.000 km gefahren."
-    },
-    {
-      "id": "flaeche_25",
-      "scope": "liga",
-      "gruppe": "Strecke",
-      "emoji": "🗺️",
-      "stufe": "bronze",
-      "punkte": 10,
-      "metrik": "flaeche_proz",
-      "ab": 25,
-      "name": "Ein Viertel erobert",
-      "text": "25 % der Karte erobert."
-    },
-    {
-      "id": "flaeche_50",
-      "scope": "liga",
-      "gruppe": "Strecke",
-      "emoji": "🗺️",
-      "stufe": "silber",
-      "punkte": 25,
-      "metrik": "flaeche_proz",
-      "ab": 50,
-      "name": "Halbe Karte",
-      "text": "50 % der Karte erobert."
-    },
-    {
-      "id": "flaeche_75",
-      "scope": "liga",
-      "gruppe": "Strecke",
-      "emoji": "🗺️",
-      "stufe": "silber",
-      "punkte": 25,
-      "metrik": "flaeche_proz",
-      "ab": 75,
-      "name": "Drei Viertel",
-      "text": "75 % der Karte erobert."
-    },
-    {
-      "id": "flaeche_100",
-      "scope": "liga",
-      "gruppe": "Strecke",
-      "emoji": "🗺️",
-      "stufe": "gold",
-      "punkte": 50,
-      "metrik": "flaeche_proz",
-      "ab": 100,
-      "name": "Alles erobert",
-      "text": "Die ganze Karte erobert."
-    },
-    {
-      "id": "alle_laender",
-      "scope": "liga",
-      "gruppe": "Strecke",
-      "emoji": "🧭",
-      "stufe": "silber",
-      "punkte": 25,
-      "metrik": "laender_alle",
-      "ab": 1,
-      "name": "Überall gewesen",
-      "text": "In jedem Bundesland der Karte mindestens ein Feld erobert."
-    },
-    {
-      "id": "land_ganz",
-      "scope": "liga",
-      "gruppe": "Strecke",
-      "emoji": "👑",
-      "stufe": "gold",
-      "punkte": 50,
-      "metrik": "land_ganz",
-      "ab": 1,
-      "name": "Landesmeister",
-      "text": "Alle Felder eines Bundeslandes erobert."
-    },
-    {
-      "id": "rakete_1",
-      "scope": "liga",
-      "gruppe": "Antworten",
-      "emoji": "🚀",
-      "stufe": "bronze",
-      "punkte": 10,
-      "metrik": "raketen",
-      "ab": 1,
-      "name": "Erste Rakete",
-      "text": "Zum ersten Mal eine Rakete gezündet."
-    },
-    {
-      "id": "rakete_10",
-      "scope": "liga",
-      "gruppe": "Antworten",
-      "emoji": "🚀",
-      "stufe": "silber",
-      "punkte": 25,
-      "metrik": "raketen",
-      "ab": 10,
-      "name": "Raketenstart",
-      "text": "10 Raketen gezündet."
-    },
-    {
-      "id": "rakete_50",
-      "scope": "liga",
-      "gruppe": "Antworten",
-      "emoji": "🚀",
-      "stufe": "gold",
-      "punkte": 50,
-      "metrik": "raketen",
-      "ab": 50,
-      "name": "Raketenwissenschaft",
-      "text": "50 Raketen gezündet."
-    },
-    {
-      "id": "perfekt",
-      "scope": "liga",
-      "gruppe": "Antworten",
-      "emoji": "✨",
-      "stufe": "silber",
-      "punkte": 25,
-      "metrik": "perfekt",
-      "ab": 1,
-      "name": "Volltreffer",
-      "text": "Bei allen Fragen einer Fahrt eine anerkannte Antwort."
-    },
-    {
-      "id": "seltenste",
-      "scope": "liga",
-      "gruppe": "Antworten",
-      "emoji": "💎",
-      "stufe": "silber",
-      "punkte": 25,
-      "metrik": "seltenste",
-      "ab": 1,
-      "name": "Rarität",
-      "text": "Die seltenste Antwort des Tages gegeben."
-    },
-    {
-      "id": "antwort_anerkannt",
-      "scope": "liga",
-      "gruppe": "Antworten",
-      "emoji": "✍️",
-      "stufe": "bronze",
-      "punkte": 10,
-      "metrik": "antworten_anerkannt",
-      "ab": 1,
-      "name": "Mitautor",
-      "text": "Eine eingereichte Antwort wurde in die Liste aufgenommen."
-    },
-    {
-      "id": "bahnhoefe_10",
-      "scope": "liga",
-      "gruppe": "Bahnhöfe",
-      "emoji": "🚏",
-      "stufe": "bronze",
-      "punkte": 10,
-      "metrik": "bahnhoefe",
-      "ab": 10,
-      "name": "Bahnhofskenner",
-      "text": "10 verschiedene Bahnhöfe befahren."
-    },
-    {
-      "id": "bahnhoefe_40",
-      "scope": "liga",
-      "gruppe": "Bahnhöfe",
-      "emoji": "🚏",
-      "stufe": "silber",
-      "punkte": 25,
-      "metrik": "bahnhoefe",
-      "ab": 40,
-      "name": "Streckenkundig",
-      "text": "40 verschiedene Bahnhöfe befahren."
-    },
-    {
-      "id": "bahnhoefe_alle",
-      "scope": "liga",
-      "gruppe": "Bahnhöfe",
-      "emoji": "🚏",
-      "stufe": "gold",
-      "punkte": 50,
+      "id": "bahnhoefe",
+      "gruppe": "karte",
       "metrik": "bahnhoefe_alle",
-      "ab": 1,
-      "name": "Alle Bahnhöfe",
-      "text": "Jeden Bahnhof der Karte befahren."
-    },
-    {
-      "id": "heimat_dreieck",
-      "scope": "liga",
-      "gruppe": "Bahnhöfe",
-      "emoji": "🏡",
-      "stufe": "bronze",
-      "punkte": 10,
-      "metrik": "heimat_dreieck",
-      "ab": 1,
-      "name": "Heimvorteil",
-      "text": "Dein Heimatbahnhof war im Tagesdreieck – und du bist gefahren."
-    },
-    {
-      "id": "duell_sieg_1",
+      "name": "Bahnhöfe",
+      "text": "{n} verschiedene Bahnhöfe in allen Ligen befahren.",
+      "stufen": [
+        25,
+        50,
+        81,
+        120,
+        160,
+        200,
+        260,
+        333
+      ],
       "scope": "global",
-      "gruppe": "Duell",
-      "emoji": "⚔️",
-      "stufe": "bronze",
-      "punkte": 10,
+      "punkte": [
+        5,
+        10,
+        20,
+        30,
+        50,
+        75,
+        100,
+        150
+      ]
+    },
+    {
+      "id": "raketen",
+      "gruppe": "wissen",
+      "metrik": "raketen",
+      "name": "Raketen",
+      "text": "{n} Raketen gezündet.",
+      "text_eins": "Deine erste Rakete gezündet.",
+      "stufen": [
+        1,
+        5,
+        15,
+        30,
+        60,
+        100,
+        150,
+        250
+      ],
+      "scope": "global",
+      "punkte": [
+        5,
+        10,
+        20,
+        30,
+        50,
+        75,
+        100,
+        150
+      ]
+    },
+    {
+      "id": "volltreffer",
+      "gruppe": "wissen",
+      "metrik": "perfekt",
+      "name": "Volltreffer",
+      "text": "{n}-mal jede Frage einer Fahrt getroffen.",
+      "stufen": [
+        5,
+        20,
+        40,
+        75,
+        125,
+        200,
+        300,
+        500
+      ],
+      "scope": "global",
+      "punkte": [
+        5,
+        10,
+        20,
+        30,
+        50,
+        75,
+        100,
+        150
+      ]
+    },
+    {
+      "id": "raritaet",
+      "gruppe": "wissen",
+      "metrik": "seltenste",
+      "name": "Rarität",
+      "text": "{n}-mal die seltenste Antwort des Tages.",
+      "text_eins": "Einmal die seltenste Antwort des Tages.",
+      "stufen": [
+        1,
+        3,
+        7,
+        12,
+        20,
+        35,
+        60,
+        100
+      ],
+      "scope": "global",
+      "punkte": [
+        5,
+        10,
+        20,
+        30,
+        50,
+        75,
+        100,
+        150
+      ]
+    },
+    {
+      "id": "duelle_gewonnen",
+      "gruppe": "duell",
       "metrik": "duell_siege",
-      "ab": 1,
-      "name": "Erster Duellsieg",
-      "text": "Dein erstes Duell gewonnen."
+      "name": "Duellsiege",
+      "text": "{n} Duelle gewonnen.",
+      "stufen": [
+        5,
+        20,
+        50,
+        100,
+        175,
+        250,
+        400,
+        600
+      ],
+      "scope": "global",
+      "punkte": [
+        5,
+        10,
+        20,
+        30,
+        50,
+        75,
+        100,
+        150
+      ]
     },
     {
-      "id": "duell_sieg_10",
-      "scope": "global",
-      "gruppe": "Duell",
-      "emoji": "⚔️",
-      "stufe": "silber",
-      "punkte": 25,
-      "metrik": "duell_siege",
-      "ab": 10,
-      "name": "Duellant",
-      "text": "10 Duelle gewonnen."
-    },
-    {
-      "id": "duell_sieg_50",
-      "scope": "global",
-      "gruppe": "Duell",
-      "emoji": "⚔️",
-      "stufe": "gold",
-      "punkte": 50,
-      "metrik": "duell_siege",
-      "ab": 50,
-      "name": "Duellmeister",
-      "text": "50 Duelle gewonnen."
-    },
-    {
-      "id": "duell_serie_5",
-      "scope": "global",
-      "gruppe": "Duell",
-      "emoji": "🏆",
-      "stufe": "silber",
-      "punkte": 25,
+      "id": "siegesserie",
+      "gruppe": "duell",
       "metrik": "duell_serie_max",
-      "ab": 5,
       "name": "Siegesserie",
-      "text": "5 Duelle hintereinander gewonnen."
+      "text": "{n} Duelle in Folge gewonnen.",
+      "stufen": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        12
+      ],
+      "scope": "global",
+      "punkte": [
+        5,
+        10,
+        20,
+        30,
+        50,
+        75,
+        100,
+        150
+      ]
     },
     {
-      "id": "duell_perfekt",
+      "id": "duell_rang",
+      "gruppe": "duell",
+      "metrik": "duell_elo_max",
+      "name": "Duell-Rang",
+      "text": "Elo {n} erreicht.",
+      "stufen": [
+        1050,
+        1100,
+        1150,
+        1200,
+        1300,
+        1400,
+        1500,
+        1600
+      ],
       "scope": "global",
-      "gruppe": "Duell",
-      "emoji": "💯",
-      "stufe": "gold",
-      "punkte": 50,
-      "metrik": "duell_perfekt",
-      "ab": 1,
-      "name": "Perfektes Duell",
-      "text": "Alle 15 Fragen eines Duells richtig."
+      "punkte": [
+        5,
+        10,
+        20,
+        30,
+        50,
+        75,
+        100,
+        150
+      ]
     },
     {
-      "id": "liga_beigetreten",
-      "scope": "global",
-      "gruppe": "Freundesliga",
-      "emoji": "👥",
-      "stufe": "bronze",
-      "punkte": 10,
-      "metrik": "ligen",
-      "ab": 1,
-      "name": "Mitspieler",
-      "text": "In einer Freundesliga dabei."
-    },
-    {
-      "id": "liga_gegruendet",
-      "scope": "global",
-      "gruppe": "Freundesliga",
-      "emoji": "🏗️",
-      "stufe": "bronze",
-      "punkte": 10,
-      "metrik": "ligen_gegruendet",
-      "ab": 1,
-      "name": "Gründer",
-      "text": "Eine Freundesliga gegründet."
-    },
-    {
-      "id": "liga_tagessieg",
-      "scope": "global",
-      "gruppe": "Freundesliga",
-      "emoji": "🥇",
-      "stufe": "silber",
-      "punkte": 25,
+      "id": "liga_tagessieger",
+      "gruppe": "gemeinsam",
       "metrik": "liga_tagessiege",
-      "ab": 1,
-      "name": "Tagessieger",
-      "text": "An einem Tag am weitesten in deiner Freundesliga (ab 3 Fahrten)."
+      "name": "Liga-Tagessieger",
+      "text": "{n}-mal Tagessieger in einer Freundesliga.",
+      "text_eins": "Einmal Tagessieger in einer Freundesliga.",
+      "stufen": [
+        1,
+        3,
+        7,
+        12,
+        20,
+        35,
+        60,
+        100
+      ],
+      "scope": "global",
+      "punkte": [
+        5,
+        10,
+        20,
+        30,
+        50,
+        75,
+        100,
+        150
+      ]
     },
     {
-      "id": "ligen_3",
+      "id": "gruppensieg",
+      "gruppe": "gemeinsam",
+      "metrik": "gruppensiege",
+      "name": "Gruppensieg",
+      "text": "{n}-mal eine Gruppe gewonnen (ab 3 Spielern).",
+      "text_eins": "Eine Gruppe gewonnen (ab 3 Spielern).",
+      "stufen": [
+        1,
+        2,
+        4,
+        7,
+        12,
+        20,
+        35,
+        50
+      ],
       "scope": "global",
-      "gruppe": "Freundesliga",
-      "emoji": "🎪",
-      "stufe": "silber",
-      "punkte": 25,
+      "punkte": [
+        5,
+        10,
+        20,
+        30,
+        50,
+        75,
+        100,
+        150
+      ]
+    },
+    {
+      "id": "werber",
+      "gruppe": "gemeinsam",
+      "metrik": "werber",
+      "name": "Werber",
+      "text": "{n} eingeladene Freunde spielen mit.",
+      "text_eins": "Ein eingeladener Freund spielt mit.",
+      "stufen": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        15,
+        20,
+        25
+      ],
+      "aktiv": false,
+      "scope": "global",
+      "punkte": [
+        5,
+        10,
+        20,
+        30,
+        50,
+        75,
+        100,
+        150
+      ]
+    },
+    {
+      "id": "puenktlich",
+      "gruppe": "zuege",
+      "metrik": "fenster",
+      "ikona": "pendlerzug",
+      "name": "Pünktlich",
+      "text": "{n}-mal einen Zug im Zeitfenster erwischt.",
+      "text_eins": "Zum ersten Mal einen Zug im Zeitfenster erwischt.",
+      "stufen": [
+        1,
+        3,
+        7,
+        15,
+        30,
+        50,
+        75,
+        100
+      ],
+      "scope": "global",
+      "punkte": [
+        5,
+        10,
+        20,
+        30,
+        50,
+        75,
+        100,
+        150
+      ]
+    },
+    {
+      "id": "andenken",
+      "gruppe": "geheim",
+      "metrik": "andenken",
+      "name": "Andenken",
+      "text": "{n} Andenken gesammelt.",
+      "stufen": [
+        2,
+        4,
+        6,
+        9,
+        12,
+        15,
+        18,
+        22
+      ],
+      "scope": "global",
+      "punkte": [
+        5,
+        10,
+        20,
+        30,
+        50,
+        75,
+        100,
+        150
+      ]
+    },
+    {
+      "id": "gruender",
+      "metrik": "ligen_gegruendet",
+      "ikona": "freundesligen",
+      "name": "Gründer",
+      "text": "Eine Freundesliga gegründet.",
+      "stufen": [
+        1
+      ],
+      "scope": "global",
+      "punkte": [
+        0
+      ],
+      "gruppe": "geheim",
+      "sammlung": "andenken"
+    },
+    {
+      "id": "drei_ligen",
       "metrik": "ligen",
-      "ab": 3,
+      "ikona": "freundesligen",
       "name": "Vereinsmeier",
-      "text": "In 3 Freundesligen dabei."
+      "text": "In 3 Freundesligen dabei.",
+      "stufen": [
+        3
+      ],
+      "scope": "global",
+      "punkte": [
+        0
+      ],
+      "gruppe": "geheim",
+      "sammlung": "andenken"
     },
     {
-      "id": "mitspieler_10",
+      "id": "gruppe_gestartet",
+      "metrik": "gruppen_gestartet",
+      "name": "Herausforderer",
+      "text": "Deine erste Gruppen-Herausforderung.",
+      "stufen": [
+        1
+      ],
       "scope": "global",
-      "gruppe": "Freundesliga",
-      "emoji": "🫶",
-      "stufe": "silber",
-      "punkte": 25,
-      "metrik": "mitspieler",
-      "ab": 10,
-      "name": "Gesellig",
-      "text": "10 Mitspieler in deinen Freundesligen."
+      "punkte": [
+        0
+      ],
+      "gruppe": "geheim",
+      "sammlung": "andenken"
+    },
+    {
+      "id": "regio_reisender",
+      "metrik": "regio_ligen",
+      "name": "Regio-Reisender",
+      "text": "In allen Regio-Ligen gefahren.",
+      "stufen": [
+        5
+      ],
+      "scope": "global",
+      "punkte": [
+        0
+      ],
+      "gruppe": "geheim",
+      "sammlung": "andenken"
+    },
+    {
+      "id": "landesmeister",
+      "metrik": "laender_ganz_max",
+      "name": "Landesmeister",
+      "text": "Ein ganzes Bundesland erobert.",
+      "stufen": [
+        1
+      ],
+      "scope": "global",
+      "punkte": [
+        0
+      ],
+      "gruppe": "geheim",
+      "sammlung": "andenken"
+    },
+    {
+      "id": "karte_komplett",
+      "metrik": "karte_komplett",
+      "ikona": "erobert",
+      "name": "Kartograf",
+      "text": "Die ganze Karte einer Liga erobert.",
+      "stufen": [
+        1
+      ],
+      "scope": "global",
+      "punkte": [
+        0
+      ],
+      "gruppe": "geheim",
+      "sammlung": "andenken"
+    },
+    {
+      "id": "mitautor",
+      "metrik": "antworten_anerkannt",
+      "name": "Mitautor",
+      "text": "Eine eingereichte Antwort wurde aufgenommen.",
+      "stufen": [
+        1
+      ],
+      "scope": "global",
+      "punkte": [
+        0
+      ],
+      "gruppe": "geheim",
+      "sammlung": "andenken"
+    },
+    {
+      "id": "perfektes_duell",
+      "metrik": "duell_perfekt",
+      "name": "Perfektes Duell",
+      "text": "Alle 15 Fragen eines Duells richtig.",
+      "stufen": [
+        1
+      ],
+      "scope": "global",
+      "punkte": [
+        0
+      ],
+      "gruppe": "geheim",
+      "sammlung": "andenken"
+    },
+    {
+      "id": "volle_zehn",
+      "metrik": "volle_zehn",
+      "name": "Volle Zehn",
+      "text": "Alle Fragen einer Gruppen-Herausforderung richtig.",
+      "stufen": [
+        1
+      ],
+      "scope": "global",
+      "punkte": [
+        0
+      ],
+      "gruppe": "geheim",
+      "sammlung": "andenken"
+    },
+    {
+      "id": "grosser_tag",
+      "metrik": "grosser_tag",
+      "name": "Großer Tag",
+      "text": "An einem Tag alle Ligen gefahren.",
+      "stufen": [
+        1
+      ],
+      "scope": "global",
+      "punkte": [
+        0
+      ],
+      "gruppe": "geheim",
+      "sammlung": "andenken"
+    },
+    {
+      "id": "tagesbester",
+      "metrik": "tagesbester",
+      "name": "Tagesbester",
+      "text": "Einmal am weitesten von allen gefahren.",
+      "stufen": [
+        1
+      ],
+      "scope": "global",
+      "punkte": [
+        0
+      ],
+      "gruppe": "geheim",
+      "sammlung": "andenken"
     },
     {
       "id": "mitternacht",
-      "scope": "liga",
-      "gruppe": "Geheim",
-      "emoji": "🌙",
-      "stufe": "bronze",
-      "punkte": 5,
-      "geheim": true,
       "metrik": "mitternacht",
-      "ab": 1,
+      "geheim": true,
       "name": "Fahrt um Mitternacht",
-      "text": "Eine Fahrt zwischen 23:55 und 0:05 Uhr gestartet."
+      "text": "Eine Fahrt zwischen 23:55 und 0:05 Uhr gestartet.",
+      "hinweis": "Fahr, wenn der Tag wechselt.",
+      "stufen": [
+        1
+      ],
+      "scope": "global",
+      "punkte": [
+        0
+      ],
+      "gruppe": "geheim",
+      "sammlung": "andenken"
     },
     {
       "id": "fruehaufsteher",
-      "scope": "liga",
-      "gruppe": "Geheim",
-      "emoji": "🌅",
-      "stufe": "bronze",
-      "punkte": 5,
-      "geheim": true,
       "metrik": "fruehaufsteher",
-      "ab": 1,
+      "geheim": true,
       "name": "Frühaufsteher",
-      "text": "Eine offizielle Fahrt zwischen 4 und 6 Uhr morgens."
+      "text": "Eine offizielle Fahrt zwischen 4 und 6 Uhr morgens.",
+      "hinweis": "Wer früh aufsteht …",
+      "stufen": [
+        1
+      ],
+      "scope": "global",
+      "punkte": [
+        0
+      ],
+      "gruppe": "geheim",
+      "sammlung": "andenken"
     },
     {
       "id": "geblitzt",
-      "scope": "liga",
-      "gruppe": "Geheim",
-      "emoji": "📸",
-      "stufe": "bronze",
-      "punkte": 0,
-      "geheim": true,
       "metrik": "geblitzt",
-      "ab": 1,
+      "geheim": true,
       "name": "Geblitzt",
-      "text": "Zu schnell unterwegs – vom Radar erwischt."
+      "text": "Zu schnell unterwegs – vom Radar erwischt.",
+      "hinweis": "Nicht zu schnell!",
+      "stufen": [
+        1
+      ],
+      "scope": "global",
+      "punkte": [
+        0
+      ],
+      "gruppe": "geheim",
+      "sammlung": "andenken"
     },
     {
       "id": "punktlandung",
-      "scope": "liga",
-      "gruppe": "Geheim",
-      "emoji": "🎯",
-      "stufe": "silber",
-      "punkte": 10,
-      "geheim": true,
       "metrik": "punktlandung",
-      "ab": 1,
+      "geheim": true,
       "name": "Punktlandung",
-      "text": "Das Ziel genau getroffen – kaum ein Kilometer zu viel."
+      "text": "Das Ziel genau getroffen – kaum ein Kilometer zu viel.",
+      "hinweis": "Genau ans Ziel.",
+      "stufen": [
+        1
+      ],
+      "scope": "global",
+      "punkte": [
+        0
+      ],
+      "gruppe": "geheim",
+      "sammlung": "andenken"
     },
     {
       "id": "knapp_daneben",
-      "scope": "liga",
-      "gruppe": "Geheim",
-      "emoji": "🤏",
-      "stufe": "bronze",
-      "punkte": 5,
-      "geheim": true,
       "metrik": "knapp_daneben",
-      "ab": 1,
+      "geheim": true,
       "name": "Knapp daneben",
-      "text": "Fast am Ziel – über 95 % geschafft, aber nicht angekommen."
+      "text": "Fast am Ziel – über 95 % geschafft, aber nicht angekommen.",
+      "hinweis": "So nah – und doch nicht.",
+      "stufen": [
+        1
+      ],
+      "scope": "global",
+      "punkte": [
+        0
+      ],
+      "gruppe": "geheim",
+      "sammlung": "andenken"
     },
     {
       "id": "doppelrakete",
-      "scope": "liga",
-      "gruppe": "Geheim",
-      "emoji": "🎆",
-      "stufe": "silber",
-      "punkte": 10,
-      "geheim": true,
       "metrik": "doppelrakete",
-      "ab": 1,
+      "geheim": true,
       "name": "Doppelrakete",
-      "text": "Zwei Raketen in einer Fahrt."
+      "text": "Zwei Raketen in einer Fahrt.",
+      "hinweis": "Einmal reicht nicht.",
+      "stufen": [
+        1
+      ],
+      "scope": "global",
+      "punkte": [
+        0
+      ],
+      "gruppe": "geheim",
+      "sammlung": "andenken"
     },
     {
       "id": "einsamer_wolf",
-      "scope": "liga",
-      "gruppe": "Geheim",
-      "emoji": "🐺",
-      "stufe": "silber",
-      "punkte": 10,
-      "geheim": true,
       "metrik": "einsamer_wolf",
-      "ab": 1,
+      "geheim": true,
       "name": "Einsamer Wolf",
-      "text": "Als Einzige(r) des Tages eine anerkannte Antwort gegeben."
+      "text": "Als Einzige(r) des Tages eine anerkannte Antwort gegeben.",
+      "hinweis": "Allein mit deiner Antwort.",
+      "stufen": [
+        1
+      ],
+      "scope": "global",
+      "punkte": [
+        0
+      ],
+      "gruppe": "geheim",
+      "sammlung": "andenken"
     },
     {
       "id": "heimspiel",
-      "scope": "liga",
-      "gruppe": "Geheim",
-      "emoji": "🏠",
-      "stufe": "bronze",
-      "punkte": 5,
-      "geheim": true,
       "metrik": "heimspiel",
-      "ab": 1,
+      "geheim": true,
       "name": "Heimspiel",
-      "text": "Von deinem Heimatbahnhof losgefahren."
+      "text": "Von deinem Heimatbahnhof losgefahren.",
+      "hinweis": "Zu Hause ist es am schönsten.",
+      "stufen": [
+        1
+      ],
+      "scope": "global",
+      "punkte": [
+        0
+      ],
+      "gruppe": "geheim",
+      "sammlung": "andenken"
     },
     {
       "id": "feiertag",
-      "scope": "liga",
-      "gruppe": "Geheim",
-      "emoji": "🎄",
-      "stufe": "bronze",
-      "punkte": 5,
-      "geheim": true,
       "metrik": "feiertag",
-      "ab": 1,
+      "geheim": true,
       "name": "Feiertagsfahrer",
-      "text": "An Weihnachten oder Neujahr gefahren."
+      "text": "An Weihnachten oder Neujahr gefahren.",
+      "hinweis": "Auch an Feiertagen unterwegs.",
+      "stufen": [
+        1
+      ],
+      "scope": "global",
+      "punkte": [
+        0
+      ],
+      "gruppe": "geheim",
+      "sammlung": "andenken"
     },
     {
       "id": "gleichstand",
-      "scope": "global",
-      "gruppe": "Geheim",
-      "emoji": "🤝",
-      "stufe": "bronze",
-      "punkte": 5,
-      "geheim": true,
       "metrik": "duell_remis",
-      "ab": 1,
+      "geheim": true,
       "name": "Gleichstand",
-      "text": "Ein Duell unentschieden beendet."
+      "text": "Ein Duell unentschieden beendet.",
+      "hinweis": "Keiner gewinnt.",
+      "stufen": [
+        1
+      ],
+      "scope": "global",
+      "punkte": [
+        0
+      ],
+      "gruppe": "geheim",
+      "sammlung": "andenken"
     },
     {
       "id": "aufholjagd",
-      "scope": "global",
-      "gruppe": "Geheim",
-      "emoji": "💪",
-      "stufe": "silber",
-      "punkte": 10,
-      "geheim": true,
       "metrik": "aufholjagd",
-      "ab": 1,
+      "geheim": true,
       "name": "Aufholjagd",
-      "text": "Ein Duell gewonnen, obwohl du nach 3 Runden hinten lagst."
+      "text": "Ein Duell gewonnen, obwohl du nach 3 Runden hinten lagst.",
+      "hinweis": "Gib nie auf.",
+      "stufen": [
+        1
+      ],
+      "scope": "global",
+      "punkte": [
+        0
+      ],
+      "gruppe": "geheim",
+      "sammlung": "andenken"
     }
+  ],
+  "ausgemustert": [
+    "erobert",
+    "duelle_gespielt",
+    "mitspieler",
+    "freundesligen",
+    "fruehzug",
+    "pendlerzug",
+    "tageszug"
   ],
   "felder": [
     {
@@ -2673,5 +2841,6 @@
       "km2": 2343,
       "bl": "DE-SL"
     }
-  ]
+  ],
+  "ueberschreiben": false
 }

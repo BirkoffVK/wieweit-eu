@@ -1,4 +1,4 @@
-# Wie weit? – stanje projekta (24. 11. 2026 – Sprintovi 25–32 ugrađeni, čekaju Kresimirov test)
+# Wie weit? – stanje projekta (26. 11. 2026 – do 37-04b testirano, 37-05 u testu, 37-06 izveden)
 
 Projektna mapa: `C:\B_U_26\wieweit-eu` (A_Doku = dokumentacija, B_App = sadržaj i igra). Glavni dokument:
 `A_Doku/AA_Strategija/wie-weit-projekt-sazetak.md`. Pravila za rad: `B_App/CLAUDE.md`. Web stranica studija:
@@ -13,6 +13,35 @@ zlatna pravila i prompti za duel-pitanja u `KORIJEN-Sprint-21/`; tablica stanja 
 prijedlog Claude nije odluka.
 
 ## Ukratko – gdje smo
+- **26. 11. 2026 (20:30): 37-09 Partner izveden** – vozila se prodaju po tjednima iz admina „Partner“ (raspored, zakup, logo u Supabase
+  Storage, tjedna cijena / TKP / jamstvo), prodano vozilo u igri pokazuje logo partnera, 8 vozila ispod karte na početnoj, prikazi u vožnji
+  i na naslovnici (mobil/desktop, sat), doseg, dan −2 zaključan, PDF/CSV za partnera, osnova za račun i Mediadaten. Također: vozila u
+  odgovorima kao 3D ikone (veće). **SQL izvršen, admin i logo u igri rade (test 20:13).** Sutra: PDF/CSV, Mediadaten, proslava (37-08).
+- **26. 11. 2026 (19:30): 37-08 izveden** – proslava novog Erfolga (najviše jedna dnevno: najviša nova razina + „weitere“, konfeti,
+  fanfara, Teilen / Weiter) i javna stranica Erfolga `/de/erfolge/` (Worker, katalog + % igrača, bez podataka o igraču). Također:
+  izbor lige s zaglavlja na Heute (red tipki današnjih liga), natpis lige na kartama Freundeslige; čipovi Regio u Freundeslizi rade
+  (migracija 37-02 liga_regio bila je nepokrenuta). **Za Kresimira:** SQL `20261127140000_sprint37_08_proslava_erfolge_seite.sql`, test
+  (`AC_Sprint/37-08_…`, odj. 4).
+- **26. 11. 2026 (18:40): 37-07b** – zbirka **Andenken** broji zbroj svih događaja svojih stavki (svaka ponoćna vožnja, svaki remi …;
+  jednokratni koraci jednom), razine 1 · 10 · 25 · 50 · 100 · 200 · 500 · 1000 (simulacija: ~7 / 70 / 270 nakon 10 d / 3 mj / 1 g).
+  **Za Kresimira:** SQL `20261127130000_sprint37_07b_andenken_zaehlen.sql` (nakon 37-07), admin → „Alle neu berechnen“, test (37-07, odj. 6).
+- **26. 11. 2026 (18:20): 37-06 radi** (SQL + 37-06b preračun u obrocima; stranica Erfolge testirana). **37-07 katalog v2 izveden:** svaki
+  Erfolg točno 8 razina, 15 Erfolga + zbirka **Andenken** (22 stavke: jednokratni koraci + 11 tajnih), pragovi iz simulacije prosječnog
+  igrača (13 % nakon 10 dana, 41 % nakon 3 mjeseca, 67 % nakon godinu). **Za Kresimira:** SQL `20261127120000_sprint37_07_katalog.sql`,
+  admin → „Alle neu berechnen“, test (`AC_Sprint/37-07_…`, odj. 4). Slijedi: proslava (najviše 1 dnevno) i javna stranica `/erfolge/`.
+- **26. 11. 2026 (večer): 37-06 izveden** (Claude, nakon dogovora): Erfolge kao obitelji s do 8 razina (Holz … Diamant), boja
+  skupine + ikona + rub; zajedno za sve lige (Karte po ligi); razina igrača „Stufe“ + broj (vozila samo za odgovore); Guthaben i
+  zamjena 200 → 1 Fahrschein / 500 → 1 Gruppenfahrschein; Bahnpunkte za grupni izazov; zarada Bahnpunkte prepolovljena; admin
+  **Erfolge** (sve brojke i tekstovi u bazi, „Alle neu berechnen“); **vizualni identitet iz Blendera** (`A_Doku/AB_Art/blender/`:
+  42 Erfolga, 8 rubova, 8 vozila, 12 ostalih, 3D logo, nova ikona aplikacije); navigacija ostaje SVG, logo u zaglavlju veći.
+  **Za Kresimira:** SQL `20261127100000_sprint37_06_erfolge.sql`, zatim admin → Erfolge → „Alle neu berechnen“, test (lista u
+  `AC_Sprint/37-06_…`, odj. 5).
+- **26. 11. 2026:** Sprint 37 (tekstovi iz koda), 37-01 (Duell-statistika), 37-02 (Freunde: karta, statistika) i 37-03 (kartica
+  igrača) **testirani**; sve migracije do 37-04b izvršene. **37-04 / 37-04b Fahrscheine testirani (26. 11.).** **37-05 izveden** (Claude, isti
+  dan, nakon dogovora): Gruppenfahrscheine i grupni izazov u Freundeslizi (kartica „Gruppe“, 1 karta = do 5 protivnika, bez povrata,
+  bez Elo, 2 teme × 5 pitanja), prozori Frühzug 05:00–05:09 (×3) / Pendlerzug 07:01–07:13 (×2) / Mittagszug / Feierabendzug (+1 grupna),
+  nova besplatna dodjela (osnova +1, zaliha 10 / 5), Abo 300 + 60 od dana pretplate, paket 2000 + 600, proba 7 dana (pregledi kao Abo,
+  inače Konto), zona iz IP-a (Worker `/api/zone`), admin **Einstellungen** i pregled karata. **SQL 37-05 izvršen (26. 11.)**, test (lista u `AC_Sprint/37-05_…`, odj. 9). Nakon toga Sprint 33.
 - **24. 11. 2026: Sprintovi 25–32 ugrađeni** (Claude, u jednom danu, uz odluke Kresimira prije svakog sprinta – dokumenti
   `AC_Sprint/25…32_*.md`, odjeljci „Odluke Kresimira 24. 11.“, „Što je ugrađeno“ i testna lista; u projektu
   `claude/25…31_Sprint_odluke_Kresimira.md`). **Kresimir testira sve zajedno na kraju** (odluka 24. 11.). Igra nije pokretana;

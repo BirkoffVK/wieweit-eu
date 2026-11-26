@@ -38,6 +38,21 @@ p { margin: 0 0 8px; }
 .inhalt { max-width: 980px; margin: 0 auto; padding: 16px; }
 .kachel { background: var(--flaeche); border: 1px solid var(--linie); border-radius: 14px; padding: 14px 16px; box-shadow: var(--schatten); margin: 0 0 12px; }
 .kachel h2 { margin-top: 0; }
+/* Sprint 37-08: javna stranica Erfolga – značka (rub + ikona) kao u igri */
+.abz { position: relative; display: inline-block; flex: none; vertical-align: middle; }
+.abz img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.erf-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.erf-karte { display: flex; align-items: center; gap: 12px; margin: 0; color: var(--tinte); text-decoration: none; }
+.erf-karte > span:last-child { display: flex; flex-direction: column; min-width: 0; }
+.erf-kopf { display: flex; align-items: center; gap: 16px; margin: 6px 0 14px; }
+.erf-tabelle { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.erf-tabelle th, .erf-tabelle td { text-align: left; padding: 6px 6px; border-bottom: 1px solid var(--linie); vertical-align: middle; }
+.erf-tabelle th { color: var(--leise); font-weight: 600; font-size: 0.8rem; }
+.erf-tabelle .zahl, .erf-teile .zahl { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.erf-stufe { white-space: nowrap; font-weight: 600; }
+.erf-teile { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.erf-teile li { display: flex; align-items: center; gap: 10px; }
+.erf-teile li > span:nth-child(2) { display: flex; flex-direction: column; min-width: 0; flex: 1; }
 .raster { display: grid; gap: 16px; }
 @media (min-width: 820px) { .raster { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; } }
 .knopf { display: inline-block; border: 1px solid var(--gelb); background: var(--gelb); color: #111; border-radius: 12px; padding: 11px 18px; font-weight: 700; text-decoration: none; }

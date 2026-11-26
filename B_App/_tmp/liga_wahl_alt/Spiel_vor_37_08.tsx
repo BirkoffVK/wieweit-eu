@@ -1,0 +1,380 @@
+"use client";
+// Igra – ljuska (Sprint 12, odluke Kresimira 20. 11. 2026): jedna aplikacija za sve lige.
+//   Spiel        – učitava aktivnu ligu (Bundesliga ugrađena, Regio iz public/daten/) i na promjenu lige iznova složi igru
+//   SpielAnsicht – prikazi (Heute · Karte · Mehr · Fahrgast · Regeln), dan igre, Regio zaključavanje
+//   igra dana    – components/spiel/ (Partie, Tagesbilanz, Antworten, Teile, allgemein)
+// Adresa: / = Bundesliga, /de/regio/<ime>/ = Regio liga (statične ulazne stranice, app/de/regio/[regio]); promjena lige
+// u igri mijenja adresu bez ponovnog učitavanja. Kasnije: /liga/<kod> (privatna liga), /duell/<kod> (dvoboj).
+// Rückfahrt je izbačen (odluka 20. 11. 2026); stari kod: B_App/web/_tmp/Spiel-vor-refaktoringa-2026-11-20.tsx.txt.
+import { useCallback, useEffect, useRef, useState } from "react";
+import { DUELL_EVENT, SERVER_AKTIV, duellDran, gruppeDran, duellLinkAnnehmen, meinStatus, onlineMelden, zusammenfuehren, type AboStatus } from "@/lib/server";
+import { D, REGIO, SPIEL_ID } from "@/lib/spieldaten";
+import { LIGA_EVENT, ligaAusUrl, ligaInfo, ligaLaden, ligaSetzen, regioOffen, type Liga } from "@/lib/liga";
+import { ABO_EVENT } from "@/lib/abo";
+import { tagFehler } from "@/lib/dreieck";
+import { RegioSperre } from "./Abo";
+import Navi, { ANSICHTEN, type Ansicht } from "./Navi";
+import { FahrgastAnsicht } from "./Fahrgast";
+import { ErfolgeAnsicht } from "./Erfolge";
+import { Fuss, Kopf, Marke, TestTag } from "./Teile";
+import { KarteAnsicht, RegelnAnsicht } from "./Ansichten";
+import { LigenAnsicht } from "./Ligen";
+import { ANSICHT_EVENT, KontoHinweis, anmeldeHinweis, bereichZeigen, hinweisMerken } from "./Konto";
+import Partie from "./spiel/Partie";
+import { DUELL_OEFFNEN, type DuellOeffnen } from "./Duell";
+import { SpielerKarteHost } from "./SpielerKarte";
+import { PfadKontext, type PfadSchritt } from "./Pfad";
+
+// Test 24. 11. 2026: glavne stranice (donja navigacija) i imena u putu „‹ Mehr › Fahrgast“
+const OBEN: Ansicht[] = ["heute", "ligen", "duell"]; // 26. 11. 2026: bez „Mehr“
+const PFAD_NAME: Record<Ansicht, TextKey> = {
+  heute: "navi.heute",
+  ligen: "navi.freunde",
+  duell: "navi.duell",
+  mehr: "navi.mehr",
+  fahrgast: "pfad.fahrgast",
+  regeln: "hilfe.so_funktionierts",
+  karte: "pfad.deine_karte",
+  erfolge: "pfad.erfolge",
+};
+// stranica otvorena izravno (adresa, Reisen, e-pošta): karta i Erfolge su pod Fahrgast (26. 11. 2026: „Mehr“ više nema)
+const standardPfad = (a: Ansicht): Ansicht[] => (a === "karte" || a === "erfolge" ? ["fahrgast"] : []);
+import { HEUTE_EVENT, TESTMODUS, heutigerTag } from "./spiel/allgemein";
+
+import { t, type TextKey } from "@/lib/texte";
+const text = (e: unknown) => (e instanceof Error ? e.message : String(e));
+
+function adresseSetzen(l: Liga) {
+  const pfad = l.info.art === "regio" ? l.info.pfad : "/";
+  if (window.location.pathname !== pfad || window.location.search) window.history.pushState(null, "", pfad);
+}
+
+// Sprint 18 (L4): „online“ za Mitspieler – samo ako je igrač uključio; javlja se pri otvaranju, povratku u karticu i svake 4 min
+function useOnlineMelden() {
+  useEffect(() => {
+    if (!SERVER_AKTIV) return;
+    const melden = () => {
+      if (document.visibilityState === "visible") onlineMelden();
+    };
+    melden();
+    const t = window.setInterval(melden, 4 * 60 * 1000);
+    document.addEventListener("visibilitychange", melden);
+    return () => {
+      window.clearInterval(t);
+      document.removeEventListener("visibilitychange", melden);
+    };
+  }, []);
+}
+
+// Sprint 19c: „Du bist dran“ (duel) – broj na 👥 Freunde; pri otvaranju, povratku u karticu, svake 2 min i nakon radnje u duelu.
+// Gost i baza bez Sprinta 19b: 0 bez greške.
+// Sprint 37-05: isti način i za grupne izazove (oznaka na 👥 Freunde); bez migracije 37-05 → 0
+function useDuellDran(abfrage: () => Promise<number> = duellDran): number {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (!SERVER_AKTIV) return;
+    const laden = () => {
+      if (document.visibilityState === "visible")
+        abfrage()
+          .then((x) => setN(x ?? 0))
+          .catch(() => setN(0));
+    };
+    laden();
+    const t = window.setInterval(laden, 2 * 60 * 1000);
+    document.addEventListener("visibilitychange", laden);
+    window.addEventListener(DUELL_EVENT, laden);
+    return () => {
+      window.clearInterval(t);
+      document.removeEventListener("visibilitychange", laden);
+      window.removeEventListener(DUELL_EVENT, laden);
+    };
+  }, []);
+  return n;
+}
+
+export default function Spiel({ startLiga }: { startLiga?: string }) {
+  useOnlineMelden();
+  const [liga, setLiga] = useState<string | null>(null);
+  const [fehler, setFehler] = useState<string | null>(null);
+
+  const wechseln = useCallback(async (id: string, adresse: boolean) => {
+    try {
+      const l = await ligaLaden(id);
+      ligaSetzen(l);
+      setFehler(null);
+      setLiga(l.id);
+      if (adresse) adresseSetzen(l);
+      window.scrollTo(0, 0);
+    } catch (e) {
+      setFehler(text(e));
+    }
+  }, []);
+
+  useEffect(() => {
+    wechseln(startLiga ?? ligaAusUrl(window.location.pathname, window.location.search), false);
+    // prekinuto spajanje računa (prijava na postojeći račun): ponoviti, pa učitati vožnje računa
+    if (SERVER_AKTIV)
+      zusammenfuehren()
+        .then((r) => {
+          if (!r) return;
+          hinweisMerken(anmeldeHinweis(r));
+          window.location.reload();
+        })
+        .catch(() => {});
+    const f = (e: Event) => wechseln((e as CustomEvent<string>).detail, true);
+    // natrag/naprijed u pregledniku: liga iz adrese
+    const zurueck = () => wechseln(ligaAusUrl(window.location.pathname, window.location.search), false);
+    window.addEventListener(LIGA_EVENT, f);
+    window.addEventListener("popstate", zurueck);
+    return () => {
+      window.removeEventListener(LIGA_EVENT, f);
+      window.removeEventListener("popstate", zurueck);
+    };
+  }, [wechseln, startLiga]);
+
+  if (fehler)
+    return (
+      <main className="seite ohne-karte">
+        <header className="kopf">
+          <Marke />
+        </header>
+        <section className="karte-text">
+          <p className="meldung">{fehler}</p>
+          <button className="knopf" onClick={() => wechseln("de", true)}>
+            {t("spiel.zur_bundesliga")}
+          </button>
+        </section>
+      </main>
+    );
+  if (!liga)
+    return (
+      <main className="seite">
+        <p className="leise">{t("allgemein.laedt")}</p>
+      </main>
+    );
+  // nova liga = nova igra (sve stanje dana, prikaz, spremljeni ključevi su po ligi)
+  return <SpielAnsicht key={liga} />;
+}
+
+function SpielAnsicht() {
+  const [tagNr, setTagNr] = useState<number | null>(null);
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search).get("tag");
+    const n = p ? parseInt(p, 10) : NaN;
+    setTagNr(n >= 1 ? n : heutigerTag());
+  }, []);
+  const [ansicht, setAnsicht] = useState<Ansicht>("heute");
+  // Test 24. 11. 2026 (odluke Kresimira): put do podstranice („‹ Heute › Fahrgast“) – roditelj je stranica s koje je igrač došao
+  const [pfad, setPfad] = useState<Ansicht[]>([]);
+  const stand = useRef({ ansicht, pfad });
+  stand.current = { ansicht, pfad };
+  // Sprint 13: pozivnica u ligu (…/?einladung=KOD) otvara prikaz Ligen s karticom pozivnice
+  const [einladung, setEinladung] = useState<string | null>(null);
+  const [duellStart, setDuellStart] = useState<string | null>(null); // Sprint 28: duel iz poveznice
+  const [duellLinkFehler, setDuellLinkFehler] = useState<string | null>(null);
+  const [duellSuchen, setDuellSuchen] = useState(false); // varijanta C: „Duell starten“ s početne
+  // 04e: stranice Workera (Reisen) vode natrag u igru s ?ansicht=karte|mehr|fahrgast|regeln|ligen
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const a = q.get("ansicht");
+    if (a && (ANSICHTEN as string[]).includes(a)) {
+      setAnsicht(a as Ansicht);
+      setPfad(standardPfad(a as Ansicht));
+    }
+    // Sprint 15 (A2): ?ansicht=fahrgast&bereich=abo skoči na odjeljak (npr. poveznica iz e-pošte o kraju probe)
+    const b = q.get("bereich");
+    if (a === "fahrgast" && b) bereichZeigen(b);
+    // Sprint 28 (E3): izazov u duel poveznicom (…/?duell=KOD) – preuzme duel i otvori ga u prikazu Ligen
+    const dk = q.get("duell")?.toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (dk && dk.length === 8) {
+      setAnsicht("duell");
+      duellLinkAnnehmen(dk)
+        .then((id) => setDuellStart(id))
+        .catch((err) => setDuellLinkFehler(err instanceof Error ? err.message : String(err)))
+        .finally(() => {
+          q.delete("duell");
+          window.history.replaceState(null, "", `${window.location.pathname}${q.toString() ? `?${q}` : ""}`);
+        });
+    }
+    const e = q.get("einladung")?.toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (e && e.length === 6) {
+      setEinladung(e);
+      setAnsicht("ligen");
+    }
+  }, []);
+  const einladungFertig = () => {
+    setEinladung(null);
+    const q = new URLSearchParams(window.location.search);
+    q.delete("einladung");
+    window.history.replaceState(null, "", `${window.location.pathname}${q.toString() ? `?${q}` : ""}`);
+  };
+  const [fokus, setFokus] = useState(false); // dok je pitanje otvoreno, navigacija se skriva
+  const duellDranZahl = useDuellDran();
+  const gruppeDranZahl = useDuellDran(gruppeDran);
+  // ikona računa u zaglavlju traži prikaz (npr. „mehr“)
+  // Sprint 29 (D2): svaki prikaz ima adresu (?ansicht=…) i unos u povijesti – tipka „natrag“ vraća prethodni prikaz
+  const ansichtSetzen = useCallback((a: Ansicht, ersetzen = false, neuPfad?: Ansicht[]) => {
+    const { ansicht: jetzt, pfad: alt } = stand.current;
+    // glavna stranica: bez puta; podstranica: put = dosadašnji put + stranica s koje se dolazi (bez ponavljanja)
+    let p: Ansicht[] = [];
+    if (neuPfad) p = neuPfad;
+    else if (!OBEN.includes(a)) {
+      const lanac = OBEN.includes(jetzt) ? [jetzt] : a === jetzt ? alt : [...alt, jetzt];
+      const k = lanac.indexOf(a);
+      p = k >= 0 ? lanac.slice(0, k) : lanac;
+    }
+    setAnsicht(a);
+    setPfad(p);
+    const q = new URLSearchParams(window.location.search);
+    if (a === "heute") q.delete("ansicht");
+    else q.set("ansicht", a);
+    const url = `${window.location.pathname}${q.toString() ? `?${q}` : ""}`;
+    if (ersetzen) window.history.replaceState({ ansicht: a, pfad: p }, "", url);
+    else if (url !== `${window.location.pathname}${window.location.search}`) window.history.pushState({ ansicht: a, pfad: p, app: true }, "", url);
+    window.scrollTo(0, 0);
+  }, []);
+  // korak puta: unutar igre natrag kroz povijest (kao tipka „natrag“), inače (stranica otvorena izravno) zamjena adrese
+  const pfadGehen = useCallback(
+    (k: number) => {
+      const { pfad: p } = stand.current;
+      const ziel = p[k];
+      if (!ziel) return;
+      const st = window.history.state as { app?: boolean } | null;
+      if (st?.app) window.history.go(-(p.length - k));
+      else ansichtSetzen(ziel, true, p.slice(0, k));
+    },
+    [ansichtSetzen]
+  );
+  useEffect(() => {
+    const zurueck = (ev: PopStateEvent) => {
+      const a = new URLSearchParams(window.location.search).get("ansicht");
+      const neu = a && (ANSICHTEN as string[]).includes(a) ? (a as Ansicht) : "heute";
+      setAnsicht(neu);
+      const st = ev.state as { pfad?: Ansicht[] } | null;
+      setPfad(Array.isArray(st?.pfad) ? st.pfad : standardPfad(neu));
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener("popstate", zurueck);
+    return () => window.removeEventListener("popstate", zurueck);
+  }, []);
+  // ikona računa u zaglavlju traži prikaz (npr. „mehr“)
+  useEffect(() => {
+    const f = (e: Event) => {
+      setDuellStart(null);
+      setDuellSuchen(false);
+      ansichtSetzen((e as CustomEvent<Ansicht>).detail);
+    };
+    // varijanta C (25. 11. 2026): s početne u prikaz Duell – određeni duel ili odmah traženje protivnika
+    const d = (e: Event) => {
+      const o = (e as CustomEvent<DuellOeffnen>).detail ?? {};
+      ansichtSetzen("duell");
+      setDuellStart(o.id ?? null);
+      setDuellSuchen(!!o.suchen && !o.id);
+    };
+    window.addEventListener(ANSICHT_EVENT, f);
+    window.addEventListener(DUELL_OEFFNEN, d);
+    return () => {
+      window.removeEventListener(ANSICHT_EVENT, f);
+      window.removeEventListener(DUELL_OEFFNEN, d);
+    };
+  }, [ansichtSetzen]);
+  // navigacija: obični ulaz u prikaz (bez duela s početne); „Heute“ vraća na početnu i s Tagesbilanza (C2)
+  const navSetzen = useCallback(
+    (a: Ansicht) => {
+      setDuellStart(null);
+      setDuellSuchen(false);
+      if (a === "heute") window.dispatchEvent(new Event(HEUTE_EVENT));
+      ansichtSetzen(a);
+    },
+    [ansichtSetzen]
+  );
+  // 06b (odluke Kresimira 20. 11. 2026): Regio samo s Aboom ili probom za ovu ligu – ovdje prikaz, server odbija vožnju (403)
+  const [regio, setRegio] = useState<{ ok: boolean; st: AboStatus | null } | null>(REGIO && SERVER_AKTIV ? null : { ok: true, st: null });
+  useEffect(() => {
+    if (!REGIO || !SERVER_AKTIV) return;
+    const pruefen = () =>
+      meinStatus()
+        .then((st) => setRegio({ ok: !st || st.spiele.includes(SPIEL_ID), st })) // bez migracije 06b: ne blokirati
+        .catch(() => setRegio({ ok: true, st: null }));
+    pruefen();
+    window.addEventListener(ABO_EVENT, pruefen);
+    return () => window.removeEventListener(ABO_EVENT, pruefen);
+  }, []);
+  if (tagNr == null)
+    return (
+      <main className="seite">
+        <p className="leise">{t("allgemein.laedt")}</p>
+      </main>
+    );
+  const wechsleTag = (n: number) => {
+    window.history.replaceState(null, "", `?tag=${n}`);
+    setTagNr(n);
+    setAnsicht("heute");
+  };
+  const schritte: PfadSchritt[] = pfad.map((a, k) => ({ text: t(PFAD_NAME[a]), gehe: () => pfadGehen(k) }));
+  const nav = (
+    <Navi
+      // na podstranici svijetli glavna stranica s koje je igrač došao
+      aktiv={OBEN.includes(ansicht) ? ansicht : (pfad[0] ?? ansicht)}
+      setAktiv={navSetzen}
+      // Test 24. 11. (Kresimir): i za vrijeme pitanja igrač smije otići (Heute, Freunde, Mehr …) – navigacija ostaje vidljiva;
+      // na mobitelu se skriva samo dok je tipkovnica otvorena (CSS .seite.tippt)
+      versteckt={false}
+      marke={{ duell: duellDranZahl, ligen: gruppeDranZahl }}
+    />
+  );
+  // za ovaj dan još nema plana ili plan nije valjan Tagesdreieck
+  const planFehler = tagFehler(D.tage[tagNr - 1]);
+  if (planFehler && ansicht === "heute")
+    return (
+      <main className="seite ohne-karte">
+        <Kopf nav={nav} />
+        <section className="karte-text">
+          <h1 className="ansicht-titel">{t("spiel.tag_nr", { n: tagNr })}</h1>
+          <p>
+            {D.tage[tagNr - 1] ? t("spiel.fahrplan_ungueltig", { fehler: planFehler }) : t("spiel.kein_fahrplan")}{" "}
+            {D.tage.length ? t("spiel.vorbereitet_tage", { n: D.tage.length }) : ""}
+          </p>
+          {TESTMODUS && D.tage.length > 0 && <TestTag tagNr={Math.min(Math.max(tagNr, 1), D.tage.length)} wechsleTag={wechsleTag} />}
+        </section>
+        <Fuss />
+      </main>
+    );
+  // igra dana ostaje montirana (skrivena) dok su otvoreni drugi prikazi, da se stanje ne izgubi
+  return (
+    <PfadKontext.Provider value={schritte}>
+      <KontoHinweis />
+      {/* Sprint 37-03: kartica igrača – otvara se s bilo kojeg imena */}
+      <SpielerKarteHost />
+      <div hidden={ansicht !== "heute"}>
+        {planFehler ? null : !regio ? (
+          <main className="seite">
+            <p className="leise">{t("allgemein.laedt")}</p>
+          </main>
+        ) : REGIO && !regioOffen(ligaInfo(SPIEL_ID)) ? (
+          // Test 24. 11. 2026 (odluka Kresimira): Regio liga danas nije u trokutu – zatvorena za sve
+          <RegioSperre status={regio.st} nav={nav} geschlossen />
+        ) : !regio.ok ? (
+          <RegioSperre status={regio.st} nav={nav} />
+        ) : (
+          <Partie
+            key={tagNr}
+            tagNr={tagNr}
+            wechsleTag={wechsleTag}
+            nav={nav}
+            aktiv={ansicht === "heute"}
+            meldePhase={(p) => setFokus(p === "lesen" || p === "frage")}
+          />
+        )}
+      </div>
+      {ansicht === "ligen" && <LigenAnsicht nav={nav} einladung={einladung} einladungFertig={einladungFertig} />}
+      {/* Sprint 29 (D1): Duell kao vlastiti prikaz */}
+      {ansicht === "duell" && <LigenAnsicht nav={nav} modus="duell" duellStart={duellStart} duellLinkFehler={duellLinkFehler} duellSuchen={duellSuchen} />}
+      {ansicht === "karte" && <KarteAnsicht nav={nav} />}
+      {ansicht === "regeln" && <RegelnAnsicht nav={nav} />}
+      {/* 26. 11. 2026: stara adresa ?ansicht=mehr vodi na Fahrgast (tamo su Test i „Sponsor werden“) */}
+      {(ansicht === "fahrgast" || ansicht === "mehr") && <FahrgastAnsicht nav={nav} tagNr={tagNr} wechsleTag={wechsleTag} />}
+      {ansicht === "erfolge" && <ErfolgeAnsicht nav={nav} />}
+    </PfadKontext.Provider>
+  );
+}

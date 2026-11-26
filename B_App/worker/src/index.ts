@@ -7,6 +7,7 @@
 //   /de/reisen/stil.css, fahrt.js, karte-de.svg   statično iz Workera
 //   /de/bahnhof/                svih 81 stanica (bahnhof_liste) – Sprint 05c
 //   /de/bahnhof/{slug}/         stranica stanice (bahnhof_seite; slug = ID s „-“, nepoznat → 404)
+//   /de/erfolge/, /de/erfolge/<id>/   javna stranica Erfolga (Sprint 37-08; erfolge_oeffentlich – zbirno, bez podataka o igraču)
 //   /sitemap.xml, /robots.txt
 //   /de/regio/<ime>/…          Regio igre (Sprint 10b): statično iz web/out/de/regio/<ime>/ (npm run build:alle u web/);
 //                              ovdje dolazi samo ono čega nema – Regio igra koja još nije objavljena ili nepoznata stranica
@@ -46,6 +47,7 @@ import {
   type Umgebung,
 } from "./seiten";
 import { t as T } from "./texte";
+import { erfolgPfad, seiteErfolg, seiteErfolge, type ErfolgeOeff } from "./erfolge";
 
 export interface Env {
   ASSETS: Fetcher;
@@ -53,10 +55,32 @@ export interface Env {
   SUPABASE_PUBLISHABLE_KEY?: string;
   INDEXIEREN?: string;
   CF_ANALYTICS_TOKEN?: string; // Sprint 22: Cloudflare Web Analytics (javni token, nije tajna); prazno = bez brojanja
+  // Sprint 37-05: tajna za upis vremenske zone (ista kao public.server_geheimnisse 'zone_worker'); `npx wrangler secret put WIEWEIT_ZONE_GEHEIM`
+  WIEWEIT_ZONE_GEHEIM?: string;
+}
+
+// Sprint 37-05 (odluka Kresimira 26. 11. 2026): vremenska zona igrača prema IP adresi (Cloudflare, request.cf.timezone).
+// Igra šalje POST /api/zone s tokenom igrača; Worker upisuje zonu uz tajnu koju igra ne zna. Bez tajne/zone/tokena – ništa (204).
+async function zoneMelden(req: Request, env: Env): Promise<Response> {
+  const leer = new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+  const auth = req.headers.get("Authorization") ?? "";
+  const zone = (req as Request & { cf?: { timezone?: string } }).cf?.timezone;
+  if (!env.WIEWEIT_ZONE_GEHEIM || !env.SUPABASE_PUBLISHABLE_KEY || !zone || !/^Bearer [\w.-]+$/.test(auth)) return leer;
+  try {
+    await fetch(`${env.SUPABASE_URL}/rest/v1/rpc/zeitzone_melden`, {
+      method: "POST",
+      headers: { apikey: env.SUPABASE_PUBLISHABLE_KEY, Authorization: auth, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_zone: zone, p_geheim: env.WIEWEIT_ZONE_GEHEIM }),
+    });
+  } catch (e) {
+    console.error("zone", e);
+  }
+  return leer;
 }
 
 const TAG = /^\/de\/reisen\/(\d{4}-\d{2}-\d{2})(\/?)$/;
 const BAHNHOF = /^\/de\/bahnhof\/([A-Za-z0-9_-]{2,40})(\/?)$/;
+const ERFOLG = /^\/de\/erfolge\/([a-z0-9_]{2,40})(\/?)$/; // Sprint 37-08
 // Sprint 17 (R1): Reisen Regio lige – /de/regio/<ime>/reisen/[archiv/|JJJJ-MM-TT/]
 const REGIO_REISEN = /^\/de\/regio\/([a-z]+)\/reisen(?:\/(archiv|\d{4}-\d{2}-\d{2}))?(\/?)$/;
 // Reisen stranica (sve lige): liga + vrsta (početna, arhiva, dan)
@@ -111,13 +135,23 @@ async function alleListen(env: Env): Promise<Record<string, BahnhofListe | null>
 async function seite(req: Request, env: Env, u: Umgebung, pfad: string, liga: string | null): Promise<Response> {
   if (pfad === "/robots.txt") return antwort(robots(u), "text/plain", STUNDE);
   if (pfad === "/sitemap.xml") {
-    const [tage, listen] = await Promise.all([
+    const [tage, listen, erf] = await Promise.all([
       Promise.all(LIGEN.map((l) => rpc<ArchivTag[]>(env, "reisen_archiv", mitSpiel({}, l.id)).catch(() => [] as ArchivTag[]))),
       alleListen(env),
+      rpc<ErfolgeOeff>(env, "erfolge_oeffentlich").catch(() => null),
     ]);
-    return antwort(sitemap(u, LIGEN.map((liga, i) => ({ liga, tage: tage[i] })), bahnhoefeFuerSitemap(listen)), "application/xml", STUNDE);
+    const erfolgUrls = erf ? ["/de/erfolge/", ...erf.familien.map((f) => erfolgPfad(f.id))] : [];
+    return antwort(sitemap(u, LIGEN.map((liga, i) => ({ liga, tage: tage[i] })), bahnhoefeFuerSitemap(listen), erfolgUrls), "application/xml", STUNDE);
   }
   if (pfad === "/de/bahnhof/") return antwort(seiteBahnhoefe(u, await alleListen(env), liga), "text/html", STUNDE);
+  // Sprint 37-08: javna stranica Erfolga (zbirni podaci; udio igrača se mijenja polako – 1 h)
+  if (pfad === "/de/erfolge/") return antwort(seiteErfolge(u, await rpc<ErfolgeOeff>(env, "erfolge_oeffentlich")), "text/html", STUNDE);
+  const ef = pfad.match(ERFOLG);
+  if (ef) {
+    const f = (await rpc<ErfolgeOeff>(env, "erfolge_oeffentlich")).familien.find((x) => x.id === ef[1]);
+    if (!f) return antwort(seiteNichtGefunden(u, pfad, T("eseite.fehlt")), "text/html", 10 * MIN, 404);
+    return antwort(seiteErfolg(u, f), "text/html", STUNDE);
+  }
   const b = pfad.match(BAHNHOF);
   if (b) {
     const id = b[1].replace(/-/g, "_");
@@ -159,16 +193,19 @@ export default {
   async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(req.url);
     const pfad = url.pathname;
+    if (pfad === "/api/zone" && req.method === "POST") return zoneMelden(req, env); // Sprint 37-05
     if (req.method !== "GET" && req.method !== "HEAD") return env.ASSETS.fetch(req);
 
     // kanonski oblik s kosom crtom na kraju (kao igra: trailingSlash)
-    if (pfad === "/de/reisen" || pfad === "/de/reisen/archiv" || pfad === "/de/bahnhof") return Response.redirect(`${url.origin}${pfad}/${url.search}`, 301);
+    if (pfad === "/de/reisen" || pfad === "/de/reisen/archiv" || pfad === "/de/bahnhof" || pfad === "/de/erfolge") return Response.redirect(`${url.origin}${pfad}/${url.search}`, 301);
     // stanica: kanonski slug (mala slova, „-“, kosa crta na kraju)
     const bh = pfad.match(BAHNHOF);
     if (bh) {
       const kanon = bh[1].toLowerCase().replace(/_/g, "-");
       if (kanon !== bh[1] || !bh[2]) return Response.redirect(`${url.origin}/de/bahnhof/${kanon}/${url.search}`, 301);
     }
+    const ef = pfad.match(ERFOLG);
+    if (ef && !ef[2]) return Response.redirect(`${url.origin}${pfad}/${url.search}`, 301);
     const tag = pfad.match(TAG);
     if (tag && !tag[2]) return Response.redirect(`${url.origin}${pfad}/${url.search}`, 301);
     const rr = pfad.match(REGIO_REISEN);
@@ -192,7 +229,7 @@ export default {
       return antwort(seiteNichtGefunden(uR, pfad, T("worker.region_bald")), "text/html", 10 * MIN, 404);
     }
 
-    const istSeite = pfad.startsWith("/de/reisen/") || reisenRegio || pfad.startsWith("/de/bahnhof/") || pfad === "/sitemap.xml" || pfad === "/robots.txt";
+    const istSeite = pfad.startsWith("/de/reisen/") || reisenRegio || pfad.startsWith("/de/bahnhof/") || pfad.startsWith("/de/erfolge/") || pfad === "/sitemap.xml" || pfad === "/robots.txt";
     if (!istSeite) {
       // nije datoteka igre (inače bi je assets već poslao): 404 stranica igre
       const r = await env.ASSETS.fetch(new Request(`${url.origin}/404.html`));

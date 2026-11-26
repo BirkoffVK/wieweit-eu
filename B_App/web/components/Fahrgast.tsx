@@ -11,10 +11,11 @@ import { PfadZeile } from "./Pfad";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Fuss, Kopf } from "./Teile";
 import { ANSICHT_EVENT, KONTO_DIALOG_EVENT, KontoBox, hinweisMerken, kontoDialogWunschHolen } from "./Konto";
-import { RegelnKnopf, StatistikTeil, type FahrtZeile } from "./Ansichten";
+import { MehrTeil, RegelnKnopf, StatistikTeil, type FahrtZeile } from "./Ansichten";
 import Fahrtenbuch, { type FahrtbuchZeile } from "./Fahrtenbuch";
 import { AboTeil } from "./Abo";
 import { ErfolgeTeil } from "./Erfolge";
+import { FahrgastFahrscheine } from "./Fahrscheine";
 import { ABO_EVENT } from "@/lib/abo";
 import { anteilDeutschland } from "@/lib/felder";
 import { zonenDatum } from "@/lib/fahrt";
@@ -46,7 +47,7 @@ const text = (e: unknown) => (e instanceof Error ? e.message : String(e));
 // Test 24. 11. 2026: traka skokova (SPRUENGE) maknuta – stranica je kraća; id-ovi fg-… ostaju za bereichZeigen
 type ProfilTeil = Partial<Omit<Profil, "fahrgast_nr">>;
 
-export function FahrgastAnsicht({ nav }: { nav: React.ReactNode }) {
+export function FahrgastAnsicht({ nav, tagNr, wechsleTag }: { nav: React.ReactNode; tagNr: number; wechsleTag: (n: number) => void }) {
   const [profil, setProfil] = useState<Profil | null>(null);
   const [konto, setKonto] = useState<Konto | null>(null);
   const [fahrten, setFahrten] = useState<MeineFahrt[] | null>(null);
@@ -121,6 +122,10 @@ export function FahrgastAnsicht({ nav }: { nav: React.ReactNode }) {
             <div id="fg-erfolge">
               <ErfolgeTeil karte />
             </div>
+            {/* Sprint 37-05 (odluka Kresimira 26. 11. 2026: „pregledi svugdje“): Fahrscheine i Gruppenfahrscheine */}
+            <div id="fg-fahrscheine">
+              <FahrgastFahrscheine />
+            </div>
             {fahrten ? <FahrtenTeil fahrten={fahrten} archiv={archiv} /> : <p className="leise">{t("allgemein.laedt")}</p>}
             {!profil && !fehler && <p className="leise">{t("allgemein.laedt")}</p>}
             {profil && (
@@ -133,6 +138,8 @@ export function FahrgastAnsicht({ nav }: { nav: React.ReactNode }) {
             {kontoOffen && <KontoDialog anonym={konto?.anonym ?? true} zu={() => setKontoOffen(false)} />}
           </>
         )}
+        {/* 26. 11. 2026 (odluka Kresimira): iz bivše stranice „Mehr“ – razvojni alati (Testmodus) i „Sponsor werden“ */}
+        <MehrTeil tagNr={tagNr} wechsleTag={wechsleTag} />
       </section>
       <Fuss />
     </main>

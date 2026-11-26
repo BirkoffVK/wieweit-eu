@@ -12,6 +12,7 @@ import { ChipLeiste } from "./DuellProfil";
 import { SpielerName, spielerOeffnen } from "./SpielerKarte";
 import { Tipp } from "./Tipp";
 import { LigaAntwortenListe, LigaKarte, LigaKopf, LigaStatistikTab, useLigaTag } from "./LigaExtras";
+import { GruppenTab } from "./Gruppe";
 import { PfadZeile, type PfadSchritt } from "./Pfad";
 import { Fragment, useCallback, useEffect, useState } from "react";
 import { Fuss, Kopf } from "./Teile";
@@ -572,7 +573,7 @@ function LigaDetail({ liga, angemeldet, zurueck, geaendert }: { liga: MeineLiga;
   const [frage, setFrage] = useState<null | "verlassen" | "link" | { entfernen: string; name: string }>(null);
   const [umbenennen, setUmbenennen] = useState<string | null>(null);
   // Sprint 37-02: kartice Heute | Monat | Statistik (Monat = mjesečna tablica Bahnpunkte iz Sprinta 20)
-  const [ansicht, setAnsicht] = useState<"heute" | "monat" | "statistik">("heute");
+  const [ansicht, setAnsicht] = useState<"heute" | "monat" | "statistik" | "gruppe">("heute"); // Sprint 37-05: + Gruppe
   const [antwortenOffen, setAntwortenOffen] = useState<string | null>(null); // dopuna 5: čiji su odgovori rasklopljeni
   const monatAnsicht = ansicht === "monat";
 
@@ -665,9 +666,9 @@ function LigaDetail({ liga, angemeldet, zurueck, geaendert }: { liga: MeineLiga;
       {/* Sprint 37-02: kartica lige (mjesto danas i u mjesecu, zajedno osvojeno), zatim kartice */}
       <LigaKopf ligaId={liga.id} tab={tab} lt={lt} />
       <div className="duell-tabs" role="tablist" aria-label={liga.name}>
-        {(["heute", "monat", "statistik"] as const).map((k) => (
+        {(["heute", "monat", "statistik", "gruppe"] as const).map((k) => (
           <button key={k} role="tab" aria-selected={ansicht === k} className={ansicht === k ? "an" : ""} onClick={() => setAnsicht(k)}>
-            {t(k === "heute" ? "ligen.tab_tag" : k === "monat" ? "ligen.monat" : "ligen.tab_statistik")}
+            {t(k === "heute" ? "ligen.tab_tag" : k === "monat" ? "ligen.monat" : k === "statistik" ? "ligen.tab_statistik" : "gruppe.tab")}
           </button>
         ))}
       </div>
@@ -695,6 +696,7 @@ function LigaDetail({ liga, angemeldet, zurueck, geaendert }: { liga: MeineLiga;
       )}
       {monatAnsicht && <LigaMonatTabelle liga={liga.id} />}
       {ansicht === "statistik" && <LigaStatistikTab ligaId={liga.id} />}
+      {ansicht === "gruppe" && <GruppenTab ligaId={liga.id} angemeldet={angemeldet} />}
       {ansicht === "heute" && <LigaKarte key={`${datum}|${tabSpiel}`} lt={lt} />}
 
       {tab && ansicht === "heute" && (

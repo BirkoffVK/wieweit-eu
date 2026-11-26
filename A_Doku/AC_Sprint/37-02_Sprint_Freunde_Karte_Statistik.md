@@ -142,3 +142,9 @@ Uz naslov „Freundesligen“ (bilo), „Zusammen erobert“, „Pobjede dana“
 13. **Usporedba odgovora:** SQL Editor – `20261125235000_sprint37_02_antworten_vergleich.sql`. U „Antworten ▾“ uz km „x % vom Max.“
     (rijedak odgovor blizu 100 %, čest nizak, bez odgovora 0 %); ispod sitno „Liga n/m · Bestes … · Häufigste … · x % ohne Antwort“;
     suzi prozor / mobitel – stavke s kraja otpadaju, mjesto u ligi ostaje.
+
+## Dopuna 26. 11. 2026 (odluka Kresimira, 18:43): natpis lige na karti
+- Karta dana i karta statistike u Freundeslizi imaju u gornjem lijevom kutu natpis prikazane lige („Bundesliga“ / „Regio Ost“ …),
+  tekst iz `ligaName` (postojeći ključevi). `LigaExtras.tsx` (`.karte-liga` u `globals.css`). Test: Tag i Statistik, Bundesliga i Regio, svijetla i tamna tema.
+- **26. 11. 2026 (18:59):** čipovi „Bundesliga · Regio …“ na kartici Tag nisu se vidjeli jer migracija `20261125180000_sprint37_02_liga_regio.sql`
+  nije bila pokrenuta (u bazi stara `liga_tabelle(uuid,date)`); Kresimir je pokrenuo – **radi**. Ostale migracije 37-02 provjerene upitom (sve ✓).

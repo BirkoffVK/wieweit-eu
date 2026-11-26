@@ -9,7 +9,7 @@ const sb = supabase.createClient(WIEWEIT_ADMIN.url, WIEWEIT_ADMIN.key, {
 });
 
 const $ = (id) => document.getElementById(id);
-const ANSICHTEN = ["login", "mfa", "enroll", "queue", "statistik"];
+const ANSICHTEN = ["login", "mfa", "enroll", "queue", "statistik", "einstellungen", "erfolge", "partner"]; // Sprint 37-05: + einstellungen; 37-06: + erfolge; 37-09: + partner
 // Sprint 37: tekstovi iz texte.js (web/texte/<jezik>.json → npm run texte:admin)
 const VORSCHLAG_TEXT = { alias: T("admin.v_alias"), neu: T("admin.v_neu"), falsch: T("admin.v_falsch") };
 const STATUS_TEXT = { pending: T("admin.s_offen"), heute: T("admin.s_heute"), dauerhaft: T("admin.s_dauerhaft"), alias: T("admin.v_alias"), falsch: T("admin.v_falsch") };
@@ -20,9 +20,12 @@ function zeige(name) {
   for (const a of ANSICHTEN) $(a).hidden = a !== name;
   $("kopf-rechts").hidden = name === "login";
   // Sprint 22: Moderation ↔ Statistik (samo kad je admin prijavljen)
-  $("nav").hidden = !["queue", "statistik"].includes(name);
+  $("nav").hidden = !["queue", "statistik", "einstellungen", "erfolge", "partner"].includes(name);
   $("nav-moderation").classList.toggle("aktiv", name === "queue");
   $("nav-statistik").classList.toggle("aktiv", name === "statistik");
+  $("nav-einstellungen").classList.toggle("aktiv", name === "einstellungen");
+  $("nav-erfolge").classList.toggle("aktiv", name === "erfolge");
+  $("nav-partner").classList.toggle("aktiv", name === "partner");
 }
 
 function meldung(text, fehler = false) {

@@ -2,20 +2,21 @@
 // Sprint 12 – kraj dana (iz starog Spiel.tsx): rezultat, Replay, usporedba, Fahrtenbuch dana s odgovorima, dijeljenje.
 // Samo Hinfahrt (odluka Kresimira 20. 11. 2026).
 import { useEffect, useRef, useState } from "react";
+import { FahrzeugBild } from "../FahrzeugBild";
 import type { FelderZustand, Kamera, Strecke } from "../Karte";
 import Vergleich from "../Vergleich";
 import { Fuss, TestTag } from "../Teile";
 import { reisenUrl } from "../Navi";
-import type { Ergebnis, Frage, Modus, PfadPunkt, Tag } from "@/lib/typen";
+import type { Ergebnis, Fahrzeug, Frage, Modus, PfadPunkt, Tag } from "@/lib/typen";
 import { anteilDeutschland, flaeche, wertung, type Eintritt } from "@/lib/felder";
 import { fahrzeugById, kleinAufPfad, ortBei } from "@/lib/netz";
 import { kmFuer, type Ende } from "@/lib/fahrt";
 import { ergebnisseLaden } from "@/lib/speicher";
 import { SERVER_AKTIV, datumFuerTag } from "@/lib/server";
 import { D, DE_KM2, FM, REGIO, ST, kmText, prozText } from "@/lib/spieldaten";
-import { ligaName, L } from "@/lib/liga";
+import { LIGA_EVENT, ligaInfo, ligaName, L } from "@/lib/liga";
 import { ANSICHT_EVENT, KontoBox } from "../Konto";
-import { LIGA_WAHL_OEFFNEN } from "../LigaWahl";
+import { useOffeneLigenHeute } from "../LigaWahl";
 import { LEER, REPLAY_SCHRITT_MS, TESTMODUS, hinFragen, neueFelder, segmenteAus, type Speicher } from "./allgemein";
 import { Countdown, KartenRahmen, SpielKopf } from "./Teile";
 import { AntwortListe } from "./Antworten";
@@ -36,23 +37,31 @@ export const kannPruefen = (e: Ergebnis | undefined) => !!e?.kandidatur?.offen &
 // Odluka Kresimira 25. 11. 2026: ispod „Ergebnis teilen“ veliki žuti „Duell starten“ (isti gumb kao na C2),
 // ispod njega „Freunde einladen“ i „Regio-Ligen“ po pola širine
 function NochLust({ aktiv }: { aktiv: boolean }) {
+  const offene = useOffeneLigenHeute(aktiv);
   const ansicht = (a: string, ziel?: string) => {
     window.dispatchEvent(new CustomEvent(ANSICHT_EVENT, { detail: a }));
     window.setTimeout(() => (ziel ? document.getElementById(ziel)?.scrollIntoView({ block: "start" }) : window.scrollTo(0, 0)), 80);
   };
   return (
     <>
-      <div className="zeile">
+      <div className="zeile duell-zeile">
         <DuellStartenKnopf aktiv={aktiv} />
       </div>
       <div className="noch-lust zwei">
         <button className="knopf" onClick={() => ansicht("ligen")}>
           {t("bilanz.freunde_einladen")}
         </button>
-        {/* Test 24. 11. 2026: lige se biraju samo gore u zaglavlju – gumb otvara taj izbornik */}
-        <button className="knopf" onClick={() => window.dispatchEvent(new Event(LIGA_WAHL_OEFFNEN))}>
-          {REGIO ? t("bilanz.andere_ligen") : t("bilanz.regio_ligen")}
-        </button>
+        {/* Sprint 37-05 (dopune, odluke Kresimira 26. 11. 2026): po gumb za svaku ligu koja je danas otvorena; odvežena ostaje kao
+            „✓ …“ i otvara Tagesbilanz te lige; kad drugih otvorenih liga nema – samo „Freunde einladen“ (izbornik liga otpao 26. 11.) */}
+        {offene.map(({ liga: s, fertig }) => (
+          <button
+            key={s.id}
+            className={fertig ? "knopf liga-erledigt" : "knopf"}
+            onClick={() => window.dispatchEvent(new CustomEvent(LIGA_EVENT, { detail: s.id }))}
+          >
+            {t(fertig ? "bilanz.liga_erledigt" : "bilanz.liga_fahren", { liga: ligaName(s) })}
+          </button>
+        ))}
       </div>
     </>
   );
@@ -101,7 +110,6 @@ export default function Tagesbilanz(props: {
   kandidat?: (richtung: Modus, position: number, nr: number) => Promise<void>; // 04a
   // Test 24. 11. 2026 (odluka Kresimira, transparentnost): rezultat pri dolasku i je li dan zatvoren
   start?: { start: { km: number | null; proz: number | null; station: string | null; radar: boolean } | null | undefined; endgueltig: boolean } | null;
-  zurueck?: () => void; // varijanta C: današnji dan – natrag na početnu (C2)
 }) {
   const { tagNr, tag, von, nach, pfad, hinFolge, erg, hinEnde, strecken, zustand, klein, nochmal, wechsleTag, nav, aktiv, hinweis } = props;
   const R = D.regeln;
@@ -145,7 +153,7 @@ export default function Tagesbilanz(props: {
     .map((x) => `${x.f.code ?? x.f.id} (${x.f.frage}): ${x.v.map((v) => v.text).join(", ")}`);
 
   // Fahrtenbuch: nakon svakog odgovora mjesto do kojeg se stiglo, vozilo, km i nova polja (km²)
-  type Zeile = { nr: number; emoji: string; fahrzeug: string; fzId: string | null; ort: string; km: number; max: number; km2: number | null; antwort: string; f: Frage; e: Ergebnis | undefined };
+  type Zeile = { nr: number; emoji: string; fz: Fahrzeug | null; fahrzeug: string; fzId: string | null; ort: string; km: number; max: number; km2: number | null; antwort: string; f: Frage; e: Ergebnis | undefined };
   const buch: Zeile[] = [];
   {
     let pos = 0;
@@ -157,6 +165,7 @@ export default function Tagesbilanz(props: {
       buch.push({
         nr: k + 1,
         emoji: fz?.emoji ?? "⚠️",
+        fz,
         fahrzeug: fz ? tId("fahrzeug.", fz.id, fz.name) : t("fahrzeug.signalstoerung"),
         fzId: fz?.id ?? null,
         ort: ortBei(pfad, klein, neu),
@@ -268,15 +277,10 @@ export default function Tagesbilanz(props: {
         klasse="bilanz-karte"
       />
       <section className="karte-text">
+        {/* Odluke Kresimira 26. 11. 2026: naziv lige (5 Regio liga + Bundesliga, kao i karta) i odbrojavanje; riječ „Tagesbilanz“ otpada */}
         <div className="ende-kopf">
-          <span className="ende-kopf-links">
-            {props.zurueck && (
-              <button className="link-knopf ende-zurueck" onClick={props.zurueck}>
-                ‹ {t("navi.heute")}
-              </button>
-            )}
-            <span className="leise klein-caps">{t("bilanz.tagesbilanz")}</span>
-          </span>
+          {/* odluka Kresimira 26. 11. 2026 (19:13): na Tagesbilanzu bez reda tipki liga – ostale lige su gumbi dolje („… fahren“ / „✓ …“) */}
+          <h2 className="bilanz-liga">{ligaName(ligaInfo(SPIEL_ID))}</h2>
           <Countdown />
         </div>
         {/* Test 24. 11. 2026 (Kresimir): smjer lijevo, postotak desno u istom retku; ispod „618 / 750 km bis Magdeburg“
@@ -423,7 +427,7 @@ export default function Tagesbilanz(props: {
               <details>
                 <summary>
                   <span className="fb-emoji" title={z.fahrzeug}>
-                    {z.emoji}
+                    {z.fz ? <FahrzeugBild f={z.fz} groesse={40} titel={false} spiel={SPIEL_ID} datum={fahrtDatum} /> : z.emoji}
                   </span>
                   {/* Sprint 28 (J1): redak = vozilo · odgovor · km; ispod sitno mjesto i pitanje u jednom redu */}
                   <span className="fb-ort fb-antwort">

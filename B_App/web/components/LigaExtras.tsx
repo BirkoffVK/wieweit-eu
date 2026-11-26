@@ -4,6 +4,7 @@
 // Karta, trase i polja iz igre prikazanog dana (Bundesliga = HAUPT ili Regio liga toga dana – dopuna 37-02), ne iz aktivne lige.
 // Trase i osvojena polja računaju se u igri iz dnevne tablice (od, do, km) – isto kao za vlastitu vožnju.
 import { SpielerName } from "./SpielerKarte";
+import { FahrzeugBild } from "./FahrzeugBild";
 import { useEffect, useMemo, useState } from "react";
 import Karte, { type Strecke } from "./Karte";
 import { Tipp } from "./Tipp";
@@ -19,7 +20,7 @@ import { ligaAntworten, ligaMonat, ligaStatistik, type LigaAntworten, type LigaS
 import type { PfadPunkt, Tag } from "@/lib/typen";
 import { prozText } from "@/lib/spieldaten";
 
-import { fmtZahl, t, tId } from "@/lib/texte";
+import { t, tId } from "@/lib/texte";
 // boje vožnji redom tablice dana (dovoljno različite i u tamnoj temi)
 const FARBEN = ["#1C6E8C", "#E8743B", "#3FAD6A", "#9B5DE5", "#D64545", "#C99A06", "#FF4FA3", "#2A8DB0", "#6B8E23", "#A0522D", "#4B6CB7", "#8A949A"];
 const SIVO = "#B9C3C3";
@@ -107,6 +108,7 @@ export function LigaKarte({ lt }: { lt: LigaTag | null }) {
     <>
       <div className="karte-rahmen liga-karte">
         <Karte netz={lt.liga.D.netz} felder={lt.liga.D.felder} karte={lt.liga.karte} zustand={{ hin: felder }} pfad={null} strecken={strecken} kamera="dreieck" vonIds={lt.tag.stationen} />
+        <span className="karte-liga">{ligaName(lt.liga.info)}</span>
       </div>
       <div className="liga-legende" role="group" aria-label={t("ligen.karte_legende")}>
         {lt.linien.map((l) => (
@@ -283,6 +285,7 @@ function LigaStatistikKarte({ s }: { s: LigaStatistik }) {
     <>
       <div className="karte-rahmen liga-karte">
         <Karte netz={L.D.netz} felder={L.D.felder} karte={L.karte} zustand={{}} pfad={null} strecken={[]} kamera="ganz" feldFarben={feldFarben} />
+        <span className="karte-liga">{ligaName(L.info)}</span>
       </div>
       {daten.zusammen != null && (
         <p className="klein">
@@ -346,7 +349,6 @@ export function LigaAntwortenListe({ ligaId, user, datum, heute, spiel, L }: { l
   // (najrjeđi odgovor = km_anteil_max × trasa = 100 %; Raketa ide preko, prikaz najviše 100 %)
   const maxKm = (R.km_anteil_max ?? 0.125) * trasse;
   const proz = (km: number) => (maxKm > 0 ? Math.min(100, Math.round((100 * km) / maxKm)) : null);
-  const pz = (x: number) => fmtZahl(x * 100, { maximumFractionDigits: x < 0.1 ? 1 : 0 });
   return (
     <ol className="lt-antworten">
       {a.antworten.map((x) => {
@@ -354,15 +356,18 @@ export function LigaAntwortenListe({ ligaId, user, datum, heute, spiel, L }: { l
         const b = sponsorAm(sp, fz?.id, datum);
         return (
           <li key={x.pos}>
-            <span className="leise klein lta-frage">{fragen[x.pos - 1]?.frage ?? t("ligen.k_platz_wert", { n: x.pos })}</span>
+            {/* Test 26. 11. 2026 (Kresimir, iPhone): kompaktno – pitanje u jednom retku, zatim odgovor i brojke bez riječi
+                koje se same razumiju; usporedba samo mjesto u ligi i najbolji odgovor lige (kad nije isti) */}
+            <span className="leise klein lta-frage" title={fragen[x.pos - 1]?.frage}>
+              {fragen[x.pos - 1]?.frage ?? t("ligen.k_platz_wert", { n: x.pos })}
+            </span>
             <span className="lta-zeile">
               <span className="lta-fz" title={fz ? tId("fahrzeug.", fz.id, fz.name) : t("fahrzeug.signalstoerung")}>
-                {fz?.emoji ?? "⚠️"}
+                {fz ? <FahrzeugBild f={fz} groesse={34} titel={false} spiel={L.id} datum={datum} /> : "⚠️"}
               </span>
-              <b className={x.antwort ? "" : "lta-nichts"}>{x.antwort ?? (x.eingabe || "–")}</b>
+              <b className={x.antwort ? "lta-antwort" : "lta-antwort lta-nichts"}>{x.antwort ?? (x.eingabe || "–")}</b>
               {x.gleich && <span className="lta-gleich">{t("ligen.antw_wie_du")}</span>}
               <span className="lta-rechts leise klein">
-                {x.anteil != null && <>{t("ligen.antw_anteil", { p: pz(x.anteil) })} · </>}
                 {t("einheit.plus_km", { n: Math.round(x.km) })}
                 {proz(x.km) != null && (
                   <>
@@ -370,21 +375,12 @@ export function LigaAntwortenListe({ ligaId, user, datum, heute, spiel, L }: { l
                     <b className="lta-max">{t("ligen.antw_max", { p: proz(x.km) ?? 0 })}</b>
                   </>
                 )}
+                {(x.liga_n ?? 0) > 1 && <> · {t("ligen.antw_liga_platz", { platz: x.liga_platz ?? 1, n: x.liga_n ?? 0 })}</>}
               </span>
             </span>
-            {/* usporedba redom važnosti; na uskom zaslonu zadnje stavke otpadaju (CSS) */}
-            {(x.liga_n ?? 0) > 1 || x.liga_beste || x.haeufigste || x.ohne ? (
-              <span className="lta-vergleich leise klein">
-                {(x.liga_n ?? 0) > 1 && <span className="v1">{t("ligen.antw_liga_platz", { platz: x.liga_platz ?? 1, n: x.liga_n ?? 0 })}</span>}
-                {x.liga_beste && x.liga_beste.antwort !== x.antwort && (
-                  <span className="v2">{t("ligen.antw_beste", { antwort: x.liga_beste.antwort, km: Math.round(x.liga_beste.km) })}</span>
-                )}
-                {x.haeufigste && x.haeufigste.antwort !== x.antwort && (
-                  <span className="v3">{t("ligen.antw_haeufigste", { antwort: x.haeufigste.antwort, p: pz(x.haeufigste.anteil) })}</span>
-                )}
-                {!!x.ohne && <span className="v4">{t("ligen.antw_ohne", { p: pz(x.ohne) })}</span>}
-              </span>
-            ) : null}
+            {x.liga_beste && x.liga_beste.antwort !== x.antwort && (
+              <span className="lta-vergleich leise klein">{t("ligen.antw_beste", { antwort: x.liga_beste.antwort, km: Math.round(x.liga_beste.km) })}</span>
+            )}
             {b && (
               <span className="lta-sponsor">
                 <SponsorMarke b={b} kurz />

@@ -1,0 +1,84 @@
+# Wie weit? – Erfolge i Bahnpunkte. Sprint 37-06, odluke Kresimira 26. 11. 2026 (A_Doku/AC_Sprint/37-06_Sprint_Erfolge_Bahnpunkte.md).
+# Ova datoteka je SAMO POČETNO PUNJENJE: sve se poslije podešava u adminu („Erfolge“) i živi u bazi.
+#   npm run supabase:erfolge            → dodaje nove obitelji i nove ključeve, postojeće (iz admina) NE dira; preračuna sve igrače
+#   npm run supabase:erfolge -- --ueberschreiben   → prepiše i postojeće vrijednostima odavde
+# Stara datoteka (Sprint 20): B_App/_tmp/erfolge_sprint20.yaml
+#
+# - Razina igrača = „Stufe“ + broj: prag razine n = stufe_basis · (n − 1)^stufe_exponent Bahnpunkte (Stufe 1 = 0).
+# - Erfolg = obitelj s 1–8 razina (Holz · Stein · Kupfer · Bronze · Silber · Gold · Platin · Diamant); stufen = pragovi, punkte = Bahnpunkte po razini.
+# - scope: global = zajedno za sve lige; liga = posebno po ligi (samo Karte: Erobert, Bahnhöfe, Landesmeister).
+# - text: {n} = prag razine. Landesmeister: prag 999 = „alle“.
+# - ikona: render iz A_Doku/AB_Art/blender (web/public/erfolge/<ikona>.webp); prazno = id.
+# - geheim: vidi se kao „???“ s nagovještajem (hinweis) dok nije postignut.
+
+punkte:
+  fahrt_km_teiler: 20       # službena vožnja: km ÷ 20
+  ziel: 10
+  serie_7: 25               # svaki 7. dan zaredom (sve lige zajedno)
+  rakete: 5
+  antwort_anerkannt: 10
+  duell_sieg: 15
+  duell_remis: 8
+  duell_niederlage: 3
+  liga_tagessieg: 5         # najdalje u Freundeslizi toga dana (≥ 3 vozača)
+  gruppe_gespielt: 10       # grupni izazov odigran do kraja
+  gruppe_sieg: 20           # 1. mjesto u grupnom izazovu (samo kad su gotova barem gruppe_min_fertig igrača)
+  gruppe_min_fertig: 3
+  gruppe_max_tag: 3         # najviše toliko grupnih izazova dnevno donosi Bahnpunkte
+  min_fahrten_tag: 10       # Rarität / Einsamer Wolf / Tagesbester tek od toliko službenih vožnji dana
+  stufe_basis: 50           # razina igrača
+  stufe_exponent: 1.6
+  tausch_fahrschein: 200    # Bahnpunkte za 1 Fahrschein (Guthaben)
+  tausch_gruppe: 500        # Bahnpunkte za 1 Gruppenfahrschein
+
+stufen_punkte: [5, 10, 20, 30, 50, 75, 100, 150]   # zadani Bahnpunkte po razini (I–VIII), kad obitelj nema svoje
+
+familien:
+  # ── Fahren ──
+  - { id: fahrten,         gruppe: fahren, metrik: fahrten,         name: "Fahrten",          text: "{n} offizielle Fahrten.",                stufen: [1, 7, 30, 100, 250, 500, 1000] }
+  - { id: serie,           gruppe: fahren, metrik: serie_max,       name: "Serie",            text: "{n} Tage am Stück gefahren.",            stufen: [3, 7, 14, 30, 60, 100, 200, 365] }
+  - { id: ziel,            gruppe: fahren, metrik: ziele,           name: "Ziel erreicht",    text: "{n}-mal das Ziel erreicht.",             stufen: [1, 5, 25, 50, 100, 250] }
+  - { id: kilometer,       gruppe: fahren, metrik: km,              name: "Kilometer",        text: "Insgesamt {n} km gefahren.",             stufen: [1000, 5000, 10000, 25000, 50000, 100000, 250000, 500000] }
+  - { id: grosser_tag,     gruppe: fahren, metrik: grosser_tag,     name: "Großer Tag",       text: "An {n} Tagen alle Ligen gefahren.",      stufen: [1, 5, 25, 100] }
+  - { id: regio_reisender, gruppe: fahren, metrik: regio_ligen,     name: "Regio-Reisender",  text: "In {n} Regio-Ligen gefahren.",           stufen: [1, 3, 5] }
+  # ── Wissen ──
+  - { id: raketen,         gruppe: wissen, metrik: raketen,         name: "Raketen",          text: "{n} Raketen gezündet.",                  stufen: [1, 5, 10, 25, 50, 100, 200] }
+  - { id: volltreffer,     gruppe: wissen, metrik: perfekt,         name: "Volltreffer",      text: "{n}-mal jede Frage einer Fahrt getroffen.", stufen: [1, 5, 25, 100] }
+  - { id: raritaet,        gruppe: wissen, metrik: seltenste,       name: "Rarität",          text: "{n}-mal die seltenste Antwort des Tages.", stufen: [1, 5, 25, 100] }
+  - { id: tagesbester,     gruppe: wissen, metrik: tagesbester,     name: "Tagesbester",      text: "{n}-mal am weitesten gefahren.",         stufen: [1, 5, 25, 100] }
+  - { id: mitautor,        gruppe: wissen, metrik: antworten_anerkannt, name: "Mitautor",     text: "{n} eingereichte Antworten aufgenommen.", stufen: [1, 5, 25] }
+  # ── Karte (po ligi) ──
+  - { id: erobert,         gruppe: karte, scope: liga, metrik: flaeche_proz,  name: "Erobert",       text: "{n} % der Karte erobert.",          stufen: [10, 25, 50, 75, 90, 100] }
+  - { id: bahnhoefe,       gruppe: karte, scope: liga, metrik: bahnhoefe_proz, name: "Bahnhöfe",     text: "{n} % der Bahnhöfe befahren.",      stufen: [10, 25, 50, 75, 100] }
+  - { id: landesmeister,   gruppe: karte, scope: liga, metrik: laender_ganz,  name: "Landesmeister", text: "{n} Bundesländer ganz erobert.",     stufen: [1, 3, 999] }
+  # ── Duell ──
+  - { id: duelle_gespielt, gruppe: duell, metrik: duelle,           name: "Duelle",           text: "{n} Duelle gespielt.",                   stufen: [1, 10, 50, 100, 250, 500, 1000] }
+  - { id: duelle_gewonnen, gruppe: duell, metrik: duell_siege,      name: "Duellsiege",       text: "{n} Duelle gewonnen.",                   stufen: [1, 10, 25, 50, 100, 250, 500] }
+  - { id: siegesserie,     gruppe: duell, metrik: duell_serie_max,  name: "Siegesserie",      text: "{n} Duelle in Folge gewonnen.",          stufen: [3, 5, 10, 20] }
+  - { id: perfektes_duell, gruppe: duell, metrik: duell_perfekt,    name: "Perfektes Duell",  text: "{n}-mal alle 15 Fragen richtig.",        stufen: [1, 5, 25] }
+  - { id: duell_rang,      gruppe: duell, metrik: duell_elo_max,    name: "Duell-Rang",       text: "Elo {n} erreicht.",                      stufen: [1100, 1200, 1300, 1400, 1500, 1600] }
+  # ── Gemeinsam ──
+  - { id: gruppe_gestartet, gruppe: gemeinsam, metrik: gruppen_gestartet, name: "Herausforderer", text: "{n} Gruppen-Herausforderungen gestartet.", stufen: [1, 10, 50] }
+  - { id: gruppensieg,     gruppe: gemeinsam, metrik: gruppensiege, name: "Gruppensieg",      text: "{n}-mal eine Gruppe gewonnen (ab 3 Spielern).", stufen: [1, 10, 50, 100] }
+  - { id: volle_zehn,      gruppe: gemeinsam, metrik: volle_zehn,   name: "Volle Zehn",       text: "{n}-mal alle Fragen einer Gruppe richtig.", stufen: [1, 10] }
+  - { id: freundesligen,   gruppe: gemeinsam, metrik: ligen,        name: "Freundesligen",    text: "In {n} Freundesligen dabei.",            stufen: [1, 3, 5] }
+  - { id: gruender,        gruppe: gemeinsam, metrik: ligen_gegruendet, ikona: freundesligen, name: "Gründer", text: "Eine Freundesliga gegründet.", stufen: [1], punkte: [10] }
+  - { id: mitspieler,      gruppe: gemeinsam, metrik: mitspieler,   name: "Mitspieler",       text: "{n} Mitspieler in deinen Freundesligen.", stufen: [5, 10, 25, 50, 100] }
+  - { id: liga_tagessieger, gruppe: gemeinsam, metrik: liga_tagessiege, name: "Liga-Tagessieger", text: "{n}-mal Tagessieger in einer Freundesliga.", stufen: [1, 10, 50, 100] }
+  - { id: werber,          gruppe: gemeinsam, metrik: werber,       name: "Werber",           text: "{n} eingeladene Freunde spielen mit.",   stufen: [1, 5, 25], aktiv: false }   # aktivirati kad postoji praćenje pozivnica
+  # ── Züge ──
+  - { id: fruehzug,        gruppe: zuege, metrik: fruehzug,         name: "Frühzug",          text: "{n}-mal alle Fahrten im Frühzug.",        stufen: [1, 5, 25, 100] }
+  - { id: pendlerzug,      gruppe: zuege, metrik: pendlerzug,       name: "Pendlerzug",       text: "{n}-mal alle Fahrten im Pendlerzug.",     stufen: [1, 10, 50, 200] }
+  - { id: tageszug,        gruppe: zuege, metrik: duell_fenster, ikona: feierabendzug, name: "Mittags- & Feierabendzug", text: "{n}-mal ein Duell im Mittags- oder Feierabendzug beendet.", stufen: [10, 50, 200] }
+  # ── Geheim (jedna razina) ──
+  - { id: mitternacht,     gruppe: geheim, geheim: true, metrik: mitternacht,    name: "Fahrt um Mitternacht", text: "Eine Fahrt zwischen 23:55 und 0:05 Uhr gestartet.", hinweis: "Fahr, wenn der Tag wechselt.", stufen: [1], punkte: [5] }
+  - { id: fruehaufsteher,  gruppe: geheim, geheim: true, metrik: fruehaufsteher, name: "Frühaufsteher",     text: "Eine offizielle Fahrt zwischen 4 und 6 Uhr morgens.", hinweis: "Wer früh aufsteht …", stufen: [1], punkte: [5] }
+  - { id: geblitzt,        gruppe: geheim, geheim: true, metrik: geblitzt,       name: "Geblitzt",          text: "Zu schnell unterwegs – vom Radar erwischt.", hinweis: "Nicht zu schnell!", stufen: [1], punkte: [0] }
+  - { id: punktlandung,    gruppe: geheim, geheim: true, metrik: punktlandung,   name: "Punktlandung",      text: "Das Ziel genau getroffen – kaum ein Kilometer zu viel.", hinweis: "Genau ans Ziel.", stufen: [1], punkte: [10] }
+  - { id: knapp_daneben,   gruppe: geheim, geheim: true, metrik: knapp_daneben,  name: "Knapp daneben",     text: "Fast am Ziel – über 95 % geschafft, aber nicht angekommen.", hinweis: "So nah – und doch nicht.", stufen: [1], punkte: [5] }
+  - { id: doppelrakete,    gruppe: geheim, geheim: true, metrik: doppelrakete,   name: "Doppelrakete",      text: "Zwei Raketen in einer Fahrt.", hinweis: "Einmal reicht nicht.", stufen: [1], punkte: [10] }
+  - { id: einsamer_wolf,   gruppe: geheim, geheim: true, metrik: einsamer_wolf,  name: "Einsamer Wolf",     text: "Als Einzige(r) des Tages eine anerkannte Antwort gegeben.", hinweis: "Allein mit deiner Antwort.", stufen: [1], punkte: [10] }
+  - { id: heimspiel,       gruppe: geheim, geheim: true, metrik: heimspiel,      name: "Heimspiel",         text: "Von deinem Heimatbahnhof losgefahren.", hinweis: "Zu Hause ist es am schönsten.", stufen: [1], punkte: [5] }
+  - { id: feiertag,        gruppe: geheim, geheim: true, metrik: feiertag,       name: "Feiertagsfahrer",   text: "An Weihnachten oder Neujahr gefahren.", hinweis: "Auch an Feiertagen unterwegs.", stufen: [1], punkte: [5] }
+  - { id: gleichstand,     gruppe: geheim, geheim: true, metrik: duell_remis,    name: "Gleichstand",       text: "Ein Duell unentschieden beendet.", hinweis: "Keiner gewinnt.", stufen: [1], punkte: [5] }
+  - { id: aufholjagd,      gruppe: geheim, geheim: true, metrik: aufholjagd,     name: "Aufholjagd",        text: "Ein Duell gewonnen, obwohl du nach 3 Runden hinten lagst.", hinweis: "Gib nie auf.", stufen: [1], punkte: [10] }

@@ -4,7 +4,6 @@ import ThemeSchalter from "./ThemeSchalter";
 import KlangSchalter from "./KlangSchalter";
 import { ANSICHT_EVENT, HilfeKnopf, KontoKnopf } from "./Konto";
 import { D } from "@/lib/spieldaten";
-import LigaWahl from "./LigaWahl";
 
 import { t } from "@/lib/texte";
 // marka igre: stari Dabrory logo (točke i linije = mreža pruga) postaje znak „Wie weit?“ (odluka 18. 11. 2026)
@@ -28,14 +27,13 @@ export function Marke() {
   );
 }
 
-// zaglavlje: marka, navigacija (na računalu ovdje, na mobitelu traka dolje), liga (Sprint 12), dodatak desno, tema
+// zaglavlje: marka, navigacija (na računalu ovdje, na mobitelu traka dolje), dodatak desno, tema (izbor lige je na Heute – 26. 11.)
 export function Kopf({ nav, rechts }: { nav?: React.ReactNode; rechts?: React.ReactNode }) {
   return (
     <header className="kopf">
       <Marke />
       {nav}
       <div className="kopf-info">
-        <LigaWahl />
         {rechts}
         <HilfeKnopf />
         <KontoKnopf />
@@ -80,6 +78,10 @@ export function Fuss() {
       <img src="/dabrory-d.svg" alt="" width={26} height={21} /> {/* novi Dabrory „D“ (studio) */}
       <span>{t("fuss.ein_spiel_von")}</span>
       <span className="quellen">{t("fuss.quellen")}</span>
+      {/* 26. 11. 2026 (odluka Kresimira): Impressum i Datenschutz u podnožju (zasad stranice s privremenim tekstom) */}
+      <span className="fuss-recht">
+        <a href="/impressum/">{t("fuss.impressum")}</a> · <a href="/datenschutz/">{t("fuss.datenschutz")}</a>
+      </span>
     </footer>
   );
 }

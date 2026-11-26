@@ -1,0 +1,274 @@
+"use client";
+// Sprint 12 – sitni dijelovi igre dana (iz starog Spiel.tsx): zaglavlje igre, karta s natpisom, legenda, brojač pitanja,
+// odbrojavanje do sutra, stanje spremanja, tekst pitanja.
+import { Tipp } from "../Tipp";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import Karte, { type FelderZustand, type Kamera, type Strecke } from "../Karte";
+import ThemeSchalter from "../ThemeSchalter";
+import KlangSchalter from "../KlangSchalter";
+import { HilfeKnopf, KontoKnopf } from "../Konto";
+import { Marke } from "../Teile";
+import type { Ergebnis, PfadPunkt, Regeln } from "@/lib/typen";
+import { fahrzeugById, kleinAufPfad, ortNahe } from "@/lib/netz";
+import { D, SPIEL_ID } from "@/lib/spieldaten";
+import { SponsorFrei, SponsorMarke } from "../Sponsor";
+import { sponsorAm, useSponsoren } from "@/lib/sponsoren";
+import type { Speicher } from "./allgemein";
+
+import { t, tx, tId } from "@/lib/texte";
+// zaglavlje igre dana: marka, navigacija, Tag, (km uživo), pomoć, račun, tema. Izbor lige je od 26. 11. na Heute (LigaLeiste).
+// liga = false usred vožnje (pitanja): na mobitelu samo logo bez natpisa.
+export function SpielKopf({ nav, tagNr, extra, liga = true }: { nav: React.ReactNode; tagNr: number; extra?: React.ReactNode; liga?: boolean }) {
+  return (
+    // Sprint 26 (B6): usred vožnje (liga = false) na mobitelu samo logo bez natpisa
+    <header className={liga ? "kopf" : "kopf fahrt"}>
+      {/* Sprint 31 (G5): jedan h1 po prikazu – za čitač zaslona */}
+      <h1 className="sr">{t("kopf.sr_titel", { n: tagNr })}</h1>
+      <Marke />
+      {nav}
+      <div className="kopf-info">
+        <span className="kopf-tag">{t("spiel.tag_nr", { n: tagNr })}</span>
+        {extra}
+        <HilfeKnopf />
+        <KontoKnopf />
+        <KlangSchalter />
+        <ThemeSchalter />
+      </div>
+    </header>
+  );
+}
+
+export function KartenRahmen(props: {
+  pfad: PfadPunkt[];
+  strecken: Strecke[];
+  zustand: FelderZustand;
+  km: number;
+  klein: ReturnType<typeof kleinAufPfad>;
+  kamera: Kamera;
+  setKamera?: (k: Kamera) => void;
+  hier: string;
+  schild: string;
+  reichweite?: { faktor: number; ziel: number } | null;
+  ich?: string;
+  extra?: React.ReactNode; // npr. gumb Replay preko karte
+  // Test 24. 11. 2026 (odluka Kresimira): ista mala karta kao kod pitanja (bez prekidača kamere; Wegweiser crta pozivatelj ispod karte)
+  mini?: boolean;
+  klasse?: string; // dodatna klasa okvira (npr. bilanz-karte: na mobitelu niža karta)
+}) {
+  const { pfad, strecken, zustand, km, klein, kamera, setKamera, hier, schild, reichweite, ich, extra, mini, klasse } = props;
+  return (
+    <div className={["karte-rahmen", mini ? "mini-karte" : "", klasse ?? ""].join(" ").trim()}>
+      <Karte netz={D.netz} felder={D.felder} zustand={zustand} pfad={pfad} km={km} strecken={strecken} klein={klein} kamera={mini ? "folgt" : kamera} ich={ich} fuellen={mini} />
+      {extra}
+      <div className="k-ortsschild">
+        <b>{hier}</b>
+        <span>{schild}</span>
+      </div>
+      {reichweite && !mini && <Wegweiser pfad={pfad} klein={klein} km={km} reichweite={reichweite} />}
+      {setKamera && !mini && (
+        <div className="k-kamera">
+          <button className={kamera === "folgt" ? "an" : ""} onClick={() => setKamera("folgt")}>
+            {t("karte.kamera_folgt")}
+          </button>
+          <button className={kamera === "ganz" ? "an" : ""} onClick={() => setKamera("ganz")}>
+            {t("karte.ganze_strecke")}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// Sprint 26 (B2, odluka Kresimira 24. 11. 2026): „Mit der nächsten Antwort“ zatvoren po zadanom – karta ostaje vidljiva
+export function Wegweiser({ pfad, klein, km, reichweite }: { pfad: PfadPunkt[]; klein: ReturnType<typeof kleinAufPfad>; km: number; reichweite: { faktor: number; ziel: number } }) {
+  const [offen, setOffen] = useState(false);
+  if (!offen)
+    return (
+      <button className="k-wegweiser zu" onClick={() => setOffen(true)} aria-expanded={false}>
+        {t("karte.wie_weit_komme_ich")}
+      </button>
+    );
+  return (
+    <button className="k-wegweiser" onClick={() => setOffen(false)} aria-expanded={true} aria-label={t("allgemein.schliessen")}>
+      <small>{t("karte.naechste_antwort")}</small>
+      {[...D.regeln.fahrzeuge, D.regeln.jackpot].reverse().map((f) => {
+        const plus = f.km * reichweite.faktor;
+        const ziel = Math.min(reichweite.ziel, km + plus);
+        return (
+          <div key={f.id}>
+            <span>
+              {f.emoji} {ortNahe(pfad, klein, ziel)}
+            </span>
+            <b>{Math.round(plus)}</b>
+          </div>
+        );
+      })}
+    </button>
+  );
+}
+
+export function StadtKarte({ id, name }: { id: string; name: string }) {
+  const t = D.texte[id];
+  return (
+    <div className="stadt">
+      <h3>
+        {t?.gruss && <span className="gruss">{t.gruss}</span>} {name}
+      </h3>
+      {t?.text && <p>{t.text}</p>}
+    </div>
+  );
+}
+
+// Sprint 23: s datumom se uz vozilo prikazuje sponzor toga dana; ispod legende „Dein Logo hier?“ za slobodna mjesta
+// Sprint 27 (A5): ohneFrei = bez „Dein Logo hier?“ (početni zaslon); logotipi zakupljenih sponzora ostaju
+export function Legende({ R, faktor, datum, ohneFrei = false }: { R: Regeln; faktor: number; datum?: string; ohneFrei?: boolean }) {
+  const sp = useSponsoren(datum ? SPIEL_ID : null);
+  const alle = [...R.fahrzeuge, R.jackpot];
+  return (
+    <>
+    <div className="legende">
+      {alle.map((f) => {
+        const b = datum ? sponsorAm(sp, f.id, datum) : null;
+        return (
+          <div key={f.id} className="leg-item">
+            <span className="leg-emoji" style={{ borderColor: f.farbe }}>
+              {f.emoji}
+            </span>
+            {/* Sprint 26 (B7): naziv samo kao tooltip / čitač zaslona; „+79 km“ s jedinicom */}
+            <span className="sr">{tId("fahrzeug.", f.id, f.name)}</span>
+            <span className="leg-km" title={tId("fahrzeug.", f.id, f.name)}>
+              {t("einheit.plus_km", { n: Math.round(f.km * faktor) })}
+            </span>
+            {b && <SponsorMarke b={b} kurz />}
+          </div>
+        );
+      })}
+      <div className="leg-pfeil">
+        <span>{t("legende.haeufig")}</span>
+        <Tipp text={t("tipp.legende")} label={t("tipp.legende_label")} />
+        <span>{t("legende.selten")}</span>
+      </div>
+    </div>
+    {datum && !ohneFrei && <SponsorFrei d={sp} fahrzeuge={alle.map((f) => f.id)} datum={datum} />}
+    </>
+  );
+}
+
+// broj pitanja i točke napretka (vozilo po odgovoru)
+// Test 24. 11. 2026: rechts = npr. mali gumb „Nächste Frage“ u istom retku (kao „Preskoči“ kod dokle.eu)
+export function FragenZaehler({ i, n, erg, fertig, rechts }: { i: number; n: number; erg: Ergebnis[]; fertig?: boolean; rechts?: React.ReactNode }) {
+  const R = D.regeln;
+  return (
+    <div className="zaehler">
+      <span className="zaehler-nr">
+        {tx("zaehler.frage", { i: <b key="i">{i + 1}</b>, n })}
+      </span>
+      <span className="zaehler-rechts">
+        {rechts}
+        <span className="zaehler-punkte" aria-hidden>
+          {Array.from({ length: n }, (_, k) => {
+            const f = k < i || (fertig && k === i) ? fahrzeugById(erg[k]?.fahrzeug, R) : null;
+            const cls = k < i || (fertig && k === i) ? "erledigt" : k === i ? "jetzt" : "";
+            return <span key={k} className={cls} style={f ? { background: f.farbe, borderColor: f.farbe } : undefined} />;
+          })}
+        </span>
+      </span>
+    </div>
+  );
+}
+
+export function Countdown() {
+  const [jetzt, setJetzt] = useState(() => Date.now());
+  useEffect(() => {
+    const t = setInterval(() => setJetzt(Date.now()), 30000);
+    return () => clearInterval(t);
+  }, []);
+  const morgen = new Date(jetzt);
+  morgen.setHours(24, 0, 0, 0);
+  const min = Math.max(0, Math.round((morgen.getTime() - jetzt) / 60000));
+  return (
+    <span className="countdown">
+      {t("countdown.neue_fahrkarten", { h: Math.floor(min / 60), m: min % 60 })}
+    </span>
+  );
+}
+
+// stanje spremanja službene vožnje (Supabase način, Sprint 02c)
+export function SpeicherHinweis({
+  s,
+  meldung,
+  wiederholen,
+  nb,
+  nbOk,
+}: {
+  s: Speicher;
+  meldung: string | null;
+  wiederholen?: () => void;
+  stand?: number | null;
+  nb?: boolean;
+  nbOk?: () => void;
+}) {
+  const text: Partial<Record<Speicher, string>> = {
+    // Sprint 25 (tekst, pravilo 1.7): uspjeh je očekivano stanje – riječi samo kad nije spremljeno; bez „Stand“
+    pruefe: t("speicher.pruefe"),
+    sendet: t("speicher.sendet"),
+    anderes: t("speicher.anderes"),
+    spass: t("speicher.spass"),
+    offline: t("speicher.offline"),
+    fehler: t("speicher.fehler"),
+  };
+  if (!text[s] && !(nb && nbOk)) return null;
+  const art = s === "offiziell" ? "ok" : s === "fehler" || s === "offline" ? "fehler" : s === "spass" || s === "anderes" ? "spass" : "";
+  return (
+    <>
+      {nb && nbOk && (
+        <div className="speicher-hinweis ok">
+          <span>{t("speicher.nachberechnet")}</span>
+          <button className="knopf" onClick={nbOk}>
+            {t("allgemein.ok")}
+          </button>
+        </div>
+      )}
+      {text[s] && (
+      <div className={`speicher-hinweis ${art}`}>
+        <span>
+          {text[s]}
+          {meldung && (s === "fehler" || s === "offline") ? ` ${meldung}` : ""}
+        </span>
+        {wiederholen && (
+          <button className="knopf" onClick={wiederholen}>
+            {t("speicher.erneut_senden")}
+          </button>
+        )}
+      </div>
+      )}
+    </>
+  );
+}
+
+// Tekst pitanja u polju stalne visine (zahtjev Kresimira 20. 11. 2026): dugačka pitanja se smanjuju dok ne stanu,
+// pa se raspored ekrana ne pomiče od pitanja do pitanja. Od 1,35 rem (kao h2) do najmanje 13 px.
+export function FrageText({ text }: { text: string }) {
+  const ref = useRef<HTMLHeadingElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const passen = () => {
+      const max = parseFloat(getComputedStyle(document.documentElement).fontSize || "16") * 1.35;
+      let px = Math.round(max);
+      el.style.fontSize = `${px}px`;
+      while (el.scrollHeight > el.clientHeight + 1 && px > 13) {
+        px -= 1;
+        el.style.fontSize = `${px}px`;
+      }
+    };
+    passen();
+    window.addEventListener("resize", passen);
+    return () => window.removeEventListener("resize", passen);
+  }, [text]);
+  return (
+    <h2 ref={ref} className="frage-text">
+      {text}
+    </h2>
+  );
+}

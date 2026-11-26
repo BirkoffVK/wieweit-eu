@@ -6,7 +6,7 @@ Ovaj direktorij definira prijelaz prototipa **Wie Weit?** iz dnevne igre sa šes
 
 | Mapa | Što je unutra |
 |---|---|
-| korijen `AC_Sprint/` | sprintovi koji se tek izvršavaju, redom (25-0, 37 – izvršava se prvi, 37-01, 37-02, 37-03, 37-04, zatim 33–36); ovaj README, `PLAN_sljedeci_sprintovi.md`, `IDEJA_besplatno_sponzori.md` |
+| korijen `AC_Sprint/` | sprintovi koji se tek izvršavaju, redom (25-0, 37 – izvršava se prvi, 37-01, 37-02, 37-03, 37-04, 37-05, zatim 33–36); ovaj README, `PLAN_sljedeci_sprintovi.md`, `IDEJA_besplatno_sponzori.md` |
 | `Done/` | završeni i istestirani sprintovi: 00 (glavni plan), 01–06, 09–20, 22–32 (25–32 premješteni 25. 11. 2026) |
 | `KORIJEN-Sprint-21/` | dokumenti koji vrijede stalno: zlatna pravila UI/UX (`21_Sprint_VAZNO_UI_UX_procjena.md`) i dva prompta za duel-pitanja (`19a_Prompt_V9_…`) |
 | `Arhive-Not-Done/` | neizvršeni nacrti kao izvorni materijal: mapa `Sprint21 - prva kontrola/` (procjena, 87 nalaza, odluke, snimke, stari nacrti 25–31, ChatGPT-ova revizija) te stari 07 i 08 |
@@ -29,10 +29,15 @@ Ovaj direktorij definira prijelaz prototipa **Wie Weit?** iz dnevne igre sa šes
 | 31 | Pristupačnost i dosljedan izgled | `31_Sprint_Pristupacnost_i_izgled.md` | 30 | 8 |
 | 32 | Reisen i Bahnhöfe + ostatak pregleda | `32_Sprint_Reisen_Bahnhoefe_ostatak.md` | 31 | 8 |
 | **37** | **Izvršava se prvi:** izvlačenje teksta iz koda – temelj za više jezika (**izveden 25. 11., čeka test**; popis tekstova iz baze: `37a_…`) | `37_Sprint_Izvlacenje_teksta.md` | novo – odluka 25. 11.: sljedeći broj po redu, 33–36 ostaju | – |
-| 37-01 | Duell – statistika, ljestvica i razine Gast · Konto · Abo (**izveden 25. 11., čeka test**; migracija u SQL Editoru) | `37-01_Sprint_Duell_Statistik.md` | novo – 25. 11. | – |
-| 37-02 | Freunde – stanje dana, karta vožnji svih članova, statistika lige (**izveden 25. 11., čeka test**; migracija u SQL Editoru) | `37-02_Sprint_Freunde_Karte_Statistik.md` | novo – 25. 11. | – |
-| 37-03 | Kartica igrača (svuda ista), izazov na duel svima, skrivanje detaljne statistike (**izveden 25. 11., čeka test**; migracija) | `37-03_Sprint_Kartica_igraca.md` | novo – 25. 11. | – |
-| 37-04 | Fahrscheini: 5 + dnevno +1/+1 (7 dana, najviše 10), Abo 300 mjesečno (postavka), paket 2000 za 30 €; trošenje/povrat u bazi (**izveden 25. 11., čeka test**; migracija) | `37-04_Sprint_Fahrscheine.md` | novo – 25. 11. | – |
+| 37-01 | Duell – statistika, ljestvica i razine Gast · Konto · Abo (**izveden 25. 11., testiran 26. 11.**) | `37-01_Sprint_Duell_Statistik.md` | novo – 25. 11. | – |
+| 37-02 | Freunde – stanje dana, karta vožnji svih članova, statistika lige (**izveden 25. 11., testiran 26. 11.**) | `37-02_Sprint_Freunde_Karte_Statistik.md` | novo – 25. 11. | – |
+| 37-03 | Kartica igrača (svuda ista), izazov na duel svima, skrivanje detaljne statistike (**izveden 25. 11., testiran 26. 11.**) | `37-03_Sprint_Kartica_igraca.md` | novo – 25. 11. | – |
+| 37-04 | Fahrscheini: 5 + dnevno +1/+1 (7 dana, najviše 10), Abo 300 mjesečno (postavka), paket 2000 za 30 €; trošenje/povrat u bazi (**izveden 25. 11., testiran 26. 11.**, s 37-04b) | `37-04_Sprint_Fahrscheine.md` | novo – 25. 11. | – |
+| 37-05 | Gruppenfahrscheine (grupni izazov u Freundeslizi), vremenski prozori (Frühzug/Pendlerzug/Mittagszug/Feierabendzug), nova besplatna dodjela 10/5, Abo 300/60 od datuma pretplate, paket 2000/600 (**izveden 26. 11., čeka test**; migracija) | `37-05_Sprint_Gruppenfahrscheine_Zeitfenster.md` | novo – 26. 11. | – |
+| 37-06 | Erfolge (nova stranica, stupnjevi, rijetkost), admin za Erfolge i Bahnpunkte, manja zarada Bahnpunkte, zamjena za karte, grupni izazov u Bahnpunkte, ikone iz Blendera, Stufe + broj (**izvedeno 26. 11., čeka SQL i test**) | `37-06_Sprint_Erfolge_Bahnpunkte.md` | novo – 26. 11. | – |
+| 37-07 | Katalog Erfolga v2: 15 Erfolga × 8 razina, zbirka Andenken (22 stavke, broji zbroj svih događaja 1 … 1000 – 37-07b), simulacija 10 d / 3 mj / 1 g; zatim proslava (1 dnevno) i javna stranica Erfolga (**katalog izveden 26. 11., čeka SQL i test**) | `37-07_Sprint_Erfolge_Katalog_v2.md` | novo – 26. 11. | – |
+| 37-08 | Proslava Erfolga (najviše 1 dnevno, najviša nova razina + „weitere“, Teilen) i javna stranica `/de/erfolge/` (Worker, bez podataka o igraču) (**izvedeno 26. 11., čeka SQL i test**) | `37-08_Sprint_Proslava_Erfolge_Seite.md` | novo – 26. 11. | – |
+| 37-09 | Partner: prodaja vozila po tjednima iz admina, logo u Storageu (umjesto ikone u igri), 8 vozila ispod karte, prikazi u vožnji i na naslovnici, doseg, zaključavanje, PDF/CSV (izvještaj, osnova za račun, Mediadaten) (**izvedeno 26. 11., čeka SQL i test**) | `37-09_Sprint_Partner.md` | novo – 26. 11. | – |
 | 33 | Test s pravim ljudima i njemački tekstovi | `33_Sprint_Test_s_ljudima_i_njemacki.md` | 21b | – |
 | 34 | Završna UX korekcija i odluka „ide / ne ide“ | `34_Sprint_Zavrsna_UX_korekcija.md` | novo (u ChatGPT-ovoj reviziji: 32) | – |
 | 35 | SEO, privatnost, sigurnost i operativa | `35_Sprint_SEO_Privatnost_Operativa.md` | 07 | – |

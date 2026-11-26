@@ -95,7 +95,7 @@ button, input, select { font: inherit; color: inherit; }
 .kopf { display: flex; justify-content: space-between; align-items: center; padding: 4px 0 10px; }
 /* naziv se nikad ne prelama: na uskom zaslonu se smanjuje (18. 11. 2026) */
 .marke { font: inherit; font-weight: 700; font-size: clamp(1.05rem, 5vw, 1.35rem); letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; white-space: nowrap; flex: none; background: none; border: 0; padding: 0; color: inherit; cursor: pointer; }
-.marke-logo { height: 1.2em; width: auto; flex: none; }
+.marke-logo { height: 1.75em; width: auto; flex: none; margin: -0.2em 0; } /* 26. 11.: znak malo veći od najvećeg teksta, ne dominira; negativna margina da zaglavlje ne raste */
 .marke-regio { font-size: 0.62em; font-weight: 600; color: var(--gelb-text); border: 1px solid var(--linie); border-radius: 999px; padding: 1px 8px; } /* Sprint 10b */
 .gelb { color: var(--gelb); }
 .kopf-info { display: flex; gap: 12px; color: var(--leise); font-size: var(--fs-s); align-items: center; white-space: nowrap; flex: none; }
@@ -379,7 +379,7 @@ h3 { font-size: var(--fs-m); margin: 0 0 4px; }
   .seite { max-width: 1180px; padding-bottom: 32px; }
   .kopf { position: sticky; top: 0; z-index: 20; background: var(--bg); gap: 16px; }
   .navi { position: static; z-index: auto; flex: 1; justify-content: center; gap: 4px; background: none; border: 0; box-shadow: none; padding: 0; }
-  .navi button, .navi a { flex: 0 0 auto; flex-direction: row; gap: 6px; font-size: var(--fs-s); padding: 6px 12px; }
+  .navi button, .navi a { flex: 0 0 auto; flex-direction: row; gap: 8px; font-size: var(--fs-m); padding: 8px 14px; } /* 26. 11.: natpis 16 px kao tekst stranice, ikona 24 px */
   .navi-emoji { font-size: var(--fs-m); }
   .navi.versteckt { display: flex; visibility: hidden; }
 }
@@ -535,6 +535,10 @@ h3 { font-size: var(--fs-m); margin: 0 0 4px; }
 .fb-tag-kopf { margin: 0; padding: 8px 12px; }
 
 /* Sprint 12 – izbornik liga u zaglavlju, oznake liga u Fahrtenbuch kalendaru */
+/* 26. 11. 2026: red tipki liga na Heute (LigaLeiste); stari izbornik u zaglavlju otpao */
+.liga-leiste { min-width: 0; flex: 1 1 auto; }
+.liga-leiste .dp-chips-rahmen { margin: 0; }
+.liga-fertig { font-weight: 700; margin-left: 5px; }
 .liga-wahl { position: relative; }
 .liga-knopf { border: 1px solid var(--linie); background: var(--flaeche); color: inherit; border-radius: 999px; padding: 4px 10px; font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap; }
 .liga-liste { position: absolute; right: 0; top: calc(100% + 6px); z-index: 50; list-style: none; margin: 0; padding: 6px; min-width: 190px;
@@ -1167,6 +1171,8 @@ a.sponsor:hover .sp-name, a.sponsor:focus-visible .sp-name { text-decoration: un
 .liga-kopf p { margin: 0; }
 .liga-karte { margin: 0 0 8px; }
 .liga-karte .karte { aspect-ratio: 3 / 2; max-height: 45dvh; width: 100%; }
+/* natpis lige na karti Freundeslige (odluka Kresimira 26. 11.) */
+.karte-liga { position: absolute; top: 8px; left: 8px; padding: 3px 10px; border-radius: 999px; background: var(--flaeche); color: var(--tinte); border: 1px solid var(--linie); box-shadow: var(--schatten); font-size: var(--fs-s); font-weight: 700; pointer-events: none; }
 .liga-legende { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 10px; }
 .liga-legende button { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px; border: 1px solid var(--linie); border-radius: var(--r-pill);
   background: var(--flaeche); color: inherit; font: inherit; font-size: var(--fs-s); cursor: pointer; }
@@ -1242,3 +1248,162 @@ a.sponsor:hover .sp-name, a.sponsor:focus-visible .sp-name { text-decoration: un
 @media (max-width: 480px) { .lta-vergleich .v4 { display: none; } }
 @media (max-width: 400px) { .lta-vergleich .v3 { display: none; } }
 @media (max-width: 340px) { .lta-vergleich .v2 { display: none; } }
+
+/* ───────── Sprint 37-05: Gruppenfahrscheine, vremenski prozori, grupni izazov ───────── */
+.fs-fenster { margin: 0; display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.fs-fenster.offen { color: var(--uspjeh); font-weight: 600; }
+.heute-duell-leiste + .fs-fenster { margin: 4px 0 10px; }
+.fs-details { display: flex; flex-direction: column; gap: 4px; }
+.fs-unter { margin: 4px 0 0; }
+.gruppe-tab { display: flex; flex-direction: column; gap: 10px; }
+.gruppe-tab > .knopf { align-self: flex-start; }
+.gruppe-neu, .gruppe-ergebnis { display: flex; flex-direction: column; gap: 10px; }
+.gruppe-neu > .link-knopf, .gruppe-ergebnis > .link-knopf { align-self: flex-start; }
+.gruppe-neu h3, .gruppe-ergebnis h3 { display: flex; align-items: center; gap: 4px; margin: 0; }
+.gruppe-kopfzeile { display: flex; justify-content: space-between; align-items: center; margin: 0; }
+.gruppe-wer { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 2px 10px; }
+.gruppe-wer label { display: flex; align-items: center; gap: 8px; min-height: var(--tap); cursor: pointer; }
+.gruppe-wer input { width: 20px; height: 20px; }
+.gruppe-themen { display: flex; flex-wrap: wrap; gap: 6px; }
+.gruppe-themen button { min-height: 40px; padding: 0 12px; border: 1px solid var(--linie); border-radius: var(--r-pill); background: var(--flaeche); color: inherit; font: inherit; font-size: var(--fs-s); cursor: pointer; }
+.gruppe-themen button.an { border-color: var(--radnja); background: var(--radnja); color: #fff; }
+.gruppe-tabelle { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.gruppe-tabelle li { display: grid; grid-template-columns: 2.4em minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 8px 10px; min-height: var(--tap);
+  background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--r-l); }
+.gruppe-tabelle li.ich { border: 2px solid var(--gelb); }
+.gruppe-platz { font-weight: 700; font-variant-numeric: tabular-nums; }
+.gruppe-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gruppe-wert { font-variant-numeric: tabular-nums; font-size: var(--fs-s); }
+.gruppe-fragen { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 10px; }
+.gruppe-fragen p { margin: 2px 0 0; }
+.gruppe-themen-stat { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.gruppe-themen-stat li { display: grid; grid-template-columns: minmax(0, 1fr) 30% 3.4em; gap: 8px; align-items: center; font-size: var(--fs-s); }
+.gruppe-balken { height: 8px; border-radius: 4px; background: var(--flaeche-2); overflow: hidden; }
+.gruppe-balken span { display: block; height: 100%; background: var(--teal); }
+.knopf-reihe { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+/* Tagesbilanz (26. 11. 2026): gumb „Duell starten“ puna širina, redak prozora ispod njega; odvežena liga ostaje kao „✓ …“ */
+.zeile.duell-zeile { flex-direction: column; align-items: stretch; }
+.noch-lust .knopf.liga-erledigt { color: var(--uspjeh); border-color: var(--uspjeh); }
+.bilanz-liga { font-size: var(--fs-xl); margin: 0; line-height: 1.2; }
+.ende-kopf .bilanz-liga { margin: 0; }
+.fuss-recht a { color: inherit; }
+.recht-seite .kopf { justify-content: flex-start; }
+/* Test 26. 11. 2026 (iPhone): odgovori članova kompaktnije */
+.lt-antworten { gap: 6px; }
+.lt-antworten li { gap: 0; }
+.lta-frage { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lta-zeile { flex-wrap: nowrap; gap: 6px; min-width: 0; }
+.lta-antwort { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lta-rechts { flex: none; white-space: nowrap; }
+.lta-vergleich { justify-content: flex-start; }
+
+/* ---------- Sprint 37-06: Erfolge s razinama, Stufe, Guthaben (ikone iz Blendera) ---------- */
+.abz { position: relative; display: inline-block; flex: none; vertical-align: middle; }
+.abz img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.abz.aus img { filter: grayscale(1); opacity: 0.45; }
+.stufe-zeichen { position: relative; display: inline-grid; place-items: center; flex: none; vertical-align: middle; }
+.stufe-zeichen img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stufe-zeichen b { position: relative; color: #1A2530; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.stufe-marke { display: inline-flex; gap: 3px; align-items: center; vertical-align: middle; }
+.bp-kopf .stufe-zeichen { margin-right: 4px; }
+.bp-heute-kopf .stufe-zeichen { margin-right: 2px; }
+.bp-neu li { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.erf-gewaehlt { display: flex; gap: 6px; margin: 6px 0 0; }
+.erf-fast { margin-top: 12px; }
+.erf-fast h4, .erf-verlauf h4 { margin: 0 0 6px; font-size: var(--fs-s); text-transform: uppercase; letter-spacing: 0.05em; color: var(--leise); }
+.erf-fast ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.erf-fast li { display: flex; gap: 10px; align-items: center; background: var(--flaeche); border: 1px solid var(--linie); border-radius: 12px; padding: 8px 10px; }
+.erf-fast li > span:last-child { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.erf-tabs { display: flex; gap: 4px; margin: 16px 0 8px; border-bottom: 1px solid var(--linie); }
+.erf-tabs button { background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 14px; font: inherit; font-weight: 600; color: var(--leise); cursor: pointer; min-height: 44px; }
+.erf-tabs button.an { color: var(--tinte); border-bottom-color: var(--gelb); }
+.erf-filter { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: 4px 0 10px; }
+.erf-filter button { background: var(--flaeche); border: 1px solid var(--linie); border-radius: 999px; padding: 6px 14px; font: inherit; font-size: var(--fs-s); cursor: pointer; min-height: 36px; color: var(--tinte); }
+.erf-filter button.an { background: var(--tinte); color: var(--bg); border-color: var(--tinte); }
+.erf-liste { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.erf-karte { width: 100%; display: flex; gap: 12px; align-items: flex-start; text-align: left; background: var(--flaeche); border: 1px solid var(--linie); border-radius: 14px; padding: 10px 12px; font: inherit; color: var(--tinte); cursor: default; }
+.erf-karte.ja { cursor: pointer; }
+.erf-karte:disabled { opacity: 1; }
+.erf-karte.gewaehlt { border-color: var(--gelb); box-shadow: 0 0 0 2px var(--gelb) inset; }
+.erf-inhalt { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.erf-name { line-height: 1.25; }
+.erf-stufe { font-size: var(--fs-s); font-weight: 600; }
+.erf-text { font-size: var(--fs-s); color: var(--leise); }
+.erf-fortschritt { display: flex; gap: 8px; align-items: center; }
+.erf-fortschritt .bp-balken { flex: 1; }
+.erf-punkte { display: flex; gap: 3px; margin-top: 2px; }
+.erf-punkte i { width: 10px; height: 10px; border-radius: 50%; background: var(--linie); }
+.erf-punkte i.m1, .erf-stufe.m1 { --m: #9A6A3E; } .erf-punkte i.m2, .erf-stufe.m2 { --m: #7C7F84; }
+.erf-punkte i.m3, .erf-stufe.m3 { --m: #C46F4E; } .erf-punkte i.m4, .erf-stufe.m4 { --m: #8C6332; }
+.erf-punkte i.m5, .erf-stufe.m5 { --m: #A7ABB2; } .erf-punkte i.m6, .erf-stufe.m6 { --m: #D9A21E; }
+.erf-punkte i.m7, .erf-stufe.m7 { --m: #7C8DA6; } .erf-punkte i.m8, .erf-stufe.m8 { --m: #5FC3D8; }
+.erf-punkte i.an { background: var(--m); }
+.erf-stufe { color: var(--m, var(--tinte)); }
+.erf-bp { display: flex; flex-direction: column; gap: 12px; }
+.erf-guthaben { display: flex; gap: 12px; align-items: center; background: var(--flaeche); border: 1px solid var(--linie); border-radius: 14px; padding: 10px 12px; }
+.erf-guthaben > span { display: flex; flex-direction: column; flex: 1; }
+.erf-guthaben b { font-size: var(--fs-l); }
+.erf-tausch { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.erf-tausch li { display: flex; gap: 10px; align-items: center; background: var(--flaeche); border: 1px solid var(--linie); border-radius: 12px; padding: 8px 10px; }
+.erf-tausch li > span { display: flex; flex-direction: column; flex: 1; }
+.erf-verlauf ul { list-style: none; margin: 0; padding: 0; }
+.erf-verlauf li { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--linie); }
+/* 37-07: zbirka Andenken */
+.erf-liste > li { display: flex; flex-direction: column; }
+.erf-liste > li > .erf-karte { flex: 1; }
+.erf-teile { padding: 4px 12px 0; }
+.erf-teile ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
+.erf-teile li { display: flex; gap: 8px; align-items: center; }
+.erf-teile li > span { display: flex; flex-direction: column; min-width: 0; }
+.erf-teile li > .erf-mal { margin-left: auto; flex-direction: row; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; } /* 37-07b: koliko puta */
+
+/* Sprint 37-08: proslava novog Erfolga (najviše jedna dnevno) */
+.proslava-grund { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 16px; background: rgba(0, 0, 0, 0.45); }
+.proslava { position: relative; overflow: hidden; width: min(360px, 100%); display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;
+  padding: 24px 20px 18px; border-radius: 20px; background: var(--flaeche); color: var(--tinte); border: 1px solid var(--linie); box-shadow: var(--schatten); animation: proslava-auf 0.35s ease-out; }
+.proslava h2 { margin: 4px 0 0; font-size: var(--fs-xl); line-height: 1.2; }
+.proslava p { margin: 0; }
+.proslava-kopf { font-weight: 700; color: var(--leise); text-transform: uppercase; letter-spacing: 0.06em; font-size: var(--fs-s); }
+.proslava .abz { animation: proslava-abz 0.6s ease-out; }
+.proslava-knoepfe { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; margin-top: 8px; }
+.proslava-konfetti { position: absolute; inset: 0; pointer-events: none; }
+.proslava-konfetti i { position: absolute; top: -12px; width: 7px; height: 12px; border-radius: 2px; opacity: 0; animation: proslava-konfetti 1.6s ease-in forwards; }
+@keyframes proslava-auf { from { transform: scale(0.92); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes proslava-abz { 0% { transform: scale(0.4) rotate(-12deg); } 70% { transform: scale(1.08) rotate(3deg); } 100% { transform: none; } }
+@keyframes proslava-konfetti { 0% { opacity: 1; transform: translateY(0) rotate(0); } 100% { opacity: 0; transform: translateY(420px) rotate(540deg); } }
+@media (prefers-reduced-motion: reduce) { .proslava, .proslava .abz { animation: none; } .proslava-konfetti { display: none; } }
+
+/* Vizualni identitet (26. 11. 2026): vozila kao 3D ikone (FahrzeugBild) – u retku teksta poravnato sa slovima */
+.fz-bild { display: inline-block; vertical-align: middle; object-fit: contain; flex: none; }
+.leg-emoji.leg-bild { border: 0; background: none; width: 44px; height: 44px; }
+/* 26. 11. (19:23, Kresimir: „ikone su premale“): veće ikone – širi stupci za vozilo */
+.fb-frage > details > summary:has(.fz-bild) { grid-template-columns: 44px 1fr auto; align-items: center; }
+.fahrtenbuch li.fb-frage:has(> .fb-emoji .fz-bild) { grid-template-columns: 44px 1fr auto; align-items: center; }
+.alle-antworten li:has(.fz-bild) { grid-template-columns: 34px 1fr auto auto; }
+.antwort-hinweis p:has(.fz-bild) { display: flex; align-items: center; flex-wrap: wrap; gap: 0 6px; }
+.emoji .fz-bild { vertical-align: middle; }
+.k-wegweiser .fz-bild { vertical-align: -4px; margin-right: 2px; }
+/* 26. 11. 2026 (19:25, odluka Kresimira): prodano vozilo – logo partnera umjesto naše ikone (isti krug) */
+.fz-logo { display: inline-grid; place-items: center; flex: none; vertical-align: middle; border-radius: 50%; overflow: hidden; background: #fff; border: 1px solid var(--linie); box-sizing: border-box; }
+.fz-logo img { width: 78%; height: 78%; object-fit: contain; }
+.fb-frage > details > summary:has(.fz-logo), .fahrtenbuch li.fb-frage:has(> .fb-emoji .fz-logo) { grid-template-columns: 44px 1fr auto; align-items: center; }
+.alle-antworten li:has(.fz-logo) { grid-template-columns: 34px 1fr auto auto; }
+.antwort-hinweis p:has(.fz-logo) { display: flex; align-items: center; flex-wrap: wrap; gap: 0 6px; }
+/* logo je već na mjestu ikone – u retku ostaju ime partnera i „Anzeige“ (bez drugog logotipa) */
+summary:has(.fz-logo) .sponsor .sp-logo, li:has(> .fb-emoji .fz-logo) .sponsor .sp-logo, .antwort-hinweis:has(.fz-logo) .sponsor .sp-logo, .leg-item:has(.fz-logo) .sponsor .sp-logo { display: none; }
+summary:has(.fz-logo) .sponsor .sp-name-kurz, li:has(> .fb-emoji .fz-logo) .sponsor .sp-name-kurz, .leg-item:has(.fz-logo) .sponsor .sp-name-kurz { display: inline; }
+
+/* Sprint 37-09: 8 vozila ispod karte na početnoj (u okviru karte – na računalu lijevi stupac, na mobitelu odmah ispod karte) */
+.start-karte { display: flex; flex-direction: column; }
+.start-legende { background: var(--flaeche); border-top: 1px solid var(--linie); padding: 8px 6px 6px; }
+.start-legende .legende { margin: 0; gap: 2px; }
+.start-legende .leg-km { font-size: var(--fs-xs); }
+@media (min-width: 900px) {
+  .seite > .karte-rahmen.start-karte .karte { max-height: calc(100dvh - 90px - 96px); }
+}
+@media (max-width: 420px) { .start-legende .fz-bild, .start-legende .fz-logo, .start-legende .leg-bild { width: 36px !important; height: 36px !important; } }
+/* 26. 11. (20:09): i ispod pitanja – logo je već na mjestu vozila, u retku „präsentiert von“ samo ime i „Anzeige“ */
+:has(> p .fz-logo) > .sponsor .sp-logo { display: none; }
+/* 26. 11. (20:11): ime partnera i „Anzeige“ odmaknuti od odgovora u Fahrtenbuchu / Tagesbilanzu */
+.fb-antwort .sponsor { margin-left: 8px; gap: 6px; }
+.fb-antwort .sponsor .sp-name-kurz { font-weight: 400; color: var(--leise); }
