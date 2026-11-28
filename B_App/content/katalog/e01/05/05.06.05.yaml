@@ -9,33 +9,53 @@ code: 05.06.05
 edition: "01"
 gruppe: "05"
 untergruppe: "05.06"
-frage: Nenne eine Verpflegungsart im Hotel (z. B. Halbpension).
+frage: Welche Verpflegung kann man im Hotel dazubuchen?
 grenzen: null
 bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 05 Urlaub & Reisen.xlsx#05.06
-stand: 2026-11-19
+quelle: 05 Urlaub & Reisen - prosirena verzija.xlsx#05.06
+stand: 2026-11-27
 pv_zeitraum: 60 dana do 2026-11-19
 leichtigkeit: 5
-frage_quelle: Nenne eine Verpflegungsart im Hotel (z. B. Halbpension).
+frage_quelle: Welche Verpflegung kann man im Hotel dazubuchen?
 antworten:
-  - { code: 05.06.05_003, name: Frühstück, aliase: [], pv_monat: 1245, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.05_014, name: Brunch, aliase: [], pv_monat: 1215, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.05_011, name: Bed and Breakfast, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.05_005, name: Halbpension, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.05_006, name: Vollpension, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.05_001, name: Übernachtung ohne Verpflegung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 05.06.05_002, name: Nur Übernachtung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 05.06.05_004, name: Übernachtung mit Frühstück, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 05.06.05_007, name: All-inclusive, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 05.06.05_008, name: All-inclusive Plus, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 05.06.05_009, name: Ultra All-inclusive, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 05.06.05_010, name: Selbstverpflegung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 05.06.05_012, name: À-la-carte-Verpflegung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 05.06.05_013, name: Dreiviertelpension, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled, jackpot: true }
-  - { code: 05.06.05_015, name: Lunchpaket, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled, jackpot: true }
+  - { code: 05.06.05_003, name: Frühstück, aliase: [ Fruhstuck, Übernachtung mit Frühstück, Ubernachtung mit Fruhstuck ], pv_monat: 1245, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.05_014, name: Brunch, aliase: [], pv_monat: 1215, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.05_011, name: Bed and Breakfast, aliase: [ B&B ], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.05_005, name: Halbpension, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.05_006, name: Vollpension, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.05_001, name: Übernachtung ohne Verpflegung, aliase: [ Ubernachtung ohne Verpflegung, Nur Übernachtung, Nur Ubernachtung, Room Only ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.05_002, name: Nur Übernachtung, aliase: [ Nur Ubernachtung ], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 05.06.05_004, name: Übernachtung mit Frühstück, aliase: [ Ubernachtung mit Fruhstuck ], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 05.06.05_007, name: All-inclusive, aliase: [ AI ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.05_008, name: All-inclusive Plus, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.05_009, name: Ultra All-inclusive, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.05_010, name: Selbstverpflegung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.05_012, name: À-la-carte-Verpflegung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.05_013, name: Dreiviertelpension, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 05.06.05_015, name: Lunchpaket, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 05.06.05_016, name: Halbpension Plus, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.05_017, name: Vollpension Plus, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.05_018, name: All-inclusive Light, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.05_019, name: Soft All-inclusive, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.05_020, name: Verwöhnpension, aliase: [ Verwohnpension ], pv_monat: null, status: Aktivno }
+  - { code: 05.06.05_021, name: Genießerpension, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.05_022, name: Vitalpension, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.05_023, name: Buffet, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.05_024, name: Kontinentales Frühstück, aliase: [ Kontinentales Fruhstuck ], pv_monat: null, status: Aktivno }
+  - { code: 05.06.05_025, name: Englisches Frühstück, aliase: [ Englisches Fruhstuck ], pv_monat: null, status: Aktivno }
+  - { code: 05.06.05_026, name: Amerikanisches Frühstück, aliase: [ Amerikanisches Fruhstuck ], pv_monat: null, status: Aktivno }
+  - { code: 05.06.05_027, name: Frühstücksbuffet, aliase: [ Fruhstucksbuffet ], pv_monat: null, status: Aktivno }
+  - { code: 05.06.05_028, name: Nachmittagsjause, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.05_029, name: Kaffee und Kuchen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.05_030, name: Abendessen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.05_031, name: Mittagessen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.05_032, name: Gala-Dinner, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.05_033, name: Zimmerservice, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.05_034, name: Dine Around, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.05_035, name: Brötchenservice, aliase: [ Brotchenservice ], pv_monat: null, status: Aktivno }

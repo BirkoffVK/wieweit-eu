@@ -15,36 +15,72 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 07 Berufe & Arbeitswelt.xlsx#07.02
-stand: 2026-11-20
+quelle: 07 Berufe & Arbeitswelt - prosirena verzija.xlsx#07.02
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 9
 frage_quelle: Nenne einen Beruf im Krankenhaus oder in der Pflege.
 antworten:
-  - { code: 07.02.01_001, name: Arzt, aliase: [ Ärztin ], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.01_002, name: Pflegefachkraft, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.01_003, name: Krankenpfleger, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.01_004, name: Krankenschwester, aliase: [ Krankenpflegerin ], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.01_005, name: Gesundheits- und Krankenpfleger, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.01_006, name: Chirurg, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.01_007, name: Anästhesist, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.01_008, name: Assistenzarzt, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.01_009, name: Oberarzt, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.01_010, name: Chefarzt, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.01_011, name: Stationsleitung, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.01_012, name: Pflegehelfer, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.01_013, name: Pflegeassistent, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.01_014, name: Operationstechnischer Assistent, aliase: [ OTA ], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.01_015, name: Anästhesietechnischer Assistent, aliase: [ ATA ], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.01_016, name: Hebamme, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 07.02.01_017, name: Physiotherapeut, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.01_018, name: Ergotherapeut, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.01_019, name: Medizinische Fachangestellte, aliase: [ MFA ], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.01_020, name: Radiologe, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.01_021, name: Laborant, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.01_022, name: Intensivpfleger, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.01_023, name: Notfallsanitäter, aliase: [ NotSan ], pv_monat: 381, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.01_024, name: Krankenhausapotheker, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 07.02.01_001, name: Arzt, aliase: [ Ärztin, Arztin, Doktor, Doc ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_002, name: Pflegefachkraft, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_003, name: Krankenpfleger, aliase: [ Krankenschwester, Krankenpflegerin, Gesundheits- und Krankenpfleger ], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_004, name: Krankenschwester, aliase: [ Krankenpflegerin ], pv_monat: 16541, status: Neaktivno, pv_quelle: rang }
+  - { code: 07.02.01_005, name: Gesundheits- und Krankenpfleger, aliase: [], pv_monat: 13564, status: Neaktivno, pv_quelle: rang }
+  - { code: 07.02.01_006, name: Chirurg, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_007, name: Anästhesist, aliase: [ Anasthesist ], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_008, name: Assistenzarzt, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_009, name: Oberarzt, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_010, name: Chefarzt, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_011, name: Stationsleitung, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_012, name: Pflegehelfer, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_013, name: Pflegeassistent, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_014, name: Operationstechnischer Assistent, aliase: [ OTA ], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_015, name: Anästhesietechnischer Assistent, aliase: [ ATA, Anasthesietechnischer Assistent ], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_016, name: Hebamme, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 07.02.01_017, name: Physiotherapeut, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_018, name: Ergotherapeut, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_019, name: Medizinische Fachangestellte, aliase: [ MFA, Arzthelferin ], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_020, name: Radiologe, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_021, name: Laborant, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_022, name: Intensivpfleger, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_023, name: Notfallsanitäter, aliase: [ NotSan, Sanitäter, Sanitater, Notfallsanitater ], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_024, name: Krankenhausapotheker, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 07.02.01_025, name: Facharzt, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_026, name: Internist, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_027, name: Kardiologe, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_028, name: Neurologe, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_029, name: Orthopäde, aliase: [ Orthopade ], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_030, name: Gynäkologe, aliase: [ Gynakologe ], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_031, name: Kinderarzt, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_032, name: Urologe, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_033, name: Onkologe, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_034, name: Pathologe, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_035, name: Notarzt, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_036, name: Altenpfleger, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_037, name: Kinderkrankenpfleger, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_038, name: OP-Pfleger, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_039, name: Anästhesiepfleger, aliase: [ Anasthesiepfleger ], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_040, name: Notfallpfleger, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_041, name: Pflegedienstleiter, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_042, name: Stationssekretär, aliase: [ Stationssekretar ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_043, name: Wundmanager, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_044, name: Hygienefachkraft, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_045, name: Logopäde, aliase: [ Logopade ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_046, name: Diätassistent, aliase: [ Diatassistent ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_047, name: Ernährungsberater, aliase: [ Ernahrungsberater ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_048, name: Psychologe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_049, name: Sozialarbeiter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_050, name: Krankenhausseelsorger, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_051, name: Medizinischer Technologe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_052, name: Kardiotechniker, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_053, name: Sterilisationsassistent, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_054, name: Krankentransportfahrer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_055, name: Patientenbegleiter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_056, name: Praxisanleiter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_057, name: Pflegeberater, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_058, name: Case-Manager, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_059, name: Medizintechniker, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.01_060, name: Klinikmanager, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

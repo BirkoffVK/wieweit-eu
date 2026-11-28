@@ -9,41 +9,76 @@ code: 12.05.05
 edition: "01"
 gruppe: "12"
 untergruppe: "12.05"
-frage: Nenne ein Accessoire zum Anzug oder zur festlichen Kleidung (z. B. Krawatte, Fliege).
+frage: Nenne ein Accessoire zum Anzug oder zur festlichen Kleidung.
 grenzen: null
 bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
+status: bereit
 freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-19
+    spiel: de
+    tag: 34
 status_katalog: Spremno
-quelle: 12 Kleidung, Schuhe & Mode.xlsx#12.05
-stand: 2026-11-20
+quelle: 12 Kleidung, Schuhe & Mode - prosirena verzija.xlsx#12.05
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 8
-frage_quelle: Nenne ein Accessoire zum Anzug oder zur festlichen Kleidung (z. B. Krawatte, Fliege).
+frage_quelle: Nenne ein Accessoire zum Anzug oder zur festlichen Kleidung.
 antworten:
-  - { code: 12.05.05_001, name: Krawatte, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 12.05.05_002, name: Fliege, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 12.05.05_003, name: Einstecktuch, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 12.05.05_004, name: Manschettenknöpfe, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 12.05.05_005, name: Krawattennadel, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 12.05.05_006, name: Krawattenklammer, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 12.05.05_007, name: Gürtel, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 12.05.05_008, name: Hosenträger, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 12.05.05_009, name: Ansteckblume, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 12.05.05_010, name: Boutonnière, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 12.05.05_011, name: Brosche, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 12.05.05_012, name: Reversnadel, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 12.05.05_013, name: Anstecknadel, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 12.05.05_014, name: Taschentuch, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 12.05.05_015, name: Seidenschal, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 12.05.05_016, name: Handschuhe, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 12.05.05_017, name: Zylinder, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 12.05.05_018, name: Abendtasche, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 12.05.05_019, name: Clutch, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 12.05.05_020, name: Frackknöpfe, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 12.05.05_021, name: Hemdknöpfe, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
-  - { code: 12.05.05_022, name: Lackschuhe, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
-  - { code: 12.05.05_023, name: Armbanduhr, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 12.05.05_001, name: Krawatte, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_002, name: Fliege, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_003, name: Einstecktuch, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_004, name: Manschettenknöpfe, aliase: [ Manschettenknopfe ], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_005, name: Krawattennadel, aliase: [ Krawattenklammer ], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_006, name: Krawattenklammer, aliase: [], pv_monat: 11122, status: Neaktivno, pv_quelle: rang }
+  - { code: 12.05.05_007, name: Gürtel, aliase: [ Gurtel ], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_008, name: Hosenträger, aliase: [ Hosentrager ], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_009, name: Ansteckblume, aliase: [ Boutonnière ], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_010, name: Boutonnière, aliase: [], pv_monat: 5029, status: Neaktivno, pv_quelle: rang }
+  - { code: 12.05.05_011, name: Brosche, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_012, name: Reversnadel, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_013, name: Anstecknadel, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_014, name: Taschentuch, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_015, name: Seidenschal, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_016, name: Handschuhe, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_017, name: Zylinder, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 12.05.05_018, name: Abendtasche, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_019, name: Clutch, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_020, name: Frackknöpfe, aliase: [ Frackknopfe ], pv_monat: 691, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 12.05.05_021, name: Hemdknöpfe, aliase: [ Hemdknopfe ], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_022, name: Lackschuhe, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_023, name: Armbanduhr, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_024, name: Kummerbund, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_025, name: Plastron, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_026, name: Ascot, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_027, name: Krawattenschal, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_028, name: Seidentuch, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_029, name: Stola, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_030, name: Bolero, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_031, name: Opernhandschuhe, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_032, name: Taschenuhr, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_033, name: Uhrkette, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_034, name: Perlenkette, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_035, name: Collier, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_036, name: Ohrringe, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_037, name: Ohrhänger, aliase: [ Ohrhanger ], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_038, name: Armband, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_039, name: Ring, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_040, name: Diadem, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_041, name: Tiara, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_042, name: Haarschmuck, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_043, name: Fascinator, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_044, name: Schleier, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_045, name: Brautschleier, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_046, name: Kragenstäbchen, aliase: [ Kragenstabchen ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_047, name: Sockenhalter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_048, name: Kniestrümpfe, aliase: [ Kniestrumpfe ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_049, name: Feinstrumpfhose, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_050, name: Spazierstock, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_051, name: Fächer, aliase: [ Facher ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_052, name: Parfüm, aliase: [ Parfum ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_053, name: Korsage, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.05_054, name: Schal, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

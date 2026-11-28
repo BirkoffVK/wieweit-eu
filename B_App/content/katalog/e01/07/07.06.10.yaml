@@ -15,32 +15,67 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 07 Berufe & Arbeitswelt.xlsx#07.06
-stand: 2026-11-20
+quelle: 07 Berufe & Arbeitswelt - prosirena verzija.xlsx#07.06
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 6
 frage_quelle: Nenne einen Beruf rund um Datenanalyse und Künstliche Intelligenz.
 antworten:
-  - { code: 07.06.10_001, name: Datenanalyst, aliase: [ Data Analyst ], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 07.06.10_002, name: Data-Scientist, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 07.06.10_003, name: Data-Engineer, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 07.06.10_004, name: Machine-Learning-Engineer, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 07.06.10_005, name: KI-Entwickler, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 07.06.10_006, name: KI-Forscher, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 07.06.10_007, name: Statistiker, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 07.06.10_008, name: Business-Intelligence-Analyst, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 07.06.10_009, name: Datenbankadministrator, aliase: [ DBA ], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 07.06.10_010, name: MLOps-Engineer, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 07.06.10_011, name: Prompt-Engineer, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 07.06.10_012, name: NLP-Engineer, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 07.06.10_013, name: Computer-Vision-Engineer, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 07.06.10_014, name: Big-Data-Engineer, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 07.06.10_015, name: Forschungsingenieur, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 07.06.10_016, name: Datenarchitekt, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 07.06.10_017, name: Analytics-Engineer, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 07.06.10_018, name: KI-Trainer, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 07.06.10_019, name: Data-Steward, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 07.06.10_020, name: Quantitativer Analyst, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 07.06.10_001, name: Datenanalyst, aliase: [ Data Analyst ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_002, name: Data-Scientist, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_003, name: Data-Engineer, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_004, name: Machine-Learning-Engineer, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_005, name: KI-Entwickler, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_006, name: KI-Forscher, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_007, name: Statistiker, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_008, name: Business-Intelligence-Analyst, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_009, name: Datenbankadministrator, aliase: [ DBA ], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_010, name: MLOps-Engineer, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_011, name: Prompt-Engineer, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 07.06.10_012, name: NLP-Engineer, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_013, name: Computer-Vision-Engineer, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_014, name: Big-Data-Engineer, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_015, name: Forschungsingenieur, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_016, name: Datenarchitekt, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_017, name: Analytics-Engineer, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_018, name: KI-Trainer, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 07.06.10_019, name: Data-Steward, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_020, name: Quantitativer Analyst, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_021, name: Deep-Learning-Engineer, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_022, name: AI-Engineer, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_023, name: AI-Architect, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_024, name: AI-Product-Manager, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_025, name: KI-Berater, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_026, name: KI-Ethiker, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_027, name: Data-Governance-Manager, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_028, name: Chief Data Officer, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_029, name: Data-Protection-Officer, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_030, name: Datenschutzbeauftragter, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_031, name: Business-Intelligence-Entwickler, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_032, name: BI-Consultant, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_033, name: Data-Warehouse-Entwickler, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_034, name: ETL-Entwickler, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_035, name: Datenbankentwickler, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_036, name: SQL-Entwickler, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_037, name: Mathematiker, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_038, name: Wirtschaftsmathematiker, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_039, name: Aktuar, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_040, name: Bioinformatiker, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_041, name: Geoinformatiker, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_042, name: Webanalyst, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_043, name: Marketing-Analyst, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_044, name: Finanzanalyst, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_045, name: Risikoanalyst, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_046, name: Controller, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_047, name: Marktforscher, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_048, name: Robotik-Ingenieur, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_049, name: Autonomes-Fahren-Ingenieur, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_050, name: Sprachtechnologe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_051, name: Computerlinguist, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_052, name: Data-Labeler, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_053, name: Clickworker, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_054, name: Cloud-Data-Engineer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.10_055, name: Knowledge-Engineer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

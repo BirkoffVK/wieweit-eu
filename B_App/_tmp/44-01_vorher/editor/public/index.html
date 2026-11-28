@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wie weit? – Editor</title>
+  <link rel="stylesheet" href="editor.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <header>
+    <h1>Wie weit? <span>Editor</span></h1>
+    <nav>
+      <button data-tab="fragen" class="aktiv">Pitanja</button>
+      <button data-tab="bereiche">Područja</button>
+      <button data-tab="moderation">Moderacija</button>
+      <button data-tab="werkzeuge">Alati</button>
+    </nav>
+    <div id="zahlen"></div>
+  </header>
+  <p id="meldung" hidden></p>
+
+  <!-- PITANJA -->
+  <section id="tab-fragen" class="tab">
+    <aside id="liste-box">
+      <div id="filter">
+        <input id="f-suche" type="search" placeholder="Traži pitanje, šifru ili odgovor …">
+        <div class="red">
+          <select id="f-gruppe"><option value="">sve grupe</option></select>
+          <select id="f-untergruppe"><option value="">sve podgrupe</option></select>
+        </div>
+        <div class="red">
+          <select id="f-status"><option value="">svi statusi</option></select>
+          <select id="f-bereich"><option value="">sva područja</option><option value="-">bez područja</option></select>
+        </div>
+        <div class="red oznake">
+          <label><input type="checkbox" id="f-kurz"> prekratki</label>
+          <label><input type="checkbox" id="f-ohnepv"> bez posjećenosti</label>
+          <label><input type="checkbox" id="f-grenzen"> bez granica</label>
+        </div>
+        <div class="red">
+          <span id="f-anzahl" class="leise"></span>
+          <button id="export-btn" class="leise" title="Pitanja s filtra kao zadatak za ChatGPT">Izvoz za ChatGPT</button>
+        </div>
+        <div class="red">
+          <select id="sammel-status" title="novi status za sva pitanja s filtra"></select>
+          <button id="sammel-btn" class="leise">Status za sve s filtra</button>
+        </div>
+      </div>
+      <ul id="liste"></ul>
+    </aside>
+
+    <article id="detail">
+      <p class="leise prazno">Odaberi pitanje lijevo.</p>
+    </article>
+  </section>
+
+  <!-- PODRUČJA -->
+  <section id="tab-bereiche" class="tab" hidden>
+    <div class="karte breit">
+      <h2>Grupe → 8 područja igre</h2>
+      <p class="leise">Područje grupe vrijedi za sva njena pitanja, osim ako pitanje ima svoje. Dnevno igra uzima po jedno pitanje iz svakog područja.</p>
+      <table id="bereich-tabelle"></table>
+      <div class="red"><button id="bereiche-prijedlog" class="leise">Preuzmi prijedlog (prazna polja)</button><button id="bereiche-speichern">Spremi područja</button><span id="bereich-zaehler" class="leise"></span></div>
+    </div>
+  </section>
+
+  <!-- MODERACIJA -->
+  <section id="tab-moderation" class="tab" hidden>
+    <div class="karte breit">
+      <h2>Odluke moderacije → YAML</h2>
+      <p class="leise">„Dauerhaft“ i „Alias von …“ iz admina vrijede u igri odmah. Ovdje se upisuju u datoteku pitanja (novi odgovor na kraj popisa, rijetkost 0,95 / alias uz odgovor) i označavaju kao gotove. „Heute gültig“ i „Falsch“ ostaju samo u bazi.</p>
+      <div class="red"><button id="mod-laden" class="leise">Učitaj iz baze</button><button id="mod-alle">Upiši sve (i označi već upisane)</button><span id="mod-info" class="leise"></span></div>
+      <table id="mod-tabelle"></table>
+      <p class="leise klein">Nakon upisa: <code>npm run pruefen</code> u <code>web/</code>, pa commit (git radi Kresimir).</p>
+    </div>
+  </section>
+
+  <!-- ALATI -->
+  <section id="tab-werkzeuge" class="tab" hidden>
+    <div class="karte breit">
+      <h2>Zalihe</h2>
+      <div id="zalihe" class="leise">učitavam …</div>
+    </div>
+    <div class="karte breit">
+      <h2>Alati</h2>
+      <div class="alati">
+        <div>
+          <h3>Sadržaj</h3>
+          <button data-run="import" title="Excel iz content/source-liste → content/katalog (ne pregazi uređeno)">Uvoz iz Excela</button>
+          <button data-run="pageviews" title="de.wikipedia za odgovore koji još nemaju posjećenost">Posjećenost (Wikipedia)</button>
+        </div>
+        <div>
+          <h3>Igra (web/)</h3>
+          <button data-run="pruefen" title="npm run pruefen – mora biti 0 grešaka">Provjera sadržaja</button>
+          <button data-run="plan" title="npm run plan – postojeći dani ostaju, dodaju se novi">Plan: novi dani</button>
+          <button data-run="plan-alle" class="oprez" data-pitaj="Plan iznova PREPISUJE SVE dane, i one koji su već objavljeni. Nastaviti?" title="npm run plan -- --ueberschreiben">Plan: sve iznova</button>
+          <button data-run="data" title="npm run data – data/spiel*.json za igru i server">Podaci za igru</button>
+        </div>
+        <div>
+          <h3>Supabase</h3>
+          <button data-run="tage-probe" title="npm run supabase:tage -- --trocken – ništa se ne šalje">Dani: probno</button>
+          <button data-run="tage" class="oprez" data-pitaj="Poslati dane od danas nadalje u Supabase (igrači ih vide)? Prije toga: Provjera i Podaci za igru." title="npm run supabase:tage">Dani: pošalji</button>
+        </div>
+      </div>
+      <p class="leise klein">Redoslijed za nova pitanja: pitanja „spremno“ → Provjera (0 grešaka) → Plan: novi dani → Podaci za igru → Dani: probno → Dani: pošalji. Git (commit) radi Kresimir.</p>
+      <pre id="run-out" hidden></pre>
+    </div>
+  </section>
+
+  <dialog id="export-dlg">
+    <h2>Zadatak za ChatGPT</h2>
+    <p class="leise">Kopiraj tekst u ChatGPT. Excel koji vrati spremi u <code>content/source-liste</code> i pokreni uvoz.</p>
+    <textarea id="export-text" readonly></textarea>
+    <div class="red"><button id="export-kopieren">Kopiraj</button><button id="export-zu" class="leise">Zatvori</button></div>
+  </dialog>
+
+  <script src="editor.js" type="module"></script>
+</body>
+</html>

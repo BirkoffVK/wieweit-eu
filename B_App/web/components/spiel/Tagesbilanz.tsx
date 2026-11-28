@@ -17,7 +17,7 @@ import { D, DE_KM2, FM, REGIO, ST, kmText, prozText } from "@/lib/spieldaten";
 import { LIGA_EVENT, ligaInfo, ligaName, L } from "@/lib/liga";
 import { ANSICHT_EVENT, KontoBox } from "../Konto";
 import { useOffeneLigenHeute } from "../LigaWahl";
-import { LEER, REPLAY_SCHRITT_MS, TESTMODUS, hinFragen, neueFelder, segmenteAus, type Speicher } from "./allgemein";
+import { LEER, REPLAY_SCHRITT_MS, TAG_EVENT, heutigerTag, hinFragen, neueFelder, segmenteAus, useTestmodus, type Speicher } from "./allgemein";
 import { Countdown, KartenRahmen, SpielKopf } from "./Teile";
 import { AntwortListe } from "./Antworten";
 import { BahnhofLink, BahnhofListe } from "../BahnhofLink";
@@ -28,6 +28,7 @@ import { useSponsoren } from "@/lib/sponsoren";
 import { teilenMeldung, teilenOderKopieren } from "@/lib/teilen";
 import { DuellStartenKnopf } from "./HeuteDuell";
 import { Tipp } from "../Tipp";
+import { statistikOeffnen } from "../Statistik";
 
 import { t, tn, tx, fmtZahl, tId } from "@/lib/texte";
 // Sprint 25: pitanje s nepriznatim upisima za koje igrač još nije izabrao kandidata (jedan po pitanju, do ponoći)
@@ -111,6 +112,7 @@ export default function Tagesbilanz(props: {
   // Test 24. 11. 2026 (odluka Kresimira, transparentnost): rezultat pri dolasku i je li dan zatvoren
   start?: { start: { km: number | null; proz: number | null; station: string | null; radar: boolean } | null | undefined; endgueltig: boolean } | null;
 }) {
+  const TESTMODUS = useTestmodus(); // Sprint 39: samo testeri
   const { tagNr, tag, von, nach, pfad, hinFolge, erg, hinEnde, strecken, zustand, klein, nochmal, wechsleTag, nav, aktiv, hinweis } = props;
   const R = D.regeln;
   const [kamera, setKamera] = useState<Kamera>("ganz");
@@ -464,6 +466,26 @@ export default function Tagesbilanz(props: {
         </p>
 
         <SponsorFrei d={sponsoren} fahrzeuge={buch.filter((z) => z.e?.antwort != null).map((z) => z.fzId)} datum={fahrtDatum} />
+
+        {/* 37-13 (odluka Kresimira 27. 11. 2026): ponovna vožnja istog dana – samo za zabavu (bez zapisa); s drugog dana natrag na danas */}
+        <div className="bilanz-nochmal">
+          <button className="knopf" onClick={nochmal}>
+            {t("bilanz.nochmal")}
+          </button>
+          {tagNr !== heutigerTag() && (
+            <button className="knopf" onClick={() => window.dispatchEvent(new CustomEvent(TAG_EVENT, { detail: heutigerTag() }))}>
+              {t("spiel.zu_heute")}
+            </button>
+          )}
+        </div>
+        {/* Kresimir 27. 11. 2026: na kraju Tagesbilanza poveznica na stranicu Statistik (liga ove vožnje) */}
+        {SERVER_AKTIV && (
+          <p className="bilanz-statistik">
+            <button className="link-knopf" onClick={() => statistikOeffnen(undefined, SPIEL_ID)}>
+              {t("bilanz.statistik_link")} ›
+            </button>
+          </p>
+        )}
 
         {!SERVER_AKTIV && abgelehnt.length > 0 && (
           <button

@@ -12,10 +12,11 @@ import { D, DE_KM2, FM, KARTE, SPEICHER_PREFIX, SPIELE, SPIEL_ID, ST, prozText }
 import { ergebnisseLaden, heuteDatum, type TagesErgebnis } from "@/lib/speicher";
 import { SERVER_AKTIV, heuteLoeschen } from "@/lib/server";
 import { ANSICHT_EVENT } from "./Konto";
-import { TESTMODUS, heutigerTagFuer, speicherKeyFuer } from "./spiel/allgemein";
+import { PROSLAVA_TEST } from "./Proslava";
+import { heutigerTagFuer, speicherKeyFuer, useTestmodus } from "./spiel/allgemein";
 import { PfadZeile } from "./Pfad";
 
-import { t, tn, tx, fmtZahl } from "@/lib/texte";
+import { t, tn, tx, fmtZahl, PSEUDO, uiSprache, uiSpracheSetzen } from "@/lib/texte";
 function useErgebnisse(): TagesErgebnis[] {
   const [liste, setListe] = useState<TagesErgebnis[]>([]);
   useEffect(() => {
@@ -260,6 +261,7 @@ export const AENDERUNGEN: { datum: string; text: string }[] = [
 // Odluka Kresimira 26. 11. 2026: stranica „Mehr“ izlazi iz navigacije – sve ostalo već postoji u zaglavlju (❓, 👤, 🔇, 🌙);
 // na dno Fahrgasta idu samo razvojni alati (Testmodus) i „Sponsor werden“; Impressum i Datenschutz su u podnožju.
 export function MehrTeil({ tagNr, wechsleTag }: { tagNr: number; wechsleTag: (n: number) => void }) {
+  const TESTMODUS = useTestmodus(); // Sprint 39: samo testeri
   const [loeschen, setLoeschen] = useState(false);
   function allesLoeschen() {
     try {
@@ -301,6 +303,16 @@ export function MehrTeil({ tagNr, wechsleTag }: { tagNr: number; wechsleTag: (n:
           <>
             <h3 className="abstand">{t("test.titel")}</h3>
             <TestTag tagNr={tagNr} wechsleTag={wechsleTag} />
+            {/* 27. 11. 2026 (zahtjev Kresimira): proslavu pokrenuti prisilno – najviša dosegnuta razina, baza se ne mijenja */}
+            {SERVER_AKTIV && (
+              <button className="knopf" onClick={() => window.dispatchEvent(new Event(PROSLAVA_TEST))}>
+                {t("test.proslava")}
+              </button>
+            )}
+            {/* 44-01: pseudo-jezik – svaki tekst u [zagradama]; što ostane bez zagrada, nije izvučeno u datoteku jezika */}
+            <button className="knopf" onClick={() => uiSpracheSetzen(uiSprache() === PSEUDO ? "" : PSEUDO)}>
+              {t(uiSprache() === PSEUDO ? "test.pseudo_aus" : "test.pseudo_an")}
+            </button>
             {!loeschen ? (
               <button className="knopf" onClick={() => setLoeschen(true)}>
                 {t("test.alle_loeschen")}

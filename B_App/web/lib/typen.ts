@@ -72,6 +72,7 @@ export type Spieldaten = {
   generiert: string;
   spiel?: SpielInfo;
   spiele?: SpielInfo[];
+  katalog_gruppen?: Record<string, string | null>; // Sprint 37-10: grupa Kataloga → područje
   regeln: Regeln;
   netz: Netz;
   felder: Feld[];

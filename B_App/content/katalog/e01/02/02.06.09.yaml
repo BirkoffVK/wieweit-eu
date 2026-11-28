@@ -15,24 +15,45 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 02 DACH-Nachbarn & Europa.xlsx#02.06
-stand: 2026-11-19
+quelle: 02 DACH-Nachbarn & Europa - prosirena verzija.xlsx#02.06
+stand: 2026-11-27
 pv_zeitraum: 60 dana do 2026-11-19
 leichtigkeit: 6
 frage_quelle: Nenne einen Grenzfluss zwischen Deutschland und einem Nachbarland.
 antworten:
-  - { code: 02.06.09_010, name: Donau, aliase: [], pv_monat: 30030, pv_quelle: wiki, status: Pregled }
-  - { code: 02.06.09_001, name: Rhein, aliase: [], pv_monat: 29325, pv_quelle: wiki, status: Pregled }
-  - { code: 02.06.09_011, name: Elbe, aliase: [], pv_monat: 13920, pv_quelle: wiki, status: Pregled }
-  - { code: 02.06.09_005, name: Mosel, aliase: [], pv_monat: 13050, pv_quelle: wiki, status: Pregled }
-  - { code: 02.06.09_008, name: Inn, aliase: [], pv_monat: 6675, pv_quelle: wiki, status: Pregled }
-  - { code: 02.06.09_002, name: Oder, aliase: [], pv_monat: 5745, pv_quelle: wiki, status: Pregled }
-  - { code: 02.06.09_012, name: Ems, aliase: [], pv_monat: 4845, pv_quelle: wiki, status: Pregled }
-  - { code: 02.06.09_009, name: Salzach, aliase: [], pv_monat: 2445, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 02.06.09_004, name: Lausitzer Neiße, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 02.06.09_007, name: Our, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Pregled }
-  - { code: 02.06.09_003, name: Neiße, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 02.06.09_006, name: Sauer, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 02.06.09_010, name: Donau, aliase: [], pv_monat: 30030, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.09_001, name: Rhein, aliase: [], pv_monat: 29325, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.09_011, name: Elbe, aliase: [], pv_monat: 13920, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.09_005, name: Mosel, aliase: [], pv_monat: 13050, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.09_008, name: Inn, aliase: [], pv_monat: 6675, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.09_002, name: Oder, aliase: [], pv_monat: 5745, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.09_012, name: Ems, aliase: [], pv_monat: 4845, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.09_009, name: Salzach, aliase: [], pv_monat: 2445, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.06.09_004, name: Lausitzer Neiße, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Neaktivno, jackpot: true }
+  - { code: 02.06.09_007, name: Our, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.09_003, name: Neiße, aliase: [ Lausitzer Neiße ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.06.09_006, name: Sauer, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.06.09_013, name: Saar, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.09_014, name: Blies, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.09_015, name: Lauter, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.09_016, name: Saalach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.09_017, name: Leiblach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.09_018, name: Wutach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.09_019, name: Wiese, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.09_020, name: Rur, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.09_021, name: Schwalm, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.09_022, name: Niers, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.09_023, name: Dinkel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.09_024, name: Vechte, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.09_025, name: Wiedau, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.09_026, name: Flöha, aliase: [ Floha ], pv_monat: null, status: Aktivno }
+  - { code: 02.06.09_027, name: Pöhlbach, aliase: [ Pohlbach ], pv_monat: null, status: Aktivno }
+  - { code: 02.06.09_028, name: Schwarzwasser, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.09_029, name: Kleine Ohe, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.09_030, name: Chamb, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.09_031, name: Weißach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.09_032, name: Berchtesgadener Ache, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.09_033, name: Biber, aliase: [], pv_monat: null, status: Aktivno }

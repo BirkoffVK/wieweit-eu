@@ -15,28 +15,44 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 03 Verkehr, Bahn & Autobahn.xlsx#03.02
-stand: 2026-11-19
+quelle: 03 Verkehr, Bahn & Autobahn - prosirena verzija.xlsx#03.02
+stand: 2026-11-27
 pv_zeitraum: 60 dana do 2026-11-19
 leichtigkeit: 5
 frage_quelle: Nenne eine Stadt auf der ICE-Strecke Köln – Frankfurt – Basel.
 antworten:
-  - { code: 03.02.05_005, name: Frankfurt am Main, aliase: [], pv_monat: 40380, pv_quelle: wiki, status: Pregled }
-  - { code: 03.02.05_001, name: Köln, aliase: [], pv_monat: 36090, pv_quelle: wiki, status: Pregled }
-  - { code: 03.02.05_010, name: Freiburg im Breisgau, aliase: [], pv_monat: 33900, pv_quelle: wiki, status: Pregled }
-  - { code: 03.02.05_006, name: Mannheim, aliase: [], pv_monat: 26820, pv_quelle: wiki, status: Pregled }
-  - { code: 03.02.05_016, name: Heidelberg, aliase: [], pv_monat: 23865, pv_quelle: wiki, status: Pregled }
-  - { code: 03.02.05_007, name: Karlsruhe, aliase: [], pv_monat: 22065, pv_quelle: wiki, status: Pregled }
-  - { code: 03.02.05_014, name: Mainz, aliase: [], pv_monat: 21075, pv_quelle: wiki, status: Pregled }
-  - { code: 03.02.05_012, name: Bonn, aliase: [], pv_monat: 19770, pv_quelle: wiki, status: Pregled }
-  - { code: 03.02.05_013, name: Koblenz, aliase: [], pv_monat: 16995, pv_quelle: wiki, status: Pregled }
-  - { code: 03.02.05_011, name: Basel, aliase: [], pv_monat: 15060, pv_quelle: wiki, status: Pregled }
-  - { code: 03.02.05_015, name: Worms, aliase: [], pv_monat: 14970, pv_quelle: wiki, status: Pregled }
-  - { code: 03.02.05_008, name: Baden-Baden, aliase: [], pv_monat: 11400, pv_quelle: wiki, status: Pregled }
-  - { code: 03.02.05_004, name: Limburg an der Lahn, aliase: [], pv_monat: 10185, pv_quelle: wiki, status: Pregled }
-  - { code: 03.02.05_009, name: Offenburg, aliase: [], pv_monat: 10050, pv_quelle: wiki, status: Pregled }
-  - { code: 03.02.05_003, name: Montabaur, aliase: [], pv_monat: 6060, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 03.02.05_002, name: Siegburg, aliase: [], pv_monat: 5430, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 03.02.05_005, name: Frankfurt am Main, aliase: [ Frankfurt ], pv_monat: 40380, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.05_001, name: Köln, aliase: [ Koln ], pv_monat: 36090, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.05_010, name: Freiburg im Breisgau, aliase: [ Freiburg ], pv_monat: 33900, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.05_006, name: Mannheim, aliase: [], pv_monat: 26820, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.05_016, name: Heidelberg, aliase: [], pv_monat: 23865, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.05_007, name: Karlsruhe, aliase: [], pv_monat: 22065, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.05_014, name: Mainz, aliase: [], pv_monat: 21075, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.05_012, name: Bonn, aliase: [], pv_monat: 19770, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.05_013, name: Koblenz, aliase: [], pv_monat: 16995, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.05_011, name: Basel, aliase: [], pv_monat: 15060, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.05_015, name: Worms, aliase: [], pv_monat: 14970, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.05_008, name: Baden-Baden, aliase: [], pv_monat: 11400, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.05_004, name: Limburg an der Lahn, aliase: [ Limburg ], pv_monat: 10185, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.05_009, name: Offenburg, aliase: [], pv_monat: 10050, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.05_003, name: Montabaur, aliase: [], pv_monat: 6060, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 03.02.05_002, name: Siegburg, aliase: [], pv_monat: 5430, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 03.02.05_017, name: Wiesbaden, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.05_018, name: Darmstadt, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.05_019, name: Bensheim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.05_020, name: Weinheim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.05_021, name: Bruchsal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.05_022, name: Rastatt, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.05_023, name: Lahr/Schwarzwald, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.05_024, name: Emmendingen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.05_025, name: Müllheim im Markgräflerland, aliase: [ Mullheim im Markgraflerland, Müllheim, Mullheim ], pv_monat: null, status: Aktivno }
+  - { code: 03.02.05_026, name: Weil am Rhein, aliase: [ Weil ], pv_monat: null, status: Aktivno }
+  - { code: 03.02.05_027, name: Andernach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.05_028, name: Bingen am Rhein, aliase: [ Bingen ], pv_monat: null, status: Aktivno }
+  - { code: 03.02.05_029, name: Boppard, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.05_030, name: Remagen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.05_031, name: Troisdorf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.05_032, name: Bad Honnef, aliase: [], pv_monat: null, status: Aktivno }

@@ -15,55 +15,92 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 02 DACH-Nachbarn & Europa.xlsx#02.01
-stand: 2026-11-19
+quelle: 02 DACH-Nachbarn & Europa - prosirena verzija.xlsx#02.01
+stand: 2026-11-27
 pv_zeitraum: 60 dana do 2026-11-19
 leichtigkeit: 7
 frage_quelle: Nenne einen Bezirk oder eine Sehenswürdigkeit in Wien.
 antworten:
-  - { code: 02.01.07_001, name: Schloss Schönbrunn, aliase: [], pv_monat: 11310, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.07_002, name: Stephansdom, aliase: [], pv_monat: 10065, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.07_006, name: Schloss Belvedere, aliase: [], pv_monat: 7425, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.07_003, name: Hofburg Wien, aliase: [], artikel: Hofburg, pv_monat: 6285, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.07_018, name: Zentralfriedhof Wien, aliase: [], artikel: Wiener Zentralfriedhof, pv_monat: 5430, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.07_030, name: Favoriten, aliase: [], pv_monat: 3765, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.07_008, name: Wiener Staatsoper, aliase: [], pv_monat: 3315, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.07_042, name: Donaustadt, aliase: [], pv_monat: 3120, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.07_041, name: Floridsdorf, aliase: [], pv_monat: 2985, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.07_022, name: Leopoldstadt, aliase: [], pv_monat: 2775, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.07_015, name: Kunsthistorisches Museum Wien, aliase: [], pv_monat: 2550, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.07_039, name: Döbling, aliase: [], pv_monat: 2235, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.07_035, name: Rudolfsheim-Fünfhaus, aliase: [], pv_monat: 2070, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.07_033, name: Hietzing, aliase: [], pv_monat: 1935, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.07_036, name: Ottakring, aliase: [], pv_monat: 1935, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.07_031, name: Simmering, aliase: [], pv_monat: 1905, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.07_017, name: Spanische Hofreitschule, aliase: [], pv_monat: 1890, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.07_032, name: Meidling, aliase: [], pv_monat: 1815, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.07_016, name: Naturhistorisches Museum Wien, aliase: [], pv_monat: 1755, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.07_020, name: Wiener Musikverein, aliase: [], pv_monat: 1740, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.07_029, name: Alsergrund, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.07_025, name: Margareten, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.07_040, name: Brigittenau, aliase: [], pv_monat: 1635, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.07_037, name: Hernals, aliase: [], pv_monat: 1575, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.07_005, name: Riesenrad, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.07_013, name: Donauturm, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.07_038, name: Währing, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.07_026, name: Mariahilf, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.07_007, name: MuseumsQuartier, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.07_019, name: Leopold Museum, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.07_009, name: Karlskirche, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.07_004, name: Prater, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 02.01.07_010, name: Rathaus Wien, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 02.01.07_011, name: Naschmarkt, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled, jackpot: true }
-  - { code: 02.01.07_012, name: Hundertwasserhaus, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled, jackpot: true }
-  - { code: 02.01.07_014, name: Albertina, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 02.01.07_021, name: Innere Stadt, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 02.01.07_023, name: Landstraße, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 02.01.07_024, name: Wieden, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 02.01.07_027, name: Neubau, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 02.01.07_028, name: Josefstadt, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 02.01.07_034, name: Penzing, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 02.01.07_043, name: Liesing, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 02.01.07_001, name: Schloss Schönbrunn, aliase: [ Schloss Schonbrunn ], pv_monat: 11310, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.07_002, name: Stephansdom, aliase: [], pv_monat: 10065, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.07_006, name: Schloss Belvedere, aliase: [], pv_monat: 7425, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.07_003, name: Hofburg Wien, aliase: [], artikel: Hofburg, pv_monat: 6285, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.07_018, name: Zentralfriedhof Wien, aliase: [], artikel: Wiener Zentralfriedhof, pv_monat: 5430, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.07_030, name: Favoriten, aliase: [], pv_monat: 3765, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.07_008, name: Wiener Staatsoper, aliase: [], pv_monat: 3315, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.07_042, name: Donaustadt, aliase: [], pv_monat: 3120, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.07_041, name: Floridsdorf, aliase: [], pv_monat: 2985, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.07_022, name: Leopoldstadt, aliase: [], pv_monat: 2775, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.07_015, name: Kunsthistorisches Museum Wien, aliase: [], pv_monat: 2550, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.07_039, name: Döbling, aliase: [ Dobling ], pv_monat: 2235, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.07_035, name: Rudolfsheim-Fünfhaus, aliase: [ Rudolfsheim-Funfhaus ], pv_monat: 2070, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.07_033, name: Hietzing, aliase: [], pv_monat: 1935, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.07_036, name: Ottakring, aliase: [], pv_monat: 1935, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.07_031, name: Simmering, aliase: [], pv_monat: 1905, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.07_017, name: Spanische Hofreitschule, aliase: [], pv_monat: 1890, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.07_032, name: Meidling, aliase: [], pv_monat: 1815, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.07_016, name: Naturhistorisches Museum Wien, aliase: [], pv_monat: 1755, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.07_020, name: Wiener Musikverein, aliase: [], pv_monat: 1740, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.07_029, name: Alsergrund, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.07_025, name: Margareten, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.07_040, name: Brigittenau, aliase: [], pv_monat: 1635, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.07_037, name: Hernals, aliase: [], pv_monat: 1575, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.07_005, name: Riesenrad, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.07_013, name: Donauturm, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.07_038, name: Währing, aliase: [ Wahring ], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.07_026, name: Mariahilf, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.07_007, name: MuseumsQuartier, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.07_019, name: Leopold Museum, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.07_009, name: Karlskirche, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.07_004, name: Prater, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.01.07_010, name: Rathaus Wien, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.01.07_011, name: Naschmarkt, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 02.01.07_012, name: Hundertwasserhaus, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 02.01.07_014, name: Albertina, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.01.07_021, name: Innere Stadt, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.01.07_023, name: Landstraße, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.01.07_024, name: Wieden, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.01.07_027, name: Neubau, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.01.07_028, name: Josefstadt, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.01.07_034, name: Penzing, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.01.07_043, name: Liesing, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.01.07_044, name: Tiergarten Schönbrunn, aliase: [ Tiergarten Schonbrunn ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.07_045, name: Gloriette, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.07_046, name: Burgtheater, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.07_047, name: Parlament Wien, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.07_048, name: Votivkirche, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.07_049, name: Secession, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.07_050, name: Kaisergruft, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.07_051, name: Peterskirche Wien, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.07_052, name: Ruprechtskirche, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.07_053, name: Michaelerkirche, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.07_054, name: Heldenplatz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.07_055, name: Volksgarten, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.07_056, name: Stadtpark Wien, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.07_057, name: Burggarten, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.07_058, name: Augarten, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.07_059, name: Donauinsel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.07_060, name: Kahlenberg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.07_061, name: Leopoldsberg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.07_062, name: Lainzer Tiergarten, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.07_063, name: Hermesvilla, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.07_064, name: Haus des Meeres, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.07_065, name: KunstHausWien, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.07_066, name: Technisches Museum Wien, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.07_067, name: Heeresgeschichtliches Museum, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.07_068, name: Österreichische Nationalbibliothek, aliase: [ Osterreichische Nationalbibliothek ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.07_069, name: Universität Wien, aliase: [ Universitat Wien ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.07_070, name: Ankeruhr, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.07_071, name: Mozarthaus Vienna, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.07_072, name: Sigmund-Freud-Museum, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.07_073, name: Gasometer Wien, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.07_074, name: DC Tower, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.07_075, name: Graben, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.07_076, name: Kohlmarkt, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.07_077, name: Kärntner Straße, aliase: [ Karntner Strasse ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.07_078, name: Mariahilfer Straße, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.07_079, name: Spittelberg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.07_080, name: Grinzing, aliase: [], pv_monat: null, status: Aktivno }

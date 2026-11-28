@@ -66,12 +66,14 @@ export type Tag = {
 };
 
 // Sprint 10b: izdanje igre (content/spiele.yaml)
-export type SpielInfo = { id: string; name: string; kurz: string; art: string; pfad: string; start?: string; laender?: string[] };
+// sprache/zeitzone: Sprint 37 (jezik sučelja i pitanja, zona domicilne države) – stari podaci bez polja: de-DE, Europe/Berlin
+export type SpielInfo = { id: string; name: string; kurz: string; art: string; pfad: string; start?: string; laender?: string[]; sprache?: string; zeitzone?: string };
 
 export type Spieldaten = {
   generiert: string;
   spiel?: SpielInfo;
   spiele?: SpielInfo[];
+  katalog_gruppen?: Record<string, string | null>; // Sprint 37-10: grupa Kataloga → područje
   regeln: Regeln;
   netz: Netz;
   felder: Feld[];

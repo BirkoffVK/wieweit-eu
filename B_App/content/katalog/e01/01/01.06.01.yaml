@@ -15,31 +15,80 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 01 Geografie Deutschlands - kontrolirana verzija.xlsx#01.06
-stand: 2026-11-19
+quelle: 01 Geografie Deutschlands - prosirena verzija.xlsx#01.06
+stand: 2026-11-27
 pv_zeitraum: 60 dana do 2026-11-19
 leichtigkeit: 8
 frage_quelle: Nenne eine Stadt in der Metropolregion Rhein-Ruhr.
 antworten:
-  - { code: 01.06.01_001, name: Köln, aliase: [], pv_monat: 36090, pv_quelle: wiki, status: Pregled }
-  - { code: 01.06.01_002, name: Düsseldorf, aliase: [], pv_monat: 28875, pv_quelle: wiki, status: Pregled }
-  - { code: 01.06.01_008, name: Bonn, aliase: [], pv_monat: 19770, pv_quelle: wiki, status: Pregled }
-  - { code: 01.06.01_004, name: Essen, aliase: [], pv_monat: 19620, pv_quelle: wiki, status: Pregled }
-  - { code: 01.06.01_003, name: Dortmund, aliase: [], pv_monat: 18360, pv_quelle: wiki, status: Pregled }
-  - { code: 01.06.01_007, name: Wuppertal, aliase: [], pv_monat: 17895, pv_quelle: wiki, status: Pregled }
-  - { code: 01.06.01_005, name: Duisburg, aliase: [], pv_monat: 15795, pv_quelle: wiki, status: Pregled }
-  - { code: 01.06.01_010, name: Mönchengladbach, aliase: [], pv_monat: 13995, pv_quelle: wiki, status: Pregled }
-  - { code: 01.06.01_013, name: Hagen, aliase: [], pv_monat: 13755, pv_quelle: wiki, status: Pregled }
-  - { code: 01.06.01_009, name: Krefeld, aliase: [], pv_monat: 12645, pv_quelle: wiki, status: Pregled }
-  - { code: 01.06.01_012, name: Gelsenkirchen, aliase: [], pv_monat: 12645, pv_quelle: wiki, status: Pregled }
-  - { code: 01.06.01_006, name: Bochum, aliase: [], pv_monat: 12135, pv_quelle: wiki, status: Pregled }
-  - { code: 01.06.01_011, name: Oberhausen, aliase: [], pv_monat: 9915, pv_quelle: wiki, status: Pregled }
-  - { code: 01.06.01_015, name: Solingen, aliase: [], pv_monat: 9900, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 01.06.01_017, name: Mülheim an der Ruhr, aliase: [], pv_monat: 9390, pv_quelle: wiki, status: Pregled }
-  - { code: 01.06.01_019, name: Neuss, aliase: [], pv_monat: 8910, pv_quelle: wiki, status: Pregled }
-  - { code: 01.06.01_014, name: Leverkusen, aliase: [], pv_monat: 8430, pv_quelle: wiki, status: Pregled }
-  - { code: 01.06.01_018, name: Herne, aliase: [], pv_monat: 7395, pv_quelle: wiki, status: Pregled }
-  - { code: 01.06.01_016, name: Remscheid, aliase: [], pv_monat: 6960, pv_quelle: wiki, status: Pregled, jackpot: true }
+  - { code: 01.06.01_001, name: Köln, aliase: [], pv_monat: 36090, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.06.01_002, name: Düsseldorf, aliase: [], pv_monat: 28875, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.06.01_008, name: Bonn, aliase: [], pv_monat: 19770, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.06.01_004, name: Essen, aliase: [], pv_monat: 19620, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.06.01_003, name: Dortmund, aliase: [], pv_monat: 18360, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.06.01_007, name: Wuppertal, aliase: [], pv_monat: 17895, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.06.01_005, name: Duisburg, aliase: [], pv_monat: 15795, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.06.01_010, name: Mönchengladbach, aliase: [], pv_monat: 13995, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.06.01_013, name: Hagen, aliase: [], pv_monat: 13755, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.06.01_009, name: Krefeld, aliase: [], pv_monat: 12645, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.06.01_012, name: Gelsenkirchen, aliase: [], pv_monat: 12645, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.06.01_006, name: Bochum, aliase: [], pv_monat: 12135, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.06.01_011, name: Oberhausen, aliase: [], pv_monat: 9915, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.06.01_015, name: Solingen, aliase: [], pv_monat: 9900, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.06.01_017, name: Mülheim an der Ruhr, aliase: [], pv_monat: 9390, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.06.01_019, name: Neuss, aliase: [], pv_monat: 8910, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.06.01_014, name: Leverkusen, aliase: [], pv_monat: 8430, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.06.01_018, name: Herne, aliase: [], pv_monat: 7395, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.06.01_016, name: Remscheid, aliase: [], pv_monat: 6960, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.06.01_020, name: Hamm, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_021, name: Bottrop, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_022, name: Recklinghausen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_023, name: Bergisch Gladbach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_024, name: Moers, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_025, name: Witten, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_026, name: Ratingen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_027, name: Lünen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_028, name: Marl, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_029, name: Velbert, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_030, name: Viersen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_031, name: Gladbeck, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_032, name: Dorsten, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_033, name: Castrop-Rauxel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_034, name: Troisdorf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_035, name: Kerpen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_036, name: Dormagen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_037, name: Grevenbroich, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_038, name: Herten, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_039, name: Bergheim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_040, name: Hürth, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_041, name: Langenfeld (Rheinland), aliase: [ Langenfeld ], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_042, name: Unna, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_043, name: Wesel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_044, name: Euskirchen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_045, name: Pulheim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_046, name: Meerbusch, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_047, name: Hilden, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_048, name: Sankt Augustin, aliase: [ St. Augustin ], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_049, name: Hattingen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_050, name: Dinslaken, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_051, name: Frechen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_052, name: Bornheim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_053, name: Erftstadt, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_054, name: Kamen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_055, name: Hennef (Sieg), aliase: [ Hennef ], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_056, name: Brühl (Rheinland), aliase: [ Brühl ], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_057, name: Erkrath, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_058, name: Monheim am Rhein, aliase: [ Monheim ], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_059, name: Willich, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_060, name: Mettmann, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_061, name: Schwerte, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_062, name: Bergkamen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_063, name: Wesseling, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_064, name: Siegburg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_065, name: Königswinter, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_066, name: Bad Honnef, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_067, name: Wermelskirchen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.01_068, name: Leichlingen (Rheinland), aliase: [ Leichlingen ], pv_monat: null, status: Aktivno }

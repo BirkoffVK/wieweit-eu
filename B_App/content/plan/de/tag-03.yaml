@@ -1,59 +1,49 @@
 # Tag 3 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
 # (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
 # Paare:
-#   Bonn – Sylt: 756 km über Paderborn, Kassel
-#   Bonn – Dresden: 707 km über Erfurt, Magdeburg
-#   Sylt – Dresden: 837 km über Kassel
+#   Sylt – Leipzig: 746 km über Kassel
+#   Sylt – Freiburg im Breisgau: 970 km über Osnabrück
+#   Leipzig – Freiburg im Breisgau: 712 km über Heilbronn, Ulm
 format: 2
 tag: 3
 netz: de
 stationen:
-  - bonn
   - sylt
-  - dresden
+  - leipzig
+  - freiburg
 trassen:
-  bonn>sylt:
-    ueber: [paderborn, kassel]
-    km: 756
-    ids: [bonn, siegen, paderborn, kassel, goettingen, goslar, braunschweig, lueneburg, hamburg, kiel, flensburg, sylt]
-  sylt>bonn:
-    ueber: [kassel, paderborn]
-    km: 756
-    ids: [sylt, flensburg, kiel, hamburg, lueneburg, braunschweig, goslar, goettingen, kassel, paderborn, siegen, bonn]
-  bonn>dresden:
-    ueber: [erfurt, magdeburg]
-    km: 707
-    ids: [bonn, siegen, marburg, fulda, eisenach, erfurt, wernigerode, magdeburg, halle, leipzig, chemnitz, dresden]
-  dresden>bonn:
-    ueber: [magdeburg, erfurt]
-    km: 707
-    ids: [dresden, chemnitz, leipzig, halle, magdeburg, wernigerode, erfurt, eisenach, fulda, marburg, siegen, bonn]
-  sylt>dresden:
+  sylt>leipzig:
     ueber: [kassel]
-    km: 837
-    ids: [sylt, flensburg, kiel, hamburg, lueneburg, braunschweig, goslar, goettingen, kassel, eisenach, erfurt, jena, zwickau, chemnitz, dresden]
-  dresden>sylt:
+    km: 746
+    ids: [sylt, flensburg, kiel, hamburg, lueneburg, braunschweig, goslar, goettingen, kassel, eisenach, erfurt, jena, leipzig]
+  leipzig>sylt:
     ueber: [kassel]
-    km: 837
-    ids: [dresden, chemnitz, zwickau, jena, erfurt, eisenach, kassel, goettingen, goslar, braunschweig, lueneburg, hamburg, kiel, flensburg, sylt]
+    km: 746
+    ids: [leipzig, jena, erfurt, eisenach, kassel, goettingen, goslar, braunschweig, lueneburg, hamburg, kiel, flensburg, sylt]
+  sylt>freiburg:
+    ueber: [osnabrueck]
+    km: 970
+    ids: [sylt, flensburg, kiel, hamburg, bremen, osnabrueck, bielefeld, paderborn, marburg, frankfurt, wiesbaden, mainz, mannheim, heidelberg, karlsruhe, baden_baden, freiburg]
+  freiburg>sylt:
+    ueber: [osnabrueck]
+    km: 970
+    ids: [freiburg, baden_baden, karlsruhe, heidelberg, mannheim, mainz, wiesbaden, frankfurt, marburg, paderborn, bielefeld, osnabrueck, bremen, hamburg, kiel, flensburg, sylt]
+  leipzig>freiburg:
+    ueber: [heilbronn, ulm]
+    km: 712
+    ids: [leipzig, zwickau, bayreuth, bamberg, wuerzburg, heilbronn, stuttgart, goeppingen, ulm, konstanz, freiburg]
+  freiburg>leipzig:
+    ueber: [ulm, heilbronn]
+    km: 712
+    ids: [freiburg, konstanz, ulm, goeppingen, stuttgart, heilbronn, wuerzburg, bamberg, bayreuth, zwickau, leipzig]
 hinfahrt:
-  - trendsport
-  - flagge_de
-  - greifvoegel
-  - inseln_de
-  - hausmittel
-  - offen_badezimmer
-  - salatsorten
-  - schiller_werke
-rueckfahrt:
-  - offen_ausrede
-  - energiequellen
-  - kopfbedeckungen
-  - laender_afrika
-  - polartiere
-  - beeren
-  - opern
-  - sportereignisse
+  - kat_e01_05_01_02
+  - whisky
+  - kat_e01_12_05_09
+  - kat_e01_15_05_05
+  - kat_e01_13_02_01
+  - kat_e01_22_06_08
+  - kat_e01_03_06_07
+  - kat_e01_20_04_07
 routenfrage:
-  ersetzt_platz: 7
-  rueck_ersetzt_platz: 2
+  ersetzt_platz: 3

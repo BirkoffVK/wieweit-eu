@@ -15,36 +15,64 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 17 Traditionen, Feste & Jahreszeiten.xlsx#17.03
-stand: 2026-11-20
+quelle: 17 Traditionen, Feste & Jahreszeiten - prosirena verzija.xlsx#17.03
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 10
 frage_quelle: Nenne ein Tier, das man besonders mit Ostern und dem Frühling verbindet.
 antworten:
-  - { code: 17.03.10_001, name: Osterhase, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.10_002, name: Hase, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.10_003, name: Kaninchen, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.10_004, name: Küken, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.10_005, name: Huhn, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.10_006, name: Lamm, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.10_007, name: Schaf, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.10_008, name: Entenküken, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.10_009, name: Ente, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.10_010, name: Gans, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.10_011, name: Storch, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.10_012, name: Schwalbe, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.10_013, name: Biene, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.10_014, name: Hummel, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.10_015, name: Schmetterling, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.10_016, name: Marienkäfer, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.10_017, name: Igel, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 17.03.10_018, name: Frosch, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.10_019, name: Kröte, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.10_020, name: Reh, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.10_021, name: Rehkitz, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.10_022, name: Kalb, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.10_023, name: Fohlen, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 17.03.10_024, name: Lerche, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 17.03.10_001, name: Osterhase, aliase: [], pv_monat: 30000, status: Neaktivno, pv_quelle: rang }
+  - { code: 17.03.10_002, name: Hase, aliase: [ Osterhase ], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_003, name: Kaninchen, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_004, name: Küken, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_005, name: Huhn, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_006, name: Lamm, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_007, name: Schaf, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_008, name: Entenküken, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_009, name: Ente, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_010, name: Gans, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_011, name: Storch, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_012, name: Schwalbe, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_013, name: Biene, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_014, name: Hummel, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_015, name: Schmetterling, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_016, name: Marienkäfer, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_017, name: Igel, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 17.03.10_018, name: Frosch, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_019, name: Kröte, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_020, name: Reh, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_021, name: Rehkitz, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_022, name: Kalb, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_023, name: Fohlen, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 17.03.10_024, name: Lerche, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_025, name: Feldhase, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_026, name: Hahn, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_027, name: Zicklein, aliase: [ Ziege ], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_028, name: Ferkel, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_029, name: Kranich, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_030, name: Kuckuck, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_031, name: Amsel, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_032, name: Star, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_033, name: Rotkehlchen, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_034, name: Meise, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_035, name: Spatz, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_036, name: Taube, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_037, name: Schwan, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_038, name: Zitronenfalter, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_039, name: Maikäfer, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_040, name: Ameise, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_041, name: Regenwurm, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_042, name: Schnecke, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_043, name: Eidechse, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_044, name: Molch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_045, name: Kaulquappe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_046, name: Eichhörnchen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_047, name: Maulwurf, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_048, name: Fuchs, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_049, name: Dachs, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_050, name: Fledermaus, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_051, name: Siebenschläfer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.10_052, name: Murmeltier, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

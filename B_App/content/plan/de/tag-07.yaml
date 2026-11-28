@@ -1,59 +1,49 @@
 # Tag 7 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
 # (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
 # Paare:
-#   Görlitz – Kiel: 703 km über Potsdam, Halle (Saale)
-#   Görlitz – Freiburg im Breisgau: 925 km über Braunschweig
-#   Kiel – Freiburg im Breisgau: 957 km über Bremen, Bamberg
+#   Frankfurt (Oder) – Mannheim: 787 km über Bielefeld
+#   Frankfurt (Oder) – Sylt: 737 km über Halle (Saale)
+#   Mannheim – Sylt: 1000 km über Karlsruhe, Trier
 format: 2
 tag: 7
 netz: de
 stationen:
-  - goerlitz
-  - kiel
-  - freiburg
+  - frankfurt_oder
+  - mannheim
+  - sylt
 trassen:
-  goerlitz>kiel:
-    ueber: [potsdam, halle]
-    km: 703
-    ids: [goerlitz, cottbus, berlin, potsdam, wittenberg, halle, magdeburg, schwerin, luebeck, kiel]
-  kiel>goerlitz:
-    ueber: [halle, potsdam]
-    km: 703
-    ids: [kiel, luebeck, schwerin, magdeburg, halle, wittenberg, potsdam, berlin, cottbus, goerlitz]
-  goerlitz>freiburg:
-    ueber: [braunschweig]
-    km: 925
-    ids: [goerlitz, cottbus, wittenberg, magdeburg, braunschweig, goslar, goettingen, kassel, marburg, frankfurt, wiesbaden, mainz, mannheim, heidelberg, karlsruhe, baden_baden, freiburg]
-  freiburg>goerlitz:
-    ueber: [braunschweig]
-    km: 925
-    ids: [freiburg, baden_baden, karlsruhe, heidelberg, mannheim, mainz, wiesbaden, frankfurt, marburg, kassel, goettingen, goslar, braunschweig, magdeburg, wittenberg, cottbus, goerlitz]
-  kiel>freiburg:
-    ueber: [bremen, bamberg]
-    km: 957
-    ids: [kiel, hamburg, bremen, hannover, braunschweig, goslar, wernigerode, erfurt, bamberg, wuerzburg, heilbronn, stuttgart, tuebingen, freiburg]
-  freiburg>kiel:
-    ueber: [bamberg, bremen]
-    km: 957
-    ids: [freiburg, tuebingen, stuttgart, heilbronn, wuerzburg, bamberg, erfurt, wernigerode, goslar, braunschweig, hannover, bremen, hamburg, kiel]
+  frankfurt_oder>mannheim:
+    ueber: [bielefeld]
+    km: 787
+    ids: [frankfurt_oder, berlin, potsdam, wittenberg, magdeburg, braunschweig, hannover, bielefeld, paderborn, marburg, frankfurt, wiesbaden, mainz, mannheim]
+  mannheim>frankfurt_oder:
+    ueber: [bielefeld]
+    km: 787
+    ids: [mannheim, mainz, wiesbaden, frankfurt, marburg, paderborn, bielefeld, hannover, braunschweig, magdeburg, wittenberg, potsdam, berlin, frankfurt_oder]
+  frankfurt_oder>sylt:
+    ueber: [halle]
+    km: 737
+    ids: [frankfurt_oder, berlin, potsdam, wittenberg, halle, magdeburg, schwerin, luebeck, kiel, flensburg, sylt]
+  sylt>frankfurt_oder:
+    ueber: [halle]
+    km: 737
+    ids: [sylt, flensburg, kiel, luebeck, schwerin, magdeburg, halle, wittenberg, potsdam, berlin, frankfurt_oder]
+  mannheim>sylt:
+    ueber: [karlsruhe, trier]
+    km: 1000
+    ids: [mannheim, heidelberg, karlsruhe, kaiserslautern, saarbruecken, trier, koblenz, siegen, paderborn, hannover, lueneburg, hamburg, kiel, flensburg, sylt]
+  sylt>mannheim:
+    ueber: [trier, karlsruhe]
+    km: 1000
+    ids: [sylt, flensburg, kiel, hamburg, lueneburg, hannover, paderborn, siegen, koblenz, trier, saarbruecken, kaiserslautern, karlsruhe, heidelberg, mannheim]
 hinfahrt:
-  - golf_begriffe
-  - brotsorten
-  - handwerksberufe
-  - bundeslaender_de
-  - offen_volksfest
-  - geometrische_formen
-  - schmetterlinge
-  - komiker
-rueckfahrt:
-  - schulfaecher
-  - muster_tiere
-  - offen_handschuhfach
-  - staedte_frankreich
-  - obstsorten
-  - autoteile
-  - tennisspieler
-  - shakespeare_werke
+  - kat_e01_09_06_08
+  - kat_e01_18_04_04
+  - kat_e01_04_05_05
+  - kat_e01_24_03_07
+  - kat_e01_05_05_03
+  - kat_e01_17_02_09
+  - kat_e01_16_04_01
+  - kat_e01_12_04_01
 routenfrage:
-  ersetzt_platz: 5
-  rueck_ersetzt_platz: 5
+  ersetzt_platz: 6

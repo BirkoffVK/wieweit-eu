@@ -1,0 +1,49 @@
+# Tag 22 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Neubrandenburg – Berchtesgaden: 784 km über Magdeburg
+#   Neubrandenburg – Siegen: 736 km über Leipzig, Dortmund
+#   Berchtesgaden – Siegen: 798 km über Heilbronn, Paderborn
+format: 2
+tag: 22
+netz: de
+stationen:
+  - neubrandenburg
+  - berchtesgaden
+  - siegen
+trassen:
+  neubrandenburg>berchtesgaden:
+    ueber: [magdeburg]
+    km: 784
+    ids: [neubrandenburg, neuruppin, magdeburg, halle, jena, bayreuth, nuernberg, ingolstadt, muenchen, berchtesgaden]
+  berchtesgaden>neubrandenburg:
+    ueber: [magdeburg]
+    km: 784
+    ids: [berchtesgaden, muenchen, ingolstadt, nuernberg, bayreuth, jena, halle, magdeburg, neuruppin, neubrandenburg]
+  neubrandenburg>siegen:
+    ueber: [leipzig, dortmund]
+    km: 736
+    ids: [neubrandenburg, neuruppin, potsdam, wittenberg, leipzig, jena, erfurt, eisenach, kassel, paderborn, dortmund, siegen]
+  siegen>neubrandenburg:
+    ueber: [dortmund, leipzig]
+    km: 736
+    ids: [siegen, dortmund, paderborn, kassel, eisenach, erfurt, jena, leipzig, wittenberg, potsdam, neuruppin, neubrandenburg]
+  berchtesgaden>siegen:
+    ueber: [heilbronn, paderborn]
+    km: 798
+    ids: [berchtesgaden, muenchen, augsburg, ulm, goeppingen, stuttgart, heilbronn, wuerzburg, fulda, kassel, paderborn, siegen]
+  siegen>berchtesgaden:
+    ueber: [paderborn, heilbronn]
+    km: 798
+    ids: [siegen, paderborn, kassel, fulda, wuerzburg, heilbronn, stuttgart, goeppingen, ulm, augsburg, muenchen, berchtesgaden]
+hinfahrt:
+  - kat_e01_09_01_05
+  - kat_e01_22_04_07
+  - kat_e01_01_02_07
+  - kat_e01_07_05_05
+  - kat_e01_21_03_05
+  - kat_e01_18_03_08
+  - kat_e01_17_04_05
+  - kat_e01_13_02_03
+routenfrage:
+  ersetzt_platz: 1

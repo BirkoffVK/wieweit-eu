@@ -15,41 +15,73 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 11 Gesundheit, Medizin & Körperpflege.xlsx#11.04
-stand: 2026-11-20
+quelle: 11 Gesundheit, Medizin & Körperpflege - prosirena verzija.xlsx#11.04
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 9
 frage_quelle: Nenne ein Hausmittel gegen Sonnenbrand oder Insektenstiche.
 antworten:
-  - { code: 11.04.08_001, name: Kühlen, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 11.04.08_002, name: Kalter Umschlag, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 11.04.08_003, name: Feuchter Umschlag, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 11.04.08_004, name: Kühlkompresse, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 11.04.08_005, name: Kühles Wasser, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 11.04.08_006, name: Feuchtes Tuch, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 11.04.08_007, name: Aloe-vera-Gel, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 11.04.08_008, name: Aloe-vera-Creme, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 11.04.08_009, name: After-Sun-Lotion, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 11.04.08_010, name: Feuchtigkeitsspendende Lotion, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 11.04.08_011, name: Quarkwickel, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 11.04.08_012, name: Quarkauflage, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 11.04.08_013, name: Joghurtauflage, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 11.04.08_014, name: Schwarztee-Umschlag, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 11.04.08_015, name: Kamillentee-Umschlag, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 11.04.08_016, name: Ringelblumensalbe, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 11.04.08_017, name: Kühlgel, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 11.04.08_018, name: Kühlpad, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 11.04.08_019, name: Insektenstichgel, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 11.04.08_020, name: Juckreizstillende Creme, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 11.04.08_021, name: Kühlstift, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
-  - { code: 11.04.08_022, name: Kältepackung, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
-  - { code: 11.04.08_023, name: Schatten, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
-  - { code: 11.04.08_024, name: Sonne meiden, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
-  - { code: 11.04.08_025, name: Insektenstichpflaster, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
-  - { code: 11.04.08_026, name: Hydrocortisoncreme, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
-  - { code: 11.04.08_027, name: Antihistamin-Gel, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
-  - { code: 11.04.08_028, name: Kühles Bad, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
-  - { code: 11.04.08_029, name: Kühle Dusche, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 11.04.08_001, name: Kühlen, aliase: [ Kuhlen ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_002, name: Kalter Umschlag, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_003, name: Feuchter Umschlag, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_004, name: Kühlkompresse, aliase: [ Kuhlkompresse ], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_005, name: Kühles Wasser, aliase: [ Kuhles Wasser ], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_006, name: Feuchtes Tuch, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_007, name: Aloe-vera-Gel, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_008, name: Aloe-vera-Creme, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_009, name: After-Sun-Lotion, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_010, name: Feuchtigkeitsspendende Lotion, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_011, name: Quarkwickel, aliase: [ Quarkauflage ], pv_monat: 4123, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 11.04.08_012, name: Quarkauflage, aliase: [], pv_monat: 3381, status: Neaktivno, pv_quelle: rang }
+  - { code: 11.04.08_013, name: Joghurtauflage, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_014, name: Schwarztee-Umschlag, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 11.04.08_015, name: Kamillentee-Umschlag, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_016, name: Ringelblumensalbe, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_017, name: Kühlgel, aliase: [ Kuhlgel ], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_018, name: Kühlpad, aliase: [ Kuhlpad ], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_019, name: Insektenstichgel, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_020, name: Juckreizstillende Creme, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_021, name: Kühlstift, aliase: [ Kuhlstift ], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_022, name: Kältepackung, aliase: [ Kaltepackung ], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_023, name: Schatten, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_024, name: Sonne meiden, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_025, name: Insektenstichpflaster, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_026, name: Hydrocortisoncreme, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_027, name: Antihistamin-Gel, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_028, name: Kühles Bad, aliase: [ Kuhles Bad ], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_029, name: Kühle Dusche, aliase: [ Kuhle Dusche ], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_030, name: Zwiebel, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_031, name: Aufgeschnittene Zwiebel, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_032, name: Zwiebelsaft, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_033, name: Spitzwegerich, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_034, name: Spitzwegerichblatt, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_035, name: Essig, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_036, name: Essigumschlag, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_037, name: Apfelessig, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_038, name: Eiswürfel, aliase: [ Eiswurfel ], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_039, name: Stichheiler, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_040, name: Hitzestift, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_041, name: Wärmestift, aliase: [ Warmestift ], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_042, name: Spucke, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_043, name: Speichel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_044, name: Zitronensaft, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_045, name: Natronpaste, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_046, name: Salzwasser, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_047, name: Honig, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_048, name: Gurkenscheiben, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_049, name: Kartoffelscheiben, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_050, name: Buttermilch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_051, name: Kefir, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_052, name: Panthenol, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_053, name: Bepanthen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_054, name: Fenistil, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_055, name: Teebaumöl, aliase: [ Teebaumol ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_056, name: Lavendelöl, aliase: [ Lavendelol ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_057, name: Kokosöl, aliase: [ Kokosol ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_058, name: Olivenöl, aliase: [ Olivenol ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_059, name: Grüntee-Umschlag, aliase: [ Gruntee-Umschlag ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_060, name: Viel trinken, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.08_061, name: Nicht kratzen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

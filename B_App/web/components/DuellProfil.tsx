@@ -8,6 +8,8 @@ import { useEffect, useRef, useState } from "react";
 import { DUELL_EVENT, duellGegnerProfil, duellProfil, duellRangliste, type DuellGegnerProfil, type DuellProfil, type DuellRangliste, type DuellThemaStat } from "@/lib/server";
 import { fahrgastOeffnen } from "./Konto";
 import { Tipp } from "./Tipp";
+import { BereichBaum, type BaumZeile } from "./BereichBaum";
+import { HAUPT } from "@/lib/liga";
 
 import { fmtZahl, t, tn } from "@/lib/texte";
 type ThemaText = (b: string) => string;
@@ -114,7 +116,34 @@ function ThemaZeile({ x, themaText }: { x: DuellThemaStat; themaText: ThemaText 
   );
 }
 
+// 37-10b: tema duela → područje (stara područja ostaju svoja; teme 01–24 = grupe Kataloga, content/katalog/e01/gruppen.yaml)
+const PODRUCJA = ["geografie", "natur", "essen", "sport", "kultur", "wissenschaft", "alltag", "offen", "regional"];
+function themenBaum(themen: DuellThemaStat[], themaText: ThemaText): BaumZeile[] {
+  const kg = HAUPT.D.katalog_gruppen ?? {};
+  const proB = new Map<string, { n: number; r: number; unter: DuellThemaStat[] }>();
+  for (const x of themen) {
+    const b = PODRUCJA.includes(x.bereich) ? x.bereich : (kg[x.bereich] ?? x.bereich); // bez rasporeda: tema ostaje sama
+    const z = proB.get(b) ?? { n: 0, r: 0, unter: [] };
+    z.n += x.n;
+    z.r += x.r;
+    if (b !== x.bereich) z.unter.push(x);
+    proB.set(b, z);
+  }
+  const zeile = (key: string, r: number, n: number, unter?: BaumZeile[]): BaumZeile => ({
+    key,
+    name: themaText(key),
+    proz: proz(r, n),
+    wert: `${proz(r, n)} %`,
+    title: t("duell.st_thema_title", { r, n }),
+    unter,
+  });
+  return [...proB.entries()]
+    .map(([b, z]) => zeile(b, z.r, z.n, z.unter.map((u) => zeile(u.bereich, u.r, u.n)).sort((a, c) => c.proz - a.proz)))
+    .sort((a, c) => c.proz - a.proz);
+}
+
 export function StatistikTab({ p, themaText }: { p: DuellProfil | null; themaText: ThemaText }) {
+  const [gegnerOffen, setGegnerOffen] = useState(false); // Kresimir 27. 11. 2026 (12:51): popis protivnika zatvoren, otvara se na dodir
   if (!p) return <p className="leise">{t("allgemein.laedt")}</p>;
   if (p.stufe === "gast") return <GastHinweis />;
   if (!p.wertung.duelle && p.quote == null) return <p className="leise klein">{t("duell.st_leer")}</p>;
@@ -140,7 +169,9 @@ export function StatistikTab({ p, themaText }: { p: DuellProfil | null; themaTex
           </li>
         ))}
       </ul>
-      {p.themen && p.themen.length > 0 && (
+      {/* 37-10b (odluka Kresimira 27. 11. 2026): s punim popisom (Abo) teme u dva stupnja – područje → teme; Konto: najjača i najslabija */}
+      {p.themen && p.themen.length > 2 && <BereichBaum zeilen={themenBaum(p.themen, themaText)} />}
+      {p.themen && p.themen.length > 0 && p.themen.length <= 2 && (
         <ul className="dp-themen">
           {p.themen.map((x) => (
             <ThemaZeile key={x.bereich} x={x} themaText={themaText} />
@@ -148,6 +179,11 @@ export function StatistikTab({ p, themaText }: { p: DuellProfil | null; themaTex
         </ul>
       )}
       {p.gegner && p.gegner.length > 0 && (
+        <button type="button" className="dp-gegner-knopf" aria-expanded={gegnerOffen} onClick={() => setGegnerOffen(!gegnerOffen)}>
+          {t("duell.st_gegner_liste", { n: p.gegner.length })} <span aria-hidden>{gegnerOffen ? "▾" : "▸"}</span>
+        </button>
+      )}
+      {gegnerOffen && p.gegner && p.gegner.length > 0 && (
         <ul className="dp-gegner">
           {p.gegner.map((g) => (
             <li key={g.user}>

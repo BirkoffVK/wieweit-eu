@@ -46,7 +46,7 @@ import {
   type Uebersicht,
   type Umgebung,
 } from "./seiten";
-import { t as T } from "./texte";
+import { t as T, mitUiSprache, uiAusAnfrage } from "./texte";
 import { erfolgPfad, seiteErfolg, seiteErfolge, type ErfolgeOeff } from "./erfolge";
 
 export interface Env {
@@ -104,6 +104,13 @@ const mitSpiel = (args: Record<string, unknown>, spiel = SPIEL) => (spiel === "d
 const MIN = 60;
 const STUNDE = 60 * MIN;
 
+// Sprint 40c: HTML u Cloudflare cacheu ostaje (max-age u `antwort`), ali preglednik ga svaki put provjerava (no-cache) –
+// nakon objave nitko ne gleda staru stranicu iz vlastitog preglednika. CSS/JS/SVG i dalje dugo u pregledniku (?v= u HTML-u).
+function fuerBrowser(r: Response): Response {
+  const n = new Response(r.body, r);
+  n.headers.set("Cache-Control", "no-cache");
+  return n;
+}
 function antwort(body: string, typ: string, sekunden: number, status = 200): Response {
   return new Response(body, {
     status,
@@ -190,7 +197,14 @@ async function seite(req: Request, env: Env, u: Umgebung, pfad: string, liga: st
 }
 
 export default {
-  async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+  // 44-01: jezik sučelja iz kolačića vrijedi za cijeli zahtjev (i nakon await)
+  fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    const ui = uiAusAnfrage(req);
+    return mitUiSprache(ui, () => anfrage(req, env, ctx, ui));
+  },
+} satisfies ExportedHandler<Env>;
+
+async function anfrage(req: Request, env: Env, ctx: ExecutionContext, ui: string): Promise<Response> {
     const url = new URL(req.url);
     const pfad = url.pathname;
     if (pfad === "/api/zone" && req.method === "POST") return zoneMelden(req, env); // Sprint 37-05
@@ -213,7 +227,7 @@ export default {
     const reisenRegio = !!(rr && ligaAusRegio(rr[1]));
 
     // statično iz Workera
-    if (pfad === "/de/reisen/stil.css") return antwort(stil(daten.cssVars), "text/css", 24 * STUNDE);
+    if (pfad === "/de/reisen/stil.css") return antwort(stil(daten.cssVars, (daten as { kopfCss?: string }).kopfCss ?? ""), "text/css", 24 * STUNDE);
     if (pfad === "/de/reisen/fahrt.js") return antwort(KLIENT_JS, "text/javascript", STUNDE);
     if (pfad === "/de/reisen/karte-de.svg") return antwort(karteSvg(), "image/svg+xml", 7 * 24 * STUNDE);
     // Sprint 16: osnovne karte Regio liga za stranice kolodvora (/de/reisen/karte-de-regio-<ime>.svg)
@@ -247,13 +261,15 @@ export default {
     const ligaParam = url.searchParams.get("liga");
     const liga = pfad === "/de/bahnhof/" && ligaParam && SPIELE.some((s) => s.id === ligaParam) ? ligaParam : null;
     const cache = caches.default;
-    const kljuc = new Request(`${url.origin}${pfad}${liga ? `?liga=${liga}` : ""}`, { method: "GET" });
+    // Sprint 40c: verzija objave u ključu – svaki deploy počinje s praznim cacheom
+    // 44-01: drugi jezik sučelja (kolačić) = druga stranica u cacheu
+    const kljuc = new Request(`${url.origin}${pfad}?v=${daten.version}${liga ? `&liga=${liga}` : ""}${ui ? `&ui=${encodeURIComponent(ui)}` : ""}`, { method: "GET" });
     const pogodak = await cache.match(kljuc);
-    if (pogodak) return pogodak;
+    if (pogodak) return fuerBrowser(pogodak);
     try {
       const r = await seite(req, env, u, pfad, liga);
       ctx.waitUntil(cache.put(kljuc, r.clone()));
-      return r;
+      return fuerBrowser(r);
     } catch (e) {
       console.error("reisen", pfad, e);
       return new Response(T("worker.nicht_erreichbar"), {
@@ -261,5 +277,4 @@ export default {
         headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", "Retry-After": "60" },
       });
     }
-  },
-} satisfies ExportedHandler<Env>;
+}

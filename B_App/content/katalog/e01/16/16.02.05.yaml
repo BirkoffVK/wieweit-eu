@@ -9,45 +9,70 @@ code: 16.02.05
 edition: "01"
 gruppe: "16"
 untergruppe: "16.02"
-frage: Nenne einen bekannten E-Mail-Anbieter (z. B. Gmail, GMX, Web.de).
+frage: Nenne einen bekannten E-Mail-Anbieter.
 grenzen: null
 bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 16 Digitales, Internet & Gaming.xlsx#16.02
-stand: 2026-11-20
+quelle: 16 Digitales, Internet & Gaming - prosirena verzija.xlsx#16.02
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 9
-frage_quelle: Nenne einen bekannten E-Mail-Anbieter (z. B. Gmail, GMX, Web.de).
+frage_quelle: Nenne einen bekannten E-Mail-Anbieter.
 antworten:
-  - { code: 16.02.05_001, name: Gmail, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.05_002, name: GMX, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.05_003, name: WEB.DE, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.05_004, name: Outlook.com, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.05_005, name: Hotmail, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.05_006, name: Yahoo Mail, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.05_007, name: Proton Mail, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.05_008, name: T-Online Mail, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.05_009, name: iCloud Mail, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.05_010, name: AOL Mail, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.05_011, name: mailbox.org, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.05_012, name: Posteo, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.05_013, name: Fastmail, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.05_014, name: Tuta Mail, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.05_015, name: Zoho Mail, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.05_016, name: Yandex Mail, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.05_017, name: Mail.ru, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 16.02.05_018, name: IONOS E-Mail, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.05_019, name: Strato Mail, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.05_020, name: Runbox, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.05_021, name: StartMail, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.05_022, name: Disroot, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 16.02.05_023, name: GMX.at, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.05_024, name: Bluewin E-Mail, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.05_025, name: Swisscom Bluewin, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.05_026, name: Infomaniak Mail, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.05_027, name: Freenet Mail, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 16.02.05_001, name: Gmail, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_002, name: GMX, aliase: [ GMX.at, GMX.de ], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_003, name: WEB.DE, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_004, name: Outlook.com, aliase: [ Hotmail, Outlook ], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_005, name: Hotmail, aliase: [], pv_monat: 13564, status: Neaktivno, pv_quelle: rang }
+  - { code: 16.02.05_006, name: Yahoo Mail, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_007, name: Proton Mail, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_008, name: T-Online Mail, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_009, name: iCloud Mail, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_010, name: AOL Mail, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_011, name: mailbox.org, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_012, name: Posteo, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_013, name: Fastmail, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_014, name: Tuta Mail, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_015, name: Zoho Mail, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_016, name: Yandex Mail, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_017, name: Mail.ru, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 16.02.05_018, name: IONOS E-Mail, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_019, name: Strato Mail, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_020, name: Runbox, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_021, name: StartMail, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_022, name: Disroot, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 16.02.05_023, name: GMX.at, aliase: [], pv_monat: 381, status: Neaktivno, pv_quelle: rang }
+  - { code: 16.02.05_024, name: Bluewin E-Mail, aliase: [ Swisscom Bluewin, Bluewin ], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_025, name: Swisscom Bluewin, aliase: [], pv_monat: 256, status: Neaktivno, pv_quelle: rang }
+  - { code: 16.02.05_026, name: Infomaniak Mail, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_027, name: Freenet Mail, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_028, name: mail.de, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_029, name: Vodafone E-Mail, aliase: [ Arcor Mail ], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_030, name: O2 Mail, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_031, name: 1&1 Mail, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_032, name: Eclipso, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_033, name: Host Europe, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_034, name: All-Inkl, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_035, name: Hetzner, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_036, name: A1.net, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_037, name: Sunrise Mail, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_038, name: Hispeed, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_039, name: Mail.com, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_040, name: Hey, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_041, name: Mailfence, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_042, name: Soverin, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_043, name: Kolab Now, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_044, name: Skiff, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_045, name: Seznam Email, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_046, name: WP Poczta, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_047, name: Onet Poczta, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_048, name: Orange Mail, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_049, name: Libero Mail, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_050, name: QQ Mail, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_051, name: 163 Mail, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.05_052, name: Naver Mail, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

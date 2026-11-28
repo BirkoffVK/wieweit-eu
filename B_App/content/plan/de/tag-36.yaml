@@ -1,0 +1,49 @@
+# Tag 36 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Bonn – Potsdam: 710 km über Hamburg
+#   Bonn – Berchtesgaden: 726 km über Marburg, Stuttgart
+#   Potsdam – Berchtesgaden: 805 km über Göttingen
+format: 2
+tag: 36
+netz: de
+stationen:
+  - bonn
+  - potsdam
+  - berchtesgaden
+trassen:
+  bonn>potsdam:
+    ueber: [hamburg]
+    km: 710
+    ids: [bonn, koeln, duesseldorf, essen, dortmund, muenster, osnabrueck, bremen, hamburg, luebeck, schwerin, neuruppin, potsdam]
+  potsdam>bonn:
+    ueber: [hamburg]
+    km: 710
+    ids: [potsdam, neuruppin, schwerin, luebeck, hamburg, bremen, osnabrueck, muenster, dortmund, essen, duesseldorf, koeln, bonn]
+  bonn>berchtesgaden:
+    ueber: [marburg, stuttgart]
+    km: 726
+    ids: [bonn, siegen, marburg, frankfurt, wiesbaden, mainz, mannheim, heidelberg, heilbronn, stuttgart, goeppingen, ulm, augsburg, muenchen, berchtesgaden]
+  berchtesgaden>bonn:
+    ueber: [stuttgart, marburg]
+    km: 726
+    ids: [berchtesgaden, muenchen, augsburg, ulm, goeppingen, stuttgart, heilbronn, heidelberg, mannheim, mainz, wiesbaden, frankfurt, marburg, siegen, bonn]
+  potsdam>berchtesgaden:
+    ueber: [goettingen]
+    km: 805
+    ids: [potsdam, wittenberg, magdeburg, wernigerode, goslar, goettingen, eisenach, bamberg, nuernberg, ingolstadt, muenchen, berchtesgaden]
+  berchtesgaden>potsdam:
+    ueber: [goettingen]
+    km: 805
+    ids: [berchtesgaden, muenchen, ingolstadt, nuernberg, bamberg, eisenach, goettingen, goslar, wernigerode, magdeburg, wittenberg, potsdam]
+hinfahrt:
+  - sossen
+  - kat_e01_21_05_06
+  - kat_e01_05_06_03
+  - kat_e01_13_06_06
+  - kat_e01_12_06_06
+  - kat_e01_18_04_06
+  - kat_e01_23_04_07
+  - kat_e01_16_05_02
+routenfrage:
+  ersetzt_platz: 3

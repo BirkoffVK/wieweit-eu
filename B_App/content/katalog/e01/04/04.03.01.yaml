@@ -15,38 +15,60 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
+status: bereit
 freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-06
+    spiel: de
+    tag: 21
+  - datum: 2027-01-04
+    spiel: de
+    tag: 50
 status_katalog: Spremno
-quelle: 04 Seen, Berge & Natur.xlsx#04.03
-stand: 2026-11-19
+quelle: 04 Seen, Berge & Natur - prosirena verzija.xlsx#04.03
+stand: 2026-11-27
 pv_zeitraum: 60 dana do 2026-11-19
 leichtigkeit: 8
 frage_quelle: Nenne eine deutsche Insel in der Nordsee.
 antworten:
-  - { code: 04.03.01_005, name: Helgoland, aliase: [], pv_monat: 28155, pv_quelle: wiki, status: Pregled }
-  - { code: 04.03.01_001, name: Sylt, aliase: [], pv_monat: 10860, pv_quelle: wiki, status: Pregled }
-  - { code: 04.03.01_007, name: Norderney, aliase: [], pv_monat: 9915, pv_quelle: wiki, status: Pregled }
-  - { code: 04.03.01_006, name: Borkum, aliase: [], pv_monat: 9345, pv_quelle: wiki, status: Pregled }
-  - { code: 04.03.01_003, name: Amrum, aliase: [], pv_monat: 8205, pv_quelle: wiki, status: Pregled }
-  - { code: 04.03.01_002, name: Föhr, aliase: [], pv_monat: 7050, pv_quelle: wiki, status: Pregled }
-  - { code: 04.03.01_008, name: Juist, aliase: [], pv_monat: 6375, pv_quelle: wiki, status: Pregled }
-  - { code: 04.03.01_009, name: Langeoog, aliase: [], pv_monat: 5865, pv_quelle: wiki, status: Pregled }
-  - { code: 04.03.01_011, name: Wangerooge, aliase: [], pv_monat: 5760, pv_quelle: wiki, status: Pregled }
-  - { code: 04.03.01_026, name: Rømø, aliase: [], pv_monat: 5130, pv_quelle: wiki, status: Pregled }
-  - { code: 04.03.01_015, name: Neuwerk, aliase: [], pv_monat: 4935, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 04.03.01_010, name: Spiekeroog, aliase: [], pv_monat: 4890, pv_quelle: wiki, status: Pregled }
-  - { code: 04.03.01_012, name: Baltrum, aliase: [], pv_monat: 3435, pv_quelle: wiki, status: Pregled }
-  - { code: 04.03.01_018, name: Hooge, aliase: [], pv_monat: 2370, pv_quelle: wiki, status: Pregled }
-  - { code: 04.03.01_004, name: Pellworm, aliase: [], pv_monat: 2175, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 04.03.01_014, name: Mellum, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Pregled }
-  - { code: 04.03.01_019, name: Langeneß, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Pregled }
-  - { code: 04.03.01_013, name: Memmert, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Pregled }
-  - { code: 04.03.01_020, name: Gröde, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Pregled }
-  - { code: 04.03.01_025, name: Scharhörn, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Pregled }
-  - { code: 04.03.01_021, name: Oland, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Pregled }
-  - { code: 04.03.01_016, name: Trischen, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Pregled }
-  - { code: 04.03.01_022, name: Süderoog, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Pregled }
-  - { code: 04.03.01_023, name: Südfall, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Pregled }
-  - { code: 04.03.01_017, name: Nordstrandischmoor, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Pregled }
-  - { code: 04.03.01_024, name: Nigehörn, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Pregled }
+  - { code: 04.03.01_005, name: Helgoland, aliase: [], pv_monat: 28155, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.01_001, name: Sylt, aliase: [], pv_monat: 10860, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.01_007, name: Norderney, aliase: [], pv_monat: 9915, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.01_006, name: Borkum, aliase: [], pv_monat: 9345, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.01_003, name: Amrum, aliase: [], pv_monat: 8205, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.01_002, name: Föhr, aliase: [ Fohr ], pv_monat: 7050, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.01_008, name: Juist, aliase: [], pv_monat: 6375, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.01_009, name: Langeoog, aliase: [], pv_monat: 5865, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.01_011, name: Wangerooge, aliase: [], pv_monat: 5760, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.01_026, name: Rømø, aliase: [ Romo ], pv_monat: 5130, pv_quelle: wiki, status: Neaktivno }
+  - { code: 04.03.01_015, name: Neuwerk, aliase: [], pv_monat: 4935, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 04.03.01_010, name: Spiekeroog, aliase: [], pv_monat: 4890, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.01_012, name: Baltrum, aliase: [], pv_monat: 3435, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.01_018, name: Hooge, aliase: [], pv_monat: 2370, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.01_004, name: Pellworm, aliase: [], pv_monat: 2175, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 04.03.01_014, name: Mellum, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.01_019, name: Langeneß, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.01_013, name: Memmert, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.01_020, name: Gröde, aliase: [ Grode ], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.01_025, name: Scharhörn, aliase: [ Scharhorn ], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.01_021, name: Oland, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.01_016, name: Trischen, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.01_022, name: Süderoog, aliase: [ Suderoog ], pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.01_023, name: Südfall, aliase: [ Sudfall ], pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.01_017, name: Nordstrandischmoor, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.01_024, name: Nigehörn, aliase: [ Nigehorn ], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.01_027, name: Norderoog, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.01_028, name: Habel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.01_029, name: Hamburger Hallig, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.01_030, name: Nordstrand, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.01_031, name: Düne (Helgoland), aliase: [ Dune (Helgoland), Düne, Dune ], pv_monat: null, status: Aktivno }
+  - { code: 04.03.01_032, name: Lütje Hörn, aliase: [ Lutje Horn ], pv_monat: null, status: Aktivno }
+  - { code: 04.03.01_033, name: Minsener Oog, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.01_034, name: Kachelotplate, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.01_035, name: Uthörn, aliase: [ Uthorn ], pv_monat: null, status: Aktivno }
+  - { code: 04.03.01_036, name: Blauort, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.01_037, name: Tertius, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.01_038, name: Alte Mellum, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.01_039, name: Japsand, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.01_040, name: Norderoogsand, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.01_041, name: Süderoogsand, aliase: [ Suderoogsand ], pv_monat: null, status: Aktivno }

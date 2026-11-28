@@ -9,41 +9,81 @@ code: 09.02.07
 edition: "01"
 gruppe: "09"
 untergruppe: "09.02"
-frage: Nenne einen Feinkostsalat aus der Kühltheke (z. B. Kartoffelsalat).
+frage: Nenne einen Feinkostsalat aus der Kühltheke.
 grenzen: null
 bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 09 Essen, Trinken & Supermarkt.xlsx#09.02
-stand: 2026-11-20
+quelle: 09 Essen, Trinken & Supermarkt - prosirena verzija.xlsx#09.02
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 9
-frage_quelle: Nenne einen Feinkostsalat aus der Kühltheke (z. B. Kartoffelsalat).
+frage_quelle: Nenne einen Feinkostsalat aus der Kühltheke.
 antworten:
-  - { code: 09.02.07_001, name: Kartoffelsalat, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 09.02.07_002, name: Nudelsalat, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 09.02.07_003, name: Fleischsalat, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 09.02.07_004, name: Eiersalat, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 09.02.07_005, name: Heringssalat, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 09.02.07_006, name: Krabbensalat, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 09.02.07_007, name: Thunfischsalat, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 09.02.07_008, name: Geflügelsalat, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 09.02.07_009, name: Krautsalat, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 09.02.07_010, name: Bohnensalat, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 09.02.07_011, name: Reissalat, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 09.02.07_012, name: Wurstsalat, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 09.02.07_013, name: Rindfleischsalat, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 09.02.07_014, name: Gurkensalat, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 09.02.07_015, name: Rote-Bete-Salat, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 09.02.07_016, name: Linsensalat, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 09.02.07_017, name: Karottensalat, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 09.02.07_018, name: Selleriesalat, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 09.02.07_019, name: Feinkostsalat, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 09.02.07_020, name: Russischer Salat, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 09.02.07_021, name: Waldorfsalat, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 09.02.07_022, name: Schichtsalat, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 09.02.07_023, name: Glasnudelsalat, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 09.02.07_001, name: Kartoffelsalat, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_002, name: Nudelsalat, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_003, name: Fleischsalat, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_004, name: Eiersalat, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_005, name: Heringssalat, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_006, name: Krabbensalat, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_007, name: Thunfischsalat, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_008, name: Geflügelsalat, aliase: [ Geflugelsalat ], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_009, name: Krautsalat, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_010, name: Bohnensalat, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_011, name: Reissalat, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_012, name: Wurstsalat, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_013, name: Rindfleischsalat, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_014, name: Gurkensalat, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_015, name: Rote-Bete-Salat, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_016, name: Linsensalat, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_017, name: Karottensalat, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_018, name: Selleriesalat, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_019, name: Feinkostsalat, aliase: [], pv_monat: 843, status: Neaktivno, pv_quelle: rang }
+  - { code: 09.02.07_020, name: Russischer Salat, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_021, name: Waldorfsalat, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 09.02.07_022, name: Schichtsalat, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 09.02.07_023, name: Glasnudelsalat, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_024, name: Matjessalat, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_025, name: Bismarckheringssalat, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_026, name: Nordseekrabbensalat, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_027, name: Garnelensalat, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_028, name: Surimisalat, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_029, name: Meeresfrüchtesalat, aliase: [ Meeresfruchtesalat ], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_030, name: Oktopussalat, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_031, name: Lachssalat, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_032, name: Räucherlachssalat, aliase: [ Raucherlachssalat ], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_033, name: Hähnchensalat, aliase: [ Hahnchensalat ], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_034, name: Putensalat, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_035, name: Schinkensalat, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_036, name: Schweizer Wurstsalat, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_037, name: Schwäbischer Wurstsalat, aliase: [ Schwabischer Wurstsalat ], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_038, name: Käsesalat, aliase: [ Kasesalat ], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_039, name: Schafskäsesalat, aliase: [ Schafskasesalat ], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_040, name: Griechischer Salat, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_041, name: Bauernsalat, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_042, name: Couscoussalat, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_043, name: Bulgursalat, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_044, name: Quinoasalat, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_045, name: Taboulé, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_046, name: Kichererbsensalat, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_047, name: Maissalat, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_048, name: Tomatensalat, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_049, name: Caprese-Salat, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_050, name: Coleslaw, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_051, name: Weißkrautsalat, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_052, name: Rotkrautsalat, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_053, name: Möhrensalat, aliase: [ Mohrensalat ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_054, name: Rettichsalat, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_055, name: Radieschensalat, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_056, name: Tzatziki, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_057, name: Antipasti, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_058, name: Olivensalat, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_059, name: Peperonisalat, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_060, name: Champignonsalat, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_061, name: Spargelsalat, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_062, name: Tortellinisalat, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.07_063, name: Obstsalat, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

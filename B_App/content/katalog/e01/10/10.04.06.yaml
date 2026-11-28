@@ -15,34 +15,70 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
+status: bereit
 freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-10
+    spiel: de
+    tag: 25
 status_katalog: Spremno
-quelle: 10 Auto, Technik & Elektronik.xlsx#10.04
-stand: 2026-11-20
+quelle: 10 Auto, Technik & Elektronik - prosirena verzija.xlsx#10.04
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 8
 frage_quelle: Nenne ein Hilfsmittel zum Reifenwechsel.
 antworten:
-  - { code: 10.04.06_001, name: Wagenheber, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 10.04.06_002, name: Radkreuz, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 10.04.06_003, name: Drehmomentschlüssel, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 10.04.06_004, name: Radschlüssel, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 10.04.06_005, name: Stecknuss, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 10.04.06_006, name: Schlagschrauber, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 10.04.06_007, name: Unterstellbock, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 10.04.06_008, name: Radkeil, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 10.04.06_009, name: Felgenschloss-Schlüssel, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 10.04.06_010, name: Drahtbürste, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 10.04.06_011, name: Montagehandschuhe, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 10.04.06_012, name: Reifenheber, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 10.04.06_013, name: Luftdruckprüfer, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 10.04.06_014, name: Reifenfüllgerät, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 10.04.06_015, name: Kompressor, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 10.04.06_016, name: Ventilschlüssel, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 10.04.06_017, name: Kreide, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 10.04.06_018, name: Drehmomentschrauber, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 10.04.06_019, name: Schraubenschlüssel, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 10.04.06_020, name: Verlängerungsstange, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 10.04.06_021, name: Radnabenbürste, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
-  - { code: 10.04.06_022, name: Radmutternschlüssel, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 10.04.06_001, name: Wagenheber, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_002, name: Radkreuz, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_003, name: Drehmomentschlüssel, aliase: [ Drehmomentschlussel ], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_004, name: Radschlüssel, aliase: [ Radschlussel ], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_005, name: Stecknuss, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_006, name: Schlagschrauber, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_007, name: Unterstellbock, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_008, name: Radkeil, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 10.04.06_009, name: Felgenschloss-Schlüssel, aliase: [ Felgenschloss-Schlussel ], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_010, name: Drahtbürste, aliase: [ Drahtburste ], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_011, name: Montagehandschuhe, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_012, name: Reifenheber, aliase: [], pv_monat: 3381, status: Neaktivno, pv_quelle: rang }
+  - { code: 10.04.06_013, name: Luftdruckprüfer, aliase: [ Luftdruckprufer ], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_014, name: Reifenfüllgerät, aliase: [ Reifenfullgerat ], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_015, name: Kompressor, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_016, name: Ventilschlüssel, aliase: [ Ventilschlussel ], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_017, name: Kreide, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 10.04.06_018, name: Drehmomentschrauber, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_019, name: Schraubenschlüssel, aliase: [ Schraubenschlussel ], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_020, name: Verlängerungsstange, aliase: [ Verlangerungsstange ], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_021, name: Radnabenbürste, aliase: [ Radnabenburste ], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_022, name: Radmutternschlüssel, aliase: [ Radmutternschlussel ], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_023, name: Rangierwagenheber, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_024, name: Scherenwagenheber, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_025, name: Hydraulikwagenheber, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_026, name: Hebebühne, aliase: [ Hebebuhne ], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_027, name: Akkuschlagschrauber, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_028, name: Druckluftschlagschrauber, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_029, name: Ratsche, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_030, name: Knarre, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_031, name: Gummiauflage, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_032, name: Wagenheberauflage, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_033, name: Unterlegkeil, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_034, name: Bremskeil, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_035, name: Radmontagehilfe, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_036, name: Montierhebel, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_037, name: Reifenmontiermaschine, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_038, name: Auswuchtmaschine, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_039, name: Reifenkreide, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_040, name: Reifenmarker, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_041, name: Reifensäcke, aliase: [ Reifensacke ], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_042, name: Reifentaschen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_043, name: Felgenbaum, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_044, name: Felgenständer, aliase: [ Felgenstander ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_045, name: Profiltiefenmesser, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_046, name: Rostlöser, aliase: [ Rostloser ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_047, name: Bremsenreiniger, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_048, name: Kupferpaste, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_049, name: Keramikpaste, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_050, name: Kniekissen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_051, name: Taschenlampe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_052, name: Arbeitshandschuhe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_053, name: Reserverad, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.06_054, name: Notrad, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

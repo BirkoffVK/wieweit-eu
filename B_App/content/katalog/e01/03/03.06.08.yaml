@@ -15,46 +15,76 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 03 Verkehr, Bahn & Autobahn.xlsx#03.06
-stand: 2026-11-19
+quelle: 03 Verkehr, Bahn & Autobahn - prosirena verzija.xlsx#03.06
+stand: 2026-11-27
 pv_zeitraum: 60 dana do 2026-11-19
 leichtigkeit: 6
 frage_quelle: Nenne einen großen Schifffahrtskanal in Deutschland oder der Welt.
 antworten:
-  - { code: 03.06.08_001, name: Nord-Ostsee-Kanal, aliase: [], pv_monat: 11535, pv_quelle: wiki, status: Pregled }
-  - { code: 03.06.08_031, name: Kiel-Kanal, aliase: [], artikel: Nord-Ostsee-Kanal, pv_monat: 11535, pv_quelle: wiki, status: Pregled }
-  - { code: 03.06.08_002, name: Suezkanal, aliase: [], pv_monat: 10365, pv_quelle: wiki, status: Pregled }
-  - { code: 03.06.08_003, name: Panamakanal, aliase: [], pv_monat: 9090, pv_quelle: wiki, status: Pregled }
-  - { code: 03.06.08_004, name: Mittellandkanal, aliase: [], pv_monat: 7875, pv_quelle: wiki, status: Pregled }
-  - { code: 03.06.08_005, name: Main-Donau-Kanal, aliase: [], pv_monat: 7410, pv_quelle: wiki, status: Pregled }
-  - { code: 03.06.08_030, name: Korinthkanal, aliase: [], artikel: Kanal von Korinth, pv_monat: 7380, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 03.06.08_021, name: Canal du Midi, aliase: [], pv_monat: 4095, pv_quelle: wiki, status: Pregled }
-  - { code: 03.06.08_007, name: Dortmund-Ems-Kanal, aliase: [], pv_monat: 3030, pv_quelle: wiki, status: Pregled }
-  - { code: 03.06.08_016, name: Landwehrkanal, aliase: [], pv_monat: 1560, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 03.06.08_008, name: Elbe-Seitenkanal, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Pregled }
-  - { code: 03.06.08_028, name: Göta-Kanal, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Pregled }
-  - { code: 03.06.08_014, name: Teltowkanal, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Pregled }
-  - { code: 03.06.08_006, name: Rhein-Herne-Kanal, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Pregled }
-  - { code: 03.06.08_033, name: Eriekanal, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Pregled }
-  - { code: 03.06.08_018, name: Elbe-Lübeck-Kanal, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Pregled }
-  - { code: 03.06.08_023, name: Canal de la Marne au Rhin, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Pregled }
-  - { code: 03.06.08_019, name: Ems-Jade-Kanal, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Pregled }
-  - { code: 03.06.08_034, name: Sankt-Lorenz-Seeweg, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Pregled }
-  - { code: 03.06.08_017, name: Küstenkanal, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Pregled }
-  - { code: 03.06.08_029, name: Kaledonischer Kanal, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Pregled }
-  - { code: 03.06.08_010, name: Datteln-Hamm-Kanal, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Pregled }
-  - { code: 03.06.08_026, name: Amsterdam-Rhein-Kanal, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Pregled }
-  - { code: 03.06.08_011, name: Oder-Havel-Kanal, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Pregled }
-  - { code: 03.06.08_009, name: Wesel-Datteln-Kanal, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Pregled }
-  - { code: 03.06.08_032, name: Wellandkanal, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Pregled }
-  - { code: 03.06.08_015, name: Berlin-Spandauer Schifffahrtskanal, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Pregled }
-  - { code: 03.06.08_012, name: Oder-Spree-Kanal, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Pregled }
-  - { code: 03.06.08_022, name: Canal de Bourgogne, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Pregled }
-  - { code: 03.06.08_013, name: Havel-Oder-Wasserstraße, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Pregled }
-  - { code: 03.06.08_025, name: Albertkanal, aliase: [], artikel: Albert-Kanal, pv_monat: 360, pv_quelle: wiki, status: Pregled }
-  - { code: 03.06.08_027, name: Nordhollandkanal, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Pregled }
-  - { code: 03.06.08_024, name: Canal de la Somme, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Pregled }
-  - { code: 03.06.08_020, name: Mittelmeerkanal, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 03.06.08_001, name: Nord-Ostsee-Kanal, aliase: [ NOK, Kiel-Kanal, Kiel Canal ], pv_monat: 11535, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.08_031, name: Kiel-Kanal, aliase: [], artikel: Nord-Ostsee-Kanal, pv_monat: 11535, pv_quelle: wiki, status: Neaktivno }
+  - { code: 03.06.08_002, name: Suezkanal, aliase: [], pv_monat: 10365, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.08_003, name: Panamakanal, aliase: [], pv_monat: 9090, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.08_004, name: Mittellandkanal, aliase: [], pv_monat: 7875, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.08_005, name: Main-Donau-Kanal, aliase: [ Rhein-Main-Donau-Kanal ], pv_monat: 7410, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.08_030, name: Korinthkanal, aliase: [], artikel: Kanal von Korinth, pv_monat: 7380, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 03.06.08_021, name: Canal du Midi, aliase: [], pv_monat: 4095, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.08_007, name: Dortmund-Ems-Kanal, aliase: [], pv_monat: 3030, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.08_016, name: Landwehrkanal, aliase: [], pv_monat: 1560, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 03.06.08_008, name: Elbe-Seitenkanal, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.08_028, name: Göta-Kanal, aliase: [ Gota-Kanal ], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.08_014, name: Teltowkanal, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.08_006, name: Rhein-Herne-Kanal, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.08_033, name: Eriekanal, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.08_018, name: Elbe-Lübeck-Kanal, aliase: [ Elbe-Lubeck-Kanal ], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.08_023, name: Canal de la Marne au Rhin, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.08_019, name: Ems-Jade-Kanal, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.08_034, name: Sankt-Lorenz-Seeweg, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.08_017, name: Küstenkanal, aliase: [ Kustenkanal ], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.08_029, name: Kaledonischer Kanal, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.08_010, name: Datteln-Hamm-Kanal, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.08_026, name: Amsterdam-Rhein-Kanal, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.08_011, name: Oder-Havel-Kanal, aliase: [ Havel-Oder-Wasserstraße ], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.08_009, name: Wesel-Datteln-Kanal, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.08_032, name: Wellandkanal, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.08_015, name: Berlin-Spandauer Schifffahrtskanal, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.08_012, name: Oder-Spree-Kanal, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.08_022, name: Canal de Bourgogne, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.08_013, name: Havel-Oder-Wasserstraße, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Neaktivno }
+  - { code: 03.06.08_025, name: Albertkanal, aliase: [], artikel: Albert-Kanal, pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.08_027, name: Nordhollandkanal, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.08_024, name: Canal de la Somme, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.08_020, name: Mittelmeerkanal, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 03.06.08_035, name: Rhein-Rhône-Kanal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.08_036, name: Saarkanal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.08_037, name: Nordseekanal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.08_038, name: Nieuwe Waterweg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.08_039, name: Prinses-Margriet-Kanal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.08_040, name: Twentekanal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.08_041, name: Gent-Terneuzen-Kanal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.08_042, name: Brüssel-Schelde-Seekanal, aliase: [ Brussel-Schelde-Seekanal ], pv_monat: null, status: Aktivno }
+  - { code: 03.06.08_043, name: Trollhätte-Kanal, aliase: [ Trollhatte-Kanal ], pv_monat: null, status: Aktivno }
+  - { code: 03.06.08_044, name: Saimaa-Kanal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.08_045, name: Weißmeer-Ostsee-Kanal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.08_046, name: Wolga-Don-Kanal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.08_047, name: Wolga-Ostsee-Kanal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.08_048, name: Moskau-Kanal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.08_049, name: Manchester Ship Canal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.08_050, name: Grand Union Canal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.08_051, name: Kennet-und-Avon-Kanal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.08_052, name: Forth-und-Clyde-Kanal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.08_053, name: Kaiserkanal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.08_054, name: Houston Ship Channel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.08_055, name: Intracoastal Waterway, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.08_056, name: Sault-Ste.-Marie-Kanäle, aliase: [ Sault-Ste.-Marie-Kanale ], pv_monat: null, status: Aktivno }
+  - { code: 03.06.08_057, name: Chesapeake-und-Delaware-Kanal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.08_058, name: Elbe-Havel-Kanal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.08_059, name: Sacrow-Paretzer Kanal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.08_060, name: Finowkanal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.08_061, name: Stichkanal Hildesheim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.08_062, name: Stichkanal Salzgitter, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.08_063, name: Stichkanal Osnabrück, aliase: [ Stichkanal Osnabruck ], pv_monat: null, status: Aktivno }
+  - { code: 03.06.08_064, name: Ludwig-Donau-Main-Kanal, aliase: [], pv_monat: null, status: Aktivno }

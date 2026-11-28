@@ -14,7 +14,7 @@ import { adminTexteJs } from "./texte-admin.mjs";
 const WEB = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PRESKOCI = new Set(["lib/texte.ts", "lib/erkennen.ts", "lib/felder.ts", "lib/netz.ts", "lib/fahrt.ts", "lib/typen.ts", "lib/dreieck.ts", "lib/regionen.ts"]); // regionen.ts: generirani nazivi mjesta (GeoNames)
 // ključevi koji se slažu u kodu (npr. server.<kod>) – ne javljaju se kao nekorišteni
-const DINAMICKI = ["server.", "duell.thema_", "duell.bereich_", "fahrzeug.", "stufe_mat.", "erfolg_gruppe.", "erfolge.fehler_", "klient.", "fahrscheine.fehler_", "gruppe.fehler_", "admin.es_fehler_", "admin.es_bereich_", "admin.es_h_", "admin.ef_g_", "admin.ef_fehler_", "admin.eb_h_", "admin.pa_fehler_"]; // klient.*: skripta Workera u pregledniku (T("…") bez prefiksa)
+const DINAMICKI = ["server.", "db.", "duell.thema_", "duell.bereich_", "fahrzeug.", "stufe_mat.", "erfolg_gruppe.", "erfolge.fehler_", "klient.", "fahrscheine.fehler_", "gruppe.fehler_", "admin.es_fehler_", "admin.es_bereich_", "admin.es_h_", "admin.ef_g_", "admin.ef_fehler_", "admin.eb_h_", "admin.pa_fehler_"]; // klient.*: skripta Workera u pregledniku (T("…") bez prefiksa)
 
 function datoteke(dir) {
   const out = [];
@@ -93,7 +93,7 @@ const nekoristeni = Object.keys(de).filter((k) => !koristeni.has(k) && !DINAMICK
 const visak = [];
 for (const f of fs.readdirSync(texteDir).filter((f) => f.endsWith(".json") && f !== "de-DE.json")) {
   const j = JSON.parse(fs.readFileSync(path.join(texteDir, f), "utf8"));
-  for (const k of Object.keys(j)) if (!(k in de)) visak.push(`${f}: ${k}`);
+  for (const k of Object.keys(j)) if (!(k in de) && !k.startsWith("_")) visak.push(`${f}: ${k}`); // _basis (44-01): osnova datoteke „samo razlike“
 }
 
 // 4) sadržaj: svako vozilo (regeln.yaml) mora imati tekst u de-DE (tekst po id-u)

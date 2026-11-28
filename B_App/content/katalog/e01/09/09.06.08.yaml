@@ -15,38 +15,76 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 09 Essen, Trinken & Supermarkt.xlsx#09.06
-stand: 2026-11-20
+quelle: 09 Essen, Trinken & Supermarkt - prosirena verzija.xlsx#09.06
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 9
 frage_quelle: Nenne eine typische Jahrmarkt- oder Kirmes-Süßigkeit.
 antworten:
-  - { code: 09.06.08_001, name: Zuckerwatte, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 09.06.08_002, name: Gebrannte Mandeln, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 09.06.08_003, name: Liebesapfel, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 09.06.08_004, name: Schokofrüchte, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 09.06.08_005, name: Lebkuchenherz, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 09.06.08_006, name: Magenbrot, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 09.06.08_007, name: Churros, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 09.06.08_008, name: Schmalzkuchen, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 09.06.08_009, name: Mutzenmandeln, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 09.06.08_010, name: Krapfen, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 09.06.08_011, name: Berliner, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 09.06.08_012, name: Popcorn, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 09.06.08_013, name: Waffeln, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 09.06.08_014, name: Crêpes, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 09.06.08_015, name: Donuts, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 09.06.08_016, name: Gebackene Banane, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 09.06.08_017, name: Schokobananen, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 09.06.08_018, name: Kandierte Äpfel, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 09.06.08_019, name: Marzipanfiguren, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 09.06.08_020, name: Nussmischung, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 09.06.08_021, name: Geröstete Erdnüsse, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
-  - { code: 09.06.08_022, name: Kandierte Nüsse, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
-  - { code: 09.06.08_023, name: Poffertjes, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
-  - { code: 09.06.08_024, name: Waffel am Stiel, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
-  - { code: 09.06.08_025, name: Baumstriezel, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 09.06.08_026, name: Frittierte Teigbällchen, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 09.06.08_001, name: Zuckerwatte, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_002, name: Gebrannte Mandeln, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_003, name: Liebesapfel, aliase: [ Kandierte Äpfel, Kandierte Apfel, Paradiesapfel ], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_004, name: Schokofrüchte, aliase: [ Schokofruchte ], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_005, name: Lebkuchenherz, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_006, name: Magenbrot, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 09.06.08_007, name: Churros, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_008, name: Schmalzkuchen, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_009, name: Mutzenmandeln, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_010, name: Krapfen, aliase: [], pv_monat: 5029, status: Neaktivno, pv_quelle: rang }
+  - { code: 09.06.08_011, name: Berliner, aliase: [ Krapfen, Pfannkuchen ], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_012, name: Popcorn, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_013, name: Waffeln, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_014, name: Crêpes, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_015, name: Donuts, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_016, name: Gebackene Banane, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_017, name: Schokobananen, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_018, name: Kandierte Äpfel, aliase: [ Kandierte Apfel ], pv_monat: 1028, status: Neaktivno, pv_quelle: rang }
+  - { code: 09.06.08_019, name: Marzipanfiguren, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_020, name: Nussmischung, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_021, name: Geröstete Erdnüsse, aliase: [ Gerostete Erdnusse ], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_022, name: Kandierte Nüsse, aliase: [ Kandierte Nusse ], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_023, name: Poffertjes, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_024, name: Waffel am Stiel, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_025, name: Baumstriezel, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 09.06.08_026, name: Frittierte Teigbällchen, aliase: [ Frittierte Teigballchen ], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_027, name: Schokoerdbeeren, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_028, name: Schokotrauben, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_029, name: Schokoäpfel, aliase: [ Schokoapfel ], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_030, name: Schokopflaumen, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_031, name: Schokokirschen, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_032, name: Schokoananas, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_033, name: Gebrannte Erdnüsse, aliase: [ Gebrannte Erdnusse ], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_034, name: Gebrannte Haselnüsse, aliase: [ Gebrannte Haselnusse ], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_035, name: Gebrannte Cashews, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_036, name: Gebrannte Walnüsse, aliase: [ Gebrannte Walnusse ], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_037, name: Gebrannte Macadamias, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_038, name: Gebrannte Kürbiskerne, aliase: [ Gebrannte Kurbiskerne ], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_039, name: Gebrannte Sonnenblumenkerne, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_040, name: Türkischer Honig, aliase: [ Turkischer Honig ], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_041, name: Nougatstange, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_042, name: Schokokuss, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_043, name: Schaumkuss, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_044, name: Softeis, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_045, name: Slush-Eis, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_046, name: Quarkbällchen, aliase: [ Quarkballchen ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_047, name: Kräppelchen, aliase: [ Krappelchen ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_048, name: Kräppel, aliase: [ Krappel ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_049, name: Auszogne, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_050, name: Schmalznudeln, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_051, name: Langos süß, aliase: [ Langos suss ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_052, name: Kaiserschmarrn, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_053, name: Dampfnudeln, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_054, name: Apfelküchle, aliase: [ Apfelkuchle ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_055, name: Zuckerstange, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_056, name: Fruchtgummischnüre, aliase: [ Fruchtgummischnure ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_057, name: Lakritzstangen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_058, name: Gummischlangen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_059, name: Karamellpopcorn, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_060, name: Buntes Popcorn, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_061, name: Kokosmakronen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_062, name: Schaumzucker, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_063, name: Liebesperlen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.08_064, name: Zuckerherzen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

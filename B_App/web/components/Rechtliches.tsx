@@ -10,7 +10,7 @@ export function RechtSeite({ titel }: { titel: TextKey }) {
         <a className="marke" href="/" aria-label={t("kopf.zur_startseite")}>
           <img className="marke-logo" src="/wieweit-logo.svg" alt="" width={20} height={25} />
           <span className="marke-name">
-            Wie weit<span className="gelb">?</span>{/* texte:ignore – ime igre (marka) */}
+            WieWeit<span className="gelb">?</span><span className="marke-quiz"> – Quiz</span>{/* texte:ignore – ime igre (marka) */}
           </span>
         </a>
       </header>

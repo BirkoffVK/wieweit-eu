@@ -15,32 +15,83 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 04 Seen, Berge & Natur.xlsx#04.05
-stand: 2026-11-19
+quelle: 04 Seen, Berge & Natur - prosirena verzija.xlsx#04.05
+stand: 2026-11-27
 pv_zeitraum: 60 dana do 2026-11-19
 leichtigkeit: 4
 frage_quelle: Nenne ein bekanntes Biosphärenreservat oder einen Naturpark in Deutschland.
 antworten:
-  - { code: 04.05.03_010, name: Naturpark Altmühltal, aliase: [], pv_monat: 525, pv_quelle: wiki, status: Pregled }
-  - { code: 04.05.03_003, name: Biosphärenreservat Schorfheide-Chorin, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Pregled }
-  - { code: 04.05.03_005, name: Biosphärenreservat Pfälzerwald-Nordvogesen, aliase: [], artikel: Biosphärenreservat Pfälzerwald-Vosges du Nord, pv_monat: 330, pv_quelle: wiki, status: Pregled }
-  - { code: 04.05.03_006, name: Biosphärenreservat Schwäbische Alb, aliase: [], artikel: Biosphärengebiet Schwäbische Alb, pv_monat: 330, pv_quelle: wiki, status: Pregled }
-  - { code: 04.05.03_002, name: Biosphärenreservat Rhön, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Pregled }
-  - { code: 04.05.03_014, name: Naturpark Hoher Fläming, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Pregled }
-  - { code: 04.05.03_001, name: Biosphärenreservat Spreewald, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 04.05.03_011, name: Naturpark Schwarzwald Mitte/Nord, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Pregled }
-  - { code: 04.05.03_013, name: Naturpark Bayerischer Wald, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Pregled }
-  - { code: 04.05.03_016, name: Naturpark Saar-Hunsrück, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Pregled }
-  - { code: 04.05.03_012, name: Naturpark Südschwarzwald, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Pregled }
-  - { code: 04.05.03_020, name: Naturpark Rheinland, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Pregled }
-  - { code: 04.05.03_017, name: Naturpark Teutoburger Wald/Eggegebirge, aliase: [], pv_monat: 135, pv_quelle: wiki, status: Pregled }
-  - { code: 04.05.03_008, name: Biosphärenreservat Bliesgau, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 04.05.03_004, name: Biosphärenreservat Flusslandschaft Elbe, aliase: [], pv_monat: 105, pv_quelle: wiki, status: Pregled }
-  - { code: 04.05.03_007, name: Biosphärenreservat Südost-Rügen, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Pregled }
-  - { code: 04.05.03_018, name: Naturpark Bergisches Land, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Pregled }
-  - { code: 04.05.03_015, name: Naturpark Dübener Heide, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled }
-  - { code: 04.05.03_009, name: Biosphärenreservat Berchtesgadener Land, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Pregled }
-  - { code: 04.05.03_019, name: Naturpark Hessischer Spessart, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Pregled }
+  - { code: 04.05.03_010, name: Naturpark Altmühltal, aliase: [ Naturpark Altmuhltal, Altmühltal, Altmuhltal ], pv_monat: 525, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.03_003, name: Biosphärenreservat Schorfheide-Chorin, aliase: [ Biospharenreservat Schorfheide-Chorin, Schorfheide-Chorin ], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.03_005, name: Biosphärenreservat Pfälzerwald-Nordvogesen, aliase: [ Biospharenreservat Pfalzerwald-Nordvogesen, Pfälzerwald-Nordvogesen, Pfalzerwald-Nordvogesen ], artikel: Biosphärenreservat Pfälzerwald-Vosges du Nord, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.03_006, name: Biosphärenreservat Schwäbische Alb, aliase: [ Biospharenreservat Schwabische Alb, Schwäbische Alb, Schwabische Alb ], artikel: Biosphärengebiet Schwäbische Alb, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.03_002, name: Biosphärenreservat Rhön, aliase: [ Biospharenreservat Rhon, Rhön, Rhon ], pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.03_014, name: Naturpark Hoher Fläming, aliase: [ Naturpark Hoher Flaming, Hoher Fläming, Hoher Flaming ], pv_monat: 255, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.03_001, name: Biosphärenreservat Spreewald, aliase: [ Biospharenreservat Spreewald, Spreewald ], pv_monat: 240, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 04.05.03_011, name: Naturpark Schwarzwald Mitte/Nord, aliase: [ Schwarzwald Mitte/Nord ], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.03_013, name: Naturpark Bayerischer Wald, aliase: [ Bayerischer Wald ], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.03_016, name: Naturpark Saar-Hunsrück, aliase: [ Naturpark Saar-Hunsruck, Saar-Hunsrück, Saar-Hunsruck ], pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.03_012, name: Naturpark Südschwarzwald, aliase: [ Naturpark Sudschwarzwald, Südschwarzwald, Sudschwarzwald ], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.03_020, name: Naturpark Rheinland, aliase: [ Rheinland ], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.03_017, name: Naturpark Teutoburger Wald/Eggegebirge, aliase: [ Teutoburger Wald/Eggegebirge ], pv_monat: 135, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.03_008, name: Biosphärenreservat Bliesgau, aliase: [ Biospharenreservat Bliesgau, Bliesgau ], pv_monat: 120, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 04.05.03_004, name: Biosphärenreservat Flusslandschaft Elbe, aliase: [ Biospharenreservat Flusslandschaft Elbe, Flusslandschaft Elbe ], pv_monat: 105, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.03_007, name: Biosphärenreservat Südost-Rügen, aliase: [ Biospharenreservat Sudost-Rugen, Südost-Rügen, Sudost-Rugen ], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.03_018, name: Naturpark Bergisches Land, aliase: [ Bergisches Land ], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.03_015, name: Naturpark Dübener Heide, aliase: [ Naturpark Dubener Heide, Dübener Heide, Dubener Heide ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.03_009, name: Biosphärenreservat Berchtesgadener Land, aliase: [ Biospharenreservat Berchtesgadener Land, Berchtesgadener Land ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.03_019, name: Naturpark Hessischer Spessart, aliase: [ Hessischer Spessart ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.03_021, name: Biosphärenreservat Schaalsee, aliase: [ Biospharenreservat Schaalsee, Schaalsee ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_022, name: Biosphärenreservat Oberlausitzer Heide- und Teichlandschaft, aliase: [ Biospharenreservat Oberlausitzer Heide- und Teichlandschaft, Oberlausitzer Heide- und Teichlandschaft ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_023, name: Biosphärenreservat Thüringer Wald, aliase: [ Biospharenreservat Thuringer Wald, Thüringer Wald, Thuringer Wald ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_024, name: Biosphärenreservat Karstlandschaft Südharz, aliase: [ Biospharenreservat Karstlandschaft Sudharz, Karstlandschaft Südharz, Karstlandschaft Sudharz ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_025, name: Biosphärenreservat Schwarzwald, aliase: [ Biospharenreservat Schwarzwald, Schwarzwald ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_026, name: Biosphärenreservat Drömling, aliase: [ Biospharenreservat Dromling, Drömling, Dromling ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_027, name: Biosphärenreservat Niedersächsisches Wattenmeer, aliase: [ Biospharenreservat Niedersachsisches Wattenmeer, Niedersächsisches Wattenmeer, Niedersachsisches Wattenmeer ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_028, name: Biosphärenreservat Schleswig-Holsteinisches Wattenmeer, aliase: [ Biospharenreservat Schleswig-Holsteinisches Wattenmeer, Schleswig-Holsteinisches Wattenmeer ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_029, name: Biosphärenreservat Hamburgisches Wattenmeer, aliase: [ Biospharenreservat Hamburgisches Wattenmeer, Hamburgisches Wattenmeer ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_030, name: Naturpark Lüneburger Heide, aliase: [ Naturpark Luneburger Heide, Lüneburger Heide, Luneburger Heide ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_031, name: Naturpark Steinhuder Meer, aliase: [ Steinhuder Meer ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_032, name: Naturpark Harz, aliase: [ Harz ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_033, name: Naturpark Südheide, aliase: [ Naturpark Sudheide, Südheide, Sudheide ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_034, name: Naturpark Solling-Vogler, aliase: [ Solling-Vogler ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_035, name: Naturpark Weserbergland, aliase: [ Weserbergland ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_036, name: Naturpark Sauerland-Rothaargebirge, aliase: [ Sauerland-Rothaargebirge ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_037, name: Naturpark Arnsberger Wald, aliase: [ Arnsberger Wald ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_038, name: Naturpark Diemelsee, aliase: [ Diemelsee ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_039, name: Naturpark Hohe Mark, aliase: [ Hohe Mark ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_040, name: Naturpark Maas-Schwalm-Nette, aliase: [ Maas-Schwalm-Nette ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_041, name: Naturpark Nordeifel, aliase: [ Nordeifel ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_042, name: Naturpark Vulkaneifel, aliase: [ Vulkaneifel ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_043, name: Naturpark Südeifel, aliase: [ Naturpark Sudeifel, Südeifel, Sudeifel ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_044, name: Naturpark Nassau, aliase: [ Nassau ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_045, name: Naturpark Rhein-Taunus, aliase: [ Rhein-Taunus ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_046, name: Naturpark Taunus, aliase: [ Taunus ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_047, name: Naturpark Hoher Vogelsberg, aliase: [ Hoher Vogelsberg ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_048, name: Naturpark Bergstraße-Odenwald, aliase: [ Bergstraße-Odenwald ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_049, name: Naturpark Neckartal-Odenwald, aliase: [ Neckartal-Odenwald ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_050, name: Naturpark Stromberg-Heuchelberg, aliase: [ Stromberg-Heuchelberg ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_051, name: Naturpark Schönbuch, aliase: [ Naturpark Schonbuch, Schönbuch, Schonbuch ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_052, name: Naturpark Schwäbisch-Fränkischer Wald, aliase: [ Naturpark Schwabisch-Frankischer Wald, Schwäbisch-Fränkischer Wald, Schwabisch-Frankischer Wald ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_053, name: Naturpark Obere Donau, aliase: [ Obere Donau ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_054, name: Naturpark Frankenwald, aliase: [ Frankenwald ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_055, name: Naturpark Fichtelgebirge, aliase: [ Fichtelgebirge ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_056, name: Naturpark Fränkische Schweiz, aliase: [ Naturpark Frankische Schweiz, Fränkische Schweiz, Frankische Schweiz ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_057, name: Naturpark Steigerwald, aliase: [ Steigerwald ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_058, name: Naturpark Haßberge, aliase: [ Haßberge ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_059, name: Naturpark Oberpfälzer Wald, aliase: [ Naturpark Oberpfalzer Wald, Oberpfälzer Wald, Oberpfalzer Wald ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_060, name: Naturpark Thüringer Wald, aliase: [ Naturpark Thuringer Wald ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_061, name: Naturpark Kyffhäuser, aliase: [ Naturpark Kyffhauser, Kyffhäuser, Kyffhauser ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_062, name: Naturpark Erzgebirge/Vogtland, aliase: [ Erzgebirge/Vogtland ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_063, name: Naturpark Zittauer Gebirge, aliase: [ Zittauer Gebirge ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_064, name: Naturpark Uckermärkische Seen, aliase: [ Naturpark Uckermarkische Seen, Uckermärkische Seen, Uckermarkische Seen ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_065, name: Naturpark Märkische Schweiz, aliase: [ Naturpark Markische Schweiz, Märkische Schweiz, Markische Schweiz ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_066, name: Naturpark Barnim, aliase: [ Barnim ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_067, name: Naturpark Stechlin-Ruppiner Land, aliase: [ Stechlin-Ruppiner Land ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_068, name: Naturpark Feldberger Seenlandschaft, aliase: [ Feldberger Seenlandschaft ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_069, name: Naturpark Insel Usedom, aliase: [ Insel Usedom ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_070, name: Naturpark Holsteinische Schweiz, aliase: [ Holsteinische Schweiz ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.03_071, name: Naturpark Schlei, aliase: [ Schlei ], pv_monat: null, status: Aktivno }

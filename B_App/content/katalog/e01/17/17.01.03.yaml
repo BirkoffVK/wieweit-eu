@@ -15,44 +15,80 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
+status: bereit
 freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-20
+    spiel: de
+    tag: 35
 status_katalog: Spremno
-quelle: 17 Traditionen, Feste & Jahreszeiten.xlsx#17.01
-stand: 2026-11-20
+quelle: 17 Traditionen, Feste & Jahreszeiten - prosirena verzija.xlsx#17.01
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 10
 frage_quelle: Was gehört zum klassischen Weihnachtsessen an Heiligabend oder den Feiertagen?
 antworten:
-  - { code: 17.01.03_001, name: Kartoffelsalat, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 17.01.03_002, name: Würstchen, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 17.01.03_003, name: Gänsebraten, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 17.01.03_004, name: Weihnachtsgans, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 17.01.03_005, name: Entenbraten, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 17.01.03_006, name: Rotkohl, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 17.01.03_007, name: Klöße, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 17.01.03_008, name: Kartoffelknödel, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 17.01.03_009, name: Raclette, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 17.01.03_010, name: Fondue, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 17.01.03_011, name: Karpfen, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 17.01.03_012, name: Kartoffeln, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 17.01.03_013, name: Sauerkraut, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 17.01.03_014, name: Wildbraten, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 17.01.03_015, name: Rehbraten, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 17.01.03_016, name: Hirschbraten, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 17.01.03_017, name: Rinderbraten, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 17.01.03_018, name: Schweinebraten, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 17.01.03_019, name: Bratensoße, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 17.01.03_020, name: Rosenkohl, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 17.01.03_021, name: Grünkohl, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
-  - { code: 17.01.03_022, name: Rotkraut, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
-  - { code: 17.01.03_023, name: Stollen, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
-  - { code: 17.01.03_024, name: Christstollen, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
-  - { code: 17.01.03_025, name: Plätzchen, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
-  - { code: 17.01.03_026, name: Lebkuchen, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
-  - { code: 17.01.03_027, name: Bratapfel, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
-  - { code: 17.01.03_028, name: Spekulatius, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
-  - { code: 17.01.03_029, name: Knödel, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
-  - { code: 17.01.03_030, name: Blaukraut, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
-  - { code: 17.01.03_031, name: Gefüllte Gans, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
-  - { code: 17.01.03_032, name: Schlesische Weißwurst, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 17.01.03_001, name: Kartoffelsalat, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_002, name: Würstchen, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_003, name: Gänsebraten, aliase: [ Weihnachtsgans, Gans, Gefüllte Gans ], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_004, name: Weihnachtsgans, aliase: [], pv_monat: 16541, status: Neaktivno, pv_quelle: rang }
+  - { code: 17.01.03_005, name: Entenbraten, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_006, name: Rotkohl, aliase: [ Rotkraut, Blaukraut ], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_007, name: Klöße, aliase: [ Knödel ], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_008, name: Kartoffelknödel, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_009, name: Raclette, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_010, name: Fondue, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 17.01.03_011, name: Karpfen, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_012, name: Kartoffeln, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_013, name: Sauerkraut, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_014, name: Wildbraten, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_015, name: Rehbraten, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_016, name: Hirschbraten, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_017, name: Rinderbraten, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_018, name: Schweinebraten, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_019, name: Bratensoße, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_020, name: Rosenkohl, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_021, name: Grünkohl, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_022, name: Rotkraut, aliase: [], pv_monat: 465, status: Neaktivno, pv_quelle: rang }
+  - { code: 17.01.03_023, name: Stollen, aliase: [ Christstollen, Weihnachtsstollen ], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_024, name: Christstollen, aliase: [], pv_monat: 312, status: Neaktivno, pv_quelle: rang }
+  - { code: 17.01.03_025, name: Plätzchen, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_026, name: Lebkuchen, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_027, name: Bratapfel, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_028, name: Spekulatius, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_029, name: Knödel, aliase: [], pv_monat: 116, status: Neaktivno, pv_quelle: rang }
+  - { code: 17.01.03_030, name: Blaukraut, aliase: [], pv_monat: 95, status: Neaktivno, pv_quelle: rang }
+  - { code: 17.01.03_031, name: Gefüllte Gans, aliase: [], pv_monat: 78, status: Neaktivno, pv_quelle: rang }
+  - { code: 17.01.03_032, name: Schlesische Weißwurst, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 17.01.03_033, name: Rouladen, aliase: [ Rinderrouladen ], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_034, name: Sauerbraten, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_035, name: Lammbraten, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_036, name: Truthahn, aliase: [ Pute ], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_037, name: Gänsekeule, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_038, name: Entenbrust, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_039, name: Filet Wellington, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_040, name: Lachs, aliase: [ Räucherlachs ], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_041, name: Forelle, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_042, name: Heringssalat, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_043, name: Wiener Würstchen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_044, name: Bockwurst, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_045, name: Bratwurst, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_046, name: Semmelknödel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_047, name: Thüringer Klöße, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_048, name: Spätzle, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_049, name: Kroketten, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_050, name: Kartoffelpüree, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_051, name: Maronen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_052, name: Preiselbeeren, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_053, name: Apfelmus, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_054, name: Kürbissuppe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_055, name: Maronensuppe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_056, name: Rinderbrühe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_057, name: Tiramisu, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_058, name: Mousse au Chocolat, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_059, name: Zimteis, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_060, name: Vanillesoße, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_061, name: Glühwein, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_062, name: Rotwein, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_063, name: Sekt, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.03_064, name: Neunerlei, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

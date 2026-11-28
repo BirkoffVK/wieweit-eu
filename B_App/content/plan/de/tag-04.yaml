@@ -1,59 +1,49 @@
 # Tag 4 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
 # (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
 # Paare:
-#   Frankfurt (Oder) – Emden: 701 km über Neubrandenburg
-#   Frankfurt (Oder) – Stuttgart: 750 km über Wiesbaden
-#   Emden – Stuttgart: 831 km über Halle (Saale)
+#   Lindau – Dortmund: 767 km über München, Frankfurt am Main
+#   Lindau – Görlitz: 874 km über Göppingen, Frankfurt am Main
+#   Dortmund – Görlitz: 700 km über Würzburg
 format: 2
 tag: 4
 netz: de
 stationen:
-  - frankfurt_oder
-  - emden
-  - stuttgart
+  - lindau
+  - dortmund
+  - goerlitz
 trassen:
-  frankfurt_oder>emden:
-    ueber: [neubrandenburg]
-    km: 701
-    ids: [frankfurt_oder, berlin, neuruppin, neubrandenburg, rostock, schwerin, luebeck, hamburg, bremen, oldenburg, emden]
-  emden>frankfurt_oder:
-    ueber: [neubrandenburg]
-    km: 701
-    ids: [emden, oldenburg, bremen, hamburg, luebeck, schwerin, rostock, neubrandenburg, neuruppin, berlin, frankfurt_oder]
-  frankfurt_oder>stuttgart:
-    ueber: [wiesbaden]
-    km: 750
-    ids: [frankfurt_oder, berlin, potsdam, wittenberg, halle, jena, erfurt, eisenach, fulda, frankfurt, wiesbaden, mainz, mannheim, heidelberg, heilbronn, stuttgart]
-  stuttgart>frankfurt_oder:
-    ueber: [wiesbaden]
-    km: 750
-    ids: [stuttgart, heilbronn, heidelberg, mannheim, mainz, wiesbaden, frankfurt, fulda, eisenach, erfurt, jena, halle, wittenberg, potsdam, berlin, frankfurt_oder]
-  emden>stuttgart:
-    ueber: [halle]
-    km: 831
-    ids: [emden, oldenburg, bremen, hannover, braunschweig, magdeburg, halle, jena, bayreuth, nuernberg, goeppingen, stuttgart]
-  stuttgart>emden:
-    ueber: [halle]
-    km: 831
-    ids: [stuttgart, goeppingen, nuernberg, bayreuth, jena, halle, magdeburg, braunschweig, hannover, bremen, oldenburg, emden]
+  lindau>dortmund:
+    ueber: [muenchen, frankfurt]
+    km: 767
+    ids: [lindau, fuessen, garmisch, muenchen, ingolstadt, nuernberg, bamberg, wuerzburg, frankfurt, marburg, siegen, dortmund]
+  dortmund>lindau:
+    ueber: [frankfurt, muenchen]
+    km: 767
+    ids: [dortmund, siegen, marburg, frankfurt, wuerzburg, bamberg, nuernberg, ingolstadt, muenchen, garmisch, fuessen, lindau]
+  lindau>goerlitz:
+    ueber: [goeppingen, frankfurt]
+    km: 874
+    ids: [lindau, ulm, goeppingen, stuttgart, heilbronn, heidelberg, mannheim, mainz, wiesbaden, frankfurt, fulda, eisenach, erfurt, jena, zwickau, chemnitz, dresden, goerlitz]
+  goerlitz>lindau:
+    ueber: [frankfurt, goeppingen]
+    km: 874
+    ids: [goerlitz, dresden, chemnitz, zwickau, jena, erfurt, eisenach, fulda, frankfurt, wiesbaden, mainz, mannheim, heidelberg, heilbronn, stuttgart, goeppingen, ulm, lindau]
+  dortmund>goerlitz:
+    ueber: [wuerzburg]
+    km: 700
+    ids: [dortmund, siegen, marburg, fulda, wuerzburg, bamberg, bayreuth, zwickau, chemnitz, dresden, goerlitz]
+  goerlitz>dortmund:
+    ueber: [wuerzburg]
+    km: 700
+    ids: [goerlitz, dresden, chemnitz, zwickau, bayreuth, bamberg, wuerzburg, fulda, marburg, siegen, dortmund]
 hinfahrt:
-  - farben
-  - tv_serien_de
-  - offen_wohnzimmer
-  - laender_donau
-  - kaffeespezialitaeten
-  - sportunterricht
-  - gesicht
-  - insekten
-rueckfahrt:
-  - brotaufstriche
-  - offen_auto
-  - ski_begriffe
-  - rhein_nebenfluesse
-  - weihnachtsbraeuche
-  - regenwaldtiere
-  - sportmarken
-  - laborgeraete
+  - kat_e01_12_04_10
+  - kat_e01_11_02_03
+  - kat_e01_21_06_01
+  - schachfiguren
+  - kat_e01_22_02_06
+  - kat_e01_19_01_06
+  - kat_e01_23_02_09
+  - kat_e01_01_02_02
 routenfrage:
-  ersetzt_platz: 6
-  rueck_ersetzt_platz: 7
+  ersetzt_platz: 2

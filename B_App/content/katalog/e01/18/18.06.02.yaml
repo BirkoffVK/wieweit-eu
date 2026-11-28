@@ -9,44 +9,64 @@ code: 18.06.02
 edition: "01"
 gruppe: "18"
 untergruppe: "18.06"
-frage: Nenne eine Spielerposition auf dem Fußballfeld (z. B. Torwart, Stürmer).
+frage: Nenne eine Spielerposition auf dem Fußballfeld.
 grenzen: null
 bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 18 Fußball – Vereine, Stadien & Legenden.xlsx#18.06
-stand: 2026-11-20
+quelle: 18 Fußball – Vereine, Stadien & Legenden - prosirena verzija.xlsx#18.06
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 9
-frage_quelle: Nenne eine Spielerposition auf dem Fußballfeld (z. B. Torwart, Stürmer).
+frage_quelle: Nenne eine Spielerposition auf dem Fußballfeld.
 antworten:
-  - { code: 18.06.02_001, name: Torwart, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 18.06.02_002, name: Innenverteidiger, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 18.06.02_003, name: Außenverteidiger, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 18.06.02_004, name: Linksverteidiger, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 18.06.02_005, name: Rechtsverteidiger, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 18.06.02_006, name: Libero, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 18.06.02_007, name: Vorstopper, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 18.06.02_008, name: Sechser, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 18.06.02_009, name: Defensiver Mittelfeldspieler, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 18.06.02_010, name: Zentraler Mittelfeldspieler, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 18.06.02_011, name: Achter, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 18.06.02_012, name: Zehner, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 18.06.02_013, name: Offensiver Mittelfeldspieler, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 18.06.02_014, name: Linksaußen, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 18.06.02_015, name: Rechtsaußen, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 18.06.02_016, name: Flügelspieler, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 18.06.02_017, name: Mittelstürmer, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 18.06.02_018, name: Stürmer, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 18.06.02_019, name: Stoßstürmer, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 18.06.02_020, name: Hängende Spitze, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 18.06.02_021, name: Spielmacher, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
-  - { code: 18.06.02_022, name: Rechter Verteidiger, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
-  - { code: 18.06.02_023, name: Linker Verteidiger, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
-  - { code: 18.06.02_024, name: Wingback, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
-  - { code: 18.06.02_025, name: Schienenspieler, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 18.06.02_026, name: Box-to-Box-Spieler, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
+  - { code: 18.06.02_001, name: Torwart, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.02_002, name: Innenverteidiger, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.02_003, name: Außenverteidiger, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.02_004, name: Linksverteidiger, aliase: [ Linker Verteidiger ], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.02_005, name: Rechtsverteidiger, aliase: [ Rechter Verteidiger ], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.02_006, name: Libero, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.02_007, name: Vorstopper, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 18.06.02_008, name: Sechser, aliase: [], pv_monat: 7479, status: Neaktivno, pv_quelle: rang }
+  - { code: 18.06.02_009, name: Defensiver Mittelfeldspieler, aliase: [ Sechser, 6er ], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.02_010, name: Zentraler Mittelfeldspieler, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.02_011, name: Achter, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.02_012, name: Zehner, aliase: [], pv_monat: 3381, status: Neaktivno, pv_quelle: rang }
+  - { code: 18.06.02_013, name: Offensiver Mittelfeldspieler, aliase: [ Zehner, 10er ], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.02_014, name: Linksaußen, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.02_015, name: Rechtsaußen, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.02_016, name: Flügelspieler, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.02_017, name: Mittelstürmer, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.02_018, name: Stürmer, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.02_019, name: Stoßstürmer, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.02_020, name: Hängende Spitze, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.02_021, name: Spielmacher, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.02_022, name: Rechter Verteidiger, aliase: [], pv_monat: 465, status: Neaktivno, pv_quelle: rang }
+  - { code: 18.06.02_023, name: Linker Verteidiger, aliase: [], pv_monat: 381, status: Neaktivno, pv_quelle: rang }
+  - { code: 18.06.02_024, name: Wingback, aliase: [], pv_monat: 312, status: Neaktivno, pv_quelle: rang }
+  - { code: 18.06.02_025, name: Schienenspieler, aliase: [ Wingback ], pv_monat: 256, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 18.06.02_026, name: Box-to-Box-Spieler, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.02_027, name: Abwehrchef, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.02_028, name: Manndecker, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.02_029, name: Abräumer, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.02_030, name: Rechter Mittelfeldspieler, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.02_031, name: Linker Mittelfeldspieler, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.02_032, name: Außenspieler, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.02_033, name: Halbstürmer, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.02_034, name: Falsche Neun, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.02_035, name: Strafraumstürmer, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.02_036, name: Zielspieler, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.02_037, name: Joker, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.02_038, name: Ersatztorwart, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.02_039, name: Abwehrspieler, aliase: [ Verteidiger ], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.02_040, name: Mittelfeldspieler, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.02_041, name: Angreifer, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.02_042, name: Flügelstürmer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.02_043, name: Außenstürmer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.02_044, name: Sechserkette, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.02_045, name: Spielgestalter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.02_046, name: Kapitän, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

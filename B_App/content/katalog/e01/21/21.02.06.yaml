@@ -9,45 +9,63 @@ code: 21.02.06
 edition: "01"
 gruppe: "21"
 untergruppe: "21.02"
-frage: Nenne eine Kletterpflanze an Hauswänden oder Zäunen (z. B. Efeu, Weinrebe).
+frage: Nenne eine Kletterpflanze an Hauswänden oder Zäunen.
 grenzen: null
 bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 21 Pflanzen, Blumen & Pilze.xlsx#21.02
-stand: 2026-11-20
+quelle: 21 Pflanzen, Blumen & Pilze - prosirena verzija.xlsx#21.02
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 8
-frage_quelle: Nenne eine Kletterpflanze an Hauswänden oder Zäunen (z. B. Efeu, Weinrebe).
+frage_quelle: Nenne eine Kletterpflanze an Hauswänden oder Zäunen.
 antworten:
-  - { code: 21.02.06_001, name: Efeu, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 21.02.06_002, name: Wilder Wein, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 21.02.06_003, name: Echter Wein, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 21.02.06_004, name: Weinrebe, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 21.02.06_005, name: Kletterrose, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 21.02.06_006, name: Clematis, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 21.02.06_007, name: Waldrebe, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 21.02.06_008, name: Blauregen, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 21.02.06_009, name: Wisterie, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 21.02.06_010, name: Geißblatt, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 21.02.06_011, name: Jelängerjelieber, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 21.02.06_012, name: Kletterhortensie, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 21.02.06_013, name: Hopfen, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 21.02.06_014, name: Trompetenblume, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 21.02.06_015, name: Passionsblume, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 21.02.06_016, name: Schwarzäugige Susanne, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 21.02.06_017, name: Prunkwinde, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 21.02.06_018, name: Feuerbohne, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 21.02.06_019, name: Kapuzinerkresse, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 21.02.06_020, name: Kletterjasmin, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 21.02.06_021, name: Kletterspindel, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
-  - { code: 21.02.06_022, name: Akebie, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 21.02.06_023, name: Pfeifenwinde, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
-  - { code: 21.02.06_024, name: Kiwi, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
-  - { code: 21.02.06_025, name: Minikiwi, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
-  - { code: 21.02.06_026, name: Winterjasmin, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
-  - { code: 21.02.06_027, name: Glockenrebe, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 21.02.06_001, name: Efeu, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.06_002, name: Wilder Wein, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.06_003, name: Echter Wein, aliase: [], pv_monat: 20172, status: Neaktivno, pv_quelle: rang }
+  - { code: 21.02.06_004, name: Weinrebe, aliase: [ Echter Wein ], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.06_005, name: Kletterrose, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.06_006, name: Clematis, aliase: [ Waldrebe ], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.06_007, name: Waldrebe, aliase: [], pv_monat: 9120, status: Neaktivno, pv_quelle: rang }
+  - { code: 21.02.06_008, name: Blauregen, aliase: [ Wisterie, Wisteria ], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.06_009, name: Wisterie, aliase: [], pv_monat: 6132, status: Neaktivno, pv_quelle: rang }
+  - { code: 21.02.06_010, name: Geißblatt, aliase: [ Jelängerjelieber ], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.06_011, name: Jelängerjelieber, aliase: [], pv_monat: 4123, status: Neaktivno, pv_quelle: rang }
+  - { code: 21.02.06_012, name: Kletterhortensie, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.06_013, name: Hopfen, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.06_014, name: Trompetenblume, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.06_015, name: Passionsblume, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.06_016, name: Schwarzäugige Susanne, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 21.02.06_017, name: Prunkwinde, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.06_018, name: Feuerbohne, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.06_019, name: Kapuzinerkresse, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.06_020, name: Kletterjasmin, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.06_021, name: Kletterspindel, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.06_022, name: Akebie, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 21.02.06_023, name: Pfeifenwinde, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.06_024, name: Kiwi, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.06_025, name: Minikiwi, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.06_026, name: Winterjasmin, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.06_027, name: Glockenrebe, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.06_028, name: Bougainvillea, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.06_029, name: Duftwicke, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.06_030, name: Knöterich, aliase: [ Schlingknöterich ], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.06_031, name: Brombeere, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.06_032, name: Ramblerrose, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.06_033, name: Dipladenia, aliase: [ Mandevilla ], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.06_034, name: Sternjasmin, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.06_035, name: Baumwürger, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.06_036, name: Spaltkörbchen, aliase: [ Schisandra ], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.06_037, name: Zierkürbis, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.06_038, name: Stangenbohne, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.06_039, name: Erbse, aliase: [ Zuckererbse ], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.06_040, name: Zaunwinde, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.06_041, name: Ackerwinde, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.06_042, name: Kletter-Spindelstrauch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.06_043, name: Vanille, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.06_044, name: Monstera, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.06_045, name: Efeutute, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

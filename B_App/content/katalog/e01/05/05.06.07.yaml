@@ -15,43 +15,84 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
+status: bereit
 freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-10
+    spiel: de
+    tag: 25
 status_katalog: Spremno
-quelle: 05 Urlaub & Reisen.xlsx#05.06
-stand: 2026-11-19
+quelle: 05 Urlaub & Reisen - prosirena verzija.xlsx#05.06
+stand: 2026-11-27
 pv_zeitraum: 60 dana do 2026-11-19
 leichtigkeit: 9
 frage_quelle: Was findet man in der Kabine eines Passagierflugzeugs?
 antworten:
-  - { code: 05.06.07_015, name: Toilette, aliase: [], pv_monat: 3915, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.07_028, name: Kopfhöreranschluss, aliase: [], artikel: Klinkenstecker, pv_monat: 3795, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.07_004, name: Sicherheitsgurt, aliase: [], pv_monat: 1560, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.07_006, name: Fenster, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.07_018, name: Flugbegleiter, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.07_027, name: Bildschirm, aliase: [], pv_monat: 915, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.07_010, name: Handgepäck, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.07_016, name: Cockpit, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.07_005, name: Klapptisch, aliase: [], artikel: Tisch, pv_monat: 570, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.07_007, name: Bullauge, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.07_031, name: Trennwand, aliase: [], artikel: Wand (Bauteil), pv_monat: 300, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.07_019, name: Notausgang, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.07_011, name: Kopfstütze, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.07_013, name: Sitzpolster, aliase: [], artikel: Polstern, pv_monat: 210, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.07_020, name: Sauerstoffmaske, aliase: [], pv_monat: 195, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.07_021, name: Schwimmweste, aliase: [], artikel: Rettungsweste, pv_monat: 180, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.07_017, name: Kabinenpersonal, aliase: [], artikel: Luftfahrtpersonal, pv_monat: 150, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.07_014, name: Bordküche, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.07_012, name: Armlehne, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.07_001, name: Sitz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 05.06.07_002, name: Sitzreihe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 05.06.07_003, name: Gurt, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 05.06.07_008, name: Gang, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 05.06.07_009, name: Gepäckfach, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 05.06.07_022, name: Sicherheitskarte, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 05.06.07_023, name: Bordmagazin, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled, jackpot: true }
-  - { code: 05.06.07_024, name: Leselampe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 05.06.07_025, name: Klimadüse, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 05.06.07_026, name: Rufknopf, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled, jackpot: true }
-  - { code: 05.06.07_029, name: Getränkewagen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 05.06.07_030, name: Vorhang, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 05.06.07_015, name: Toilette, aliase: [], pv_monat: 3915, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.07_028, name: Kopfhöreranschluss, aliase: [ Kopfhoreranschluss ], artikel: Klinkenstecker, pv_monat: 3795, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.07_004, name: Sicherheitsgurt, aliase: [], pv_monat: 1560, pv_quelle: wiki, status: Neaktivno }
+  - { code: 05.06.07_006, name: Fenster, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.07_018, name: Flugbegleiter, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.07_027, name: Bildschirm, aliase: [], pv_monat: 915, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.07_010, name: Handgepäck, aliase: [ Handgepack ], pv_monat: 855, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.07_016, name: Cockpit, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.07_005, name: Klapptisch, aliase: [], artikel: Tisch, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.07_007, name: Bullauge, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.07_031, name: Trennwand, aliase: [], artikel: Wand (Bauteil), pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.07_019, name: Notausgang, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.07_011, name: Kopfstütze, aliase: [ Kopfstutze ], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.07_013, name: Sitzpolster, aliase: [], artikel: Polstern, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.07_020, name: Sauerstoffmaske, aliase: [], pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.07_021, name: Schwimmweste, aliase: [], artikel: Rettungsweste, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.07_017, name: Kabinenpersonal, aliase: [], artikel: Luftfahrtpersonal, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.07_014, name: Bordküche, aliase: [ Bordkuche ], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.07_012, name: Armlehne, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.07_001, name: Sitz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.06.07_002, name: Sitzreihe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.07_003, name: Gurt, aliase: [ Sicherheitsgurt, Anschnallgurt ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.06.07_008, name: Gang, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.06.07_009, name: Gepäckfach, aliase: [ Gepackfach ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.07_022, name: Sicherheitskarte, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.06.07_023, name: Bordmagazin, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 05.06.07_024, name: Leselampe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.07_025, name: Klimadüse, aliase: [ Klimaduse ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.07_026, name: Rufknopf, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 05.06.07_029, name: Getränkewagen, aliase: [ Getrankewagen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.07_030, name: Vorhang, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.06.07_032, name: Spucktüte, aliase: [ Spucktute ], pv_monat: null, status: Aktivno }
+  - { code: 05.06.07_033, name: Kotztüte, aliase: [ Kotztute ], pv_monat: null, status: Aktivno }
+  - { code: 05.06.07_034, name: Sitztasche, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.07_035, name: Fensterblende, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.07_036, name: Sonnenblende, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.07_037, name: Anschnallzeichen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.07_038, name: Rauchverbotsschild, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.07_039, name: Notbeleuchtung, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.07_040, name: Bodenbeleuchtung, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.07_041, name: Lautsprecher, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.07_042, name: Teppich, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.07_043, name: Decke, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.07_044, name: Kissen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.07_045, name: Kopfhörer, aliase: [ Kopfhorer ], pv_monat: null, status: Aktivno }
+  - { code: 05.06.07_046, name: USB-Anschluss, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.07_047, name: Steckdose, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.07_048, name: Spiegel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.07_049, name: Waschbecken, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.07_050, name: Wickeltisch, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.07_051, name: Seifenspender, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.07_052, name: Abfalleimer, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.07_053, name: Feuerlöscher, aliase: [ Feuerloscher ], pv_monat: null, status: Aktivno }
+  - { code: 05.06.07_054, name: Erste-Hilfe-Koffer, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.07_055, name: Defibrillator, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.07_056, name: Rettungsrutsche, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.07_057, name: Flugzeugtür, aliase: [ Flugzeugtur ], pv_monat: null, status: Aktivno }
+  - { code: 05.06.07_058, name: Jumpseat, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.07_059, name: Klappsitz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.07_060, name: Trolley, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.07_061, name: Servierwagen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.07_062, name: Kaffeemaschine, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.07_063, name: Ofen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.07_064, name: Business Class, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.07_065, name: Economy Class, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.07_066, name: First Class, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.07_067, name: Sitznummer, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.07_068, name: Reihennummer, aliase: [], pv_monat: null, status: Aktivno }

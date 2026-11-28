@@ -15,30 +15,78 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 01 Geografie Deutschlands - kontrolirana verzija.xlsx#01.05
-stand: 2026-11-19
+quelle: 01 Geografie Deutschlands - prosirena verzija.xlsx#01.05
+stand: 2026-11-27
 pv_zeitraum: 60 dana do 2026-11-19
 leichtigkeit: 6
 frage_quelle: Nenne eine deutsche Grenzstadt zu Polen, Tschechien, Dänemark oder den Niederlanden.
 antworten:
-  - { code: 01.05.10_015, name: Aachen, aliase: [], pv_monat: 25365, pv_quelle: wiki, status: Pregled }
-  - { code: 01.05.10_002, name: Görlitz, aliase: [], pv_monat: 15030, pv_quelle: wiki, status: Pregled }
-  - { code: 01.05.10_003, name: Flensburg, aliase: [], pv_monat: 13995, pv_quelle: wiki, status: Pregled }
-  - { code: 01.05.10_001, name: Frankfurt (Oder), aliase: [ Frankfurt an der Oder ], pv_monat: 10365, pv_quelle: wiki, status: Pregled }
-  - { code: 01.05.10_007, name: Zittau, aliase: [], pv_monat: 6090, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 01.05.10_014, name: Bocholt, aliase: [], pv_monat: 5775, pv_quelle: wiki, status: Pregled }
-  - { code: 01.05.10_013, name: Kleve, aliase: [], pv_monat: 5715, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 01.05.10_011, name: Gronau (Westf.), aliase: [ Gronau (Westfalen) ], pv_monat: 5010, pv_quelle: wiki, status: Pregled }
-  - { code: 01.05.10_012, name: Emmerich am Rhein, aliase: [], pv_monat: 4845, pv_quelle: wiki, status: Pregled }
-  - { code: 01.05.10_006, name: Schwedt/Oder, aliase: [ Schwedt an der Oder ], pv_monat: 4320, pv_quelle: wiki, status: Pregled }
-  - { code: 01.05.10_004, name: Guben, aliase: [], pv_monat: 3990, pv_quelle: wiki, status: Pregled }
-  - { code: 01.05.10_018, name: Bad Bentheim, aliase: [], pv_monat: 3900, pv_quelle: wiki, status: Pregled }
-  - { code: 01.05.10_005, name: Forst (Lausitz), aliase: [], pv_monat: 2385, pv_quelle: wiki, status: Pregled }
-  - { code: 01.05.10_017, name: Selfkant, aliase: [], pv_monat: 2340, pv_quelle: wiki, status: Pregled }
-  - { code: 01.05.10_008, name: Furth im Wald, aliase: [], pv_monat: 2100, pv_quelle: wiki, status: Pregled }
-  - { code: 01.05.10_016, name: Herzogenrath, aliase: [], pv_monat: 2040, pv_quelle: wiki, status: Pregled }
-  - { code: 01.05.10_009, name: Bayerisch Eisenstein, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Pregled }
-  - { code: 01.05.10_010, name: Waldmünchen, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Pregled }
+  - { code: 01.05.10_015, name: Aachen, aliase: [], pv_monat: 25365, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.10_002, name: Görlitz, aliase: [], pv_monat: 15030, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.10_003, name: Flensburg, aliase: [], pv_monat: 13995, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.10_001, name: Frankfurt (Oder), aliase: [ Frankfurt an der Oder ], pv_monat: 10365, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.10_007, name: Zittau, aliase: [], pv_monat: 6090, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.05.10_014, name: Bocholt, aliase: [], pv_monat: 5775, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.10_013, name: Kleve, aliase: [], pv_monat: 5715, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.05.10_011, name: Gronau (Westf.), aliase: [ Gronau (Westfalen) ], pv_monat: 5010, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.10_012, name: Emmerich am Rhein, aliase: [], pv_monat: 4845, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.10_006, name: Schwedt/Oder, aliase: [ Schwedt an der Oder ], pv_monat: 4320, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.10_004, name: Guben, aliase: [], pv_monat: 3990, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.10_018, name: Bad Bentheim, aliase: [], pv_monat: 3900, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.10_005, name: Forst (Lausitz), aliase: [], pv_monat: 2385, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.10_017, name: Selfkant, aliase: [], pv_monat: 2340, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.10_008, name: Furth im Wald, aliase: [], pv_monat: 2100, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.10_016, name: Herzogenrath, aliase: [], pv_monat: 2040, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.10_009, name: Bayerisch Eisenstein, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.10_010, name: Waldmünchen, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.10_019, name: Eisenhüttenstadt, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_020, name: Bad Muskau, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_021, name: Rothenburg/Oberlausitz, aliase: [ Rothenburg ], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_022, name: Lebus, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_023, name: Gartz (Oder), aliase: [ Gartz ], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_024, name: Heringsdorf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_025, name: Ahlbeck (Heringsdorf), aliase: [ Ahlbeck ], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_026, name: Sebnitz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_027, name: Bad Schandau, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_028, name: Altenberg (Erzgebirge), aliase: [ Altenberg ], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_029, name: Olbernhau, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_030, name: Marienberg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_031, name: Oberwiesenthal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_032, name: Johanngeorgenstadt, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_033, name: Klingenthal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_034, name: Bad Brambach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_035, name: Selb, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_036, name: Schirnding, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_037, name: Waldsassen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_038, name: Bärnau, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_039, name: Waidhaus, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_040, name: Schönsee, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_041, name: Zwiesel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_042, name: Freyung, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_043, name: Glücksburg (Ostsee), aliase: [ Glücksburg ], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_044, name: Harrislee, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_045, name: Niebüll, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_046, name: Süderlügum, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_047, name: Aventoft, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_048, name: List auf Sylt, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_049, name: Bunde, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_050, name: Weener, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_051, name: Haren (Ems), aliase: [ Haren ], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_052, name: Nordhorn, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_053, name: Ahaus, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_054, name: Vreden, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_055, name: Borken, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_056, name: Isselburg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_057, name: Kranenburg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_058, name: Goch, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_059, name: Kevelaer, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_060, name: Straelen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_061, name: Nettetal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_062, name: Brüggen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_063, name: Wegberg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_064, name: Wassenberg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_065, name: Heinsberg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.05.10_066, name: Geilenkirchen, aliase: [], pv_monat: null, status: Aktivno }

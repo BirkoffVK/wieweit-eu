@@ -16,6 +16,8 @@ import Fahrtenbuch, { type FahrtbuchZeile } from "./Fahrtenbuch";
 import { AboTeil } from "./Abo";
 import { ErfolgeTeil } from "./Erfolge";
 import { FahrgastFahrscheine } from "./Fahrscheine";
+import { statistikOeffnen } from "./Statistik";
+import { AboKarte, MeldungenKarte } from "./FahrgastKarten";
 import { ABO_EVENT } from "@/lib/abo";
 import { anteilDeutschland } from "@/lib/felder";
 import { zonenDatum } from "@/lib/fahrt";
@@ -43,6 +45,7 @@ import {
 } from "@/lib/server";
 
 import { t, tn, tx, aktuelleSprache, aktuelleZone, fmtZahl } from "@/lib/texte";
+import { useVersionSperre } from "@/lib/version";
 const text = (e: unknown) => (e instanceof Error ? e.message : String(e));
 // Test 24. 11. 2026: traka skokova (SPRUENGE) maknuta – stranica je kraća; id-ovi fg-… ostaju za bereichZeigen
 type ProfilTeil = Partial<Omit<Profil, "fahrgast_nr">>;
@@ -86,7 +89,7 @@ export function FahrgastAnsicht({ nav, tagNr, wechsleTag }: { nav: React.ReactNo
   }, []);
 
   return (
-    <main className="seite ohne-karte">
+    <main className="seite ohne-karte fahrgast-seite">
       <Kopf nav={nav} />
       <section className="karte-text">
         {/* Test 24. 11. 2026 (Kresimir): Spitzname desno u retku naslova; „✓ angemeldet“ maknut (kvačica je u zaglavlju) */}
@@ -122,11 +125,15 @@ export function FahrgastAnsicht({ nav, tagNr, wechsleTag }: { nav: React.ReactNo
             <div id="fg-erfolge">
               <ErfolgeTeil karte />
             </div>
+            {/* 37-12 (odluka Kresimira 27. 11. 2026): kartica Aboa – Abo / proba: sadržaj i Verwalten; Konto: mirna ponuda */}
+            <AboKarte onAbo={() => setKontoOffen(true)} />
             {/* Sprint 37-05 (odluka Kresimira 26. 11. 2026: „pregledi svugdje“): Fahrscheine i Gruppenfahrscheine */}
             <div id="fg-fahrscheine">
               <FahrgastFahrscheine />
             </div>
             {fahrten ? <FahrtenTeil fahrten={fahrten} archiv={archiv} /> : <p className="leise">{t("allgemein.laedt")}</p>}
+            {/* 37-12: moje prijave odgovora (samo kad ih ima) */}
+            <MeldungenKarte />
             {!profil && !fehler && <p className="leise">{t("allgemein.laedt")}</p>}
             {profil && (
               <>
@@ -149,6 +156,7 @@ export function FahrgastAnsicht({ nav, tagNr, wechsleTag }: { nav: React.ReactNo
 // ---------- ime ----------
 function NameTeil({ profil, setProfil }: { profil: Profil; setProfil: (p: Profil) => void }) {
   const [wert, setWert] = useState(profil.spitzname ?? "");
+  useVersionSperre(wert !== (profil.spitzname ?? "")); // Sprint 40: nespremljeno ime
   const [laeuft, setLaeuft] = useState(false);
   const [meldung, setMeldung] = useState<string | null>(null);
   const [ok, setOk] = useState<string | null>(null);
@@ -357,6 +365,7 @@ const schluessel = (s: string, umlautE: boolean) =>
 function OrtSuche({ disabled, onWahl }: { disabled: boolean; onWahl: (ort: string, region: string) => void }) {
   const [land, setLand] = useState("DE");
   const [q, setQ] = useState("");
+  useVersionSperre(q !== ""); // Sprint 40: započeta pretraga mjesta
   const [geladen, setGeladen] = useState(0); // samo za ponovno iscrtavanje nakon učitavanja
   const [laden, setLaden] = useState(false);
   const [fehler, setFehler] = useState(false);
@@ -504,8 +513,25 @@ function bilanz(alle: MeineFahrt[], liga: Liga) {
 }
 
 // Test 24. 11. 2026 (odluke Kresimira): 6 liga u dva reda po tri; odabrana liga mijenja Fahrtenbuch i Bilanz
+// 37-12b (odluka Kresimira 27. 11. 2026): iz Statistik („Beste Fahrten“) otvori taj dan u Fahrtenbuchu (liga + dan)
+let fahrtWunsch: { spiel: string; d: string } | null = null;
+export function fahrtenbuchOeffnen(d: string, spiel: string) {
+  fahrtWunsch = { spiel, d };
+  const q = new URLSearchParams(window.location.search);
+  q.set("fahrt", d); // Fahrtenbuch otvara dan iz adrese (?fahrt=JJJJ-MM-DD)
+  window.history.replaceState(window.history.state, "", `${window.location.pathname}?${q.toString()}`);
+  window.dispatchEvent(new CustomEvent(ANSICHT_EVENT, { detail: "fahrgast" }));
+}
+
 function FahrtenTeil({ fahrten, archiv }: { fahrten: MeineFahrt[]; archiv: boolean }) {
-  const [spiel, setSpiel] = useState(SPIEL_ID);
+  const [spiel, setSpiel] = useState(() => fahrtWunsch?.spiel ?? SPIEL_ID);
+  useEffect(() => {
+    if (!fahrtWunsch) return;
+    fahrtWunsch = null;
+    // nakon prikaza stranice skok na Fahrtenbuch (stranica se otvara na vrhu)
+    const id = window.setTimeout(() => document.querySelector(".fb-kal-kopf")?.scrollIntoView({ block: "start" }), 250);
+    return () => window.clearTimeout(id);
+  }, []);
   const [liga, setLiga] = useState<Liga | null>(L);
   useEffect(() => {
     if (spiel === L.id) return setLiga(L);
@@ -532,7 +558,7 @@ function FahrtenTeil({ fahrten, archiv }: { fahrten: MeineFahrt[]; archiv: boole
           ))}
         </div>
       )}
-      <Fahrtenbuch key={spiel} liste={fahrtZeilen(meine)} archiv={archiv} />
+      <Fahrtenbuch key={spiel} liste={fahrtZeilen(meine)} archiv={archiv} spiel={spiel} />
       {liga && liga.id === spiel ? <BilanzTeil fahrten={meine} liga={liga} /> : <p className="leise">{t("allgemein.laedt")}</p>}
     </>
   );
@@ -544,39 +570,40 @@ function BilanzTeil({ fahrten, liga }: { fahrten: MeineFahrt[]; liga: Liga }) {
   return (
     <>
       {/* Test 24. 11. 2026: bez naslova „Deine Bilanz · …“ – liga je odabrana gumbom iznad; 9. polje = Deine Karte */}
+      {/* Sprint 37-10 (odluka Kresimira 27. 11. 2026): svaka pločica otvara stranicu Statistik na svom odjeljku */}
       <div className="stat-kacheln" id="fg-bilanz">
-        <div>
+        <button type="button" className="st-kachel" onClick={() => statistikOeffnen("fahrten", liga.id)}>
           <b>{b.fahrten}</b>
           <span>{t("stat.offizielle_fahrten")}</span>
-        </div>
-        <div>
+        </button>
+        <button type="button" className="st-kachel" onClick={() => statistikOeffnen("beste", liga.id)}>
           <b>{t("einheit.km", { n: fmtZahl(Math.round(b.weiteste)) })}</b>
           <span>{t("stat.weiteste_fahrt")}</span>
-        </div>
-        <div>
+        </button>
+        <button type="button" className="st-kachel" onClick={() => statistikOeffnen("karte", liga.id)}>
           <b>{prozText(b.proz)}</b>
           <span>{regio ? t("stat.region_erobert", { region: liga.info.kurz || t("stat.region") }) : t("stat.land_erobert")}</span>
-        </div>
-        <div>
+        </button>
+        <button type="button" className="st-kachel" onClick={() => statistikOeffnen("serien", liga.id)}>
           <b>{b.aktuell}</b>
           <span>{t("stat.serie")}</span>
-        </div>
-        <div>
+        </button>
+        <button type="button" className="st-kachel" onClick={() => statistikOeffnen("serien", liga.id)}>
           <b>{b.best}</b>
           <span>{t("stat.laengste_serie")}</span>
-        </div>
-        <div>
+        </button>
+        <button type="button" className="st-kachel" onClick={() => statistikOeffnen("blitz", liga.id)}>
           <b>{b.geblitzt}</b>
           <span>{t("stat.geblitzt")}</span>
-        </div>
-        <div>
+        </button>
+        <button type="button" className="st-kachel" onClick={() => statistikOeffnen("verlauf", liga.id)}>
           <b>{prozText(b.schnitt)}</b>
           <span>{t("stat.schnitt_tag")}</span>
-        </div>
-        <div>
+        </button>
+        <button type="button" className="st-kachel" onClick={() => statistikOeffnen("beste", liga.id)}>
           <b>{prozText(b.besterTag)}</b>
           <span>{t("stat.bester_tag")}</span>
-        </div>
+        </button>
         {/* Sprint 29 (D1): Karte više nije u navigaciji – ovdje (prikazuje kartu lige iz zaglavlja) */}
         <button type="button" className="stat-karte" onClick={() => window.dispatchEvent(new CustomEvent(ANSICHT_EVENT, { detail: "karte" }))}>
           <b aria-hidden>🗺️</b>
@@ -596,6 +623,7 @@ function BilanzTeil({ fahrten, liga }: { fahrten: MeineFahrt[]; liga: Liga }) {
 // ---------- podaci: izvoz i brisanje (DSGVO) ----------
 function DatenTeil({ anonym }: { anonym: boolean }) {
   const [frage, setFrage] = useState(false);
+  useVersionSperre(frage); // Sprint 40: otvorena potvrda brisanja
   const [laeuft, setLaeuft] = useState(false);
   const [meldung, setMeldung] = useState<string | null>(null);
   // Sprint 32 (N3): prije brisanja reći što biva s Aboom i s ligama koje igrač organizira – kako poslužitelj stvarno radi

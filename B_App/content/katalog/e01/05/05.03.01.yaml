@@ -15,45 +15,87 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 05 Urlaub & Reisen.xlsx#05.03
-stand: 2026-11-19
+quelle: 05 Urlaub & Reisen - prosirena verzija.xlsx#05.03
+stand: 2026-11-27
 pv_zeitraum: 60 dana do 2026-11-19
 leichtigkeit: 9
 frage_quelle: Was braucht man unbedingt für einen Campingurlaub mit Zelt?
 antworten:
-  - { code: 05.03.01_008, name: Streichhölzer, aliase: [], artikel: Streichholz, pv_monat: 2250, pv_quelle: wiki, status: Pregled }
-  - { code: 05.03.01_009, name: Taschenlampe, aliase: [], pv_monat: 2250, pv_quelle: wiki, status: Pregled }
-  - { code: 05.03.01_022, name: Besteck, aliase: [], artikel: Essbesteck, pv_monat: 1905, pv_quelle: wiki, status: Pregled }
-  - { code: 05.03.01_013, name: Heringe, aliase: [], pv_monat: 1335, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 05.03.01_019, name: Trinkwasser, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Pregled }
-  - { code: 05.03.01_007, name: Feuerzeug, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Pregled }
-  - { code: 05.03.01_015, name: Hammer, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Pregled }
-  - { code: 05.03.01_033, name: Powerbank, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Pregled }
-  - { code: 05.03.01_026, name: Tasse, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Pregled }
-  - { code: 05.03.01_006, name: Gaskartusche, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Pregled }
-  - { code: 05.03.01_024, name: Pfanne, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Pregled }
-  - { code: 05.03.01_030, name: Sonnencreme, aliase: [], artikel: Sonnenschutzmittel, pv_monat: 390, pv_quelle: wiki, status: Pregled }
-  - { code: 05.03.01_001, name: Zelt, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Pregled }
-  - { code: 05.03.01_025, name: Teller, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Pregled }
-  - { code: 05.03.01_002, name: Schlafsack, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Pregled }
-  - { code: 05.03.01_023, name: Topf, aliase: [], artikel: Kochtopf, pv_monat: 255, pv_quelle: wiki, status: Pregled }
-  - { code: 05.03.01_003, name: Isomatte, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Pregled }
-  - { code: 05.03.01_031, name: Regenjacke, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Pregled }
-  - { code: 05.03.01_005, name: Campingkocher, aliase: [], artikel: Gaskocher, pv_monat: 90, pv_quelle: wiki, status: Pregled }
-  - { code: 05.03.01_004, name: Luftmatratze, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled }
-  - { code: 05.03.01_010, name: Stirnlampe, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled }
-  - { code: 05.03.01_018, name: Kühlbox, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled }
-  - { code: 05.03.01_027, name: Müllbeutel, aliase: [], artikel: Müllsack, pv_monat: 60, pv_quelle: wiki, status: Pregled }
-  - { code: 05.03.01_011, name: Campingstuhl, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 05.03.01_012, name: Campingtisch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 05.03.01_014, name: Zeltstangen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 05.03.01_016, name: Zeltplane, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 05.03.01_017, name: Abspannleine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled, jackpot: true }
-  - { code: 05.03.01_020, name: Wasserkanister, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 05.03.01_021, name: Geschirr, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 05.03.01_028, name: Erste-Hilfe-Set, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 05.03.01_029, name: Insektenschutz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 05.03.01_032, name: Campingmatte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.03.01_008, name: Streichhölzer, aliase: [ Streichholzer ], artikel: Streichholz, pv_monat: 2250, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.01_009, name: Taschenlampe, aliase: [], pv_monat: 2250, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.01_022, name: Besteck, aliase: [], artikel: Essbesteck, pv_monat: 1905, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.01_013, name: Heringe, aliase: [], pv_monat: 1335, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.03.01_019, name: Trinkwasser, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.01_007, name: Feuerzeug, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.01_015, name: Hammer, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.01_033, name: Powerbank, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.01_026, name: Tasse, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.01_006, name: Gaskartusche, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.01_024, name: Pfanne, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.01_030, name: Sonnencreme, aliase: [], artikel: Sonnenschutzmittel, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.01_001, name: Zelt, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.01_025, name: Teller, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.01_002, name: Schlafsack, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.01_023, name: Topf, aliase: [], artikel: Kochtopf, pv_monat: 255, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.01_003, name: Isomatte, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.01_031, name: Regenjacke, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.01_005, name: Campingkocher, aliase: [], artikel: Gaskocher, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.01_004, name: Luftmatratze, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.01_010, name: Stirnlampe, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.01_018, name: Kühlbox, aliase: [ Kuhlbox ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.01_027, name: Müllbeutel, aliase: [ Mullbeutel ], artikel: Müllsack, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.01_011, name: Campingstuhl, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.01_012, name: Campingtisch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.01_014, name: Zeltstangen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.01_016, name: Zeltplane, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.01_017, name: Abspannleine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 05.03.01_020, name: Wasserkanister, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.01_021, name: Geschirr, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.03.01_028, name: Erste-Hilfe-Set, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.01_029, name: Insektenschutz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.03.01_032, name: Campingmatte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.01_034, name: Luftpumpe, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_035, name: Kissen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_036, name: Campingkissen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_037, name: Decke, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_038, name: Inlett, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_039, name: Zeltunterlage, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_040, name: Tarp, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_041, name: Campinglaterne, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_042, name: Taschenmesser, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_043, name: Multitool, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_044, name: Wäscheleine, aliase: [ Wascheleine ], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_045, name: Wäscheklammern, aliase: [ Wascheklammern ], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_046, name: Handtuch, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_047, name: Kulturbeutel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_048, name: Toilettenpapier, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_049, name: Spülmittel, aliase: [ Spulmittel ], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_050, name: Schwamm, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_051, name: Spülschüssel, aliase: [ Spulschussel ], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_052, name: Geschirrtuch, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_053, name: Küchenrolle, aliase: [ Kuchenrolle ], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_054, name: Kabeltrommel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_055, name: Stromadapter, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_056, name: Verlängerungskabel, aliase: [ Verlangerungskabel ], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_057, name: Schneidebrett, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_058, name: Dosenöffner, aliase: [ Dosenoffner ], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_059, name: Flaschenöffner, aliase: [ Flaschenoffner ], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_060, name: Korkenzieher, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_061, name: Kaffeekocher, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_062, name: Thermoskanne, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_063, name: Gewürze, aliase: [ Gewurze ], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_064, name: Kühlakkus, aliase: [ Kuhlakkus ], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_065, name: Vorhängeschloss, aliase: [ Vorhangeschloss ], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_066, name: Gummistiefel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_067, name: Wanderschuhe, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_068, name: Flip-Flops, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_069, name: Mütze, aliase: [ Mutze ], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_070, name: Pullover, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_071, name: Warme Socken, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_072, name: Klebeband, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_073, name: Flickzeug, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_074, name: Klappspaten, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.01_075, name: Handfeger, aliase: [], pv_monat: null, status: Aktivno }

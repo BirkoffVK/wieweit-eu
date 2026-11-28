@@ -289,7 +289,7 @@ export function seiteBahnhoefe(u: Umgebung, listen: Record<string, BahnhofListe 
     const n = trokut(id);
     return `<li><a href="/de/bahnhof/${slug(id)}/">${heuteMap.has(id) ? "🎫 " : ""}${esc(O[id].n)}</a> ${abz(id)}${n ? ` <span class="leise klein">${esc(T("bahnhof.n_mal_dreieck", { n }))}</span>` : ""}</li>`;
   };
-  const filterLinks = `<nav class="pillen" aria-label="${esc(T("fahrgast.liga_aria"))}">${[
+  const filterLinks = `<nav class="dp-chips" aria-label="${esc(T("fahrgast.liga_aria"))}">${[
     `<a href="/de/bahnhof/"${!filter ? ' class="an" aria-current="page"' : ""}>${esc(T("bahnhof.alle"))} <span class="leise">${Object.keys(O).length}</span></a>`,
     ...SPIELE.map(
       (s) =>

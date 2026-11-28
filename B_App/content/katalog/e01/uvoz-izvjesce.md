@@ -1,896 +1,269 @@
-# Uvoz kataloga – izvješće (2026-11-20)
+# Uvoz kataloga – izvješće (2026-11-27)
 
-Izvor: `content/source-liste/` · Katalog: `00 Katalog pitanja.xlsx`
-Datoteke grupa: `01 Geografie Deutschlands - kontrolirana verzija.xlsx`, `02 DACH-Nachbarn & Europa.xlsx`, `03 Verkehr, Bahn & Autobahn.xlsx`, `04 Seen, Berge & Natur.xlsx`, `05 Urlaub & Reisen.xlsx`, `06 Handwerk, Bau & Renovierung.xlsx`, `07 Berufe & Arbeitswelt.xlsx`, `08 Küche, Haushalt & Garten.xlsx`, `09 Essen, Trinken & Supermarkt.xlsx`, `10 Auto, Technik & Elektronik.xlsx`, `11 Gesundheit, Medizin & Körperpflege.xlsx`, `12 Kleidung, Schuhe & Mode.xlsx`, `13 Fernsehen, Film & Serien.xlsx`, `14 Musik & Konzerte.xlsx`, `15 Schule, Spiele & Kindheit.xlsx`, `16 Digitales, Internet & Gaming.xlsx`, `17 Traditionen, Feste & Jahreszeiten.xlsx`, `18 Fußball – Vereine, Stadien & Legenden.xlsx`, `19 Sportarten, Olympia & Wettkämpfe.xlsx`, `20 Tiere & Tierwelt.xlsx`, `21 Pflanzen, Blumen & Pilze.xlsx`, `22 Wissenschaft, Forschung & Entdeckungen.xlsx`, `23 Politik & Geschichte.xlsx`, `24 Sprache, Literatur & Redewendungen.xlsx`
+Izvor: `content/source-liste/DE-DE/` · Katalog: `00 Katalog pitanja - kontrolirana verzija.xlsx`
+Datoteke grupa: `01 Geografie Deutschlands - prosirena verzija.xlsx`, `02 DACH-Nachbarn & Europa - prosirena verzija.xlsx`, `03 Verkehr, Bahn & Autobahn - prosirena verzija.xlsx`, `04 Seen, Berge & Natur - prosirena verzija.xlsx`, `05 Urlaub & Reisen - prosirena verzija.xlsx`, `06 Handwerk, Bau & Renovierung - prosirena verzija.xlsx`, `07 Berufe & Arbeitswelt - prosirena verzija.xlsx`, `08 Küche, Haushalt & Garten - prosirena verzija.xlsx`, `09 Essen, Trinken & Supermarkt - prosirena verzija.xlsx`, `10 Auto, Technik & Elektronik - prosirena verzija.xlsx`, `11 Gesundheit, Medizin & Körperpflege - prosirena verzija.xlsx`, `12 Kleidung, Schuhe & Mode - prosirena verzija.xlsx`, `13 Fernsehen, Film & Serien - prosirena verzija.xlsx`, `14 Musik & Konzerte - prosirena verzija.xlsx`, `15 Schule, Spiele & Kindheit - prosirena verzija.xlsx`, `16 Digitales, Internet & Gaming - prosirena verzija.xlsx`, `17 Traditionen, Feste & Jahreszeiten - prosirena verzija.xlsx`, `18 Fußball – Vereine, Stadien & Legenden - prosirena verzija.xlsx`, `19 Sportarten, Olympia & Wettkämpfe - prosirena verzija.xlsx`, `20 Tiere & Tierwelt - prosirena verzija.xlsx`, `21 Pflanzen, Blumen & Pilze - prosirena verzija.xlsx`, `22 Wissenschaft, Forschung & Entdeckungen - prosirena verzija.xlsx`, `23 Politik & Geschichte - prosirena verzija.xlsx`, `24 Sprache, Literatur & Redewendungen - prosirena verzija.xlsx`
 Preskočeno: —
 
 | | |
 |---|---|
 | Grupa / podgrupa / pitanja u Katalogu | 24 / 144 / 1440 |
-| Pitanja s odgovorima (datoteke) | 1440 (novih 1080, dopunjenih 0, bez promjene 360) |
+| Pitanja s odgovorima (datoteke) | 1440 (novih 0, dopunjenih 2, bez promjene 1438) |
 | Pitanja bez odgovora (grupa još nije stigla) | 0 |
-| Odgovora ukupno | 44221 |
-| Odgovora bez posjećenosti | 35697 |
-| Prekratki popisi (otvorena < 100, ostala < 30, bez `komplett`) | 661 |
-| Duplikati (ime/alias dvaput u istom pitanju) | 9 |
-| Status odgovora ≠ Aktivno | Pregled: 43492 |
+| Odgovora ukupno | 86033 |
+| Odgovora bez posjećenosti | 15352 |
+| Prekratki popisi (otvorena < 100, ostala < 30, bez `komplett`) | 24 |
+| Duplikati (ime/alias dvaput u istom pitanju) | 0 |
+| Objavljena pitanja (zaključana, uvoz ih ne dira) | 0 |
+| Odgovori kojih više nema u Excelu (izbačeni) | 0 |
+| Pitanja kojima Raketa više nije 2 | 10 |
+| Status odgovora ≠ Aktivno | — |
+
+## Rakete ≠ 2 (provjeriti u editoru)
+- 10.06.06: 1 Rakete
+- 14.02.06: 1 Rakete
+- 14.03.01: 1 Rakete
+- 15.05.08: 1 Rakete
+- 17.03.08: 1 Rakete
+- 17.06.08: 1 Rakete
+- 20.04.03: 1 Rakete
+- 20.05.09: 1 Rakete
+- 22.02.03: 1 Rakete
+- 22.03.03: 1 Rakete
+
+## Odgovori kojih više nema u Excelu
+—
 
 ## Duplikati
-- 03.02.10: „ZSSK“ (03.02.10_018 i 03.02.10_019)
-- 06.06.04: „Sonderpreis-Baumarkt“ (06.06.04_010 i 06.06.04_011)
-- 07.04.08: „Express- und Postdienstleistungen“ (07.04.08_008 i 07.04.08_009)
-- 11.06.08: „Avène“ (11.06.08_043 i 11.06.08_044)
-- 13.02.07: „Phönix“ (13.02.07_016 i 13.02.07_017)
-- 13.04.09: „Die Weihnachtsgeschichte“ (13.04.09_005 i 13.04.09_018)
-- 13.06.10: „Das Universum“ (13.06.10_009 i 13.06.10_021)
-- 15.06.02: „Die drei !!!“ (15.06.02_001 i 15.06.02_002)
-- 15.06.02: „der kleine Eisbaer“ (15.06.02_019 i 15.06.02_026)
+—
 
 ## Prekratki popisi (kandidati za produljenje – ChatGPT)
-- 01.01.05 (24/30) Nenne eine Stadt an der Weser.
-- 01.01.06 (24/30) Nenne eine Stadt an der Mosel.
-- 01.01.07 (28/30) Nenne eine Stadt am Neckar.
-- 01.01.08 (24/30) Nenne eine Stadt an der Spree oder Havel.
-- 01.01.09 (22/30) Nenne eine Stadt an der Ruhr.
-- 01.01.10 (26/30) Nenne eine Stadt an der Isar oder am Inn.
-- 01.02.01 (29/30) Nenne eine Großstadt in Nordrhein-Westfalen.
-- 01.02.04 (27/30) Nenne eine Stadt in Niedersachsen.
-- 01.02.05 (24/30) Nenne eine Stadt in Hessen.
-- 01.02.06 (22/30) Nenne eine Stadt in Sachsen.
-- 01.02.07 (22/30) Nenne eine Stadt in Schleswig-Holstein.
-- 01.02.08 (26/30) Nenne eine Stadt in Brandenburg oder Mecklenburg-Vorpommern.
-- 01.02.09 (24/30) Nenne eine Stadt in Rheinland-Pfalz oder im Saarland.
-- 01.02.10 (27/30) Nenne eine Stadt in Thüringen oder Sachsen-Anhalt.
-- 01.03.01 (29/30) Nenne eine deutsche Stadt, die mit „Bad“ beginnt.
-- 01.03.02 (24/30) Nenne eine deutsche Stadt, die auf „-burg“ endet.
-- 01.03.03 (14/30) Nenne eine deutsche Stadt, die auf „-stadt“ endet.
-- 01.03.04 (16/30) Nenne eine deutsche Stadt, die auf „-heim“ endet.
-- 01.03.05 (7/30) Nenne eine deutsche Stadt, die auf „-hausen“ endet.
-- 01.03.06 (15/30) Nenne eine deutsche Stadt, die auf „-berg“ endet.
-- 01.03.07 (20/30) Nenne eine deutsche Stadt, die mit „Neu-“ oder „Alt-“ beginnt.
-- 01.03.08 (25/30) Nenne eine ehemalige oder aktuelle Hansestadt.
-- 01.03.09 (26/30) Nenne eine bekannte deutsche Universitätsstadt.
-- 01.03.10 (16/30) Nenne eine deutsche Landeshauptstadt.
-- 01.04.02 (18/30) Nenne eine Weinregion in Deutschland.
-- 01.04.08 (28/30) Nenne eine Stadt oder Gemeinde in Ostfriesland.
-- 01.04.10 (26/30) Nenne eine Stadt im Harz.
-- 01.05.01 (28/30) Nenne eine deutsche Stadt an der Nordseeküste.
-- 01.05.03 (26/30) Nenne einen bekannten Ski- oder Wintersportort in Deutschland.
-- 01.05.05 (7/30) Nenne eine deutsche Stadt mit einer berühmten Altstadt (UNESCO-Welterbe).
-- 01.05.06 (18/30) Nenne eine Stadt entlang der „Romantischen Straße“.
-- 01.05.07 (17/30) Nenne einen bekannten deutschen Freizeitpark oder Ort mit Freizeitpark.
-- 01.05.08 (15/30) Nenne eine deutsche Stadt, die für ein großes Volksfest bekannt ist.
-- 01.05.09 (17/30) Nenne eine deutsche Grenzstadt zu Frankreich, der Schweiz oder Österreich.
-- 01.05.10 (18/30) Nenne eine deutsche Grenzstadt zu Polen, Tschechien, Dänemark oder den Niederlanden.
-- 01.06.01 (19/30) Nenne eine Stadt in der Metropolregion Rhein-Ruhr.
-- 01.06.02 (16/30) Nenne eine Stadt im Rhein-Main-Gebiet.
-- 01.06.03 (18/30) Nenne eine Stadt in der Region Stuttgart.
-- 01.06.04 (17/30) Nenne eine Stadt im Großraum München.
-- 01.06.05 (17/30) Nenne eine Stadt in der Metropolregion Hamburg.
-- 01.06.06 (17/30) Nenne eine Stadt im Berliner Umland (Speckgürtel).
-- 01.06.07 (16/30) Nenne eine Stadt im Rhein-Neckar-Dreieck.
-- 01.06.08 (16/30) Nenne eine Stadt in der Region Hannover-Braunschweig.
-- 01.06.09 (15/30) Nenne eine Stadt im Großraum Nürnberg-Fürth-Erlangen.
-- 01.06.10 (15/30) Nenne eine Stadt im Raum Leipzig-Halle.
-- 02.01.02 (9/30) Nenne ein österreichisches Bundesland.
-- 02.01.03 (21/30) Nenne eine Stadt in Tirol oder Vorarlberg.
-- 02.01.04 (24/30) Nenne eine Stadt in Niederösterreich oder Oberösterreich.
-- 02.01.05 (24/30) Nenne einen bekannten Wintersportort in Österreich.
-- 02.01.06 (16/30) Nenne eine Stadt an der österreichischen Donau.
-- 02.01.08 (11/30) Nenne eine österreichische Stadt nahe der deutschen Grenze.
-- 02.01.09 (25/30) Nenne eine Stadt in der Steiermark oder in Kärnten.
-- 02.01.10 (21/30) Nenne eine Kur- oder Thermenstadt in Österreich.
+- 01.01.09 (25/30) Nenne eine Stadt an der Ruhr.
+- 01.03.05 (27/30) Nenne eine deutsche Stadt, die auf „-hausen“ endet.
+- 01.05.06 (29/30) Nenne eine Stadt entlang der „Romantischen Straße“.
 - 02.02.01 (26/30) Nenne einen Kanton der Schweiz.
-- 02.02.02 (28/30) Nenne eine bekannte Stadt in der Schweiz.
-- 02.02.03 (27/30) Nenne eine Stadt in der deutschsprachigen Schweiz.
-- 02.02.04 (24/30) Nenne eine Stadt in der französischen oder italienischen Schweiz.
-- 02.02.05 (25/30) Nenne einen bekannten Ferien- oder Skiort in der Schweiz.
-- 02.02.06 (24/30) Nenne eine Schweizer Stadt an einem großen See.
-- 02.02.07 (5/30) Nenne einen Schweizer Kanton, der an Deutschland grenzt.
-- 02.02.08 (28/30) Nenne eine Schweizer Gemeinde oder Stadt im Kanton Graubünden oder Wallis.
-- 02.02.09 (18/30) Nenne eine Schweizer Stadt am Rhein oder an der Aare.
-- 02.02.10 (23/30) Nenne eine Sehenswürdigkeit oder ein Wahrzeichen der Schweiz.
 - 02.03.02 (27/30) Nenne eine Hauptstadt eines EU-Mitgliedstaates.
-- 02.03.03 (8/30) Nenne eine Hauptstadt in Nordeuropa oder Skandinavien.
 - 02.03.04 (22/30) Nenne eine Hauptstadt in Osteuropa oder auf dem Balkan.
-- 02.03.05 (17/30) Nenne eine Hauptstadt in Südeuropa.
-- 02.03.06 (11/30) Nenne eine europäische Hauptstadt, die direkt am Meer liegt.
-- 02.03.07 (4/30) Nenne eine europäische Hauptstadt an der Donau.
-- 02.03.08 (7/30) Nenne eine Hauptstadt eines Kleinstaates in Europa.
-- 02.03.09 (19/30) Nenne eine europäische Hauptstadt mit über einer Million Einwohnern.
-- 02.03.10 (9/30) Nenne eine Hauptstadt eines deutschen Nachbarlandes.
-- 02.04.03 (13/30) Nenne eine spanische Insel (Balearen oder Kanaren).
-- 02.04.04 (28/30) Nenne eine italienische Insel.
-- 02.04.10 (22/30) Nenne einen Mittelmeer-Anrainerstaat.
-- 02.05.02 (29/30) Nenne ein bekanntes Gebirge in Europa.
-- 02.05.06 (27/30) Nenne eine Meerenge oder einen Meeresarm in Europa.
-- 02.05.07 (22/30) Nenne eine Halbinsel in Europa.
-- 02.05.08 (22/30) Nenne einen bekannten Vulkan in Europa.
-- 02.05.10 (20/30) Nenne ein europäisches Land ohne Meereszugang (Binnenstaat).
-- 02.06.01 (9/30) Nenne ein direktes Nachbarland von Deutschland.
-- 02.06.09 (12/30) Nenne einen Grenzfluss zwischen Deutschland und einem Nachbarland.
-- 02.06.10 (28/30) Nenne eine dänische oder niederländische Insel.
-- 03.01.01 (27/30) Nenne eine Stadt, durch die oder an der die Autobahn A7 vorbeiführt.
-- 03.01.02 (24/30) Nenne eine Stadt entlang der Autobahn A8.
-- 03.01.03 (25/30) Nenne eine Stadt entlang der Autobahn A1.
-- 03.01.04 (22/30) Nenne eine Stadt entlang der Autobahn A2.
-- 03.01.06 (27/30) Nenne eine Stadt entlang der Autobahn A5 oder A6.
-- 03.01.07 (20/30) Nenne eine Stadt entlang der Autobahn A9.
-- 03.01.08 (27/30) Nenne ein bekanntes Autobahnkreuz oder Autobahndreieck in Deutschland.
-- 03.02.04 (19/30) Nenne eine Stadt auf der ICE-Strecke Hamburg – München.
-- 03.02.05 (16/30) Nenne eine Stadt auf der ICE-Strecke Köln – Frankfurt – Basel.
-- 03.02.09 (25/30) Nenne einen großen Rangier- oder Güterbahnhof in Deutschland.
-- 03.03.01 (15/30) Nenne ein deutsches KFZ-Kennzeichen mit nur einem Buchstaben (z. B. B, M, K).
+- 02.03.09 (23/30) Nenne eine europäische Hauptstadt mit über einer Million Einwohnern.
+- 02.04.10 (22/30) Nenne ein Land, das direkt am Mittelmeer liegt.
+- 03.03.01 (21/30) Nenne ein deutsches KFZ-Kennzeichen mit nur einem Buchstaben (z. B. B, M, K).
 - 03.03.09 (26/30) Nenne ein Schweizer Kantonskürzel auf Autokennzeichen (z. B. ZH, BE).
-- 03.04.01 (25/30) Nenne einen internationalen Flughafen in Deutschland.
-- 03.04.05 (15/30) Nenne einen Flughafen in Österreich oder der Schweiz.
-- 03.04.06 (21/30) Nenne einen deutschen Regional- oder Ferienflughafen.
-- 03.05.02 (4/30) Nenne eine deutsche Stadt mit einer echten U-Bahn.
-- 03.05.07 (28/30) Nenne ein besonderes Nahverkehrsmittel in einer Stadt (z. B. Schwebebahn, Zahnradbahn).
-- 03.05.09 (17/30) Nenne ein modernes Sharing-Verkehrsmittel in Großstädten.
-- 04.01.03 (28/30) Nenne einen See in Mecklenburg-Vorpommern oder Brandenburg.
-- 04.01.07 (29/30) Nenne eine Stadt oder einen Ort direkt am Bodensee.
-- 04.01.08 (29/30) Nenne einen Badesee in Nordrhein-Westfalen, Hessen oder Baden-Württemberg.
-- 04.01.09 (10/30) Nenne eine Insel im Bodensee, Chiemsee oder Starnberger See.
-- 04.02.07 (28/30) Nenne einen bekannten Gletscher in den Alpen.
-- 04.02.10 (8/30) Nenne ein Alpenland.
-- 04.03.01 (26/30) Nenne eine deutsche Insel in der Nordsee.
-- 04.03.02 (18/30) Nenne eine deutsche Insel in der Ostsee.
-- 04.03.03 (9/30) Nenne eine Ostfriesische Insel.
-- 04.03.04 (16/30) Nenne eine Nordfriesische Insel oder Hallig.
-- 04.03.05 (29/30) Nenne einen bekannten Badeort auf Sylt, Rügen oder Usedom.
-- 04.03.06 (14/30) Nenne eine autofreie Insel in Deutschland.
-- 04.03.07 (29/30) Nenne eine Insel in der Ostsee außerhalb Deutschlands (z. B. Bornholm, Gotland).
-- 04.03.08 (16/30) Nenne eine Halbinsel an der deutschen Ostseeküste (z. B. Fischland-Darß).
-- 04.04.02 (27/30) Nenne ein bekanntes Waldgebiet in Deutschland (z. B. Spessart, Odenwald).
-- 04.04.04 (23/30) Nenne ein Mittelgebirge in Bayern oder Baden-Württemberg.
-- 04.04.05 (27/30) Nenne ein Mittelgebirge in Nordrhein-Westfalen, Hessen oder Rheinland-Pfalz.
-- 04.04.06 (18/30) Nenne ein Mittelgebirge in Mittel- oder Ostdeutschland (z. B. Erzgebirge).
-- 04.04.07 (27/30) Nenne eine bekannte Höhle oder Tropfsteinhöhle in Deutschland.
-- 04.04.08 (27/30) Nenne eine bekannte Felsformation oder Schlucht in Deutschland (z. B. Bastei, Partnachklamm).
-- 04.04.10 (26/30) Nenne ein Naturdenkmal oder eine Moor-/Heidelandschaft in Deutschland.
-- 04.05.01 (16/30) Nenne einen Nationalpark in Deutschland.
-- 04.05.02 (7/30) Nenne einen Nationalpark in Österreich oder der Schweiz.
-- 04.05.03 (20/30) Nenne ein bekanntes Biosphärenreservat oder einen Naturpark in Deutschland.
-- 04.05.06 (5/30) Nenne einen deutschen Nationalpark an der Küste oder im Meer.
-- 04.05.07 (10/30) Nenne einen deutschen Nationalpark im Wald oder Gebirge.
-- 04.05.09 (22/30) Nenne eine UNESCO-Weltnaturerbestätte in Europa.
-- 04.06.02 (29/30) Nenne einen Nebenfluss des Rheins.
-- 04.06.08 (26/30) Nenne einen bekannten Schifffahrtskanal in Deutschland (z. B. Mittellandkanal).
-- 04.06.10 (23/30) Nenne einen Fluss, der in die Nordsee mündet.
-- 05.01.05 (26/30) Welche Dokumente oder Karten braucht man auf Auslandsreisen?
-- 05.01.06 (29/30) Nenne eine Art von Gepäckstück oder Tasche für unterwegs.
-- 05.03.08 (28/30) Was findet man auf fast jedem großen Campingplatz?
-- 05.03.10 (29/30) Was schützt beim Camping vor Regen, Kälte oder Insekten?
-- 05.05.03 (27/30) Nenne eine Wassersportart am Meer oder See.
-- 05.05.06 (23/30) Nenne einen Schwimmstil oder ein Schwimmhilfsmittel.
-- 05.05.09 (28/30) Nenne eine Gefahr oder Sicherheitsregel beim Baden im Meer.
-- 05.06.05 (15/30) Nenne eine Verpflegungsart im Hotel (z. B. Halbpension).
-- 07.01.01 (25/30) Nenne einen typischen Beruf auf einer Baustelle.
-- 07.01.02 (22/30) Nenne einen Beruf im Ausbaugewerbe (Innenausbau).
-- 07.01.03 (22/30) Nenne einen Beruf rund um Planung und Bauleitung.
-- 07.01.04 (22/30) Nenne einen Beruf im Tief-, Straßen- oder Kanalbau.
-- 07.01.05 (20/30) Nenne einen Beruf rund um Dach und Fassade.
-- 07.01.06 (17/30) Nenne einen Beruf im Bereich Heizung, Sanitär und Klima.
-- 07.01.07 (19/30) Nenne einen Beruf im Bereich Elektro- und Energietechnik.
-- 07.01.08 (18/30) Nenne einen Beruf, der schwere Baumaschinen bedient.
-- 07.01.09 (17/30) Nenne einen Beruf rund um Garten- und Landschaftsbau.
-- 07.01.10 (19/30) Nenne einen Prüf- oder Gutachterberuf im Bauwesen.
-- 07.02.01 (24/30) Nenne einen Beruf im Krankenhaus oder in der Pflege.
-- 07.02.02 (18/30) Nenne einen medizinischen Assistenz- oder Therapieberuf.
-- 07.02.03 (18/30) Nenne einen Beruf im Rettungsdienst oder Notfallwesen.
-- 07.02.04 (18/30) Nenne einen Beruf in einer Apotheke oder im Labor.
-- 07.02.05 (14/30) Nenne einen Beruf in einer Zahnarztpraxis oder Zahntechnik.
-- 07.02.06 (18/30) Nenne einen Beruf in der Alten- oder Behindertenpflege.
-- 07.02.07 (18/30) Nenne einen Beruf rund um Geburt und Kinderheilkunde.
-- 07.02.08 (19/30) Nenne einen Beruf im Bereich Psychologie und Beratung.
-- 07.02.09 (16/30) Nenne einen Beruf im Bereich Tiermedizin.
-- 07.02.10 (20/30) Nenne einen nicht-medizinischen Beruf in einem großen Krankenhaus.
-- 07.03.01 (23/30) Nenne einen klassischen Ausbildungsberuf im Handwerk.
-- 07.03.02 (18/30) Nenne einen Handwerksberuf rund um Lebensmittel (z. B. Bäcker).
-- 07.03.03 (19/30) Nenne einen Handwerksberuf rund um Holz und Möbel.
-- 07.03.04 (19/30) Nenne einen Handwerksberuf rund um Metall und Fahrzeuge.
-- 07.03.05 (19/30) Nenne einen Handwerksberuf rund um Kleidung, Leder und Textilien.
-- 07.03.06 (16/30) Nenne einen Handwerksberuf rund um Körperpflege und Gesundheit (z. B. Friseur).
-- 07.03.07 (23/30) Nenne einen fast ausgestorbenen oder historischen Handwerksberuf.
-- 07.03.08 (18/30) Nenne einen Handwerksberuf rund um Glas, Keramik oder Stein.
-- 07.03.09 (16/30) Nenne eine Stufe oder einen Titel im Handwerk (z. B. Lehrling, Meister).
-- 07.03.10 (17/30) Nenne einen Handwerksberuf rund um Musikinstrumente oder Uhren.
-- 07.04.01 (28/30) Nenne einen Beruf, bei dem man eine Uniform oder Dienstkleidung trägt.
-- 07.04.02 (18/30) Nenne einen Beruf bei Polizei, Justiz oder Sicherheitsbehörden.
-- 07.04.03 (18/30) Nenne einen Beruf bei der Feuerwehr oder im Katastrophenschutz.
-- 07.04.04 (22/30) Nenne einen Beruf bei der Bahn, im Flugverkehr oder auf Schiffen.
-- 07.04.05 (20/30) Nenne einen Beruf im öffentlichen Dienst oder in einer Behörde.
-- 07.04.06 (19/30) Nenne einen Beruf im Bereich Bildung und Erziehung (Schule, Kita, Uni).
-- 07.04.08 (15/30) Nenne einen Beruf bei der Post oder im Paketdienst.
-- 07.04.09 (18/30) Nenne einen Beruf bei der Stadtreinigung oder den Stadtwerken.
-- 07.04.10 (14/30) Nenne einen Beruf im Gerichtssaal.
-- 07.05.01 (17/30) Nenne einen typischen kaufmännischen Büroberuf.
-- 07.05.02 (20/30) Nenne einen Beruf in einer Bank oder Versicherung.
-- 07.05.03 (19/30) Nenne einen Beruf im Bereich Steuern, Recht und Wirtschaftsprüfung.
-- 07.05.04 (24/30) Nenne eine Führungsposition oder einen Management-Titel in einem Unternehmen.
-- 07.05.05 (24/30) Nenne eine Abteilung in einem großen Unternehmen (z. B. Buchhaltung).
-- 07.05.06 (20/30) Nenne einen Beruf im Bereich Einkauf, Verkauf und Vertrieb.
-- 07.05.07 (18/30) Nenne einen Beruf im Bereich Personalwesen (HR).
-- 07.05.08 (17/30) Nenne einen Beruf in der Immobilienbranche.
-- 07.05.09 (20/30) Nenne einen Beruf in der Logistik oder Spedition.
-- 07.06.01 (21/30) Nenne einen typischen Beruf in der IT- oder Softwarebranche.
-- 07.06.02 (23/30) Nenne einen Beruf beim Fernsehen, Radio oder Film.
-- 07.06.03 (22/30) Nenne einen Beruf bei einer Zeitung oder einem Verlag.
-- 07.06.04 (23/30) Nenne einen kreativen Beruf im Bereich Design, Kunst oder Grafik.
-- 07.06.05 (21/30) Nenne einen Beruf im Bereich Marketing, Werbung oder Social Media.
-- 07.06.06 (24/30) Nenne einen Beruf am Theater oder in der Musikbranche.
-- 07.06.07 (21/30) Nenne einen Beruf rund um Fotografie und Videoproduktion.
-- 07.06.08 (21/30) Nenne einen modernen Online- oder Digitalberuf (z. B. Influencer, SEO-Manager).
-- 07.06.09 (21/30) Nenne einen Beruf in der Spieleentwicklung (Gaming-Branche).
-- 07.06.10 (20/30) Nenne einen Beruf rund um Datenanalyse und Künstliche Intelligenz.
-- 08.01.01 (26/30) Nenne ein elektrisches Gerät, das in fast jeder Küche steht.
-- 08.01.02 (16/30) Nenne ein kleines Elektrogerät zur Kaffee- oder Teezubereitung.
-- 08.01.03 (23/30) Nenne ein Küchengerät zum Backen, Braten oder Grillen.
-- 08.01.04 (19/30) Nenne ein Gerät zum Zerkleinern, Mixen oder Pürieren von Lebensmitteln.
-- 08.01.06 (18/30) Nenne ein großes Einbaugerät in einer modernen Einbauküche.
-- 08.01.07 (27/30) Nenne ein Teil oder Zubehör eines Backofens oder Herdes.
-- 08.01.08 (19/30) Nenne ein Gerät zum Kühlen oder Gefrieren von Lebensmitteln.
-- 08.01.09 (26/30) Nenne ein modernes Trend-Küchengerät (z. B. Heißluftfritteuse, Thermomix).
-- 08.01.10 (28/30) Nenne ein Teil oder Zubehör einer Spülmaschine.
-- 08.02.01 (26/30) Nenne ein klassisches Kochgeschirr (z. B. Topf, Pfanne).
-- 08.02.02 (27/30) Nenne ein Küchenmesser oder Schneidewerkzeug in der Küche.
-- 08.02.05 (29/30) Nenne ein Teil des Essgeschirrs oder Bestecks auf dem Esstisch.
-- 08.02.06 (27/30) Nenne ein Trinkgefäß im Küchenschrank (z. B. Glas, Tasse).
-- 08.02.07 (29/30) Nenne einen Behälter zur Aufbewahrung von Lebensmitteln.
-- 08.02.08 (19/30) Nenne ein Material, aus dem Töpfe oder Pfannen hergestellt werden.
-- 08.02.09 (25/30) Nenne ein Hilfsmittel beim Abwaschen an der Küchenspüle.
-- 08.02.10 (21/30) Nenne ein Textil in der Küche (z. B. Geschirrtuch, Topflappen).
-- 08.03.02 (25/30) Nenne ein motorisiertes Gartengerät (z. B. Rasenmäher).
-- 08.03.03 (24/30) Nenne einen Gegenstand zur Gartenbewässerung.
-- 08.03.05 (27/30) Nenne eine typische Tätigkeit bei der Gartenpflege.
-- 08.03.06 (28/30) Nenne ein Hilfsmittel zum Pflanzen, Düngen oder Umtopfen.
-- 08.03.07 (29/30) Nenne eine Art von Zaun, Sichtschutz oder Gartenbegrenzung.
-- 08.03.08 (25/30) Nenne ein Zubehör zum Grillen im Garten.
-- 08.04.01 (26/30) Nenne ein Möbelstück aus dem Wohnzimmer.
-- 08.04.02 (25/30) Nenne ein Möbelstück aus dem Schlafzimmer.
-- 08.04.03 (25/30) Nenne ein Möbelstück im Flur oder Eingangsbereich.
-- 08.04.05 (26/30) Nenne eine Art von Lampe oder Leuchte in der Wohnung.
-- 08.04.06 (27/30) Nenne ein Heimtextil zur Dekoration oder Gemütlichkeit (z. B. Teppich, Vorhang).
-- 08.04.07 (28/30) Nenne ein bekanntes Möbelhaus in Deutschland oder Europa.
-- 08.04.09 (27/30) Nenne eine Art von Tisch (z. B. Esstisch, Couchtisch).
-- 08.05.02 (26/30) Nenne ein Reinigungsgerät zum Fegen, Wischen oder Saugen.
-- 08.05.04 (24/30) Nenne ein Hilfsmittel zum Bügeln und zur Kleiderpflege.
-- 08.05.06 (29/30) Nenne eine Art von Mülltonne oder Abfallart bei der Mülltrennung.
-- 08.05.07 (29/30) Nenne ein Hilfsmittel zur Ordnung im Kleiderschrank oder Abstellraum.
-- 08.05.09 (21/30) Nenne eine typische Hausarbeit im Alltag.
-- 08.05.10 (25/30) Nenne ein Hilfsmittel zum Fensterputzen.
-- 09.01.03 (29/30) Nenne ein süßes Teilchen oder Plundergebäck vom Bäcker.
-- 09.01.05 (29/30) Nenne ein regionales Gebäck aus Deutschland, Österreich oder der Schweiz.
-- 09.01.07 (29/30) Nenne einen typischen Brotaufstrich zum Frühstück.
-- 09.01.08 (25/30) Nenne eine Art von Teig beim Backen (z. B. Hefeteig, Blätterteig).
-- 09.01.09 (22/30) Nenne ein anderes Wort für Brötchen in deutschen Regionen (z. B. Semmel, Weck).
-- 09.01.10 (27/30) Nenne ein typisches Weihnachtsgebäck.
-- 09.02.03 (25/30) Nenne eine bekannte deutsche Bratwurst- oder Brühwurstspezialität.
-- 09.02.04 (26/30) Nenne ein Milchprodukt aus dem Kühlregal (z. B. Joghurt, Quark).
-- 09.02.07 (23/30) Nenne einen Feinkostsalat aus der Kühltheke (z. B. Kartoffelsalat).
-- 09.02.09 (29/30) Nenne eine vegane oder vegetarische Alternative zu Fleisch oder Milch.
-- 09.02.10 (18/30) Nenne eine Zubereitungsart für Eier zum Frühstück.
-- 09.03.02 (26/30) Nenne ein typisches Gericht aus Österreich oder Südtirol.
-- 09.03.03 (24/30) Nenne ein typisches Gericht aus der Schweiz.
-- 09.03.06 (27/30) Nenne ein klassisches Fast-Food- oder Imbissgericht in Deutschland.
-- 09.03.08 (28/30) Nenne ein bekanntes Dessert oder eine Süßspeise.
-- 09.03.09 (28/30) Nenne eine Pizzasorte auf der Speisekarte.
-- 09.03.10 (26/30) Nenne eine bekannte Supermarktkette oder einen Discounter in Deutschland.
-- 09.04.03 (24/30) Nenne eine Salatsorte oder ein Blattgemüse.
-- 09.04.04 (28/30) Nenne eine exotische Frucht oder Südfrucht.
-- 09.04.05 (20/30) Nenne eine Kohlsorte.
-- 09.04.07 (23/30) Nenne eine Zitrusfrucht.
-- 09.04.08 (25/30) Nenne ein Wurzelgemüse oder Knollengemüse.
-- 09.04.09 (18/30) Nenne ein Steinobst (z. B. Kirsche, Pfirsich).
-- 09.04.10 (25/30) Nenne ein typisches Sommergemüse oder Grillgemüse.
-- 09.05.02 (29/30) Nenne eine Biersorte (z. B. Pils, Weizen).
-- 09.05.04 (25/30) Nenne eine Kaffeespezialität im Café.
-- 09.05.05 (28/30) Nenne ein alkoholfreies Erfrischungsgetränk oder eine Limo.
-- 09.05.08 (27/30) Nenne eine Fruchtsaftsorte oder Schorle.
-- 09.05.10 (27/30) Nenne ein heißes Getränk für kalte Tage.
-- 09.06.01 (28/30) Nenne eine beliebte Süßigkeit aus dem Supermarkt.
-- 09.06.04 (29/30) Nenne einen salzigen Snack für den Fernsehabend.
-- 09.06.06 (27/30) Nenne eine bekannte Fruchtgummi- oder Bonbonmarke.
-- 09.06.07 (25/30) Nenne eine Schokoladensorte (z. B. Vollmilch, Zartbitter).
-- 09.06.08 (26/30) Nenne eine typische Jahrmarkt- oder Kirmes-Süßigkeit.
-- 09.06.09 (28/30) Nenne eine Müsli- oder Frühstückscerealien-Sorte.
-- 09.06.10 (25/30) Nenne einen bekannten Eisbecher in der Eisdiele.
-- 10.01.05 (24/30) Nenne ein Sicherheitsmerkmal im Innenraum eines modernen Autos.
-- 10.01.08 (24/30) Nenne eine Beleuchtungsart am Auto (z. B. Fernlicht, Blinker).
-- 10.01.09 (28/30) Nenne ein Assistenzsystem in modernen Fahrzeugen.
-- 10.01.10 (27/30) Nenne eine Karosserieform beim PKW (z. B. Kombi, Limousine, SUV).
-- 10.02.02 (28/30) Nenne eine deutsche Automarke.
-- 10.02.05 (26/30) Nenne eine französische oder italienische Automarke.
-- 10.02.06 (21/30) Nenne eine japanische oder koreanische Automarke.
-- 10.03.02 (20/30) Nenne eine Flüssigkeit im Auto (z. B. Motoröl, Kühlwasser).
-- 10.03.06 (22/30) Nenne eine Antriebsart beim Auto (z. B. Benziner, Diesel, Elektro).
-- 10.03.08 (24/30) Nenne ein Teil der Auspuff- oder Abgasanlage.
-- 10.03.09 (29/30) Nenne ein Teil des Getriebes oder der Kupplung.
-- 10.04.02 (28/30) Was braucht man im Winter rund ums Auto (z. B. Eiskratzer)?
-- 10.04.03 (4/30) Was gehört zur gesetzlich vorgeschriebenen Sicherheitsausrüstung im Auto?
-- 10.04.06 (22/30) Nenne ein Hilfsmittel zum Reifenwechsel.
-- 10.04.09 (20/30) Nenne ein Dokument, das man als Autofahrer dabei haben sollte.
-- 10.04.10 (29/30) Nenne ein Transportsystem für das Auto (z. B. Dachbox, Anhängerkupplung).
-- 10.06.05 (29/30) Nenne ein Gerät aus dem Badezimmer (z. B. Föhn, elektrische Zahnbürste).
-- 11.01.02 (29/30) Was findet man in einem Erste-Hilfe-Kasten?
-- 11.01.07 (26/30) Nenne eine Maßnahme bei der Ersten Hilfe am Unfallort.
-- 11.02.03 (25/30) Nenne ein Gelenk im menschlichen Körper (z. B. Knie, Schulter).
-- 11.02.07 (29/30) Nenne einen Teil des Verdauungssystems.
-- 11.02.08 (28/30) Nenne einen Bestandteil des menschlichen Blutes (z. B. rote Blutkörperchen).
-- 11.02.09 (21/30) Nenne eine Zahnart im menschlichen Gebiss (z. B. Backenzahn).
-- 11.04.08 (29/30) Nenne ein Hausmittel gegen Sonnenbrand oder Insektenstiche.
-- 11.05.10 (29/30) Nenne eine durch Mücken oder Zecken übertragbare Krankheit.
-- 11.06.07 (29/30) Nenne eine bekannte Drogeriekette in Deutschland oder Österreich.
-- 12.01.01 (24/30) Nenne ein typisches Kleidungsstück für den Winter.
-- 12.01.02 (23/30) Nenne eine Jacken- oder Mantelart für kalte Tage (z. B. Daunenjacke, Parka).
-- 12.01.03 (22/30) Nenne ein Kleidungsstück oder Zubehör speziell für den Skiurlaub.
-- 12.01.04 (22/30) Nenne eine Pullover- oder Strickwarenart (z. B. Rollkragenpullover, Strickjacke).
-- 12.01.05 (22/30) Nenne eine Art von Handschuhen (z. B. Fäustlinge, Lederhandschuhe).
-- 12.01.06 (27/30) Nenne ein wärmendes Material für Winterkleidung (z. B. Wolle, Fleece).
-- 12.01.07 (25/30) Nenne ein Kleidungsstück, das man unter der eigentlichen Kleidung trägt (Unterwäsche).
-- 12.01.08 (24/30) Nenne eine Mützen- oder Schalart (z. B. Pudelmütze, Schlauchschal).
-- 12.01.09 (23/30) Nenne eine Art von Socken oder Strümpfen.
-- 12.01.10 (18/30) Nenne ein Kleidungsstück gegen Regenwetter.
-- 12.02.01 (25/30) Nenne ein typisches Kleidungsstück für den Sommer.
-- 12.02.02 (26/30) Nenne eine Hosenart (z. B. Jeans, Shorts, Chino).
-- 12.02.03 (24/30) Nenne ein Oberteil für Alltag und Freizeit (z. B. T-Shirt, Poloshirt).
-- 12.02.04 (26/30) Nenne eine Kleider- oder Rockart (z. B. Sommerkleid, Minirock).
-- 12.02.05 (21/30) Nenne ein Kleidungsstück für Strand und Schwimmbad (Bademode).
-- 12.02.06 (25/30) Nenne ein Sport- oder Fitnesskleidungsstück.
-- 12.02.07 (22/30) Nenne eine Nachtwäsche- oder Homewear-Art (z. B. Schlafanzug, Bademantel).
-- 12.02.09 (24/30) Nenne ein festliches Kleidungsstück (z. B. Anzug, Abendkleid).
-- 12.02.10 (25/30) Nenne eine traditionelle Tracht aus dem DACH-Raum (z. B. Dirndl, Lederhose).
-- 12.03.02 (19/30) Nenne eine offene Schuhart für den Sommer (z. B. Sandale, Flip-Flops).
-- 12.03.03 (21/30) Nenne eine Stiefelart (z. B. Gummistiefel, Wanderschuh).
-- 12.03.05 (27/30) Nenne einen Teil eines Schuhs (z. B. Sohle, Schnürsenkel, Absatz).
-- 12.03.06 (24/30) Nenne einen Schuh für besondere Sportarten (z. B. Fußballschuh, Kletterschuh).
-- 12.03.07 (22/30) Nenne ein Zubehör für die Schuhpflege oder das Anziehen von Schuhen.
-- 12.03.08 (20/30) Nenne eine elegante Schuhart für festliche Anlässe.
-- 12.03.09 (18/30) Nenne eine Art von Hausschuhen.
-- 12.03.10 (28/30) Nenne ein Material, aus dem Schuhe gefertigt werden.
-- 12.04.02 (28/30) Nenne ein Muster auf Kleidung oder Stoffen (z. B. kariert, gestreift).
-- 12.04.03 (21/30) Nenne einen Verschluss an Kleidungsstücken (z. B. Reißverschluss, Knopf).
-- 12.04.04 (25/30) Nenne ein Teil eines Hemdes oder einer Jacke (z. B. Kragen, Ärmel).
-- 12.04.05 (23/30) Nenne eine Naturfaser zur Herstellung von Textilien.
-- 12.04.06 (29/30) Nenne eine Kunstfaser oder ein Funktionsmaterial (z. B. Polyester, Gore-Tex).
-- 12.04.07 (26/30) Nenne ein Hilfsmittel beim Nähen und Schneidern (z. B. Nadel, Nähmaschine).
-- 12.04.08 (20/30) Nenne eine Kragen- oder Ausschnittform bei Oberteilen (z. B. V-Ausschnitt).
-- 12.04.09 (23/30) Nenne eine Passform oder Schnittform bei Jeans und Hosen (z. B. Slim Fit).
-- 12.04.10 (23/30) Nenne ein Symbol auf einem Pflegeetikett in der Kleidung.
-- 12.05.01 (29/30) Nenne ein Accessoire, das man am Körper oder an der Kleidung trägt.
-- 12.05.02 (26/30) Nenne ein Schmuckstück (z. B. Ring, Halskette).
-- 12.05.03 (28/30) Nenne eine Art von Tasche (z. B. Handtasche, Rucksack).
-- 12.05.05 (23/30) Nenne ein Accessoire zum Anzug oder zur festlichen Kleidung (z. B. Krawatte, Fliege).
-- 12.05.06 (22/30) Nenne eine Brillenart (z. B. Sonnenbrille, Lesebrille).
-- 12.05.07 (29/30) Nenne eine Uhrenart oder einen Teil einer Armbanduhr.
-- 12.05.08 (26/30) Nenne einen Gegenstand, den man fast immer in der Handtasche oder Jackentasche hat.
-- 12.05.09 (21/30) Nenne eine Gürtel- oder Schnallenart.
-- 12.06.01 (25/30) Nenne eine Kopfbedeckung für Alltag, Mode oder Schutz.
-- 12.06.02 (25/30) Nenne eine Hutart (z. B. Strohhut, Zylinder).
-- 12.06.03 (23/30) Nenne einen Schutzhelm für Sport oder Beruf.
-- 12.06.04 (24/30) Nenne ein typisches Stück Arbeitskleidung im Handwerk oder in der Industrie.
-- 12.06.05 (23/30) Nenne ein Kleidungsstück, das Ärzte, Köche oder Pflegekräfte im Beruf tragen.
-- 12.06.07 (24/30) Nenne eine historische Kopfbedeckung (z. B. Krone, Pickelhaube).
-- 12.06.08 (23/30) Nenne ein Haarschmuck-Accessoire (z. B. Haarspange, Haargummi).
-- 13.01.02 (28/30) Nenne eine bekannte deutsche Krimiserie (z. B. Tatort, Derrick, SOKO).
-- 13.01.03 (26/30) Nenne einen berühmten fiktiven Detektiv oder Kommissar (Buch, Film oder TV).
-- 13.01.06 (25/30) Nenne einen bekannten deutschen Krimi-Schauspieler.
-- 13.01.07 (28/30) Nenne einen berühmten Krimi-Autor (z. B. Agatha Christie).
-- 13.01.08 (28/30) Nenne ein klassisches Tatmotiv in einem Kriminalfall.
-- 13.01.09 (19/30) Nenne eine SOKO-Stadt im deutschen Fernsehen (z. B. SOKO Leipzig).
-- 13.02.01 (28/30) Nenne ein bekanntes Märchen der Brüder Grimm.
-- 13.02.04 (25/30) Nenne eine bekannte deutsche Kindersendung im Fernsehen (z. B. Die Sendung mit der Maus).
-- 13.02.06 (20/30) Nenne ein Märchen von Hans Christian Andersen.
-- 13.02.08 (25/30) Nenne eine Figur aus der Sesamstraße oder den Muppets.
-- 13.02.09 (28/30) Nenne einen bekannten Animationsfilm von Pixar oder DreamWorks.
-- 13.02.10 (28/30) Nenne einen typischen Gegenstand aus einem Märchen (z. B. Zauberspiegel, gläserner Schuh).
-- 13.03.01 (26/30) Nenne eine klassische deutsche Fernsehshow oder Quizsendung.
-- 13.03.02 (28/30) Nenne einen bekannten deutschen TV-Moderator oder Showmaster.
-- 13.03.04 (24/30) Nenne eine bekannte Casting- oder Reality-Show im deutschen TV.
-- 13.03.05 (23/30) Nenne eine bekannte deutsche Comedy- oder Satiresendung.
-- 13.03.06 (27/30) Nenne eine bekannte Nachrichtensendung oder ein Politmagazin im deutschen TV.
-- 13.03.07 (24/30) Nenne eine langjährige deutsche Vorabendserie oder Soap (z. B. GZSZ, Lindenstraße).
-- 13.03.08 (29/30) Nenne ein Element aus einer Quizshow (z. B. Joker, Buzzer).
-- 13.03.09 (19/30) Nenne einen deutschen Fernseh- oder Medienpreis (z. B. Bambi, Grimme-Preis).
-- 13.03.10 (28/30) Nenne eine bekannte Kochshow oder einen TV-Koch in Deutschland.
-- 13.04.01 (29/30) Nenne ein bekanntes Filmgenre im Kino.
-- 13.04.02 (26/30) Was kauft oder isst man typischerweise im Kino?
-- 13.04.03 (29/30) Nenne einen Beruf am Filmset (z. B. Kameramann, Stuntman).
-- 13.04.06 (25/30) Nenne einen wichtigen Filmpreis oder ein Filmfestival (z. B. Oscar, Berlinale).
-- 13.04.07 (29/30) Nenne einen berühmten deutschen Kinofilm (z. B. Das Boot, Good Bye, Lenin!).
-- 13.04.08 (29/30) Nenne einen Superhelden aus Comics und Kinofilmen.
-- 13.04.09 (23/30) Nenne einen bekannten Weihnachtsfilm im Fernsehen oder Kino.
-- 13.04.10 (25/30) Nenne ein großes Hollywood-Filmstudio (z. B. Warner Bros., Universal).
-- 13.05.01 (27/30) Nenne einen weltberühmten Filmregisseur.
-- 13.05.02 (29/30) Nenne einen weltberühmten Hollywood-Schauspieler.
-- 13.05.03 (28/30) Nenne eine weltberühmte Hollywood-Schauspielerin.
-- 13.05.04 (27/30) Nenne einen bekannten deutschen Schauspieler.
-- 13.05.05 (25/30) Nenne eine bekannte deutsche Schauspielerin.
-- 13.05.06 (26/30) Nenne einen bekannten Schauspieler aus Österreich oder der Schweiz.
-- 13.05.07 (28/30) Nenne einen berühmten Komiker oder Kabarettisten aus dem DACH-Raum.
-- 13.05.08 (6/30) Nenne einen Schauspieler, der James Bond gespielt hat.
-- 13.05.09 (25/30) Nenne einen berühmten Filmkomponisten (z. B. Hans Zimmer, John Williams).
-- 13.05.10 (21/30) Nenne ein berühmtes Film- oder Komikerduo (z. B. Dick und Doof, Bud Spencer & Terence Hill).
-- 13.06.02 (27/30) Nenne eine bekannte Sitcom oder Comedy-Serie (z. B. Friends, Stromberg).
-- 13.06.03 (25/30) Nenne eine bekannte Arzt- oder Krankenhausserie (z. B. Grey's Anatomy, Schwarzwaldklinik).
-- 13.06.04 (28/30) Nenne eine bekannte Science-Fiction- oder Fantasy-Serie.
-- 13.06.05 (24/30) Nenne eine bekannte Zeichentrickserie für Jugendliche und Erwachsene (z. B. Die Simpsons).
-- 14.01.06 (24/30) Nenne einen Künstler der Neuen Deutschen Welle (NDW).
-- 14.01.09 (27/30) Nenne einen weltberühmten deutschen DJ oder Musikproduzenten.
-- 14.02.05 (25/30) Nenne ein Tasteninstrument.
-- 14.02.08 (16/30) Nenne eine Stimmlage im Chor oder Gesang (z. B. Sopran, Bass).
-- 14.05.05 (23/30) Nenne eine musikalische Epoche (z. B. Barock, Klassik, Romantik).
-- 15.01.01 (29/30) Nenne ein klassisches Schulfach in der Schule.
-- 15.01.02 (25/30) Nenne eine Schulform im deutschen Schulsystem (z. B. Gymnasium, Realschule).
-- 15.01.06 (24/30) Nenne eine Fremdsprache, die an deutschen Schulen unterrichtet wird.
-- 15.01.07 (28/30) Nenne eine Prüfungs- oder Leistungsart in der Schule (z. B. Klassenarbeit, Referat).
-- 15.01.09 (28/30) Nenne einen Begriff rund um Zeugnisse und Schulabschluss (z. B. Abitur).
-- 15.02.03 (27/30) Nenne eine Art von Stift zum Schreiben oder Malen.
-- 15.02.06 (22/30) Nenne ein Hilfsmittel für den Geometrie- und Matheunterricht (z. B. Geodreieck, Zirkel).
-- 15.02.09 (24/30) Nenne ein Hilfsmittel zum Kleben, Heften oder Lochen von Papier.
-- 15.02.10 (24/30) Nenne eine Art von Ordner oder Mappe für Unterlagen.
-- 15.03.05 (26/30) Nenne ein typisches Gesellschafts- oder Partyspiel ohne Spielbrett (z. B. Scharade).
-- 15.03.07 (25/30) Nenne ein bekanntes Würfelspiel (z. B. Kniffel).
-- 15.03.08 (24/30) Nenne eine Kartenfarbe oder einen Kartenwert im klassischen Kartenspiel.
-- 15.03.10 (29/30) Nenne ein klassisches Rätsel oder Denkspiel (z. B. Sudoku, Kreuzworträtsel).
-- 15.04.03 (26/30) Nenne ein Spielgerät auf einem öffentlichen Kinderspielplatz.
-- 15.04.04 (24/30) Nenne ein Kinderfahrzeug (z. B. Dreirad, Laufrad, Bobbycar).
-- 15.04.06 (26/30) Nenne ein typisches Babyspielzeug.
-- 15.04.08 (24/30) Nenne ein klassisches Schulhof- oder Straßenspiel (z. B. Verstecken, Fangen).
-- 15.04.09 (26/30) Nenne eine Sammelfigur oder ein Sammelobjekt aus der Kindheit.
-- 15.05.04 (21/30) Nenne ein typisches Getränk in der Trinkflasche für die Schule.
-- 15.05.06 (28/30) Nenne ein Turngerät in einer Schulturnhalle (z. B. Barren, Reck, Matte).
-- 15.05.07 (29/30) Nenne einen Grund für eine Entschuldigung oder ein Zuspätkommen in der Schule.
-- 15.05.10 (26/30) Nenne ein Verkehrsmittel für den Schulweg.
-- 15.06.02 (26/30) Nenne eine beliebte Kinder-Hörspielreihe (z. B. Die drei ???, Benjamin Blümchen).
-- 15.06.06 (29/30) Nenne ein klassisches Spiel auf einem Kindergeburtstag (z. B. Topfschlagen, Reise nach Jerusalem).
-- 15.06.08 (27/30) Nenne ein Sammelalbum oder Tauschobjekt auf dem Schulhof (z. B. Panini-Bilder, Pokémon-Karten).
-- 16.02.04 (25/30) Nenne ein Programm für Videokonferenzen und Online-Meetings.
-- 16.02.05 (27/30) Nenne einen bekannten E-Mail-Anbieter (z. B. Gmail, GMX, Web.de).
-- 16.03.09 (27/30) Nenne eine Plattform zum Herunterladen von PC-Spielen (z. B. Steam).
-- 16.05.02 (27/30) Nenne einen bekannten Musik-Streaming-Dienst.
-- 16.05.03 (28/30) Nenne eine bekannte Mediathek eines Fernsehsenders.
-- 16.05.05 (27/30) Nenne ein Gerät, auf dem man Streaming-Dienste schauen kann.
-- 16.05.06 (25/30) Nenne eine Plattform für Live-Streaming oder Gaming-Videos (z. B. Twitch).
-- 16.06.06 (25/30) Nenne eine Regel für ein sicheres Passwort.
-- 17.01.04 (27/30) Womit schmückt man traditionell einen Weihnachtsbaum?
-- 17.01.07 (24/30) Nenne eine Gestalt oder Figur aus der Weihnachts- und Wintertradition (z. B. Nikolaus, Christkind).
-- 17.01.09 (26/30) Nenne einen Begriff rund um den Adventskalender oder den Advent.
-- 17.01.10 (25/30) Nenne ein typisches Wintervergnügen im Schnee (z. B. Schlittenfahren, Schneemann bauen).
-- 17.02.01 (29/30) Nenne ein bekanntes Volksfest oder Stadtfest in Deutschland.
-- 17.02.04 (27/30) Nenne eine bekannte Karnevalshochburg in Deutschland oder im DACH-Raum.
-- 17.02.06 (27/30) Nenne ein typisches Fahrgeschäft auf dem Rummel (z. B. Riesenrad, Autoscooter).
-- 17.02.07 (22/30) Nenne ein bekanntes Weinfest oder Schützenfest in Deutschland.
-- 17.02.08 (28/30) Nenne ein bekanntes Musik- oder Tanzstück für die Party- und Festzeltstimmung.
-- 17.02.09 (29/30) Was isst man typischerweise auf einem Volksfest im Festzelt?
-- 17.02.10 (14/30) Nenne einen Karnevalsruf in Deutschland (z. B. Helau, Alaaf).
-- 17.03.01 (28/30) Nenne einen typischen Brauch oder Gegenstand rund um Ostern.
-- 17.03.02 (20/30) Was versteckt der Osterhase im Garten oder in der Wohnung?
-- 17.03.03 (29/30) Nenne ein Zeichen oder einen Boten des Frühlings in der Natur.
-- 17.03.04 (24/30) Nenne einen Brauch rund um den 1. Mai oder die Walpurgisnacht (z. B. Maibaum).
-- 17.03.05 (29/30) Nenne ein typisches Gebäck oder Gericht für die Osterzeit.
-- 17.03.06 (14/30) Nenne einen Feiertag oder besonderen Tag in der Karwoche und zu Ostern.
-- 17.03.07 (28/30) Was macht man beim klassischen Frühjahrsputz im Haus oder Garten?
-- 17.03.08 (23/30) Nenne einen Brauch zum Muttertag oder Vatertag in Deutschland.
-- 17.03.09 (28/30) Nenne eine typische Frühlingsblume im Garten oder auf der Wiese.
-- 17.03.10 (24/30) Nenne ein Tier, das man besonders mit Ostern und dem Frühling verbindet.
-- 17.04.01 (20/30) Nenne einen gesetzlichen Feiertag in Deutschland.
-- 17.04.02 (11/30) Nenne einen Feiertag, der nur in bestimmten deutschen Bundesländern gilt (z. B. Fronleichnam).
-- 17.04.03 (24/30) Nenne einen Nationalfeiertag in Europa oder der Welt (z. B. 3. Oktober, 1. August).
-- 17.04.04 (29/30) Nenne einen Gedenktag oder Aktionstag im Kalender (z. B. Valentinstag, Weltfrauentag).
-- 17.04.05 (12/30) Nenne einen Monatsnamen im Kalenderjahr.
-- 17.04.06 (12/30) Nenne ein Sternzeichen im Tierkreis.
-- 17.04.07 (27/30) Nenne einen christlichen oder kirchlichen Feiertag im Jahreskreis.
-- 17.04.08 (22/30) Nenne einen Feiertag im Islam oder Judentum.
-- 17.04.10 (12/30) Nenne eine Schulferienzeit in Deutschland (z. B. Sommerferien, Herbstferien).
-- 17.05.02 (18/30) Nenne einen klassischen Glücksbringer zu Silvester und Neujahr (z. B. Schornsteinfeger, Kleeblatt).
-- 17.05.04 (22/30) Nenne einen Hochzeitstag mit besonderem Namen (z. B. Silberhochzeit, Goldene Hochzeit).
-- 17.05.08 (29/30) Nenne ein Familienfest oder Lebensereignis (z. B. Taufe, Einschulung, Abitur).
-- 17.05.10 (24/30) Nenne einen Brauch beim Polterabend oder Junggesellenabschied.
-- 17.06.02 (27/30) Was basteln Kinder im Herbst aus Naturmaterialien?
-- 17.06.04 (26/30) Was gehört zu einem Sankt-Martins-Umzug?
-- 17.06.07 (26/30) Nenne einen Brauch rund um den Richtfest- oder Einzugstag beim Hausbau.
-- 17.06.08 (12/30) Nenne einen bekannten Bauernregel- oder Wettermonat im Herbst.
-- 17.06.10 (29/30) Nenne eine traditionelle Tanz- oder Musikveranstaltung im ländlichen Raum.
-- 18.01.01 (25/30) Nenne einen bekannten Verein der 1. Fußball-Bundesliga.
-- 18.01.03 (16/30) Nenne einen Bundesliga-Verein aus Nordrhein-Westfalen.
-- 18.01.04 (16/30) Nenne einen Bundesliga-Verein aus Bayern oder Baden-Württemberg.
-- 18.01.05 (13/30) Nenne einen Verein aus Ostdeutschland, der in der 1. Bundesliga gespielt hat.
-- 18.01.06 (15/30) Nenne einen norddeutschen Fußballverein (z. B. HSV, Werder Bremen).
-- 18.01.07 (17/30) Nenne ein berühmtes Derby im deutschen Fußball (z. B. Revierderby).
-- 18.01.08 (24/30) Nenne einen deutschen Verein, der schon einmal den DFB-Pokal gewonnen hat.
-- 18.01.09 (18/30) Nenne einen Verein der Frauen-Bundesliga im Fußball.
-- 18.01.10 (24/30) Nenne einen Spitzname oder ein Maskottchen eines Bundesliga-Vereins.
-- 18.02.01 (24/30) Nenne einen bekannten Verein aus der 2. Fußball-Bundesliga.
-- 18.02.02 (28/30) Nenne einen Traditionsverein aus der 3. Liga oder Regionalliga.
-- 18.02.03 (19/30) Nenne einen bekannten Fußballverein aus Österreich (Österreichische Bundesliga).
-- 18.02.04 (18/30) Nenne einen bekannten Fußballverein aus der Schweiz (Super League).
-- 18.02.05 (24/30) Nenne einen berühmten Fußballverein aus England (Premier League).
-- 18.02.06 (28/30) Nenne einen berühmten Fußballverein aus Spanien oder Italien.
-- 18.02.07 (25/30) Nenne einen bekannten Fußballverein aus Frankreich, den Niederlanden oder Portugal.
+- 04.03.04 (23/30) Nenne eine Nordfriesische Insel oder Hallig.
 - 18.02.08 (26/30) Nenne einen Verein, der schon einmal die UEFA Champions League gewonnen hat.
-- 18.02.09 (16/30) Nenne einen ehemaligen Bundesliga-Gründungsmitglied-Verein von 1963.
-- 18.02.10 (18/30) Nenne einen Berliner oder Hamburger Fußballverein.
-- 18.03.02 (28/30) Nenne den Namen eines berühmten deutschen Fußballstadions (z. B. Signal Iduna Park, Allianz Arena).
-- 18.03.03 (25/30) Nenne ein weltberühmtes Fußballstadion in Europa (außerhalb Deutschlands).
-- 18.03.04 (13/30) Nenne einen Austragungsort (Stadt) der Fußball-EM 2024 oder WM 2006 in Deutschland.
-- 18.03.05 (29/30) Was findet man in einem Fußballstadion auf dem Platz oder auf den Rängen?
-- 18.03.06 (29/30) Nenne ein typisches Essen oder Getränk im Fußballstadion.
-- 18.03.07 (24/30) Nenne einen Fanartikel, den Fußballfans ins Stadion mitbringen.
-- 18.03.08 (21/30) Nenne ein bekanntes Stadion in Österreich oder der Schweiz.
-- 18.03.09 (28/30) Nenne einen Bereich oder eine Tribüne im Stadion (z. B. Südtribüne, VIP-Lounge).
-- 18.03.10 (23/30) Nenne ein berühmtes Finale-Stadion der Champions League oder Weltmeisterschaft.
-- 18.04.01 (8/30) Nenne ein Land, das schon einmal Fußball-Weltmeister wurde.
-- 18.04.02 (10/30) Nenne ein Land, das schon einmal Fußball-Europameister wurde.
-- 18.04.03 (19/30) Nenne ein Gastgeberland einer Fußball-Weltmeisterschaft.
-- 18.04.04 (10/30) Nenne eine erfolgreiche südamerikanische Fußball-Nationalmannschaft.
-- 18.04.05 (19/30) Nenne eine starke afrikanische oder asiatische Fußball-Nationalmannschaft.
-- 18.04.06 (7/30) Nenne ein Jahr, in dem Deutschland Fußball-Weltmeister oder Europameister wurde.
-- 18.04.07 (12/30) Nenne einen Bundestrainer der deutschen Fußball-Nationalmannschaft.
-- 18.04.08 (23/30) Nenne einen Spitznamen einer Fußball-Nationalmannschaft (z. B. Selecao, Squadra Azzurra).
-- 18.04.09 (18/30) Nenne ein großes internationales Fußballturnier (z. B. WM, EM, Copa América).
-- 18.04.10 (5/30) Nenne ein Land, das im Frauenfußball Weltmeister wurde.
-- 18.05.02 (25/30) Nenne einen bekannten aktuellen deutschen Nationalspieler.
-- 18.05.03 (21/30) Nenne einen weltberühmten deutschen Torwart (früher oder heute).
-- 18.05.05 (28/30) Nenne einen bekannten Fußballtrainer aus Deutschland (z. B. Jürgen Klopp, Ottmar Hitzfeld).
-- 18.05.06 (26/30) Nenne eine berühmte deutsche Fußballspielerin (z. B. Birgit Prinz, Alexandra Popp).
 - 18.05.07 (23/30) Nenne einen Spieler aus der deutschen Weltmeister-Mannschaft von 2014.
-- 18.05.08 (27/30) Nenne einen Spieler aus der deutschen Weltmeister-Mannschaft von 1990 oder 1974.
-- 18.05.09 (29/30) Nenne einen berühmten ausländischen Star, der in der Bundesliga gespielt hat.
-- 18.05.10 (26/30) Nenne einen bekannten deutschen Sportreporter oder Fußballkommentator.
-- 18.06.02 (26/30) Nenne eine Spielerposition auf dem Fußballfeld (z. B. Torwart, Stürmer).
-- 18.06.03 (24/30) Nenne ein taktisches Spielsystem im Fußball (z. B. 4-4-2, 4-3-3).
-- 18.06.04 (25/30) Nenne einen Ausrüstungsgegenstand eines Fußballspielers (z. B. Schienbeinschoner, Stollenschuhe).
-- 18.06.05 (20/30) Nenne eine Markierung oder Linie auf dem Fußballspielfeld (z. B. Strafraum, Mittelkreis).
-- 18.06.06 (17/30) Nenne einen Gegenstand, den der Schiedsrichter auf dem Platz dabei hat.
-- 18.06.07 (26/30) Nenne eine Art von Torabschluss oder Schusstechnik (z. B. Fallrückzieher, Kopfball).
-- 18.06.08 (25/30) Nenne einen Grund für eine Gelbe oder Rote Karte im Fußball.
-- 18.06.09 (26/30) Nenne einen Begriff aus der K.o.-Runde eines Turniers (z. B. Verlängerung, Elfmeterschießen).
-- 19.01.02 (7/30) Nenne eine Kampfsportart bei den Olympischen Spielen (z. B. Judo, Boxen).
-- 19.01.03 (11/30) Nenne eine Wassersportart bei Olympia (z. B. Rudern, Kanu, Segeln).
-- 19.01.04 (8/30) Nenne eine Disziplin im Geräteturnen (z. B. Barren, Schwebebalken).
-- 19.01.05 (23/30) Nenne eine Austragungsstadt der Olympischen Sommerspiele.
-- 19.01.06 (26/30) Nenne ein Symbol oder einen Begriff der Olympischen Spiele (z. B. Olympische Ringe, Fackellauf).
-- 19.01.07 (6/30) Nenne eine Reitsport-Disziplin bei Olympia (z. B. Dressur, Springreiten).
-- 19.01.08 (15/30) Nenne eine Schieß- oder Präzisionssportart (z. B. Bogenschießen, Fechten).
-- 19.01.09 (13/30) Nenne eine neue oder moderne olympische Sportart (z. B. Skateboarding, Surfen, Klettern).
-- 19.02.01 (24/30) Nenne eine klassische Wintersportart.
-- 19.02.02 (7/30) Nenne eine Disziplin im Ski Alpin (z. B. Slalom, Abfahrt).
-- 19.02.03 (10/30) Nenne eine Disziplin im Eissport (z. B. Eishockey, Eiskunstlauf, Curling).
+- 18.06.05 (26/30) Nenne eine Markierung oder Linie auf dem Fußballspielfeld.
+- 18.06.06 (27/30) Nenne einen Gegenstand, den der Schiedsrichter auf dem Platz dabei hat.
+- 19.01.05 (24/30) Nenne eine Austragungsstadt der Olympischen Sommerspiele.
+- 19.01.09 (25/30) Nenne eine neue oder moderne olympische Sportart.
+- 19.02.03 (22/30) Nenne eine Disziplin im Eissport.
 - 19.02.05 (23/30) Nenne eine Austragungsstadt der Olympischen Winterspiele.
-- 19.02.06 (8/30) Nenne eine Schanze oder einen Ort der Vierschanzentournee.
-- 19.02.08 (8/30) Nenne einen Eiskanal-Sport (z. B. Bob, Rodeln, Skeleton).
-- 19.02.09 (19/30) Nenne eine bekannte deutsche Eishockey-Mannschaft (DEL).
-- 19.03.03 (18/30) Nenne eine Art von Schläger im Sport (z. B. Tennisschläger, Golfschläger).
-- 19.03.04 (29/30) Nenne eine Schutzausrüstung für verschiedene Sportarten (z. B. Helm, Mundschutz).
-- 19.03.07 (28/30) Nenne ein Gerät für den Wintersport (z. B. Ski, Snowboard, Schlittschuhe).
-- 19.04.01 (29/30) Nenne eine Disziplin der Leichtathletik.
-- 19.04.02 (23/30) Nenne eine Laufstrecke bei Wettkämpfen (z. B. 100-Meter-Lauf, Marathon).
-- 19.04.03 (7/30) Nenne eine Wurf- oder Stoßdisziplin in der Leichtathletik (z. B. Speerwurf, Kugelstoßen).
-- 19.04.04 (4/30) Nenne eine Sprungdisziplin in der Leichtathletik (z. B. Hochsprung, Weitsprung).
-- 19.04.05 (6/30) Nenne eine Schwimmlage im Wettkampfschwimmen (z. B. Kraul, Brust, Schmetterling).
-- 19.04.06 (13/30) Nenne eine Disziplin im Zehnkampf oder Siebenkampf.
-- 19.04.09 (15/30) Nenne eine Disziplin im Wasserspringen oder Synchronschwimmen.
-- 19.05.02 (26/30) Nenne eine bekannte deutsche Handball-Mannschaft (Handball-Bundesliga).
-- 19.05.03 (16/30) Nenne eine bekannte US-amerikanische Sportliga (z. B. NBA, NFL, NHL).
-- 19.05.08 (18/30) Nenne eine Sportart, die mit einem Netz in der Mitte gespielt wird.
-- 19.05.09 (22/30) Nenne eine Präzisions- oder Kneipensportart (z. B. Dart, Billard, Bowling).
-- 19.06.07 (4/30) Nenne eines der vier Grand-Slam-Turniere im Tennis.
-- 20.01.02 (21/30) Nenne ein Raubtier, das in Europa in freier Wildbahn lebt.
-- 20.01.03 (21/30) Nenne ein Nagetier in der heimischen Natur (z. B. Eichhörnchen, Biber).
-- 20.01.04 (18/30) Nenne ein Tier, das im Winter Winterschlaf oder Winterruhe hält.
-- 20.01.06 (22/30) Nenne ein Tier in den Alpen oder im Hochgebirge (z. B. Steinbock, Murmeltier).
-- 20.01.07 (25/30) Nenne ein nachtaktives Tier in Europa.
-- 20.01.08 (28/30) Nenne eine heimische Schlangen-, Eidechsen- oder Amphibienart (z. B. Frosch).
-- 20.02.01 (29/30) Nenne eine beliebte Hunderasse in Deutschland.
-- 20.02.02 (21/30) Nenne eine sehr kleine Hunderasse (z. B. Dackel, Chihuahua).
-- 20.02.03 (22/30) Nenne eine sehr große Hunderasse (z. B. Deutsche Dogge, Bernhardiner).
-- 20.02.04 (27/30) Nenne eine klassische Jagd- oder Hütehundrasse.
-- 20.02.07 (28/30) Nenne eine bekannte Katzenrasse (z. B. Perserkatze, Siamkatze).
-- 20.02.08 (28/30) Nenne ein Zubehörteil für Katzen im Haushalt (z. B. Kratzbaum).
-- 20.02.09 (23/30) Nenne eine Aufgabe, für die Dienst- oder Rettungshunde ausgebildet werden.
-- 20.03.02 (27/30) Nenne einen Greifvogel oder eine Eulenart in Europa (z. B. Adler, Bussard).
-- 20.03.04 (28/30) Nenne einen Zugvogel, der im Herbst in den Süden fliegt (z. B. Storch, Schwalbe).
-- 20.03.05 (29/30) Nenne einen exotischen Vogel (z. B. Papagei, Flamingo, Pinguin).
-- 20.03.06 (18/30) Nenne einen Specht- oder Rabenvogel (z. B. Elster, Krähe, Buntspecht).
-- 20.03.08 (24/30) Nenne ein Futter oder Hilfsmittel für Wildvögel im Winter.
-- 20.03.09 (17/30) Nenne einen flugunfähigen Vogel (z. B. Strauß, Kiwi).
-- 20.03.10 (28/30) Nenne einen Vogel, der für seinen besonderen Gesang oder Ruf bekannt ist (z. B. Kuckuck, Nachtigall).
-- 20.04.02 (16/30) Nenne eine Großkatze (z. B. Löwe, Tiger, Leopard).
-- 20.04.04 (28/30) Nenne ein Tier, das in Australien heimisch ist (z. B. Känguru, Koala).
-- 20.04.05 (29/30) Nenne ein Tier aus der Arktis oder Antarktis (z. B. Eisbär, Walross).
-- 20.04.06 (29/30) Nenne ein Reptil oder Kriechtier (z. B. Krokodil, Schildkröte, Chamäleon).
-- 20.04.07 (13/30) Nenne eine Bärenart auf der Welt (z. B. Braunbär, Panda).
-- 20.05.03 (28/30) Nenne eine Schmetterlingsart (z. B. Zitronenfalter, Tagpfauenauge).
-- 20.05.04 (25/30) Nenne ein stechendes oder beißendes Insekt bzw. Spinnentier.
-- 20.05.05 (23/30) Nenne ein kleines Tier im Erdboden oder Kompost (z. B. Regenwurm, Assel).
-- 20.05.06 (22/30) Nenne eine Spinnenart oder ein Spinnentier (z. B. Kreuzspinne, Skorpion).
-- 20.05.08 (14/30) Nenne ein Entwicklungsstadium eines Insekts (z. B. Larve, Raupe, Puppe).
-- 20.05.10 (29/30) Nenne ein Weichtier oder Krustentier (z. B. Schnecke, Krebs, Muschel).
-- 20.06.02 (29/30) Nenne ein beliebtes Kleintier als Haustier im Käfig oder Terrarium (z. B. Hamster, Kaninchen).
-- 20.06.04 (23/30) Nenne ein Geflügel auf dem Bauernhof (z. B. Huhn, Ente, Gans).
-- 20.06.08 (28/30) Nenne eine Bezeichnung für ein Tierjunges (z. B. Kalb, Fohlen, Küken).
-- 21.01.04 (29/30) Nenne einen Obstbaum im Garten oder auf der Streuobstwiese.
-- 21.02.02 (29/30) Nenne eine typische Wildblume auf einer Sommerwiese (z. B. Löwenzahn, Gänseblümchen).
-- 21.02.03 (28/30) Nenne ein bekanntes Unkraut im Garten (z. B. Brennnessel, Distel).
-- 21.02.05 (24/30) Nenne eine Zwiebelblume im Frühling (z. B. Narzisse, Krokus, Hyazinthe).
-- 21.02.06 (27/30) Nenne eine Kletterpflanze an Hauswänden oder Zäunen (z. B. Efeu, Weinrebe).
-- 21.02.07 (28/30) Nenne eine bekannte Duftpflanze (z. B. Lavendel, Jasmin, Flieder).
-- 21.02.08 (27/30) Nenne eine Wasser- oder Teichpflanze (z. B. Seerose, Schilf).
-- 21.03.02 (21/30) Nenne einen bekannten Giftpilz im Wald (z. B. Fliegenpilz, Knollenblätterpilz).
-- 21.03.05 (23/30) Nenne einen edlen oder teuren Pilz aus der gehobenen Küche (z. B. Trüffel, Morchel).
-- 21.03.07 (25/30) Nenne eine Art von Pilz, die an Baumstämmen wächst (z. B. Baumpilz, Austernpilz).
-- 21.03.09 (24/30) Nenne eine wichtige Regel beim Pilzesammeln im Wald.
-- 21.03.10 (21/30) Nenne einen Pilz, der in der Lebensmittelherstellung genutzt wird (z. B. Hefe, Edelschimmel).
-- 21.04.04 (28/30) Nenne eine bekannte Orchideen- oder Palmenart für drinnen.
-- 21.04.09 (20/30) Nenne eine bekannte Gartencenter- oder Blumenladen-Kette.
-- 21.05.01 (24/30) Nenne eine klassische Getreidesorte (z. B. Weizen, Roggen, Hafer).
-- 21.05.04 (22/30) Nenne ein mediterranes Kraut (z. B. Rosmarin, Thymian, Oregano).
-- 21.05.06 (28/30) Nenne eine Ölpflanze zur Gewinnung von Speiseöl (z. B. Sonnenblume, Olive, Raps).
-- 21.05.07 (21/30) Nenne ein Pseudogetreide oder Superfood-Korn (z. B. Quinoa, Buchweizen, Chia).
-- 21.05.09 (7/30) Nenne ein Kraut für die Frankfurter Grüne Soße.
-- 21.06.02 (25/30) Nenne eine bekannte Nusssorte (z. B. Walnuss, Haselnuss, Mandel).
-- 21.06.04 (22/30) Nenne eine wilde Beere im Wald (z. B. Brombeere, Walderdbeere, Preiselbeere).
-- 21.06.05 (26/30) Nenne eine tropische oder exotische Nuss bzw. Kern (z. B. Cashew, Kokosnuss, Pistazie).
-- 21.06.08 (24/30) Nenne eine giftige Beere an Sträuchern in der Natur (z. B. Tollkirsche, Vogelbeere).
-- 22.01.02 (28/30) Nenne ein Edelmetall oder Schwermetall (z. B. Gold, Silber, Platin, Blei).
-- 22.01.03 (25/30) Nenne ein Gas aus der Luft oder dem Periodensystem (z. B. Sauerstoff, Stickstoff, Helium).
-- 22.01.04 (14/30) Nenne ein chemisches Symbol mit nur einem Buchstaben (z. B. H, O, C, N).
-- 22.01.05 (15/30) Nenne ein chemisches Element, das nach einem Land, Kontinent oder Planeten benannt ist.
-- 22.01.06 (26/30) Nenne eine bekannte Säure oder Base aus dem Chemieunterricht (z. B. Salzsäure, Natronlauge).
-- 22.01.08 (7/30) Nenne ein Edelgas aus dem Periodensystem (z. B. Neon, Argon, Xenon).
-- 22.01.09 (18/30) Nenne einen Aggregatzustand oder Phasenübergang (z. B. fest, flüssig, gasförmig, schmelzen).
-- 22.02.01 (8/30) Nenne einen Planeten unseres Sonnensystems.
-- 22.02.06 (26/30) Nenne einen großen Mond eines Planeten in unserem Sonnensystem (z. B. Europa, Titan).
-- 22.03.02 (29/30) Nenne eine Einheit für Länge oder Entfernung (z. B. Zentimeter, Meile, Lichtjahr).
-- 22.03.03 (24/30) Nenne eine Einheit für Gewicht oder Masse (z. B. Gramm, Tonne, Pfund).
-- 22.03.04 (21/30) Nenne eine Einheit für Zeit (z. B. Sekunde, Stunde, Jahrhundert).
-- 22.03.05 (21/30) Nenne eine Einheit für Temperatur oder Energie (z. B. Grad Celsius, Kelvin, Joule, Kalorie).
-- 22.03.09 (26/30) Nenne ein Elementarteilchen aus der Atomphysik (z. B. Elektron, Proton, Neutron).
-- 22.05.08 (29/30) Nenne eine Jahreszeit oder einen Begriff rund um Sonnenwende und Tagundnachtgleiche.
-- 22.06.02 (27/30) Nenne einen dreidimensionalen geometrischen Körper (z. B. Würfel, Kugel, Zylinder).
-- 22.06.03 (28/30) Nenne eine Grundrechenart oder mathematische Operation (z. B. Addition, Wurzelziehen).
-- 23.01.01 (10/30) Nenne einen deutschen Bundeskanzler seit 1949.
-- 23.01.02 (12/30) Nenne einen deutschen Bundespräsidenten seit 1949.
-- 23.01.07 (9/30) Nenne einen Bundespräsidenten der Republik Österreich seit 1945.
-- 23.02.02 (17/30) Nenne eine Epoche der Ur- und Frühgeschichte (z. B. Steinzeit, Bronzezeit).
-- 23.02.04 (28/30) Nenne ein bekanntes deutsches Adels- oder Herrschergeschlecht (z. B. Habsburger, Hohenzollern).
-- 23.03.01 (17/30) Nenne ein Bundesministerium der deutschen Bundesregierung.
-- 23.03.03 (5/30) Nenne ein Verfassungsorgan der Bundesrepublik Deutschland (z. B. Bundestag, Bundesrat).
-- 23.03.05 (14/30) Nenne eine bekannte Institution der Europäischen Union (z. B. Europäisches Parlament).
-- 23.03.08 (21/30) Nenne ein politisches Amt auf kommunaler Ebene (z. B. Bürgermeister, Landrat).
-- 23.03.09 (22/30) Nenne ein bekanntes Regierungsgebäude in Berlin oder Bonn.
-- 23.03.10 (5/30) Nenne eine Sozialversicherung in Deutschland (z. B. Rentenversicherung, Krankenversicherung).
-- 23.05.03 (7/30) Nenne ein Weltwunder der Antike (z. B. Pyramiden von Gizeh, Koloss von Rhodos).
-- 23.06.04 (25/30) Nenne einen ehemaligen Grenzübergang zwischen BRD und DDR (z. B. Checkpoint Charlie).
-- 23.06.06 (4/30) Nenne eine der vier Besatzungsmächte in Deutschland nach 1945.
-- 23.06.08 (25/30) Nenne eine ehemalige Währung in Europa vor der Einführung des Euro (z. B. D-Mark, Schilling, Franken).
-- 23.06.09 (19/30) Nenne eine Stadt, in der 1989 die Montagsdemonstrationen stattfanden.
-- 24.01.03 (28/30) Nenne eine berühmte deutschsprachige Schriftstellerin (z. B. Cornelia Funke, Elfriede Jelinek).
-- 24.01.06 (14/30) Nenne einen deutschsprachigen Literaturnobelpreisträger (z. B. Thomas Mann, Günter Grass).
-- 24.01.07 (25/30) Nenne einen berühmten Kinderbuchautor aus dem DACH-Raum (z. B. Erich Kästner, Michael Ende).
-- 24.01.10 (27/30) Nenne einen wichtigen Literaturpreis im deutschsprachigen Raum (z. B. Georg-Büchner-Preis).
-- 24.02.02 (26/30) Nenne eine regionale Begrüßung im deutschsprachigen Raum (z. B. Servus, Moin, Grüezi).
-- 24.02.03 (27/30) Nenne eine regionale Verabschiedung im DACH-Raum (z. B. Pfiat di, Tschüss, Ade).
-- 24.02.09 (28/30) Nenne ein deutsches Wort für das Endstück eines Brotlaibs (z. B. Kanten, Scherzl, Knust).
-- 24.02.10 (11/30) Nenne eine anerkannte Minderheitensprache in Deutschland oder dem DACH-Raum (z. B. Friesisch, Sorbisch).
-- 24.03.02 (26/30) Nenne ein bekanntes Sachbuch- oder Nachschlagewerk (z. B. Duden, Lexikon, Atlas).
-- 24.03.07 (28/30) Nenne eine bekannte Buchmesse oder ein Literaturfestival (z. B. Frankfurter Buchmesse).
-- 24.04.01 (25/30) Nenne ein Satzzeichen in der deutschen Rechtschreibung (z. B. Punkt, Komma, Fragezeichen).
-- 24.04.03 (14/30) Nenne eine Zeitform im Deutschen (z. B. Präsens, Perfekt, Futur).
-- 24.04.04 (4/30) Nenne einen der vier grammatikalischen Fälle im Deutschen.
-- 24.04.06 (17/30) Nenne ein Satzglied im deutschen Satzbau (z. B. Subjekt, Prädikat, Objekt).
-- 24.04.07 (4/30) Nenne einen Umlaut oder Sonderbuchstaben im deutschen Alphabet (z. B. Ä, Ö, Ü, ß).
-- 24.05.02 (23/30) Nenne eine romanische Sprache (z. B. Französisch, Spanisch, Italienisch).
-- 24.05.03 (21/30) Nenne eine slawische Sprache (z. B. Polnisch, Kroatisch, Tschechisch).
-- 24.05.04 (21/30) Nenne eine germanische Sprache (z. B. Deutsch, Englisch, Niederländisch, Schwedisch).
-- 24.05.08 (7/30) Nenne ein Land, in dem Deutsch eine offizielle Amtssprache ist.
-- 24.05.10 (29/30) Nenne eine künstliche Sprache oder Geheimsprache (z. B. Esperanto, Gebärdensprache).
-- 24.06.06 (23/30) Nenne einen typischen deutschen Zungenbrecher (z. B. Fischers Fritze).
+- 22.01.09 (25/30) Nenne einen Aggregatzustand oder Phasenübergang (z. B. fest, flüssig, gasförmig, schmelzen).
+- 23.02.02 (29/30) Nenne eine Epoche der Ur- und Frühgeschichte.
+- 23.03.05 (23/30) Nenne eine bekannte Institution der Europäischen Union.
+- 24.04.06 (26/30) Nenne ein Satzglied im deutschen Satzbau (z. B. Subjekt, Prädikat, Objekt).
+- 24.05.03 (27/30) Nenne eine slawische Sprache.
 
 ## Upozorenja
 —
 
 ## Odgovori bez posjećenosti (prvih 200)
+- 01.01.01 01.01.01_045 Ingelheim am Rhein
+- 01.01.01 01.01.01_046 Eltville am Rhein
+- 01.01.01 01.01.01_047 Oestrich-Winkel
+- 01.01.01 01.01.01_048 Geisenheim
+- 01.01.01 01.01.01_049 Lorch (Rheingau)
+- 01.01.01 01.01.01_050 Kaub
+- 01.01.01 01.01.01_051 Braubach
+- 01.01.01 01.01.01_052 Rhens
+- 01.01.01 01.01.01_053 Vallendar
+- 01.01.01 01.01.01_054 Bendorf
+- 01.01.01 01.01.01_055 Weißenthurm
+- 01.01.01 01.01.01_056 Bad Breisig
+- 01.01.01 01.01.01_057 Bad Hönningen
+- 01.01.01 01.01.01_058 Sinzig
+- 01.01.01 01.01.01_059 Unkel
+- 01.01.01 01.01.01_060 Bornheim
+- 01.01.01 01.01.01_061 Niederkassel
+- 01.01.01 01.01.01_062 Meerbusch
+- 01.01.01 01.01.01_063 Rheinberg
+- 01.01.01 01.01.01_064 Voerde (Niederrhein)
+- 01.01.01 01.01.01_065 Dinslaken
+- 01.01.01 01.01.01_066 Rees
+- 01.01.01 01.01.01_067 Kalkar
+- 01.01.01 01.01.01_068 Kleve
+- 01.01.01 01.01.01_069 Oppenheim
+- 01.01.01 01.01.01_070 Nierstein
+- 01.01.01 01.01.01_071 Gernsheim
+- 01.01.01 01.01.01_072 Lampertheim
+- 01.01.01 01.01.01_073 Wörth am Rhein
+- 01.01.01 01.01.01_074 Philippsburg
+- 01.01.01 01.01.01_075 Rheinau
+- 01.01.01 01.01.01_076 Neuenburg am Rhein
+- 01.01.01 01.01.01_077 Laufenburg (Baden)
+- 01.01.01 01.01.01_078 Bad Bellingen
+- 01.01.01 01.01.01_079 Grenzach-Wyhlen
+- 01.01.01 01.01.01_080 Gailingen am Hochrhein
+- 01.01.02 01.01.02_037 Otterndorf
+- 01.01.02 01.01.02_038 Buxtehude
+- 01.01.02 01.01.02_039 Jork
+- 01.01.02 01.01.02_040 Uetersen
+- 01.01.02 01.01.02_041 Elmshorn
+- 01.01.02 01.01.02_042 Wilster
+- 01.01.02 01.01.02_043 Schnackenburg
+- 01.01.02 01.01.02_044 Lenzen (Elbe)
+- 01.01.02 01.01.02_045 Bad Wilsnack
+- 01.01.02 01.01.02_046 Arneburg
+- 01.01.02 01.01.02_047 Sandau (Elbe)
+- 01.01.02 01.01.02_048 Jerichow
+- 01.01.02 01.01.02_049 Burg (bei Magdeburg)
+- 01.01.02 01.01.02_050 Gommern
+- 01.01.02 01.01.02_051 Oranienbaum-Wörlitz
+- 01.01.02 01.01.02_052 Kemberg
+- 01.01.02 01.01.02_053 Jessen (Elster)
+- 01.01.02 01.01.02_054 Dommitzsch
+- 01.01.02 01.01.02_055 Strehla
+- 01.01.02 01.01.02_056 Nünchritz
+- 01.01.02 01.01.02_057 Stadt Wehlen
+- 01.01.02 01.01.02_058 Rathen
+- 01.01.02 01.01.02_059 Prettin
+- 01.01.02 01.01.02_060 Zahna-Elster
 - 01.01.03 01.01.03_029 Bogen
+- 01.01.03 01.01.03_033 Gundelfingen an der Donau
+- 01.01.03 01.01.03_034 Höchstädt an der Donau
+- 01.01.03 01.01.03_035 Leipheim
+- 01.01.03 01.01.03_036 Elchingen
+- 01.01.03 01.01.03_037 Erbach (Donau)
+- 01.01.03 01.01.03_038 Beuron
+- 01.01.03 01.01.03_039 Neutraubling
+- 01.01.03 01.01.03_040 Wörth an der Donau
+- 01.01.03 01.01.03_041 Donaustauf
+- 01.01.03 01.01.03_042 Saal an der Donau
+- 01.01.03 01.01.03_043 Abensberg
+- 01.01.03 01.01.03_044 Metten
+- 01.01.03 01.01.03_045 Hengersberg
+- 01.01.03 01.01.03_046 Winzer
+- 01.01.03 01.01.03_047 Obernzell
+- 01.01.03 01.01.03_048 Untergriesbach
 - 01.01.04 01.01.04_011 Lichtenfels
 - 01.01.04 01.01.04_031 Staffelstein (Bad Staffelstein)
+- 01.01.04 01.01.04_033 Bamberg
+- 01.01.04 01.01.04_034 Bayreuth
+- 01.01.04 01.01.04_035 Maintal
+- 01.01.04 01.01.04_036 Bischofsheim (Mainspitze)
+- 01.01.04 01.01.04_037 Ginsheim-Gustavsburg
+- 01.01.04 01.01.04_038 Hainburg
+- 01.01.04 01.01.04_039 Kahl am Main
+- 01.01.04 01.01.04_040 Karlstein am Main
+- 01.01.04 01.01.04_041 Kleinostheim
+- 01.01.04 01.01.04_042 Stockstadt am Main
+- 01.01.04 01.01.04_043 Niedernberg
+- 01.01.04 01.01.04_044 Sulzbach am Main
+- 01.01.04 01.01.04_045 Obernburg am Main
+- 01.01.04 01.01.04_046 Erlenbach am Main
+- 01.01.04 01.01.04_047 Klingenberg am Main
+- 01.01.04 01.01.04_048 Wörth am Main
+- 01.01.04 01.01.04_049 Stadtprozelten
+- 01.01.04 01.01.04_050 Freudenberg (Baden)
+- 01.01.04 01.01.04_051 Rothenfels
+- 01.01.04 01.01.04_052 Veitshöchheim
+- 01.01.04 01.01.04_053 Randersacker
+- 01.01.04 01.01.04_054 Eibelstadt
+- 01.01.04 01.01.04_055 Sommerhausen
+- 01.01.04 01.01.04_056 Marktbreit
+- 01.01.04 01.01.04_057 Marktsteft
+- 01.01.04 01.01.04_058 Dettelbach
+- 01.01.04 01.01.04_059 Schwarzach am Main
+- 01.01.04 01.01.04_060 Baunach
+- 01.01.04 01.01.04_061 Ebensfeld
+- 01.01.04 01.01.04_062 Altenkunstadt
+- 01.01.04 01.01.04_063 Mainleus
 - 01.01.05 01.01.05_011 Porta Westfalica
 - 01.01.05 01.01.05_013 Achim
+- 01.01.05 01.01.05_025 Berne
+- 01.01.05 01.01.05_026 Lemwerder
+- 01.01.05 01.01.05_027 Schwanewede
+- 01.01.05 01.01.05_028 Osterholz-Scharmbeck
+- 01.01.05 01.01.05_029 Thedinghausen
+- 01.01.05 01.01.05_030 Dörverden
+- 01.01.05 01.01.05_031 Liebenau (Niedersachsen)
+- 01.01.05 01.01.05_032 Landesbergen
+- 01.01.05 01.01.05_033 Emmerthal
+- 01.01.05 01.01.05_034 Polle
+- 01.01.05 01.01.05_035 Heinsen
+- 01.01.05 01.01.05_036 Fürstenberg (Weser)
+- 01.01.05 01.01.05_037 Lauenförde
+- 01.01.05 01.01.05_038 Oberweser
+- 01.01.05 01.01.05_039 Wahlsburg
+- 01.01.05 01.01.05_040 Reinhardshagen
 - 01.01.06 01.01.06_014 Alf
 - 01.01.06 01.01.06_017 Beilstein
-- 01.02.07 01.02.07_014 Heide
-- 01.03.06 01.03.06_015 Goldberg (Mecklenburg)
-- 01.04.01 01.04.01_004 Harz
-- 01.04.01 01.04.01_007 Franken
-- 01.04.01 01.04.01_034 Kaiserstuhl
-- 01.04.02 01.04.02_002 Pfalz
-- 01.04.02 01.04.02_003 Franken
-- 01.04.02 01.04.02_004 Baden
-- 01.04.02 01.04.02_009 Nahe
-- 01.04.02 01.04.02_012 Saale-Unstrut
-- 01.04.02 01.04.02_014 Kaiserstuhl
-- 01.04.05 01.04.05_013 Kleinwalsertal / Riezlern
-- 01.04.05 01.04.05_018 Hindelang
-- 01.04.06 01.04.06_011 Hof
-- 01.04.06 01.04.06_024 Lichtenfels
-- 01.04.06 01.04.06_034 Pegnitz
-- 01.05.01 01.05.01_026 Dorum (Wurster Nordseeküste)
-- 01.05.07 01.05.07_005 LEGOLAND Deutschland Resort
-- 01.05.07 01.05.07_009 Playmobil-FunPark
-- 01.05.07 01.05.07_016 Schloss Thurn
-- 02.01.01 02.01.01_008 Wels
-- 02.01.01 02.01.01_024 Wolfsberg
-- 02.01.01 02.01.01_026 Traun
-- 02.01.03 02.01.03_009 Landeck
-- 02.01.03 02.01.03_013 Rattenberg
-- 02.01.04 02.01.04_003 Wels
-- 02.01.04 02.01.04_011 Traun
-- 02.01.05 02.01.05_014 Flachau
-- 02.01.07 02.01.07_004 Prater
-- 02.01.07 02.01.07_010 Rathaus Wien
-- 02.01.07 02.01.07_011 Naschmarkt
-- 02.01.07 02.01.07_012 Hundertwasserhaus
-- 02.01.07 02.01.07_014 Albertina
-- 02.01.07 02.01.07_021 Innere Stadt
-- 02.01.07 02.01.07_023 Landstraße
-- 02.01.07 02.01.07_024 Wieden
-- 02.01.07 02.01.07_027 Neubau
-- 02.01.07 02.01.07_028 Josefstadt
-- 02.01.07 02.01.07_034 Penzing
-- 02.01.07 02.01.07_043 Liesing
-- 02.01.09 02.01.09_008 Feldbach
-- 02.01.09 02.01.09_018 Wolfsberg
-- 02.02.01 02.02.01_005 Schwyz
-- 02.02.01 02.02.01_009 Zug
-- 02.02.01 02.02.01_010 Freiburg
-- 02.02.01 02.02.01_017 Sankt Gallen
-- 02.02.01 02.02.01_023 Wallis
-- 02.02.01 02.02.01_024 Neuenburg
-- 02.02.01 02.02.01_026 Jura
-- 02.02.02 02.02.02_007 Sankt Gallen
-- 02.02.02 02.02.02_014 Fribourg
-- 02.02.02 02.02.02_015 Neuenburg
-- 02.02.02 02.02.02_017 Zug
-- 02.02.03 02.02.03_005 Sankt Gallen
-- 02.02.03 02.02.03_010 Zug
-- 02.02.04 02.02.04_003 Neuenburg
-- 02.02.04 02.02.04_004 Fribourg
-- 02.02.04 02.02.04_023 Aigle
-- 02.02.05 02.02.05_014 Wengen
-- 02.02.05 02.02.05_018 Lenzerheide
-- 02.02.06 02.02.06_010 Neuenburg
-- 02.02.06 02.02.06_013 Zug
-- 02.02.08 02.02.08_014 Landquart
-- 02.02.10 02.02.10_012 Pilatus
-- 02.02.10 02.02.10_017 Berg Rigi
-- 02.02.10 02.02.10_023 Bundeshaus Bern
-- 02.04.01 02.04.01_018 Ischia
-- 02.04.02 02.04.02_020 Hydra
-- 02.04.02 02.04.02_030 Andros
-- 02.04.02 02.04.02_036 Poros
-- 02.04.03 02.04.03_005 Cabrera
-- 02.04.04 02.04.04_005 Ischia
-- 02.04.04 02.04.04_011 Salina
-- 02.04.04 02.04.04_020 Ponza
-- 02.04.04 02.04.04_022 Giglio
-- 02.04.04 02.04.04_024 Montecristo
-- 02.04.04 02.04.04_027 San Pietro
-- 02.04.05 02.04.05_018 Vir
-- 02.04.05 02.04.05_021 Ist
-- 02.04.05 02.04.05_026 Prvić
-- 02.04.05 02.04.05_027 Kornat
-- 02.04.05 02.04.05_031 Susak
-- 02.04.06 02.04.06_007 Mentone
-- 02.04.06 02.04.06_022 Grado
-- 02.04.06 02.04.06_041 Heraklion
-- 02.04.06 02.04.06_047 Side
-- 02.04.06 02.04.06_052 Dénia
-- 02.04.06 02.04.06_053 Calpe
-- 02.04.07 02.04.07_010 Cartagena
-- 02.04.07 02.04.07_030 Drač
-- 02.04.07 02.04.07_033 Heraklion
-- 02.04.08 02.04.08_012 Terceira
-- 02.04.08 02.04.08_014 Pico
-- 02.04.08 02.04.08_015 São Jorge
-- 02.04.08 02.04.08_016 Graciosa
-- 02.04.08 02.04.08_017 Flores
-- 02.04.08 02.04.08_019 Santa Maria
-- 02.04.08 02.04.08_022 Großbritannien
-- 02.04.09 02.04.09_013 Ligurische Riviera
-- 02.04.09 02.04.09_019 Riviera Romagnola
-- 02.04.09 02.04.09_020 Costa degli Etruschi
-- 02.04.09 02.04.09_025 Budva Riviera
-- 02.04.09 02.04.09_027 Olympische Riviera
-- 02.04.09 02.04.09_029 Lykische Küste
-- 02.04.10 02.04.10_017 Palästina
-- 02.05.01 02.05.01_011 Po
-- 02.05.01 02.05.01_028 Moldau
-- 02.05.01 02.05.01_029 March
-- 02.05.01 02.05.01_035 Don
-- 02.05.01 02.05.01_037 Kama
-- 02.05.01 02.05.01_044 Bug
-- 02.05.02 02.05.02_007 Balkan
-- 02.05.02 02.05.02_010 Jura
-- 02.05.02 02.05.02_015 Tatra
-- 02.05.02 02.05.02_017 Rhodope-Gebirge
-- 02.05.02 02.05.02_020 Sierra Nevada
-- 02.05.02 02.05.02_024 Harz
-- 02.05.03 02.05.03_009 Humber
-- 02.05.03 02.05.03_011 Forth
-- 02.05.03 02.05.03_013 Tyne
-- 02.05.03 02.05.03_015 Ouse
-- 02.05.03 02.05.03_016 Trent
-- 02.05.03 02.05.03_023 Warnow
-- 02.05.03 02.05.03_026 Rega
-- 02.05.04 02.05.04_007 Marne
-- 02.05.04 02.05.04_011 Charente
-- 02.05.04 02.05.04_015 Po
-- 02.05.04 02.05.04_017 Arno
-- 02.05.04 02.05.04_020 Brenta
-- 02.05.04 02.05.04_023 Reno
-- 02.05.04 02.05.04_025 Ofanto
-- 02.05.04 02.05.04_032 Segura
-- 02.05.04 02.05.04_034 Miño
-- 02.05.06 02.05.06_018 Golf von Lion
-- 02.05.07 02.05.07_005 Halbinsel Jütland
-- 02.05.07 02.05.07_012 Bodrum-Halbinsel
-- 02.05.07 02.05.07_014 Attika
-- 02.05.07 02.05.07_015 Kassandra
-- 02.05.07 02.05.07_016 Sithonia
-- 02.05.07 02.05.07_018 Halbinsel Fischland-Darß-Zingst
-- 02.05.07 02.05.07_019 Halbinsel Eiderstedt
-- 02.05.07 02.05.07_020 Hel-Halbinsel
-- 02.05.07 02.05.07_021 Halbinsel Sambia
-- 02.05.07 02.05.07_022 Halbinsel Rybatschi
-- 02.05.08 02.05.08_014 Fagradalsfjall
-- 02.05.08 02.05.08_015 Laki
-- 02.05.08 02.05.08_017 Beerenberg
-- 02.05.08 02.05.08_018 Campi Flegrei
-- 02.05.08 02.05.08_019 Monte Epomeo
-- 02.05.09 02.05.09_020 Miño
-- 02.05.09 02.05.09_025 Bug
-- 02.05.09 02.05.09_027 March
-- 02.05.09 02.05.09_028 Mur
-- 02.05.10 02.05.10_015 Moldau
-- 02.06.02 02.06.02_011 Leiden
-- 02.06.02 02.06.02_028 Emmen
-- 02.06.02 02.06.02_031 Gouda
-- 02.06.03 02.06.03_023 Brest
-- 02.06.05 02.06.05_003 Ostrau
-- 02.06.05 02.06.05_014 Most
-- 02.06.07 02.06.07_012 Hasselt
-- 02.06.07 02.06.07_025 Waterloo
-- 02.06.08 02.06.08_008 Salzburger Land
-- 02.06.08 02.06.08_010 Friesland
-- 02.06.08 02.06.08_014 Luxemburger Ardennen
-- 02.06.08 02.06.08_016 Limburg
-- 02.06.08 02.06.08_031 Moselle
-- 02.06.09 02.06.09_003 Neiße
-- 02.06.09 02.06.09_006 Sauer
-- 02.06.10 02.06.10_001 Seeland
-- 02.06.10 02.06.10_013 Anholt
-- 02.06.10 02.06.10_015 Als
-- 03.01.02 03.01.02_016 Neunkirchen
-- 03.01.02 03.01.02_024 Holzkirchen
-- 03.01.03 03.01.03_020 Lengerich
-- 03.01.07 03.01.07_011 Hof
-- 03.01.07 03.01.07_013 Pegnitz
-- 03.01.08 03.01.08_004 Kreuz Leverkusen
-- 03.01.08 03.01.08_006 Kreuz Dortmund-Unna
-- 03.01.08 03.01.08_010 Kreuz München-Süd
-- 03.01.08 03.01.08_013 Kreuz Heidelberg
-- 03.01.08 03.01.08_014 Kreuz Hilden
-- 03.01.08 03.01.08_016 Kreuz Duisburg-Kaiserberg
-- 03.01.08 03.01.08_017 Kreuz Bonn/Siegburg
-- 03.01.09 03.01.09_001 Elbtunnel Hamburg
-- 03.01.09 03.01.09_004 Arlbergtunnel
-- 03.01.09 03.01.09_005 Tauerntunnel
-- 03.01.09 03.01.09_007 Karawankentunnel
-- 03.01.09 03.01.09_022 Tunnel Füssen
-- 03.01.10 03.01.10_015 Albula-Pass
-- 03.01.10 03.01.10_030 Maloja-Pass
-- 03.02.02 03.02.02_014 London King's Cross
-- 03.02.02 03.02.02_016 London Paddington
-- … i još 35497
+- 01.01.06 01.01.06_025 Perl
+- 01.01.06 01.01.06_026 Palzem
+- 01.01.06 01.01.06_027 Nittel
+- 01.01.06 01.01.06_028 Wellen (Mosel)
+- 01.01.06 01.01.06_029 Wasserbilligerbrück
+- 01.01.06 01.01.06_030 Longuich
+- 01.01.06 01.01.06_031 Mehring (Mosel)
+- 01.01.06 01.01.06_032 Leiwen
+- 01.01.06 01.01.06_033 Trittenheim
+- 01.01.06 01.01.06_034 Klüsserath
+- 01.01.06 01.01.06_035 Minheim
+- 01.01.06 01.01.06_036 Wintrich
+- 01.01.06 01.01.06_037 Brauneberg
+- 01.01.06 01.01.06_038 Mülheim (Mosel)
+- 01.01.06 01.01.06_039 Zeltingen-Rachtig
+- 01.01.06 01.01.06_040 Ürzig
+- 01.01.06 01.01.06_041 Erden
+- 01.01.06 01.01.06_042 Kinheim
+- 01.01.06 01.01.06_043 Reil
+- 01.01.06 01.01.06_044 Pünderich
+- 01.01.06 01.01.06_045 Briedel
+- 01.01.06 01.01.06_046 Senheim
+- 01.01.06 01.01.06_047 Mesenich
+- 01.01.06 01.01.06_048 Ellenz-Poltersdorf
+- 01.01.06 01.01.06_049 Ernst (Mosel)
+- 01.01.06 01.01.06_050 Pommern (Mosel)
+- 01.01.06 01.01.06_051 Moselkern
+- 01.01.06 01.01.06_052 Brodenbach
+- 01.01.06 01.01.06_053 Alken (Untermosel)
+- 01.01.06 01.01.06_054 Niederfell
+- 01.01.06 01.01.06_055 Dieblich
+- 01.01.07 01.01.07_029 Bad Rappenau
+- 01.01.07 01.01.07_030 Gundelsheim
+- 01.01.07 01.01.07_031 Haßmersheim
+- 01.01.07 01.01.07_032 Neckargerach
+- 01.01.07 01.01.07_033 Hirschhorn (Neckar)
+- 01.01.07 01.01.07_034 Neckarsteinach
+- 01.01.07 01.01.07_035 Dossenheim
+- 01.01.07 01.01.07_036 Ilvesheim
+- 01.01.07 01.01.07_037 Edingen-Neckarhausen
+- 01.01.07 01.01.07_038 Wernau (Neckar)
+- 01.01.07 01.01.07_039 Altbach
+- 01.01.07 01.01.07_040 Deizisau
+- 01.01.07 01.01.07_041 Köngen
+- 01.01.07 01.01.07_042 Neckartenzlingen
+- 01.01.07 01.01.07_043 Kirchentellinsfurt
+- 01.01.07 01.01.07_044 Starzach
+- 01.01.07 01.01.07_045 Epfindorf
+- 01.01.07 01.01.07_046 Deißlingen
+- 01.01.07 01.01.07_047 Benningen am Neckar
+- 01.01.07 01.01.07_048 Pleidelsheim
+- 01.01.07 01.01.07_049 Mundelsheim
+- 01.01.07 01.01.07_050 Hessigheim
+- 01.01.07 01.01.07_051 Kirchheim am Neckar
+- 01.01.07 01.01.07_052 Gemmrigheim
+- 01.01.08 01.01.08_025 Hohen Neuendorf
+- 01.01.08 01.01.08_026 Birkenwerder
+- 01.01.08 01.01.08_027 Borgsdorf
+- 01.01.08 01.01.08_028 Velten
+- 01.01.08 01.01.08_029 Caputh
+- 01.01.08 01.01.08_030 Schwielowsee
+- 01.01.08 01.01.08_031 Pritzerbe
+- 01.01.08 01.01.08_032 Milower Land
+- 01.01.08 01.01.08_033 Wesenberg
+- 01.01.08 01.01.08_034 Schirgiswalde-Kirschau
+- 01.01.08 01.01.08_035 Wilthen
+- 01.01.08 01.01.08_036 Sohland an der Spree
+- 01.01.08 01.01.08_037 Vetschau/Spreewald
+- 01.01.08 01.01.08_038 Burg (Spreewald)
+- 01.01.08 01.01.08_039 Peitz
+- … i još 15152

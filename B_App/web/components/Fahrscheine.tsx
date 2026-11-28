@@ -210,28 +210,33 @@ export function FahrscheinZeile({ st, laden }: { st: FahrscheineStand | null; la
   return (
     <div className="fs-zeile">
       <div className="fs-oben">
+        {/* Fahrgast kompakt (Kresimir 27. 11. 2026, 11:26): jedna riječ „Fahrscheine“, dva broja s ikonama, jedan ⓘ – 2 retka manje na mobitelu */}
         <span className="fs-zahl">
-          <span aria-hidden>{t("fahrscheine.symbol")}</span> <b>{fmtZahl(st.gesamt)}</b>{" "}
-          <small className="leise">{tn("fahrscheine.wort", st.gesamt)}</small>
-          <Tipp text={t("tipp.fahrscheine", { start: st.start, max: st.frei_max, tage: st.frei_tage })} label={t("tipp.was_ist", { name: t("fahrscheine.titel") })} />
+          <span className="fs-wort">{t("fahrscheine.titel")}</span>
+          <span aria-hidden>{t("fahrscheine.symbol")}</span>
+          <b aria-label={`${fmtZahl(st.gesamt)} ${tn("fahrscheine.wort", st.gesamt)}`}>{fmtZahl(st.gesamt)}</b>
+          {g && (
+            <>
+              <span aria-hidden>{t("fahrscheine.gruppe_symbol")}</span>
+              <b aria-label={`${fmtZahl(g.gesamt)} ${tn("fahrscheine.gruppe_wort", g.gesamt)}`}>{fmtZahl(g.gesamt)}</b>
+            </>
+          )}
+          <Tipp
+            text={[
+              t("tipp.fahrscheine", { start: st.start, max: st.frei_max, tage: st.frei_tage }),
+              g ? t("tipp.gruppenfahrscheine", { n: g.pro_karte, start: g.start, max: g.max }) : "",
+            ].join(" ")}
+            label={t("tipp.was_ist", { name: t("fahrscheine.titel") })}
+          />
         </span>
-        {g && (
-          <span className="fs-zahl">
-            <span aria-hidden>{t("fahrscheine.gruppe_symbol")}</span> <b>{fmtZahl(g.gesamt)}</b>{" "}
-            <small className="leise">{tn("fahrscheine.gruppe_wort", g.gesamt)}</small>
-            <Tipp
-              text={t("tipp.gruppenfahrscheine", { n: g.pro_karte, start: g.start, max: g.max })}
-              label={t("tipp.was_ist", { name: t("fahrscheine.gruppe_titel") })}
-            />
-          </span>
-        )}
         {st.posten.length > 0 && (
           <button className="link-knopf klein" aria-expanded={offen} onClick={() => setOffen(!offen)}>
             {t(offen ? "fahrscheine.details_zu" : "fahrscheine.details")}
           </button>
         )}
+        {/* Fahrgast kompakt (Kresimir 27. 11. 2026): „Fahrten +1“ u istom retku kao brojevi i Details */}
+        <HeuteZeile st={st} />
       </div>
-      <HeuteZeile st={st} />
       <FensterZeile st={st} />
       {st.gesamt < 1 && <p className="fs-hinweis klein leer">{t("fahrscheine.keine")} · {naechster(st)}</p>}
       {offen && (

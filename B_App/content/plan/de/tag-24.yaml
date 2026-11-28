@@ -1,0 +1,49 @@
+# Tag 24 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Görlitz – Münster: 748 km über Würzburg
+#   Görlitz – Lindau: 787 km über Karlsruhe
+#   Münster – Lindau: 730 km über Aachen, Ulm
+format: 2
+tag: 24
+netz: de
+stationen:
+  - goerlitz
+  - muenster
+  - lindau
+trassen:
+  goerlitz>muenster:
+    ueber: [wuerzburg]
+    km: 748
+    ids: [goerlitz, dresden, chemnitz, zwickau, bayreuth, bamberg, wuerzburg, fulda, kassel, paderborn, bielefeld, muenster]
+  muenster>goerlitz:
+    ueber: [wuerzburg]
+    km: 748
+    ids: [muenster, bielefeld, paderborn, kassel, fulda, wuerzburg, bamberg, bayreuth, zwickau, chemnitz, dresden, goerlitz]
+  goerlitz>lindau:
+    ueber: [karlsruhe]
+    km: 787
+    ids: [goerlitz, dresden, chemnitz, zwickau, bayreuth, bamberg, wuerzburg, heidelberg, karlsruhe, stuttgart, tuebingen, konstanz, lindau]
+  lindau>goerlitz:
+    ueber: [karlsruhe]
+    km: 787
+    ids: [lindau, konstanz, tuebingen, stuttgart, karlsruhe, heidelberg, wuerzburg, bamberg, bayreuth, zwickau, chemnitz, dresden, goerlitz]
+  muenster>lindau:
+    ueber: [aachen, ulm]
+    km: 730
+    ids: [muenster, dortmund, essen, duesseldorf, aachen, trier, saarbruecken, kaiserslautern, karlsruhe, stuttgart, goeppingen, ulm, lindau]
+  lindau>muenster:
+    ueber: [ulm, aachen]
+    km: 730
+    ids: [lindau, ulm, goeppingen, stuttgart, karlsruhe, kaiserslautern, saarbruecken, trier, aachen, duesseldorf, essen, dortmund, muenster]
+hinfahrt:
+  - kat_e01_19_01_02
+  - kat_e01_13_02_10
+  - kat_e01_10_03_08
+  - apfelsorten
+  - kat_e01_17_04_07
+  - kat_e01_20_05_03
+  - kat_e01_05_06_02
+  - kat_e01_12_01_09
+routenfrage:
+  ersetzt_platz: 3

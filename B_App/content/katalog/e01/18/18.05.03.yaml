@@ -15,11 +15,11 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 18 Fußball – Vereine, Stadien & Legenden.xlsx#18.05
-stand: 2026-11-20
+quelle: 18 Fußball – Vereine, Stadien & Legenden - prosirena verzija.xlsx#18.05
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 8
 entfernt:
@@ -29,22 +29,47 @@ entfernt:
     name: Ulrich Stein
 frage_quelle: Nenne einen weltberühmten deutschen Torwart (früher oder heute).
 antworten:
-  - { code: 18.05.03_001, name: Manuel Neuer, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 18.05.03_002, name: Oliver Kahn, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 18.05.03_003, name: Sepp Maier, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 18.05.03_004, name: Marc-André ter Stegen, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 18.05.03_005, name: Jens Lehmann, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 18.05.03_006, name: Andreas Köpke, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 18.05.03_007, name: Bodo Illgner, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 18.05.03_008, name: Bernd Leno, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 18.05.03_009, name: Ron-Robert Zieler, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 18.05.03_010, name: Kevin Trapp, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 18.05.03_011, name: Timo Hildebrand, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 18.05.03_012, name: René Adler, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 18.05.03_013, name: Tim Wiese, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 18.05.03_014, name: Oliver Reck, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 18.05.03_015, name: Hans-Jörg Butt, aliase: [ Jörg Butt ], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 18.05.03_017, name: Robert Enke, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 18.05.03_018, name: Walter Junghans, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 18.05.03_020, name: Uli Stein, aliase: [ Ulrich Stein ], pv_monat: 691, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 18.05.03_021, name: Alexander Nübel, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 18.05.03_001, name: Manuel Neuer, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_002, name: Oliver Kahn, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_003, name: Sepp Maier, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_004, name: Marc-André ter Stegen, aliase: [ ter Stegen ], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_005, name: Jens Lehmann, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_006, name: Andreas Köpke, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_007, name: Bodo Illgner, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_008, name: Bernd Leno, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_009, name: Ron-Robert Zieler, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_010, name: Kevin Trapp, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_011, name: Timo Hildebrand, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_012, name: René Adler, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_013, name: Tim Wiese, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_014, name: Oliver Reck, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_015, name: Hans-Jörg Butt, aliase: [ Jörg Butt ], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_017, name: Robert Enke, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_018, name: Walter Junghans, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 18.05.03_020, name: Uli Stein, aliase: [ Ulrich Stein ], pv_monat: 691, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 18.05.03_021, name: Alexander Nübel, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_022, name: Toni Schumacher, aliase: [ Harald Schumacher ], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_023, name: Eike Immel, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_024, name: Bert Trautmann, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_025, name: Toni Turek, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_026, name: Hans Tilkowski, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_027, name: Wolfgang Kleff, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_028, name: Dieter Burdenski, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_029, name: Norbert Nigbur, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_030, name: Rudi Kargus, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_031, name: Roman Weidenfeller, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_032, name: Oliver Baumann, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_033, name: Stefan Ortega, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_034, name: Ralf Fährmann, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_035, name: Frank Rost, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_036, name: Stefan Klos, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_037, name: Richard Golz, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_038, name: Raimond Aumann, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_039, name: Sven Ulreich, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_040, name: Loris Karius, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_041, name: Marvin Schwäbe, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_042, name: Noah Atubolu, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_043, name: Finn Dahmen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_044, name: Nadine Angerer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_045, name: Almuth Schult, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.03_046, name: Ann-Katrin Berger, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

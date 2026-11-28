@@ -41,7 +41,7 @@ async function laden() {
   if (U.regio || U.edition) {
     // Sprint 10b: --regio <ime> – Regio pitanja; izdanje (--edition, zadano 01) uvijek u naslovu
     const t = `Editor${U.regio ? ` · Regio ${U.regio}` : ""} · izdanje ${U.edition ?? "01"}`;
-    document.title = `Wie weit? – ${t}`;
+    document.title = `WieWeit? – ${t}`;
     document.querySelector("h1 span").textContent = t;
   }
   const gr = $("#f-gruppe");
@@ -238,15 +238,16 @@ function neueAntwort() {
 
 // ---------- područja ----------
 // prijedlog Claudea 19. 11. 2026 (24 grupe → 8 područja, otprilike 3 po području) – vrijedi tek kad Kresimir spremi
+// 27. 11. 2026 (odluka Kresimira, Sprint 37-10): 3 grupe po području – svaki dan po jedno pitanje iz svakog područja, zalihe ujednačene
 const PRIJEDLOG = {
   "01": "geografie", "02": "geografie", "05": "geografie",
   "04": "natur", "20": "natur", "21": "natur",
-  "08": "essen", "09": "essen",
-  "18": "sport", "19": "sport",
-  "13": "kultur", "14": "kultur", "17": "kultur",
-  "11": "wissenschaft", "22": "wissenschaft", "23": "wissenschaft",
-  "03": "alltag", "06": "alltag", "07": "alltag", "10": "alltag", "12": "alltag",
-  "15": "offen", "16": "offen", "24": "offen",
+  "08": "essen", "09": "essen", "11": "essen",
+  "15": "sport", "18": "sport", "19": "sport",
+  "13": "kultur", "14": "kultur", "24": "kultur",
+  "10": "wissenschaft", "16": "wissenschaft", "22": "wissenschaft",
+  "06": "alltag", "07": "alltag", "12": "alltag",
+  "03": "offen", "17": "offen", "23": "offen",
 };
 function bereicheTab() {
   const zaehl = {};
@@ -266,8 +267,15 @@ function bereicheTab() {
 }
 function bereichZaehler() {
   const z = {};
-  for (const s of $$("#bereich-tabelle select")) if (s.value) z[s.value] = (z[s.value] ?? 0) + 1;
-  $("#bereich-zaehler").textContent = U.bereiche.map((b) => `${b}: ${z[b] ?? 0}`).join(" · ");
+  const p = {}; // pitanja po području (27. 11. 2026: zalihe po području trebaju biti ujednačene – svaki dan po jedno iz svakog)
+  const proGruppe = {};
+  for (const f of U.fragen) proGruppe[f.gruppe] = (proGruppe[f.gruppe] ?? 0) + 1;
+  for (const s of $$("#bereich-tabelle select"))
+    if (s.value) {
+      z[s.value] = (z[s.value] ?? 0) + 1;
+      p[s.value] = (p[s.value] ?? 0) + (proGruppe[s.dataset.gruppe] ?? 0);
+    }
+  $("#bereich-zaehler").textContent = U.bereiche.map((b) => `${b}: ${z[b] ?? 0} gr. / ${p[b] ?? 0} pit.`).join(" · ");
 }
 async function bereicheSpeichern() {
   const body = {};

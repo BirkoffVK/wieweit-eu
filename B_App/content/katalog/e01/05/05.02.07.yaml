@@ -15,46 +15,93 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 05 Urlaub & Reisen.xlsx#05.02
-stand: 2026-11-19
+quelle: 05 Urlaub & Reisen - prosirena verzija.xlsx#05.02
+stand: 2026-11-27
 pv_zeitraum: 60 dana do 2026-11-19
 leichtigkeit: 6
 frage_quelle: Nenne ein bekanntes Wein- oder Genussreiseziel in Europa.
 antworten:
-  - { code: 05.02.07_017, name: Südtirol, aliase: [], pv_monat: 28815, pv_quelle: wiki, status: Pregled }
-  - { code: 05.02.07_030, name: Kreta, aliase: [], pv_monat: 25800, pv_quelle: wiki, status: Pregled }
-  - { code: 05.02.07_006, name: Elsass, aliase: [], pv_monat: 13725, pv_quelle: wiki, status: Pregled }
-  - { code: 05.02.07_001, name: Toskana, aliase: [], pv_monat: 13515, pv_quelle: wiki, status: Pregled }
-  - { code: 05.02.07_015, name: Steiermark, aliase: [], pv_monat: 13470, pv_quelle: wiki, status: Pregled }
-  - { code: 05.02.07_010, name: Mosel, aliase: [], pv_monat: 13050, pv_quelle: wiki, status: Pregled }
-  - { code: 05.02.07_016, name: Burgenland, aliase: [], pv_monat: 11895, pv_quelle: wiki, status: Pregled }
-  - { code: 05.02.07_023, name: Porto, aliase: [], pv_monat: 11460, pv_quelle: wiki, status: Pregled }
-  - { code: 05.02.07_002, name: Piemont, aliase: [], pv_monat: 10575, pv_quelle: wiki, status: Pregled }
-  - { code: 05.02.07_028, name: Katalonien, aliase: [], pv_monat: 10275, pv_quelle: wiki, status: Pregled }
-  - { code: 05.02.07_004, name: Bordeaux, aliase: [], pv_monat: 7980, pv_quelle: wiki, status: Pregled }
-  - { code: 05.02.07_018, name: Trentino, aliase: [], pv_monat: 7845, pv_quelle: wiki, status: Pregled }
-  - { code: 05.02.07_033, name: Tessin, aliase: [], artikel: Kanton Tessin, pv_monat: 7740, pv_quelle: wiki, status: Pregled }
-  - { code: 05.02.07_003, name: Burgund, aliase: [], pv_monat: 7620, pv_quelle: wiki, status: Pregled }
-  - { code: 05.02.07_031, name: Santorin, aliase: [], pv_monat: 7470, pv_quelle: wiki, status: Pregled }
-  - { code: 05.02.07_019, name: Venetien, aliase: [], pv_monat: 6810, pv_quelle: wiki, status: Pregled }
-  - { code: 05.02.07_014, name: Wachau, aliase: [], pv_monat: 5145, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 05.02.07_007, name: Provence, aliase: [], pv_monat: 4365, pv_quelle: wiki, status: Pregled }
-  - { code: 05.02.07_005, name: Champagne, aliase: [], pv_monat: 4350, pv_quelle: wiki, status: Pregled }
-  - { code: 05.02.07_013, name: Rheinhessen, aliase: [], pv_monat: 3915, pv_quelle: wiki, status: Pregled }
-  - { code: 05.02.07_029, name: Alentejo, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Pregled }
-  - { code: 05.02.07_011, name: Rheingau, aliase: [], pv_monat: 1770, pv_quelle: wiki, status: Pregled }
-  - { code: 05.02.07_021, name: Languedoc, aliase: [], pv_monat: 1455, pv_quelle: wiki, status: Pregled }
-  - { code: 05.02.07_025, name: Ribera del Duero, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Pregled }
-  - { code: 05.02.07_008, name: Loiretal, aliase: [], artikel: Tal der Loire, pv_monat: 705, pv_quelle: wiki, status: Pregled }
-  - { code: 05.02.07_032, name: Tokaj, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 05.02.07_027, name: Penedès, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Pregled }
-  - { code: 05.02.07_009, name: Rhônetal, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 05.02.07_012, name: Pfalz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 05.02.07_020, name: Chianti, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 05.02.07_022, name: Douro-Tal, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 05.02.07_024, name: Rioja, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 05.02.07_026, name: Priorat, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 05.02.07_034, name: Wallis, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 05.02.07_017, name: Südtirol, aliase: [ Sudtirol ], pv_monat: 28815, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.07_030, name: Kreta, aliase: [], pv_monat: 25800, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.07_006, name: Elsass, aliase: [], pv_monat: 13725, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.07_001, name: Toskana, aliase: [], pv_monat: 13515, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.07_015, name: Steiermark, aliase: [], pv_monat: 13470, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.07_010, name: Mosel, aliase: [], pv_monat: 13050, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.07_016, name: Burgenland, aliase: [], pv_monat: 11895, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.07_023, name: Porto, aliase: [], pv_monat: 11460, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.07_002, name: Piemont, aliase: [], pv_monat: 10575, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.07_028, name: Katalonien, aliase: [], pv_monat: 10275, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.07_004, name: Bordeaux, aliase: [], pv_monat: 7980, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.07_018, name: Trentino, aliase: [], pv_monat: 7845, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.07_033, name: Tessin, aliase: [], artikel: Kanton Tessin, pv_monat: 7740, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.07_003, name: Burgund, aliase: [], pv_monat: 7620, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.07_031, name: Santorin, aliase: [], pv_monat: 7470, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.07_019, name: Venetien, aliase: [], pv_monat: 6810, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.07_014, name: Wachau, aliase: [], pv_monat: 5145, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.02.07_007, name: Provence, aliase: [], pv_monat: 4365, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.07_005, name: Champagne, aliase: [], pv_monat: 4350, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.07_013, name: Rheinhessen, aliase: [], pv_monat: 3915, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.07_029, name: Alentejo, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.07_011, name: Rheingau, aliase: [], pv_monat: 1770, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.07_021, name: Languedoc, aliase: [], pv_monat: 1455, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.07_025, name: Ribera del Duero, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.07_008, name: Loiretal, aliase: [], artikel: Tal der Loire, pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.07_032, name: Tokaj, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.02.07_027, name: Penedès, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.07_009, name: Rhônetal, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.02.07_012, name: Pfalz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.02.07_020, name: Chianti, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.02.07_022, name: Douro-Tal, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.07_024, name: Rioja, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.02.07_026, name: Priorat, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.02.07_034, name: Wallis, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.02.07_035, name: Baden, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_036, name: Kaiserstuhl, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_037, name: Markgräflerland, aliase: [ Markgraflerland ], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_038, name: Franken, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_039, name: Württemberg, aliase: [ Wurttemberg ], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_040, name: Ahrtal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_041, name: Nahe, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_042, name: Mittelrhein, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_043, name: Saale-Unstrut, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_044, name: Sachsen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_045, name: Weinviertel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_046, name: Kamptal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_047, name: Kremstal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_048, name: Südsteiermark, aliase: [ Sudsteiermark ], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_049, name: Lavaux, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_050, name: Waadt, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_051, name: Genf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_052, name: Graubünden, aliase: [ Graubunden ], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_053, name: Emilia-Romagna, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_054, name: Sizilien, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_055, name: Apulien, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_056, name: Umbrien, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_057, name: Kampanien, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_058, name: Friaul, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_059, name: Valpolicella, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_060, name: Barolo, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_061, name: Montalcino, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_062, name: Franciacorta, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_063, name: Côte-d'Or, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_064, name: Beaujolais, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_065, name: Südwestfrankreich, aliase: [ Sudwestfrankreich ], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_066, name: Korsika, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_067, name: Jura, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_068, name: Andalusien, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_069, name: Jerez, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_070, name: Galicien, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_071, name: Rías Baixas, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_072, name: Baskenland, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_073, name: San Sebastián, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_074, name: Madeira, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_075, name: Istrien, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_076, name: Dalmatien, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_077, name: Pelješac, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_078, name: Mähren, aliase: [ Mahren ], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_079, name: Balaton, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_080, name: Villány, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.07_081, name: Peloponnes, aliase: [], pv_monat: null, status: Aktivno }

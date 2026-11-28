@@ -1,0 +1,49 @@
+# Tag 58 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Flensburg – Dresden: 745 km über Neubrandenburg, Lutherstadt Wittenberg
+#   Flensburg – Trier: 729 km über Braunschweig
+#   Dresden – Trier: 773 km über Zwickau, Hannover
+format: 2
+tag: 58
+netz: de
+stationen:
+  - flensburg
+  - dresden
+  - trier
+trassen:
+  flensburg>dresden:
+    ueber: [neubrandenburg, wittenberg]
+    km: 745
+    ids: [flensburg, kiel, luebeck, schwerin, rostock, neubrandenburg, neuruppin, potsdam, wittenberg, leipzig, chemnitz, dresden]
+  dresden>flensburg:
+    ueber: [wittenberg, neubrandenburg]
+    km: 745
+    ids: [dresden, chemnitz, leipzig, wittenberg, potsdam, neuruppin, neubrandenburg, rostock, schwerin, luebeck, kiel, flensburg]
+  flensburg>trier:
+    ueber: [braunschweig]
+    km: 729
+    ids: [flensburg, kiel, hamburg, lueneburg, braunschweig, hannover, paderborn, siegen, koblenz, trier]
+  trier>flensburg:
+    ueber: [braunschweig]
+    km: 729
+    ids: [trier, koblenz, siegen, paderborn, hannover, braunschweig, lueneburg, hamburg, kiel, flensburg]
+  dresden>trier:
+    ueber: [zwickau, hannover]
+    km: 773
+    ids: [dresden, chemnitz, zwickau, leipzig, halle, magdeburg, braunschweig, hannover, paderborn, siegen, koblenz, trier]
+  trier>dresden:
+    ueber: [hannover, zwickau]
+    km: 773
+    ids: [trier, koblenz, siegen, paderborn, hannover, braunschweig, magdeburg, halle, leipzig, zwickau, chemnitz, dresden]
+hinfahrt:
+  - kat_e01_18_02_04
+  - kat_e01_03_06_05
+  - teesorten
+  - aggregatzustaende
+  - kat_e01_05_02_02
+  - kat_e01_14_02_06
+  - kat_e01_07_01_01
+  - kat_e01_04_02_05
+routenfrage:
+  ersetzt_platz: 6

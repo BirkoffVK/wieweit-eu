@@ -15,35 +15,59 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 17 Traditionen, Feste & Jahreszeiten.xlsx#17.03
-stand: 2026-11-20
+quelle: 17 Traditionen, Feste & Jahreszeiten - prosirena verzija.xlsx#17.03
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 9
 frage_quelle: Nenne einen Brauch zum Muttertag oder Vatertag in Deutschland.
 antworten:
-  - { code: 17.03.08_001, name: Blumen schenken, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.08_002, name: Blumenstrauß überreichen, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.08_003, name: Frühstück ans Bett bringen, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.08_004, name: Muttertagskarte schreiben, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.08_005, name: Kuchen backen, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.08_006, name: Gemeinsam frühstücken, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.08_007, name: Familienausflug, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.08_008, name: Muttertagsgeschenk, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.08_009, name: Selbst gebasteltes Geschenk, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.08_010, name: Gedicht vortragen, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.08_011, name: Vätertagstour, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 17.03.08_012, name: Bollerwagen ziehen, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 17.03.08_013, name: Wandern, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.08_014, name: Fahrradtour, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.08_015, name: Grillen, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.08_016, name: Gemeinsam essen, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.08_017, name: Familienfeier, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.08_018, name: Papa beschenken, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.08_019, name: Vaterstagskarte schreiben, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.08_020, name: Ausflug mit Freunden, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.08_021, name: Picknick, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.08_022, name: Mutter besuchen, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
-  - { code: 17.03.08_023, name: Vater besuchen, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 17.03.08_001, name: Blumen schenken, aliase: [ Blumenstrauß überreichen ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_002, name: Blumenstrauß überreichen, aliase: [], pv_monat: 24600, status: Neaktivno, pv_quelle: rang }
+  - { code: 17.03.08_003, name: Frühstück ans Bett bringen, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_004, name: Muttertagskarte schreiben, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_005, name: Kuchen backen, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_006, name: Gemeinsam frühstücken, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_007, name: Familienausflug, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_008, name: Muttertagsgeschenk, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_009, name: Selbst gebasteltes Geschenk, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_010, name: Gedicht vortragen, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_011, name: Vatertagstour, aliase: [ Herrentagstour ], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_012, name: Bollerwagen ziehen, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 17.03.08_013, name: Wandern, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_014, name: Fahrradtour, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_015, name: Grillen, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_016, name: Gemeinsam essen, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_017, name: Familienfeier, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_018, name: Papa beschenken, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_019, name: Vaterstagskarte schreiben, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_020, name: Ausflug mit Freunden, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_021, name: Picknick, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_022, name: Mutter besuchen, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_023, name: Vater besuchen, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_024, name: Pralinen schenken, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_025, name: Schokolade schenken, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_026, name: Restaurantbesuch, aliase: [ Essen gehen ], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_027, name: Kaffee und Kuchen, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_028, name: Brunch, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_029, name: Gutschein schenken, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_030, name: Wellness schenken, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_031, name: Danke sagen, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_032, name: Anrufen, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_033, name: Bild malen, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_034, name: Lied singen, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_035, name: Hausarbeit übernehmen, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_036, name: Bier trinken, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_037, name: Biergarten besuchen, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_038, name: Kremserfahrt, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_039, name: Kutschfahrt, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_040, name: Kanutour, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_041, name: Bootsfahrt, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_042, name: Herrentag feiern, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_043, name: Männerabend, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_044, name: Spaziergang, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_045, name: Foto schenken, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_046, name: Parfüm schenken, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.08_047, name: Frühstück machen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

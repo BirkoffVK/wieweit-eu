@@ -7,7 +7,8 @@ import type { Antwort, Ergebnis, Frage } from "./typen";
 import type { Ende } from "./fahrt";
 import { D, SPIEL_ID } from "./spieldaten";
 
-import { t, tId, textDa } from "./texte";
+import { t, textDa } from "./texte";
+import { testmodusSetzen } from "./testmodus";
 const URL_ = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 const KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "";
 export const SERVER_AKTIV = !!URL_ && !!KEY && process.env.NEXT_PUBLIC_WIEWEIT_LOKAL !== "1";
@@ -29,13 +30,24 @@ function sb(): SupabaseClient {
 
 // sesija: postojeća ili nova anonimna (bez e-pošte; povezivanje s računom kasnije)
 let sitzungP: Promise<void> | null = null;
+let authHoerer = false;
 export function sitzung(): Promise<void> {
+  if (!authHoerer && typeof window !== "undefined" && SERVER_AKTIV) {
+    // Sprint 39 (nalaz Android 27. 11.): Testmodus provjeriti pri svakoj promjeni sesije (vraćena sesija, prijava,
+    // osvježen token, odjava) – prva provjera pri pokretanju zna pasti dok token još nije osvježen
+    // 39b: poziv odgođen (setTimeout) – supabase-js ne preporučuje pozive klijenta unutar ovog callbacka
+    authHoerer = true;
+    sb().auth.onAuthStateChange((_ev, session) => {
+      setTimeout(() => void testmodusPruefen(session), 0);
+    });
+  }
   if (!sitzungP)
     sitzungP = (async () => {
       const { data } = await sb().auth.getSession();
-      if (data.session) return;
+      if (data.session) return void testmodusPruefen(data.session);
       const { error } = await sb().auth.signInAnonymously();
       if (error) throw new ServerFehler(t("server.anmeldung_fehlgeschlagen", { grund: error.message }), 0);
+      testmodusSetzen(false);
     })().catch((e) => {
       sitzungP = null;
       throw e;
@@ -43,11 +55,54 @@ export function sitzung(): Promise<void> {
   return sitzungP;
 }
 
+// Sprint 39 (odluka Kresimira 27. 11. 2026): Testmodus samo za prijavljene račune s popisa testera (Admin → Einstellungen);
+// server odlučuje (bin_tester), igra samo prikazuje. Bez servera (lokalni razvoj) Testmodus je uvijek uključen.
+// 39b (nalaz Android 27. 11.): provjera po access tokenu, ne po korisniku – rezultat sa zastarjelim tokenom (vraćena sesija na
+// hladnom startu) više ne blokira provjeru s osvježenim; od istodobnih provjera vrijedi samo zadnja pokrenuta.
+let testerFuer: string | null = null; // access token zadnje uspjele provjere
+let pruefNr = 0;
+type SitzungInfo = { access_token: string; user: { email?: string | null; is_anonymous?: boolean } };
+export async function testmodusPruefen(s?: SitzungInfo | null): Promise<void> {
+  if (!SERVER_AKTIV) return testmodusSetzen(true);
+  const nr = ++pruefNr;
+  if (s === undefined) s = (await sb().auth.getSession()).data.session;
+  if (nr !== pruefNr) return;
+  if (!s || s.user.is_anonymous || !s.user.email) {
+    testerFuer = null;
+    return testmodusSetzen(false);
+  }
+  if (testerFuer === s.access_token) return;
+  const { data, error } = await sb().rpc("bin_tester");
+  if (nr !== pruefNr) return; // u međuvremenu je pokrenuta novija provjera
+  if (error) {
+    testerFuer = null; // nije uspjelo – sljedeća promjena sesije (npr. osvježen token) ponavlja
+    return testmodusSetzen(false);
+  }
+  testerFuer = s.access_token;
+  testmodusSetzen(data === true);
+}
+
 export class ServerFehler extends Error {
   constructor(msg: string, public status: number) {
     super(msg);
   }
 }
+
+// Sprint 44-02 (odluka Kresimira 28. 11. 2026, O4): baza javlja kod „područje:kod“ (vrijednosti u details kao JSON, npr. {"n": 3}),
+// igra prikazuje tekst iz datoteke jezika. 37-04/05/06 prefiksi (fs, gruppe, bp) imaju svoje skupine, ostali db.<područje>_<kod>.
+// Nepoznat kod ili stari tekst (baza bez migracije 44-02) prikazuje se kako je stigao.
+const DB_SKUPINE: Record<string, string> = { fs: "fahrscheine.fehler_", gruppe: "gruppe.fehler_", bp: "erfolge.fehler_" };
+export function dbText(poruka: string, details?: string | null): string {
+  const m = /^([a-z]+):(\w+)$/.exec(poruka);
+  if (!m) return poruka;
+  let werte: Record<string, string | number> | undefined;
+  try {
+    werte = details ? JSON.parse(details) : undefined;
+  } catch {}
+  const k = `${DB_SKUPINE[m[1]] ?? `db.${m[1]}_`}${m[2]}`;
+  return textDa(k) ? t(k, werte) : poruka;
+}
+const dbFehler = (e: { message: string; details?: string | null }, status = 400) => new ServerFehler(dbText(e.message, e.details), status);
 
 // Sprint 10a: izdanje igre (spiele.id) – "de" je zadano na serveru. Sprint 12: aktivna liga u trenutku poziva;
 // poziv može navesti i drugu ligu (body.spiel, npr. Fahrtenbuch svih liga).
@@ -68,7 +123,8 @@ async function rufen<T>(body: Record<string, unknown>): Promise<T> {
         // Sprint 37: server šalje kod (+ vrijednosti), tekst je na jeziku igre; poruke iz baze dolaze kao tekst
         const k = typeof j?.code === "string" ? `server.${j.code}` : "";
         if (k && textDa(k)) msg = t(k, j.werte);
-        else if (j?.fehler) msg = j.fehler;
+        else if (j?.fehler) msg = dbText(j.fehler); // 44-02: poruka baze kroz fahrt (npr. kandidat_waehlen) – kod
+
       } catch {
         // tijelo nije JSON
       }
@@ -171,6 +227,7 @@ export async function kontoLaden(): Promise<Konto> {
   await sitzung();
   const { data } = await sb().auth.getSession();
   const u = data.session?.user;
+  void testmodusPruefen(data.session); // Sprint 39: nakon prijave / odjave osvježi Testmodus
   return { anonym: !u || !!u.is_anonymous || !u.email, email: u?.email ?? null };
 }
 
@@ -344,6 +401,8 @@ export async function oauthRueckkehr(): Promise<OAuthStand> {
 export async function abmelden(): Promise<void> {
   await sb().auth.signOut();
   sitzungP = null;
+  testerFuer = null;
+  testmodusSetzen(false);
 }
 
 // ---------- Fahrgast (Sprint 02e, odluke Kresimira 18. 11. 2026) ----------
@@ -454,7 +513,7 @@ export async function meinStatus(): Promise<AboStatus | null> {
 export async function probeStarten(): Promise<AboStatus> {
   await sitzung();
   const { data, error } = await sb().rpc("probe_starten", {});
-  if (error) throw new ServerFehler(error.message, 400);
+  if (error) throw dbFehler(error); // 44-02: kod probe:…
   return data as AboStatus;
 }
 
@@ -489,7 +548,7 @@ export async function datenExport(): Promise<Record<string, unknown>> {
   const ereignisse = { data: x.ereignisse ?? [] };
   return {
     erstellt: new Date().toISOString(),
-    spiel: "Wie weit? (wieweit.com) – ein Spiel von dabrory.games", // texte:ignore – oznaka u izvozu podataka (DSGVO)
+    spiel: "WieWeit? – Quiz (wieweit.com) – ein Spiel von dabrory.games", // texte:ignore – oznaka u izvozu podataka (DSGVO)
     konto: { email: u?.email ?? null, anonym: !!u?.is_anonymous, erstellt: u?.created_at ?? null },
     profil: profil.data,
     fahrten: fahrten.data,
@@ -518,13 +577,8 @@ export async function kontoLoeschen(): Promise<void> {
 async function rpc<T>(ime: string, args: Record<string, unknown> = {}): Promise<T> {
   await sitzung();
   const { data, error } = await sb().rpc(ime, args);
-  // Sprint 37-04: poruke o Fahrscheinima dolaze kao kod („fs:keine“, „fs:konto“) → tekst iz datoteke jezika
-  // Sprint 37-05: i grupni izazov („gruppe:niemand“ → gruppe.fehler_niemand); 37-06: zamjena Bahnpunkte („bp:guthaben“)
-  if (error) {
-    const m = /^(fs|gruppe|bp):(\w+)$/.exec(error.message);
-    const praefix = m ? ({ fs: "fahrscheine.fehler_", gruppe: "gruppe.fehler_", bp: "erfolge.fehler_" } as const)[m[1] as "fs" | "gruppe" | "bp"] : null;
-    throw new ServerFehler(m && praefix ? tId(praefix, m[2], error.message) : error.message, 400);
-  }
+  // Sprint 37-04/05/06: kodovi fs:/gruppe:/bp:; 44-02: sve poruke baze za igrača su kodovi (dbText)
+  if (error) throw dbFehler(error);
   return data as T;
 }
 export type LigaGrenzen = { erstellen: number; mitglied: number; mitglieder_pro_liga: number; premium: boolean };
@@ -561,7 +615,9 @@ export type LigaTabelle = {
 };
 export const meineLigen = () => rpc<MeineLigen>("meine_ligen");
 export const ligaErstellen = (name: string) => rpc<{ id: string; code: string }>("liga_erstellen", { p_name: name });
-export const einladungInfo = (code: string) => rpc<EinladungInfo>("einladung_info", { p_code: code });
+// 44-02: einladung_info vraća grešku kao podatak ({ fehler: "einladung:…" }) – i ona kroz dbText
+export const einladungInfo = (code: string) =>
+  rpc<EinladungInfo>("einladung_info", { p_code: code }).then((i) => ("fehler" in i ? { fehler: dbText(i.fehler) } : i));
 export const ligaBeitreten = (code: string) => rpc<{ liga_id: string; neu: boolean }>("liga_beitreten", { p_code: code });
 export const ligaVerlassen = (liga: string) => rpc<null>("liga_verlassen", { p_liga: liga });
 export const ligaVerwalten = (liga: string, aktion: "umbenennen" | "link_neu" | "entfernen", wert?: string) =>
@@ -1084,12 +1140,89 @@ export const ligaMonat = (liga: string, monat?: string) => rpc<LigaMonat>("liga_
 export const fahrtPunkte = (spiel: string, datum: string) => rpc<FahrtPunkte>("fahrt_punkte", { p_spiel: spiel, p_datum: datum });
 // 37-06: Guthaben → besplatne karte (200 = 1 Fahrschein, 500 = 1 Gruppenfahrschein; iznosi iz admina)
 // Sprint 37-08 (odluke Kresimira 26. 11. 2026): proslava – najviše jedna dnevno (najviša nova razina + „weitere“)
+export type ErfolgNeuZeile = { id: string; name: string; gruppe: string; ikona: string; teil: boolean; seite: string; stufe: number | null; prag: number | null; text: string };
 export type ErfolgeNeu = {
   feiern: boolean;
-  anzahl: number;
+  anzahl: number; // 37-08b: broj novih Erfolga i stavki (po jedan redak)
   bis?: string;
-  haupt?: { id: string; name: string; gruppe: string; ikona: string; teil: boolean; seite: string; stufe: number | null; prag: number | null; text: string };
+  haupt?: ErfolgNeuZeile;
+  liste?: ErfolgNeuZeile[]; // 37-08b: svi novi (najviša nova razina po Erfolgu), haupt je prvi
 };
+// Sprint 37-10 (odluke Kresimira 27. 11. 2026): statistika igrača – sve brojke iz baze; Konto dobiva samo pregled i Wissen ukratko
+export type MeineStatistik = {
+  stufe: "gast" | "konto" | "voll";
+  probe_moeglich: boolean;
+  spiel: string | null;
+  spiele: string[];
+  uebersicht: { fahrten: number; gesamt_km?: number; weiteste_d?: StatTag | null; bester_d?: StatTag | null; weiteste: number; erobert: number; karte: string; serie: number; laengste: number; geblitzt: number; schnitt: number; bester: number };
+  wissen_kurz: { stark: string | null; schwach: string | null };
+  kalender?: { d: string; proz: number; n: number }[];
+  ligen?: { spiel: string; n: number; schnitt: number }[];
+  tageszeit?: { morgen: number; mittag: number; abend: number; nacht: number };
+  dauer_s?: number | null;
+  beste?: { d: string; spiel: string; von: string; nach: string; km: number; proz: number }[];
+  karte_info?: { spiel: string; proz: number; bahnhoefe: number; bahnhoefe_alle: number; laender: { bl: string; proz: number }[]; von: { id: string; n: number }[]; nach: { id: string; n: number }[] };
+  serien?: { von: string; bis: string; tage: number }[];
+  blitz?: { d: string; spiel: string; von: string; nach: string }[];
+  verlauf?: { woche: string; ich: number; alle: number | null }[];
+  besser_als?: number | null;
+  wissen?: {
+    bereiche: { bereich: string; n: number; anteil: number; leer: number; richtig?: number; gruppen?: { gruppe: string; n: number; anteil: number; richtig?: number }[] }[]; // 37-10b: grupe Kataloga; 37-12b: richtig = % točnih
+    seltenste: { d: string; frage: string; antwort: string; share: number }[];
+    fahrzeuge: Record<string, number>;
+    zeit_s: number | null;
+    gesamt: number;
+    leer: number;
+    verziehen: number;
+  };
+  // 37-12: Statistik v2
+  vergleich?: { ueber: number; von: number; top10: number; top_von: number };
+  fahrten_mehr?: { median: number; kuerzeste: number; ziel: number; median_proz?: number; schwaechste?: number };
+  halt?: number[]; // 11 stupaca: 0–10 % … 90–100 % duljine rute, [10] = cilj
+  wochentage?: { tag: number; km: number; proz?: number; n: number }[];
+  antworten?: {
+    gesamt: number; richtig: number; erste: number; versuche: number | null; einzig: number; gleich_schnitt: number | null;
+    falsch?: number; ohne?: number; anerkannt?: number; // 37-12b
+    meiste_km: { antwort: string; frage: string; km: number; d: string } | null;
+    laengste: { antwort: string; frage: string; d: string } | null;
+    schnellste: { antwort: string; frage: string; s: number; d: string } | null;
+    fehler: { d: string; frage: string; text: string }[];
+    buchstaben: { b: string; n: number }[];
+  };
+  positionen?: { pos: number; km: number; proz?: number; n: number }[]; // proz = % od najviše mogućih km
+  // 37-12b
+  tage14?: { d: string; ich: number; alle: number | null }[];
+  stunden?: number[]; // 24 sata (zona igrača)
+  raketen?: { n: number; letzte: { d: string; antwort: string; frage: string } | null; liste?: { d: string; antwort: string; frage: string }[] };
+  einzig_liste?: { d: string; antwort: string; frage: string }[]; // 12:58: odgovori „nur du“
+};
+export type StatTag = { d: string; nr: number; spiel: string };
+// 37-13: favoriti dana (Fahrtenbuch)
+export type Favorit = { spiel: string; d: string };
+export async function meineFavoriten(): Promise<Favorit[]> {
+  const { data } = await sb().auth.getSession();
+  if (!data.session) return [];
+  return (await rpc<Favorit[] | null>("meine_favoriten")) ?? [];
+}
+export const favoritSetzen = (spiel: string, d: string, an: boolean) => rpc<boolean>("favorit_setzen", { p_spiel: spiel, p_d: d, p_an: an });
+// 37-12b: Fahrtenbuch – udio igrača s istim odgovorom po pitanju (vlastita vožnja)
+export async function meineFahrtGleich(datum: string, spiel: string): Promise<{ pos: number; share: number | null; final: boolean | null }[]> {
+  const { data } = await sb().auth.getSession();
+  if (!data.session) return [];
+  return (await rpc<{ pos: number; share: number | null; final: boolean | null }[] | null>("meine_fahrt_gleich", { p_datum: datum, p_spiel: spiel })) ?? [];
+}
+// 37-12: moje prijave odgovora (kandidati u moderaciji, zadnjih 14 dana)
+export type Meldung = { d: string; spiel: string; frage: string; text: string; status: "pending" | "heute" | "dauerhaft" | "alias" | "falsch"; antwort: string | null; grund: string | null };
+export async function meineMeldungen(): Promise<Meldung[]> {
+  const { data } = await sb().auth.getSession();
+  if (!data.session) return [];
+  return (await rpc<Meldung[] | null>("meine_meldungen")) ?? [];
+}
+export async function meineStatistik(spiel: string | null): Promise<MeineStatistik | null> {
+  const { data } = await sb().auth.getSession();
+  if (!data.session) return { stufe: "gast" } as MeineStatistik; // gost bez sesije: ne stvara se gost samo zbog statistike
+  return rpc<MeineStatistik | null>("meine_statistik", { p_spiel: spiel });
+}
 export const ERFOLGE_PRUEFEN = "wieweit:erfolge-pruefen"; // nakon vožnje, duela … – proslava provjeri nove razine
 // bez postojeće sesije ništa (ne stvara gosta samo zbog provjere)
 export async function erfolgeNeu(): Promise<ErfolgeNeu | null> {

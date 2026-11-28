@@ -11,8 +11,9 @@ import { type FahrtZeile } from "./Ansichten";
 import { zonenDatum } from "@/lib/fahrt";
 import { fahrzeugById } from "@/lib/netz";
 import { km2Text, prozText } from "@/lib/spieldaten";
-import { L, ligaInfo, ligaLaden, ligaName, type Liga } from "@/lib/liga";
-import { SERVER_AKTIV, duellFahrtenbuch, serverFahrt, type DuellTag, type ServerFahrt, type ServerTeil } from "@/lib/server";
+import { L, LIGA_EVENT, ligaInfo, ligaLaden, ligaName, type Liga } from "@/lib/liga";
+import { tagFahren } from "./spiel/allgemein";
+import { SERVER_AKTIV, duellFahrtenbuch, favoritSetzen, meineFahrtGleich, meineFavoriten, serverFahrt, type DuellTag, type Favorit, type ServerFahrt, type ServerTeil } from "@/lib/server";
 import { BahnhofLink } from "./BahnhofLink";
 import { SponsorFuer } from "./Sponsor";
 
@@ -80,7 +81,40 @@ function useDuelleImMonat(monat: string): DuellTag[] {
 }
 const duellErgebnis = (e: DuellTag["ergebnis"]) => (e === "sieg" ? t("fahrtenbuch.gewonnen") : e === "niederlage" ? t("fahrtenbuch.verloren") : t("fahrtenbuch.unentschieden"));
 
-export default function Fahrtenbuch({ liste, archiv }: { liste: FahrtbuchZeile[]; archiv: boolean }) {
+// 37-13 (odluka Kresimira 27. 11. 2026): odigraj dan „nur zum Spaß“ (prijelaz na taj dan u igri; liga po potrebi)
+const tagSpielen = (spiel: string, d: string) => tagFahren(spiel, d, L.id, ligaInfo(spiel)?.start, LIGA_EVENT);
+function TagFahrenKnopf({ spiel, d }: { spiel: string; d: string }) {
+  return (
+    <button className="knopf klein fb-fahren" onClick={() => tagSpielen(spiel, d)}>
+      {t("fahrtenbuch.tag_fahren")}
+    </button>
+  );
+}
+function useFavoriten() {
+  const [liste, setListe] = useState<Favorit[]>([]);
+  useEffect(() => {
+    if (!SERVER_AKTIV) return;
+    meineFavoriten()
+      .then(setListe)
+      .catch(() => setListe([]));
+  }, []);
+  const umschalten = async (spiel: string, d: string) => {
+    const an = !liste.some((f) => f.spiel === spiel && f.d === d);
+    setListe((l) => (an ? [{ spiel, d }, ...l] : l.filter((f) => !(f.spiel === spiel && f.d === d))));
+    try {
+      await favoritSetzen(spiel, d, an);
+    } catch {
+      setListe((l) => (an ? l.filter((f) => !(f.spiel === spiel && f.d === d)) : [{ spiel, d }, ...l])); // natrag
+    }
+  };
+  return { liste, umschalten };
+}
+
+export default function Fahrtenbuch({ liste, archiv, spiel = L.id }: { liste: FahrtbuchZeile[]; archiv: boolean; spiel?: string }) {
+  const fav = useFavoriten();
+  const meineFav = fav.liste.filter((f) => f.spiel === spiel).sort((a, b) => b.d.localeCompare(a.d));
+  const istFav = (d: string) => meineFav.some((f) => f.d === d);
+  const start = ligaInfo(spiel)?.start ?? "2026-11-16";
   const heute = zonenDatum(Date.now(), aktuelleZone());
   const g = gestern();
   const proTag = new Map<string, FahrtbuchZeile[]>();
@@ -134,6 +168,24 @@ export default function Fahrtenbuch({ liste, archiv }: { liste: FahrtbuchZeile[]
           ›
         </button>
       </div>
+      {/* 37-13: favoriti ove lige – skok na dan */}
+      {meineFav.length > 0 && (
+        <div className="fb-favoriten">
+          <span className="leise klein">★ {t("fahrtenbuch.favoriten")}</span>
+          {meineFav.map((f) => (
+            <button
+              key={f.d}
+              className={wahl === f.d ? "an" : ""}
+              onClick={() => {
+                setWahl(f.d);
+                setMonat(f.d.slice(0, 7));
+              }}
+            >
+              {datumText(f.d)}
+            </button>
+          ))}
+        </div>
+      )}
       <div className="fb-kal">
         {woche().map((w) => (
           <span key={w} className="fb-kal-wt">
@@ -152,6 +204,13 @@ export default function Fahrtenbuch({ liste, archiv }: { liste: FahrtbuchZeile[]
               <a key={d} href={link(d)} onClick={(ev) => waehlen(d, ev)} className={`fb-kal-tag leer mit-duell${d === heute ? " heute" : ""}${wahl === d ? " gewaehlt" : ""}`}>
                 <span className="fb-kal-nr">{k + 1}</span>
                 <span className="fb-kal-duell" aria-label={tn("fahrtenbuch.duelle_aria", du)}>⚔️</span>
+              </a>
+            );
+          if (!fs.length && d < heute && d >= start && (archiv || d >= g))
+            return (
+              <a key={d} href={link(d)} onClick={(ev) => waehlen(d, ev)} className={`fb-kal-tag leer spielbar${wahl === d ? " gewaehlt" : ""}`}>
+                <span className="fb-kal-nr">{k + 1}</span>
+                {istFav(d) && <span className="fb-kal-fav" aria-hidden>★</span>}
               </a>
             );
           if (!fs.length)
@@ -173,6 +232,7 @@ export default function Fahrtenbuch({ liste, archiv }: { liste: FahrtbuchZeile[]
             >
               <span className="fb-kal-nr">{k + 1}</span>
               <span className="fb-kal-km">{f.hin.radar ? "📸" : Math.round(f.km ?? 0)}</span>
+              {istFav(d) && <span className="fb-kal-fav" aria-hidden>★</span>}
               {du > 0 && (
                 <span className="fb-kal-duell" aria-label={tn("fahrtenbuch.duelle_aria", du)}>
                   ⚔️
@@ -191,10 +251,24 @@ export default function Fahrtenbuch({ liste, archiv }: { liste: FahrtbuchZeile[]
       </div>
       {wahl && (
         <div className="fb-tag">
+          {SERVER_AKTIV && wahl <= heute && (
+            <button
+              className={istFav(wahl) ? "fb-stern an" : "fb-stern"}
+              aria-pressed={istFav(wahl)}
+              aria-label={t(istFav(wahl) ? "fahrtenbuch.favorit_aus" : "fahrtenbuch.favorit_an")}
+              title={t(istFav(wahl) ? "fahrtenbuch.favorit_aus" : "fahrtenbuch.favorit_an")}
+              onClick={() => fav.umschalten(spiel, wahl)}
+            >
+              {istFav(wahl) ? "★" : "☆"}
+            </button>
+          )}
           {!fahrten.length ? (
-            <p className="leise klein fb-tag-kopf">{t("fahrtenbuch.tag_keine_fahrt", { datum: datumText(wahl) })}</p>
+            <>
+              <p className="leise klein fb-tag-kopf">{t("fahrtenbuch.tag_keine_fahrt", { datum: datumText(wahl) })}</p>
+              {wahl < heute && wahl >= start && (archiv || wahl >= g) && <TagFahrenKnopf spiel={spiel} d={wahl} />}
+            </>
           ) : (
-            fahrten.map((e) => <TagFahrt key={e.spiel} e={e} offen={archiv || e.datum >= g} mitLiga={mehrereLigen} />)
+            fahrten.map((e) => <TagFahrt key={e.spiel} e={e} offen={archiv || e.datum >= g} mitLiga={mehrereLigen} heute={heute} />)
           )}
           {duelleAm(wahl).map((x) => (
             <p key={x.id} className="fb-duell klein">
@@ -207,7 +281,7 @@ export default function Fahrtenbuch({ liste, archiv }: { liste: FahrtbuchZeile[]
   );
 }
 
-function TagFahrt({ e, offen, mitLiga }: { e: FahrtbuchZeile; offen: boolean; mitLiga: boolean }) {
+function TagFahrt({ e, offen, mitLiga, heute }: { e: FahrtbuchZeile; offen: boolean; mitLiga: boolean; heute: string }) {
   const liga = useLiga(e.spiel);
   const name = (id: string) => liga?.ST[id]?.name ?? id;
   const titel = mitLiga ? <span className="fb-liga">{ligaName(ligaInfo(e.spiel))}</span> : null;
@@ -231,6 +305,8 @@ function TagFahrt({ e, offen, mitLiga }: { e: FahrtbuchZeile; offen: boolean; mi
         <span className="leise klein">{e.hin.radar ? t("fahrtenbuch.geblitzt") : `${kmKurz(e.km ?? 0)} · ${prozText(e.proz)} · ${km2Text(e.km2)}`}</span>
       </p>
       <Detail datum={e.datum} spiel={e.spiel} liga={liga} />
+      {/* 37-13: stariji dan ponovno „nur zum Spaß“ (danas: gumb na kraju Tagesbilanza) */}
+      {e.datum < heute && <TagFahrenKnopf spiel={e.spiel} d={e.datum} />}
     </>
   );
 }
@@ -238,6 +314,12 @@ function TagFahrt({ e, offen, mitLiga }: { e: FahrtbuchZeile; offen: boolean; mi
 function Detail({ datum, spiel, liga }: { datum: string; spiel: string; liga: Liga | null }) {
   const [f, setF] = useState<ServerFahrt | null>(null);
   const [fehler, setFehler] = useState<string | null>(null);
+  const [gleich, setGleich] = useState<Record<number, number>>({}); // 37-12b: pozicija → udio igrača s istim odgovorom
+  useEffect(() => {
+    meineFahrtGleich(datum, spiel)
+      .then((l) => setGleich(Object.fromEntries(l.filter((x) => x.share != null).map((x) => [x.pos, x.share as number]))))
+      .catch(() => setGleich({}));
+  }, [datum, spiel]);
   useEffect(() => {
     let weg = false;
     serverFahrt(datum, spiel)
@@ -251,7 +333,7 @@ function Detail({ datum, spiel, liga }: { datum: string; spiel: string; liga: Li
   if (!f || !liga) return <p className="leise klein">{t("allgemein.laedt")}</p>;
   return (
     <div className="fb-detail">
-      <Teil teil={f.hin} von={f.von} liga={liga} datum={datum} spiel={spiel} start={f.hin_start ?? null} endgueltig={!!f.endgueltig} />
+      <Teil teil={f.hin} von={f.von} liga={liga} datum={datum} spiel={spiel} start={f.hin_start ?? null} endgueltig={!!f.endgueltig} gleich={gleich} />
     </div>
   );
 }
@@ -266,7 +348,9 @@ function Teil({
   spiel,
   start,
   endgueltig,
+  gleich = {},
 }: {
+  gleich?: Record<number, number>;
   teil: ServerTeil;
   von: string;
   liga: Liga;
@@ -307,6 +391,8 @@ function Teil({
             </span>
             <span className="fb-info fb-eine-zeile">
               {k + 1} · {q.frage}
+              {/* 37-12b: koliko je igrača dalo isti odgovor */}
+              {gleich[k + 1] != null && e?.antwort != null && <> · {t("stat2.gleich", { n: fmtZahl(Math.round(gleich[k + 1] * 1000) / 10) })}</>}
             </span>
           </li>
         );

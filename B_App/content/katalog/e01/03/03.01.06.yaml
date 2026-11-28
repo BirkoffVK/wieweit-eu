@@ -15,39 +15,88 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 03 Verkehr, Bahn & Autobahn.xlsx#03.01
-stand: 2026-11-19
+quelle: 03 Verkehr, Bahn & Autobahn - prosirena verzija.xlsx#03.01
+stand: 2026-11-27
 pv_zeitraum: 60 dana do 2026-11-19
 leichtigkeit: 5
 frage_quelle: Nenne eine Stadt entlang der Autobahn A5 oder A6.
 antworten:
-  - { code: 03.01.06_001, name: Frankfurt am Main, aliase: [], pv_monat: 40380, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.06_019, name: Nürnberg, aliase: [], pv_monat: 34800, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.06_006, name: Freiburg im Breisgau, aliase: [], pv_monat: 33900, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.06_016, name: Mannheim, aliase: [], pv_monat: 26820, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.06_003, name: Heidelberg, aliase: [], pv_monat: 23865, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.06_004, name: Karlsruhe, aliase: [], pv_monat: 22065, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.06_012, name: Fulda, aliase: [], pv_monat: 19950, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.06_008, name: Basel, aliase: [], pv_monat: 15060, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 03.01.06_002, name: Darmstadt, aliase: [], pv_monat: 15015, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.06_014, name: Heilbronn, aliase: [], pv_monat: 13680, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.06_018, name: Saarbrücken, aliase: [], pv_monat: 13500, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.06_017, name: Kaiserslautern, aliase: [], pv_monat: 12120, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.06_023, name: Neustadt an der Weinstraße, aliase: [], pv_monat: 10920, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.06_010, name: Gießen, aliase: [], pv_monat: 10200, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.06_005, name: Offenburg, aliase: [], pv_monat: 10050, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.06_007, name: Lörrach, aliase: [], pv_monat: 9450, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.06_020, name: Ansbach, aliase: [], pv_monat: 8970, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.06_022, name: Amberg, aliase: [], pv_monat: 8880, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.06_009, name: Bad Homburg vor der Höhe, aliase: [], pv_monat: 8490, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.06_015, name: Sinsheim, aliase: [], pv_monat: 7440, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 03.01.06_027, name: Weinheim, aliase: [], pv_monat: 7290, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.06_013, name: Bad Hersfeld, aliase: [], pv_monat: 7275, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.06_021, name: Schwabach, aliase: [], pv_monat: 5010, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.06_011, name: Alsfeld, aliase: [], pv_monat: 4095, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.06_024, name: Homburg, aliase: [], pv_monat: 4065, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.06_026, name: Walldorf, aliase: [], pv_monat: 3750, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.06_025, name: Viernheim, aliase: [], pv_monat: 3240, pv_quelle: wiki, status: Pregled }
+  - { code: 03.01.06_001, name: Frankfurt am Main, aliase: [ Frankfurt ], pv_monat: 40380, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.06_019, name: Nürnberg, aliase: [ Nurnberg ], pv_monat: 34800, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.06_006, name: Freiburg im Breisgau, aliase: [ Freiburg ], pv_monat: 33900, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.06_016, name: Mannheim, aliase: [], pv_monat: 26820, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.06_003, name: Heidelberg, aliase: [], pv_monat: 23865, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.06_004, name: Karlsruhe, aliase: [], pv_monat: 22065, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.06_012, name: Fulda, aliase: [], pv_monat: 19950, pv_quelle: wiki, status: Neaktivno }
+  - { code: 03.01.06_008, name: Basel, aliase: [], pv_monat: 15060, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 03.01.06_002, name: Darmstadt, aliase: [], pv_monat: 15015, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.06_014, name: Heilbronn, aliase: [], pv_monat: 13680, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.06_018, name: Saarbrücken, aliase: [ Saarbrucken ], pv_monat: 13500, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.06_017, name: Kaiserslautern, aliase: [], pv_monat: 12120, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.06_023, name: Neustadt an der Weinstraße, aliase: [], pv_monat: 10920, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.06_010, name: Gießen, aliase: [], pv_monat: 10200, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.06_005, name: Offenburg, aliase: [], pv_monat: 10050, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.06_007, name: Lörrach, aliase: [ Lorrach ], pv_monat: 9450, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.06_020, name: Ansbach, aliase: [], pv_monat: 8970, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.06_022, name: Amberg, aliase: [], pv_monat: 8880, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.06_009, name: Bad Homburg vor der Höhe, aliase: [ Bad Homburg vor der Hohe ], pv_monat: 8490, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.06_015, name: Sinsheim, aliase: [], pv_monat: 7440, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 03.01.06_027, name: Weinheim, aliase: [], pv_monat: 7290, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.06_013, name: Bad Hersfeld, aliase: [], pv_monat: 7275, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.06_021, name: Schwabach, aliase: [], pv_monat: 5010, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.06_011, name: Alsfeld, aliase: [], pv_monat: 4095, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.06_024, name: Homburg, aliase: [], pv_monat: 4065, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.06_026, name: Walldorf, aliase: [], pv_monat: 3750, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.06_025, name: Viernheim, aliase: [], pv_monat: 3240, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.06_028, name: Grünberg, aliase: [ Grunberg ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_029, name: Butzbach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_030, name: Bad Nauheim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_031, name: Friedberg (Hessen), aliase: [ Friedberg ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_032, name: Oberursel (Taunus), aliase: [ Oberursel ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_033, name: Langen (Hessen), aliase: [ Langen ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_034, name: Weiterstadt, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_035, name: Pfungstadt, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_036, name: Bensheim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_037, name: Heppenheim (Bergstraße), aliase: [ Heppenheim ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_038, name: Hemsbach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_039, name: Wiesloch, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_040, name: Bruchsal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_041, name: Ettlingen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_042, name: Rastatt, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_043, name: Baden-Baden, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_044, name: Bühl, aliase: [ Buhl ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_045, name: Achern, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_046, name: Lahr/Schwarzwald, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_047, name: Ettenheim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_048, name: Herbolzheim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_049, name: Emmendingen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_050, name: Bad Krozingen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_051, name: Müllheim im Markgräflerland, aliase: [ Mullheim im Markgraflerland, Müllheim, Mullheim ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_052, name: Neuenburg am Rhein, aliase: [ Neuenburg ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_053, name: Weil am Rhein, aliase: [ Weil ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_054, name: St. Ingbert, aliase: [ Sankt Ingbert ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_055, name: Landstuhl, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_056, name: Eisenberg (Pfalz), aliase: [ Eisenberg ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_057, name: Grünstadt, aliase: [ Grunstadt ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_058, name: Frankenthal (Pfalz), aliase: [ Frankenthal ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_059, name: Ludwigshafen am Rhein, aliase: [ Ludwigshafen ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_060, name: Schwetzingen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_061, name: Hockenheim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_062, name: Bad Rappenau, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_063, name: Neckarsulm, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_064, name: Weinsberg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_065, name: Öhringen, aliase: [ Ohringen ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_066, name: Schwäbisch Hall, aliase: [ Schwabisch Hall ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_067, name: Ilshofen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_068, name: Crailsheim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_069, name: Feuchtwangen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_070, name: Roth, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_071, name: Altdorf bei Nürnberg, aliase: [ Altdorf bei Nurnberg, Altdorf ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_072, name: Sulzbach-Rosenberg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_073, name: Nabburg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_074, name: Wernberg-Köblitz, aliase: [ Wernberg-Koblitz ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_075, name: Vohenstrauß, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.06_076, name: Waidhaus, aliase: [], pv_monat: null, status: Aktivno }

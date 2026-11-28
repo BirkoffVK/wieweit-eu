@@ -15,30 +15,61 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
+status: bereit
 freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-06
+    spiel: de
+    tag: 21
 status_katalog: Spremno
-quelle: 08 Küche, Haushalt & Garten.xlsx#08.01
-stand: 2026-11-20
+quelle: 08 Küche, Haushalt & Garten - prosirena verzija.xlsx#08.01
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 7
 frage_quelle: Nenne ein großes Einbaugerät in einer modernen Einbauküche.
 antworten:
-  - { code: 08.01.06_001, name: Einbaubackofen, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 08.01.06_002, name: Einbaukühlschrank, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 08.01.06_003, name: Einbaugeschirrspüler, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 08.01.06_004, name: Induktionskochfeld, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 08.01.06_005, name: Elektrokochfeld, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 08.01.06_006, name: Einbauherd, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 08.01.06_007, name: Einbaugefrierschrank, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 08.01.06_008, name: Dunstabzugshaube, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 08.01.06_009, name: Einbaumikrowelle, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 08.01.06_010, name: Dampfgarer, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 08.01.06_011, name: Kombidämpfer, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 08.01.06_012, name: Wärmeschublade, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 08.01.06_013, name: Einbaukaffeevollautomat, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 08.01.06_014, name: Weinkühlschrank, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 08.01.06_015, name: Kühl-Gefrier-Kombination, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 08.01.06_016, name: Muldenlüfter, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 08.01.06_017, name: Gas-Kochfeld, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 08.01.06_018, name: Einbau-Weinkühler, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 08.01.06_001, name: Einbaubackofen, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_002, name: Einbaukühlschrank, aliase: [ Einbaukuhlschrank ], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_003, name: Einbaugeschirrspüler, aliase: [ Einbauspülmaschine, Einbauspulmaschine, Einbaugeschirrspuler ], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_004, name: Induktionskochfeld, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_005, name: Elektrokochfeld, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_006, name: Einbauherd, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_007, name: Einbaugefrierschrank, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_008, name: Dunstabzugshaube, aliase: [ Abzugshaube ], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_009, name: Einbaumikrowelle, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_010, name: Dampfgarer, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_011, name: Kombidämpfer, aliase: [ Kombidampfer ], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_012, name: Wärmeschublade, aliase: [ Warmeschublade ], pv_monat: 3381, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 08.01.06_013, name: Einbaukaffeevollautomat, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_014, name: Weinkühlschrank, aliase: [ Weinkuhlschrank ], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_015, name: Kühl-Gefrier-Kombination, aliase: [ Kuhl-Gefrier-Kombination ], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_016, name: Muldenlüfter, aliase: [ Muldenlufter ], pv_monat: 1529, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 08.01.06_017, name: Gas-Kochfeld, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_018, name: Einbau-Weinkühler, aliase: [ Einbau-Weinkuhler ], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_019, name: Cerankochfeld, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_020, name: Glaskeramikkochfeld, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_021, name: Flächeninduktionskochfeld, aliase: [ Flacheninduktionskochfeld ], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_022, name: Dampfbackofen, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_023, name: Einbau-Dampfgarer, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_024, name: Vakuumierschublade, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_025, name: Einbau-Waschmaschine, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_026, name: Einbau-Waschtrockner, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_027, name: Einbau-Allesschneider, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_028, name: Einbau-Fritteuse, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_029, name: Teppanyaki-Einbaugrill, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_030, name: Wok-Kochfeld, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_031, name: Inselhaube, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_032, name: Kopffreihaube, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_033, name: Deckenlüfter, aliase: [ Deckenlufter ], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_034, name: Tischlüfter, aliase: [ Tischlufter ], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_035, name: Unterbauhaube, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_036, name: Flachschirmhaube, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_037, name: Unterbau-Gefrierschrank, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_038, name: Unterbau-Kühlschrank, aliase: [ Unterbau-Kuhlschrank ], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_039, name: Kochendwasserhahn, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_040, name: Quooker, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_041, name: Einbau-Mülltrennsystem, aliase: [ Einbau-Mulltrennsystem ], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_042, name: Einbau-Wasserfilter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_043, name: Einbau-Eiswürfelbereiter, aliase: [ Einbau-Eiswurfelbereiter ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_044, name: Einbau-Bierkühler, aliase: [ Einbau-Bierkuhler ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.06_045, name: Einbau-Herdset, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

@@ -15,35 +15,75 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 04 Seen, Berge & Natur.xlsx#04.06
-stand: 2026-11-19
+quelle: 04 Seen, Berge & Natur - prosirena verzija.xlsx#04.06
+stand: 2026-11-27
 pv_zeitraum: 60 dana do 2026-11-19
 leichtigkeit: 6
 frage_quelle: Nenne einen Fluss, der in die Nordsee mündet.
 antworten:
-  - { code: 04.06.10_001, name: Rhein, aliase: [], pv_monat: 29325, pv_quelle: wiki, status: Pregled }
-  - { code: 04.06.10_002, name: Elbe, aliase: [], pv_monat: 13920, pv_quelle: wiki, status: Pregled }
-  - { code: 04.06.10_003, name: Weser, aliase: [], pv_monat: 7365, pv_quelle: wiki, status: Pregled }
-  - { code: 04.06.10_004, name: Ems, aliase: [], pv_monat: 4845, pv_quelle: wiki, status: Pregled }
-  - { code: 04.06.10_010, name: Jade, aliase: [], pv_monat: 3750, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 04.06.10_005, name: Eider, aliase: [], pv_monat: 2745, pv_quelle: wiki, status: Pregled }
-  - { code: 04.06.10_015, name: Hunte, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 04.06.10_017, name: Geeste, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Pregled }
-  - { code: 04.06.10_011, name: Vechte, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Pregled }
-  - { code: 04.06.10_006, name: Oste, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Pregled }
-  - { code: 04.06.10_018, name: Wümme, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Pregled }
-  - { code: 04.06.10_016, name: Lesum, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Pregled }
-  - { code: 04.06.10_009, name: Krückau, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Pregled }
-  - { code: 04.06.10_008, name: Pinnau, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Pregled }
-  - { code: 04.06.10_007, name: Stör, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 04.06.10_012, name: Schwinge, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 04.06.10_013, name: Lühe, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 04.06.10_014, name: Este, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 04.06.10_019, name: Hamme, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 04.06.10_020, name: Wiedau, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 04.06.10_021, name: Medem, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 04.06.10_022, name: Aue, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 04.06.10_023, name: Leda, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 04.06.10_001, name: Rhein, aliase: [], pv_monat: 29325, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.10_002, name: Elbe, aliase: [], pv_monat: 13920, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.10_003, name: Weser, aliase: [], pv_monat: 7365, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.10_004, name: Ems, aliase: [], pv_monat: 4845, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.10_010, name: Jade, aliase: [], pv_monat: 3750, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 04.06.10_005, name: Eider, aliase: [], pv_monat: 2745, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.10_015, name: Hunte, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 04.06.10_017, name: Geeste, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.10_011, name: Vechte, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.10_006, name: Oste, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.10_018, name: Wümme, aliase: [ Wumme ], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.10_016, name: Lesum, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.10_009, name: Krückau, aliase: [ Kruckau ], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.10_008, name: Pinnau, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.10_007, name: Stör, aliase: [ Stor ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.06.10_012, name: Schwinge, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.06.10_013, name: Lühe, aliase: [ Luhe ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.06.10_014, name: Este, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.06.10_019, name: Hamme, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.06.10_020, name: Wiedau, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.06.10_021, name: Medem, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.06.10_022, name: Aue, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.06.10_023, name: Leda, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.06.10_024, name: Themse, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.10_025, name: Maas, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.10_026, name: Schelde, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.10_027, name: IJssel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.10_028, name: Humber, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.10_029, name: Trent, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.10_030, name: Ouse, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.10_031, name: Tyne, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.10_032, name: Tees, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.10_033, name: Wear, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.10_034, name: Forth, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.10_035, name: Tay, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.10_036, name: Tweed, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.10_037, name: Dee, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.10_038, name: Spey, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.10_039, name: Glomma, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.10_040, name: Drammenselva, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.10_041, name: Numedalslågen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.10_042, name: Otra, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.10_043, name: Skjern Å, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.10_044, name: Varde Å, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.10_045, name: Ribe Å, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.10_046, name: Kongeå, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.10_047, name: Brede Å, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.10_048, name: Soholmer Au, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.10_049, name: Arlau, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.10_050, name: Treene, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.10_051, name: Miele, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.10_052, name: Bramau, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.10_053, name: Seeve, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.10_054, name: Ilmenau, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.10_055, name: Ochtum, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.10_056, name: Delme, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.10_057, name: Aller, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.10_058, name: Leine, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.10_059, name: Hase, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.10_060, name: Jümme, aliase: [ Jumme ], pv_monat: null, status: Aktivno }
+  - { code: 04.06.10_061, name: Sagter Ems, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.10_062, name: Harle, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.10_063, name: Maade, aliase: [], pv_monat: null, status: Aktivno }

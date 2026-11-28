@@ -5,7 +5,7 @@
 // Učitava se nakon admin.js i statistik.js (koristi sb, $, el, zeige, meldung, fmtDatum, stZahl).
 "use strict";
 
-const ES_BEREICHE = ["frei", "fenster", "abo", "paket", "gruppe", "probe"];
+const ES_BEREICHE = ["frei", "fenster", "abo", "paket", "gruppe", "probe", "test"]; // test: Sprint 39 (Testmodus-E-Mails)
 
 async function einstellungenLaden() {
   meldung("");
@@ -41,7 +41,7 @@ function esZeile(x) {
     value: x.wert,
     min: x.typ === "zahl" ? "0" : null,
     step: x.typ === "zahl" ? "1" : null,
-    class: x.typ === "text" ? "es-text" : "es-feld",
+    class: x.typ === "text" || x.typ === "emails" ? "es-text" : "es-feld",
     "aria-label": x.schluessel,
   });
   const knopf = el("button", { class: "leise sp-knopf", disabled: true }, T("admin.es_speichern"));

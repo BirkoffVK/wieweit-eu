@@ -1,7 +1,14 @@
 // Sprint 37 (odluka Kresimira 25. 11. 2026): svi tekstovi sučelja su u datotekama po jeziku (web/texte/<jezik>.json),
 // nikad izravno u komponentama. Komponenta zna samo ključ: t("duell.starten").
-// - Jezik dolazi iz aktivne igre (content/spiele.yaml → sprache); liga.ts ga postavlja preko spracheSetzen().
-// - de-AT i de-CH sadrže samo razlike – što nema, uzima se iz de-DE (BASIS).
+// Sprint 44-01 (odluka Kresimira 28. 11. 2026): **jezik sučelja ≠ jezik igre**.
+// - Jezik igre dolazi iz aktivne igre (content/spiele.yaml → sprache); liga.ts ga postavlja preko spracheSetzen().
+// - Jezik sučelja bira igrač (uiSpracheSetzen; prazno = jezik igre). Pamti se u pregledniku i u kolačiću `wieweit_ui`
+//   (Worker po njemu slaže javne stranice na istom jeziku).
+// - de-DE je ugrađen (osnova i rezerva za ključ koji nedostaje); ostali jezici se učitavaju po odabiru iz /daten/texte/<jezik>.json
+//   (build-data kopira web/texte/*.json) – novi jezik = nova datoteka, bez izmjene koda.
+// - de-AT i de-CH sadrže samo razlike – što nema, uzima se iz de-DE (BASIS); druga datoteka „samo razlika“ to piše u `_basis`.
+// - Pseudo-jezik `xx` (samo Testmodus): svaki tekst u [zagradama], slaže se iz jezika igre – nikad se ne uređuje ručno.
+//   Što je na ekranu bez zagrada, nije izvučeno u datoteku jezika.
 // - Vrijednost je tekst ili objekt množine { one, other, … } (pravila jezika zna preglednik: Intl.PluralRules).
 // - {ime} u tekstu = zamjena: t("duell.gegen", { name }) ; {n} kod množine = broj kako je predan (formatirati s fmtZahl po potrebi).
 // Samo za igru u pregledniku: ne uvoziti u lib/ datoteke koje se kopiraju na server (erkennen, felder, netz, fahrt, typen).
@@ -13,27 +20,99 @@ type Wert = string | Mnozina;
 type Vars = Record<string, string | number | null | undefined>;
 export type TextKey = keyof typeof deDE;
 
+export const PSEUDO = "xx";
+const UI_SPEICHER = "wieweit:ui_sprache";
+const UI_COOKIE = "wieweit_ui";
+const BASISPFAD = process.env.NEXT_PUBLIC_WIEWEIT_BASEPATH ?? "";
+
 const SPRACHEN: Record<string, Record<string, Wert>> = { "de-DE": deDE as Record<string, Wert> };
 const BASIS: Record<string, string> = { "de-AT": "de-DE", "de-CH": "de-DE" };
 
-let SPRACHE = "de-DE";
+let SPIEL_SPRACHE = "de-DE"; // jezik aktivne igre
+let UI = ""; // jezik sučelja koji je igrač izabrao ("" = jezik igre)
+let SPRACHE = "de-DE"; // jezik tekstova
+let FORMAT = "de-DE"; // jezik brojeva, datuma i množine (xx → jezik igre)
 let ZONE = "Europe/Berlin";
 
-export function spracheSetzen(sprache?: string, zeitzone?: string) {
-  SPRACHE = sprache && (SPRACHEN[sprache] || BASIS[sprache]) ? sprache : "de-DE";
-  ZONE = zeitzone || "Europe/Berlin";
+const bekannt = (s: string) => !!(SPRACHEN[s] || BASIS[s]);
+function neuBerechnen() {
+  SPRACHE = UI && (UI === PSEUDO || bekannt(UI)) ? UI : SPIEL_SPRACHE;
+  FORMAT = SPRACHE === PSEUDO ? SPIEL_SPRACHE : SPRACHE;
 }
-export const aktuelleSprache = () => SPRACHE;
-export const aktuelleZone = () => ZONE;
 
-function wert(key: string): Wert | undefined {
-  let s: string | undefined = SPRACHE;
+export function spracheSetzen(sprache?: string, zeitzone?: string) {
+  SPIEL_SPRACHE = sprache && bekannt(sprache) ? sprache : "de-DE";
+  ZONE = zeitzone || "Europe/Berlin";
+  neuBerechnen();
+}
+export const aktuelleSprache = () => FORMAT;
+export const aktuelleZone = () => ZONE;
+/** Jezik sučelja koji je igrač izabrao ("" = jezik igre). */
+export const uiSprache = () => UI;
+
+// ---------- učitavanje jezika po odabiru (44-01) ----------
+const LADEN = new Map<string, Promise<void>>();
+/** Učita datoteku jezika (i njezinu osnovu). Bez datoteke vrijedi osnova (de-AT/de-CH) ili de-DE. */
+export function spracheLaden(s?: string): Promise<void> {
+  if (!s || s === PSEUDO || SPRACHEN[s]) return Promise.resolve();
+  let p = LADEN.get(s);
+  if (!p) {
+    p = (async () => {
+      const r = await fetch(`${BASISPFAD}/daten/texte/${s}.json`);
+      if (!r.ok) return;
+      const { _basis, ...rest } = (await r.json()) as Record<string, Wert>;
+      if (typeof _basis === "string" && _basis !== s) {
+        BASIS[s] = _basis;
+        await spracheLaden(_basis);
+      }
+      SPRACHEN[s] = rest;
+    })().catch(() => {
+      LADEN.delete(s); // sljedeći pokušaj ponovno učitava
+    });
+    LADEN.set(s, p);
+  }
+  return p;
+}
+
+/** Pri pokretanju igre: izabrani jezik sučelja iz preglednika + jezik igre (učitani prije prvog prikaza). */
+export async function spracheBereit(spielSprache?: string): Promise<void> {
+  try {
+    UI = localStorage.getItem(UI_SPEICHER) ?? "";
+  } catch {
+    UI = "";
+  }
+  await Promise.all([spracheLaden(UI), spracheLaden(spielSprache)]);
+  neuBerechnen();
+}
+
+/** Igrač bira jezik sučelja ("" = jezik igre, "xx" = pseudo-jezik za testere). Igra se iznova učita. */
+export function uiSpracheSetzen(s: string) {
+  try {
+    if (s) localStorage.setItem(UI_SPEICHER, s);
+    else localStorage.removeItem(UI_SPEICHER);
+  } catch {}
+  document.cookie = s
+    ? `${UI_COOKIE}=${encodeURIComponent(s)}; path=/; max-age=31536000; SameSite=Lax`
+    : `${UI_COOKIE}=; path=/; max-age=0; SameSite=Lax`;
+  window.location.reload(); // rijetka radnja: cijela igra iznova, svi tekstovi dosljedno na novom jeziku
+}
+
+// ---------- tekstovi ----------
+function kette(s: string | undefined, key: string): Wert | undefined {
   while (s) {
     const w = SPRACHEN[s]?.[key];
     if (w !== undefined) return w;
     s = BASIS[s];
   }
-  return deDE[key as TextKey] as Wert | undefined;
+  return undefined;
+}
+const klammern = (w: Wert): Wert =>
+  typeof w === "string" ? `[${w}]` : (Object.fromEntries(Object.entries(w).map(([k, v]) => [k, `[${v}]`])) as Mnozina);
+
+function wert(key: string): Wert | undefined {
+  const pseudo = SPRACHE === PSEUDO;
+  const w = kette(pseudo ? SPIEL_SPRACHE : SPRACHE, key) ?? (deDE as Record<string, Wert>)[key];
+  return w !== undefined && pseudo ? klammern(w) : w;
 }
 
 function ersetzen(text: string, vars?: Vars): string {
@@ -62,7 +141,7 @@ export function tn(key: TextKey, n: number, vars?: Vars): string {
   const w = wert(key);
   if (w === undefined) return key;
   if (typeof w === "string") return ersetzen(w, { n, ...vars });
-  const oblik = w[new Intl.PluralRules(SPRACHE).select(n)] ?? w.other;
+  const oblik = w[new Intl.PluralRules(FORMAT).select(n)] ?? w.other;
   return ersetzen(oblik, { n, ...vars });
 }
 
@@ -77,8 +156,8 @@ export function tx(key: TextKey, teile: Record<string, ReactNode>): ReactNode[] 
 }
 
 /** Broj u formatu jezika (1.234,5). */
-export const fmtZahl = (n: number, opt?: Intl.NumberFormatOptions) => n.toLocaleString(SPRACHE, opt);
+export const fmtZahl = (n: number, opt?: Intl.NumberFormatOptions) => n.toLocaleString(FORMAT, opt);
 
 /** Datum/vrijeme u formatu jezika i zoni igre. */
 export const fmtDatum = (d: Date | number | string, opt?: Intl.DateTimeFormatOptions) =>
-  new Intl.DateTimeFormat(SPRACHE, { timeZone: ZONE, ...opt }).format(typeof d === "string" ? new Date(d) : d);
+  new Intl.DateTimeFormat(FORMAT, { timeZone: ZONE, ...opt }).format(typeof d === "string" ? new Date(d) : d);

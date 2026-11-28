@@ -15,42 +15,89 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 04 Seen, Berge & Natur.xlsx#04.01
-stand: 2026-11-19
+quelle: 04 Seen, Berge & Natur - prosirena verzija.xlsx#04.01
+stand: 2026-11-27
 pv_zeitraum: 60 dana do 2026-11-19
 leichtigkeit: 6
 frage_quelle: Nenne einen See in Berlin oder dem Berliner Umland.
 antworten:
-  - { code: 04.01.10_018, name: Scharmützelsee, aliase: [], pv_monat: 5370, pv_quelle: wiki, status: Pregled }
-  - { code: 04.01.10_003, name: Müggelsee, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Pregled }
-  - { code: 04.01.10_004, name: Großer Müggelsee, aliase: [], artikel: Müggelsee, pv_monat: 1320, pv_quelle: wiki, status: Pregled }
-  - { code: 04.01.10_001, name: Großer Wannsee, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Pregled }
-  - { code: 04.01.10_021, name: Werbellinsee, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Pregled }
-  - { code: 04.01.10_007, name: Schlachtensee, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Pregled }
-  - { code: 04.01.10_008, name: Krumme Lanke, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 04.01.10_020, name: Templiner See, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Pregled }
-  - { code: 04.01.10_022, name: Liepnitzsee, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Pregled }
-  - { code: 04.01.10_012, name: Plötzensee, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 04.01.10_019, name: Schwielowsee, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Pregled }
-  - { code: 04.01.10_006, name: Tegeler See, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Pregled }
-  - { code: 04.01.10_023, name: Wandlitzsee, aliase: [], artikel: Wandlitzer See, pv_monat: 375, pv_quelle: wiki, status: Pregled }
-  - { code: 04.01.10_002, name: Kleiner Wannsee, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Pregled }
-  - { code: 04.01.10_017, name: Rummelsburger See, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Pregled }
-  - { code: 04.01.10_011, name: Halensee, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Pregled }
-  - { code: 04.01.10_025, name: Zeuthener See, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Pregled }
-  - { code: 04.01.10_015, name: Orankesee, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Pregled }
-  - { code: 04.01.10_030, name: Großer Seddiner See, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Pregled }
-  - { code: 04.01.10_009, name: Grunewaldsee, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Pregled }
-  - { code: 04.01.10_010, name: Nikolassee, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Pregled }
-  - { code: 04.01.10_027, name: Sacrower See, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Pregled }
-  - { code: 04.01.10_024, name: Seddinsee, aliase: [], pv_monat: 135, pv_quelle: wiki, status: Pregled }
-  - { code: 04.01.10_026, name: Dämeritzsee, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Pregled }
-  - { code: 04.01.10_028, name: Stölpchensee, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Pregled }
-  - { code: 04.01.10_029, name: Großer Stienitzsee, aliase: [], artikel: Stienitzsee, pv_monat: 90, pv_quelle: wiki, status: Pregled }
-  - { code: 04.01.10_005, name: Langer See, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 04.01.10_013, name: Weißer See, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 04.01.10_014, name: Obersee, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 04.01.10_016, name: Malchower See, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 04.01.10_018, name: Scharmützelsee, aliase: [ Scharmutzelsee ], pv_monat: 5370, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.10_003, name: Müggelsee, aliase: [ Muggelsee, Großer Müggelsee, Grosser Muggelsee ], pv_monat: 1320, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.10_004, name: Großer Müggelsee, aliase: [ Grosser Muggelsee ], artikel: Müggelsee, pv_monat: 1320, pv_quelle: wiki, status: Neaktivno }
+  - { code: 04.01.10_001, name: Großer Wannsee, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.10_021, name: Werbellinsee, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.10_007, name: Schlachtensee, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.10_008, name: Krumme Lanke, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 04.01.10_020, name: Templiner See, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.10_022, name: Liepnitzsee, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.10_012, name: Plötzensee, aliase: [ Plotzensee ], pv_monat: 465, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 04.01.10_019, name: Schwielowsee, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.10_006, name: Tegeler See, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.10_023, name: Wandlitzsee, aliase: [], artikel: Wandlitzer See, pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.10_002, name: Kleiner Wannsee, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.10_017, name: Rummelsburger See, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.10_011, name: Halensee, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.10_025, name: Zeuthener See, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.10_015, name: Orankesee, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.10_030, name: Großer Seddiner See, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.10_009, name: Grunewaldsee, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.10_010, name: Nikolassee, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.10_027, name: Sacrower See, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.10_024, name: Seddinsee, aliase: [], pv_monat: 135, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.10_026, name: Dämeritzsee, aliase: [ Dameritzsee ], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.10_028, name: Stölpchensee, aliase: [ Stolpchensee ], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.10_029, name: Großer Stienitzsee, aliase: [], artikel: Stienitzsee, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.10_005, name: Langer See, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.01.10_013, name: Weißer See, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.01.10_014, name: Obersee, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.01.10_016, name: Malchower See, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.01.10_031, name: Kleiner Müggelsee, aliase: [ Kleiner Muggelsee ], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_032, name: Flughafensee, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_033, name: Heiligensee, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_034, name: Nieder Neuendorfer See, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_035, name: Glienicker Lake, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_036, name: Jungfernsee, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_037, name: Tiefer See, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_038, name: Heiliger See, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_039, name: Griebnitzsee, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_040, name: Pohlesee, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_041, name: Großer Zernsee, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_042, name: Plessower See, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_043, name: Glindower See, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_044, name: Caputher See, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_045, name: Lienewitzsee, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_046, name: Rangsdorfer See, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_047, name: Blankensee, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_048, name: Mellensee, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_049, name: Motzener See, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_050, name: Krossinsee, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_051, name: Krimnicksee, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_052, name: Krüpelsee, aliase: [ Krupelsee ], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_053, name: Zeesener See, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_054, name: Todnitzsee, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_055, name: Flakensee, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_056, name: Kalksee, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_057, name: Bötzsee, aliase: [ Botzsee ], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_058, name: Fängersee, aliase: [ Fangersee ], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_059, name: Straussee, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_060, name: Herrensee, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_061, name: Gorinsee, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_062, name: Rahmersee, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_063, name: Lubowsee, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_064, name: Lehnitzsee, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_065, name: Summter See, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_066, name: Bernsteinsee, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_067, name: Habermannsee, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_068, name: Kaulsdorfer Seen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_069, name: Biesdorfer Baggersee, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_070, name: Teufelssee (Grunewald), aliase: [ Teufelssee ], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_071, name: Hundekehlesee, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_072, name: Dianasee, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_073, name: Koenigssee (Berlin), aliase: [ Koenigssee ], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_074, name: Herthasee, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_075, name: Hubertussee, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_076, name: Fennsee, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.01.10_077, name: Schäfersee, aliase: [ Schafersee ], pv_monat: null, status: Aktivno }

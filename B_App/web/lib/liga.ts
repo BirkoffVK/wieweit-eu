@@ -13,7 +13,7 @@ import type { Spieldaten, SpielInfo } from "./typen";
 import { stationMap } from "./netz";
 import { feldMap } from "./felder";
 
-import { spracheSetzen, t } from "./texte";
+import { aktuelleSprache, spracheSetzen, t } from "./texte";
 type Pfad = { name: string; d: string };
 export type KarteDaten = {
   w: number;
@@ -35,7 +35,7 @@ export type Liga = {
 };
 
 function bauen(D: Spieldaten, karte: KarteDaten): Liga {
-  const info: SpielInfo = D.spiel ?? { id: "de", name: "Wie weit?", kurz: "Deutschland", art: "haupt", pfad: "/" }; // texte:ignore – zamjena kad podaci nemaju polje spiel
+  const info: SpielInfo = D.spiel ?? { id: "de", name: "WieWeit?", kurz: "Deutschland", art: "haupt", pfad: "/" }; // texte:ignore – zamjena kad podaci nemaju polje spiel
   return {
     id: info.id,
     info,
@@ -113,7 +113,7 @@ export function regioWiederOffen(s: SpielInfo | undefined): string | null {
     if (n === heute + 1) return "morgen";
     const [j, m, d] = START_DE().split("-").map(Number);
     const dt = new Date(j, m - 1, d + n - 1);
-    return dt.toLocaleDateString("de-DE", { weekday: "short", day: "numeric", month: "numeric" });
+    return dt.toLocaleDateString(aktuelleSprache(), { weekday: "short", day: "numeric", month: "numeric" });
   }
   return null;
 }

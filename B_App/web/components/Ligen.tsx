@@ -52,6 +52,7 @@ import {
 } from "@/lib/server";
 
 import { t, tn, tx, fmtDatum } from "@/lib/texte";
+import { useVersionSperre } from "@/lib/version";
 const text = (e: unknown) => (e instanceof Error ? e.message : String(e));
 const tagText = (iso: string) => fmtDatum(`${iso}T12:00:00Z`, { weekday: "short", day: "numeric", month: "numeric", timeZone: undefined });
 const tagPlus = (iso: string, n: number) => new Date(Date.parse(`${iso}T12:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
@@ -202,6 +203,7 @@ function EinladungKarte({ code, fertig }: { code: string; fertig: (ligaId: strin
   const [hatName, setHatName] = useState(true);
   const [laeuft, setLaeuft] = useState(false);
   const [meldung, setMeldung] = useState<string | null>(null);
+  useVersionSperre(true); // Sprint 40: pozivnica čeka odgovor
   useEffect(() => {
     einladungInfo(code)
       .then(setInfo)
@@ -337,6 +339,7 @@ function LigenListe({ daten, oeffnen, geaendert }: { daten: MeineLigen; oeffnen:
   const [laeuft, setLaeuft] = useState(false);
   const [meldung, setMeldung] = useState<string | null>(null);
   const [codeOffen, setCodeOffen] = useState(false); // Sprint 37-02: polje za kod tek na dodir
+  useVersionSperre(neuName !== "" || code !== ""); // Sprint 40: započet unos (nova liga, kod)
   const [heuteStand, setHeuteStand] = useState<LigaHeute | null>(null); // Sprint 37-02: stanje dana po ligi
   useEffect(() => {
     meineLigenHeute()
@@ -600,6 +603,7 @@ function LigaDetail({ liga, angemeldet, zurueck, geaendert }: { liga: MeineLiga;
   const [nameNeu, setNameNeu] = useState("");
   const [nameFehler, setNameFehler] = useState<string | null>(null);
   const [hatSpitzname, setHatSpitzname] = useState(true);
+  useVersionSperre(umbenennen != null || frage != null || nameNeu !== ""); // Sprint 40: preimenovanje, potvrda, nadimak
   useEffect(() => {
     profilLaden()
       .then((p) => setHatSpitzname(!p || !!p.spitzname))

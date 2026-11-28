@@ -12,15 +12,16 @@ const TROCKEN = process.argv.includes("--trocken");
 const REGIONEN = ["nord", "ost", "west", "suedwest", "bayern"];
 const ANZAHL = 300;
 // isti prijedlog kao editor (Područja → „Preuzmi prijedlog“)
+// 27. 11. 2026 (odluka Kresimira, Sprint 37-10): isto kao editor (public/editor.js) i content/katalog/e01/gruppen.yaml
 const PRIJEDLOG = {
   "01": "geografie", "02": "geografie", "05": "geografie",
   "04": "natur", "20": "natur", "21": "natur",
-  "08": "essen", "09": "essen",
-  "18": "sport", "19": "sport",
-  "13": "kultur", "14": "kultur", "17": "kultur",
-  "11": "wissenschaft", "22": "wissenschaft", "23": "wissenschaft",
-  "03": "alltag", "06": "alltag", "07": "alltag", "10": "alltag", "12": "alltag",
-  "15": "offen", "16": "offen", "24": "offen",
+  "08": "essen", "09": "essen", "11": "essen",
+  "15": "sport", "18": "sport", "19": "sport",
+  "13": "kultur", "14": "kultur", "24": "kultur",
+  "10": "wissenschaft", "16": "wissenschaft", "22": "wissenschaft",
+  "06": "alltag", "07": "alltag", "12": "alltag",
+  "03": "offen", "17": "offen", "23": "offen",
 };
 const QUELLE = path.join(B_APP, "content", "katalog", "e01");
 const alle = [];

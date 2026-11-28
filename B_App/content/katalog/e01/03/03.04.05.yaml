@@ -15,27 +15,44 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 03 Verkehr, Bahn & Autobahn.xlsx#03.04
-stand: 2026-11-19
+quelle: 03 Verkehr, Bahn & Autobahn - prosirena verzija.xlsx#03.04
+stand: 2026-11-27
 pv_zeitraum: 60 dana do 2026-11-19
 leichtigkeit: 4
 frage_quelle: Nenne einen Flughafen in Österreich oder der Schweiz.
 antworten:
-  - { code: 03.04.05_001, name: Flughafen Wien, aliase: [], artikel: Flughafen Wien-Schwechat, pv_monat: 4185, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.05_007, name: Flughafen Zürich, aliase: [], pv_monat: 3855, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.05_009, name: EuroAirport Basel-Mulhouse-Freiburg, aliase: [], artikel: Flughafen Basel-Mülhausen, pv_monat: 2775, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 03.04.05_002, name: Flughafen Salzburg, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.05_003, name: Flughafen Innsbruck, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.05_004, name: Flughafen Graz, aliase: [], pv_monat: 915, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.05_008, name: Flughafen Genf, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.05_005, name: Flughafen Linz, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.05_010, name: Flughafen Bern-Belp, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.05_006, name: Flughafen Klagenfurt, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.05_014, name: Flughafen Samedan, aliase: [], artikel: Flugplatz Samedan, pv_monat: 435, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 03.04.05_011, name: Flughafen Lugano-Agno, aliase: [], artikel: Flughafen Lugano, pv_monat: 375, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.05_013, name: Flughafen Sion, aliase: [], artikel: Flughafen Sitten, pv_monat: 210, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.05_015, name: Flugplatz Birrfeld, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.05_012, name: Flughafen St. Gallen-Altenrhein, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 03.04.05_001, name: Flughafen Wien, aliase: [], artikel: Flughafen Wien-Schwechat, pv_monat: 4185, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.05_007, name: Flughafen Zürich, aliase: [ Flughafen Zurich, Zürich, Zurich ], pv_monat: 3855, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.05_009, name: EuroAirport Basel-Mulhouse-Freiburg, aliase: [], artikel: Flughafen Basel-Mülhausen, pv_monat: 2775, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 03.04.05_002, name: Flughafen Salzburg, aliase: [ Salzburg ], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.05_003, name: Flughafen Innsbruck, aliase: [ Innsbruck ], pv_monat: 1125, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.05_004, name: Flughafen Graz, aliase: [], pv_monat: 915, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.05_008, name: Flughafen Genf, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.05_005, name: Flughafen Linz, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.05_010, name: Flughafen Bern-Belp, aliase: [ Bern-Belp ], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.05_006, name: Flughafen Klagenfurt, aliase: [ Klagenfurt ], pv_monat: 585, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.05_014, name: Flughafen Samedan, aliase: [ Samedan ], artikel: Flugplatz Samedan, pv_monat: 435, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 03.04.05_011, name: Flughafen Lugano-Agno, aliase: [ Lugano-Agno ], artikel: Flughafen Lugano, pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.05_013, name: Flughafen Sion, aliase: [], artikel: Flughafen Sitten, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.05_015, name: Flugplatz Birrfeld, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.05_012, name: Flughafen St. Gallen-Altenrhein, aliase: [ St. Gallen-Altenrhein ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.04.05_016, name: Flugplatz Wiener Neustadt, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.05_017, name: Flugplatz Bad Vöslau, aliase: [ Flugplatz Bad Voslau ], pv_monat: null, status: Aktivno }
+  - { code: 03.04.05_018, name: Flugplatz Zell am See, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.05_019, name: Flugplatz Hohenems-Dornbirn, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.05_020, name: Flugplatz St. Johann in Tirol, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.05_021, name: Flugplatz Krems, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.05_022, name: Flugplatz Wels, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.05_023, name: Flugplatz Grenchen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.05_024, name: Flugplatz Buochs, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.05_025, name: Flugplatz Les Eplatures, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.05_026, name: Flugplatz Lausanne-Blécherette, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.05_027, name: Flugplatz Ecuvillens, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.05_028, name: Flugplatz Locarno, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.05_029, name: Flugplatz Ambri, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.05_030, name: Flugplatz Speck-Fehraltorf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.05_031, name: Flugplatz Lommis, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.05_032, name: Flugplatz Triengen, aliase: [], pv_monat: null, status: Aktivno }

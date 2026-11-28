@@ -15,45 +15,82 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 11 Gesundheit, Medizin & Körperpflege.xlsx#11.01
-stand: 2026-11-20
+quelle: 11 Gesundheit, Medizin & Körperpflege - prosirena verzija.xlsx#11.01
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 10
 frage_quelle: Was gehört in jede gut sortierte Hausapotheke?
 antworten:
-  - { code: 11.01.01_001, name: Fieberthermometer, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 11.01.01_002, name: Pflaster, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 11.01.01_003, name: Wundpflaster, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 11.01.01_004, name: Verband, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 11.01.01_005, name: Mullbinde, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 11.01.01_006, name: Sterile Kompresse, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 11.01.01_007, name: Wunddesinfektionsmittel, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 11.01.01_008, name: Pinzette, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 11.01.01_009, name: Verbandschere, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 11.01.01_010, name: Einmalhandschuhe, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 11.01.01_011, name: Kühlkompresse, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 11.01.01_012, name: Wärmflasche, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 11.01.01_013, name: Schmerzmittel, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 11.01.01_014, name: Paracetamol, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 11.01.01_015, name: Ibuprofen, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 11.01.01_016, name: Nasenspray, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 11.01.01_017, name: Hustensaft, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 11.01.01_018, name: Halsschmerztabletten, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 11.01.01_019, name: Wundsalbe, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 11.01.01_020, name: Brandgel, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 11.01.01_021, name: Zeckenzange, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
-  - { code: 11.01.01_022, name: Zeckenkarte, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 11.01.01_023, name: Blutdruckmessgerät, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
-  - { code: 11.01.01_024, name: Notfallnummern, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
-  - { code: 11.01.01_025, name: Rettungsdecke, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
-  - { code: 11.01.01_026, name: Augenspüllösung, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
-  - { code: 11.01.01_027, name: Elektrolytlösung, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
-  - { code: 11.01.01_028, name: Fieberzäpfchen, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
-  - { code: 11.01.01_029, name: Allergiemittel, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
-  - { code: 11.01.01_030, name: Durchfallmittel, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
-  - { code: 11.01.01_031, name: Fiebermittel, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
-  - { code: 11.01.01_032, name: Desinfektionstücher, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
-  - { code: 11.01.01_033, name: Kohäsive Fixierbinde, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang }
+  - { code: 11.01.01_001, name: Fieberthermometer, aliase: [ Thermometer ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_002, name: Pflaster, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_003, name: Wundpflaster, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_004, name: Verband, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_005, name: Mullbinde, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_006, name: Sterile Kompresse, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_007, name: Wunddesinfektionsmittel, aliase: [ Desinfektionsspray, Desinfektionsmittel ], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_008, name: Pinzette, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_009, name: Verbandschere, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_010, name: Einmalhandschuhe, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_011, name: Kühlkompresse, aliase: [ Kuhlkompresse ], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_012, name: Wärmflasche, aliase: [ Warmflasche ], pv_monat: 3381, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 11.01.01_013, name: Schmerzmittel, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_014, name: Paracetamol, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_015, name: Ibuprofen, aliase: [ Ibu ], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_016, name: Nasenspray, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_017, name: Hustensaft, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_018, name: Halsschmerztabletten, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_019, name: Wundsalbe, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_020, name: Brandgel, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_021, name: Zeckenzange, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_022, name: Zeckenkarte, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 11.01.01_023, name: Blutdruckmessgerät, aliase: [ Blutdruckmessgerat ], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_024, name: Notfallnummern, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_025, name: Rettungsdecke, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_026, name: Augenspüllösung, aliase: [ Augenspullosung ], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_027, name: Elektrolytlösung, aliase: [ Elektrolytlosung ], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_028, name: Fieberzäpfchen, aliase: [ Fieberzapfchen ], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_029, name: Allergiemittel, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_030, name: Durchfallmittel, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_031, name: Fiebermittel, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_032, name: Desinfektionstücher, aliase: [ Desinfektionstucher ], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_033, name: Kohäsive Fixierbinde, aliase: [ Selbsthaftende Binde, Fixierbinde, Kohasive Fixierbinde ], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_034, name: Aspirin, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_035, name: ASS, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_036, name: Hustentee, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_037, name: Erkältungstee, aliase: [ Erkaltungstee ], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_038, name: Kamillentee, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_039, name: Salbeitee, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_040, name: Fencheltee, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_041, name: Nasentropfen, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_042, name: Augentropfen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_043, name: Ohrentropfen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_044, name: Insektenstichgel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_045, name: Sportsalbe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_046, name: Schmerzgel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_047, name: Voltaren, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_048, name: Bepanthen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_049, name: Panthenolsalbe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_050, name: Zinksalbe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_051, name: Lippenbalsam, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_052, name: Herpescreme, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_053, name: Blasenpflaster, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_054, name: Heftpflaster, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_055, name: Dreiecktuch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_056, name: Verbandpäckchen, aliase: [ Verbandpackchen ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_057, name: Verbandtuch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_058, name: Alkoholtupfer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_059, name: Händedesinfektionsmittel, aliase: [ Handedesinfektionsmittel ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_060, name: Medizinische Kohle, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_061, name: Kohletabletten, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_062, name: Magenschutz, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_063, name: Sodbrennenmittel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_064, name: Kräuterbonbons, aliase: [ Krauterbonbons ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_065, name: Inhalator, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_066, name: Kirschkernkissen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_067, name: Kühlpack, aliase: [ Kuhlpack ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_068, name: Taschenlampe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_069, name: Mückenspray, aliase: [ Muckenspray ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.01_070, name: Sonnencreme, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

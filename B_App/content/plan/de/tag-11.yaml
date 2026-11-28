@@ -1,59 +1,49 @@
 # Tag 11 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
 # (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
 # Paare:
-#   Berchtesgaden – Düsseldorf: 762 km über Konstanz
-#   Berchtesgaden – Potsdam: 788 km über Göppingen
-#   Düsseldorf – Potsdam: 702 km über Bonn, Schwerin
+#   Münster – Rügen: 738 km über Marburg
+#   Münster – Augsburg: 718 km über Trier, Heilbronn
+#   Rügen – Augsburg: 900 km über Rostock, Göppingen
 format: 2
 tag: 11
 netz: de
 stationen:
-  - berchtesgaden
-  - duesseldorf
-  - potsdam
+  - muenster
+  - ruegen
+  - augsburg
 trassen:
-  berchtesgaden>duesseldorf:
-    ueber: [konstanz]
-    km: 762
-    ids: [berchtesgaden, garmisch, fuessen, lindau, konstanz, tuebingen, stuttgart, heilbronn, heidelberg, mannheim, mainz, wiesbaden, koblenz, bonn, koeln, duesseldorf]
-  duesseldorf>berchtesgaden:
-    ueber: [konstanz]
-    km: 762
-    ids: [duesseldorf, koeln, bonn, koblenz, wiesbaden, mainz, mannheim, heidelberg, heilbronn, stuttgart, tuebingen, konstanz, lindau, fuessen, garmisch, berchtesgaden]
-  berchtesgaden>potsdam:
-    ueber: [goeppingen]
-    km: 788
-    ids: [berchtesgaden, muenchen, augsburg, ulm, goeppingen, nuernberg, bayreuth, jena, halle, wittenberg, potsdam]
-  potsdam>berchtesgaden:
-    ueber: [goeppingen]
-    km: 788
-    ids: [potsdam, wittenberg, halle, jena, bayreuth, nuernberg, goeppingen, ulm, augsburg, muenchen, berchtesgaden]
-  duesseldorf>potsdam:
-    ueber: [bonn, schwerin]
-    km: 702
-    ids: [duesseldorf, koeln, bonn, siegen, paderborn, hannover, lueneburg, schwerin, neuruppin, potsdam]
-  potsdam>duesseldorf:
-    ueber: [schwerin, bonn]
-    km: 702
-    ids: [potsdam, neuruppin, schwerin, lueneburg, hannover, paderborn, siegen, bonn, koeln, duesseldorf]
+  muenster>ruegen:
+    ueber: [marburg]
+    km: 738
+    ids: [muenster, dortmund, siegen, marburg, kassel, goettingen, goslar, wernigerode, magdeburg, neuruppin, neubrandenburg, ruegen]
+  ruegen>muenster:
+    ueber: [marburg]
+    km: 738
+    ids: [ruegen, neubrandenburg, neuruppin, magdeburg, wernigerode, goslar, goettingen, kassel, marburg, siegen, dortmund, muenster]
+  muenster>augsburg:
+    ueber: [trier, heilbronn]
+    km: 718
+    ids: [muenster, dortmund, siegen, koblenz, trier, saarbruecken, kaiserslautern, mannheim, heidelberg, heilbronn, stuttgart, goeppingen, ulm, augsburg]
+  augsburg>muenster:
+    ueber: [heilbronn, trier]
+    km: 718
+    ids: [augsburg, ulm, goeppingen, stuttgart, heilbronn, heidelberg, mannheim, kaiserslautern, saarbruecken, trier, koblenz, siegen, dortmund, muenster]
+  ruegen>augsburg:
+    ueber: [rostock, goeppingen]
+    km: 900
+    ids: [ruegen, rostock, schwerin, magdeburg, halle, jena, bayreuth, nuernberg, goeppingen, ulm, augsburg]
+  augsburg>ruegen:
+    ueber: [goeppingen, rostock]
+    km: 900
+    ids: [augsburg, ulm, goeppingen, nuernberg, bayreuth, jena, halle, magdeburg, schwerin, rostock, ruegen]
 hinfahrt:
-  - james_bond_filme
-  - getraenkemarken
-  - stadien
-  - erste_hilfe
-  - reptilien
-  - kuchen_torten
-  - offen_kueche
-  - kontinente
-rueckfahrt:
-  - pizzabelag
-  - kleidungsstuecke
-  - tierkinder
-  - musicals
-  - offen_laut
-  - programmiersprachen
-  - hauptstaedte_welt
-  - sportarten_kampf
+  - kat_e01_09_03_03
+  - kat_e01_01_04_01
+  - kat_e01_12_03_08
+  - kat_e01_18_03_07
+  - kat_e01_21_04_01
+  - kat_e01_10_03_04
+  - kartenfarben
+  - kat_e01_03_03_02
 routenfrage:
-  ersetzt_platz: 3
-  rueck_ersetzt_platz: 3
+  ersetzt_platz: 6

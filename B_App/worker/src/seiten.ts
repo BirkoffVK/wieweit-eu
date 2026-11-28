@@ -2,7 +2,7 @@
 // Podaci dolaze iz baze (reisen_tag / reisen_uebersicht / reisen_archiv – pragovi su već primijenjeni u bazi).
 // Javno samo zbirni podaci; osobni okvir „Deine Fahrt“ puni preglednik (klient.ts), nikad ovaj HTML.
 import daten from "./daten.json";
-import { t as T, tn as Tn, aktuelleSprache, aktuelleZone, tGruppe } from "./texte";
+import { t as T, tn as Tn, aktuelleSprache, aktuelleZone, tGruppe, type TextKey } from "./texte";
 
 export type Zelle = number | string;
 export type Histo = { n: number; radar: number; avg: number | null; max: number | null; bins: number[] };
@@ -99,12 +99,13 @@ const dreieckLinks = (st: string[]) => st.map(bahnhofLink).join(" · ");
 
 // ---------- okvir stranice ----------
 // Sprint 16 (O1, odluka Kresimira 21. 11. 2026: stranice izgledaju kao igra): isto zaglavlje (marka, navigacija
-// Heute · Freunde · Reisen · Karte · Mehr, ?, 👤, tema), isto podnožje; bild/jsonld za SEO (H), fotos = napomena o izvoru
+// Heute · Freunde · Duell · Reisen – kao Navi.tsx; ?, Konto, zvuk, tema – kao Teile.tsx Kopf; 27. 11. 2026), isto podnožje; bild/jsonld za SEO (H), fotos = napomena o izvoru
 type Kopf = { titel: string; beschreibung: string; pfad: string; index: boolean; aktiv?: "reisen"; bild?: string; jsonld?: object; fotos?: boolean };
 const themaJs = () => `(function(){var b=document.getElementById("thema");if(!b)return;function s(){var d=document.documentElement.dataset.theme==="dunkel";b.textContent=d?"\u2600\uFE0F":"\uD83C\uDF19";b.setAttribute("aria-label",d?${JSON.stringify(T("schalter.design_hell"))}:${JSON.stringify(T("schalter.design_dunkel"))})}s();b.addEventListener("click",function(){var n=document.documentElement.dataset.theme==="dunkel"?"hell":"dunkel";document.documentElement.dataset.theme=n;try{localStorage.setItem("wieweit:theme",n)}catch(e){}s()})})();`;
 
 // Sprint 32 (K6): prijavljeni igrač i na stranicama Workera vidi da je prijavljen – samo iz pohrane preglednika, bez poziva serveru
-const kontoJs = () => `(function(){try{var a=document.getElementById("konto-link");var j=JSON.parse(localStorage.getItem("wieweit-auth")||"null");if(a&&j&&j.user&&!j.user.is_anonymous){a.textContent="\uD83D\uDC64\u2713";a.setAttribute("aria-label",${JSON.stringify(T("worker.fahrgast_angemeldet"))})}}catch(e){}})();`;
+const kontoJs = () => `(function(){try{var a=document.getElementById("konto-link");var j=JSON.parse(localStorage.getItem("wieweit-auth")||"null");if(a&&j&&j.user&&!j.user.is_anonymous){a.classList.remove("gast");a.classList.add("an");var t=a.querySelector(".konto-text");if(t)t.remove();var h=document.createElement("span");h.className="konto-haken";h.setAttribute("aria-hidden","true");h.textContent="\u2713";a.appendChild(h);a.setAttribute("aria-label",${JSON.stringify(T("worker.fahrgast_angemeldet"))});a.title=a.getAttribute("aria-label")}}catch(e){}
+var k=document.getElementById("klang");if(k){function z(){var an=true;try{an=localStorage.getItem("wieweit:klang")!=="aus"}catch(e){}k.textContent=an?"\uD83D\uDD0A":"\uD83D\uDD07";k.setAttribute("aria-label",an?${JSON.stringify(T("schalter.ton_aus"))}:${JSON.stringify(T("schalter.ton_an"))});k.title=k.getAttribute("aria-label");k.setAttribute("aria-pressed",an?"true":"false")}z();k.addEventListener("click",function(){var an=true;try{an=localStorage.getItem("wieweit:klang")!=="aus";localStorage.setItem("wieweit:klang",an?"aus":"an")}catch(e){}z()})}})();`;
 
 export function rahmen(u: Umgebung, k: Kopf, inhalt: string, mitFahrt = false): string {
   const robots = u.indexieren && k.index ? "index, follow" : "noindex, follow";
@@ -115,12 +116,15 @@ export function rahmen(u: Umgebung, k: Kopf, inhalt: string, mitFahrt = false): 
         key: u.publishableKey,
         st: Object.fromEntries(Object.entries(ORTE).map(([id, o]) => [id, o.n])),
         fz: Object.fromEntries([...daten.fahrzeuge.map((f) => [f.id, f.e]), [daten.jackpot.id, daten.jackpot.e]]),
-        fs: daten.fahrzeuge.map((f) => [f.ab, f.e]),
-        j: daten.jackpot.e,
+        fs: daten.fahrzeuge.map((f) => [f.ab, f.id]), // 37-11d: prag rijetkosti → vozilo (slika); emoji (fz) samo kao rezerva
+        j: daten.jackpot.id,
+        fn: Object.fromEntries([...daten.fahrzeuge.map((f) => f.id), daten.jackpot.id].map((id) => [id, T(`fahrzeug.${id}` as TextKey)])),
+        anz: T("sponsor.anzeige"),
+        spt: T("sponsor.titel"),
         tx: tGruppe("klient."), // Sprint 37: tekstovi skripte u pregledniku (klient.ts)
         sprache: aktuelleSprache(),
         zone: aktuelleZone(),
-      }).replace(/</g, "\\u003c")}</script><script src="/de/reisen/fahrt.js" defer></script>`
+      }).replace(/</g, "\\u003c")}</script><script src="/de/reisen/fahrt.js?v=${daten.version}" defer></script>`
     : "";
   return `<!DOCTYPE html>
 <html lang="${aktuelleSprache().slice(0, 2)}" data-theme="hell">
@@ -144,24 +148,24 @@ export function rahmen(u: Umgebung, k: Kopf, inhalt: string, mitFahrt = false): 
 ${k.jsonld ? `<script type="application/ld+json">${JSON.stringify(k.jsonld).replace(/</g, "\\u003c")}</script>` : ""}
 <meta name="theme-color" content="#F5F6F3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="/wieweit-logo.svg" type="image/svg+xml">
+<link rel="icon" href="/wieweit-logo.svg" type="image/svg+xml"><link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("wieweit:theme")||"hell"}catch(e){}</script>
-<link rel="stylesheet" href="/de/reisen/stil.css">
+<link rel="stylesheet" href="/de/reisen/stil.css?v=${daten.version}">
 </head>
 <body>
 <header class="kopf">
-  <a class="marke" href="/" aria-label="${esc(T("kopf.zur_startseite"))}"><img class="marke-logo" src="/wieweit-logo.svg" alt="" width="20" height="25"><span>Wie weit<span class="gelb">?</span></span></a>
+  <a class="marke" href="/" aria-label="${esc(T("kopf.zur_startseite"))}"><img class="marke-logo" src="/wieweit-logo.svg" alt="" width="20" height="25"><span class="marke-name">WieWeit<span class="gelb">?</span><span class="marke-quiz"> – Quiz</span></span></a>
   <nav class="navi" aria-label="${esc(T("navi.aria"))}">
-    <a href="/"><span class="e" aria-hidden="true">🎫</span><span>${esc(T("navi.heute"))}</span></a>
-    <a href="/?ansicht=ligen"><span class="e" aria-hidden="true">👥</span><span>${esc(T("navi.freunde"))}</span></a>
-    <a href="/?ansicht=duell"><span class="e" aria-hidden="true">⚔️</span><span>${esc(T("navi.duell"))}</span></a>
-    <a href="/de/reisen/" class="${k.aktiv === "reisen" ? "an" : ""}"${k.aktiv === "reisen" ? ' aria-current="page"' : ""}><span class="e" aria-hidden="true">🚆</span><span>${esc(T("navi.reisen"))}</span></a>
-    <a href="/?ansicht=mehr"><span class="e" aria-hidden="true">⚙️</span><span>${esc(T("navi.mehr"))}</span></a>
+    <a href="/"><span class="navi-emoji" aria-hidden="true"><svg class="navi-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5V9a2.5 2.5 0 0 0 0 5v2.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5V14a2.5 2.5 0 0 0 0-5V6.5Z"/><path fill="var(--gelb)" d="M12 7.6l1.25 2.55 2.8.4-2.03 1.98.48 2.79L12 14l-2.5 1.32.48-2.79-2.03-1.98 2.8-.4L12 7.6Z"/></svg></span><span class="navi-name">${esc(T("navi.heute"))}</span></a>
+    <a href="/?ansicht=ligen"><span class="navi-emoji" aria-hidden="true"><svg class="navi-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="15.5" cy="8" r="3.2" fill="var(--gelb)"/><path fill="var(--gelb)" d="M10.6 19c.3-3.2 2.4-5.5 4.9-5.5s4.6 2.3 4.9 5.5H10.6Z"/><circle cx="8.5" cy="8.5" r="3.6" fill="currentColor"/><path fill="currentColor" d="M2.5 20c.3-3.7 2.9-6.3 6-6.3s5.7 2.6 6 6.3h-12Z"/></svg></span><span class="navi-name">${esc(T("navi.freunde"))}</span></a>
+    <a href="/?ansicht=duell"><span class="navi-emoji" aria-hidden="true"><svg class="navi-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M4 3h3.2l8.6 8.6-1.6 1.6L5.6 4.6 4 3Zm16 0h-3.2l-8.6 8.6 1.6 1.6 8.6-8.6L20 3Z"/><path fill="var(--gelb)" d="M6.2 13.4l1.4-1.4 4.4 4.4-1.4 1.4-1-1-2.4 2.4.7.7-1.4 1.4-3.5-3.5 1.4-1.4.7.7 2.4-2.4-1.3-1.3Zm11.6 0-1.4-1.4-4.4 4.4 1.4 1.4 1-1 2.4 2.4-.7.7 1.4 1.4 3.5-3.5-1.4-1.4-.7.7-2.4-2.4 1.3-1.3Z"/></svg></span><span class="navi-name">${esc(T("navi.duell"))}</span></a>
+    <a href="/de/reisen/" class="${k.aktiv === "reisen" ? "an" : ""}"${k.aktiv === "reisen" ? ' aria-current="page"' : ""}><span class="navi-emoji" aria-hidden="true"><svg class="navi-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M6 4.5A2.5 2.5 0 0 1 8.5 2h7A2.5 2.5 0 0 1 18 4.5V15a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V4.5Zm2 1.5v4h8V6H8Z"/><circle cx="9" cy="14.2" r="1.3" fill="var(--gelb)"/><circle cx="15" cy="14.2" r="1.3" fill="var(--gelb)"/><path fill="currentColor" d="M8.2 18.5h2.2L8.6 22H6.4l1.8-3.5Zm5.4 0h2.2l1.8 3.5h-2.2l-1.8-3.5Z"/></svg></span><span class="navi-name">${esc(T("navi.reisen"))}</span></a>
   </nav>
-  <div class="kopf-rechts">
-    <a class="rund" href="/?ansicht=regeln" title="${esc(T("hilfe.so_funktionierts"))}" aria-label="${esc(T("hilfe.so_funktionierts"))}">?</a>
-    <a class="rund" id="konto-link" href="/?ansicht=fahrgast" title="${esc(T("pfad.fahrgast"))}" aria-label="${esc(T("pfad.fahrgast"))}">👤</a>
-    <button class="rund thema-knopf" id="thema" type="button" title="${esc(T("schalter.design_wechseln"))}" aria-label="${esc(T("schalter.design_dunkel"))}">🌙</button>
+  <div class="kopf-info">
+    <a class="thema hilfe-knopf" href="/?ansicht=regeln" title="${esc(T("hilfe.so_funktionierts"))}" aria-label="${esc(T("hilfe.so_funktionierts"))}">?</a>
+    <a class="thema konto-knopf gast" id="konto-link" href="/?ansicht=fahrgast" title="${esc(T("konto.anmelden"))}" aria-label="${esc(T("konto.anmelden"))}"><span class="konto-figur" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path fill="currentColor" d="M4 20.5c.4-4.2 3.7-7 8-7s7.6 2.8 8 7H4Z"/><circle cx="18" cy="5" r="2.6" fill="var(--gelb)"/></svg></span><span class="konto-text" aria-hidden="true">${esc(T("konto.anmelden"))}</span></a>
+    <button class="thema klang" id="klang" type="button" title="${esc(T("schalter.ton_aus"))}" aria-label="${esc(T("schalter.ton_aus"))}">🔊</button>
+    <button class="thema thema-knopf" id="thema" type="button" title="${esc(T("schalter.design_wechseln"))}" aria-label="${esc(T("schalter.design_dunkel"))}">🌙</button>
   </div>
 </header>
 <main class="inhalt">
@@ -338,7 +342,7 @@ ${st.rueck_hist ? `<h3>${esc(T("worker.rueckfahrt"))}</h3>${histogramm(st.rueck_
   }</nav>`;
   // R6 (odluka Kresimira 22. 11. 2026): isti dan u ostalim ligama (samo zatvoreni dani)
   const selben = amSelbenTag.length
-    ? `<section class="am-selben"><h2>${esc(T("worker.am_selben_tag"))}</h2><nav class="pillen" aria-label="${esc(T("worker.andere_ligen"))}">${amSelbenTag
+    ? `<section class="am-selben"><h2>${esc(T("worker.am_selben_tag"))}</h2><nav class="dp-chips" aria-label="${esc(T("worker.andere_ligen"))}">${amSelbenTag
         .map((s) => `<a href="${reisenBasis(s)}${t.datum}/">${esc(ligaTitel(s))}</a>`)
         .join("")}</nav></section>`
     : "";
@@ -395,7 +399,7 @@ function tagZeile(t: ArchivTag, liga: Liga = HAUPT): string {
 
 // pilule lige (kao na /de/bahnhof/): Bundesliga + 5 Regio liga
 function ligaPillen(aktiv: Liga, ziel: (s: Liga) => string): string {
-  return `<nav class="pillen" aria-label="${esc(T("fahrgast.liga_aria"))}">${LIGEN.map(
+  return `<nav class="dp-chips" aria-label="${esc(T("fahrgast.liga_aria"))}">${LIGEN.map(
     (s) => `<a href="${ziel(s)}" class="${s.id === aktiv.id ? "an" : ""}"${s.id === aktiv.id ? ' aria-current="page"' : ""}>${esc(ligaTitel(s))}</a>`
   ).join("")}</nav>`;
 }

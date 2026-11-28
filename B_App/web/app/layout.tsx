@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import "./kopf.css"; // 37-11c: zaglavlje, navigacija, red liga – isti izvor kao Worker (prije globals.css, da posebna pravila igre imaju prednost)
 import "./globals.css";
 
 import { t, aktuelleSprache } from "@/lib/texte";
@@ -9,7 +10,8 @@ export const metadata: Metadata = {
   // Sprint 28 (H1, odluka Kresimira 24. 11. 2026): slika za dijeljenje, ikone i manifest („Zum Home-Bildschirm“)
   metadataBase: new URL("https://wieweit.com"),
   manifest: "/manifest.webmanifest",
-  icons: { icon: [{ url: "/icon-192.png", sizes: "192x192", type: "image/png" }], apple: "/apple-touch-icon.png" },
+  // 37-11b: ista ikona kao stranice Workera (SVG logo), PNG za starije preglednike
+  icons: { icon: [{ url: "/wieweit-logo.svg", type: "image/svg+xml" }, { url: "/icon-192.png", sizes: "192x192", type: "image/png" }], apple: "/apple-touch-icon.png" },
   openGraph: {
     type: "website",
     locale: aktuelleSprache().replace("-", "_"), // Sprint 37: jezik glavne igre

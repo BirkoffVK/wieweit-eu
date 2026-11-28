@@ -1,4 +1,5 @@
 import { t, aktuelleSprache } from "./texte";
+import { versionSperre } from "./version";
 // Sprint 06b – Wie weit? Abo (odluke Kresimira 20. 11. 2026): Paddle checkout u pregledniku (Paddle.js v2 s CDN-a).
 // Javni podaci (smiju u preglednik), u web/.env.local:
 //   NEXT_PUBLIC_PADDLE_CLIENT_TOKEN  – client-side token (sandbox: test_…, pravi račun: live_…)
@@ -46,6 +47,7 @@ function paddle(): Promise<PaddleJs> {
           token: TOKEN,
           eventCallback: (e) => {
             if (e?.name === "checkout.completed") nachKauf?.();
+            if (e?.name === "checkout.closed") versionSperre("paddle", false); // Sprint 40
           },
         });
         ok(P);
@@ -69,6 +71,7 @@ export async function kaufen(plan: "monat" | "jahr" | "paket", kunde: { uid: str
   if (plan === "paket" ? !PAKET_BEREIT : !KAUF_BEREIT) throw new Error(t("abo.kauf_eingerichtet"));
   const P = await paddle();
   nachKauf = danach;
+  versionSperre("paddle", true); // Sprint 40: ne osvježavati dok je naplata otvorena
   P.Checkout.open({
     items: [{ priceId: plan === "paket" ? PREIS_PAKET : PREIS[plan], quantity: 1 }],
     customer: { email: kunde.email },

@@ -1,59 +1,49 @@
 # Tag 13 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
 # (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
 # Paare:
-#   Görlitz – Tübingen: 791 km über Marburg
-#   Görlitz – Bremen: 724 km über Potsdam, Rostock
-#   Tübingen – Bremen: 778 km über Fulda, Halle (Saale)
+#   Essen – München: 752 km über Kassel, Heidelberg
+#   Essen – Berlin: 749 km über Chemnitz, Frankfurt (Oder)
+#   München – Berlin: 733 km über Fulda
 format: 2
 tag: 13
 netz: de
 stationen:
-  - goerlitz
-  - tuebingen
-  - bremen
+  - essen
+  - muenchen
+  - berlin
 trassen:
-  goerlitz>tuebingen:
-    ueber: [marburg]
-    km: 791
-    ids: [goerlitz, dresden, chemnitz, zwickau, jena, erfurt, eisenach, fulda, marburg, frankfurt, wiesbaden, mainz, mannheim, heidelberg, heilbronn, stuttgart, tuebingen]
-  tuebingen>goerlitz:
-    ueber: [marburg]
-    km: 791
-    ids: [tuebingen, stuttgart, heilbronn, heidelberg, mannheim, mainz, wiesbaden, frankfurt, marburg, fulda, eisenach, erfurt, jena, zwickau, chemnitz, dresden, goerlitz]
-  goerlitz>bremen:
-    ueber: [potsdam, rostock]
-    km: 724
-    ids: [goerlitz, cottbus, berlin, potsdam, neuruppin, neubrandenburg, rostock, schwerin, luebeck, hamburg, bremen]
-  bremen>goerlitz:
-    ueber: [rostock, potsdam]
-    km: 724
-    ids: [bremen, hamburg, luebeck, schwerin, rostock, neubrandenburg, neuruppin, potsdam, berlin, cottbus, goerlitz]
-  tuebingen>bremen:
-    ueber: [fulda, halle]
-    km: 778
-    ids: [tuebingen, stuttgart, heilbronn, wuerzburg, fulda, eisenach, erfurt, jena, halle, magdeburg, braunschweig, hannover, bremen]
-  bremen>tuebingen:
-    ueber: [halle, fulda]
-    km: 778
-    ids: [bremen, hannover, braunschweig, magdeburg, halle, jena, erfurt, eisenach, fulda, wuerzburg, heilbronn, stuttgart, tuebingen]
+  essen>muenchen:
+    ueber: [kassel, heidelberg]
+    km: 752
+    ids: [essen, dortmund, paderborn, kassel, marburg, frankfurt, wiesbaden, mainz, mannheim, heidelberg, heilbronn, stuttgart, goeppingen, ulm, augsburg, muenchen]
+  muenchen>essen:
+    ueber: [heidelberg, kassel]
+    km: 752
+    ids: [muenchen, augsburg, ulm, goeppingen, stuttgart, heilbronn, heidelberg, mannheim, mainz, wiesbaden, frankfurt, marburg, kassel, paderborn, dortmund, essen]
+  essen>berlin:
+    ueber: [chemnitz, frankfurt_oder]
+    km: 749
+    ids: [essen, dortmund, paderborn, kassel, eisenach, erfurt, jena, zwickau, chemnitz, dresden, cottbus, frankfurt_oder, berlin]
+  berlin>essen:
+    ueber: [frankfurt_oder, chemnitz]
+    km: 749
+    ids: [berlin, frankfurt_oder, cottbus, dresden, chemnitz, zwickau, jena, erfurt, eisenach, kassel, paderborn, dortmund, essen]
+  muenchen>berlin:
+    ueber: [fulda]
+    km: 733
+    ids: [muenchen, ingolstadt, nuernberg, bamberg, wuerzburg, fulda, eisenach, erfurt, jena, halle, wittenberg, potsdam, berlin]
+  berlin>muenchen:
+    ueber: [fulda]
+    km: 733
+    ids: [berlin, potsdam, wittenberg, halle, jena, erfurt, eisenach, fulda, wuerzburg, bamberg, nuernberg, ingolstadt, muenchen]
 hinfahrt:
-  - superhelden
-  - edelsteine
-  - baumarkt_moebelhaus
-  - sprung_sportarten
-  - offen_hochzeit
-  - millionenstaedte
-  - salatsorten
-  - zootiere
-rueckfahrt:
-  - zeitungen
-  - weltall
-  - big_five
-  - wm_kader_2014
-  - putzzeug
-  - staedte_bw
-  - nudelgerichte
-  - offen_winter
+  - kat_e01_13_01_04
+  - kat_e01_01_04_10
+  - kat_e01_08_04_06
+  - kat_e01_04_06_01
+  - kat_e01_06_05_05
+  - kat_e01_15_06_06
+  - kat_e01_22_02_03
+  - kat_e01_23_06_06
 routenfrage:
   ersetzt_platz: 7
-  rueck_ersetzt_platz: 6

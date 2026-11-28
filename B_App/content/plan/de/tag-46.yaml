@@ -1,0 +1,49 @@
+# Tag 46 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Rügen – Dortmund: 748 km über Jena
+#   Rügen – Lindau: 931 km über Schwerin
+#   Dortmund – Lindau: 745 km über München
+format: 2
+tag: 46
+netz: de
+stationen:
+  - ruegen
+  - dortmund
+  - lindau
+trassen:
+  ruegen>dortmund:
+    ueber: [jena]
+    km: 748
+    ids: [ruegen, neubrandenburg, neuruppin, potsdam, wittenberg, halle, jena, erfurt, eisenach, kassel, paderborn, dortmund]
+  dortmund>ruegen:
+    ueber: [jena]
+    km: 748
+    ids: [dortmund, paderborn, kassel, eisenach, erfurt, jena, halle, wittenberg, potsdam, neuruppin, neubrandenburg, ruegen]
+  ruegen>lindau:
+    ueber: [schwerin]
+    km: 931
+    ids: [ruegen, rostock, schwerin, magdeburg, halle, jena, bayreuth, nuernberg, goeppingen, ulm, lindau]
+  lindau>ruegen:
+    ueber: [schwerin]
+    km: 931
+    ids: [lindau, ulm, goeppingen, nuernberg, bayreuth, jena, halle, magdeburg, schwerin, rostock, ruegen]
+  dortmund>lindau:
+    ueber: [muenchen]
+    km: 745
+    ids: [dortmund, paderborn, kassel, eisenach, bamberg, nuernberg, ingolstadt, muenchen, garmisch, fuessen, lindau]
+  lindau>dortmund:
+    ueber: [muenchen]
+    km: 745
+    ids: [lindau, fuessen, garmisch, muenchen, ingolstadt, nuernberg, bamberg, eisenach, kassel, paderborn, dortmund]
+hinfahrt:
+  - kat_e01_17_06_03
+  - kat_e01_08_05_05
+  - kat_e01_16_05_04
+  - kat_e01_02_06_07
+  - kat_e01_12_03_07
+  - kat_e01_21_06_05
+  - opern
+  - kat_e01_18_04_07
+routenfrage:
+  ersetzt_platz: 4

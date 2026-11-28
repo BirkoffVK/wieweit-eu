@@ -81,7 +81,8 @@ export function katalogLaden(CONTENT, regio = null) {
 
   const alle = roh.map(({ datei, q, ed }) => {
     const gruppen = gruppenJe[ed] ?? {};
-    const ant = q.antworten ?? [];
+    // odgovori „Neaktivno“ (Excel QA: spojeni u alias drugog odgovora ili uljezi) ne ulaze u igru
+    const ant = (q.antworten ?? []).filter((a) => a.status !== "Neaktivno");
     const s = seltenheiten(ant);
     const antworten = ant
       .map((a, i) => ({

@@ -1,59 +1,49 @@
 # Tag 9 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
 # (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
 # Paare:
-#   Leipzig – Sylt: 714 km über Bremerhaven
-#   Leipzig – Konstanz: 718 km über Magdeburg, Erfurt
-#   Sylt – Konstanz: 950 km über Lübeck
+#   Görlitz – Konstanz: 883 km über Wiesbaden, Freiburg im Breisgau
+#   Görlitz – Oldenburg: 740 km über Leipzig, Lübeck
+#   Konstanz – Oldenburg: 747 km über Karlsruhe, Bonn
 format: 2
 tag: 9
 netz: de
 stationen:
-  - leipzig
-  - sylt
+  - goerlitz
   - konstanz
+  - oldenburg
 trassen:
-  leipzig>sylt:
-    ueber: [bremerhaven]
-    km: 714
-    ids: [leipzig, halle, magdeburg, braunschweig, hannover, bremen, bremerhaven, hamburg, kiel, flensburg, sylt]
-  sylt>leipzig:
-    ueber: [bremerhaven]
-    km: 714
-    ids: [sylt, flensburg, kiel, hamburg, bremerhaven, bremen, hannover, braunschweig, magdeburg, halle, leipzig]
-  leipzig>konstanz:
-    ueber: [magdeburg, erfurt]
-    km: 718
-    ids: [leipzig, halle, magdeburg, wernigerode, erfurt, bamberg, wuerzburg, heilbronn, stuttgart, tuebingen, konstanz]
-  konstanz>leipzig:
-    ueber: [erfurt, magdeburg]
-    km: 718
-    ids: [konstanz, tuebingen, stuttgart, heilbronn, wuerzburg, bamberg, erfurt, wernigerode, magdeburg, halle, leipzig]
-  sylt>konstanz:
-    ueber: [luebeck]
-    km: 950
-    ids: [sylt, flensburg, kiel, luebeck, lueneburg, braunschweig, goslar, goettingen, kassel, fulda, wuerzburg, heilbronn, stuttgart, tuebingen, konstanz]
-  konstanz>sylt:
-    ueber: [luebeck]
-    km: 950
-    ids: [konstanz, tuebingen, stuttgart, heilbronn, wuerzburg, fulda, kassel, goettingen, goslar, braunschweig, lueneburg, luebeck, kiel, flensburg, sylt]
+  goerlitz>konstanz:
+    ueber: [wiesbaden, freiburg]
+    km: 883
+    ids: [goerlitz, dresden, chemnitz, zwickau, jena, erfurt, eisenach, fulda, frankfurt, wiesbaden, mainz, mannheim, heidelberg, karlsruhe, baden_baden, freiburg, konstanz]
+  konstanz>goerlitz:
+    ueber: [freiburg, wiesbaden]
+    km: 883
+    ids: [konstanz, freiburg, baden_baden, karlsruhe, heidelberg, mannheim, mainz, wiesbaden, frankfurt, fulda, eisenach, erfurt, jena, zwickau, chemnitz, dresden, goerlitz]
+  goerlitz>oldenburg:
+    ueber: [leipzig, luebeck]
+    km: 740
+    ids: [goerlitz, dresden, chemnitz, leipzig, halle, magdeburg, schwerin, luebeck, hamburg, bremen, oldenburg]
+  oldenburg>goerlitz:
+    ueber: [luebeck, leipzig]
+    km: 740
+    ids: [oldenburg, bremen, hamburg, luebeck, schwerin, magdeburg, halle, leipzig, chemnitz, dresden, goerlitz]
+  konstanz>oldenburg:
+    ueber: [karlsruhe, bonn]
+    km: 747
+    ids: [konstanz, tuebingen, stuttgart, karlsruhe, heidelberg, mannheim, mainz, wiesbaden, koblenz, bonn, koeln, duesseldorf, essen, dortmund, muenster, osnabrueck, oldenburg]
+  oldenburg>konstanz:
+    ueber: [bonn, karlsruhe]
+    km: 747
+    ids: [oldenburg, osnabrueck, muenster, dortmund, essen, duesseldorf, koeln, bonn, koblenz, wiesbaden, mainz, mannheim, heidelberg, karlsruhe, stuttgart, tuebingen, konstanz]
 hinfahrt:
-  - urlaubslaender
-  - bundesliga_vereine
-  - messgeraete
-  - offen_krankenhaus
-  - wochentage
-  - pferderassen
-  - nachtisch
-  - goethe_werke
-rueckfahrt:
-  - berufe_krankenhaus
-  - offen_kuehlschrank
-  - saeugetiere_afrika
-  - nudelsorten
-  - erfinder
-  - staedte_bayern
-  - kinofilme
-  - leichtathletik
+  - kat_e01_06_04_04
+  - kat_e01_19_04_05
+  - kat_e01_01_05_09
+  - kat_e01_23_04_01
+  - kat_e01_08_01_04
+  - kat_e01_22_02_09
+  - kat_e01_14_04_04
+  - kat_e01_21_06_07
 routenfrage:
-  ersetzt_platz: 1
-  rueck_ersetzt_platz: 8
+  ersetzt_platz: 4

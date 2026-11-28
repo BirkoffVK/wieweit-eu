@@ -1,0 +1,49 @@
+# Tag 42 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Heidelberg – Sylt: 779 km über Lübeck
+#   Heidelberg – Cottbus: 713 km über Siegen
+#   Sylt – Cottbus: 712 km über Leipzig
+format: 2
+tag: 42
+netz: de
+stationen:
+  - heidelberg
+  - sylt
+  - cottbus
+trassen:
+  heidelberg>sylt:
+    ueber: [luebeck]
+    km: 779
+    ids: [heidelberg, mannheim, mainz, wiesbaden, frankfurt, marburg, paderborn, hannover, lueneburg, luebeck, kiel, flensburg, sylt]
+  sylt>heidelberg:
+    ueber: [luebeck]
+    km: 779
+    ids: [sylt, flensburg, kiel, luebeck, lueneburg, hannover, paderborn, marburg, frankfurt, wiesbaden, mainz, mannheim, heidelberg]
+  heidelberg>cottbus:
+    ueber: [siegen]
+    km: 713
+    ids: [heidelberg, mannheim, mainz, wiesbaden, koblenz, siegen, marburg, kassel, goettingen, goslar, wernigerode, magdeburg, wittenberg, cottbus]
+  cottbus>heidelberg:
+    ueber: [siegen]
+    km: 713
+    ids: [cottbus, wittenberg, magdeburg, wernigerode, goslar, goettingen, kassel, marburg, siegen, koblenz, wiesbaden, mainz, mannheim, heidelberg]
+  sylt>cottbus:
+    ueber: [leipzig]
+    km: 712
+    ids: [sylt, flensburg, kiel, luebeck, schwerin, magdeburg, halle, leipzig, wittenberg, cottbus]
+  cottbus>sylt:
+    ueber: [leipzig]
+    km: 712
+    ids: [cottbus, wittenberg, leipzig, halle, magdeburg, schwerin, luebeck, kiel, flensburg, sylt]
+hinfahrt:
+  - biersorten
+  - kat_e01_02_06_01
+  - kat_e01_15_03_02
+  - kat_e01_12_01_08
+  - kat_e01_17_01_07
+  - schiller_werke
+  - kat_e01_22_01_02
+  - kat_e01_20_06_08
+routenfrage:
+  ersetzt_platz: 3

@@ -15,55 +15,97 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 10 Auto, Technik & Elektronik.xlsx#10.02
-stand: 2026-11-20
+quelle: 10 Auto, Technik & Elektronik - prosirena verzija.xlsx#10.02
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 9
 frage_quelle: Nenne eine bekannte Elektroauto-Marke oder ein E-Auto-Modell.
 antworten:
-  - { code: 10.02.08_001, name: Tesla, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.08_002, name: BYD, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.08_003, name: Polestar, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.08_004, name: Nio, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.08_005, name: Xpeng, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.08_006, name: Lucid, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.08_007, name: Rivian, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.08_008, name: VinFast, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 10.02.08_009, name: Smart, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.08_010, name: Volkswagen ID.3, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.08_011, name: Volkswagen ID.4, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.08_012, name: Volkswagen ID. Buzz, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.08_013, name: Volkswagen ID.7, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.08_014, name: Tesla Model 3, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.08_015, name: Tesla Model Y, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.08_016, name: Tesla Model S, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.08_017, name: Tesla Model X, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.08_018, name: BMW i3, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.08_019, name: BMW i4, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.08_020, name: BMW i5, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.08_021, name: BMW iX, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.08_022, name: Mercedes-Benz EQE, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.08_023, name: Mercedes-Benz EQS, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.08_024, name: Mercedes-Benz EQA, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.08_025, name: Mercedes-Benz EQB, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.08_026, name: Audi Q4 e-tron, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.08_027, name: Audi e-tron GT, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.08_028, name: Hyundai Ioniq 5, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.08_029, name: Hyundai Ioniq 6, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.08_030, name: Kia EV6, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.08_031, name: Kia EV9, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.08_032, name: Renault Zoe, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.08_033, name: Renault 5 E-Tech, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.08_034, name: Nissan Leaf, aliase: [], pv_monat: 43, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.08_035, name: Dacia Spring, aliase: [], pv_monat: 35, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 10.02.08_036, name: MG4 Electric, aliase: [], pv_monat: 29, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.08_037, name: Peugeot e-208, aliase: [], pv_monat: 24, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.08_038, name: Opel Corsa Electric, aliase: [], pv_monat: 19, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.08_039, name: Porsche Taycan, aliase: [], pv_monat: 16, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.08_040, name: Volvo EX30, aliase: [], pv_monat: 13, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.08_041, name: Skoda Enyaq, aliase: [], pv_monat: 11, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.08_042, name: Cupra Born, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.08_043, name: Fiat 500e, aliase: [], pv_monat: 10, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.08_001, name: Tesla, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_002, name: BYD, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_003, name: Polestar, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_004, name: Nio, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_005, name: Xpeng, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_006, name: Lucid, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_007, name: Rivian, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_008, name: VinFast, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 10.02.08_009, name: Smart, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_010, name: Volkswagen ID.3, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_011, name: Volkswagen ID.4, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_012, name: Volkswagen ID. Buzz, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_013, name: Volkswagen ID.7, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_014, name: Tesla Model 3, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_015, name: Tesla Model Y, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_016, name: Tesla Model S, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_017, name: Tesla Model X, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_018, name: BMW i3, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_019, name: BMW i4, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_020, name: BMW i5, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_021, name: BMW iX, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_022, name: Mercedes-Benz EQE, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_023, name: Mercedes-Benz EQS, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_024, name: Mercedes-Benz EQA, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_025, name: Mercedes-Benz EQB, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_026, name: Audi Q4 e-tron, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_027, name: Audi e-tron GT, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_028, name: Hyundai Ioniq 5, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_029, name: Hyundai Ioniq 6, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_030, name: Kia EV6, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_031, name: Kia EV9, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_032, name: Renault Zoe, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_033, name: Renault 5 E-Tech, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_034, name: Nissan Leaf, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_035, name: Dacia Spring, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 10.02.08_036, name: MG4 Electric, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_037, name: Peugeot e-208, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_038, name: Opel Corsa Electric, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_039, name: Porsche Taycan, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_040, name: Volvo EX30, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_041, name: Skoda Enyaq, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_042, name: Cupra Born, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_043, name: Fiat 500e, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_044, name: Tesla Cybertruck, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_045, name: Volkswagen ID.5, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_046, name: Volkswagen e-Golf, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_047, name: Volkswagen e-Up!, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_048, name: Audi Q6 e-tron, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_049, name: Audi Q8 e-tron, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_050, name: BMW i7, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_051, name: BMW iX1, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_052, name: BMW iX3, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_053, name: Mercedes-Benz EQC, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_054, name: Mercedes-Benz EQV, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_055, name: Porsche Macan Electric, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_056, name: "Smart #1", aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_057, name: "Smart #3", aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_058, name: Mini Cooper Electric, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_059, name: Opel Mokka Electric, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_060, name: Opel Astra Electric, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_061, name: Peugeot e-2008, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_062, name: Citroën ë-C3, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_063, name: Citroën ë-C4, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_064, name: Renault Megane E-Tech, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_065, name: Renault Scenic E-Tech, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_066, name: Ford Mustang Mach-E, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_067, name: Ford Explorer Electric, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_068, name: Hyundai Kona Elektro, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_069, name: Kia Niro EV, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_070, name: Kia EV3, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_071, name: Volvo EX90, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_072, name: Volvo XC40 Recharge, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_073, name: Polestar 2, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_074, name: Polestar 3, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_075, name: Polestar 4, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_076, name: BYD Atto 3, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_077, name: BYD Seal, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_078, name: BYD Dolphin, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_079, name: Ora Funky Cat, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_080, name: Leapmotor, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_081, name: Zeekr, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_082, name: Rimac Nevera, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_083, name: Honda e, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_084, name: Toyota bZ4X, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.08_085, name: Mazda MX-30, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

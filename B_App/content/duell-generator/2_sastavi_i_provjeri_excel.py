@@ -17,11 +17,41 @@ os.makedirs(GOTOVI_DIR, exist_ok=True)
 
 
 def ocisti_json(raw_text: str):
+    """Čita odgovor tolerantno (27. 11. 2026): markdown-ograde, više JSON blokova zalijepljenih zaredom, pojedinačni
+    7-polja zapisi izvan niza, smeće između blokova. Vraća ravnu listu zapisa; prazna lista = ništa upotrebljivo
+    (npr. zalijepljen chat-prompt umjesto odgovora)."""
     txt = raw_text.strip()
     if txt.startswith("```"):
         txt = re.sub(r"^```(?:json)?\s*", "", txt)
         txt = re.sub(r"\s*```$", "", txt)
-    return json.loads(txt)
+    dec = json.JSONDecoder()
+    zapisi = []
+    pos = 0
+    while True:
+        i = txt.find("[", pos)
+        if i < 0:
+            break
+        try:
+            obj, end = dec.raw_decode(txt, i)
+        except ValueError:
+            pos = i + 1
+            continue
+        if isinstance(obj, list) and len(obj) == 7 and isinstance(obj[0], str) and isinstance(obj[5], list):
+            zapisi.append(obj)
+        elif isinstance(obj, list):
+            zapisi.extend(x for x in obj if isinstance(x, list))
+        pos = end
+    return zapisi
+
+
+def _norm(s: str) -> str:
+    return re.sub(r"[^a-z0-9äöüß]+", "", str(s).lower())
+
+
+def curenje_cijelo(begriff: str, frage: str) -> bool:
+    """Cijeli pojam (bez zagrada) u pitanju – pravo curenje („Heimat von Borussia Dortmund“ → Dortmund)."""
+    b = _norm(re.sub(r"\(.*?\)", "", begriff).split("/")[0])
+    return len(b) >= 4 and b in _norm(frage)
 
 
 def provjeri_curenje(begriff: str, frage: str) -> bool:
@@ -49,11 +79,27 @@ def obradi_par(paket_path: str, odgovor_path: str):
 
     meta = paket_data["meta"]
     items = paket_data["items"]
-    ai_map = {str(r[0]).strip(): r for r in ai_rows}
-
     greske = []
-    if len(ai_rows) != len(items):
-        greske.append(f"Broj redaka ne odgovara: očekivano {len(items)}, dobiveno {len(ai_rows)}")
+    if not ai_rows:
+        greske.append("JSON odgovor ne sadrži nijedan zapis – vjerojatno je zalijepljen krivi tekst (chat-prompt?) → ponoviti u Hydrogenu")
+    ai_map = {}
+    dupl = 0
+    for r in ai_rows:
+        if not (isinstance(r, list) and len(r) == 7):
+            greske.append(f"Neispravan zapis (nema 7 polja), preskočen: {str(r)[:80]}")
+            continue
+        k = str(r[0]).strip()
+        if k in ai_map:
+            dupl += 1   # isti odgovor zalijepljen više puta – prvi vrijedi
+            continue
+        ai_map[k] = r
+    if dupl:
+        greske.append(f"{dupl} ponovljenih šifri u odgovoru (višestruko zalijepljeno) – uzet prvi zapis")
+    nepoznate = [k for k in ai_map if k not in {b for b, _, _ in items}]
+    if nepoznate:
+        greske.append(f"{len(nepoznate)} šifri iz odgovora nema u paketu (ignorirane): {', '.join(nepoznate[:5])}")
+    if len(ai_map) != len(items):
+        greske.append(f"Broj redaka ne odgovara: očekivano {len(items)}, dobiveno {len(ai_map)}")
 
     final_rows = []
     vidjena_pitanja = set()
@@ -70,10 +116,25 @@ def obradi_par(paket_path: str, odgovor_path: str):
         diff = str(diff).strip()
         frage = str(frage).strip()
         c_expl = str(c_expl).strip()
-
-        if len(wrongs) != 3:
-            greske.append(f"Red {nr} ({b_code}): nema točno 3 kriva odgovora")
+        status, hinweis = "ok", "geprüft: wissen"   # 27. 11.: sumnjivi redci idu u Excel sa status unsicher (uvoz ih ne pušta u igru)
+        razlozi = []
+        if not (isinstance(wrongs, list) and len(wrongs) == 3 and all(isinstance(w, (list, tuple)) and len(w) == 2 for w in wrongs)):
+            greske.append(f"Red {nr} ({b_code}): nema točno 3 kriva odgovora s objašnjenjem – preskočen")
             continue
+        if typ not in ("dazu", "nicht_dazu"):
+            razlozi.append(f"typ „{typ}“ nepoznat"); typ = "dazu"
+        if diff not in ("leicht", "mittel", "schwer"):
+            razlozi.append(f"schwierigkeit „{diff}“ nepoznata"); diff = "mittel"
+        if any(_norm(w[0]) == _norm(begriff) for w in wrongs):
+            razlozi.append("točan odgovor i među krivima")
+        if curenje_cijelo(begriff, frage):
+            razlozi.append("pojam je u pitanju (curenje)")
+        if not c_expl or any(not str(w[1]).strip() for w in wrongs):
+            razlozi.append("prazno objašnjenje")
+        if typ == "nicht_dazu" and not any(w in frage for w in ("NICHT", "KEIN", "KEINE")):
+            razlozi.append("nicht_dazu bez velikog NICHT/KEIN")
+        if not (40 <= len(frage) <= 160):
+            razlozi.append(f"duljina pitanja {len(frage)}")
 
         pos = idx % 4
         opcije = []
@@ -88,20 +149,19 @@ def obradi_par(paket_path: str, odgovor_path: str):
         tekstovi = [o[0] for o in opcije]
         objasnjenja = [o[2] for o in opcije]
 
-        if len(set(tekstovi)) != 4:
-            greske.append(f"Red {nr} ({b_code} - {begriff}): duplikat među opcijama {tekstovi}")
-        if any(not e for e in objasnjenja):
-            greske.append(f"Red {nr} ({b_code}): prazno objašnjenje")
+        if len({_norm(x) for x in tekstovi}) != 4:
+            razlozi.append("duplikat među opcijama")
         if not frage:
-            greske.append(f"Red {nr} ({b_code}): prazno pitanje")
+            greske.append(f"Red {nr} ({b_code}): prazno pitanje – preskočen")
+            continue
         if frage in vidjena_pitanja:
-            greske.append(f"Red {nr} ({b_code}): duplicirano pitanje -> {frage}")
+            razlozi.append("isto pitanje već postoji u paketu")
         vidjena_pitanja.add(frage)
-
-        if typ == "nicht_dazu" and not any(w in frage for w in ("NICHT", "KEIN", "KEINE")):
-            greske.append(f"Red {nr} ({b_code}): nicht_dazu nema veliko NICHT/KEIN/KEINE -> {frage}")
-        if provjeri_curenje(begriff, frage):
-            greske.append(f"Red {nr} ({b_code} - {begriff}): MOGUĆE CURENJE pojma -> {frage}")
+        if razlozi:
+            status, hinweis = "unsicher", "; ".join(razlozi)
+            greske.append(f"Red {nr} ({b_code} - {begriff}): UNSICHER – {hinweis}")
+        elif provjeri_curenje(begriff, frage):
+            greske.append(f"Red {nr} ({b_code} - {begriff}): moguće curenje dijela pojma (ostaje ok) -> {frage}")
 
         wiki_url = "https://" + "de.wikipedia.org/wiki/" + urllib.parse.quote(str(wiki_slug).strip(), safe="()_-/")
 
@@ -121,8 +181,8 @@ def obradi_par(paket_path: str, odgovor_path: str):
             "a3_text": opcije[2][0], "a3_richtig": opcije[2][1], "a3_erklaerung": opcije[2][2],
             "a4_text": opcije[3][0], "a4_richtig": opcije[3][1], "a4_erklaerung": opcije[3][2],
             "quelle": wiki_url,
-            "status": "ok",
-            "hinweis": "geprüft: wissen",
+            "status": status,
+            "hinweis": hinweis,
         })
 
     print(f"\n=== Provjera za {meta['target_excel']} ===")
@@ -134,6 +194,9 @@ def obradi_par(paket_path: str, odgovor_path: str):
         print("0 tehničkih grešaka! Sve provjere prošle.")
 
     df_fragen = pd.DataFrame(final_rows)
+    if df_fragen.empty:
+        print(f"  → ništa za spremiti ({meta['target_excel']})")
+        return
     n_aktiv = len(items)
     n_isklj = meta.get("excluded_rows", 0)
     n_dazu = int((df_fragen["typ"] == "dazu").sum()) if not df_fragen.empty else 0
@@ -147,8 +210,8 @@ def obradi_par(paket_path: str, odgovor_path: str):
             "Ausgeschlossene Zeilen": n_isklj,
             "Bearbeitete Zeilen": len(df_fragen),
             "Offen": n_aktiv - len(df_fragen),
-            "ok": len(df_fragen),
-            "unsicher": 0,
+            "ok": int((df_fragen["status"] == "ok").sum()) if not df_fragen.empty else 0,
+            "unsicher": int((df_fragen["status"] == "unsicher").sum()) if not df_fragen.empty else 0,
             "uebersprungen": 0,
             "geprüft: web": 0,
             "geprüft: wissen": len(df_fragen),
@@ -183,15 +246,19 @@ def obradi_par(paket_path: str, odgovor_path: str):
 
 
 def main():
-    odgovori = sorted(glob.glob(os.path.join(ODGOVORI_DIR, "**", "odgovor_*.json"), recursive=True))
+    # i .md / .txt – odgovor zalijepljen pod krivim nastavkom se svejedno čita
+    odgovori = sorted(f for f in glob.glob(os.path.join(ODGOVORI_DIR, "**", "odgovor_*.*"), recursive=True)
+                      if f.lower().endswith((".json", ".md", ".txt")))
     if not odgovori:
         print(f"Nema JSON odgovora u '{ODGOVORI_DIR}/'.")
         return
 
     for o_path in odgovori:
         rel_dir = os.path.relpath(os.path.dirname(o_path), ODGOVORI_DIR)
-        paket_fname = os.path.basename(o_path).replace("odgovor_", "paket_", 1)
+        paket_fname = re.sub(r"\.(md|txt)$", ".json", os.path.basename(o_path).replace("odgovor_", "paket_", 1))
         p_path = os.path.join(PAKETI_DIR, rel_dir, paket_fname)
+        if not os.path.exists(p_path):   # 27. 11.: paketi smiju ostati u podmapi done/
+            p_path = os.path.join(PAKETI_DIR, rel_dir, "done", paket_fname)
         if os.path.exists(p_path):
             obradi_par(p_path, o_path)
         else:

@@ -15,42 +15,86 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
+status: bereit
 freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-25
+    spiel: de
+    tag: 40
 status_katalog: Spremno
-quelle: 03 Verkehr, Bahn & Autobahn.xlsx#03.01
-stand: 2026-11-19
+quelle: 03 Verkehr, Bahn & Autobahn - prosirena verzija.xlsx#03.01
+stand: 2026-11-27
 pv_zeitraum: 60 dana do 2026-11-19
 leichtigkeit: 4
 frage_quelle: Nenne einen bekannten Straßentunnel in Deutschland, Österreich oder der Schweiz.
 antworten:
-  - { code: 03.01.09_003, name: Gotthard-Straßentunnel, aliase: [], artikel: Gotthard-Strassentunnel, pv_monat: 5580, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.09_002, name: Rennsteigtunnel, aliase: [], pv_monat: 2685, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.09_030, name: San-Bernardino-Tunnel, aliase: [], artikel: San-Bernardino-Pass, pv_monat: 2670, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.09_012, name: Felbertauerntunnel, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.09_008, name: Pfändertunnel, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.09_024, name: Warnowtunnel, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.09_006, name: Katschbergtunnel, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.09_010, name: Gleinalmtunnel, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.09_025, name: Herrentunnel, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.09_029, name: Seelisbergtunnel, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.09_011, name: Bosrucktunnel, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.09_014, name: Sonnenbergtunnel, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.09_021, name: Tunnel Hirschhagen, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.09_009, name: Landecker Tunnel, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.09_028, name: Belchentunnel, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.09_015, name: Tunnel Königshainer Berge, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.09_013, name: Roppener Tunnel, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.09_016, name: Tunnel Berg Bock, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.09_018, name: Tunnel Hochwald, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.09_017, name: Tunnel Alte Burg, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.09_020, name: Tunnel Neuhof, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.09_023, name: Weserauentunnel, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.09_027, name: Islisbergtunnel, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.09_019, name: Tunnel Eichelberg, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.09_026, name: Aubergtunnel, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled }
-  - { code: 03.01.09_001, name: Elbtunnel Hamburg, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled, jackpot: true }
-  - { code: 03.01.09_004, name: Arlbergtunnel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled, jackpot: true }
-  - { code: 03.01.09_005, name: Tauerntunnel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 03.01.09_007, name: Karawankentunnel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 03.01.09_022, name: Tunnel Füssen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 03.01.09_003, name: Gotthard-Straßentunnel, aliase: [ Gotthardtunnel ], artikel: Gotthard-Strassentunnel, pv_monat: 5580, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.09_002, name: Rennsteigtunnel, aliase: [], pv_monat: 2685, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.09_030, name: San-Bernardino-Tunnel, aliase: [], artikel: San-Bernardino-Pass, pv_monat: 2670, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.09_012, name: Felbertauerntunnel, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.09_008, name: Pfändertunnel, aliase: [ Pfandertunnel ], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.09_024, name: Warnowtunnel, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.09_006, name: Katschbergtunnel, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.09_010, name: Gleinalmtunnel, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.09_025, name: Herrentunnel, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.09_029, name: Seelisbergtunnel, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.09_011, name: Bosrucktunnel, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.09_014, name: Sonnenbergtunnel, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.09_021, name: Tunnel Hirschhagen, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.09_009, name: Landecker Tunnel, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.09_028, name: Belchentunnel, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.09_015, name: Tunnel Königshainer Berge, aliase: [ Tunnel Konigshainer Berge ], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.09_013, name: Roppener Tunnel, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.09_016, name: Tunnel Berg Bock, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.09_018, name: Tunnel Hochwald, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.09_017, name: Tunnel Alte Burg, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.09_020, name: Tunnel Neuhof, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.09_023, name: Weserauentunnel, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.09_027, name: Islisbergtunnel, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.09_019, name: Tunnel Eichelberg, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.09_026, name: Aubergtunnel, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.09_001, name: Elbtunnel Hamburg, aliase: [ Elbtunnel, Neuer Elbtunnel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 03.01.09_004, name: Arlbergtunnel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 03.01.09_005, name: Tauerntunnel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.01.09_007, name: Karawankentunnel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.01.09_022, name: Tunnel Füssen, aliase: [ Tunnel Fussen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.01.09_031, name: Alter Elbtunnel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.09_032, name: Wesertunnel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.09_033, name: Emstunnel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.09_034, name: Engelbergtunnel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.09_035, name: Heslacher Tunnel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.09_036, name: Saukopftunnel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.09_037, name: Rheinufertunnel Düsseldorf, aliase: [ Rheinufertunnel Dusseldorf ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.09_038, name: Petueltunnel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.09_039, name: Richard-Strauss-Tunnel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.09_040, name: Trappentreutunnel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.09_041, name: Luise-Kiesselbach-Tunnel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.09_042, name: Brudermühltunnel, aliase: [ Brudermuhltunnel ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.09_043, name: Tunnel Oberau, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.09_044, name: Farchanter Tunnel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.09_045, name: Jagdbergtunnel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.09_046, name: Tunnel Tiergarten Spreebogen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.09_047, name: Britzer Tunnel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.09_048, name: Tunnel Rudower Höhe, aliase: [ Tunnel Rudower Hohe ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.09_049, name: Coschützer Tunnel, aliase: [ Coschutzer Tunnel ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.09_050, name: Dölzschener Tunnel, aliase: [ Dolzschener Tunnel ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.09_051, name: Burgholztunnel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.09_052, name: Plabutschtunnel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.09_053, name: Ambergtunnel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.09_054, name: Kaisermühlentunnel, aliase: [ Kaisermuhlentunnel ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.09_055, name: Oswaldibergtunnel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.09_056, name: Herzogbergtunnel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.09_057, name: Gräberntunnel, aliase: [ Graberntunnel ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.09_058, name: Schmittentunnel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.09_059, name: Gubristtunnel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.09_060, name: Bareggtunnel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.09_061, name: Milchbucktunnel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.09_062, name: Uetlibergtunnel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.09_063, name: Mappo-Morettina-Tunnel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.09_064, name: Großer-St.-Bernhard-Tunnel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.09_065, name: Munt-la-Schera-Tunnel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.09_066, name: Bözbergtunnel, aliase: [ Bozbergtunnel ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.09_067, name: Kirchenwaldtunnel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.09_068, name: Loppertunnel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.09_069, name: Sachselntunnel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.09_070, name: Vispertaltunnel, aliase: [], pv_monat: null, status: Aktivno }

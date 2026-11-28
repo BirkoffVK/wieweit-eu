@@ -1,0 +1,3542 @@
+# Wie weit? – duel-pitanja, paket de_01_02_01 (Sprint 19). Izvor: duell_de_01_02_01.xlsx (ChatGPT, prompt A_Doku/AC_Sprint/19a_…).
+# Točan odgovor = pojam. pruefung = pogreške (F) i upozorenja (W) iz uvoza. U igru samo status ok, bez F, freigabe: true.
+# Uređuje se ovdje; ponovni uvoz piše <paket>.neu.yaml.
+paket: de_01_02_01
+liga: de
+quelle_datei: duell_de_01_02_01.xlsx
+importiert: 2026-11-27
+fragen:
+  - id: duell_de_01_02_01_001
+    liga: de
+    paket: de_01_02_01
+    nr: 1
+    katalog_code: 01.02.01
+    gruppe: "01.02"
+    begriff_code: 01.02.01_001
+    begriff: Köln
+    typ: dazu
+    frage: Welche NRW-Großstadt ist mit über einer Million Einwohnern die größte Stadt des Bundeslandes?
+    schwierigkeit: leicht
+    antworten:
+      - text: Köln
+        richtig: true
+        erklaerung: Köln ist die einzige Millionenstadt in Nordrhein-Westfalen und viertgrößte Stadt Deutschlands.
+      - text: Düsseldorf
+        richtig: false
+        erklaerung: Düsseldorf ist zwar Landeshauptstadt, hat aber deutlich weniger als eine Million Einwohner.
+      - text: Dortmund
+        richtig: false
+        erklaerung: Dortmund ist die größte Stadt im Ruhrgebiet, aber keine Millionenstadt.
+      - text: Essen
+        richtig: false
+        erklaerung: Essen zählt knapp 600.000 Einwohner und liegt hinter Köln.
+    quelle: https://de.wikipedia.org/wiki/K%C3%B6ln
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_002
+    liga: de
+    paket: de_01_02_01
+    nr: 2
+    katalog_code: 01.02.01
+    gruppe: "01.02"
+    begriff_code: 01.02.01_002
+    begriff: Düsseldorf
+    typ: dazu
+    frage: Welche Großstadt ist die Landeshauptstadt von Nordrhein-Westfalen?
+    schwierigkeit: leicht
+    antworten:
+      - text: Köln
+        richtig: false
+        erklaerung: Köln ist zwar größer, aber nicht die Landeshauptstadt von NRW.
+      - text: Düsseldorf
+        richtig: true
+        erklaerung: Der Landtag und die Landesregierung von NRW sitzen am Rhein in Düsseldorf.
+      - text: Bonn
+        richtig: false
+        erklaerung: Bonn war lange Bundeshauptstadt, aber nie Landeshauptstadt von NRW.
+      - text: Münster
+        richtig: false
+        erklaerung: Münster ist eine bekannte Universitätsstadt im Münsterland, keine Landeshauptstadt.
+    quelle: https://de.wikipedia.org/wiki/D%C3%BCsseldorf
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_003
+    liga: de
+    paket: de_01_02_01
+    nr: 3
+    katalog_code: 01.02.01
+    gruppe: "01.02"
+    begriff_code: 01.02.01_003
+    begriff: Dortmund
+    typ: dazu
+    frage: In welcher NRW-Großstadt steht das größte Fußballstadion Deutschlands (Signal Iduna Park)?
+    schwierigkeit: leicht
+    antworten:
+      - text: Gelsenkirchen
+        richtig: false
+        erklaerung: In der Veltins-Arena in Gelsenkirchen passen gut 62.000 Zuschauer.
+      - text: Köln
+        richtig: false
+        erklaerung: Das RheinEnergieStadion in Köln fasst rund 50.000 Zuschauer.
+      - text: Dortmund
+        richtig: true
+        erklaerung: Über 81.000 Fans passen ins Stadion von Borussia Dortmund, das früher Westfalenstadion hieß.
+      - text: Mönchengladbach
+        richtig: false
+        erklaerung: Der Borussia-Park in Mönchengladbach bietet rund 54.000 Plätze.
+    quelle: https://de.wikipedia.org/wiki/Dortmund
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_02_01_004
+    liga: de
+    paket: de_01_02_01
+    nr: 4
+    katalog_code: 01.02.01
+    gruppe: "01.02"
+    begriff_code: 01.02.01_004
+    begriff: Essen
+    typ: dazu
+    frage: Welche Stadt im Herzen des Ruhrgebiets war 2010 gemeinsam mit der Region Kulturhauptstadt Europas?
+    schwierigkeit: leicht
+    antworten:
+      - text: Bielefeld
+        richtig: false
+        erklaerung: Bielefeld liegt in Ostwestfalen und war keine europäische Kulturhauptstadt.
+      - text: Aachen
+        richtig: false
+        erklaerung: Aachen liegt im Dreiländereck ganz im Westen, nicht im Ruhrgebiet.
+      - text: Bonn
+        richtig: false
+        erklaerung: Bonn liegt im Rheinland südlich von Köln.
+      - text: Essen
+        richtig: true
+        erklaerung: Essen führte die Bewerbung „RUHR.2010“ an und ist für die Zeche Zollverein weltbekannt.
+    quelle: https://de.wikipedia.org/wiki/Essen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_005
+    liga: de
+    paket: de_01_02_01
+    nr: 5
+    katalog_code: 01.02.01
+    gruppe: "01.02"
+    begriff_code: 01.02.01_005
+    begriff: Duisburg
+    typ: dazu
+    frage: Welche Ruhrgebiets-Großstadt liegt direkt an der Mündung der Ruhr in den Rhein?
+    schwierigkeit: leicht
+    antworten:
+      - text: Duisburg
+        richtig: true
+        erklaerung: In Duisburg fließen Ruhr und Rhein zusammen – dort liegt auch der größte Binnenhafen der Welt.
+      - text: Bochum
+        richtig: false
+        erklaerung: Bochum liegt mitten im Ruhrgebiet und nicht am Rhein.
+      - text: Dortmund
+        richtig: false
+        erklaerung: Dortmund liegt am östlichen Rand des Ruhrgebiets weit weg vom Rhein.
+      - text: Gelsenkirchen
+        richtig: false
+        erklaerung: Gelsenkirchen liegt an der Emscher und am Rhein-Herne-Kanal.
+    quelle: https://de.wikipedia.org/wiki/Duisburg
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_006
+    liga: de
+    paket: de_01_02_01
+    nr: 6
+    katalog_code: 01.02.01
+    gruppe: "01.02"
+    begriff_code: 01.02.01_006
+    begriff: Bochum
+    typ: dazu
+    frage: Welche Großstadt im Ruhrgebiet ist durch Herbert Grönemeyers gleichnamiges Kultalbum weltbekannt?
+    schwierigkeit: leicht
+    antworten:
+      - text: Herne
+        richtig: false
+        erklaerung: Herne liegt direkt nördlich daneben, wurde aber nicht von Grönemeyer besungen.
+      - text: Bochum
+        richtig: true
+        erklaerung: Herbert Grönemeyers Album von 1984 machte Bochum zu einer musikalischen Hymne.
+      - text: Essen
+        richtig: false
+        erklaerung: Essen liegt westlich davon und hat kein gleichnamiges Grönemeyer-Album.
+      - text: Hagen
+        richtig: false
+        erklaerung: Hagen ist die Heimat von Nena und Extrabreit, nicht von Grönemeyers Stadthymne.
+    quelle: https://de.wikipedia.org/wiki/Bochum
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_007
+    liga: de
+    paket: de_01_02_01
+    nr: 7
+    katalog_code: 01.02.01
+    gruppe: "01.02"
+    begriff_code: 01.02.01_007
+    begriff: Wuppertal
+    typ: dazu
+    frage: In welcher Großstadt im Bergischen Land schwebt seit 1901 die berühmte Schwebebahn über dem Fluss?
+    schwierigkeit: leicht
+    antworten:
+      - text: Solingen
+        richtig: false
+        erklaerung: Solingen ist als Klingenstadt bekannt, nicht für eine Schwebebahn.
+      - text: Remscheid
+        richtig: false
+        erklaerung: Remscheid liegt ebenfalls im Bergischen Land, hat aber keine Schwebebahn.
+      - text: Wuppertal
+        richtig: true
+        erklaerung: Die einzigartige Schwebebahn ist das weltbekannte Wahrzeichen von Wuppertal.
+      - text: Hagen
+        richtig: false
+        erklaerung: Hagen liegt am Rand des Sauerlands ohne Schwebebahn.
+    quelle: https://de.wikipedia.org/wiki/Wuppertal
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_008
+    liga: de
+    paket: de_01_02_01
+    nr: 8
+    katalog_code: 01.02.01
+    gruppe: "01.02"
+    begriff_code: 01.02.01_008
+    begriff: Bielefeld
+    typ: dazu
+    frage: Über welche ostwestfälische Großstadt kursiert seit 1994 der berühmte Internet-Witz, dass es sie gar nicht gibt?
+    schwierigkeit: leicht
+    antworten:
+      - text: Paderborn
+        richtig: false
+        erklaerung: Paderborn liegt südlich davon und ist nicht Teil dieses Internet-Witzes.
+      - text: Gütersloh
+        richtig: false
+        erklaerung: Gütersloh grenzt direkt an, ist aber nicht Gegenstand der Verschwörung.
+      - text: Münster
+        richtig: false
+        erklaerung: Münster liegt im Münsterland und ist als Fahrradstadt bekannt.
+      - text: Bielefeld
+        richtig: true
+        erklaerung: Die „Bielefeld-Verschwörung“ machte die Stadt am Teutoburger Wald deutschlandweit zum Kult-Gag.
+    quelle: https://de.wikipedia.org/wiki/Bielefeld
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_009
+    liga: de
+    paket: de_01_02_01
+    nr: 9
+    katalog_code: 01.02.01
+    gruppe: "01.02"
+    begriff_code: 01.02.01_009
+    begriff: Bonn
+    typ: dazu
+    frage: Welche NRW-Großstadt war von 1949 bis 1990 die Hauptstadt der Bundesrepublik Deutschland?
+    schwierigkeit: leicht
+    antworten:
+      - text: Bonn
+        richtig: true
+        erklaerung: Bonn war über 40 Jahre lang Bundeshauptstadt und ist bis heute offiziell Bundesstadt.
+      - text: Köln
+        richtig: false
+        erklaerung: Köln war nie Bundeshauptstadt der Bundesrepublik Deutschland.
+      - text: Düsseldorf
+        richtig: false
+        erklaerung: Düsseldorf ist Landeshauptstadt von NRW, war aber nie Bundeshauptstadt.
+      - text: Aachen
+        richtig: false
+        erklaerung: Aachen war Krönungsstadt der mittelalterlichen Könige, nicht Bundeshauptstadt.
+    quelle: https://de.wikipedia.org/wiki/Bonn
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_010
+    liga: de
+    paket: de_01_02_01
+    nr: 10
+    katalog_code: 01.02.01
+    gruppe: "01.02"
+    begriff_code: 01.02.01_010
+    begriff: Münster
+    typ: dazu
+    frage: In welcher westfälischen Großstadt wurde 1648 der Westfälische Friede mitunterzeichnet und fahren besonders viele Fahrräder?
+    schwierigkeit: leicht
+    antworten:
+      - text: Bielefeld
+        richtig: false
+        erklaerung: Bielefeld liegt am Teutoburger Wald und war kein Ort des Westfälischen Friedens.
+      - text: Münster
+        richtig: true
+        erklaerung: Die Leezen (Fahrräder) und der historische Friedenssaal im Rathaus prägen Münster.
+      - text: Paderborn
+        richtig: false
+        erklaerung: Paderborn ist für seinen Dom und die Paderquellen bekannt.
+      - text: Hamm
+        richtig: false
+        erklaerung: Hamm liegt am Ostrand des Ruhrgebiets, nicht im Zentrum des Münsterlands.
+    quelle: https://de.wikipedia.org/wiki/M%C3%BCnster
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_011
+    liga: de
+    paket: de_01_02_01
+    nr: 11
+    katalog_code: 01.02.01
+    gruppe: "01.02"
+    begriff_code: 01.02.01_011
+    begriff: Gelsenkirchen
+    typ: dazu
+    frage: In welcher Großstadt im Ruhrgebiet spielt der Traditionsverein FC Schalke 04?
+    schwierigkeit: leicht
+    antworten:
+      - text: Bochum
+        richtig: false
+        erklaerung: In Bochum spielt der VfL Bochum, nicht Schalke 04.
+      - text: Dortmund
+        richtig: false
+        erklaerung: Dortmund ist die Heimat des Erzrivalen Borussia Dortmund.
+      - text: Gelsenkirchen
+        richtig: true
+        erklaerung: Schalke ist ein Stadtteil von Gelsenkirchen, wo der Verein 1904 gegründet wurde.
+      - text: Oberhausen
+        richtig: false
+        erklaerung: In Oberhausen spielt Rot-Weiß Oberhausen.
+    quelle: https://de.wikipedia.org/wiki/Gelsenkirchen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_012
+    liga: de
+    paket: de_01_02_01
+    nr: 12
+    katalog_code: 01.02.01
+    gruppe: "01.02"
+    begriff_code: 01.02.01_012
+    begriff: Mönchengladbach
+    typ: dazu
+    frage: Welche Großstadt am linken Niederrhein ist die Heimat der „Fohlenelf“ in der Fußball-Bundesliga?
+    schwierigkeit: leicht
+    antworten:
+      - text: Krefeld
+        richtig: false
+        erklaerung: Krefeld ist eher für Eishockey (Pinguine) und den KFC Uerdingen bekannt.
+      - text: Neuss
+        richtig: false
+        erklaerung: Neuss hat keinen eigenen Fußball-Bundesligisten.
+      - text: Leverkusen
+        richtig: false
+        erklaerung: In Leverkusen spielt Bayer 04, die sogenannte Werkself.
+      - text: Mönchengladbach
+        richtig: true
+        erklaerung: Borussia Mönchengladbach prägte in den 1970er-Jahren die Bundesliga als legendäre Fohlenelf.
+    quelle: https://de.wikipedia.org/wiki/M%C3%B6nchengladbach
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_013
+    liga: de
+    paket: de_01_02_01
+    nr: 13
+    katalog_code: 01.02.01
+    gruppe: "01.02"
+    begriff_code: 01.02.01_013
+    begriff: Aachen
+    typ: dazu
+    frage: Welche westlichste Großstadt Deutschlands ist weltbekannt für ihren Kaiserdom und leckere Printen?
+    schwierigkeit: leicht
+    antworten:
+      - text: Aachen
+        richtig: true
+        erklaerung: Karl der Große machte Aachen zu seiner Lieblingspfalz; der Dom war Deutschlands erstes UNESCO-Welterbe.
+      - text: Bonn
+        richtig: false
+        erklaerung: Bonn liegt am Rhein und ist nicht die Heimat der berühmten Printen.
+      - text: Köln
+        richtig: false
+        erklaerung: Köln ist für seinen gotischen Dom und Kölsch bekannt, nicht für Printen.
+      - text: Münster
+        richtig: false
+        erklaerung: Münster liegt in Westfalen weit weg vom Dreiländereck.
+    quelle: https://de.wikipedia.org/wiki/Aachen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_014
+    liga: de
+    paket: de_01_02_01
+    nr: 14
+    katalog_code: 01.02.01
+    gruppe: "01.02"
+    begriff_code: 01.02.01_014
+    begriff: Krefeld
+    typ: dazu
+    frage: Welche Großstadt am Niederrhein ist historisch als „Samt- und Seidenstadt“ bekannt?
+    schwierigkeit: mittel
+    antworten:
+      - text: Solingen
+        richtig: false
+        erklaerung: Solingen ist als Klingenstadt für Messer und Scheren berühmt.
+      - text: Krefeld
+        richtig: true
+        erklaerung: Über Jahrhunderte war Krefeld das Zentrum der deutschen Seiden- und Textilindustrie.
+      - text: Remscheid
+        richtig: false
+        erklaerung: Remscheid ist traditionell als Werkzeugstadt bekannt.
+      - text: Siegen
+        richtig: false
+        erklaerung: Siegen ist das Zentrum des Siegerlands und der historischen Eisenverhüttung.
+    quelle: https://de.wikipedia.org/wiki/Krefeld
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_015
+    liga: de
+    paket: de_01_02_01
+    nr: 15
+    katalog_code: 01.02.01
+    gruppe: "01.02"
+    begriff_code: 01.02.01_015
+    begriff: Oberhausen
+    typ: dazu
+    frage: In welcher Großstadt im westlichen Ruhrgebiet stehen der riesige Gasometer und das Einkaufszentrum CentrO?
+    schwierigkeit: leicht
+    antworten:
+      - text: Bottrop
+        richtig: false
+        erklaerung: Bottrop liegt direkt nördlich daneben und ist für den Movie Park bekannt.
+      - text: Herne
+        richtig: false
+        erklaerung: Herne liegt weiter östlich und ist für die Cranger Kirmes bekannt.
+      - text: Oberhausen
+        richtig: true
+        erklaerung: Der 117 Meter hohe Gasometer und die Neue Mitte mit dem CentrO sind die Wahrzeichen von Oberhausen.
+      - text: Hamm
+        richtig: false
+        erklaerung: Hamm liegt ganz im Osten des Ruhrgebiets und hat den Glaselefanten.
+    quelle: https://de.wikipedia.org/wiki/Oberhausen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_016
+    liga: de
+    paket: de_01_02_01
+    nr: 16
+    katalog_code: 01.02.01
+    gruppe: "01.02"
+    begriff_code: 01.02.01_016
+    begriff: Hagen
+    typ: dazu
+    frage: Welche Großstadt am Übergang vom Ruhrgebiet ins Sauerland ist Sitz der einzigen staatlichen Fernuniversität Deutschlands?
+    schwierigkeit: mittel
+    antworten:
+      - text: Bochum
+        richtig: false
+        erklaerung: Bochum hat mit der Ruhr-Universität eine große Präsenzuniversität.
+      - text: Siegen
+        richtig: false
+        erklaerung: Siegen hat eine normale Präsenzuniversität im Siegerland.
+      - text: Paderborn
+        richtig: false
+        erklaerung: Paderborn besitzt eine Präsenzuniversität in Ostwestfalen.
+      - text: Hagen
+        richtig: true
+        erklaerung: Die FernUniversität in Hagen ist nach Studierendenzahlen die größte Hochschule Deutschlands.
+    quelle: https://de.wikipedia.org/wiki/Hagen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_017
+    liga: de
+    paket: de_01_02_01
+    nr: 17
+    katalog_code: 01.02.01
+    gruppe: "01.02"
+    begriff_code: 01.02.01_017
+    begriff: Hamm
+    typ: dazu
+    frage: Welche Großstadt am Ostrand des Ruhrgebiets hat einen riesigen begehbaren Glaselefanten im Maximilianpark als Wahrzeichen?
+    schwierigkeit: mittel
+    antworten:
+      - text: Hamm
+        richtig: true
+        erklaerung: Der Glaselefant entstand 1984 zur Landesgartenschau aus einer alten Kohlenwäsche in Hamm.
+      - text: Dortmund
+        richtig: false
+        erklaerung: Dortmunds Wahrzeichen sind der Florianturm und das Dortmunder U.
+      - text: Bochum
+        richtig: false
+        erklaerung: Bochum ist für das Bergbau-Museum und den Förderturm bekannt.
+      - text: Recklinghausen
+        richtig: false
+        erklaerung: Recklinghausen ist für die Ruhrfestspiele bekannt, nicht für den Glaselefanten.
+    quelle: https://de.wikipedia.org/wiki/Hamm
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_02_01_018
+    liga: de
+    paket: de_01_02_01
+    nr: 18
+    katalog_code: 01.02.01
+    gruppe: "01.02"
+    begriff_code: 01.02.01_018
+    begriff: Mülheim an der Ruhr
+    typ: nicht_dazu
+    frage: Welche dieser NRW-Großstädte liegt NICHT in Ostwestfalen-Lippe?
+    schwierigkeit: mittel
+    antworten:
+      - text: Bielefeld
+        richtig: false
+        erklaerung: Bielefeld ist die größte Stadt in Ostwestfalen-Lippe.
+      - text: Mülheim an der Ruhr
+        richtig: true
+        erklaerung: Mülheim an der Ruhr liegt im westlichen Ruhrgebiet zwischen Essen und Duisburg.
+      - text: Paderborn
+        richtig: false
+        erklaerung: Paderborn liegt im Süden von Ostwestfalen-Lippe.
+      - text: Gütersloh
+        richtig: false
+        erklaerung: Gütersloh liegt westlich von Bielefeld in Ostwestfalen-Lippe.
+    quelle: https://de.wikipedia.org/wiki/M%C3%BClheim_an_der_Ruhr
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_019
+    liga: de
+    paket: de_01_02_01
+    nr: 19
+    katalog_code: 01.02.01
+    gruppe: "01.02"
+    begriff_code: 01.02.01_019
+    begriff: Leverkusen
+    typ: dazu
+    frage: Welche junge NRW-Großstadt entstand 1930 rund um das große Werk des Chemiekonzerns Bayer?
+    schwierigkeit: leicht
+    antworten:
+      - text: Neuss
+        richtig: false
+        erklaerung: Neuss ist eine über 2.000 Jahre alte Römerstadt gegenüber von Düsseldorf.
+      - text: Bergisch Gladbach
+        richtig: false
+        erklaerung: Bergisch Gladbach liegt direkt östlich davon, aber ohne das Bayer-Stammwerk.
+      - text: Leverkusen
+        richtig: true
+        erklaerung: Die Stadt wurde nach dem Unternehmer Carl Leverkus benannt und ist Heimat von Bayer 04.
+      - text: Solingen
+        richtig: false
+        erklaerung: Solingen ist eine alte Klingenstadt im Bergischen Land.
+    quelle: https://de.wikipedia.org/wiki/Leverkusen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_02_01_020
+    liga: de
+    paket: de_01_02_01
+    nr: 20
+    katalog_code: 01.02.01
+    gruppe: "01.02"
+    begriff_code: 01.02.01_020
+    begriff: Solingen
+    typ: dazu
+    frage: Welche Großstadt im Bergischen Land ist weltweit als „Klingenstadt“ für Messer und Scheren berühmt?
+    schwierigkeit: leicht
+    antworten:
+      - text: Remscheid
+        richtig: false
+        erklaerung: Remscheid liegt direkt nebenan und ist eher als Werkzeugstadt bekannt.
+      - text: Wuppertal
+        richtig: false
+        erklaerung: Wuppertal ist vor allem für seine Schwebebahn bekannt.
+      - text: Krefeld
+        richtig: false
+        erklaerung: Krefeld ist als Samt- und Seidenstadt berühmt.
+      - text: Solingen
+        richtig: true
+        erklaerung: Der Name Solingen ist sogar gesetzlich als Herkunftsbezeichnung für hochwertige Schneidwaren geschützt.
+    quelle: https://de.wikipedia.org/wiki/Solingen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_021
+    liga: de
+    paket: de_01_02_01
+    nr: 21
+    katalog_code: 01.02.01
+    gruppe: "01.02"
+    begriff_code: 01.02.01_021
+    begriff: Herne
+    typ: dazu
+    frage: In welcher Großstadt im Ruhrgebiet findet jeden August die riesige Cranger Kirmes statt?
+    schwierigkeit: mittel
+    antworten:
+      - text: Herne
+        richtig: true
+        erklaerung: Die Cranger Kirmes am Rhein-Herne-Kanal im Stadtteil Crange ist das größte Volksfest in NRW.
+      - text: Bottrop
+        richtig: false
+        erklaerung: Bottrop liegt weiter westlich und richtet nicht die Cranger Kirmes aus.
+      - text: Recklinghausen
+        richtig: false
+        erklaerung: Recklinghausen ist für die Ruhrfestspiele bekannt.
+      - text: Gelsenkirchen
+        richtig: false
+        erklaerung: Gelsenkirchen grenzt zwar direkt an Crange, aber die Kirmes liegt in Herne.
+    quelle: https://de.wikipedia.org/wiki/Herne
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_022
+    liga: de
+    paket: de_01_02_01
+    nr: 22
+    katalog_code: 01.02.01
+    gruppe: "01.02"
+    begriff_code: 01.02.01_022
+    begriff: Neuss
+    typ: dazu
+    frage: Welche Großstadt gegenüber von Düsseldorf gilt als eine der ältesten Städte Deutschlands und feiert ein riesiges Bürgerschützenfest?
+    schwierigkeit: mittel
+    antworten:
+      - text: Leverkusen
+        richtig: false
+        erklaerung: Leverkusen ist eine sehr junge Industriestadt aus dem Jahr 1930.
+      - text: Neuss
+        richtig: true
+        erklaerung: Aus dem römischen Militärlager Novaesium entstand die heutige Großstadt Neuss.
+      - text: Moers
+        richtig: false
+        erklaerung: Moers liegt weiter nördlich am Niederrhein ohne das römische Novaesium.
+      - text: Bergisch Gladbach
+        richtig: false
+        erklaerung: Bergisch Gladbach liegt rechtsrheinisch im Bergischen Land.
+    quelle: https://de.wikipedia.org/wiki/Neuss
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_02_01_023
+    liga: de
+    paket: de_01_02_01
+    nr: 23
+    katalog_code: 01.02.01
+    gruppe: "01.02"
+    begriff_code: 01.02.01_023
+    begriff: Paderborn
+    typ: dazu
+    frage: In welcher ostwestfälischen Großstadt entspringt der kürzeste Fluss Deutschlands mitten in der Innenstadt?
+    schwierigkeit: leicht
+    antworten:
+      - text: Bielefeld
+        richtig: false
+        erklaerung: Durch Bielefeld fließt nicht der kürzeste Fluss Deutschlands.
+      - text: Münster
+        richtig: false
+        erklaerung: Durch Münster fließt die Münstersche Aa, nicht die Pader.
+      - text: Paderborn
+        richtig: true
+        erklaerung: Die Pader sprudelt aus über 200 Quellen unter dem Dom und ist nur rund vier Kilometer lang.
+      - text: Siegen
+        richtig: false
+        erklaerung: Durch Siegen fließt die Sieg im Süden von NRW.
+    quelle: https://de.wikipedia.org/wiki/Paderborn
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: 2 objašnjenja samo niječu (bez nove činjenice)"
+  - id: duell_de_01_02_01_024
+    liga: de
+    paket: de_01_02_01
+    nr: 24
+    katalog_code: 01.02.01
+    gruppe: "01.02"
+    begriff_code: 01.02.01_024
+    begriff: Bottrop
+    typ: dazu
+    frage: Auf dem Stadtgebiet welcher Ruhrgebiets-Großstadt liegt der bekannte Freizeitpark Movie Park Germany?
+    schwierigkeit: leicht
+    antworten:
+      - text: Oberhausen
+        richtig: false
+        erklaerung: Oberhausen liegt direkt nebenan und ist für das CentrO bekannt.
+      - text: Herne
+        richtig: false
+        erklaerung: Herne ist für die Cranger Kirmes bekannt, nicht für den Movie Park.
+      - text: Recklinghausen
+        richtig: false
+        erklaerung: Recklinghausen liegt nordöstlich davon ohne Movie Park.
+      - text: Bottrop
+        richtig: true
+        erklaerung: Im Stadtteil Kirchhellen von Bottrop dreht sich im Movie Park alles um Film und Action.
+    quelle: https://de.wikipedia.org/wiki/Bottrop
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_025
+    liga: de
+    paket: de_01_02_01
+    nr: 25
+    katalog_code: 01.02.01
+    gruppe: "01.02"
+    begriff_code: 01.02.01_025
+    begriff: Recklinghausen
+    typ: dazu
+    frage: Welche Großstadt im nördlichen Ruhrgebiet ist seit 1947 weltbekannt für ihre alljährlichen Ruhrfestspiele?
+    schwierigkeit: mittel
+    antworten:
+      - text: Recklinghausen
+        richtig: true
+        erklaerung: Die Ruhrfestspiele entstanden nach dem Krieg, als Hamburger Schauspieler Kohle für Theater tauschten.
+      - text: Hamm
+        richtig: false
+        erklaerung: Hamm liegt am Ostrand des Ruhrgebiets ohne Ruhrfestspiele.
+      - text: Moers
+        richtig: false
+        erklaerung: Moers ist vor allem für das internationale Jazzfestival (moers festival) bekannt.
+      - text: Bottrop
+        richtig: false
+        erklaerung: Bottrop ist für den Tetraeder und den Movie Park bekannt.
+    quelle: https://de.wikipedia.org/wiki/Recklinghausen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_02_01_026
+    liga: de
+    paket: de_01_02_01
+    nr: 26
+    katalog_code: 01.02.01
+    gruppe: "01.02"
+    begriff_code: 01.02.01_026
+    begriff: Remscheid
+    typ: dazu
+    frage: In welcher Großstadt im Bergischen Land wurde der Physik-Nobelpreisträger Wilhelm Conrad Röntgen geboren?
+    schwierigkeit: mittel
+    antworten:
+      - text: Solingen
+        richtig: false
+        erklaerung: Solingen liegt direkt nebenan, war aber nicht Röntgens Geburtsort.
+      - text: Remscheid
+        richtig: true
+        erklaerung: Wilhelm Conrad Röntgen kam 1845 im Stadtteil Lennep zur Welt, der heute zu Remscheid gehört.
+      - text: Wuppertal
+        richtig: false
+        erklaerung: In Wuppertal wurde Friedrich Engels geboren, nicht Röntgen.
+      - text: Aachen
+        richtig: false
+        erklaerung: Aachen ist eine technische Universitätsstadt, aber nicht Röntgens Geburtsort.
+    quelle: https://de.wikipedia.org/wiki/Remscheid
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: 2 objašnjenja samo niječu (bez nove činjenice)"
+  - id: duell_de_01_02_01_027
+    liga: de
+    paket: de_01_02_01
+    nr: 27
+    katalog_code: 01.02.01
+    gruppe: "01.02"
+    begriff_code: 01.02.01_027
+    begriff: Bergisch Gladbach
+    typ: dazu
+    frage: Welche Großstadt direkt östlich von Köln ist Heimat von Heidi Klum und dem prachtvollen Barockschloss Bensberg?
+    schwierigkeit: mittel
+    antworten:
+      - text: Leverkusen
+        richtig: false
+        erklaerung: Leverkusen liegt nördlich von Köln und hat kein Schloss Bensberg.
+      - text: Bonn
+        richtig: false
+        erklaerung: Bonn liegt südlich von Köln am Rhein.
+      - text: Bergisch Gladbach
+        richtig: true
+        erklaerung: Das hoch gelegene Schloss Bensberg mit Blick auf den Kölner Dom gehört zu Bergisch Gladbach.
+      - text: Neuss
+        richtig: false
+        erklaerung: Neuss liegt auf der linken Rheinseite gegenüber von Düsseldorf.
+    quelle: https://de.wikipedia.org/wiki/Bergisch_Gladbach
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_02_01_028
+    liga: de
+    paket: de_01_02_01
+    nr: 28
+    katalog_code: 01.02.01
+    gruppe: "01.02"
+    begriff_code: 01.02.01_028
+    begriff: Siegen
+    typ: dazu
+    frage: Welche Großstadt ganz im Süden von Westfalen ist die Geburtsstadt des berühmten Barockmalers Peter Paul Rubens?
+    schwierigkeit: mittel
+    antworten:
+      - text: Münster
+        richtig: false
+        erklaerung: Münster liegt weit im Norden von Westfalen ohne Rubens-Geburtshaus.
+      - text: Paderborn
+        richtig: false
+        erklaerung: Paderborn liegt in Ostwestfalen und war nicht Rubens’ Geburtsstadt.
+      - text: Gütersloh
+        richtig: false
+        erklaerung: Gütersloh liegt in Ostwestfalen und ist vor allem als Bertelsmann-Sitz bekannt.
+      - text: Siegen
+        richtig: true
+        erklaerung: Im Oberen Schloss von Siegen hängen heute mehrere Originalgemälde von Peter Paul Rubens.
+    quelle: https://de.wikipedia.org/wiki/Siegen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_029
+    liga: de
+    paket: de_01_02_01
+    nr: 29
+    katalog_code: 01.02.01
+    gruppe: "01.02"
+    begriff_code: 01.02.01_029
+    begriff: Moers
+    typ: dazu
+    frage: Welche Großstadt am linken Niederrhein gegenüber von Duisburg ist bekannt für ihr internationales Pfingst-Jazzfestival?
+    schwierigkeit: mittel
+    antworten:
+      - text: Moers
+        richtig: true
+        erklaerung: Das „moers festival“ lockt seit 1972 jedes Jahr an Pfingsten Jazz- und Avantgarde-Fans an.
+      - text: Gütersloh
+        richtig: false
+        erklaerung: Gütersloh liegt in Ostwestfalen weit weg vom Niederrhein.
+      - text: Siegen
+        richtig: false
+        erklaerung: Siegen liegt im südlichen Westfalen im Siegerland.
+      - text: Hagen
+        richtig: false
+        erklaerung: Hagen liegt am Rand des Sauerlands ohne das große Pfingst-Jazzfestival.
+    quelle: https://de.wikipedia.org/wiki/Moers
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_030
+    liga: de
+    paket: de_01_02_01
+    nr: 30
+    katalog_code: 01.02.01
+    gruppe: "01.02"
+    begriff_code: 01.02.01_030
+    begriff: Gütersloh
+    typ: dazu
+    frage: In welcher ostwestfälischen Großstadt haben sowohl der Medienkonzern Bertelsmann als auch der Hausgerätehersteller Miele ihren Sitz?
+    schwierigkeit: leicht
+    antworten:
+      - text: Bielefeld
+        richtig: false
+        erklaerung: In Bielefeld sitzt Dr. Oetker, nicht Bertelsmann und Miele.
+      - text: Gütersloh
+        richtig: true
+        erklaerung: Bertelsmann und Miele machten Gütersloh weit über Ostwestfalen hinaus bekannt.
+      - text: Paderborn
+        richtig: false
+        erklaerung: Paderborn war historisch als Sitz von Nixdorf Computer bekannt.
+      - text: Münster
+        richtig: false
+        erklaerung: Münster ist eine Universitäts- und Verwaltungsstadt ohne Bertelsmann-Zentrale.
+    quelle: https://de.wikipedia.org/wiki/G%C3%BCtersloh
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_031
+    liga: de
+    paket: de_01_02_01
+    nr: 31
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_001
+    begriff: München
+    typ: dazu
+    frage: Welche bayerische Stadt ist die Landeshauptstadt des Freistaats und Heimat des FC Bayern?
+    schwierigkeit: leicht
+    antworten:
+      - text: Nürnberg
+        richtig: false
+        erklaerung: Nürnberg ist die zweitgrößte Stadt Bayerns, aber nicht die Landeshauptstadt.
+      - text: Augsburg
+        richtig: false
+        erklaerung: Augsburg ist die Hauptstadt Schwabens, nicht ganz Bayerns.
+      - text: München
+        richtig: true
+        erklaerung: München ist mit über 1,5 Millionen Einwohnern die größte Stadt Bayerns und drittgrößte Deutschlands.
+      - text: Regensburg
+        richtig: false
+        erklaerung: Regensburg ist die Hauptstadt der Oberpfalz.
+    quelle: https://de.wikipedia.org/wiki/M%C3%BCnchen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_032
+    liga: de
+    paket: de_01_02_01
+    nr: 32
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_002
+    begriff: Nürnberg
+    typ: dazu
+    frage: Welche fränkische Großstadt ist weltberühmt für ihren Christkindlesmarkt, Lebkuchen und die Kaiserburg?
+    schwierigkeit: leicht
+    antworten:
+      - text: Würzburg
+        richtig: false
+        erklaerung: Würzburg ist vor allem für seine Residenz und Frankenwein bekannt.
+      - text: Augsburg
+        richtig: false
+        erklaerung: Augsburg liegt in Schwaben und ist für die Fuggerei und die Puppenkiste bekannt.
+      - text: Bamberg
+        richtig: false
+        erklaerung: Bamberg ist für sein Rauchbier und die UNESCO-Altstadt bekannt.
+      - text: Nürnberg
+        richtig: true
+        erklaerung: Nürnberg ist die größte Stadt Frankens und lockt im Advent Millionen Besucher auf den Christkindlesmarkt.
+    quelle: https://de.wikipedia.org/wiki/N%C3%BCrnberg
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_033
+    liga: de
+    paket: de_01_02_01
+    nr: 33
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_003
+    begriff: Augsburg
+    typ: dazu
+    frage: In welcher bayerischen Großstadt stehen die weltberühmte Fuggerei und die Puppenkiste?
+    schwierigkeit: leicht
+    antworten:
+      - text: Augsburg
+        richtig: true
+        erklaerung: Die Fuggerei ist die älteste bestehende Sozialsiedlung der Welt und liegt mitten in Augsburg.
+      - text: München
+        richtig: false
+        erklaerung: München ist die Landeshauptstadt, hat aber weder Fuggerei noch Augsburger Puppenkiste.
+      - text: Regensburg
+        richtig: false
+        erklaerung: Regensburg liegt an der Donau und ist für die Steinerne Brücke bekannt.
+      - text: Ingolstadt
+        richtig: false
+        erklaerung: Ingolstadt ist vor allem als Audi-Stadt bekannt.
+    quelle: https://de.wikipedia.org/wiki/Augsburg
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_034
+    liga: de
+    paket: de_01_02_01
+    nr: 34
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_004
+    begriff: Regensburg
+    typ: dazu
+    frage: Welche bayerische Großstadt liegt am nördlichsten Punkt der Donau und war Sitz des Immerwährenden Reichstags?
+    schwierigkeit: leicht
+    antworten:
+      - text: Passau
+        richtig: false
+        erklaerung: Passau liegt ganz im Osten Bayerns an der Grenze zu Österreich.
+      - text: Regensburg
+        richtig: true
+        erklaerung: Die mittelalterliche Altstadt von Regensburg mit Dom und Steinerner Brücke ist UNESCO-Welterbe.
+      - text: Würzburg
+        richtig: false
+        erklaerung: Würzburg liegt am Main in Unterfranken, nicht an der Donau.
+      - text: Landshut
+        richtig: false
+        erklaerung: Landshut liegt an der Isar in Niederbayern.
+    quelle: https://de.wikipedia.org/wiki/Regensburg
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_035
+    liga: de
+    paket: de_01_02_01
+    nr: 35
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_005
+    begriff: Ingolstadt
+    typ: dazu
+    frage: In welcher oberbayerischen Großstadt wurde 1516 das bayerische Reinheitsgebot für Bier erlassen?
+    schwierigkeit: leicht
+    antworten:
+      - text: Freising
+        richtig: false
+        erklaerung: In Freising steht die älteste Brauerei Weihenstephan, aber das Gebot kam aus Ingolstadt.
+      - text: München
+        richtig: false
+        erklaerung: München ist zwar berühmt für das Oktoberfest, aber das Gebot von 1516 wurde in Ingolstadt erlassen.
+      - text: Ingolstadt
+        richtig: true
+        erklaerung: Herzog Wilhelm IV. verkündete das Reinheitsgebot in Ingolstadt, wo heute auch Audi seinen Sitz hat.
+      - text: Kulmbach
+        richtig: false
+        erklaerung: Kulmbach liegt in Oberfranken und war nicht Ort des Erlasses von 1516.
+    quelle: https://de.wikipedia.org/wiki/Ingolstadt
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_036
+    liga: de
+    paket: de_01_02_01
+    nr: 36
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_006
+    begriff: Würzburg
+    typ: dazu
+    frage: In welcher unterfränkischen Großstadt entdeckte Wilhelm Conrad Röntgen 1895 die nach ihm benannten Strahlen?
+    schwierigkeit: leicht
+    antworten:
+      - text: Erlangen
+        richtig: false
+        erklaerung: Erlangen ist eine bekannte Universitätsstadt in Mittelfranken, aber nicht Röntgens Entdeckungsort.
+      - text: Bamberg
+        richtig: false
+        erklaerung: Bamberg liegt in Oberfranken ohne Röntgens Physiklabor von 1895.
+      - text: Bayreuth
+        richtig: false
+        erklaerung: Bayreuth ist vor allem für die Richard-Wagner-Festspiele berühmt.
+      - text: Würzburg
+        richtig: true
+        erklaerung: An der Universität Würzburg machte Röntgen 1895 seine weltverändernde Entdeckung.
+    quelle: https://de.wikipedia.org/wiki/W%C3%BCrzburg
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_037
+    liga: de
+    paket: de_01_02_01
+    nr: 37
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_007
+    begriff: Fürth
+    typ: dazu
+    frage: Welche fränkische Großstadt war 1835 das Ziel der allerersten deutschen Eisenbahn („Adler“) ab Nürnberg?
+    schwierigkeit: leicht
+    antworten:
+      - text: Fürth
+        richtig: true
+        erklaerung: Zwischen Nürnberg und der direkten Nachbarstadt Fürth fuhr 1835 Deutschlands erste Dampfeisenbahn.
+      - text: Erlangen
+        richtig: false
+        erklaerung: Erlangen liegt nördlich von Fürth und war erst später ans Bahnnetz angeschlossen.
+      - text: Schwabach
+        richtig: false
+        erklaerung: Schwabach liegt südlich von Nürnberg und war nicht Ziel der Adler-Fahrt.
+      - text: Ansbach
+        richtig: false
+        erklaerung: Ansbach ist die Regierungshauptstadt Mittelfrankens weiter im Südwesten.
+    quelle: https://de.wikipedia.org/wiki/F%C3%BCrth
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_038
+    liga: de
+    paket: de_01_02_01
+    nr: 38
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_008
+    begriff: Erlangen
+    typ: dazu
+    frage: Welche mittelfränkische Großstadt ist als Sitz großer Siemens-Standorte und für die „Bergkirchweih“ bekannt?
+    schwierigkeit: leicht
+    antworten:
+      - text: Fürth
+        richtig: false
+        erklaerung: Fürth feiert die Michaeliskirchweih, nicht die Bergkirchweih.
+      - text: Erlangen
+        richtig: true
+        erklaerung: Die Friedrich-Alexander-Universität, Siemens und der „Berch“ (Bergkirchweih) prägen Erlangen.
+      - text: Bayreuth
+        richtig: false
+        erklaerung: Bayreuth liegt in Oberfranken und ist für die Wagner-Festspiele bekannt.
+      - text: Augsburg
+        richtig: false
+        erklaerung: Augsburg liegt in Schwaben weit südlich von Mittelfranken.
+    quelle: https://de.wikipedia.org/wiki/Erlangen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_039
+    liga: de
+    paket: de_01_02_01
+    nr: 39
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_009
+    begriff: Bamberg
+    typ: dazu
+    frage: Welche oberfränkische Stadt ist auf sieben Hügeln erbaut und trägt deshalb den Beinamen „Fränkisches Rom“?
+    schwierigkeit: leicht
+    antworten:
+      - text: Coburg
+        richtig: false
+        erklaerung: Coburg ist vor allem für seine mächtige Veste bekannt.
+      - text: Hof (Saale)
+        richtig: false
+        erklaerung: Hof liegt im Nordosten Oberfrankens an der Saale.
+      - text: Bamberg
+        richtig: true
+        erklaerung: Der Kaiserdom, Klein-Venedig und das Rauchbier machen Bamberg weltbekannt.
+      - text: Schweinfurt
+        richtig: false
+        erklaerung: Schweinfurt liegt in Unterfranken am Main.
+    quelle: https://de.wikipedia.org/wiki/Bamberg
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_040
+    liga: de
+    paket: de_01_02_01
+    nr: 40
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_010
+    begriff: Bayreuth
+    typ: dazu
+    frage: In welcher oberfränkischen Stadt stehen das Markgräfliche Opernhaus (UNESCO-Welterbe) und das Richard-Wagner-Festspielhaus?
+    schwierigkeit: leicht
+    antworten:
+      - text: Coburg
+        richtig: false
+        erklaerung: Coburg besitzt die Veste und Schloss Ehrenburg, aber nicht das Wagner-Festspielhaus.
+      - text: Bamberg
+        richtig: false
+        erklaerung: Bamberg ist für seine Altstadt und die Symphoniker bekannt.
+      - text: Ansbach
+        richtig: false
+        erklaerung: Ansbach liegt in Mittelfranken und hat eine markgräfliche Residenz, aber kein Wagner-Festspielhaus.
+      - text: Bayreuth
+        richtig: true
+        erklaerung: Markgräfin Wilhelmine und Richard Wagner machten Bayreuth zu einer berühmten Kulturstadt.
+    quelle: https://de.wikipedia.org/wiki/Bayreuth
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_041
+    liga: de
+    paket: de_01_02_01
+    nr: 41
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_011
+    begriff: Landshut
+    typ: dazu
+    frage: Welche Stadt an der Isar ist die Regierungshauptstadt von Niederbayern?
+    schwierigkeit: leicht
+    antworten:
+      - text: Landshut
+        richtig: true
+        erklaerung: In Landshut hat die Regierung von Niederbayern ihren Sitz; über der Stadt thront Burg Trausnitz.
+      - text: Passau
+        richtig: false
+        erklaerung: Passau ist zwar weltbekannt, aber nicht der Regierungssitz Niederbayerns.
+      - text: Straubing
+        richtig: false
+        erklaerung: Straubing liegt an der Donau im Gäuboden, ist aber kein Regierungssitz.
+      - text: Deggendorf
+        richtig: false
+        erklaerung: Deggendorf liegt am Tor zum Bayerischen Wald.
+    quelle: https://de.wikipedia.org/wiki/Landshut
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_042
+    liga: de
+    paket: de_01_02_01
+    nr: 42
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_012
+    begriff: Passau
+    typ: dazu
+    frage: Im Stephansdom welcher bayerischen Stadt erklingt die größte Domorgel der Welt?
+    schwierigkeit: leicht
+    antworten:
+      - text: Regensburg
+        richtig: false
+        erklaerung: Der Regensburger Dom ist gotisch und hat nicht die größte Domorgel der Welt.
+      - text: Passau
+        richtig: true
+        erklaerung: Die gigantische Orgel im barocken Stephansdom von Passau besitzt fast 18.000 Pfeifen.
+      - text: München
+        richtig: false
+        erklaerung: Die Münchner Frauenkirche hat keine größere Orgel als der Passauer Dom.
+      - text: Würzburg
+        richtig: false
+        erklaerung: Der Würzburger Kiliansdom ist romanisch geprägt, ohne diesen Orgelrekord.
+    quelle: https://de.wikipedia.org/wiki/Passau
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_043
+    liga: de
+    paket: de_01_02_01
+    nr: 43
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_013
+    begriff: Straubing
+    typ: dazu
+    frage: Welche niederbayerische Stadt ist das Zentrum der fruchtbaren Kornkammer „Gäuboden“?
+    schwierigkeit: mittel
+    antworten:
+      - text: Memmingen
+        richtig: false
+        erklaerung: Memmingen liegt weit im Westen im bayerischen Schwaben.
+      - text: Coburg
+        richtig: false
+        erklaerung: Coburg liegt ganz im Norden Bayerns in Oberfranken.
+      - text: Straubing
+        richtig: true
+        erklaerung: Der historische Stadtturm und das große Gäubodenvolksfest sind das Aushängeschild von Straubing.
+      - text: Rosenheim
+        richtig: false
+        erklaerung: Rosenheim liegt in Oberbayern am Inn.
+    quelle: https://de.wikipedia.org/wiki/Straubing
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_044
+    liga: de
+    paket: de_01_02_01
+    nr: 44
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_014
+    begriff: Kempten (Allgäu)
+    typ: dazu
+    frage: Welche Stadt an der Iller gilt als die inoffizielle Hauptstadt des Allgäus?
+    schwierigkeit: leicht
+    antworten:
+      - text: Füssen
+        richtig: false
+        erklaerung: Füssen liegt am Lech nahe Schloss Neuschwanstein, ist aber deutlich kleiner.
+      - text: Lindau (Bodensee)
+        richtig: false
+        erklaerung: Lindau liegt auf einer Insel im Bodensee.
+      - text: Kaufbeuren
+        richtig: false
+        erklaerung: Kaufbeuren liegt im Ostallgäu, ist aber kleiner als Kempten.
+      - text: Kempten (Allgäu)
+        richtig: true
+        erklaerung: Kempten ist die größte Stadt im Allgäu und geht auf die Römerstadt Cambodunum zurück.
+    quelle: https://de.wikipedia.org/wiki/Kempten_(Allg%C3%A4u)
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_045
+    liga: de
+    paket: de_01_02_01
+    nr: 45
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_015
+    begriff: Rosenheim
+    typ: dazu
+    frage: Welche oberbayerische Stadt zwischen München und dem Chiemsee ist ein wichtiger Bahnknoten Richtung Österreich und Italien?
+    schwierigkeit: leicht
+    antworten:
+      - text: Rosenheim
+        richtig: true
+        erklaerung: Alle Züge von München Richtung Brenner und Salzburg fahren über Rosenheim.
+      - text: Freising
+        richtig: false
+        erklaerung: Freising liegt nördlich von München Richtung Flughafen und Landshut.
+      - text: Dachau
+        richtig: false
+        erklaerung: Dachau liegt nordwestlich von München an der Strecke nach Ingolstadt.
+      - text: Starnberg
+        richtig: false
+        erklaerung: Starnberg liegt südwestlich von München am Starnberger See.
+    quelle: https://de.wikipedia.org/wiki/Rosenheim
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_046
+    liga: de
+    paket: de_01_02_01
+    nr: 46
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_016
+    begriff: Aschaffenburg
+    typ: dazu
+    frage: Welche bayerische Stadt am Main liegt so weit im Nordwesten, dass sie direkt an das hessische Rhein-Main-Gebiet grenzt?
+    schwierigkeit: mittel
+    antworten:
+      - text: Hof (Saale)
+        richtig: false
+        erklaerung: Hof liegt ganz im Nordosten Bayerns an der Grenze zu Sachsen und Thüringen.
+      - text: Aschaffenburg
+        richtig: true
+        erklaerung: Aschaffenburg nennt sich wegen seines milden Klimas und der Schlösser gern „Bayerisches Nizza“.
+      - text: Lindau (Bodensee)
+        richtig: false
+        erklaerung: Lindau liegt ganz im Südwesten am Bodensee.
+      - text: Passau
+        richtig: false
+        erklaerung: Passau liegt ganz im Südosten an der Grenze zu Österreich.
+    quelle: https://de.wikipedia.org/wiki/Aschaffenburg
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_047
+    liga: de
+    paket: de_01_02_01
+    nr: 47
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_017
+    begriff: Schweinfurt
+    typ: dazu
+    frage: Welche unterfränkische Industriestadt am Main ist für das Museum Georg Schäfer mit der größten Spitzweg-Sammlung bekannt?
+    schwierigkeit: mittel
+    antworten:
+      - text: Amberg
+        richtig: false
+        erklaerung: Amberg liegt in der Oberpfalz und ist für seine Stadtbrille bekannt.
+      - text: Weiden in der Oberpfalz
+        richtig: false
+        erklaerung: Weiden liegt in der nördlichen Oberpfalz nahe Tschechien.
+      - text: Schweinfurt
+        richtig: true
+        erklaerung: Neben Kugellagern bietet Schweinfurt mit dem Museum Georg Schäfer Kunst von Weltrang.
+      - text: Kempten (Allgäu)
+        richtig: false
+        erklaerung: Kempten liegt weit im Süden im Allgäu.
+    quelle: https://de.wikipedia.org/wiki/Schweinfurt
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_02_01_048
+    liga: de
+    paket: de_01_02_01
+    nr: 48
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_018
+    begriff: Coburg
+    typ: dazu
+    frage: Welche oberfränkische Stadt wird von einer riesigen Veste überragt und stellte einst Vorfahren des britischen Königshauses?
+    schwierigkeit: leicht
+    antworten:
+      - text: Ansbach
+        richtig: false
+        erklaerung: Ansbach war Residenz der Hohenzollern in Mittelfranken.
+      - text: Bayreuth
+        richtig: false
+        erklaerung: Bayreuth war Markgrafenstadt und ist heute Wagner-Stadt.
+      - text: Bamberg
+        richtig: false
+        erklaerung: Bamberg war ein geistliches Fürstbistum, kein Herzogtum Sachsen-Coburg.
+      - text: Coburg
+        richtig: true
+        erklaerung: Prinz Albert, der Ehemann von Königin Victoria, stammte aus dem Haus Sachsen-Coburg und Gotha.
+    quelle: https://de.wikipedia.org/wiki/Coburg
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_049
+    liga: de
+    paket: de_01_02_01
+    nr: 49
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_019
+    begriff: Hof (Saale)
+    typ: dazu
+    frage: Welche oberfränkische Stadt nahe Thüringen und Sachsen ist bundesweit für ihre Internationalen Filmtage bekannt?
+    schwierigkeit: mittel
+    antworten:
+      - text: Hof (Saale)
+        richtig: true
+        erklaerung: Die Hofer Filmtage zählen seit 1967 zu den wichtigsten Filmfestivals in Deutschland.
+      - text: Memmingen
+        richtig: false
+        erklaerung: Memmingen liegt im bayerischen Schwaben und hat keine Internationalen Filmtage.
+      - text: Füssen
+        richtig: false
+        erklaerung: Füssen liegt im Allgäu an der Grenze zu Tirol.
+      - text: Freising
+        richtig: false
+        erklaerung: Freising liegt in Oberbayern nahe dem Münchner Flughafen.
+    quelle: https://de.wikipedia.org/wiki/Hof_(Saale)
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_050
+    liga: de
+    paket: de_01_02_01
+    nr: 50
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_020
+    begriff: Weiden in der Oberpfalz
+    typ: dazu
+    frage: Welche kreisfreie Stadt in der nördlichen Oberpfalz ist als Heimat des Modehauses Witt und für ihr Altes Rathaus bekannt?
+    schwierigkeit: mittel
+    antworten:
+      - text: Kempten (Allgäu)
+        richtig: false
+        erklaerung: Kempten liegt weit im Südwesten im bayerischen Schwaben.
+      - text: Weiden in der Oberpfalz
+        richtig: true
+        erklaerung: Weiden in der Oberpfalz ist das wirtschaftliche Zentrum der nördlichen Oberpfalz an der Waldnaab.
+      - text: Aschaffenburg
+        richtig: false
+        erklaerung: Aschaffenburg liegt im Nordwesten Bayerns in Unterfranken.
+      - text: Rosenheim
+        richtig: false
+        erklaerung: Rosenheim liegt im Süden Oberbayerns am Inn.
+    quelle: https://de.wikipedia.org/wiki/Weiden_in_der_Oberpfalz
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_051
+    liga: de
+    paket: de_01_02_01
+    nr: 51
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_021
+    begriff: Amberg
+    typ: dazu
+    frage: Welche oberpfälzische Stadt hat ein markantes Wassertor über der Vils, das im Volksmund „Stadtbrille“ heißt?
+    schwierigkeit: mittel
+    antworten:
+      - text: Passau
+        richtig: false
+        erklaerung: Passau liegt am Zusammenfluss von Donau, Inn und Ilz ohne Stadtbrille.
+      - text: Würzburg
+        richtig: false
+        erklaerung: Würzburg liegt am Main und ist für die Alte Mainbrücke bekannt.
+      - text: Amberg
+        richtig: true
+        erklaerung: Die beiden Bögen des Wassertors spiegeln sich in der Vils wie eine Brille – das Wahrzeichen von Amberg.
+      - text: Augsburg
+        richtig: false
+        erklaerung: Augsburg liegt am Lech und ist für die Fuggerei bekannt.
+    quelle: https://de.wikipedia.org/wiki/Amberg
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_052
+    liga: de
+    paket: de_01_02_01
+    nr: 52
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_022
+    begriff: Memmingen
+    typ: dazu
+    frage: In welcher schwäbischen Stadt verfassten aufständische Bauern 1525 die berühmten „Zwölf Artikel“?
+    schwierigkeit: mittel
+    antworten:
+      - text: Nürnberg
+        richtig: false
+        erklaerung: Nürnberg liegt in Mittelfranken und war nicht Ort der Zwölf Artikel von 1525.
+      - text: Ingolstadt
+        richtig: false
+        erklaerung: In Ingolstadt wurde 1516 das Reinheitsgebot erlassen.
+      - text: Landshut
+        richtig: false
+        erklaerung: Landshut liegt in Niederbayern und ist für die Fürstenhochzeit bekannt.
+      - text: Memmingen
+        richtig: true
+        erklaerung: Die Zwölf Artikel von Memmingen gelten als eine der ersten Menschenrechtserklärungen Europas.
+    quelle: https://de.wikipedia.org/wiki/Memmingen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_053
+    liga: de
+    paket: de_01_02_01
+    nr: 53
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_023
+    begriff: Kaufbeuren
+    typ: dazu
+    frage: In welcher Allgäuer Stadt findet jedes Jahr im Juli das historische Kinderfest „Tänzelfest“ statt?
+    schwierigkeit: mittel
+    antworten:
+      - text: Kaufbeuren
+        richtig: true
+        erklaerung: Das Tänzelfest in Kaufbeuren gilt als das älteste historische Kinderfest Bayerns.
+      - text: Dinkelsbühl
+        richtig: false
+        erklaerung: In Dinkelsbühl feiert man die Kinderzeche, nicht das Tänzelfest.
+      - text: Straubing
+        richtig: false
+        erklaerung: In Straubing findet im August das Gäubodenvolksfest statt.
+      - text: Bayreuth
+        richtig: false
+        erklaerung: Bayreuth liegt in Oberfranken ohne das Allgäuer Tänzelfest.
+    quelle: https://de.wikipedia.org/wiki/Kaufbeuren
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_054
+    liga: de
+    paket: de_01_02_01
+    nr: 54
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_024
+    begriff: Ansbach
+    typ: dazu
+    frage: Welche Stadt ist die Regierungshauptstadt von Mittelfranken und war Schauplatz der rätselhaften Kaspar-Hauser-Geschichte?
+    schwierigkeit: mittel
+    antworten:
+      - text: Nürnberg
+        richtig: false
+        erklaerung: Nürnberg ist zwar viel größer, aber nicht der Regierungssitz Mittelfrankens.
+      - text: Ansbach
+        richtig: true
+        erklaerung: Im Hofgarten von Ansbach wurde das berühmte Findelkind Kaspar Hauser 1833 tödlich verletzt.
+      - text: Würzburg
+        richtig: false
+        erklaerung: Würzburg ist der Regierungssitz von Unterfranken.
+      - text: Bayreuth
+        richtig: false
+        erklaerung: Bayreuth ist der Regierungssitz von Oberfranken.
+    quelle: https://de.wikipedia.org/wiki/Ansbach
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_055
+    liga: de
+    paket: de_01_02_01
+    nr: 55
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_025
+    begriff: Freising
+    typ: dazu
+    frage: Welche alte Bischofsstadt liegt unmittelbar westlich des Münchner Flughafens an der Isar?
+    schwierigkeit: leicht
+    antworten:
+      - text: Starnberg
+        richtig: false
+        erklaerung: Starnberg liegt südwestlich von München am Starnberger See.
+      - text: Füssen
+        richtig: false
+        erklaerung: Füssen liegt rund 130 Kilometer südwestlich im Allgäu.
+      - text: Freising
+        richtig: true
+        erklaerung: Vom Domberg in Freising blickt man fast direkt hinüber zu den Startbahnen des Flughafens München.
+      - text: Hof (Saale)
+        richtig: false
+        erklaerung: Hof liegt ganz im Nordosten Bayerns in Oberfranken.
+    quelle: https://de.wikipedia.org/wiki/Freising
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_056
+    liga: de
+    paket: de_01_02_01
+    nr: 56
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_026
+    begriff: Dachau
+    typ: dazu
+    frage: Welche Stadt nordwestlich von München ist heute vor allem als historische Künstlerkolonie und wegen ihrer KZ-Gedenkstätte bekannt?
+    schwierigkeit: leicht
+    antworten:
+      - text: Erding
+        richtig: false
+        erklaerung: Erding liegt nordöstlich von München und ist für Weißbier und die Therme bekannt.
+      - text: Starnberg
+        richtig: false
+        erklaerung: Starnberg liegt südwestlich von München am See.
+      - text: Rosenheim
+        richtig: false
+        erklaerung: Rosenheim liegt südöstlich von München am Inn.
+      - text: Dachau
+        richtig: true
+        erklaerung: Das 1933 errichtete Konzentrationslager Dachau ist heute eine weltweit besuchte Gedenkstätte.
+    quelle: https://de.wikipedia.org/wiki/Dachau
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_057
+    liga: de
+    paket: de_01_02_01
+    nr: 57
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_027
+    begriff: Neumarkt in der Oberpfalz
+    typ: dazu
+    frage: Welche Große Kreisstadt zwischen Nürnberg und Regensburg liegt direkt am historischen Ludwig-Donau-Main-Kanal?
+    schwierigkeit: mittel
+    antworten:
+      - text: Neumarkt in der Oberpfalz
+        richtig: true
+        erklaerung: Über Neumarkt in der Oberpfalz thront die Burgruine Wolfstein, und im Ort steht das Museum Lothar Fischer.
+      - text: Lindau (Bodensee)
+        richtig: false
+        erklaerung: Lindau liegt ganz im Südwesten am Bodensee.
+      - text: Aschaffenburg
+        richtig: false
+        erklaerung: Aschaffenburg liegt im äußersten Nordwesten Bayerns am Main.
+      - text: Garmisch-Partenkirchen
+        richtig: false
+        erklaerung: Garmisch-Partenkirchen liegt ganz im Süden an der Zugspitze.
+    quelle: https://de.wikipedia.org/wiki/Neumarkt_in_der_Oberpfalz
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_058
+    liga: de
+    paket: de_01_02_01
+    nr: 58
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_028
+    begriff: Neu-Ulm
+    typ: dazu
+    frage: Welche bayerische Stadt liegt an der Donau direkt gegenüber einer baden-württembergischen Großstadt mit fast gleichem Namen?
+    schwierigkeit: leicht
+    antworten:
+      - text: Augsburg
+        richtig: false
+        erklaerung: Augsburg liegt am Lech mitten im bayerischen Schwaben.
+      - text: Neu-Ulm
+        richtig: true
+        erklaerung: Nur die Donau trennt das bayerische Neu-Ulm vom baden-württembergischen Ulm.
+      - text: Passau
+        richtig: false
+        erklaerung: Passau grenzt an Österreich, nicht an Baden-Württemberg.
+      - text: Coburg
+        richtig: false
+        erklaerung: Coburg liegt in Oberfranken nahe Thüringen.
+    quelle: https://de.wikipedia.org/wiki/Neu-Ulm
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_059
+    liga: de
+    paket: de_01_02_01
+    nr: 59
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_029
+    begriff: Füssen
+    typ: dazu
+    frage: Welche höchstgelegene Stadt Bayerns liegt am Ende der Romantischen Straße direkt neben Schloss Neuschwanstein?
+    schwierigkeit: leicht
+    antworten:
+      - text: Lindau (Bodensee)
+        richtig: false
+        erklaerung: Lindau liegt deutlich tiefer am Ufer des Bodensees.
+      - text: Nürnberg
+        richtig: false
+        erklaerung: Nürnberg liegt im mittelfränkischen Becken weit weg von den Alpen.
+      - text: Füssen
+        richtig: true
+        erklaerung: Füssen im Ostallgäu liegt auf über 800 Metern Höhe am Fuß der Königsschlösser.
+      - text: Passau
+        richtig: false
+        erklaerung: Passau liegt auf rund 300 Metern Höhe an der Donau.
+    quelle: https://de.wikipedia.org/wiki/F%C3%BCssen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_060
+    liga: de
+    paket: de_01_02_01
+    nr: 60
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_030
+    begriff: Lindau (Bodensee)
+    typ: dazu
+    frage: Welche bayerische Stadt ist berühmt für ihre Altstadtinsel und die Hafeneinfahrt mit bayerischem Löwen und Leuchtturm?
+    schwierigkeit: leicht
+    antworten:
+      - text: Starnberg
+        richtig: false
+        erklaerung: Starnberg liegt am Starnberger See ohne Altstadtinsel und Leuchtturm-Hafeneinfahrt.
+      - text: Füssen
+        richtig: false
+        erklaerung: Füssen liegt am Lech und am Forggensee, nicht am Bodensee.
+      - text: Kempten (Allgäu)
+        richtig: false
+        erklaerung: Kempten liegt im Binnenland an der Iller.
+      - text: Lindau (Bodensee)
+        richtig: true
+        erklaerung: Der 6 Meter hohe Löwe und der Neue Leuchtturm bewachen die Hafeneinfahrt von Lindau.
+    quelle: https://de.wikipedia.org/wiki/Lindau_(Bodensee)
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_061
+    liga: de
+    paket: de_01_02_01
+    nr: 61
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_031
+    begriff: Schwabach
+    typ: dazu
+    frage: Welche Stadt südlich von Nürnberg ist weltweit als „Goldschlägerstadt“ für feinstes Blattgold berühmt?
+    schwierigkeit: mittel
+    antworten:
+      - text: Schwabach
+        richtig: true
+        erklaerung: In Schwabach wird seit Jahrhunderten hauchdünnes Blattgold geschlagen, das sogar Kuppeln weltweit ziert.
+      - text: Herzogenaurach
+        richtig: false
+        erklaerung: Herzogenaurach ist als Heimat von Adidas und Puma bekannt.
+      - text: Selb
+        richtig: false
+        erklaerung: Selb in Oberfranken ist als Porzellanstadt bekannt.
+      - text: Kulmbach
+        richtig: false
+        erklaerung: Kulmbach ist als Bierstadt in Oberfranken berühmt.
+    quelle: https://de.wikipedia.org/wiki/Schwabach
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_02_01_062
+    liga: de
+    paket: de_01_02_01
+    nr: 62
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_032
+    begriff: Germering
+    typ: dazu
+    frage: Welche Große Kreisstadt grenzt unmittelbar westlich an München im Landkreis Fürstenfeldbruck?
+    schwierigkeit: schwer
+    antworten:
+      - text: Hof (Saale)
+        richtig: false
+        erklaerung: Hof liegt ganz im Nordosten Bayerns an der Grenze zu Sachsen.
+      - text: Germering
+        richtig: true
+        erklaerung: Germering ist mit über 40.000 Einwohnern die größte Stadt im Landkreis Fürstenfeldbruck.
+      - text: Würzburg
+        richtig: false
+        erklaerung: Würzburg liegt über 250 Kilometer nordwestlich in Unterfranken.
+      - text: Passau
+        richtig: false
+        erklaerung: Passau liegt an der österreichischen Grenze in Niederbayern.
+    quelle: https://de.wikipedia.org/wiki/Germering
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_063
+    liga: de
+    paket: de_01_02_01
+    nr: 63
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_033
+    begriff: Erding
+    typ: dazu
+    frage: Welche oberbayerische Stadt nahe dem Münchner Flughafen ist weltbekannt für ihr Weißbier und eine riesige Therme?
+    schwierigkeit: leicht
+    antworten:
+      - text: Dachau
+        richtig: false
+        erklaerung: Dachau liegt nordwestlich von München ohne die weltgrößte Therme.
+      - text: Starnberg
+        richtig: false
+        erklaerung: Starnberg liegt am Starnberger See südwestlich von München.
+      - text: Erding
+        richtig: true
+        erklaerung: Die größte Therme der Welt und das bekannte Weißbier machen Erding weit über Bayern hinaus berühmt.
+      - text: Fürstenfeldbruck
+        richtig: false
+        erklaerung: Fürstenfeldbruck liegt westlich von München an der Amper.
+    quelle: https://de.wikipedia.org/wiki/Erding
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_064
+    liga: de
+    paket: de_01_02_01
+    nr: 64
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_034
+    begriff: Fürstenfeldbruck
+    typ: dazu
+    frage: In welcher Stadt westlich von München steht eine prachtvolle ehemalige Zisterzienserabtei an der Amper?
+    schwierigkeit: mittel
+    antworten:
+      - text: Freising
+        richtig: false
+        erklaerung: In Freising steht das Kloster Weihenstephan, nicht Kloster Fürstenfeld.
+      - text: Altötting
+        richtig: false
+        erklaerung: Altötting liegt weit östlich von München nahe dem Inn.
+      - text: Bad Tölz
+        richtig: false
+        erklaerung: Bad Tölz liegt südlich von München an der Isar.
+      - text: Fürstenfeldbruck
+        richtig: true
+        erklaerung: Das barocke Kloster Fürstenfeld ist heute ein großes Kultur- und Veranstaltungszentrum in Fürstenfeldbruck.
+    quelle: https://de.wikipedia.org/wiki/F%C3%BCrstenfeldbruck
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_065
+    liga: de
+    paket: de_01_02_01
+    nr: 65
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_035
+    begriff: Deggendorf
+    typ: dazu
+    frage: Welche niederbayerische Hochschulstadt an der Donau gilt als das „Tor zum Bayerischen Wald“?
+    schwierigkeit: mittel
+    antworten:
+      - text: Deggendorf
+        richtig: true
+        erklaerung: Direkt hinter Deggendorf steigen die Berge des Bayerischen Waldes an.
+      - text: Füssen
+        richtig: false
+        erklaerung: Füssen liegt im Allgäu am Rand der Alpen.
+      - text: Aschaffenburg
+        richtig: false
+        erklaerung: Aschaffenburg liegt am Main am Rand des Spessarts.
+      - text: Lindau (Bodensee)
+        richtig: false
+        erklaerung: Lindau liegt ganz im Südwesten am Bodensee.
+    quelle: https://de.wikipedia.org/wiki/Deggendorf
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_066
+    liga: de
+    paket: de_01_02_01
+    nr: 66
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_036
+    begriff: Forchheim
+    typ: dazu
+    frage: Welche oberfränkische „Königsstadt“ zwischen Erlangen und Bamberg ist berühmt für das Annafest im Kellerwald?
+    schwierigkeit: mittel
+    antworten:
+      - text: Straubing
+        richtig: false
+        erklaerung: In Straubing feiert man das Gäubodenvolksfest.
+      - text: Forchheim
+        richtig: true
+        erklaerung: Unter schattigen Eichen feiern im Kellerwald von Forchheim jeden Juli Hunderttausende das Annafest.
+      - text: Rosenheim
+        richtig: false
+        erklaerung: In Rosenheim findet das Rosenheimer Herbstfest statt.
+      - text: Kaufbeuren
+        richtig: false
+        erklaerung: In Kaufbeuren feiert man das Tänzelfest.
+    quelle: https://de.wikipedia.org/wiki/Forchheim
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_067
+    liga: de
+    paket: de_01_02_01
+    nr: 67
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_037
+    begriff: Neuburg an der Donau
+    typ: dazu
+    frage: Welche oberbayerische Große Kreisstadt westlich von Ingolstadt besitzt ein mächtiges Renaissanceschloss hoch über der Donau?
+    schwierigkeit: mittel
+    antworten:
+      - text: Coburg
+        richtig: false
+        erklaerung: Coburg war Residenz von Sachsen-Coburg in Oberfranken.
+      - text: Ansbach
+        richtig: false
+        erklaerung: Ansbach war Residenz der Markgrafen in Mittelfranken.
+      - text: Neuburg an der Donau
+        richtig: true
+        erklaerung: Das riesige Renaissanceschloss hoch über der Donau prägt die Altstadt von Neuburg.
+      - text: Bayreuth
+        richtig: false
+        erklaerung: Bayreuth war Markgrafenresidenz in Oberfranken.
+    quelle: https://de.wikipedia.org/wiki/Neuburg_an_der_Donau
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_02_01_068
+    liga: de
+    paket: de_01_02_01
+    nr: 68
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_038
+    begriff: Friedberg (Bayern)
+    typ: dazu
+    frage: Welche altbayerische Herzogstadt liegt direkt östlich von Augsburg und ist historisch als Uhrmacherstadt bekannt?
+    schwierigkeit: schwer
+    antworten:
+      - text: Hof (Saale)
+        richtig: false
+        erklaerung: Hof liegt ganz im Nordosten Bayerns in Oberfranken.
+      - text: Passau
+        richtig: false
+        erklaerung: Passau liegt in Niederbayern an der Grenze zu Österreich.
+      - text: Würzburg
+        richtig: false
+        erklaerung: Würzburg liegt in Unterfranken am Main.
+      - text: Friedberg (Bayern)
+        richtig: true
+        erklaerung: Im Wittelsbacher Schloss von Friedberg wird die berühmte Tradition der Friedberger Uhrmacher gezeigt.
+    quelle: https://de.wikipedia.org/wiki/Friedberg_(Bayern)
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_069
+    liga: de
+    paket: de_01_02_01
+    nr: 69
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_039
+    begriff: Landsberg am Lech
+    typ: dazu
+    frage: Welche malerische Stadt am Lech westlich von München ist bekannt für das Bayertor und das historische Mutterturm-Denkmal?
+    schwierigkeit: leicht
+    antworten:
+      - text: Landsberg am Lech
+        richtig: true
+        erklaerung: Die bunte Altstadt am Lechwehr macht Landsberg zu einer der schönsten Städte an der Romantischen Straße.
+      - text: Passau
+        richtig: false
+        erklaerung: Passau liegt an Donau, Inn und Ilz weit im Osten.
+      - text: Bamberg
+        richtig: false
+        erklaerung: Bamberg liegt an der Regnitz in Oberfranken.
+      - text: Schweinfurt
+        richtig: false
+        erklaerung: Schweinfurt liegt am Main in Unterfranken.
+    quelle: https://de.wikipedia.org/wiki/Landsberg_am_Lech
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_070
+    liga: de
+    paket: de_01_02_01
+    nr: 70
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_040
+    begriff: Unterschleißheim
+    typ: dazu
+    frage: Welche Stadt direkt nördlich von München ist mit knapp 30.000 Einwohnern die größte Stadt im Landkreis München?
+    schwierigkeit: schwer
+    antworten:
+      - text: Füssen
+        richtig: false
+        erklaerung: Füssen liegt im Allgäu an der Grenze zu Österreich.
+      - text: Unterschleißheim
+        richtig: true
+        erklaerung: Unterschleißheim ist mit knapp 30.000 Einwohnern die größte Stadt im Landkreis München.
+      - text: Coburg
+        richtig: false
+        erklaerung: Coburg liegt in Oberfranken nahe Thüringen.
+      - text: Regensburg
+        richtig: false
+        erklaerung: Regensburg liegt in der Oberpfalz an der Donau.
+    quelle: https://de.wikipedia.org/wiki/Unterschlei%C3%9Fheim
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_071
+    liga: de
+    paket: de_01_02_01
+    nr: 71
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_041
+    begriff: Königsbrunn
+    typ: dazu
+    frage: Welche junge Stadt direkt südlich von Augsburg ist mit rund 28.000 Einwohnern die größte Stadt im Landkreis Augsburg?
+    schwierigkeit: schwer
+    antworten:
+      - text: Bamberg
+        richtig: false
+        erklaerung: Bamberg ist eine über 1.000 Jahre alte Stadt in Oberfranken.
+      - text: Passau
+        richtig: false
+        erklaerung: Passau ist eine über 2.000 Jahre alte Stadt in Niederbayern.
+      - text: Königsbrunn
+        richtig: true
+        erklaerung: Königsbrunn entstand erst im 19. Jahrhundert als Straßendorf auf dem Lechfeld.
+      - text: Würzburg
+        richtig: false
+        erklaerung: Würzburg ist eine alte Universitätsstadt in Unterfranken.
+    quelle: https://de.wikipedia.org/wiki/K%C3%B6nigsbrunn
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_072
+    liga: de
+    paket: de_01_02_01
+    nr: 72
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_042
+    begriff: Olching
+    typ: dazu
+    frage: Welche Stadt im Landkreis Fürstenfeldbruck liegt an der Amper und ist in Bayern für ihre Speedway-Rennbahn bekannt?
+    schwierigkeit: schwer
+    antworten:
+      - text: Lindau (Bodensee)
+        richtig: false
+        erklaerung: Lindau liegt auf einer Insel im Bodensee.
+      - text: Hof (Saale)
+        richtig: false
+        erklaerung: Hof liegt ganz im Nordosten Bayerns.
+      - text: Aschaffenburg
+        richtig: false
+        erklaerung: Aschaffenburg liegt am bayerischen Untermain.
+      - text: Olching
+        richtig: true
+        erklaerung: Der MSC Olching richtet seit Jahrzehnten internationale Speedway-Motorradrennen aus.
+    quelle: https://de.wikipedia.org/wiki/Olching
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_073
+    liga: de
+    paket: de_01_02_01
+    nr: 73
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_043
+    begriff: Garmisch-Partenkirchen
+    typ: dazu
+    frage: In welchem oberbayerischen Wintersportort am Fuß der Zugspitze fanden 1936 die Olympischen Winterspiele statt?
+    schwierigkeit: leicht
+    antworten:
+      - text: Garmisch-Partenkirchen
+        richtig: true
+        erklaerung: Das Neujahrsspringen auf der Olympiaschanze in Garmisch-Partenkirchen ist jedes Jahr Kult.
+      - text: Bad Kissingen
+        richtig: false
+        erklaerung: Bad Kissingen ist ein Kurort in Unterfranken ohne Olympiaschanze.
+      - text: Rothenburg ob der Tauber
+        richtig: false
+        erklaerung: Rothenburg liegt in Mittelfranken weit weg von den Alpen.
+      - text: Passau
+        richtig: false
+        erklaerung: Passau liegt an der Donau ohne alpine Olympiaschanze.
+    quelle: https://de.wikipedia.org/wiki/Garmisch-Partenkirchen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_02_01_074
+    liga: de
+    paket: de_01_02_01
+    nr: 74
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_044
+    begriff: Lauf an der Pegnitz
+    typ: dazu
+    frage: Welche mittelfränkische Kreisstadt östlich von Nürnberg ist für die Wenzelsburg auf einer Pegnitzinsel bekannt?
+    schwierigkeit: mittel
+    antworten:
+      - text: Starnberg
+        richtig: false
+        erklaerung: Starnberg liegt am Starnberger See südwestlich von München.
+      - text: Lauf an der Pegnitz
+        richtig: true
+        erklaerung: Kaiser Karl IV. ließ die Wasserburg in Lauf an der Pegnitz im 14. Jahrhundert errichten.
+      - text: Füssen
+        richtig: false
+        erklaerung: Füssen liegt im Allgäu am Lech.
+      - text: Deggendorf
+        richtig: false
+        erklaerung: Deggendorf liegt in Niederbayern an der Donau.
+    quelle: https://de.wikipedia.org/wiki/Lauf_an_der_Pegnitz
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_02_01_075
+    liga: de
+    paket: de_01_02_01
+    nr: 75
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_045
+    begriff: Kulmbach
+    typ: dazu
+    frage: Welche oberfränkische Stadt unterhalb der Plassenburg nennt sich „Heimliche Hauptstadt des Bieres“?
+    schwierigkeit: leicht
+    antworten:
+      - text: Lindau (Bodensee)
+        richtig: false
+        erklaerung: Lindau liegt am Bodensee und ist nicht die Bierhauptstadt Oberfrankens.
+      - text: Garmisch-Partenkirchen
+        richtig: false
+        erklaerung: Garmisch-Partenkirchen ist ein Wintersportort an der Zugspitze.
+      - text: Kulmbach
+        richtig: true
+        erklaerung: Die Kulmbacher Bierwoche und das Bayerische Brauereimuseum sind weit über Franken hinaus bekannt.
+      - text: Würzburg
+        richtig: false
+        erklaerung: Würzburg ist vor allem als Weinstadt in Unterfranken bekannt.
+    quelle: https://de.wikipedia.org/wiki/Kulmbach
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_076
+    liga: de
+    paket: de_01_02_01
+    nr: 76
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_046
+    begriff: Zirndorf
+    typ: dazu
+    frage: In welcher mittelfränkischen Stadt direkt neben Fürth hat der Spielzeughersteller Playmobil seinen Sitz und FunPark?
+    schwierigkeit: leicht
+    antworten:
+      - text: Günzburg
+        richtig: false
+        erklaerung: In Günzburg liegt das Legoland Deutschland, nicht der Playmobil-FunPark.
+      - text: Herzogenaurach
+        richtig: false
+        erklaerung: In Herzogenaurach sitzen Adidas, Puma und Schaeffler.
+      - text: Sonthofen
+        richtig: false
+        erklaerung: Sonthofen liegt im Oberallgäu weit weg von Mittelfranken.
+      - text: Zirndorf
+        richtig: true
+        erklaerung: Geobra Brandstätter produziert die berühmten Playmobil-Figuren und betreibt den FunPark in Zirndorf.
+    quelle: https://de.wikipedia.org/wiki/Zirndorf
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_077
+    liga: de
+    paket: de_01_02_01
+    nr: 77
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_047
+    begriff: Pfaffenhofen an der Ilm
+    typ: dazu
+    frage: Welche oberbayerische Kreisstadt gilt als das Zentrum der Hallertau, des größten Hopfenanbaugebiets der Welt?
+    schwierigkeit: mittel
+    antworten:
+      - text: Pfaffenhofen an der Ilm
+        richtig: true
+        erklaerung: Rund um Pfaffenhofen an der Ilm prägen hohe Hopfengärten die Hügellandschaft.
+      - text: Füssen
+        richtig: false
+        erklaerung: Füssen liegt im Ostallgäu am Rand der Alpen ohne Hopfenanbau.
+      - text: Hof (Saale)
+        richtig: false
+        erklaerung: Hof liegt in Oberfranken weit nördlich der Hallertau.
+      - text: Aschaffenburg
+        richtig: false
+        erklaerung: Aschaffenburg liegt am Main in Unterfranken.
+    quelle: https://de.wikipedia.org/wiki/Pfaffenhofen_an_der_Ilm
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_02_01_078
+    liga: de
+    paket: de_01_02_01
+    nr: 78
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_048
+    begriff: Unterhaching
+    typ: dazu
+    frage: Welche Gemeinde direkt südlich von München wurde deutschlandweit durch ihren Fußballverein SpVgg im Jahr 2000 berühmt?
+    schwierigkeit: mittel
+    antworten:
+      - text: Bad Reichenhall
+        richtig: false
+        erklaerung: Bad Reichenhall ist eine Alpen- und Salzstadt im Berchtesgadener Land.
+      - text: Unterhaching
+        richtig: true
+        erklaerung: Die SpVgg Unterhaching spielte sogar in der 1. Bundesliga und entschied im Jahr 2000 das Meisterrennen mit.
+      - text: Rothenburg ob der Tauber
+        richtig: false
+        erklaerung: Rothenburg ist für seine mittelalterliche Altstadt berühmt, nicht für Bundesliga-Fußball.
+      - text: Selb
+        richtig: false
+        erklaerung: Selb in Oberfranken ist als Porzellanstadt bekannt.
+    quelle: https://de.wikipedia.org/wiki/Unterhaching
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_02_01_079
+    liga: de
+    paket: de_01_02_01
+    nr: 79
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_049
+    begriff: Geretsried
+    typ: dazu
+    frage: Welche Stadt im Landkreis Bad Tölz-Wolfratshausen ist mit über 25.000 Einwohnern die größte Stadt dieses Landkreises?
+    schwierigkeit: schwer
+    antworten:
+      - text: Bad Kissingen
+        richtig: false
+        erklaerung: Bad Kissingen liegt ganz im Norden Bayerns in Unterfranken.
+      - text: Cham
+        richtig: false
+        erklaerung: Cham liegt in der Oberpfalz im Bayerischen Wald.
+      - text: Geretsried
+        richtig: true
+        erklaerung: Geretsried entstand erst nach 1945 und überholte bald die historischen Nachbarstädte an Einwohnerzahl.
+      - text: Kronach
+        richtig: false
+        erklaerung: Kronach liegt im Frankenwald in Oberfranken.
+    quelle: https://de.wikipedia.org/wiki/Geretsried
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_02_01_080
+    liga: de
+    paket: de_01_02_01
+    nr: 80
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_050
+    begriff: Starnberg
+    typ: dazu
+    frage: Welche oberbayerische Kreisstadt liegt am Nordufer eines nach ihr benannten Sees, in dem König Ludwig II. starb?
+    schwierigkeit: leicht
+    antworten:
+      - text: Freising
+        richtig: false
+        erklaerung: Freising liegt nördlich von München an der Isar ohne großen See.
+      - text: Erding
+        richtig: false
+        erklaerung: Erding liegt nordöstlich von München ohne den See von König Ludwig II.
+      - text: Ingolstadt
+        richtig: false
+        erklaerung: Ingolstadt liegt an der Donau, rund 100 Kilometer weiter nördlich.
+      - text: Starnberg
+        richtig: true
+        erklaerung: Der Starnberger See und die wohlhabende Stadt Starnberg sind ein beliebtes Ausflugsziel der Münchner.
+    quelle: https://de.wikipedia.org/wiki/Starnberg
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_081
+    liga: de
+    paket: de_01_02_01
+    nr: 81
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_051
+    begriff: Roth
+    typ: dazu
+    frage: In welcher mittelfränkischen Kreisstadt südlich von Nürnberg findet jedes Jahr eines der größten Triathlon-Rennen der Welt statt?
+    schwierigkeit: mittel
+    antworten:
+      - text: Roth
+        richtig: true
+        erklaerung: Die „Challenge Roth“ verwandelt die Stadt und den Landkreis jeden Sommer in ein Triathlon-Mekka.
+      - text: Garmisch-Partenkirchen
+        richtig: false
+        erklaerung: Garmisch-Partenkirchen ist für Wintersport bekannt, nicht für den legendären Triathlon.
+      - text: Passau
+        richtig: false
+        erklaerung: Passau liegt an der Donau ohne die weltbekannte Challenge-Triathlonstrecke.
+      - text: Würzburg
+        richtig: false
+        erklaerung: Würzburg liegt in Unterfranken am Main.
+    quelle: https://de.wikipedia.org/wiki/Roth
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_02_01_082
+    liga: de
+    paket: de_01_02_01
+    nr: 82
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_052
+    begriff: Waldkraiburg
+    typ: dazu
+    frage: Welche junge Industriestadt ist die größte Stadt im oberbayerischen Landkreis Mühldorf am Inn?
+    schwierigkeit: schwer
+    antworten:
+      - text: Bamberg
+        richtig: false
+        erklaerung: Bamberg ist eine alte UNESCO-Welterbestadt in Oberfranken.
+      - text: Waldkraiburg
+        richtig: true
+        erklaerung: Waldkraiburg wurde nach dem Zweiten Weltkrieg von Heimatvertriebenen aufgebaut und erhielt 1960 Stadtrecht.
+      - text: Augsburg
+        richtig: false
+        erklaerung: Augsburg ist eine über 2.000 Jahre alte Großstadt in Schwaben.
+      - text: Würzburg
+        richtig: false
+        erklaerung: Würzburg liegt in Unterfranken am Main.
+    quelle: https://de.wikipedia.org/wiki/Waldkraiburg
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_083
+    liga: de
+    paket: de_01_02_01
+    nr: 83
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_053
+    begriff: Herzogenaurach
+    typ: dazu
+    frage: In welcher fränkischen Stadt haben die weltberühmten Sportartikel-Rivalen Adidas und Puma beide ihren Hauptsitz?
+    schwierigkeit: leicht
+    antworten:
+      - text: Zirndorf
+        richtig: false
+        erklaerung: In Zirndorf sitzt Playmobil, nicht Adidas und Puma.
+      - text: Ingolstadt
+        richtig: false
+        erklaerung: In Ingolstadt sitzt der Autohersteller Audi.
+      - text: Herzogenaurach
+        richtig: true
+        erklaerung: Die Brüder Adi und Rudolf Dassler zerstritten sich und machten Herzogenaurach zur Welthauptstadt der Sportschuhe.
+      - text: Schweinfurt
+        richtig: false
+        erklaerung: Schweinfurt ist für Kugellager bekannt, nicht für Adidas und Puma.
+    quelle: https://de.wikipedia.org/wiki/Herzogenaurach
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: 2 objašnjenja samo niječu (bez nove činjenice)"
+  - id: duell_de_01_02_01_084
+    liga: de
+    paket: de_01_02_01
+    nr: 84
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_054
+    begriff: Senden (Bayern)
+    typ: dazu
+    frage: Welche Stadt im Landkreis Neu-Ulm liegt an der Iller unmittelbar südlich von Neu-Ulm?
+    schwierigkeit: schwer
+    antworten:
+      - text: Hof (Saale)
+        richtig: false
+        erklaerung: Hof liegt ganz im Nordosten Bayerns in Oberfranken.
+      - text: Passau
+        richtig: false
+        erklaerung: Passau liegt ganz im Südosten an der Grenze zu Österreich.
+      - text: Cham
+        richtig: false
+        erklaerung: Cham liegt in der Oberpfalz nahe Tschechien.
+      - text: Senden (Bayern)
+        richtig: true
+        erklaerung: Senden gehört zum bayerischen Regierungsbezirk Schwaben direkt an der Grenze zu Baden-Württemberg.
+    quelle: https://de.wikipedia.org/wiki/Senden_(Bayern)
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_02_01_085
+    liga: de
+    paket: de_01_02_01
+    nr: 85
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_055
+    begriff: Vaterstetten
+    typ: dazu
+    frage: Welche einwohnerstarke Gemeinde direkt östlich von München ist die größte Kommune im Landkreis Ebersberg?
+    schwierigkeit: schwer
+    antworten:
+      - text: Vaterstetten
+        richtig: true
+        erklaerung: Vaterstetten liegt an der S-Bahn-Linie nach Ebersberg unmittelbar am östlichen Münchner Stadtrand.
+      - text: Füssen
+        richtig: false
+        erklaerung: Füssen liegt weit im Südwesten im Ostallgäu.
+      - text: Aschaffenburg
+        richtig: false
+        erklaerung: Aschaffenburg liegt ganz im Nordwesten in Unterfranken.
+      - text: Bayreuth
+        richtig: false
+        erklaerung: Bayreuth liegt in Oberfranken am Roten Main.
+    quelle: https://de.wikipedia.org/wiki/Vaterstetten
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_086
+    liga: de
+    paket: de_01_02_01
+    nr: 86
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_056
+    begriff: Bad Kissingen
+    typ: dazu
+    frage: Welches berühmte bayerische Staatsbad in Unterfranken gehört seit 2021 zum UNESCO-Welterbe „Bedeutende Kurstädte Europas“?
+    schwierigkeit: leicht
+    antworten:
+      - text: Bad Tölz
+        richtig: false
+        erklaerung: Bad Tölz ist ein bekanntes Heilbad in Oberbayern, aber kein UNESCO-Welterbe.
+      - text: Bad Kissingen
+        richtig: true
+        erklaerung: Schon Otto von Bismarck und Kaiserin Sisi kurten im prachtvollen Bad Kissingen an der Fränkischen Saale.
+      - text: Bad Aibling
+        richtig: false
+        erklaerung: Bad Aibling ist Bayerns ältestes Moorheilbad, gehört aber nicht zum UNESCO-Welterbe.
+      - text: Bad Reichenhall
+        richtig: false
+        erklaerung: Bad Reichenhall ist eine berühmte Salz- und Kurstadt, aber nicht auf dieser UNESCO-Liste.
+    quelle: https://de.wikipedia.org/wiki/Bad_Kissingen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_087
+    liga: de
+    paket: de_01_02_01
+    nr: 87
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_057
+    begriff: Kitzingen
+    typ: dazu
+    frage: Welche unterfränkische Kreisstadt am Main ist für ihren schiefen Falterturm und das Deutsche Fastnachtmuseum bekannt?
+    schwierigkeit: mittel
+    antworten:
+      - text: Starnberg
+        richtig: false
+        erklaerung: Starnberg liegt am Starnberger See in Oberbayern.
+      - text: Traunstein
+        richtig: false
+        erklaerung: Traunstein liegt im Chiemgau in Oberbayern.
+      - text: Kitzingen
+        richtig: true
+        erklaerung: In Kitzingen dreht sich vieles um Frankenwein und die fränkische Fastnacht.
+      - text: Sonthofen
+        richtig: false
+        erklaerung: Sonthofen liegt im Oberallgäu in Schwaben.
+    quelle: https://de.wikipedia.org/wiki/Kitzingen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_088
+    liga: de
+    paket: de_01_02_01
+    nr: 88
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_058
+    begriff: Aichach
+    typ: dazu
+    frage: Welche Kreisstadt nordöstlich von Augsburg gilt im Wittelsbacher Land als Wiege des bayerischen Herrscherhauses?
+    schwierigkeit: schwer
+    antworten:
+      - text: Hof (Saale)
+        richtig: false
+        erklaerung: Hof liegt im äußersten Nordosten Bayerns in Oberfranken.
+      - text: Lindau (Bodensee)
+        richtig: false
+        erklaerung: Lindau liegt auf einer Insel im Bodensee.
+      - text: Passau
+        richtig: false
+        erklaerung: Passau liegt in Niederbayern an der österreichischen Grenze.
+      - text: Aichach
+        richtig: true
+        erklaerung: Im Ortsteil Oberwittelsbach bei Aichach stand einst die Stammburg der Wittelsbacher.
+    quelle: https://de.wikipedia.org/wiki/Aichach
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_089
+    liga: de
+    paket: de_01_02_01
+    nr: 89
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_059
+    begriff: Sonthofen
+    typ: dazu
+    frage: Welche Kreisstadt des Oberallgäus gilt als die südlichste Stadt Deutschlands?
+    schwierigkeit: mittel
+    antworten:
+      - text: Sonthofen
+        richtig: true
+        erklaerung: Noch südlicher als Sonthofen liegen in Deutschland nur noch Gemeinden wie Oberstdorf, aber keine Stadt mehr.
+      - text: Füssen
+        richtig: false
+        erklaerung: Füssen liegt etwas weiter nördlich im Ostallgäu.
+      - text: Lindau (Bodensee)
+        richtig: false
+        erklaerung: Lindau liegt am Bodensee ebenfalls etwas weiter nördlich als Sonthofen.
+      - text: Garmisch-Partenkirchen
+        richtig: false
+        erklaerung: Garmisch-Partenkirchen ist ein Markt, keine Stadt, und liegt nördlicher.
+    quelle: https://de.wikipedia.org/wiki/Sonthofen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_02_01_090
+    liga: de
+    paket: de_01_02_01
+    nr: 90
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_060
+    begriff: Günzburg
+    typ: dazu
+    frage: In welcher schwäbischen Kreisstadt an der Donau liegt das Legoland Deutschland Resort?
+    schwierigkeit: leicht
+    antworten:
+      - text: Zirndorf
+        richtig: false
+        erklaerung: In Zirndorf steht der Playmobil-FunPark, nicht das Legoland.
+      - text: Günzburg
+        richtig: true
+        erklaerung: Das Legoland in Günzburg gehört zu den meistbesuchten Freizeitparks in Bayern.
+      - text: Deggendorf
+        richtig: false
+        erklaerung: Deggendorf liegt in Niederbayern am Bayerischen Wald.
+      - text: Coburg
+        richtig: false
+        erklaerung: Coburg liegt in Oberfranken ohne Legoland.
+    quelle: https://de.wikipedia.org/wiki/G%C3%BCnzburg
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_091
+    liga: de
+    paket: de_01_02_01
+    nr: 91
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_061
+    begriff: Traunstein
+    typ: dazu
+    frage: Welche oberbayerische Kreisstadt im Chiemgau ist bekannt für den historischen Georgiritt am Ostermontag?
+    schwierigkeit: mittel
+    antworten:
+      - text: Würzburg
+        richtig: false
+        erklaerung: Würzburg liegt in Unterfranken am Main.
+      - text: Ansbach
+        richtig: false
+        erklaerung: Ansbach liegt in Mittelfranken.
+      - text: Traunstein
+        richtig: true
+        erklaerung: Beim traditionellen Georgiritt ziehen hunderte festlich geschmückte Pferde durch Traunstein.
+      - text: Aschaffenburg
+        richtig: false
+        erklaerung: Aschaffenburg liegt am Untermain nahe Hessen.
+    quelle: https://de.wikipedia.org/wiki/Traunstein
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_092
+    liga: de
+    paket: de_01_02_01
+    nr: 92
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_062
+    begriff: Weilheim in Oberbayern
+    typ: dazu
+    frage: Welche oberbayerische Kreisstadt liegt mitten im Pfaffenwinkel zwischen Ammersee und Staffelsee?
+    schwierigkeit: mittel
+    antworten:
+      - text: Hof (Saale)
+        richtig: false
+        erklaerung: Hof liegt ganz im Nordosten Bayerns in Oberfranken.
+      - text: Aschaffenburg
+        richtig: false
+        erklaerung: Aschaffenburg liegt ganz im Nordwesten in Unterfranken.
+      - text: Passau
+        richtig: false
+        erklaerung: Passau liegt in Niederbayern an der Donau.
+      - text: Weilheim in Oberbayern
+        richtig: true
+        erklaerung: Weilheim ist das lebendige Zentrum des Pfaffenwinkels südwestlich von München.
+    quelle: https://de.wikipedia.org/wiki/Weilheim_in_Oberbayern
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_02_01_093
+    liga: de
+    paket: de_01_02_01
+    nr: 93
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_063
+    begriff: Lichtenfels
+    typ: dazu
+    frage: Welche oberfränkische Kreisstadt am Main nennt sich offiziell „Deutsche Korbstadt“?
+    schwierigkeit: mittel
+    antworten:
+      - text: Lichtenfels
+        richtig: true
+        erklaerung: Flechtkunst und Korbmacherei haben in Lichtenfels eine jahrhundertealte Tradition.
+      - text: Schwabach
+        richtig: false
+        erklaerung: Schwabach ist als Goldschlägerstadt bekannt.
+      - text: Selb
+        richtig: false
+        erklaerung: Selb ist als Porzellanstadt bekannt.
+      - text: Schweinfurt
+        richtig: false
+        erklaerung: Schweinfurt ist als Kugellagerstadt bekannt.
+    quelle: https://de.wikipedia.org/wiki/Lichtenfels_(Oberfranken)
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_094
+    liga: de
+    paket: de_01_02_01
+    nr: 94
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_064
+    begriff: Traunreut
+    typ: dazu
+    frage: Welche junge Stadt im Chiemgau entstand nach 1945 auf dem Gelände einer ehemaligen Munitionsanstalt und ist heute die größte Stadt im Landkreis Traunstein?
+    schwierigkeit: schwer
+    antworten:
+      - text: Regensburg
+        richtig: false
+        erklaerung: Regensburg ist eine über 2.000 Jahre alte Stadt an der Donau.
+      - text: Traunreut
+        richtig: true
+        erklaerung: Traunreut wuchs als Vertriebenenstadt rasch zu einem wichtigen Industriestandort im Chiemgau heran.
+      - text: Bamberg
+        richtig: false
+        erklaerung: Bamberg ist eine jahrhundertealte UNESCO-Stadt in Oberfranken.
+      - text: Lindau (Bodensee)
+        richtig: false
+        erklaerung: Lindau ist eine historische Inselstadt am Bodensee.
+    quelle: https://de.wikipedia.org/wiki/Traunreut
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: pitanje dugo (155 znakova)"
+  - id: duell_de_01_02_01_095
+    liga: de
+    paket: de_01_02_01
+    nr: 95
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_065
+    begriff: Schwandorf
+    typ: dazu
+    frage: Welche Große Kreisstadt in der Oberpfalz liegt an der Naab und ist für ihr riesiges Felsenkeller-Labyrinth bekannt?
+    schwierigkeit: mittel
+    antworten:
+      - text: Füssen
+        richtig: false
+        erklaerung: Füssen liegt im Allgäu am Fuß der Alpen.
+      - text: Starnberg
+        richtig: false
+        erklaerung: Starnberg liegt am Starnberger See in Oberbayern.
+      - text: Schwandorf
+        richtig: true
+        erklaerung: Über 130 in den Sandstein gehauene Felsenkeller ziehen sich durch den Holzberg in Schwandorf.
+      - text: Aschaffenburg
+        richtig: false
+        erklaerung: Aschaffenburg liegt in Unterfranken am Main.
+    quelle: https://de.wikipedia.org/wiki/Schwandorf
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_096
+    liga: de
+    paket: de_01_02_01
+    nr: 96
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_066
+    begriff: Mühldorf am Inn
+    typ: dazu
+    frage: Bei welcher oberbayerischen Stadt am Inn fand 1322 die letzte große Ritterschlacht des Mittelalters auf deutschem Boden statt?
+    schwierigkeit: mittel
+    antworten:
+      - text: Nürnberg
+        richtig: false
+        erklaerung: Nürnberg liegt in Mittelfranken und war nicht Ort der Schlacht von 1322.
+      - text: Würzburg
+        richtig: false
+        erklaerung: Würzburg liegt am Main in Unterfranken.
+      - text: Kempten (Allgäu)
+        richtig: false
+        erklaerung: Kempten liegt weit im Südwesten im Allgäu.
+      - text: Mühldorf am Inn
+        richtig: true
+        erklaerung: In der Schlacht bei Mühldorf besiegte Ludwig der Bayer seinen Rivalen Friedrich den Schönen.
+    quelle: https://de.wikipedia.org/wiki/M%C3%BChldorf_am_Inn
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_097
+    liga: de
+    paket: de_01_02_01
+    nr: 97
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_067
+    begriff: Dingolfing
+    typ: dazu
+    frage: Welche niederbayerische Kreisstadt an der Isar ist vor allem als riesiger Produktionsstandort von BMW bekannt?
+    schwierigkeit: leicht
+    antworten:
+      - text: Dingolfing
+        richtig: true
+        erklaerung: Im BMW-Werk Dingolfing arbeiten über 18.000 Menschen an Modellen der oberen Fahrzeugklassen.
+      - text: Ingolstadt
+        richtig: false
+        erklaerung: In Ingolstadt steht das Stammwerk von Audi, nicht von BMW.
+      - text: Augsburg
+        richtig: false
+        erklaerung: Augsburg ist traditionell für MAN und Luftfahrt bekannt, nicht für das BMW-Hauptwerk.
+      - text: Würzburg
+        richtig: false
+        erklaerung: Würzburg liegt in Unterfranken ohne großes BMW-Fahrzeugwerk.
+    quelle: https://de.wikipedia.org/wiki/Dingolfing
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_098
+    liga: de
+    paket: de_01_02_01
+    nr: 98
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_068
+    begriff: Bad Reichenhall
+    typ: dazu
+    frage: Welche Alpenstadt im Berchtesgadener Land ist deutschlandweit für ihr Alpensalz und die Alte Saline berühmt?
+    schwierigkeit: leicht
+    antworten:
+      - text: Bad Kissingen
+        richtig: false
+        erklaerung: Bad Kissingen liegt in Unterfranken und ist als UNESCO-Kurstadt bekannt.
+      - text: Bad Reichenhall
+        richtig: true
+        erklaerung: Schon seit über 4.000 Jahren wird in Bad Reichenhall wertvolles Salz aus Solequellen gewonnen.
+      - text: Bad Wörishofen
+        richtig: false
+        erklaerung: Bad Wörishofen im Allgäu ist die Heimat der Kneipp-Kur.
+      - text: Bad Aibling
+        richtig: false
+        erklaerung: Bad Aibling ist als ältestes Moorheilbad Bayerns bekannt.
+    quelle: https://de.wikipedia.org/wiki/Bad_Reichenhall
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_099
+    liga: de
+    paket: de_01_02_01
+    nr: 99
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_069
+    begriff: Bad Tölz
+    typ: dazu
+    frage: Welche oberbayerische Kurstadt an der Isar ist berühmt für die Leonhardifahrt und ihre bemalte Marktstraße?
+    schwierigkeit: leicht
+    antworten:
+      - text: Bad Reichenhall
+        richtig: false
+        erklaerung: Bad Reichenhall ist vor allem als Salzstadt im Berchtesgadener Land bekannt.
+      - text: Bad Kissingen
+        richtig: false
+        erklaerung: Bad Kissingen liegt in Unterfranken an der Fränkischen Saale.
+      - text: Bad Tölz
+        richtig: true
+        erklaerung: Jedes Jahr im November ziehen prachtvolle Pferdegespanne bei der Leonhardifahrt durch Bad Tölz.
+      - text: Bad Wörishofen
+        richtig: false
+        erklaerung: Bad Wörishofen liegt im Unterallgäu und ist für Pfarrer Kneipp bekannt.
+    quelle: https://de.wikipedia.org/wiki/Bad_T%C3%B6lz
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_100
+    liga: de
+    paket: de_01_02_01
+    nr: 100
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_070
+    begriff: Bad Aibling
+    typ: dazu
+    frage: Welches Heilbad westlich von Rosenheim ist Bayerns ältestes Moorheilbad?
+    schwierigkeit: mittel
+    antworten:
+      - text: Bad Reichenhall
+        richtig: false
+        erklaerung: Bad Reichenhall ist als Sole- und Salzstadt bekannt.
+      - text: Bad Wörishofen
+        richtig: false
+        erklaerung: Bad Wörishofen ist als Kneipp-Heilbad bekannt.
+      - text: Bad Kissingen
+        richtig: false
+        erklaerung: Bad Kissingen ist für seine Heilquellen in Unterfranken bekannt.
+      - text: Bad Aibling
+        richtig: true
+        erklaerung: Seit 1845 kommen Kurgäste wegen der heilenden Moorbäder nach Bad Aibling.
+    quelle: https://de.wikipedia.org/wiki/Bad_Aibling
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_101
+    liga: de
+    paket: de_01_02_01
+    nr: 101
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_071
+    begriff: Wolfratshausen
+    typ: dazu
+    frage: Welche Stadt südlich von München gilt als „Flößerstadt“, weil von dort im Sommer Holzflöße die Isar hinabfahren?
+    schwierigkeit: mittel
+    antworten:
+      - text: Wolfratshausen
+        richtig: true
+        erklaerung: In Wolfratshausen mündet die Loisach in die Isar – idealer Startpunkt für die traditionellen Floßfahrten.
+      - text: Hof (Saale)
+        richtig: false
+        erklaerung: Hof liegt in Oberfranken an der Saale ohne Isar-Flößerei.
+      - text: Lindau (Bodensee)
+        richtig: false
+        erklaerung: Lindau liegt am Bodensee.
+      - text: Würzburg
+        richtig: false
+        erklaerung: Würzburg liegt am Main in Unterfranken.
+    quelle: https://de.wikipedia.org/wiki/Wolfratshausen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_102
+    liga: de
+    paket: de_01_02_01
+    nr: 102
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_072
+    begriff: Donauwörth
+    typ: dazu
+    frage: Welche schwäbische Große Kreisstadt an der Mündung der Wörnitz ist auch Sitz von Airbus Helicopters Deutschland?
+    schwierigkeit: mittel
+    antworten:
+      - text: Passau
+        richtig: false
+        erklaerung: Passau liegt in Niederbayern an der österreichischen Grenze.
+      - text: Donauwörth
+        richtig: true
+        erklaerung: In Donauwörth werden Hubschrauber gebaut, und die bunte Reichsstraße liegt an der Romantischen Straße.
+      - text: Coburg
+        richtig: false
+        erklaerung: Coburg liegt in Oberfranken nahe Thüringen.
+      - text: Rosenheim
+        richtig: false
+        erklaerung: Rosenheim liegt in Oberbayern am Inn.
+    quelle: https://de.wikipedia.org/wiki/Donauw%C3%B6rth
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_103
+    liga: de
+    paket: de_01_02_01
+    nr: 103
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_073
+    begriff: Nördlingen
+    typ: dazu
+    frage: Welche schwäbische Stadt liegt mitten in einem riesigen Meteoritenkrater und besitzt eine komplett begehbare Stadtmauer?
+    schwierigkeit: leicht
+    antworten:
+      - text: Dinkelsbühl
+        richtig: false
+        erklaerung: Dinkelsbühl hat zwar auch eine tolle Stadtmauer, liegt aber nicht im Meteoritenkrater.
+      - text: Rothenburg ob der Tauber
+        richtig: false
+        erklaerung: Rothenburg liegt hoch über der Tauber in Mittelfranken, nicht im Rieskrater.
+      - text: Nördlingen
+        richtig: true
+        erklaerung: Der Einschlag vor rund 15 Millionen Jahren schuf das kreisrunde Ries rund um Nördlingen.
+      - text: Augsburg
+        richtig: false
+        erklaerung: Augsburg liegt am Lech südlich des Rieses.
+    quelle: https://de.wikipedia.org/wiki/N%C3%B6rdlingen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_104
+    liga: de
+    paket: de_01_02_01
+    nr: 104
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_074
+    begriff: Dillingen an der Donau
+    typ: dazu
+    frage: Welche schwäbische Kreisstadt an der Donau war jahrhundertelang Residenz der Augsburger Fürstbischöfe und Universitätsstadt?
+    schwierigkeit: mittel
+    antworten:
+      - text: Garmisch-Partenkirchen
+        richtig: false
+        erklaerung: Garmisch-Partenkirchen liegt in den oberbayerischen Alpen.
+      - text: Hof (Saale)
+        richtig: false
+        erklaerung: Hof liegt im äußersten Nordosten Bayerns.
+      - text: Passau
+        richtig: false
+        erklaerung: Passau liegt ganz im Osten Bayerns in Niederbayern.
+      - text: Dillingen an der Donau
+        richtig: true
+        erklaerung: Die Studienkirche und das Schloss prägen das historische Bild von Dillingen an der Donau.
+    quelle: https://de.wikipedia.org/wiki/Dillingen_an_der_Donau
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_02_01_105
+    liga: de
+    paket: de_01_02_01
+    nr: 105
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_075
+    begriff: Rothenburg ob der Tauber
+    typ: dazu
+    frage: Welche weltberühmte mittelfränkische Stadt ist für das Plönlein, das Weihnachtsdorf Käthe Wohlfahrt und Schneeballen bekannt?
+    schwierigkeit: leicht
+    antworten:
+      - text: Rothenburg ob der Tauber
+        richtig: true
+        erklaerung: Die fast unversehrte mittelalterliche Altstadt von Rothenburg ob der Tauber zieht Touristen aus aller Welt an.
+      - text: Nürnberg
+        richtig: false
+        erklaerung: Nürnberg ist eine moderne Großstadt mit Christkindlesmarkt, aber ohne das Plönlein.
+      - text: Würzburg
+        richtig: false
+        erklaerung: Würzburg ist eine barocke Residenzstadt am Main.
+      - text: Füssen
+        richtig: false
+        erklaerung: Füssen liegt im Allgäu nahe Schloss Neuschwanstein.
+    quelle: https://de.wikipedia.org/wiki/Rothenburg_ob_der_Tauber
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_02_01_106
+    liga: de
+    paket: de_01_02_01
+    nr: 106
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_076
+    begriff: Dinkelsbühl
+    typ: dazu
+    frage: Welche mittelalterliche Stadt an der Romantischen Straße ist bekannt für ihr Kinderfest „Kinderzeche“ und das Münster St. Georg?
+    schwierigkeit: mittel
+    antworten:
+      - text: Kaufbeuren
+        richtig: false
+        erklaerung: In Kaufbeuren feiert man das Tänzelfest, nicht die Kinderzeche.
+      - text: Dinkelsbühl
+        richtig: true
+        erklaerung: Dinkelsbühl überstand den Zweiten Weltkrieg unzerstört und gilt als eine der schönsten Altstädte Deutschlands.
+      - text: Ingolstadt
+        richtig: false
+        erklaerung: Ingolstadt ist eine Großstadt an der Donau.
+      - text: Rosenheim
+        richtig: false
+        erklaerung: Rosenheim liegt in Oberbayern am Inn.
+    quelle: https://de.wikipedia.org/wiki/Dinkelsb%C3%BChl
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_107
+    liga: de
+    paket: de_01_02_01
+    nr: 107
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_077
+    begriff: Bad Wörishofen
+    typ: dazu
+    frage: In welcher Unterallgäuer Kurstadt entwickelte Pfarrer Sebastian Kneipp seine weltbekannte Wasser- und Heilkur?
+    schwierigkeit: leicht
+    antworten:
+      - text: Bad Kissingen
+        richtig: false
+        erklaerung: Bad Kissingen liegt in Unterfranken und war nicht Kneipps Wirkungsort.
+      - text: Bad Tölz
+        richtig: false
+        erklaerung: Bad Tölz liegt an der Isar in Oberbayern.
+      - text: Bad Wörishofen
+        richtig: true
+        erklaerung: Sebastian Kneipp wirkte über 40 Jahre lang in Bad Wörishofen und machte den Ort zum Zentrum der Kneipp-Therapie.
+      - text: Bad Reichenhall
+        richtig: false
+        erklaerung: Bad Reichenhall ist eine Salzstadt im Berchtesgadener Land.
+    quelle: https://de.wikipedia.org/wiki/Bad_W%C3%B6rishofen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_108
+    liga: de
+    paket: de_01_02_01
+    nr: 108
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_078
+    begriff: Kelheim
+    typ: dazu
+    frage: Bei welcher niederbayerischen Stadt liegen die monumentale Befreiungshalle und der berühmte Donaudurchbruch?
+    schwierigkeit: leicht
+    antworten:
+      - text: Passau
+        richtig: false
+        erklaerung: Passau liegt deutlich weiter östlich an der österreichischen Grenze.
+      - text: Aschaffenburg
+        richtig: false
+        erklaerung: Aschaffenburg liegt am Main in Unterfranken.
+      - text: Lindau (Bodensee)
+        richtig: false
+        erklaerung: Lindau liegt am Bodensee im äußersten Südwesten.
+      - text: Kelheim
+        richtig: true
+        erklaerung: Von Kelheim aus fahren Ausflugsschiffe durch die steilen Kalkfelsen direkt zum Kloster Weltenburg.
+    quelle: https://de.wikipedia.org/wiki/Kelheim
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_109
+    liga: de
+    paket: de_01_02_01
+    nr: 109
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_079
+    begriff: Burghausen
+    typ: dazu
+    frage: Über welcher oberbayerischen Stadt an der Salzach erstreckt sich mit über einem Kilometer die längste Burg der Welt?
+    schwierigkeit: leicht
+    antworten:
+      - text: Burghausen
+        richtig: true
+        erklaerung: Die gewaltige Burganlage von Burghausen misst genau 1.051 Meter Länge.
+      - text: Coburg
+        richtig: false
+        erklaerung: Die Veste Coburg ist zwar riesig, aber nicht die längste Burg der Welt.
+      - text: Nürnberg
+        richtig: false
+        erklaerung: Die Nürnberger Kaiserburg ist deutlich kürzer als die Burg zu Burghausen.
+      - text: Würzburg
+        richtig: false
+        erklaerung: Die Festung Marienberg in Würzburg hält nicht diesen Weltrekord.
+    quelle: https://de.wikipedia.org/wiki/Burghausen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_110
+    liga: de
+    paket: de_01_02_01
+    nr: 110
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_080
+    begriff: Altötting
+    typ: dazu
+    frage: Welche oberbayerische Kreisstadt ist mit ihrer Gnadenkapelle der bekannteste Marienwallfahrtsort Deutschlands?
+    schwierigkeit: leicht
+    antworten:
+      - text: Freising
+        richtig: false
+        erklaerung: Freising ist eine alte Bischofsstadt, aber nicht der berühmte Wallfahrtsort mit der Schwarzen Madonna.
+      - text: Altötting
+        richtig: true
+        erklaerung: Seit 1489 pilgern jedes Jahr Hunderttausende zur Schwarzen Madonna in Altötting.
+      - text: Erlangen
+        richtig: false
+        erklaerung: Erlangen ist eine evangelisch geprägte Hugenotten- und Universitätsstadt.
+      - text: Schweinfurt
+        richtig: false
+        erklaerung: Schweinfurt ist eine Industriestadt in Unterfranken.
+    quelle: https://de.wikipedia.org/wiki/Alt%C3%B6tting
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_111
+    liga: de
+    paket: de_01_02_01
+    nr: 111
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_081
+    begriff: Cham
+    typ: dazu
+    frage: Welche oberpfälzische Kreisstadt im Bayerischen Wald liegt in einer großen Schleife des Flusses Regen?
+    schwierigkeit: mittel
+    antworten:
+      - text: Lindau (Bodensee)
+        richtig: false
+        erklaerung: Lindau liegt ganz im Südwesten am Bodensee.
+      - text: Aschaffenburg
+        richtig: false
+        erklaerung: Aschaffenburg liegt am bayerischen Untermain.
+      - text: Cham
+        richtig: true
+        erklaerung: Das historische Biertor und der Fluss Regen prägen die Kreisstadt Cham nahe der tschechischen Grenze.
+      - text: Füssen
+        richtig: false
+        erklaerung: Füssen liegt im Ostallgäu an der Grenze zu Tirol.
+    quelle: https://de.wikipedia.org/wiki/Cham_(Oberpfalz)
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_02_01_112
+    liga: de
+    paket: de_01_02_01
+    nr: 112
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_082
+    begriff: Kronach
+    typ: dazu
+    frage: In welcher oberfränkischen Stadt unterhalb der Festung Rosenberg wurde der berühmte Maler Lucas Cranach der Ältere geboren?
+    schwierigkeit: mittel
+    antworten:
+      - text: Nürnberg
+        richtig: false
+        erklaerung: In Nürnberg lebte Albrecht Dürer, nicht Lucas Cranachs Geburtsort.
+      - text: Augsburg
+        richtig: false
+        erklaerung: In Augsburg wirkte die Malerfamilie Holbein.
+      - text: Würzburg
+        richtig: false
+        erklaerung: Würzburg war Wirkungsstätte von Tilman Riemenschneider und Balthasar Neumann.
+      - text: Kronach
+        richtig: true
+        erklaerung: Lucas Cranach benannte sich nach seiner Geburtsstadt Kronach im Frankenwald.
+    quelle: https://de.wikipedia.org/wiki/Kronach
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_113
+    liga: de
+    paket: de_01_02_01
+    nr: 113
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_083
+    begriff: Selb
+    typ: dazu
+    frage: Welche Stadt im Fichtelgebirge nahe der tschechischen Grenze ist deutschlandweit als „Porzellanstadt“ (Rosenthal) berühmt?
+    schwierigkeit: leicht
+    antworten:
+      - text: Selb
+        richtig: true
+        erklaerung: In Selb stehen das große Porzellanikon-Museum und die traditionsreiche Manufaktur Rosenthal.
+      - text: Schwabach
+        richtig: false
+        erklaerung: Schwabach ist als Goldschlägerstadt bekannt, nicht für Porzellan.
+      - text: Lichtenfels
+        richtig: false
+        erklaerung: Lichtenfels ist als Deutsche Korbstadt bekannt.
+      - text: Herzogenaurach
+        richtig: false
+        erklaerung: Herzogenaurach ist als Heimat von Adidas und Puma bekannt.
+    quelle: https://de.wikipedia.org/wiki/Selb
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_02_01_114
+    liga: de
+    paket: de_01_02_01
+    nr: 114
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_084
+    begriff: Marktredwitz
+    typ: dazu
+    frage: Welche Große Kreisstadt im Fichtelgebirge ist ein wichtiger Eisenbahnknoten im Nordosten Bayerns?
+    schwierigkeit: schwer
+    antworten:
+      - text: Starnberg
+        richtig: false
+        erklaerung: Starnberg liegt südwestlich von München am See.
+      - text: Marktredwitz
+        richtig: true
+        erklaerung: In Marktredwitz kreuzen sich wichtige Bahnstrecken Richtung Nürnberg, Hof, Regensburg und Tschechien.
+      - text: Sonthofen
+        richtig: false
+        erklaerung: Sonthofen liegt ganz im Süden im Oberallgäu.
+      - text: Mindelheim
+        richtig: false
+        erklaerung: Mindelheim liegt im Unterallgäu in Schwaben.
+    quelle: https://de.wikipedia.org/wiki/Marktredwitz
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_115
+    liga: de
+    paket: de_01_02_01
+    nr: 115
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_085
+    begriff: Weißenburg in Bayern
+    typ: dazu
+    frage: In welcher mittelfränkischen Stadt nahe dem Altmühltal wurde 1979 ein sensationeller römischer Schatzfund entdeckt?
+    schwierigkeit: mittel
+    antworten:
+      - text: Hof (Saale)
+        richtig: false
+        erklaerung: Hof liegt weit nördlich des römischen Limes.
+      - text: Passau
+        richtig: false
+        erklaerung: Passau war zwar auch eine Römerstadt, aber der berühmte Schatzfund von 1979 stammt aus Weißenburg.
+      - text: Weißenburg in Bayern
+        richtig: true
+        erklaerung: Das RömerMuseum und die ausgegrabenen römischen Thermen machen Weißenburg zu einer bedeutenden Römerstadt.
+      - text: Coburg
+        richtig: false
+        erklaerung: Coburg lag weit außerhalb des Römischen Reiches.
+    quelle: https://de.wikipedia.org/wiki/Wei%C3%9Fenburg_in_Bayern
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_02_01_116
+    liga: de
+    paket: de_01_02_01
+    nr: 116
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_086
+    begriff: Miltenberg
+    typ: dazu
+    frage: Welche Fachwerkstadt am bayerischen Untermain ist für den Marktplatz „Schnatterloch“ und das historische Gasthaus „Zum Riesen“ bekannt?
+    schwierigkeit: mittel
+    antworten:
+      - text: Passau
+        richtig: false
+        erklaerung: Passau liegt ganz im Südosten an der Donau.
+      - text: Füssen
+        richtig: false
+        erklaerung: Füssen liegt im Allgäu am Lech.
+      - text: Traunstein
+        richtig: false
+        erklaerung: Traunstein liegt im oberbayerischen Chiemgau.
+      - text: Miltenberg
+        richtig: true
+        erklaerung: Miltenberg liegt malerisch zwischen Spessart und Odenwald am Main.
+    quelle: https://de.wikipedia.org/wiki/Miltenberg
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_117
+    liga: de
+    paket: de_01_02_01
+    nr: 117
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_087
+    begriff: Lohr am Main
+    typ: dazu
+    frage: Welche Stadt am Spessart wirbt charmant als „Schneewittchenstadt“ und besitzt ein Spessartmuseum im Schloss?
+    schwierigkeit: mittel
+    antworten:
+      - text: Lohr am Main
+        richtig: true
+        erklaerung: Das Schloss von Lohr am Main zeigt unter anderem einen historischen „sprechenden Spiegel“.
+      - text: Kempten (Allgäu)
+        richtig: false
+        erklaerung: Kempten liegt weit im Süden im Allgäu.
+      - text: Straubing
+        richtig: false
+        erklaerung: Straubing liegt in Niederbayern an der Donau.
+      - text: Erding
+        richtig: false
+        erklaerung: Erding liegt nordöstlich von München.
+    quelle: https://de.wikipedia.org/wiki/Lohr_am_Main
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_118
+    liga: de
+    paket: de_01_02_01
+    nr: 118
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_088
+    begriff: Eichstätt
+    typ: dazu
+    frage: Welche barocke Bischofs- und Universitätsstadt liegt mitten im Naturpark Altmühltal?
+    schwierigkeit: leicht
+    antworten:
+      - text: Würzburg
+        richtig: false
+        erklaerung: Würzburg liegt am Main in Unterfranken, nicht im Altmühltal.
+      - text: Eichstätt
+        richtig: true
+        erklaerung: In Eichstätt befindet sich die einzige katholische Universität im deutschsprachigen Raum.
+      - text: Bayreuth
+        richtig: false
+        erklaerung: Bayreuth liegt in Oberfranken am Roten Main.
+      - text: Rosenheim
+        richtig: false
+        erklaerung: Rosenheim liegt in Oberbayern am Inn.
+    quelle: https://de.wikipedia.org/wiki/Eichst%C3%A4tt
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_119
+    liga: de
+    paket: de_01_02_01
+    nr: 119
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_089
+    begriff: Schrobenhausen
+    typ: dazu
+    frage: Welche oberbayerische Stadt zwischen Augsburg und Ingolstadt ist deutschlandweit für ihren Spargel berühmt?
+    schwierigkeit: leicht
+    antworten:
+      - text: Garmisch-Partenkirchen
+        richtig: false
+        erklaerung: Garmisch-Partenkirchen liegt hoch in den Alpen ohne Spargelfelder.
+      - text: Hof (Saale)
+        richtig: false
+        erklaerung: Hof liegt im kühlen Nordosten Oberfrankens.
+      - text: Schrobenhausen
+        richtig: true
+        erklaerung: Das Schrobenhausener Land ist das bekannteste Spargelanbaugebiet in ganz Bayern.
+      - text: Selb
+        richtig: false
+        erklaerung: Selb im Fichtelgebirge ist als Porzellanstadt bekannt.
+    quelle: https://de.wikipedia.org/wiki/Schrobenhausen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_02_01_120
+    liga: de
+    paket: de_01_02_01
+    nr: 120
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_090
+    begriff: Mindelheim
+    typ: dazu
+    frage: Welche Kreisstadt des Unterallgäus ist berühmt für das historische Frundsbergfest alle drei Jahre?
+    schwierigkeit: mittel
+    antworten:
+      - text: Bamberg
+        richtig: false
+        erklaerung: Bamberg liegt in Oberfranken ohne Frundsbergfest.
+      - text: Passau
+        richtig: false
+        erklaerung: Passau liegt in Niederbayern an der Donau.
+      - text: Aschaffenburg
+        richtig: false
+        erklaerung: Aschaffenburg liegt am bayerischen Untermain.
+      - text: Mindelheim
+        richtig: true
+        erklaerung: Alle drei Jahre erinnert Mindelheim mit einem großen historischen Fest an den Landsknechtsführer Georg von Frundsberg.
+    quelle: https://de.wikipedia.org/wiki/Mindelheim
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_02_01_121
+    liga: de
+    paket: de_01_02_01
+    nr: 121
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_091
+    begriff: Marktoberdorf
+    typ: dazu
+    frage: Welche Kreisstadt des Landkreises Ostallgäu ist der Stammsitz des weltbekannten Traktorenherstellers Fendt?
+    schwierigkeit: mittel
+    antworten:
+      - text: Marktoberdorf
+        richtig: true
+        erklaerung: Die grünen Fendt-Traktoren laufen seit Generationen in Marktoberdorf vom Band.
+      - text: Ingolstadt
+        richtig: false
+        erklaerung: In Ingolstadt baut Audi Autos, keine Fendt-Traktoren.
+      - text: Dingolfing
+        richtig: false
+        erklaerung: In Dingolfing baut BMW Autos.
+      - text: Schweinfurt
+        richtig: false
+        erklaerung: Schweinfurt ist für Kugellager bekannt, nicht für Fendt-Traktoren.
+    quelle: https://de.wikipedia.org/wiki/Marktoberdorf
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: 2 objašnjenja samo niječu (bez nove činjenice)"
+  - id: duell_de_01_02_01_122
+    liga: de
+    paket: de_01_02_01
+    nr: 122
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_092
+    begriff: Immenstadt im Allgäu
+    typ: dazu
+    frage: Welche Allgäuer Stadt liegt direkt am Großen Alpsee und ist bekannt für den harten Triathlon „Allgäu Triathlon“?
+    schwierigkeit: mittel
+    antworten:
+      - text: Roth
+        richtig: false
+        erklaerung: In Roth in Mittelfranken findet die Challenge Roth statt, nicht der Allgäu Triathlon.
+      - text: Immenstadt im Allgäu
+        richtig: true
+        erklaerung: "Zwischen Illertal und Großem Alpsee liegt die älteste Stadt des Oberallgäus: Immenstadt."
+      - text: Hof (Saale)
+        richtig: false
+        erklaerung: Hof liegt ganz im Nordosten Bayerns.
+      - text: Amberg
+        richtig: false
+        erklaerung: Amberg liegt in der Oberpfalz an der Vils.
+    quelle: https://de.wikipedia.org/wiki/Immenstadt_im_Allg%C3%A4u
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_02_01_123
+    liga: de
+    paket: de_01_02_01
+    nr: 123
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_093
+    begriff: Vilshofen an der Donau
+    typ: dazu
+    frage: Welche niederbayerische Stadt an der Donau ist traditionell Schauplatz des politischen Aschermittwochs der bayerischen SPD?
+    schwierigkeit: mittel
+    antworten:
+      - text: Passau
+        richtig: false
+        erklaerung: In Passau hält traditionell die CSU ihren politischen Aschermittwoch ab.
+      - text: Augsburg
+        richtig: false
+        erklaerung: Augsburg liegt in Schwaben weit westlich von Niederbayern.
+      - text: Vilshofen an der Donau
+        richtig: true
+        erklaerung: Jedes Jahr am Aschermittwoch trifft sich die bayerische SPD im Wolferstetter Keller in Vilshofen.
+      - text: Bayreuth
+        richtig: false
+        erklaerung: Bayreuth liegt in Oberfranken.
+    quelle: https://de.wikipedia.org/wiki/Vilshofen_an_der_Donau
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_02_01_124
+    liga: de
+    paket: de_01_02_01
+    nr: 124
+    katalog_code: 01.02.02
+    gruppe: "01.02"
+    begriff_code: 01.02.02_094
+    begriff: Plattling
+    typ: dazu
+    frage: Welche niederbayerische Stadt kurz vor der Isarmündung ist ein wichtiger ICE-Bahnhof zwischen Regensburg und Passau?
+    schwierigkeit: mittel
+    antworten:
+      - text: Füssen
+        richtig: false
+        erklaerung: Füssen liegt am Ende einer Regionalbahnstrecke im Allgäu ohne ICE-Halt.
+      - text: Lindau (Bodensee)
+        richtig: false
+        erklaerung: Lindau liegt am Bodensee ohne ICE-Knoten Richtung Wien.
+      - text: Miltenberg
+        richtig: false
+        erklaerung: Miltenberg liegt an einer Regionalbahnstrecke am Untermain.
+      - text: Plattling
+        richtig: true
+        erklaerung: In Plattling halten ICE-Züge Richtung Wien und München, zudem ist die Stadt bei Flusssurfern bekannt.
+    quelle: https://de.wikipedia.org/wiki/Plattling
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true

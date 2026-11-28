@@ -1,0 +1,49 @@
+# Tag 60 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Mainz – Sylt: 714 km über Koblenz
+#   Mainz – Cottbus: 733 km über Heidelberg, Berlin
+#   Sylt – Cottbus: 712 km über Leipzig
+format: 2
+tag: 60
+netz: de
+stationen:
+  - mainz
+  - sylt
+  - cottbus
+trassen:
+  mainz>sylt:
+    ueber: [koblenz]
+    km: 714
+    ids: [mainz, wiesbaden, koblenz, siegen, paderborn, hannover, lueneburg, hamburg, kiel, flensburg, sylt]
+  sylt>mainz:
+    ueber: [koblenz]
+    km: 714
+    ids: [sylt, flensburg, kiel, hamburg, lueneburg, hannover, paderborn, siegen, koblenz, wiesbaden, mainz]
+  mainz>cottbus:
+    ueber: [heidelberg, berlin]
+    km: 733
+    ids: [mainz, mannheim, heidelberg, wuerzburg, bamberg, bayreuth, jena, halle, wittenberg, potsdam, berlin, cottbus]
+  cottbus>mainz:
+    ueber: [berlin, heidelberg]
+    km: 733
+    ids: [cottbus, berlin, potsdam, wittenberg, halle, jena, bayreuth, bamberg, wuerzburg, heidelberg, mannheim, mainz]
+  sylt>cottbus:
+    ueber: [leipzig]
+    km: 712
+    ids: [sylt, flensburg, kiel, luebeck, schwerin, magdeburg, halle, leipzig, wittenberg, cottbus]
+  cottbus>sylt:
+    ueber: [leipzig]
+    km: 712
+    ids: [cottbus, wittenberg, leipzig, halle, magdeburg, schwerin, luebeck, kiel, flensburg, sylt]
+hinfahrt:
+  - kat_e01_12_05_07
+  - kat_e01_03_05_09
+  - italienische_gerichte
+  - ozeane
+  - kat_e01_20_06_09
+  - kat_e01_10_03_09
+  - kat_e01_15_04_08
+  - kat_e01_13_02_08
+routenfrage:
+  ersetzt_platz: 7

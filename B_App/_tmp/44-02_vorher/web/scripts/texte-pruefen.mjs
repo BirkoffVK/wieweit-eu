@@ -1,0 +1,115 @@
+// Sprint 37 – čuvar tekstova (odluka Kresimira 25. 11. 2026: tekst sučelja nikad izravno u kodu).
+// npm run texte:pruefen   (iz B_App/web)
+// 1) traži njemački tekst koji je ostao u .ts/.tsx (JSX tekst i string literali);
+// 2) traži ključeve iz texte/de-DE.json koje nitko ne koristi;
+// 3) provjerava da ostali jezici (texte/*.json) nemaju ključeve kojih nema u de-DE;
+// 4) provjerava da vozila, stupnjevi i Erfolgi iz content/ imaju tekst u de-DE (novi id = novi ključ).
+// Iznimke: redak s komentarom `texte:ignore`, blok između `texte:ignore-start` i `texte:ignore-end`.
+// Ne provjeravaju se datoteke koje se kopiraju na server (lib/erkennen, felder, netz, fahrt, typen) ni lib/dreieck (Testmodus).
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { adminTexteJs } from "./texte-admin.mjs";
+
+const WEB = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const PRESKOCI = new Set(["lib/texte.ts", "lib/erkennen.ts", "lib/felder.ts", "lib/netz.ts", "lib/fahrt.ts", "lib/typen.ts", "lib/dreieck.ts", "lib/regionen.ts"]); // regionen.ts: generirani nazivi mjesta (GeoNames)
+// ključevi koji se slažu u kodu (npr. server.<kod>) – ne javljaju se kao nekorišteni
+const DINAMICKI = ["server.", "duell.thema_", "duell.bereich_", "fahrzeug.", "stufe_mat.", "erfolg_gruppe.", "erfolge.fehler_", "klient.", "fahrscheine.fehler_", "gruppe.fehler_", "admin.es_fehler_", "admin.es_bereich_", "admin.es_h_", "admin.ef_g_", "admin.ef_fehler_", "admin.eb_h_", "admin.pa_fehler_"]; // klient.*: skripta Workera u pregledniku (T("…") bez prefiksa)
+
+function datoteke(dir) {
+  const out = [];
+  for (const e of fs.readdirSync(path.join(WEB, dir), { withFileTypes: true })) {
+    const rel = path.posix.join(dir, e.name);
+    if (e.isDirectory()) out.push(...datoteke(rel));
+    else if (/\.(ts|tsx)$/.test(e.name) && !PRESKOCI.has(rel)) out.push(rel);
+  }
+  return out;
+}
+
+const NJEM = /[äöüßÄÖÜ„“]|\b[A-ZÄÖÜ][a-zäöüß]{2,}\b.*\b[a-zäöüß]{2,}\b/;
+const NIJE_TEKST = /^(\s*|[\w\-./:#@?=&%{}$[\]()*,|+]+|var\(.*|rgba?\(.*)$/;
+const nalazi = [];
+const koristeni = new Set();
+for (const rel of [...datoteke("app"), ...datoteke("components"), ...datoteke("lib")]) {
+  const redovi = fs.readFileSync(path.join(WEB, rel), "utf8").split(/\r?\n/);
+  let ignor = false;
+  redovi.forEach((red, i) => {
+    for (const m of red.matchAll(/\bt[nx]?\(\s*"([a-z0-9_.]+)"/g)) koristeni.add(m[1]);
+    for (const m of red.matchAll(/"([a-z][a-z0-9_]*\.[a-z0-9_.]+)"/g)) koristeni.add(m[1]); // ključ u tablici (TextKey)
+    if (red.includes("texte:ignore-start")) ignor = true;
+    if (red.includes("texte:ignore-end")) return void (ignor = false);
+    if (ignor || red.includes("texte:ignore")) return;
+    const s = red.trim();
+    if (!s || s.startsWith("//") || s.startsWith("*") || s.startsWith("/*") || s.startsWith("{/*") || s.startsWith("import ")) return;
+    const kod = red.replace(/\{\/\*.*?\*\/\}/g, "").replace(/\s\/\/\s.*$/, "");
+    let nalaz = null;
+    for (const m of kod.matchAll(/"((?:[^"\\]|\\.)*)"|`((?:[^`\\]|\\.)*)`/g)) {
+      const v = (m[1] ?? m[2] ?? "").replace(/\$\{[^}]*\}/g, " ");
+      if (NIJE_TEKST.test(v) || /^[a-z0-9_.]+$/.test(v)) continue;
+      if (/^(use client|en-CA|[a-z]{2}(-[A-Z]{2})?)$/.test(v)) continue;
+      if (NJEM.test(v) || /^[A-ZÄÖÜ][a-zäöüß]+[.!?]?$/.test(v.trim())) nalaz = v;
+    }
+    // JSX tekst između oznaka, i unutar uvjeta {x && <span>…</span>}
+    for (const m of kod.matchAll(/>([^<>]*)</g)) {
+      if (/\{[^}]*$/.test(m[1]) || /^[^{]*\}/.test(m[1])) continue; // dio izraza, ne tekst
+      const v = m[1].replace(/\{[^{}]*\}/g, " ").trim();
+      if (/[A-Za-zÄÖÜäöüß]{3,}/.test(v) && !/[=;()&|]|^[,:]|^[\w$.]+$|\bnew\b/.test(v) && !nalaz) nalaz = v;
+    }
+    // JSX tekst: ono što ostane izvan {…} i <…>
+    const jsx = kod.replace(/\{[^{}]*\}/g, " ").replace(/<[^<>]*>/g, " ");
+    const kodRed =
+      /^\s*[a-z_$][\w$]*\??:\s/.test(jsx) || // svojstvo objekta
+      /(\{|\*\/\})\s*$/.test(jsx) || // blok / kraj komentara
+      /\?\.|\s\?\s|&&|\|\||\bas\b/.test(jsx) || // izraz
+      /=>|[;=(]|^\s*(return|const|let|if|else|case|export|function|type|break|default|await|throw|try|declare|interface)\b/.test(jsx);
+    if (!nalaz && !kodRed && /^\s*[^\s=:;,(){}[\]<>/'"`|&?.!+\-*]/.test(jsx)) {
+      const tekst = jsx.trim();
+      if (/[A-Za-zÄÖÜäöüß]{3,}/.test(tekst) && !/^[a-z_$][\w$.]*,?$/.test(tekst) && !/^[A-Z][\w$]*,?$/.test(tekst)) nalaz = tekst;
+    }
+    if (nalaz) nalazi.push(`${rel}:${i + 1}: ${nalaz.slice(0, 90)}`);
+  });
+}
+
+// ključevi koje koristi Worker (javne stranice) – isti izvor tekstova; T("…") / Tn("…") u worker/src
+const WORKER = path.resolve(WEB, "../worker/src");
+if (fs.existsSync(WORKER))
+  for (const f of fs.readdirSync(WORKER).filter((f) => f.endsWith(".ts")))
+    for (const m of fs.readFileSync(path.join(WORKER, f), "utf8").matchAll(/\b(?:T|Tn)\(\s*"([a-z0-9_.]+)"|"([a-z][a-z0-9_]*\.[a-z0-9_.]+)"/g)) koristeni.add(m[1] ?? m[2]);
+
+// admin (statična stranica): ključevi u admin/*.js (T("…") / Tn("…")) i index.html (data-t…="…"); admin/texte.js mora biti svjež
+const ADMIN = path.resolve(WEB, "../admin");
+let adminZastario = false;
+if (fs.existsSync(ADMIN)) {
+  for (const f of fs.readdirSync(ADMIN).filter((f) => /\.(js|html)$/.test(f) && f !== "texte.js"))
+    for (const m of fs.readFileSync(path.join(ADMIN, f), "utf8").matchAll(/\b(?:T|Tn)\(\s*"([a-z0-9_.]+)"|data-t(?:-[a-z-]+)?="([a-z0-9_.]+)"|"(admin\.[a-z0-9_.]+)"/g))
+      koristeni.add(m[1] ?? m[2] ?? m[3]);
+  const p = path.join(ADMIN, "texte.js");
+  adminZastario = !fs.existsSync(p) || fs.readFileSync(p, "utf8") !== adminTexteJs();
+}
+
+const texteDir = path.join(WEB, "texte");
+const de = JSON.parse(fs.readFileSync(path.join(texteDir, "de-DE.json"), "utf8"));
+const nekoristeni = Object.keys(de).filter((k) => !koristeni.has(k) && !DINAMICKI.some((p) => k.startsWith(p)));
+const visak = [];
+for (const f of fs.readdirSync(texteDir).filter((f) => f.endsWith(".json") && f !== "de-DE.json")) {
+  const j = JSON.parse(fs.readFileSync(path.join(texteDir, f), "utf8"));
+  for (const k of Object.keys(j)) if (!(k in de) && !k.startsWith("_")) visak.push(`${f}: ${k}`); // _basis (44-01): osnova datoteke „samo razlike“
+}
+
+// 4) sadržaj: svako vozilo (regeln.yaml) mora imati tekst u de-DE (tekst po id-u)
+const sadrzaj = [];
+const CONTENT = path.resolve(WEB, "../content");
+for (const red of fs.readFileSync(path.join(CONTENT, "regeln.yaml"), "utf8").split(/\r?\n/)) {
+  const m = /^\s*(?:- |jackpot: )\{ id: (\w+),.*\bname:/.exec(red);
+  if (m && /ab_seltenheit|^jackpot/.test(red) && !(`fahrzeug.${m[1]}` in de)) sadrzaj.push(`regeln.yaml: fahrzeug.${m[1]}`);
+}
+// Erfolge (37-06): nazivi i tekstovi žive u bazi (admin → Erfolge), ne u datoteci jezika
+
+console.log(`Tekstova u de-DE.json: ${Object.keys(de).length}`);
+if (nalazi.length) console.log(`\nMoguć tekst u kodu (${nalazi.length}):\n  ` + nalazi.join("\n  "));
+if (nekoristeni.length) console.log(`\nNekorišteni ključevi (${nekoristeni.length}):\n  ` + nekoristeni.join("\n  "));
+if (sadrzaj.length) console.log(`\nSadržaj bez teksta u de-DE (${sadrzaj.length}) – dodati u texte/de-DE.json:\n  ` + sadrzaj.join("\n  "));
+if (adminZastario) console.log("\nadmin/texte.js je zastario – pokreni npm run texte:admin");
+if (visak.length) console.log(`\nKljučevi kojih nema u de-DE (${visak.length}):\n  ` + visak.join("\n  "));
+if (!nalazi.length && !nekoristeni.length && !visak.length && !sadrzaj.length && !adminZastario) console.log("Sve u redu.");
+process.exitCode = nalazi.length || visak.length || sadrzaj.length || adminZastario ? 1 : 0;

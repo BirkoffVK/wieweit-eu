@@ -15,37 +15,70 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 18 Fußball – Vereine, Stadien & Legenden.xlsx#18.01
-stand: 2026-11-20
+quelle: 18 Fußball – Vereine, Stadien & Legenden - prosirena verzija.xlsx#18.01
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 10
 frage_quelle: Nenne einen bekannten Verein der 1. Fußball-Bundesliga.
 antworten:
-  - { code: 18.01.01_001, name: FC Bayern München, aliase: [ Bayern München ], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 18.01.01_002, name: Borussia Dortmund, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 18.01.01_003, name: Bayer 04 Leverkusen, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 18.01.01_004, name: RB Leipzig, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 18.01.01_005, name: VfB Stuttgart, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 18.01.01_006, name: Eintracht Frankfurt, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 18.01.01_007, name: Borussia Mönchengladbach, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 18.01.01_008, name: Werder Bremen, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 18.01.01_009, name: SC Freiburg, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 18.01.01_010, name: VfL Wolfsburg, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 18.01.01_011, name: 1. FC Union Berlin, aliase: [ Union Berlin ], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 18.01.01_012, name: 1. FSV Mainz 05, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 18.01.01_013, name: TSG 1899 Hoffenheim, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 18.01.01_014, name: FC Augsburg, aliase: [ Augsburg ], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 18.01.01_015, name: 1. FC Köln, aliase: [ Köln ], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 18.01.01_016, name: Hamburger SV, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 18.01.01_017, name: FC St. Pauli, aliase: [ St. Pauli ], pv_monat: 1254, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 18.01.01_018, name: 1. FC Heidenheim, aliase: [ Heidenheim ], pv_monat: 1028, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 18.01.01_019, name: Hertha BSC, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 18.01.01_020, name: FC Schalke 04, aliase: [ Schalke 04 ], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 18.01.01_021, name: VfL Bochum, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
-  - { code: 18.01.01_022, name: 1. FC Nürnberg, aliase: [ Nürnberg ], pv_monat: 465, status: Pregled, pv_quelle: rang }
-  - { code: 18.01.01_023, name: Hannover 96, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
-  - { code: 18.01.01_024, name: Arminia Bielefeld, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
-  - { code: 18.01.01_025, name: 1. FC Kaiserslautern, aliase: [ Kaiserslautern ], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 18.01.01_001, name: FC Bayern München, aliase: [ Bayern München, Bayern, FCB ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_002, name: Borussia Dortmund, aliase: [ BVB, Dortmund ], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_003, name: Bayer 04 Leverkusen, aliase: [ Bayer Leverkusen, Leverkusen ], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_004, name: RB Leipzig, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_005, name: VfB Stuttgart, aliase: [ Stuttgart, VfB ], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_006, name: Eintracht Frankfurt, aliase: [ Frankfurt, SGE ], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_007, name: Borussia Mönchengladbach, aliase: [ Gladbach, Mönchengladbach, BMG ], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_008, name: Werder Bremen, aliase: [ SV Werder Bremen, Werder ], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_009, name: SC Freiburg, aliase: [ Freiburg ], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_010, name: VfL Wolfsburg, aliase: [ Wolfsburg ], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_011, name: 1. FC Union Berlin, aliase: [ Union Berlin, Union ], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_012, name: 1. FSV Mainz 05, aliase: [ Mainz 05, Mainz ], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_013, name: TSG 1899 Hoffenheim, aliase: [ TSG Hoffenheim, Hoffenheim ], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_014, name: FC Augsburg, aliase: [ Augsburg, FCA ], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_015, name: 1. FC Köln, aliase: [ Köln, Effzeh ], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_016, name: Hamburger SV, aliase: [ HSV ], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_017, name: FC St. Pauli, aliase: [ St. Pauli ], pv_monat: 1254, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 18.01.01_018, name: 1. FC Heidenheim, aliase: [ Heidenheim ], pv_monat: 1028, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 18.01.01_019, name: Hertha BSC, aliase: [ Hertha ], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_020, name: FC Schalke 04, aliase: [ Schalke 04, Schalke, S04 ], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_021, name: VfL Bochum, aliase: [ Bochum ], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_022, name: 1. FC Nürnberg, aliase: [ Nürnberg, Der Club ], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_023, name: Hannover 96, aliase: [ H96 ], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_024, name: Arminia Bielefeld, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_025, name: 1. FC Kaiserslautern, aliase: [ Kaiserslautern, FCK ], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_026, name: MSV Duisburg, aliase: [ Duisburg ], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_027, name: Eintracht Braunschweig, aliase: [ Braunschweig ], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_028, name: TSV 1860 München, aliase: [ 1860 München, Sechzig ], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_029, name: Karlsruher SC, aliase: [ KSC ], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_030, name: Fortuna Düsseldorf, aliase: [ Fortuna ], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_031, name: FC Hansa Rostock, aliase: [ Hansa Rostock ], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_032, name: Energie Cottbus, aliase: [ Cottbus ], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_033, name: SV Darmstadt 98, aliase: [ Darmstadt 98, Darmstadt ], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_034, name: SpVgg Greuther Fürth, aliase: [ Greuther Fürth ], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_035, name: SC Paderborn 07, aliase: [ Paderborn ], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_036, name: Holstein Kiel, aliase: [ Kiel ], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_037, name: FC Ingolstadt 04, aliase: [ Ingolstadt ], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_038, name: Dynamo Dresden, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_039, name: KFC Uerdingen 05, aliase: [ Bayer Uerdingen ], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_040, name: SV Waldhof Mannheim, aliase: [ Waldhof Mannheim ], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_041, name: Kickers Offenbach, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_042, name: Rot-Weiss Essen, aliase: [ RWE ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_043, name: Alemannia Aachen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_044, name: 1. FC Saarbrücken, aliase: [ Saarbrücken ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_045, name: SG Wattenscheid 09, aliase: [ Wattenscheid ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_046, name: SpVgg Unterhaching, aliase: [ Unterhaching ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_047, name: Stuttgarter Kickers, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_048, name: SSV Ulm 1846, aliase: [ Ulm ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_049, name: Wuppertaler SV, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_050, name: Tennis Borussia Berlin, aliase: [ TeBe ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_051, name: Rot-Weiß Oberhausen, aliase: [ RWO ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_052, name: FC 08 Homburg, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_053, name: Blau-Weiß 90 Berlin, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_054, name: SC Fortuna Köln, aliase: [ Fortuna Köln ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_055, name: Preußen Münster, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_056, name: VfB Leipzig, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_057, name: SC Tasmania 1900 Berlin, aliase: [ Tasmania Berlin ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.01.01_058, name: Borussia Neunkirchen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

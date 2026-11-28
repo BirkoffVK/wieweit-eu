@@ -10,8 +10,8 @@ import { IconDuell, IconFreunde, IconHeute, IconMehr, IconReisen } from "./Icons
 
 import { t, tn, type TextKey } from "@/lib/texte";
 // Test 24. 11. 2026: „erfolge“ = vlastita stranica Erfolge & Bahnpunkte (iz Fahrgasta)
-export type Ansicht = "heute" | "ligen" | "duell" | "karte" | "mehr" | "fahrgast" | "regeln" | "erfolge";
-export const ANSICHTEN: Ansicht[] = ["heute", "ligen", "duell", "karte", "mehr", "fahrgast", "regeln", "erfolge"];
+export type Ansicht = "heute" | "ligen" | "duell" | "karte" | "mehr" | "fahrgast" | "regeln" | "erfolge" | "statistik"; // 37-10: stranica Statistik (iz Fahrgasta)
+export const ANSICHTEN: Ansicht[] = ["heute", "ligen", "duell", "karte", "mehr", "fahrgast", "regeln", "erfolge", "statistik"];
 
 // lokalno (npm run mobil) nema Workera: NEXT_PUBLIC_WIEWEIT_REISEN_URL može pokazati npr. na `npx wrangler dev`
 export const REISEN_URL = process.env.NEXT_PUBLIC_WIEWEIT_REISEN_URL || "/de/reisen/";

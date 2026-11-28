@@ -15,46 +15,87 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 05 Urlaub & Reisen.xlsx#05.06
-stand: 2026-11-19
+quelle: 05 Urlaub & Reisen - prosirena verzija.xlsx#05.06
+stand: 2026-11-27
 pv_zeitraum: 60 dana do 2026-11-19
 leichtigkeit: 6
 frage_quelle: Nenne eine bekannte Hotelkette in Deutschland oder Europa.
 antworten:
-  - { code: 05.06.08_010, name: Mövenpick, aliase: [], pv_monat: 3570, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.08_015, name: Motel One, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.08_025, name: Hyatt, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.08_012, name: Leonardo Hotels, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.08_016, name: B&B Hotels, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.08_011, name: NH Hotels, aliase: [], artikel: NH Hotel Group, pv_monat: 780, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.08_023, name: H-Hotels, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.08_019, name: Radisson Blu, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.08_017, name: Premier Inn, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.08_022, name: Dorint, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.08_018, name: Best Western, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.08_029, name: A&O Hotels and Hostels, aliase: [], artikel: A&O Hostels, pv_monat: 420, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 05.06.08_032, name: Lindner Hotels, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.08_003, name: Holiday Inn, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.08_007, name: Novotel, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.08_008, name: Sofitel, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.08_027, name: Four Points by Sheraton, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.08_026, name: Sheraton, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Pregled }
-  - { code: 05.06.08_001, name: Marriott, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 05.06.08_002, name: Hilton, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 05.06.08_004, name: InterContinental, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 05.06.08_005, name: ibis, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 05.06.08_006, name: Mercure, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 05.06.08_009, name: Pullman, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 05.06.08_013, name: Steigenberger, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 05.06.08_014, name: IntercityHotel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 05.06.08_020, name: Radisson, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 05.06.08_021, name: Park Inn by Radisson, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 05.06.08_024, name: Hampton by Hilton, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 05.06.08_028, name: Scandic, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 05.06.08_030, name: MEININGER Hotels, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 05.06.08_031, name: Ruby Hotels, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled, jackpot: true }
-  - { code: 05.06.08_033, name: INNSiDE by Meliá, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 05.06.08_034, name: TRYP by Wyndham, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.06.08_010, name: Mövenpick, aliase: [ Movenpick ], pv_monat: 3570, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.08_015, name: Motel One, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.08_025, name: Hyatt, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.08_012, name: Leonardo Hotels, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.08_016, name: B&B Hotels, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.08_011, name: NH Hotels, aliase: [], artikel: NH Hotel Group, pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.08_023, name: H-Hotels, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.08_019, name: Radisson Blu, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.08_017, name: Premier Inn, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.08_022, name: Dorint, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.08_018, name: Best Western, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.08_029, name: A&O Hotels and Hostels, aliase: [], artikel: A&O Hostels, pv_monat: 420, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.06.08_032, name: Lindner Hotels, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.08_003, name: Holiday Inn, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.08_007, name: Novotel, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.08_008, name: Sofitel, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.08_027, name: Four Points by Sheraton, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.08_026, name: Sheraton, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.08_001, name: Marriott, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.06.08_002, name: Hilton, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.06.08_004, name: InterContinental, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.06.08_005, name: ibis, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.06.08_006, name: Mercure, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.06.08_009, name: Pullman, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.06.08_013, name: Steigenberger, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.06.08_014, name: IntercityHotel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.08_020, name: Radisson, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.06.08_021, name: Park Inn by Radisson, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.08_024, name: Hampton by Hilton, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.08_028, name: Scandic, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.08_030, name: MEININGER Hotels, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.08_031, name: Ruby Hotels, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 05.06.08_033, name: INNSiDE by Meliá, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.08_034, name: TRYP by Wyndham, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.08_035, name: Accor, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.08_036, name: Kempinski, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.08_037, name: Ritz-Carlton, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.08_038, name: Four Seasons, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.08_039, name: Mandarin Oriental, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.08_040, name: Waldorf Astoria, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.08_041, name: Westin, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.08_042, name: W Hotels, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.08_043, name: Courtyard by Marriott, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.08_044, name: Moxy Hotels, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.08_045, name: Crowne Plaza, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.08_046, name: Holiday Inn Express, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.08_047, name: ibis budget, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.08_048, name: ibis Styles, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.08_049, name: Adagio, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.08_050, name: Riu Hotels, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.08_051, name: Iberostar, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.08_052, name: Meliá, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.08_053, name: Barceló, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.08_054, name: NH Collection, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.08_055, name: Maritim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.08_056, name: Ramada, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.08_057, name: Wyndham, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.08_058, name: Super 8, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.08_059, name: Prizeotel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.08_060, name: 25hours Hotels, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.08_061, name: Pentahotels, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.08_062, name: Fleming's, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.08_063, name: Arcotel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.08_064, name: Austria Trend Hotels, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.08_065, name: Falkensteiner, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.08_066, name: Jufa Hotels, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.08_067, name: A-ROSA Resorts, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.08_068, name: Travel Charme, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.08_069, name: Upstalsboom, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.08_070, name: Romantik Hotels, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.08_071, name: Relais & Châteaux, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.08_072, name: Ringhotels, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.08_073, name: Generator Hostels, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.08_074, name: easyHotel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.08_075, name: CitizenM, aliase: [], pv_monat: null, status: Aktivno }

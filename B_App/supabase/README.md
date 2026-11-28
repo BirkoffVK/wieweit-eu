@@ -4,7 +4,11 @@ Odluke o hostingu (17. 11. 2026): stranica ostaje statična (Cloudflare), pravil
 odgovori se provjeravaju na serveru, računi glase na dabrory.games.
 
 - Projekt: **wieweit-dev** (organizacija dabrory.games, Free, Central EU / Frankfurt)
-- URL: `https://fjbgvvpywfjjprdkdnxv.supabase.co`
+- URL: **`https://auth.wieweit.com`** (javna adresa, Custom Domain od 28. 11. 2026 – CNAME u Cloudflareu na
+  `fjbgvvpywfjjprdkdnxv.supabase.co`; Sprint 43-01). Koriste je igra, Worker, admin i skripte. Unutarnja adresa
+  `https://fjbgvvpywfjjprdkdnxv.supabase.co` i dalje radi (Edge Functions je dobivaju same, pg_cron i Paddle webhook je
+  još koriste). Pri prelasku na novi projekt (Sprint 51) mijenja se samo CNAME, a cron i webhook se postavljaju iznova.
+  U CLI naredbama (`--remote=` / `--project-ref`) ostaje oznaka projekta `fjbgvvpywfjjprdkdnxv`.
 - Ključevi: **publishable** (`sb_publishable_…`) smije u preglednik; **secret** (`sb_secret_…`) samo u `web/.env.local`
   (ne ide u git, nikad s prefiksom `NEXT_PUBLIC_`), nikad u chat.
 

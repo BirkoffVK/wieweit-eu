@@ -15,36 +15,76 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 13 Fernsehen, Film & Serien.xlsx#13.03
-stand: 2026-11-20
+quelle: 13 Fernsehen, Film & Serien - prosirena verzija.xlsx#13.03
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 10
 frage_quelle: Nenne eine bekannte Casting- oder Reality-Show im deutschen TV.
 antworten:
-  - { code: 13.03.04_001, name: Deutschland sucht den Superstar, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 13.03.04_002, name: Germany's Next Topmodel, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 13.03.04_003, name: The Voice of Germany, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 13.03.04_004, name: Das Supertalent, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 13.03.04_005, name: Let's Dance, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 13.03.04_006, name: Ich bin ein Star – Holt mich hier raus!, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 13.03.04_007, name: Promi Big Brother, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 13.03.04_008, name: Big Brother, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 13.03.04_009, name: Der Bachelor, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 13.03.04_010, name: Die Bachelorette, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 13.03.04_011, name: Love Island, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 13.03.04_012, name: Temptation Island, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 13.03.04_013, name: Das Sommerhaus der Stars, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 13.03.04_014, name: Kampf der Realitystars, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 13.03.04_015, name: Are You The One?, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 13.03.04_016, name: Bauer sucht Frau, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 13.03.04_017, name: Die Höhle der Löwen, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 13.03.04_018, name: Die Alm, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 13.03.04_019, name: Das perfekte Dinner, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 13.03.04_020, name: Shopping Queen, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 13.03.04_021, name: Topmodel, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
-  - { code: 13.03.04_022, name: The Masked Singer, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
-  - { code: 13.03.04_023, name: Die Verräter, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 13.03.04_024, name: Ninja Warrior Germany, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 13.03.04_001, name: Deutschland sucht den Superstar, aliase: [ DSDS ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_002, name: Germany's Next Topmodel, aliase: [ Topmodel, GNTM ], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_003, name: The Voice of Germany, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_004, name: Das Supertalent, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_005, name: Let's Dance, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_006, name: Ich bin ein Star – Holt mich hier raus!, aliase: [ Dschungelcamp ], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_007, name: Promi Big Brother, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_008, name: Big Brother, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_009, name: Der Bachelor, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_010, name: Die Bachelorette, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_011, name: Love Island, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_012, name: Temptation Island, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_013, name: Das Sommerhaus der Stars, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_014, name: Kampf der Realitystars, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_015, name: Are You The One?, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_016, name: Bauer sucht Frau, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_017, name: Die Höhle der Löwen, aliase: [ DHDL ], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_018, name: Die Alm, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 13.03.04_019, name: Das perfekte Dinner, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_020, name: Shopping Queen, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_021, name: Topmodel, aliase: [], pv_monat: 567, status: Neaktivno, pv_quelle: rang }
+  - { code: 13.03.04_022, name: The Masked Singer, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_023, name: Die Verräter, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 13.03.04_024, name: Ninja Warrior Germany, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_025, name: Popstars, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_026, name: Star Search, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_027, name: X Factor, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_028, name: The Voice Kids, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_029, name: The Voice Senior, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_030, name: Das perfekte Promi-Dinner, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_031, name: First Dates, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_032, name: First Dates Hotel, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_033, name: Hochzeit auf den ersten Blick, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_034, name: Schwiegertochter gesucht, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_035, name: Prince Charming, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_036, name: Princess Charming, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_037, name: Ex on the Beach, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_038, name: Temptation Island VIP, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_039, name: Prominent getrennt, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_040, name: "Make Love, Fake Love", aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_041, name: "Too Hot to Handle: Germany", aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_042, name: "Love is Blind: Germany", aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_043, name: Beauty & The Nerd, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_044, name: Das große Promi-Büßen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_045, name: Forsthaus Rampensau Germany, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_046, name: The 50, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_047, name: Good Luck Guys, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_048, name: CoupleChallenge, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_049, name: Promis unter Palmen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_050, name: Das große Promibacken, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_051, name: Goodbye Deutschland, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_052, name: Die Geissens, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_053, name: Die Wollnys, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_054, name: Frauentausch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_055, name: Adam sucht Eva, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_056, name: Naked Attraction, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_057, name: Take Me Out, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_058, name: Undercover Boss, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_059, name: Raus aus den Schulden, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_060, name: Die Super Nanny, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_061, name: Zwischen Tüll und Tränen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_062, name: Bachelor in Paradise, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_063, name: Golden Bachelor, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.04_064, name: 7 vs. Wild, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

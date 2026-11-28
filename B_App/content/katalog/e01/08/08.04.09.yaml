@@ -9,45 +9,84 @@ code: 08.04.09
 edition: "01"
 gruppe: "08"
 untergruppe: "08.04"
-frage: Nenne eine Art von Tisch (z. B. Esstisch, Couchtisch).
+frage: Nenne eine Art von Tisch.
 grenzen: null
 bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 08 Küche, Haushalt & Garten.xlsx#08.04
-stand: 2026-11-20
+quelle: 08 Küche, Haushalt & Garten - prosirena verzija.xlsx#08.04
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 10
-frage_quelle: Nenne eine Art von Tisch (z. B. Esstisch, Couchtisch).
+frage_quelle: Nenne eine Art von Tisch.
 antworten:
-  - { code: 08.04.09_001, name: Esstisch, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 08.04.09_002, name: Couchtisch, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 08.04.09_003, name: Schreibtisch, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 08.04.09_004, name: Küchentisch, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 08.04.09_005, name: Beistelltisch, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 08.04.09_006, name: Nachttisch, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 08.04.09_007, name: Gartentisch, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 08.04.09_008, name: Campingtisch, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 08.04.09_009, name: Konferenztisch, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 08.04.09_010, name: Arbeitstisch, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 08.04.09_011, name: Stehtisch, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 08.04.09_012, name: Konsolentisch, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 08.04.09_013, name: Wohnzimmertisch, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 08.04.09_014, name: Computertisch, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 08.04.09_015, name: Bistrotisch, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 08.04.09_016, name: Bartisch, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 08.04.09_017, name: Kindertisch, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 08.04.09_018, name: Wickeltisch, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 08.04.09_019, name: Schminktisch, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 08.04.09_020, name: Spieltisch, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 08.04.09_021, name: Pflanztisch, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
-  - { code: 08.04.09_022, name: Serviertisch, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
-  - { code: 08.04.09_023, name: Zeichentisch, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
-  - { code: 08.04.09_024, name: Nähtisch, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 08.04.09_025, name: Werkbanktisch, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
-  - { code: 08.04.09_026, name: Ausziehtisch, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
-  - { code: 08.04.09_027, name: Sekretär, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 08.04.09_001, name: Esstisch, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_002, name: Couchtisch, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_003, name: Schreibtisch, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_004, name: Küchentisch, aliase: [ Kuchentisch ], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_005, name: Beistelltisch, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_006, name: Nachttisch, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_007, name: Gartentisch, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_008, name: Campingtisch, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_009, name: Konferenztisch, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_010, name: Arbeitstisch, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_011, name: Stehtisch, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_012, name: Konsolentisch, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_013, name: Wohnzimmertisch, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_014, name: Computertisch, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_015, name: Bistrotisch, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_016, name: Bartisch, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_017, name: Kindertisch, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_018, name: Wickeltisch, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 08.04.09_019, name: Schminktisch, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_020, name: Spieltisch, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_021, name: Pflanztisch, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_022, name: Serviertisch, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_023, name: Zeichentisch, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_024, name: Nähtisch, aliase: [ Nahtisch ], pv_monat: 312, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 08.04.09_025, name: Werkbanktisch, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_026, name: Ausziehtisch, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_027, name: Sekretär, aliase: [ Sekretar ], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_028, name: Klapptisch, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_029, name: Falttisch, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_030, name: Biertisch, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_031, name: Balkontisch, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_032, name: Terrassentisch, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_033, name: Loungetisch, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_034, name: Cafétisch, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_035, name: Kneipentisch, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_036, name: Stammtisch, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_037, name: Tafel, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_038, name: Banketttisch, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_039, name: Buffettisch, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_040, name: Besprechungstisch, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_041, name: Sitzungstisch, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_042, name: Schultisch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_043, name: Pult, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_044, name: Stehpult, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_045, name: Rednerpult, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_046, name: Laptoptisch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_047, name: Betttisch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_048, name: Telefontisch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_049, name: Blumentisch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_050, name: Kaffeetisch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_051, name: Teetisch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_052, name: Frisiertisch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_053, name: Bügeltisch, aliase: [ Bugeltisch ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_054, name: Tapeziertisch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_055, name: Packtisch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_056, name: Schneidetisch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_057, name: Tischtennisplatte, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_058, name: Billardtisch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_059, name: Kicker, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_060, name: Pokertisch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_061, name: Schachtisch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_062, name: Sandtisch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_063, name: Wassertisch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_064, name: Massagetisch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_065, name: OP-Tisch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.09_066, name: Altar, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

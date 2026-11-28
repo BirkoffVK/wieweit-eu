@@ -1,0 +1,3292 @@
+# Wie weit? – duel-pitanja, paket de_01_01_05 (Sprint 19). Izvor: duell_de_01_01_05.xlsx (ChatGPT, prompt A_Doku/AC_Sprint/19a_…).
+# Točan odgovor = pojam. pruefung = pogreške (F) i upozorenja (W) iz uvoza. U igru samo status ok, bez F, freigabe: true.
+# Uređuje se ovdje; ponovni uvoz piše <paket>.neu.yaml.
+paket: de_01_01_05
+liga: de
+quelle_datei: duell_de_01_01_05.xlsx
+importiert: 2026-11-27
+fragen:
+  - id: duell_de_01_01_05_399
+    liga: de
+    paket: de_01_01_05
+    nr: 399
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_001
+    begriff: Berlin
+    typ: dazu
+    frage: In welcher Stadt mündet die Spree im Bezirk Spandau in die Havel?
+    schwierigkeit: leicht
+    antworten:
+      - text: Berlin
+        richtig: true
+        erklaerung: Mitten im Westen von Berlin fließt die Spree in die Havel.
+      - text: Potsdam
+        richtig: false
+        erklaerung: Durch Potsdam fließt nur die Havel, nicht die Spree.
+      - text: Cottbus
+        richtig: false
+        erklaerung: Cottbus liegt weit südöstlich an der Spree, fernab der Havel.
+      - text: Brandenburg an der Havel
+        richtig: false
+        erklaerung: Brandenburg liegt westlich von Potsdam nur an der Havel.
+    quelle: https://de.wikipedia.org/wiki/Berlin
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_01_05_400
+    liga: de
+    paket: de_01_01_05
+    nr: 400
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_002
+    begriff: Potsdam
+    typ: dazu
+    frage: In welcher Landeshauptstadt an der Havel stehen Schloss Sanssouci und der Filmpark Babelsberg?
+    schwierigkeit: leicht
+    antworten:
+      - text: Berlin
+        richtig: false
+        erklaerung: Berlin ist zwar Hauptstadt, aber Schloss Sanssouci liegt in Potsdam.
+      - text: Potsdam
+        richtig: true
+        erklaerung: Die Schlösser und Parks von Potsdam gehören zum UNESCO-Welterbe.
+      - text: Brandenburg an der Havel
+        richtig: false
+        erklaerung: Brandenburg an der Havel ist die historische Wiege der Mark, aber nicht Landeshauptstadt.
+      - text: Oranienburg
+        richtig: false
+        erklaerung: In Oranienburg steht ein barockes Schloss, nicht Schloss Sanssouci.
+    quelle: https://de.wikipedia.org/wiki/Potsdam
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_01_05_401
+    liga: de
+    paket: de_01_01_05
+    nr: 401
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_003
+    begriff: Cottbus
+    typ: dazu
+    frage: Welche größte Stadt der Niederlausitz liegt an der Spree und ist berühmt für den Branitzer Park?
+    schwierigkeit: leicht
+    antworten:
+      - text: Bautzen
+        richtig: false
+        erklaerung: Bautzen liegt in der sächsischen Oberlausitz, nicht in der Niederlausitz.
+      - text: Potsdam
+        richtig: false
+        erklaerung: Potsdam liegt an der Havel im Westen von Berlin.
+      - text: Cottbus
+        richtig: true
+        erklaerung: Fürst Pückler ließ im Branitzer Park bei Cottbus sogar echte Erdpyramiden anlegen.
+      - text: Spremberg
+        richtig: false
+        erklaerung: Spremberg ist deutlich kleiner und liegt südlich von Cottbus.
+    quelle: https://de.wikipedia.org/wiki/Cottbus
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_402
+    liga: de
+    paket: de_01_01_05
+    nr: 402
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_004
+    begriff: Brandenburg an der Havel
+    typ: dazu
+    frage: Welche über tausend Jahre alte Stadt an der Havel gab einem ganzen Bundesland seinen Namen?
+    schwierigkeit: leicht
+    antworten:
+      - text: Potsdam
+        richtig: false
+        erklaerung: Potsdam ist zwar heute Landeshauptstadt, war aber nicht namensgebend für das Land.
+      - text: Rathenow
+        richtig: false
+        erklaerung: Rathenow ist als Stadt der Optik bekannt, nicht als Namensgeberin des Landes.
+      - text: Oranienburg
+        richtig: false
+        erklaerung: Oranienburg wurde nach Luise Henriette von Oranien benannt.
+      - text: Brandenburg an der Havel
+        richtig: true
+        erklaerung: Die Dominsel von Brandenburg an der Havel gilt als die Wiege der Mark.
+    quelle: https://de.wikipedia.org/wiki/Brandenburg_an_der_Havel
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_01_05_403
+    liga: de
+    paket: de_01_01_05
+    nr: 403
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_005
+    begriff: Oranienburg
+    typ: dazu
+    frage: Welche Stadt nördlich von Berlin an der Havel besitzt das älteste Barockschloss in der Mark?
+    schwierigkeit: mittel
+    antworten:
+      - text: Oranienburg
+        richtig: true
+        erklaerung: Schloss Oranienburg wurde ab 1651 für Kurfürstin Luise Henriette erbaut.
+      - text: Hennigsdorf
+        richtig: false
+        erklaerung: Hennigsdorf liegt südlich davon und ist vor allem als Industriestadt bekannt.
+      - text: Zehdenick
+        richtig: false
+        erklaerung: Zehdenick liegt weiter nördlich und ist als Ziegeleistadt bekannt.
+      - text: Erkner
+        richtig: false
+        erklaerung: Erkner liegt im Südosten Berlins an der Spree, nicht an der Havel.
+    quelle: https://de.wikipedia.org/wiki/Oranienburg
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_404
+    liga: de
+    paket: de_01_01_05
+    nr: 404
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_006
+    begriff: Bautzen
+    typ: dazu
+    frage: Welche sächsische Stadt hoch über der Spree ist deutschlandweit für ihren Senf und viele historische Türme bekannt?
+    schwierigkeit: leicht
+    antworten:
+      - text: Cottbus
+        richtig: false
+        erklaerung: Cottbus liegt in Brandenburg in der Niederlausitz.
+      - text: Bautzen
+        richtig: true
+        erklaerung: Bautzen gilt als das Zentrum der Oberlausitz und ist für seine Altstadt und den Senf berühmt.
+      - text: Lübbenau/Spreewald
+        richtig: false
+        erklaerung: Lübbenau ist vor allem für Gurken und Kahnfahrten bekannt.
+      - text: Spremberg
+        richtig: false
+        erklaerung: Spremberg liegt im Süden Brandenburgs, nicht in Sachsen.
+    quelle: https://de.wikipedia.org/wiki/Bautzen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_405
+    liga: de
+    paket: de_01_01_05
+    nr: 405
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_007
+    begriff: Rathenow
+    typ: dazu
+    frage: Welche Stadt an der Havel trägt wegen ihrer langen Tradition in der Brillen- und Linsenfertigung den Beinamen „Stadt der Optik“?
+    schwierigkeit: mittel
+    antworten:
+      - text: Premnitz
+        richtig: false
+        erklaerung: Premnitz liegt gleich nebenan und war vor allem als Chemiefaserstadt bekannt.
+      - text: Havelberg
+        richtig: false
+        erklaerung: Havelberg liegt in Sachsen-Anhalt und ist für seinen romanischen Dom bekannt.
+      - text: Rathenow
+        richtig: true
+        erklaerung: In Rathenow begründete Johann Heinrich August Duncker um 1800 die deutsche optische Industrie.
+      - text: Werder (Havel)
+        richtig: false
+        erklaerung: Werder ist vor allem für sein großes Baumblütenfest bekannt.
+    quelle: https://de.wikipedia.org/wiki/Rathenow
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_406
+    liga: de
+    paket: de_01_01_05
+    nr: 406
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_008
+    begriff: Fürstenwalde/Spree
+    typ: dazu
+    frage: Welche größte Stadt im Landkreis Oder-Spree liegt an der Spree genau zwischen Berlin und Frankfurt (Oder)?
+    schwierigkeit: mittel
+    antworten:
+      - text: Beeskow
+        richtig: false
+        erklaerung: Beeskow liegt weiter südlich und ist deutlich kleiner.
+      - text: Erkner
+        richtig: false
+        erklaerung: Erkner liegt direkt am südöstlichen Stadtrand von Berlin.
+      - text: Cottbus
+        richtig: false
+        erklaerung: Cottbus liegt weit im Süden in der Niederlausitz.
+      - text: Fürstenwalde/Spree
+        richtig: true
+        erklaerung: Der mächtige Dom St. Marien prägt das Zentrum von Fürstenwalde.
+    quelle: https://de.wikipedia.org/wiki/F%C3%BCrstenwalde%2FSpree
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_407
+    liga: de
+    paket: de_01_01_05
+    nr: 407
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_009
+    begriff: Hennigsdorf
+    typ: dazu
+    frage: Welche Stadt an der Havel direkt nordwestlich von Berlin ist traditionell für ihren Schienenfahrzeugbau bekannt?
+    schwierigkeit: mittel
+    antworten:
+      - text: Hennigsdorf
+        richtig: true
+        erklaerung: In Hennigsdorf werden seit Jahrzehnten Züge und S-Bahnen gebaut (früher LEW, heute Alstom).
+      - text: Werder (Havel)
+        richtig: false
+        erklaerung: Werder liegt südwestlich von Potsdam und ist für Obstbau bekannt.
+      - text: Rathenow
+        richtig: false
+        erklaerung: Rathenow ist als Stadt der Optik bekannt, nicht für Zugbau.
+      - text: Neustrelitz
+        richtig: false
+        erklaerung: Neustrelitz liegt in Mecklenburg-Vorpommern an der Seenplatte.
+    quelle: https://de.wikipedia.org/wiki/Hennigsdorf
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_408
+    liga: de
+    paket: de_01_01_05
+    nr: 408
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_010
+    begriff: Lübbenau/Spreewald
+    typ: dazu
+    frage: Welche Stadt gilt mit dem Großen Hafen und dem Museumsdorf Lehde als das touristische Herz des Spreewalds?
+    schwierigkeit: leicht
+    antworten:
+      - text: Cottbus
+        richtig: false
+        erklaerung: Cottbus ist eine Großstadt am Rand des Spreewalds ohne das Inseldorf Lehde.
+      - text: Lübbenau/Spreewald
+        richtig: true
+        erklaerung: Von Lübbenau starten tausende Kähne in das verzweigte Fließsystem und zu den Gurkenständen.
+      - text: Potsdam
+        richtig: false
+        erklaerung: Potsdam liegt an der Havel weit westlich des Spreewalds.
+      - text: Bautzen
+        richtig: false
+        erklaerung: Bautzen liegt in Sachsen an der oberen Spree.
+    quelle: https://de.wikipedia.org/wiki/L%C3%BCbbenau%2FSpreewald
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_409
+    liga: de
+    paket: de_01_01_05
+    nr: 409
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_011
+    begriff: Lübben (Spreewald)
+    typ: dazu
+    frage: Welche Kreisstadt des Landkreises Dahme-Spreewald liegt genau am Übergang zwischen Ober- und Unterspreewald?
+    schwierigkeit: mittel
+    antworten:
+      - text: Spremberg
+        richtig: false
+        erklaerung: Spremberg liegt weit südlich von Cottbus, nicht im Spreewald.
+      - text: Beeskow
+        richtig: false
+        erklaerung: Beeskow liegt weiter nordöstlich im Landkreis Oder-Spree.
+      - text: Lübben (Spreewald)
+        richtig: true
+        erklaerung: In Lübben wirkte einst der berühmte Kirchenlieddichter Paul Gerhardt als Pfarrer.
+      - text: Oranienburg
+        richtig: false
+        erklaerung: Oranienburg liegt nördlich von Berlin an der Havel.
+    quelle: https://de.wikipedia.org/wiki/L%C3%BCbben_(Spreewald)
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_410
+    liga: de
+    paket: de_01_01_05
+    nr: 410
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_012
+    begriff: Werder (Havel)
+    typ: dazu
+    frage: Welche Inselstadt südwestlich von Potsdam ist deutschlandweit berühmt für ihr großes Baumblütenfest im Frühjahr?
+    schwierigkeit: leicht
+    antworten:
+      - text: Rathenow
+        richtig: false
+        erklaerung: Rathenow ist für Optik bekannt, nicht für das Baumblütenfest.
+      - text: Ketzin/Havel
+        richtig: false
+        erklaerung: Ketzin liegt weiter nördlich ohne das große Baumblütenfest.
+      - text: Oranienburg
+        richtig: false
+        erklaerung: Oranienburg liegt nördlich von Berlin.
+      - text: Werder (Havel)
+        richtig: true
+        erklaerung: Seit 1879 feiern Besucher in Werder die Obstblüte und probieren den bekannten Obstwein.
+    quelle: https://de.wikipedia.org/wiki/Werder_(Havel)
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_411
+    liga: de
+    paket: de_01_01_05
+    nr: 411
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_013
+    begriff: Spremberg
+    typ: dazu
+    frage: Welche Stadt südlich von Cottbus an der Spree trägt den poetischen Beinamen „Perle der Lausitz“?
+    schwierigkeit: mittel
+    antworten:
+      - text: Spremberg
+        richtig: true
+        erklaerung: Spremberg liegt malerisch an der Talsperre und dem großen Flussbogen im Süden Brandenburgs.
+      - text: Bautzen
+        richtig: false
+        erklaerung: Bautzen liegt in Sachsen und ist als Stadt der Türme und des Senfs bekannt.
+      - text: Potsdam
+        richtig: false
+        erklaerung: Potsdam liegt an der Havel und trägt nicht den Beinamen Perle der Lausitz.
+      - text: Brandenburg an der Havel
+        richtig: false
+        erklaerung: Brandenburg liegt im Westen des Landes an der Havel.
+    quelle: https://de.wikipedia.org/wiki/Spremberg
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_01_05_412
+    liga: de
+    paket: de_01_01_05
+    nr: 412
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_014
+    begriff: Zehdenick
+    typ: dazu
+    frage: Welche Stadt an der oberen Havel ist bekannt für ihren historischen Ziegeleipark Mildenberg?
+    schwierigkeit: mittel
+    antworten:
+      - text: Cottbus
+        richtig: false
+        erklaerung: Cottbus liegt im Südosten Brandenburgs an der Spree.
+      - text: Zehdenick
+        richtig: true
+        erklaerung: Rund um Zehdenick wurden früher Millionen Ziegel für den Bau Berlins gebrannt und per Schiff transportiert.
+      - text: Lübbenau/Spreewald
+        richtig: false
+        erklaerung: Lübbenau liegt im Spreewald ohne den Ziegeleipark Mildenberg.
+      - text: Havelberg
+        richtig: false
+        erklaerung: Havelberg liegt in Sachsen-Anhalt an der Mündung in die Elbe.
+    quelle: https://de.wikipedia.org/wiki/Zehdenick
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_413
+    liga: de
+    paket: de_01_01_05
+    nr: 413
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_015
+    begriff: Premnitz
+    typ: dazu
+    frage: Welche Stadt an der unteren Havel direkt südlich von Rathenow war zu DDR-Zeiten ein riesiger Standort für Chemiefasern?
+    schwierigkeit: schwer
+    antworten:
+      - text: Bautzen
+        richtig: false
+        erklaerung: Bautzen liegt in Sachsen an der Spree.
+      - text: Neustrelitz
+        richtig: false
+        erklaerung: Neustrelitz liegt in Mecklenburg-Vorpommern an der Seenplatte.
+      - text: Premnitz
+        richtig: true
+        erklaerung: Das Chemiefaserwerk prägte jahrzehntelang das Wachstum von Premnitz im Havelland.
+      - text: Erkner
+        richtig: false
+        erklaerung: Erkner liegt im Südosten Berlins.
+    quelle: https://de.wikipedia.org/wiki/Premnitz
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_414
+    liga: de
+    paket: de_01_01_05
+    nr: 414
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_016
+    begriff: Havelberg
+    typ: nicht_dazu
+    frage: Welche dieser Städte an der Havel liegt NICHT in Brandenburg?
+    schwierigkeit: mittel
+    antworten:
+      - text: Rathenow
+        richtig: false
+        erklaerung: Rathenow liegt im brandenburgischen Landkreis Havelland.
+      - text: Potsdam
+        richtig: false
+        erklaerung: Potsdam ist die Landeshauptstadt von Brandenburg.
+      - text: Brandenburg an der Havel
+        richtig: false
+        erklaerung: Brandenburg an der Havel ist eine kreisfreie Stadt in Brandenburg.
+      - text: Havelberg
+        richtig: true
+        erklaerung: Havelberg liegt im Norden von Sachsen-Anhalt kurz vor der Mündung in die Elbe.
+    quelle: https://de.wikipedia.org/wiki/Havelberg
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_01_05_415
+    liga: de
+    paket: de_01_01_05
+    nr: 415
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_017
+    begriff: Beeskow
+    typ: dazu
+    frage: Welche Kreisstadt des Landkreises Oder-Spree besitzt eine fast vollständig erhaltene mittelalterliche Stadtmauer und eine Wasserburg?
+    schwierigkeit: mittel
+    antworten:
+      - text: Beeskow
+        richtig: true
+        erklaerung: Die Burg Beeskow direkt am Fluss ist heute ein bekanntes Kultur- und Ausstellungszentrum.
+      - text: Hennigsdorf
+        richtig: false
+        erklaerung: Hennigsdorf liegt nordwestlich von Berlin an der Havel.
+      - text: Rathenow
+        richtig: false
+        erklaerung: Rathenow liegt im Westen Brandenburgs an der Havel.
+      - text: Velten
+        richtig: false
+        erklaerung: Velten liegt nördlich von Berlin und ist als Ofenstadt bekannt.
+    quelle: https://de.wikipedia.org/wiki/Beeskow
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_416
+    liga: de
+    paket: de_01_01_05
+    nr: 416
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_018
+    begriff: Erkner
+    typ: dazu
+    frage: In welcher Stadt am südöstlichen Berliner Stadtrand lebte der Literaturnobelpreisträger Gerhart Hauptmann?
+    schwierigkeit: mittel
+    antworten:
+      - text: Oranienburg
+        richtig: false
+        erklaerung: Oranienburg liegt nördlich von Berlin an der Havel.
+      - text: Erkner
+        richtig: true
+        erklaerung: In der Villa Lassen in Erkner schrieb Gerhart Hauptmann Werke wie „Der Biberpelz“.
+      - text: Cottbus
+        richtig: false
+        erklaerung: Cottbus liegt weit im Südosten in der Niederlausitz.
+      - text: Brandenburg an der Havel
+        richtig: false
+        erklaerung: Brandenburg liegt westlich von Potsdam.
+    quelle: https://de.wikipedia.org/wiki/Erkner
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_01_05_417
+    liga: de
+    paket: de_01_01_05
+    nr: 417
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_019
+    begriff: Ketzin/Havel
+    typ: dazu
+    frage: Welche kleine Stadt im Havelland liegt westlich von Potsdam und besitzt eine bekannte Seilfähre über den Fluss?
+    schwierigkeit: schwer
+    antworten:
+      - text: Bautzen
+        richtig: false
+        erklaerung: Bautzen liegt in Sachsen an der Spree.
+      - text: Spremberg
+        richtig: false
+        erklaerung: Spremberg liegt im Süden Brandenburgs an der Spree.
+      - text: Ketzin/Havel
+        richtig: true
+        erklaerung: Die historische Fähre „Charlotte“ verbindet Ketzin mit dem gegenüberliegenden Ufer.
+      - text: Neustrelitz
+        richtig: false
+        erklaerung: Neustrelitz liegt in Mecklenburg-Vorpommern.
+    quelle: https://de.wikipedia.org/wiki/Ketzin%2FHavel
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_418
+    liga: de
+    paket: de_01_01_05
+    nr: 418
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_020
+    begriff: Neustrelitz
+    typ: nicht_dazu
+    frage: Welche dieser Städte nahe der Havel liegt NICHT in Brandenburg?
+    schwierigkeit: mittel
+    antworten:
+      - text: Oranienburg
+        richtig: false
+        erklaerung: Oranienburg liegt im brandenburgischen Landkreis Oberhavel.
+      - text: Zehdenick
+        richtig: false
+        erklaerung: Zehdenick liegt ebenfalls im Landkreis Oberhavel in Brandenburg.
+      - text: Fürstenberg/Havel
+        richtig: false
+        erklaerung: Fürstenberg liegt ganz im Norden von Brandenburg.
+      - text: Neustrelitz
+        richtig: true
+        erklaerung: Neustrelitz liegt in Mecklenburg-Vorpommern und war Residenzstadt von Mecklenburg-Strelitz.
+    quelle: https://de.wikipedia.org/wiki/Neustrelitz
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_419
+    liga: de
+    paket: de_01_01_05
+    nr: 419
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_021
+    begriff: Fürstenberg/Havel
+    typ: dazu
+    frage: Welche „Wasserstadt“ ganz im Norden Brandenburgs liegt mitten zwischen drei Seen an der oberen Havel?
+    schwierigkeit: mittel
+    antworten:
+      - text: Fürstenberg/Havel
+        richtig: true
+        erklaerung: Fürstenberg ist bei Hausbootfahrern sehr beliebt und liegt direkt an der Grenze zu Mecklenburg-Vorpommern.
+      - text: Cottbus
+        richtig: false
+        erklaerung: Cottbus liegt weit im Südosten in der Niederlausitz.
+      - text: Bautzen
+        richtig: false
+        erklaerung: Bautzen liegt in der sächsischen Oberlausitz.
+      - text: Werder (Havel)
+        richtig: false
+        erklaerung: Werder liegt südwestlich von Potsdam an der mittleren Havel.
+    quelle: https://de.wikipedia.org/wiki/F%C3%BCrstenberg%2FHavel
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_420
+    liga: de
+    paket: de_01_01_05
+    nr: 420
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_022
+    begriff: Liebenwalde
+    typ: dazu
+    frage: Welche kleine Stadt nördlich von Oranienburg liegt am Übergang von der oberen Havel zum Finowkanal?
+    schwierigkeit: schwer
+    antworten:
+      - text: Spremberg
+        richtig: false
+        erklaerung: Spremberg liegt ganz im Süden Brandenburgs an der Spree.
+      - text: Liebenwalde
+        richtig: true
+        erklaerung: Liebenwalde liegt im Landkreis Oberhavel zwischen Oranienburg und Zehdenick.
+      - text: Lübben (Spreewald)
+        richtig: false
+        erklaerung: Lübben liegt im Spreewald südöstlich von Berlin.
+      - text: Bautzen
+        richtig: false
+        erklaerung: Bautzen liegt in Sachsen an der oberen Spree.
+    quelle: https://de.wikipedia.org/wiki/Liebenwalde
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_421
+    liga: de
+    paket: de_01_01_05
+    nr: 421
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_023
+    begriff: Neusalza-Spremberg
+    typ: nicht_dazu
+    frage: Welche dieser Städte an der Spree liegt NICHT in Brandenburg?
+    schwierigkeit: schwer
+    antworten:
+      - text: Spremberg
+        richtig: false
+        erklaerung: Spremberg liegt im südlichen Brandenburg in der Niederlausitz.
+      - text: Cottbus
+        richtig: false
+        erklaerung: Cottbus ist die zweitgrößte Stadt in Brandenburg.
+      - text: Neusalza-Spremberg
+        richtig: true
+        erklaerung: Neusalza-Spremberg liegt in der sächsischen Oberlausitz nahe der Grenze zu Tschechien.
+      - text: Beeskow
+        richtig: false
+        erklaerung: Beeskow liegt im brandenburgischen Landkreis Oder-Spree.
+    quelle: https://de.wikipedia.org/wiki/Neusalza-Spremberg
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_422
+    liga: de
+    paket: de_01_01_05
+    nr: 422
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_024
+    begriff: Ebersbach-Neugersdorf
+    typ: dazu
+    frage: In welcher Oberlausitzer Doppelstadt an der tschechischen Grenze liegt eine der drei offiziellen Spreequellen?
+    schwierigkeit: schwer
+    antworten:
+      - text: Berlin
+        richtig: false
+        erklaerung: In Berlin endet die Spree und mündet in die Havel.
+      - text: Cottbus
+        richtig: false
+        erklaerung: In Cottbus ist die Spree längst ein großer Fluss.
+      - text: Potsdam
+        richtig: false
+        erklaerung: Durch Potsdam fließt die Havel, nicht die Spree.
+      - text: Ebersbach-Neugersdorf
+        richtig: true
+        erklaerung: Im Ortsteil Neugersdorf entspringt eine der drei Quellen, aus denen die Spree entsteht.
+    quelle: https://de.wikipedia.org/wiki/Ebersbach-Neugersdorf
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_01_05_423
+    liga: de
+    paket: de_01_01_05
+    nr: 423
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_025
+    begriff: Hohen Neuendorf
+    typ: dazu
+    frage: Welche Stadt grenzt unmittelbar nördlich an Berlin-Frohnau und liegt am Oder-Havel-Kanal?
+    schwierigkeit: mittel
+    antworten:
+      - text: Hohen Neuendorf
+        richtig: true
+        erklaerung: Hohen Neuendorf im Landkreis Oberhavel ist durch die S-Bahn direkt mit dem Berliner Norden verbunden.
+      - text: Cottbus
+        richtig: false
+        erklaerung: Cottbus liegt über 100 Kilometer südöstlich von Berlin.
+      - text: Bautzen
+        richtig: false
+        erklaerung: Bautzen liegt in Sachsen an der oberen Spree.
+      - text: Havelberg
+        richtig: false
+        erklaerung: Havelberg liegt in Sachsen-Anhalt an der Elbmündung.
+    quelle: https://de.wikipedia.org/wiki/Hohen_Neuendorf
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_424
+    liga: de
+    paket: de_01_01_05
+    nr: 424
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_026
+    begriff: Birkenwerder
+    typ: dazu
+    frage: Welche grüne S-Bahn-Gemeinde im Berliner Norden liegt direkt zwischen Hohen Neuendorf und Oranienburg?
+    schwierigkeit: schwer
+    antworten:
+      - text: Spremberg
+        richtig: false
+        erklaerung: Spremberg liegt im Süden Brandenburgs an der Spree.
+      - text: Birkenwerder
+        richtig: true
+        erklaerung: In Birkenwerder lebte lange die bekannte Schauspielerin und Autorin Clara Zetkin in ihren letzten Jahren in Deutschland.
+      - text: Rathenow
+        richtig: false
+        erklaerung: Rathenow liegt weit im Westen im Havelland.
+      - text: Beeskow
+        richtig: false
+        erklaerung: Beeskow liegt südöstlich von Berlin im Landkreis Oder-Spree.
+    quelle: https://de.wikipedia.org/wiki/Birkenwerder
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_425
+    liga: de
+    paket: de_01_01_05
+    nr: 425
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_027
+    begriff: Borgsdorf
+    typ: dazu
+    frage: Welcher Ortsteil von Hohen Neuendorf liegt mit eigenem S-Bahnhof direkt an der Havel südlich von Oranienburg?
+    schwierigkeit: schwer
+    antworten:
+      - text: Bautzen
+        richtig: false
+        erklaerung: Bautzen liegt in Sachsen an der oberen Spree.
+      - text: Lübbenau/Spreewald
+        richtig: false
+        erklaerung: Lübbenau liegt im Spreewald südöstlich von Berlin.
+      - text: Borgsdorf
+        richtig: true
+        erklaerung: Borgsdorf liegt im Grünen zwischen Birkenwerder und Oranienburg am nördlichen Berliner Stadtrand.
+      - text: Brandenburg an der Havel
+        richtig: false
+        erklaerung: Brandenburg liegt weit im Westen des Landes.
+    quelle: https://de.wikipedia.org/wiki/Borgsdorf
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_01_05_426
+    liga: de
+    paket: de_01_01_05
+    nr: 426
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_028
+    begriff: Velten
+    typ: dazu
+    frage: Welche Stadt nordwestlich von Berlin nahe der Havel ist historisch als „Ofenstadt“ berühmt?
+    schwierigkeit: mittel
+    antworten:
+      - text: Rathenow
+        richtig: false
+        erklaerung: Rathenow ist als Stadt der Optik bekannt, nicht als Ofenstadt.
+      - text: Zehdenick
+        richtig: false
+        erklaerung: Zehdenick ist als Ziegeleistadt bekannt, nicht als Kachelofen-Zentrum.
+      - text: Cottbus
+        richtig: false
+        erklaerung: Cottbus liegt in der Niederlausitz an der Spree.
+      - text: Velten
+        richtig: true
+        erklaerung: In Velten produzierten einst dutzende Fabriken Kachelöfen für ganz Berlin; heute gibt es dort ein Ofenmuseum.
+    quelle: https://de.wikipedia.org/wiki/Velten
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_427
+    liga: de
+    paket: de_01_01_05
+    nr: 427
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_029
+    begriff: Caputh
+    typ: dazu
+    frage: In welchem Ort an der Havel südlich von Potsdam ließ Albert Einstein 1929 sein berühmtes hölzernes Sommerhaus bauen?
+    schwierigkeit: leicht
+    antworten:
+      - text: Caputh
+        richtig: true
+        erklaerung: Das Einsteinhaus in Caputh ist heute ein beliebtes Ausflugsziel am Schwielowsee.
+      - text: Oranienburg
+        richtig: false
+        erklaerung: Oranienburg liegt nördlich von Berlin ohne das Sommerhaus Albert Einsteins.
+      - text: Cottbus
+        richtig: false
+        erklaerung: Cottbus liegt an der Spree in der Niederlausitz.
+      - text: Bautzen
+        richtig: false
+        erklaerung: Bautzen liegt in Sachsen weit entfernt von Potsdam.
+    quelle: https://de.wikipedia.org/wiki/Caputh
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_428
+    liga: de
+    paket: de_01_01_05
+    nr: 428
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_030
+    begriff: Schwielowsee
+    typ: dazu
+    frage: Welche Gemeinde südwestlich von Potsdam trägt den Namen des großen Havelsees, an dem Caputh, Ferch und Geltow liegen?
+    schwierigkeit: mittel
+    antworten:
+      - text: Erkner
+        richtig: false
+        erklaerung: Erkner liegt im Südosten Berlins an der Spree.
+      - text: Schwielowsee
+        richtig: true
+        erklaerung: Die Gemeinde Schwielowsee entstand 2002 aus den drei beliebten Ausflugsorten rund um den See.
+      - text: Beeskow
+        richtig: false
+        erklaerung: Beeskow liegt im Landkreis Oder-Spree.
+      - text: Neustrelitz
+        richtig: false
+        erklaerung: Neustrelitz liegt in Mecklenburg-Vorpommern.
+    quelle: https://de.wikipedia.org/wiki/Schwielowsee_(Gemeinde)
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_429
+    liga: de
+    paket: de_01_01_05
+    nr: 429
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_031
+    begriff: Pritzerbe
+    typ: dazu
+    frage: Welche kleine, historische Stadt gehört heute zu Havelsee und liegt an der Havel nordwestlich von Brandenburg?
+    schwierigkeit: schwer
+    antworten:
+      - text: Bautzen
+        richtig: false
+        erklaerung: Bautzen liegt in Sachsen an der oberen Spree.
+      - text: Cottbus
+        richtig: false
+        erklaerung: Cottbus liegt in der Niederlausitz.
+      - text: Pritzerbe
+        richtig: true
+        erklaerung: Pritzerbe ist eine der ältesten Städte der Mark und bekannt für seine kleine Autofähre über den Fluss.
+      - text: Fürstenwalde/Spree
+        richtig: false
+        erklaerung: Fürstenwalde liegt östlich von Berlin an der Spree.
+    quelle: https://de.wikipedia.org/wiki/Pritzerbe
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_430
+    liga: de
+    paket: de_01_01_05
+    nr: 430
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_032
+    begriff: Milower Land
+    typ: dazu
+    frage: Welche Gemeinde im Westen Brandenburgs liegt an der unteren Havel direkt südlich von Premnitz?
+    schwierigkeit: schwer
+    antworten:
+      - text: Erkner
+        richtig: false
+        erklaerung: Erkner liegt im Südosten Berlins an der Spree.
+      - text: Spremberg
+        richtig: false
+        erklaerung: Spremberg liegt ganz im Süden Brandenburgs.
+      - text: Lübbenau/Spreewald
+        richtig: false
+        erklaerung: Lübbenau liegt im Spreewald.
+      - text: Milower Land
+        richtig: true
+        erklaerung: Milower Land liegt im Naturpark Westhavelland an der Grenze zu Sachsen-Anhalt.
+    quelle: https://de.wikipedia.org/wiki/Milower_Land
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_431
+    liga: de
+    paket: de_01_01_05
+    nr: 431
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_033
+    begriff: Wesenberg
+    typ: nicht_dazu
+    frage: Welche dieser Havelstädte gehört NICHT zu Brandenburg?
+    schwierigkeit: schwer
+    antworten:
+      - text: Wesenberg
+        richtig: true
+        erklaerung: Wesenberg liegt in der Mecklenburgischen Seenplatte in Mecklenburg-Vorpommern.
+      - text: Zehdenick
+        richtig: false
+        erklaerung: Zehdenick liegt im brandenburgischen Landkreis Oberhavel.
+      - text: Fürstenberg/Havel
+        richtig: false
+        erklaerung: Fürstenberg liegt im Norden von Brandenburg.
+      - text: Oranienburg
+        richtig: false
+        erklaerung: Oranienburg liegt im Norden Berlins in Brandenburg.
+    quelle: https://de.wikipedia.org/wiki/Wesenberg_(Mecklenburg)
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_432
+    liga: de
+    paket: de_01_01_05
+    nr: 432
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_034
+    begriff: Schirgiswalde-Kirschau
+    typ: nicht_dazu
+    frage: Welche dieser Spreestädte gehört NICHT zu Brandenburg?
+    schwierigkeit: schwer
+    antworten:
+      - text: Lübben (Spreewald)
+        richtig: false
+        erklaerung: Lübben liegt im brandenburgischen Spreewald.
+      - text: Schirgiswalde-Kirschau
+        richtig: true
+        erklaerung: Schirgiswalde-Kirschau liegt im sächsischen Landkreis Bautzen in der Oberlausitz.
+      - text: Fürstenwalde/Spree
+        richtig: false
+        erklaerung: Fürstenwalde liegt im brandenburgischen Landkreis Oder-Spree.
+      - text: Cottbus
+        richtig: false
+        erklaerung: Cottbus liegt in der brandenburgischen Niederlausitz.
+    quelle: https://de.wikipedia.org/wiki/Schirgiswalde-Kirschau
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_01_05_433
+    liga: de
+    paket: de_01_01_05
+    nr: 433
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_035
+    begriff: Wilthen
+    typ: dazu
+    frage: Welche kleine sächsische Stadt nahe der oberen Spree ist deutschlandweit für ihre Weinbrennerei („Goldkrone“) bekannt?
+    schwierigkeit: mittel
+    antworten:
+      - text: Potsdam
+        richtig: false
+        erklaerung: Potsdam liegt in Brandenburg an der Havel.
+      - text: Oranienburg
+        richtig: false
+        erklaerung: Oranienburg liegt nördlich von Berlin an der Havel.
+      - text: Wilthen
+        richtig: true
+        erklaerung: In der Weinbrennerei von Wilthen werden seit 1842 bekannte Spirituosen hergestellt.
+      - text: Werder (Havel)
+        richtig: false
+        erklaerung: Werder ist für Obstwein bekannt, nicht für die Wilthener Weinbrennerei.
+    quelle: https://de.wikipedia.org/wiki/Wilthen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_434
+    liga: de
+    paket: de_01_01_05
+    nr: 434
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_036
+    begriff: Sohland an der Spree
+    typ: dazu
+    frage: Welche Oberlausitzer Gemeinde nahe der tschechischen Grenze liegt direkt an der jungen Spree und ist für ihre Umgebindehäuser bekannt?
+    schwierigkeit: schwer
+    antworten:
+      - text: Rathenow
+        richtig: false
+        erklaerung: Rathenow liegt im Flachland des Havellands ohne Umgebindehäuser.
+      - text: Havelberg
+        richtig: false
+        erklaerung: Havelberg liegt in Sachsen-Anhalt an der Havelmündung.
+      - text: Hennigsdorf
+        richtig: false
+        erklaerung: Hennigsdorf liegt am nordwestlichen Stadtrand von Berlin.
+      - text: Sohland an der Spree
+        richtig: true
+        erklaerung: In Sohland an der Spree prägen hunderte historische Umgebindehäuser das Ortsbild.
+    quelle: https://de.wikipedia.org/wiki/Sohland_an_der_Spree
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_435
+    liga: de
+    paket: de_01_01_05
+    nr: 435
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_037
+    begriff: Vetschau/Spreewald
+    typ: dazu
+    frage: Welche Stadt am Südrand des Spreewalds ist bekannt für die nachgebaute slawische Wallanlage „Slawenburg Raddusch“?
+    schwierigkeit: mittel
+    antworten:
+      - text: Vetschau/Spreewald
+        richtig: true
+        erklaerung: Die kreisrunde Slawenburg Raddusch liegt auf dem Stadtgebiet von Vetschau direkt an der A15.
+      - text: Oranienburg
+        richtig: false
+        erklaerung: Oranienburg liegt nördlich von Berlin an der Havel.
+      - text: Brandenburg an der Havel
+        richtig: false
+        erklaerung: Brandenburg liegt im Westen des Landes an der Havel.
+      - text: Bautzen
+        richtig: false
+        erklaerung: Bautzen liegt in Sachsen an der oberen Spree.
+    quelle: https://de.wikipedia.org/wiki/Vetschau%2FSpreewald
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_01_05_436
+    liga: de
+    paket: de_01_01_05
+    nr: 436
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_038
+    begriff: Burg (Spreewald)
+    typ: dazu
+    frage: Welcher bekannte Kurort im Spreewald ist für seine Spreewald-Therme und weit verstreute Streusiedlungen an Fließen berühmt?
+    schwierigkeit: leicht
+    antworten:
+      - text: Potsdam
+        richtig: false
+        erklaerung: Potsdam ist eine große Landeshauptstadt an der Havel.
+      - text: Burg (Spreewald)
+        richtig: true
+        erklaerung: In Burg (Spreewald) liegen viele Gehöfte einzeln auf kleinen Inseln mitten im Wasserlabyrinth.
+      - text: Hennigsdorf
+        richtig: false
+        erklaerung: Hennigsdorf ist eine Industriestadt nordwestlich von Berlin.
+      - text: Rathenow
+        richtig: false
+        erklaerung: Rathenow liegt im Havelland weit westlich des Spreewalds.
+    quelle: https://de.wikipedia.org/wiki/Burg_(Spreewald)
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_437
+    liga: de
+    paket: de_01_01_05
+    nr: 437
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_039
+    begriff: Peitz
+    typ: dazu
+    frage: Welche kleine Stadt nördlich von Cottbus ist für ihren mächtigen Festungsturm und große Karpfenteiche bekannt?
+    schwierigkeit: mittel
+    antworten:
+      - text: Werder (Havel)
+        richtig: false
+        erklaerung: Werder liegt südwestlich von Potsdam und ist für Obstbau bekannt.
+      - text: Havelberg
+        richtig: false
+        erklaerung: Havelberg liegt in Sachsen-Anhalt an der Elbmündung.
+      - text: Peitz
+        richtig: true
+        erklaerung: Die Peitzer Teiche zählen zu den größten zusammenhängenden Teichgebieten Deutschlands.
+      - text: Neustrelitz
+        richtig: false
+        erklaerung: Neustrelitz liegt in Mecklenburg-Vorpommern.
+    quelle: https://de.wikipedia.org/wiki/Peitz
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_438
+    liga: de
+    paket: de_01_01_05
+    nr: 438
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_040
+    begriff: Storkow (Mark)
+    typ: dazu
+    frage: Welche brandenburgische Stadt südöstlich von Berlin besitzt eine mittelalterliche Burg und eine der größten Binnendünen Deutschlands?
+    schwierigkeit: mittel
+    antworten:
+      - text: Bautzen
+        richtig: false
+        erklaerung: Bautzen liegt in Sachsen an der oberen Spree.
+      - text: Rathenow
+        richtig: false
+        erklaerung: Rathenow liegt weit im Westen im Havelland.
+      - text: Havelberg
+        richtig: false
+        erklaerung: Havelberg liegt in Sachsen-Anhalt.
+      - text: Storkow (Mark)
+        richtig: true
+        erklaerung: Die Waltersberge bei Storkow sind eine beeindruckende, bis zu 36 Meter hohe Binnendüne.
+    quelle: https://de.wikipedia.org/wiki/Storkow_(Mark)
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_439
+    liga: de
+    paket: de_01_01_05
+    nr: 439
+    katalog_code: 01.01.08
+    gruppe: "01.01"
+    begriff_code: 01.01.08_041
+    begriff: Grünheide (Mark)
+    typ: dazu
+    frage: In welcher Gemeinde östlich von Berlin nahe der Spree steht die große europäische Gigafactory von Tesla?
+    schwierigkeit: leicht
+    antworten:
+      - text: Grünheide (Mark)
+        richtig: true
+        erklaerung: Seit 2022 baut Tesla in der Gemeinde Grünheide (Mark) Elektroautos für den europäischen Markt.
+      - text: Cottbus
+        richtig: false
+        erklaerung: Cottbus liegt deutlich weiter südöstlich in der Niederlausitz.
+      - text: Potsdam
+        richtig: false
+        erklaerung: Potsdam liegt westlich von Berlin an der Havel.
+      - text: Oranienburg
+        richtig: false
+        erklaerung: Oranienburg liegt nördlich von Berlin ohne Tesla-Werk.
+    quelle: https://de.wikipedia.org/wiki/Gr%C3%BCnheide_(Mark)
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_440
+    liga: de
+    paket: de_01_01_05
+    nr: 440
+    katalog_code: 01.01.09
+    gruppe: "01.01"
+    begriff_code: 01.01.09_001
+    begriff: Essen
+    typ: dazu
+    frage: In welcher Großstadt an der Ruhr liegen der Baldeneysee und das UNESCO-Welterbe Zeche Zollverein?
+    schwierigkeit: leicht
+    antworten:
+      - text: Duisburg
+        richtig: false
+        erklaerung: Duisburg ist für seinen riesigen Binnenhafen an der Ruhrmündung bekannt.
+      - text: Essen
+        richtig: true
+        erklaerung: Die Zeche Zollverein und der beliebte Baldeneysee im Süden prägen das Bild von Essen.
+      - text: Bochum
+        richtig: false
+        erklaerung: Bochum ist für das Bergbau-Museum und Starlight Express bekannt.
+      - text: Hagen
+        richtig: false
+        erklaerung: Hagen liegt am Rand des Sauerlands und ist Sitz der FernUniversität.
+    quelle: https://de.wikipedia.org/wiki/Essen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_441
+    liga: de
+    paket: de_01_01_05
+    nr: 441
+    katalog_code: 01.01.09
+    gruppe: "01.01"
+    begriff_code: 01.01.09_002
+    begriff: Duisburg
+    typ: dazu
+    frage: In welcher Stadt mündet die Ruhr nach 219 Kilometern in den Rhein?
+    schwierigkeit: leicht
+    antworten:
+      - text: Essen
+        richtig: false
+        erklaerung: Essen liegt weiter flussaufwärts am Baldeneysee.
+      - text: Mülheim an der Ruhr
+        richtig: false
+        erklaerung: Mülheim liegt kurz vor Duisburg, aber noch vor der Rheinmündung.
+      - text: Duisburg
+        richtig: true
+        erklaerung: Im Stadtteil Ruhrort in Duisburg fließt die Ruhr in den Rhein.
+      - text: Oberhausen
+        richtig: false
+        erklaerung: Oberhausen grenzt an die Ruhr, aber die Mündung liegt in Duisburg.
+    quelle: https://de.wikipedia.org/wiki/Duisburg
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_01_05_442
+    liga: de
+    paket: de_01_01_05
+    nr: 442
+    katalog_code: 01.01.09
+    gruppe: "01.01"
+    begriff_code: 01.01.09_003
+    begriff: Bochum
+    typ: dazu
+    frage: Welche Großstadt an der Ruhr ist berühmt für das Deutsche Bergbau-Museum und das Musical „Starlight Express“?
+    schwierigkeit: leicht
+    antworten:
+      - text: Essen
+        richtig: false
+        erklaerung: Essen ist für die Zeche Zollverein und die Villa Hügel bekannt.
+      - text: Hagen
+        richtig: false
+        erklaerung: Hagen ist für die FernUniversität und das Freilichtmuseum bekannt.
+      - text: Witten
+        richtig: false
+        erklaerung: Witten liegt direkt nebenan, hat aber weder das Bergbau-Museum noch Starlight Express.
+      - text: Bochum
+        richtig: true
+        erklaerung: Seit 1988 rollen die Darsteller von Starlight Express in Bochum über die Bühne.
+    quelle: https://de.wikipedia.org/wiki/Bochum
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_443
+    liga: de
+    paket: de_01_01_05
+    nr: 443
+    katalog_code: 01.01.09
+    gruppe: "01.01"
+    begriff_code: 01.01.09_004
+    begriff: Hagen
+    typ: dazu
+    frage: Welche Stadt an der Ruhr ist der Sitz der einzigen staatlichen Fernuniversität in Deutschland?
+    schwierigkeit: leicht
+    antworten:
+      - text: Hagen
+        richtig: true
+        erklaerung: An der FernUniversität in Hagen studieren zehntausende Menschen aus dem In- und Ausland.
+      - text: Bochum
+        richtig: false
+        erklaerung: In Bochum steht die große Ruhr-Universität, eine Präsenzuniversität.
+      - text: Duisburg
+        richtig: false
+        erklaerung: Duisburg teilt sich mit Essen eine große Präsenzuniversität.
+      - text: Iserlohn
+        richtig: false
+        erklaerung: Iserlohn liegt im Märkischen Kreis und ist nicht Sitz der staatlichen FernUniversität.
+    quelle: https://de.wikipedia.org/wiki/Hagen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_444
+    liga: de
+    paket: de_01_01_05
+    nr: 444
+    katalog_code: 01.01.09
+    gruppe: "01.01"
+    begriff_code: 01.01.09_005
+    begriff: Mülheim an der Ruhr
+    typ: dazu
+    frage: Welche Stadt zwischen Essen und Duisburg ist der Stammsitz von Aldi Süd und Heimat der Weißen Flotte?
+    schwierigkeit: mittel
+    antworten:
+      - text: Oberhausen
+        richtig: false
+        erklaerung: Oberhausen ist vor allem für das CentrO und den Gasometer bekannt.
+      - text: Mülheim an der Ruhr
+        richtig: true
+        erklaerung: Die Brüder Albrecht legten im Ruhrgebiet den Grundstein, und Aldi Süd hat seinen Sitz in Mülheim.
+      - text: Witten
+        richtig: false
+        erklaerung: Witten liegt weiter östlich am Kemnader See.
+      - text: Hattingen
+        richtig: false
+        erklaerung: Hattingen ist vor allem für seine Fachwerkaltstadt und die Henrichshütte bekannt.
+    quelle: https://de.wikipedia.org/wiki/M%C3%BClheim_an_der_Ruhr
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_01_05_445
+    liga: de
+    paket: de_01_01_05
+    nr: 445
+    katalog_code: 01.01.09
+    gruppe: "01.01"
+    begriff_code: 01.01.09_006
+    begriff: Witten
+    typ: dazu
+    frage: Welche Stadt an der Ruhr zwischen Bochum und Hagen beherbergt Deutschlands älteste private Universität?
+    schwierigkeit: mittel
+    antworten:
+      - text: Schwerte
+        richtig: false
+        erklaerung: Schwerte liegt weiter östlich und hat keine eigene Universität.
+      - text: Arnsberg
+        richtig: false
+        erklaerung: Arnsberg liegt im Sauerland ohne private Universität.
+      - text: Witten
+        richtig: true
+        erklaerung: Die private Universität Witten/Herdecke wurde 1982 gegründet und prägt die Stadt.
+      - text: Hattingen
+        richtig: false
+        erklaerung: Hattingen liegt westlich von Bochum ohne eigene Universität.
+    quelle: https://de.wikipedia.org/wiki/Witten
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_446
+    liga: de
+    paket: de_01_01_05
+    nr: 446
+    katalog_code: 01.01.09
+    gruppe: "01.01"
+    begriff_code: 01.01.09_007
+    begriff: Iserlohn
+    typ: dazu
+    frage: Welche Waldstadt im Märkischen Kreis nahe der Ruhr ist für die Dechenhöhle und ihren Eishockeyclub „Roosters“ bekannt?
+    schwierigkeit: mittel
+    antworten:
+      - text: Arnsberg
+        richtig: false
+        erklaerung: Arnsberg liegt im Hochsauerlandkreis ohne DEL-Eishockeyclub.
+      - text: Meschede
+        richtig: false
+        erklaerung: Meschede liegt am Hennesee im Hochsauerlandkreis.
+      - text: Winterberg
+        richtig: false
+        erklaerung: Winterberg ist für Wintersport und die Bobbahn bekannt, nicht für die Roosters.
+      - text: Iserlohn
+        richtig: true
+        erklaerung: Die Iserlohn Roosters spielen in der Deutschen Eishockey Liga, und die Dechenhöhle ist eine bekannte Tropfsteinhöhle.
+    quelle: https://de.wikipedia.org/wiki/Iserlohn
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_447
+    liga: de
+    paket: de_01_01_05
+    nr: 447
+    katalog_code: 01.01.09
+    gruppe: "01.01"
+    begriff_code: 01.01.09_008
+    begriff: Arnsberg
+    typ: dazu
+    frage: Welche Stadt an der Ruhr im Sauerland ist Sitz einer der fünf Bezirksregierungen von Nordrhein-Westfalen?
+    schwierigkeit: mittel
+    antworten:
+      - text: Arnsberg
+        richtig: true
+        erklaerung: Der Regierungsbezirk Arnsberg umfasst weite Teile des Sauerlands und des östlichen Ruhrgebiets.
+      - text: Meschede
+        richtig: false
+        erklaerung: Meschede ist die Kreisstadt des Hochsauerlandkreises, aber kein Regierungsbezirkssitz.
+      - text: Witten
+        richtig: false
+        erklaerung: Witten gehört zum Ennepe-Ruhr-Kreis im Regierungsbezirk Arnsberg.
+      - text: Winterberg
+        richtig: false
+        erklaerung: Winterberg ist eine bekannte Wintersportstadt im Hochsauerlandkreis.
+    quelle: https://de.wikipedia.org/wiki/Arnsberg
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_448
+    liga: de
+    paket: de_01_01_05
+    nr: 448
+    katalog_code: 01.01.09
+    gruppe: "01.01"
+    begriff_code: 01.01.09_009
+    begriff: Hattingen
+    typ: dazu
+    frage: Welche Stadt an der Ruhr südlich von Bochum ist berühmt für ihre historische Fachwerkaltstadt und das Industriemuseum Henrichshütte?
+    schwierigkeit: mittel
+    antworten:
+      - text: Oberhausen
+        richtig: false
+        erklaerung: Oberhausen ist für den Gasometer bekannt, nicht für eine Fachwerkaltstadt mit Henrichshütte.
+      - text: Hattingen
+        richtig: true
+        erklaerung: Das alte Bügeleisenhaus in der Altstadt und der Hochofen der Henrichshütte machen Hattingen unverwechselbar.
+      - text: Duisburg
+        richtig: false
+        erklaerung: In Duisburg steht der Landschaftspark Duisburg-Nord, nicht die Henrichshütte.
+      - text: Winterberg
+        richtig: false
+        erklaerung: Winterberg liegt hoch im Sauerland ohne Eisenhüttenmuseum.
+    quelle: https://de.wikipedia.org/wiki/Hattingen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_449
+    liga: de
+    paket: de_01_01_05
+    nr: 449
+    katalog_code: 01.01.09
+    gruppe: "01.01"
+    begriff_code: 01.01.09_010
+    begriff: Schwerte
+    typ: dazu
+    frage: Welche Stadt südöstlich von Dortmund liegt an der Ruhr und trägt wegen ihrer Geschichte den Beinamen „Hansestadt an der Ruhr“?
+    schwierigkeit: mittel
+    antworten:
+      - text: Winterberg
+        richtig: false
+        erklaerung: Winterberg liegt hoch im Sauerland an der Quelle und war keine Hansestadt.
+      - text: Meschede
+        richtig: false
+        erklaerung: Meschede liegt am Hennesee tief im Sauerland.
+      - text: Schwerte
+        richtig: true
+        erklaerung: Schwerte im Kreis Unna liegt genau am Übergang vom Ruhrgebiet ins Sauerland.
+      - text: Olsberg
+        richtig: false
+        erklaerung: Olsberg liegt im oberen Sauerland nahe Winterberg.
+    quelle: https://de.wikipedia.org/wiki/Schwerte
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_450
+    liga: de
+    paket: de_01_01_05
+    nr: 450
+    katalog_code: 01.01.09
+    gruppe: "01.01"
+    begriff_code: 01.01.09_011
+    begriff: Herdecke
+    typ: dazu
+    frage: Welche Stadt direkt nördlich von Hagen liegt zwischen dem Hengsteysee und dem Harkortsee?
+    schwierigkeit: mittel
+    antworten:
+      - text: Essen
+        richtig: false
+        erklaerung: Essen liegt am Baldeneysee, viel weiter westlich.
+      - text: Duisburg
+        richtig: false
+        erklaerung: Duisburg liegt an der Mündung in den Rhein.
+      - text: Arnsberg
+        richtig: false
+        erklaerung: Arnsberg liegt im Sauerland weit östlich der Ruhrseen.
+      - text: Herdecke
+        richtig: true
+        erklaerung: Herdecke trägt den Beinamen „Die Stadt zwischen den Ruhrseen“.
+    quelle: https://de.wikipedia.org/wiki/Herdecke
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_451
+    liga: de
+    paket: de_01_01_05
+    nr: 451
+    katalog_code: 01.01.09
+    gruppe: "01.01"
+    begriff_code: 01.01.09_012
+    begriff: Wetter (Ruhr)
+    typ: dazu
+    frage: Welche Stadt am Harkortsee trägt denselben Namen wie die tägliche Vorhersage für Sonne, Wind und Regen?
+    schwierigkeit: mittel
+    antworten:
+      - text: Wetter (Ruhr)
+        richtig: true
+        erklaerung: Über der Freiheit von Wetter (Ruhr) steht die Burgruine, in der einst der Freiherr vom Stein wirkte.
+      - text: Hagen
+        richtig: false
+        erklaerung: Hagen liegt direkt nebenan, trägt aber keinen Namen aus der Meteorologie.
+      - text: Witten
+        richtig: false
+        erklaerung: Witten liegt flussabwärts und hat keinen Bezug zur Wettervorhersage.
+      - text: Bochum
+        richtig: false
+        erklaerung: Bochum ist eine Großstadt im Ruhrgebiet.
+    quelle: https://de.wikipedia.org/wiki/Wetter_(Ruhr)
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_452
+    liga: de
+    paket: de_01_01_05
+    nr: 452
+    katalog_code: 01.01.09
+    gruppe: "01.01"
+    begriff_code: 01.01.09_013
+    begriff: Meschede
+    typ: dazu
+    frage: Welche Kreisstadt des Hochsauerlandkreises liegt an der Ruhr direkt am beliebten Hennesee?
+    schwierigkeit: mittel
+    antworten:
+      - text: Winterberg
+        richtig: false
+        erklaerung: Winterberg liegt höher im Gebirge ohne den Hennesee.
+      - text: Meschede
+        richtig: true
+        erklaerung: In Meschede steht zudem die bekannte Benediktinerabtei Königsmünster auf einem Hügel über der Stadt.
+      - text: Iserlohn
+        richtig: false
+        erklaerung: Iserlohn liegt im Märkischen Kreis, nicht am Hennesee.
+      - text: Essen
+        richtig: false
+        erklaerung: Essen liegt im Ruhrgebiet am Baldeneysee.
+    quelle: https://de.wikipedia.org/wiki/Meschede
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_453
+    liga: de
+    paket: de_01_01_05
+    nr: 453
+    katalog_code: 01.01.09
+    gruppe: "01.01"
+    begriff_code: 01.01.09_014
+    begriff: Winterberg
+    typ: dazu
+    frage: In welcher bekannten Wintersportstadt im Hochsauerland entspringt die Ruhr am Ruhrkopf?
+    schwierigkeit: leicht
+    antworten:
+      - text: Duisburg
+        richtig: false
+        erklaerung: In Duisburg endet die Ruhr und fließt in den Rhein.
+      - text: Essen
+        richtig: false
+        erklaerung: Essen liegt im Ruhrgebiet, weit entfernt von der Quelle.
+      - text: Winterberg
+        richtig: true
+        erklaerung: Nahe dem Kahlen Asten und der berühmten Bobbahn von Winterberg beginnt die Ruhr ihren Lauf.
+      - text: Bochum
+        richtig: false
+        erklaerung: Bochum liegt mitten im Ruhrgebiet ohne Skigebiet und Bobbahn.
+    quelle: https://de.wikipedia.org/wiki/Winterberg
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_454
+    liga: de
+    paket: de_01_01_05
+    nr: 454
+    katalog_code: 01.01.09
+    gruppe: "01.01"
+    begriff_code: 01.01.09_015
+    begriff: Fröndenberg/Ruhr
+    typ: dazu
+    frage: Welche Stadt im Kreis Unna liegt an der Ruhr und trägt wegen ihrer früheren Fahrradindustrie den Beinamen „Kettenschmiedestadt“?
+    schwierigkeit: schwer
+    antworten:
+      - text: Winterberg
+        richtig: false
+        erklaerung: Winterberg ist eine Wintersportstadt im Hochsauerland.
+      - text: Duisburg
+        richtig: false
+        erklaerung: Duisburg ist eine Hafen- und Stahlstadt an der Rheinmündung.
+      - text: Mülheim an der Ruhr
+        richtig: false
+        erklaerung: Mülheim liegt ganz im Westen zwischen Essen und Duisburg.
+      - text: Fröndenberg/Ruhr
+        richtig: true
+        erklaerung: In Fröndenberg wurden jahrzehntelang Millionen Fahrradketten hergestellt; heute erinnert ein Museum daran.
+    quelle: https://de.wikipedia.org/wiki/Fr%C3%B6ndenberg%2FRuhr
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_455
+    liga: de
+    paket: de_01_01_05
+    nr: 455
+    katalog_code: 01.01.09
+    gruppe: "01.01"
+    begriff_code: 01.01.09_016
+    begriff: Sundern (Sauerland)
+    typ: dazu
+    frage: Welche Stadt im Hochsauerlandkreis nahe der Ruhr ist vor allem für den großen Freizeitsee Sorpesee bekannt?
+    schwierigkeit: mittel
+    antworten:
+      - text: Sundern (Sauerland)
+        richtig: true
+        erklaerung: Der Sorpesee in Sundern ist ein beliebtes Ausflugsziel zum Segeln, Schwimmen und Wandern im Sauerland.
+      - text: Essen
+        richtig: false
+        erklaerung: Essen liegt am Baldeneysee im Ruhrgebiet.
+      - text: Herdecke
+        richtig: false
+        erklaerung: Herdecke liegt zwischen Hengsteysee und Harkortsee.
+      - text: Meschede
+        richtig: false
+        erklaerung: Meschede liegt am Hennesee, nicht am Sorpesee.
+    quelle: https://de.wikipedia.org/wiki/Sundern_(Sauerland)
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_01_05_456
+    liga: de
+    paket: de_01_01_05
+    nr: 456
+    katalog_code: 01.01.09
+    gruppe: "01.01"
+    begriff_code: 01.01.09_017
+    begriff: Olsberg
+    typ: dazu
+    frage: Welche Kleinstadt im Hochsauerland liegt an der oberen Ruhr zwischen Winterberg und Bestwig und ist für die Bruchhauser Steine bekannt?
+    schwierigkeit: schwer
+    antworten:
+      - text: Duisburg
+        richtig: false
+        erklaerung: Duisburg liegt im flachen Rheintal ohne Naturmonument im Gebirge.
+      - text: Olsberg
+        richtig: true
+        erklaerung: Die vier riesigen Felsformationen der Bruchhauser Steine sind ein nationales Naturmonument auf dem Gebiet von Olsberg.
+      - text: Oberhausen
+        richtig: false
+        erklaerung: Oberhausen liegt mitten im Ruhrgebiet.
+      - text: Ratingen
+        richtig: false
+        erklaerung: Ratingen liegt am Rand von Düsseldorf im Kreis Mettmann.
+    quelle: https://de.wikipedia.org/wiki/Olsberg
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_457
+    liga: de
+    paket: de_01_01_05
+    nr: 457
+    katalog_code: 01.01.09
+    gruppe: "01.01"
+    begriff_code: 01.01.09_018
+    begriff: Bestwig
+    typ: dazu
+    frage: In welcher Sauerländer Gemeinde an der oberen Ruhr liegt der bekannte Freizeitpark Fort Fun Abenteuerland?
+    schwierigkeit: mittel
+    antworten:
+      - text: Bochum
+        richtig: false
+        erklaerung: Bochum ist eine Großstadt im Ruhrgebiet ohne Fort Fun.
+      - text: Hagen
+        richtig: false
+        erklaerung: Hagen liegt am Eingang zum Sauerland, aber nicht bei Fort Fun.
+      - text: Bestwig
+        richtig: true
+        erklaerung: Fort Fun im Western-Stil und das Besucherbergwerk Ramsbeck gehören zur Gemeinde Bestwig.
+      - text: Schwerte
+        richtig: false
+        erklaerung: Schwerte liegt im Kreis Unna nahe Dortmund.
+    quelle: https://de.wikipedia.org/wiki/Bestwig
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_458
+    liga: de
+    paket: de_01_01_05
+    nr: 458
+    katalog_code: 01.01.09
+    gruppe: "01.01"
+    begriff_code: 01.01.09_019
+    begriff: Wickede (Ruhr)
+    typ: dazu
+    frage: Welche Gemeinde im Kreis Soest liegt an der Ruhr genau zwischen Arnsberg und Fröndenberg?
+    schwierigkeit: schwer
+    antworten:
+      - text: Duisburg
+        richtig: false
+        erklaerung: Duisburg liegt an der Mündung in den Rhein.
+      - text: Essen
+        richtig: false
+        erklaerung: Essen liegt weit westlich am Baldeneysee.
+      - text: Winterberg
+        richtig: false
+        erklaerung: Winterberg liegt ganz im Südosten an der Quelle.
+      - text: Wickede (Ruhr)
+        richtig: true
+        erklaerung: Wickede liegt im mittleren Tal am Übergang vom Sauerland zur Soester Börde.
+    quelle: https://de.wikipedia.org/wiki/Wickede_(Ruhr)
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_459
+    liga: de
+    paket: de_01_01_05
+    nr: 459
+    katalog_code: 01.01.09
+    gruppe: "01.01"
+    begriff_code: 01.01.09_020
+    begriff: Ense
+    typ: dazu
+    frage: Welche Gemeinde im Kreis Soest liegt nördlich von Arnsberg zwischen dem Haarstrang und der Ruhr?
+    schwierigkeit: schwer
+    antworten:
+      - text: Ense
+        richtig: true
+        erklaerung: In Ense treffen der Möhnefluss und das weite Tal am Rand des Sauerlands aufeinander.
+      - text: Bochum
+        richtig: false
+        erklaerung: Bochum liegt mitten im Ruhrgebiet.
+      - text: Oberhausen
+        richtig: false
+        erklaerung: Oberhausen liegt im westlichen Ruhrgebiet.
+      - text: Ratingen
+        richtig: false
+        erklaerung: Ratingen liegt direkt neben Düsseldorf.
+    quelle: https://de.wikipedia.org/wiki/Ense
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_460
+    liga: de
+    paket: de_01_01_05
+    nr: 460
+    katalog_code: 01.01.09
+    gruppe: "01.01"
+    begriff_code: 01.01.09_021
+    begriff: Holzwickede
+    typ: dazu
+    frage: In welcher Gemeinde direkt östlich von Dortmund liegt das historische Wasserschloss Haus Opherdicke nahe der Ruhr?
+    schwierigkeit: mittel
+    antworten:
+      - text: Winterberg
+        richtig: false
+        erklaerung: Winterberg liegt weit im Südosten im Hochsauerland.
+      - text: Holzwickede
+        richtig: true
+        erklaerung: Auch ein Teil des Dortmunder Flughafens grenzt direkt an die Gemeinde Holzwickede.
+      - text: Duisburg
+        richtig: false
+        erklaerung: Duisburg liegt ganz im Westen an der Rheinmündung.
+      - text: Meschede
+        richtig: false
+        erklaerung: Meschede liegt am Hennesee im Sauerland.
+    quelle: https://de.wikipedia.org/wiki/Holzwickede
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_461
+    liga: de
+    paket: de_01_01_05
+    nr: 461
+    katalog_code: 01.01.09
+    gruppe: "01.01"
+    begriff_code: 01.01.09_022
+    begriff: Dortmund (Syburg)
+    typ: dazu
+    frage: Auf welchem Stadtteil einer Ruhrgebiets-Großstadt stehen die Spielbank und das Kaiser-Wilhelm-Denkmal hoch über dem Hengsteysee?
+    schwierigkeit: leicht
+    antworten:
+      - text: Essen
+        richtig: false
+        erklaerung: Essen liegt weiter westlich am Baldeneysee, nicht am Hengsteysee.
+      - text: Duisburg
+        richtig: false
+        erklaerung: Duisburg liegt an der Rheinmündung ohne Hohensyburg.
+      - text: Dortmund (Syburg)
+        richtig: true
+        erklaerung: Die Hohensyburg im Süden von Dortmund bietet einen berühmten Ausblick über das Ruhrtal.
+      - text: Winterberg
+        richtig: false
+        erklaerung: Winterberg liegt im Hochsauerland ohne Hengsteysee.
+    quelle: https://de.wikipedia.org/wiki/Syburg
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_01_05_462
+    liga: de
+    paket: de_01_01_05
+    nr: 462
+    katalog_code: 01.01.09
+    gruppe: "01.01"
+    begriff_code: 01.01.09_023
+    begriff: Menden (Sauerland)
+    typ: dazu
+    frage: Welche Stadt im Märkischen Kreis liegt direkt südlich von Fröndenberg nahe der Ruhr und ist für ihre Pfingstkirmes bekannt?
+    schwierigkeit: mittel
+    antworten:
+      - text: Oberhausen
+        richtig: false
+        erklaerung: Oberhausen liegt im westlichen Ruhrgebiet.
+      - text: Ratingen
+        richtig: false
+        erklaerung: Ratingen liegt im Kreis Mettmann bei Düsseldorf.
+      - text: Duisburg
+        richtig: false
+        erklaerung: Duisburg liegt am Rhein im westlichen Ruhrgebiet.
+      - text: Menden (Sauerland)
+        richtig: true
+        erklaerung: Menden liegt im Hönnetal am Nordrand des Sauerlands, nur wenige Kilometer von der Ruhr entfernt.
+    quelle: https://de.wikipedia.org/wiki/Menden_(Sauerland)
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_463
+    liga: de
+    paket: de_01_01_05
+    nr: 463
+    katalog_code: 01.01.09
+    gruppe: "01.01"
+    begriff_code: 01.01.09_024
+    begriff: Oberhausen
+    typ: dazu
+    frage: Welche Stadt im westlichen Ruhrgebiet ist berühmt für das Einkaufszentrum CentrO und den riesigen Gasometer?
+    schwierigkeit: leicht
+    antworten:
+      - text: Oberhausen
+        richtig: true
+        erklaerung: Der 117 Meter hohe Gasometer in Oberhausen ist eine der spektakulärsten Ausstellungshallen Europas.
+      - text: Arnsberg
+        richtig: false
+        erklaerung: Arnsberg liegt im Sauerland ohne Gasometer und CentrO.
+      - text: Hattingen
+        richtig: false
+        erklaerung: Hattingen ist für die Henrichshütte bekannt, nicht für das CentrO.
+      - text: Witten
+        richtig: false
+        erklaerung: Witten liegt am Kemnader See ohne den Gasometer.
+    quelle: https://de.wikipedia.org/wiki/Oberhausen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_464
+    liga: de
+    paket: de_01_01_05
+    nr: 464
+    katalog_code: 01.01.09
+    gruppe: "01.01"
+    begriff_code: 01.01.09_025
+    begriff: Ratingen
+    typ: dazu
+    frage: Welche Stadt im Kreis Mettmann liegt direkt zwischen Düsseldorf und dem unteren Ruhrtal und beherbergt die Textilfabrik Cromford?
+    schwierigkeit: mittel
+    antworten:
+      - text: Winterberg
+        richtig: false
+        erklaerung: Winterberg liegt hoch im Sauerland an der Ruhrquelle.
+      - text: Ratingen
+        richtig: true
+        erklaerung: Die Baumwollspinnerei Cromford in Ratingen war 1783 die erste mechanische Fabrik auf dem europäischen Festland.
+      - text: Meschede
+        richtig: false
+        erklaerung: Meschede liegt am Hennesee im Hochsauerlandkreis.
+      - text: Hagen
+        richtig: false
+        erklaerung: Hagen liegt am Eingang zum Sauerland weit östlich von Düsseldorf.
+    quelle: https://de.wikipedia.org/wiki/Ratingen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_465
+    liga: de
+    paket: de_01_01_05
+    nr: 465
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_001
+    begriff: München
+    typ: dazu
+    frage: Welche Millionenstadt an der Isar ist weltberühmt für das Oktoberfest, die Frauenkirche und den Englischen Garten?
+    schwierigkeit: leicht
+    antworten:
+      - text: Passau
+        richtig: false
+        erklaerung: Passau liegt am Zusammenfluss von Donau, Inn und Ilz.
+      - text: Landshut
+        richtig: false
+        erklaerung: Landshut ist die Hauptstadt Niederbayerns, aber keine Millionenstadt.
+      - text: München
+        richtig: true
+        erklaerung: Die bayerische Landeshauptstadt München wird auf über 13 Kilometern von der Isar durchflossen.
+      - text: Rosenheim
+        richtig: false
+        erklaerung: Rosenheim liegt am Inn, nicht an der Isar.
+    quelle: https://de.wikipedia.org/wiki/M%C3%BCnchen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: 2 objašnjenja samo niječu (bez nove činjenice)"
+  - id: duell_de_01_01_05_466
+    liga: de
+    paket: de_01_01_05
+    nr: 466
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_002
+    begriff: Passau
+    typ: dazu
+    frage: In welcher bayerischen Stadt mündet der Inn in die Donau?
+    schwierigkeit: leicht
+    antworten:
+      - text: Deggendorf
+        richtig: false
+        erklaerung: Bei Deggendorf mündet die Isar in die Donau, nicht der Inn.
+      - text: Rosenheim
+        richtig: false
+        erklaerung: Rosenheim liegt am Inn, aber weit vor der Donau.
+      - text: Landshut
+        richtig: false
+        erklaerung: Landshut liegt an der Isar in Niederbayern.
+      - text: Passau
+        richtig: true
+        erklaerung: Am Dreiflüsseeck in Passau bringt der grüne Inn oft sogar mehr Wasser mit als die Donau selbst.
+    quelle: https://de.wikipedia.org/wiki/Passau
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_467
+    liga: de
+    paket: de_01_01_05
+    nr: 467
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_003
+    begriff: Landshut
+    typ: dazu
+    frage: Welche niederbayerische Stadt an der Isar ist berühmt für die „Fürstenhochzeit“ von 1475 und den höchsten Backsteinturm der Welt?
+    schwierigkeit: leicht
+    antworten:
+      - text: Landshut
+        richtig: true
+        erklaerung: Die gotische Martinskirche in Landshut besitzt mit über 130 Metern den höchsten Backsteinturm der Welt.
+      - text: Freising
+        richtig: false
+        erklaerung: Freising ist eine alte Bischofs- und Universitätsstadt mit Domberg, ohne diesen Backsteinturm.
+      - text: Dingolfing
+        richtig: false
+        erklaerung: Dingolfing ist vor allem für sein großes BMW-Werk bekannt.
+      - text: Rosenheim
+        richtig: false
+        erklaerung: Rosenheim liegt in Oberbayern am Inn.
+    quelle: https://de.wikipedia.org/wiki/Landshut
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_468
+    liga: de
+    paket: de_01_01_05
+    nr: 468
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_004
+    begriff: Rosenheim
+    typ: dazu
+    frage: Welche oberbayerische Stadt am Inn ist aus dem Fernsehen durch die beliebte ZDF-Krimiserie „Die ...-Cops“ bekannt?
+    schwierigkeit: leicht
+    antworten:
+      - text: Bad Tölz
+        richtig: false
+        erklaerung: Bad Tölz war Schauplatz der Serie „Der Bulle von Tölz“, nicht der Cops.
+      - text: Rosenheim
+        richtig: true
+        erklaerung: Seit über 20 Jahren ermitteln die TV-Kommissare in Rosenheim und im Voralpenland.
+      - text: Passau
+        richtig: false
+        erklaerung: Passau ist eine Universitäts- und Dreiflüssestadt in Niederbayern.
+      - text: Freising
+        richtig: false
+        erklaerung: Freising liegt an der Isar nördlich von München.
+    quelle: https://de.wikipedia.org/wiki/Rosenheim
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_469
+    liga: de
+    paket: de_01_01_05
+    nr: 469
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_005
+    begriff: Freising
+    typ: dazu
+    frage: In welcher Stadt an der Isar nahe dem Münchner Flughafen steht die älteste noch bestehende Brauerei der Welt (Weihenstephan)?
+    schwierigkeit: leicht
+    antworten:
+      - text: Landshut
+        richtig: false
+        erklaerung: Landshut liegt weiter flussabwärts an der Isar ohne Weihenstephan.
+      - text: Wasserburg am Inn
+        richtig: false
+        erklaerung: Wasserburg liegt am Inn und ist für seine Altstadt-Halbinsel bekannt.
+      - text: Freising
+        richtig: true
+        erklaerung: Seit dem Jahr 1040 wird auf dem Weihenstephaner Berg in Freising Bier gebraut.
+      - text: Erding
+        richtig: false
+        erklaerung: Erding liegt zwar nahe am Flughafen, aber Weihenstephan steht in Freising.
+    quelle: https://de.wikipedia.org/wiki/Freising
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_470
+    liga: de
+    paket: de_01_01_05
+    nr: 470
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_006
+    begriff: Deggendorf
+    typ: dazu
+    frage: Gegenüber welcher niederbayerischen Stadt mündet die Isar nach 292 Kilometern in die Donau?
+    schwierigkeit: mittel
+    antworten:
+      - text: Passau
+        richtig: false
+        erklaerung: In Passau mündet der Inn in die Donau, nicht die Isar.
+      - text: Plattling
+        richtig: false
+        erklaerung: Plattling liegt noch rund zehn Kilometer vor der Mündung der Isar.
+      - text: Landshut
+        richtig: false
+        erklaerung: Landshut liegt deutlich weiter flussaufwärts an der mittleren Isar.
+      - text: Deggendorf
+        richtig: true
+        erklaerung: Im Naturschutzgebiet Isarmündung direkt gegenüber von Deggendorf fließt die Isar in die Donau.
+    quelle: https://de.wikipedia.org/wiki/Deggendorf
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_471
+    liga: de
+    paket: de_01_01_05
+    nr: 471
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_007
+    begriff: Bad Tölz
+    typ: dazu
+    frage: Welche oberbayerische Kurstadt an der Isar wurde durch ihre bunte Marktstraße und die TV-Serie „Der Bulle von ...“ berühmt?
+    schwierigkeit: leicht
+    antworten:
+      - text: Bad Tölz
+        richtig: true
+        erklaerung: Ottfried Fischer spielte jahrelang den Kommissar Benno Berghammer in Bad Tölz.
+      - text: Rosenheim
+        richtig: false
+        erklaerung: Rosenheim liegt am Inn und ist Schauplatz der Rosenheim-Cops.
+      - text: Mittenwald
+        richtig: false
+        erklaerung: Mittenwald liegt direkt an der österreichischen Grenze und ist als Geigenbaudorf bekannt.
+      - text: Wolfratshausen
+        richtig: false
+        erklaerung: Wolfratshausen liegt weiter nördlich an der Mündung der Loisach.
+    quelle: https://de.wikipedia.org/wiki/Bad_T%C3%B6lz
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_472
+    liga: de
+    paket: de_01_01_05
+    nr: 472
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_008
+    begriff: Dingolfing
+    typ: dazu
+    frage: In welcher niederbayerischen Stadt an der Isar steht das größte europäische Fahrzeugwerk von BMW?
+    schwierigkeit: leicht
+    antworten:
+      - text: Landshut
+        richtig: false
+        erklaerung: In Landshut betreibt BMW ein großes Komponentenwerk, nicht das Haupt-Fahrzeugwerk.
+      - text: Dingolfing
+        richtig: true
+        erklaerung: In Dingolfing lief einst der kleine Goggomobil vom Band; heute baut BMW dort seine größten Modelle.
+      - text: Plattling
+        richtig: false
+        erklaerung: Plattling ist vor allem als ICE-Eisenbahnknoten bekannt.
+      - text: Mühldorf am Inn
+        richtig: false
+        erklaerung: Mühldorf liegt am Inn und ist nicht Standort des großen BMW-Fahrzeugwerks.
+    quelle: https://de.wikipedia.org/wiki/Dingolfing
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_473
+    liga: de
+    paket: de_01_01_05
+    nr: 473
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_009
+    begriff: Wasserburg am Inn
+    typ: dazu
+    frage: Welche historische Stadt liegt fast vollständig auf einer Halbinsel in einer engen, fast kreisrunden Innschleife?
+    schwierigkeit: leicht
+    antworten:
+      - text: Rosenheim
+        richtig: false
+        erklaerung: Rosenheim liegt im weiten Rosenheimer Becken ohne enge Fluss-Halbinsel.
+      - text: Altötting
+        richtig: false
+        erklaerung: Altötting ist ein berühmter Wallfahrtsort, liegt aber nicht auf einer Innschleife.
+      - text: Wasserburg am Inn
+        richtig: true
+        erklaerung: Die malerische Altstadt von Wasserburg am Inn wird zu fast sieben Achteln vom Fluss umschlossen.
+      - text: Freising
+        richtig: false
+        erklaerung: Freising liegt an der Isar nördlich von München.
+    quelle: https://de.wikipedia.org/wiki/Wasserburg_am_Inn
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_474
+    liga: de
+    paket: de_01_01_05
+    nr: 474
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_010
+    begriff: Mühldorf am Inn
+    typ: dazu
+    frage: Welche oberbayerische Kreisstadt am Inn ist bekannt für ihren riesigen Stadtplatz im Inn-Salzach-Stil?
+    schwierigkeit: mittel
+    antworten:
+      - text: Bad Tölz
+        richtig: false
+        erklaerung: Bad Tölz liegt an der Isar im bayerischen Oberland.
+      - text: Dingolfing
+        richtig: false
+        erklaerung: Dingolfing liegt in Niederbayern an der Isar.
+      - text: Innsbruck
+        richtig: false
+        erklaerung: Innsbruck ist die Landeshauptstadt von Tirol in Österreich.
+      - text: Mühldorf am Inn
+        richtig: true
+        erklaerung: Der langgezogene Stadtplatz mit seinen bunten Laubengängen prägt das Bild von Mühldorf am Inn.
+    quelle: https://de.wikipedia.org/wiki/M%C3%BChldorf_am_Inn
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_475
+    liga: de
+    paket: de_01_01_05
+    nr: 475
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_011
+    begriff: Wolfratshausen
+    typ: dazu
+    frage: Welche „Flößerstadt“ südlich von München liegt genau dort, wo die Loisach in die Isar mündet?
+    schwierigkeit: mittel
+    antworten:
+      - text: Wolfratshausen
+        richtig: true
+        erklaerung: Von Wolfratshausen starten im Sommer noch heute traditionelle Floßfahrten Richtung München.
+      - text: Passau
+        richtig: false
+        erklaerung: Passau liegt am Zusammenfluss von Donau, Inn und Ilz.
+      - text: Rosenheim
+        richtig: false
+        erklaerung: Rosenheim liegt am Inn im Chiemsee-Vorland.
+      - text: Landshut
+        richtig: false
+        erklaerung: Landshut liegt nordöstlich von München in Niederbayern.
+    quelle: https://de.wikipedia.org/wiki/Wolfratshausen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_476
+    liga: de
+    paket: de_01_01_05
+    nr: 476
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_012
+    begriff: Geretsried
+    typ: dazu
+    frage: Welche junge Stadt an der Isar südlich von Wolfratshausen entstand erst nach dem Zweiten Weltkrieg aus einer früheren Munitionsfabrik?
+    schwierigkeit: mittel
+    antworten:
+      - text: Freising
+        richtig: false
+        erklaerung: Freising ist eine über 1.300 Jahre alte Bischofsstadt.
+      - text: Geretsried
+        richtig: true
+        erklaerung: Heimatvertriebene bauten nach 1945 im Wald die heutige Stadt Geretsried auf.
+      - text: Wasserburg am Inn
+        richtig: false
+        erklaerung: Wasserburg ist eine mittelalterliche Stadt in einer Innschleife.
+      - text: Mittenwald
+        richtig: false
+        erklaerung: Mittenwald ist ein jahrhundertealter Markt im Karwendel.
+    quelle: https://de.wikipedia.org/wiki/Geretsried
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_477
+    liga: de
+    paket: de_01_01_05
+    nr: 477
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_013
+    begriff: Landau an der Isar
+    typ: dazu
+    frage: Welche niederbayerische „Bergstadt“ an der unteren Isar liegt hoch auf einem Steilhang zwischen Dingolfing und Plattling?
+    schwierigkeit: mittel
+    antworten:
+      - text: München
+        richtig: false
+        erklaerung: München liegt im flachen Alpenvorland in Oberbayern.
+      - text: Rosenheim
+        richtig: false
+        erklaerung: Rosenheim liegt am Inn im flachen Rosenheimer Becken.
+      - text: Landau an der Isar
+        richtig: true
+        erklaerung: Die obere Stadt von Landau an der Isar überragt weit das breite untere Isartal.
+      - text: Innsbruck
+        richtig: false
+        erklaerung: Innsbruck liegt in den Tiroler Alpen am Inn.
+    quelle: https://de.wikipedia.org/wiki/Landau_an_der_Isar
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_478
+    liga: de
+    paket: de_01_01_05
+    nr: 478
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_014
+    begriff: Moosburg an der Isar
+    typ: dazu
+    frage: Welche alte Stadt genau zwischen Freising und Landshut liegt dort, wo die Amper in die Isar mündet?
+    schwierigkeit: mittel
+    antworten:
+      - text: Passau
+        richtig: false
+        erklaerung: Passau liegt an der Donau an der österreichischen Grenze.
+      - text: Bad Tölz
+        richtig: false
+        erklaerung: Bad Tölz liegt weit südlich von München im Oberland.
+      - text: Kufstein
+        richtig: false
+        erklaerung: Kufstein liegt am Inn in Tirol.
+      - text: Moosburg an der Isar
+        richtig: true
+        erklaerung: Im Kastulusmünster von Moosburg steht der berühmte spätgotische Hochaltar von Hans Leinberger.
+    quelle: https://de.wikipedia.org/wiki/Moosburg_an_der_Isar
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_01_05_479
+    liga: de
+    paket: de_01_01_05
+    nr: 479
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_015
+    begriff: Plattling
+    typ: dazu
+    frage: Welche niederbayerische Stadt kurz vor der Isarmündung ist bekannt für ihre stehende Surfwelle an der Isarbrücke?
+    schwierigkeit: mittel
+    antworten:
+      - text: Plattling
+        richtig: true
+        erklaerung: Kajakfahrer und Flusssurfer aus ganz Europa treffen sich an der berühmten Welle in Plattling.
+      - text: Altötting
+        richtig: false
+        erklaerung: Altötting ist ein Wallfahrtsort nahe dem Inn, nicht an der Isar.
+      - text: Kufstein
+        richtig: false
+        erklaerung: Kufstein liegt am Inn in Österreich.
+      - text: St. Moritz
+        richtig: false
+        erklaerung: St. Moritz liegt im Schweizer Engadin am jungen Inn.
+    quelle: https://de.wikipedia.org/wiki/Plattling
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_480
+    liga: de
+    paket: de_01_01_05
+    nr: 480
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_016
+    begriff: Altötting
+    typ: dazu
+    frage: Welcher oberbayerische Ort nahe dem Inn ist mit seiner Gnadenkapelle und der Schwarzen Madonna der bedeutendste Wallfahrtsort Bayerns?
+    schwierigkeit: leicht
+    antworten:
+      - text: Dingolfing
+        richtig: false
+        erklaerung: Dingolfing ist vor allem als BMW-Standort an der Isar bekannt.
+      - text: Altötting
+        richtig: true
+        erklaerung: Seit über 500 Jahren pilgern Millionen Gläubige zur Gnadenkapelle auf dem Kapellplatz in Altötting.
+      - text: Rosenheim
+        richtig: false
+        erklaerung: Rosenheim ist ein Wirtschafts- und Verkehrszentrum am Inn.
+      - text: Bad Tölz
+        richtig: false
+        erklaerung: Bad Tölz ist ein Kurort an der Isar ohne die Schwarze Madonna von Altötting.
+    quelle: https://de.wikipedia.org/wiki/Alt%C3%B6tting
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_481
+    liga: de
+    paket: de_01_01_05
+    nr: 481
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_017
+    begriff: Neuötting
+    typ: dazu
+    frage: Welche historische Stadt direkt nördlich von Altötting liegt unmittelbar am Inn und besitzt einen typischen Inn-Salzach-Stadtplatz?
+    schwierigkeit: schwer
+    antworten:
+      - text: Mittenwald
+        richtig: false
+        erklaerung: Mittenwald liegt hoch im Gebirge an der oberen Isar.
+      - text: Landshut
+        richtig: false
+        erklaerung: Landshut liegt in Niederbayern an der Isar.
+      - text: Neuötting
+        richtig: true
+        erklaerung: Neuötting bildet mit dem Wallfahrtsort Altötting eine enge Nachbarschaft am Inn.
+      - text: Innsbruck
+        richtig: false
+        erklaerung: Innsbruck ist die Hauptstadt von Tirol in Österreich.
+    quelle: https://de.wikipedia.org/wiki/Neu%C3%B6tting
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_482
+    liga: de
+    paket: de_01_01_05
+    nr: 482
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_018
+    begriff: Töging am Inn
+    typ: dazu
+    frage: Welche oberbayerische Stadt zwischen Mühldorf und Neuötting entstand rund um ein großes Wasserkraftwerk am Innkanal?
+    schwierigkeit: schwer
+    antworten:
+      - text: Bad Tölz
+        richtig: false
+        erklaerung: Bad Tölz ist eine alte Kurstadt an der Isar.
+      - text: Freising
+        richtig: false
+        erklaerung: Freising ist eine jahrhundertealte Bischofsstadt an der Isar.
+      - text: St. Moritz
+        richtig: false
+        erklaerung: St. Moritz ist ein weltbekannter Wintersportort in der Schweiz.
+      - text: Töging am Inn
+        richtig: true
+        erklaerung: Das Kraftwerk und die frühere Aluminiumhütte ließen Töging am Inn im 20. Jahrhundert rasch wachsen.
+    quelle: https://de.wikipedia.org/wiki/T%C3%B6ging_am_Inn
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_483
+    liga: de
+    paket: de_01_01_05
+    nr: 483
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_019
+    begriff: Simbach am Inn
+    typ: dazu
+    frage: Welche niederbayerische Grenzstadt liegt am Inn genau gegenüber der oberösterreichischen Stadt Braunau?
+    schwierigkeit: mittel
+    antworten:
+      - text: Simbach am Inn
+        richtig: true
+        erklaerung: Nur eine Brücke über den Inn trennt Simbach am Inn vom österreichischen Braunau.
+      - text: Kufstein
+        richtig: false
+        erklaerung: Kufstein liegt in Tirol, gegenüber dem bayerischen Kiefersfelden.
+      - text: Freising
+        richtig: false
+        erklaerung: Freising liegt an der Isar nördlich von München.
+      - text: Landshut
+        richtig: false
+        erklaerung: Landshut liegt mitten in Niederbayern fernab der Grenze.
+    quelle: https://de.wikipedia.org/wiki/Simbach_am_Inn
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_484
+    liga: de
+    paket: de_01_01_05
+    nr: 484
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_020
+    begriff: Braunau am Inn
+    typ: nicht_dazu
+    frage: Welche dieser Städte am Inn liegt NICHT in Deutschland?
+    schwierigkeit: leicht
+    antworten:
+      - text: Rosenheim
+        richtig: false
+        erklaerung: Rosenheim ist eine kreisfreie Stadt in Oberbayern.
+      - text: Braunau am Inn
+        richtig: true
+        erklaerung: Braunau am Inn liegt im oberösterreichischen Innviertel direkt an der Grenze zu Bayern.
+      - text: Wasserburg am Inn
+        richtig: false
+        erklaerung: Wasserburg am Inn liegt im oberbayerischen Landkreis Rosenheim.
+      - text: Passau
+        richtig: false
+        erklaerung: Passau liegt in Niederbayern an der Mündung des Inns in die Donau.
+    quelle: https://de.wikipedia.org/wiki/Braunau_am_Inn
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_485
+    liga: de
+    paket: de_01_01_05
+    nr: 485
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_021
+    begriff: Kufstein
+    typ: dazu
+    frage: Welche Tiroler Stadt am Inn wird von einer mächtigen Festung überragt und im berühmten Volkslied als „Perle Tirols“ besungen?
+    schwierigkeit: leicht
+    antworten:
+      - text: Innsbruck
+        richtig: false
+        erklaerung: Innsbruck ist die Tiroler Landeshauptstadt mit dem Goldenen Dachl.
+      - text: Rosenheim
+        richtig: false
+        erklaerung: Rosenheim liegt in Bayern, nicht in Tirol.
+      - text: Kufstein
+        richtig: true
+        erklaerung: Die Festung Kufstein mit ihrer großen Heldenorgel ist schon von der Inntalautobahn aus zu sehen.
+      - text: Passau
+        richtig: false
+        erklaerung: Passau liegt an der Donau in Niederbayern.
+    quelle: https://de.wikipedia.org/wiki/Kufstein
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_486
+    liga: de
+    paket: de_01_01_05
+    nr: 486
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_022
+    begriff: Innsbruck
+    typ: dazu
+    frage: Welche Tiroler Landeshauptstadt am Inn ist weltbekannt für das Goldene Dachl und war zweimal Olympiastadt?
+    schwierigkeit: leicht
+    antworten:
+      - text: Kufstein
+        richtig: false
+        erklaerung: Kufstein liegt am Eingang des Inntals und war keine Olympiastadt.
+      - text: München
+        richtig: false
+        erklaerung: München war 1972 Gastgeber der Sommerspiele und liegt an der Isar.
+      - text: St. Moritz
+        richtig: false
+        erklaerung: St. Moritz war zwar auch zweimal Winter-Olympiastadt, liegt aber in der Schweiz.
+      - text: Innsbruck
+        richtig: true
+        erklaerung: 1964 und 1976 fanden die Olympischen Winterspiele in Innsbruck statt.
+    quelle: https://de.wikipedia.org/wiki/Innsbruck
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_487
+    liga: de
+    paket: de_01_01_05
+    nr: 487
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_023
+    begriff: Lenggries
+    typ: dazu
+    frage: Welcher bekannte oberbayerische Luftkurort an der Isar liegt direkt südlich von Bad Tölz am Fuß des Braunecks?
+    schwierigkeit: mittel
+    antworten:
+      - text: Lenggries
+        richtig: true
+        erklaerung: Lenggries im Isarwinkel ist bei Skifahrern, Wanderern und Kajakfahrern gleichermaßen beliebt.
+      - text: Passau
+        richtig: false
+        erklaerung: Passau liegt an der Donau weit weg von den Alpen.
+      - text: Dingolfing
+        richtig: false
+        erklaerung: Dingolfing liegt im flachen Niederbayern.
+      - text: Rosenheim
+        richtig: false
+        erklaerung: Rosenheim liegt am Inn, nicht am Fuß des Braunecks.
+    quelle: https://de.wikipedia.org/wiki/Lenggries
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_488
+    liga: de
+    paket: de_01_01_05
+    nr: 488
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_024
+    begriff: Mittenwald
+    typ: dazu
+    frage: Welcher oberbayerische Markt an der oberen Isar ist weltberühmt für seine Geigenbautradition und Lüftlmalerei?
+    schwierigkeit: leicht
+    antworten:
+      - text: Landshut
+        richtig: false
+        erklaerung: Landshut liegt in Niederbayern und ist keine Karwendel-Geigenbaustadt.
+      - text: Mittenwald
+        richtig: true
+        erklaerung: Matthias Klotz begründete im 17. Jahrhundert den berühmten Geigenbau in Mittenwald am Karwendel.
+      - text: Altötting
+        richtig: false
+        erklaerung: Altötting ist vor allem als Marienwallfahrtsort bekannt.
+      - text: Wasserburg am Inn
+        richtig: false
+        erklaerung: Wasserburg liegt in einer Innschleife im Alpenvorland.
+    quelle: https://de.wikipedia.org/wiki/Mittenwald
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_489
+    liga: de
+    paket: de_01_01_05
+    nr: 489
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_025
+    begriff: Garching bei München
+    typ: dazu
+    frage: Welche Stadt nördlich von München an der Isar ist für das „Atom-Ei“ und den großen Campus der TU München bekannt?
+    schwierigkeit: leicht
+    antworten:
+      - text: Passau
+        richtig: false
+        erklaerung: Passau liegt in Niederbayern an der österreichischen Grenze.
+      - text: Bad Tölz
+        richtig: false
+        erklaerung: Bad Tölz liegt weit südlich von München im Oberland.
+      - text: Garching bei München
+        richtig: true
+        erklaerung: Auf dem Forschungscampus Garching stehen das ikonische alte Forschungsreaktor-Ei und zahlreiche Institute.
+      - text: Rosenheim
+        richtig: false
+        erklaerung: Rosenheim liegt am Inn im Chiemsee-Vorland.
+    quelle: https://de.wikipedia.org/wiki/Garching_bei_M%C3%BCnchen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_01_01_05_490
+    liga: de
+    paket: de_01_01_05
+    nr: 490
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_026
+    begriff: Ismaning
+    typ: dazu
+    frage: Welche Gemeinde nordöstlich von München an der Isar ist ein bekannter Medienstandort mit Radio- und TV-Sendern?
+    schwierigkeit: mittel
+    antworten:
+      - text: Mittenwald
+        richtig: false
+        erklaerung: Mittenwald liegt direkt an der Grenze zu Tirol im Karwendel.
+      - text: Deggendorf
+        richtig: false
+        erklaerung: Deggendorf liegt in Niederbayern an der Donau.
+      - text: Innsbruck
+        richtig: false
+        erklaerung: Innsbruck liegt in Tirol in Österreich.
+      - text: Ismaning
+        richtig: true
+        erklaerung: In Ismaning sitzen unter anderem Antenne Bayern und Sport1, zudem liegt dort der große Ismaninger Speichersee.
+    quelle: https://de.wikipedia.org/wiki/Ismaning
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_491
+    liga: de
+    paket: de_01_01_05
+    nr: 491
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_027
+    begriff: Waldkraiburg
+    typ: dazu
+    frage: Welche größte Stadt im Landkreis Mühldorf entstand nach dem Zweiten Weltkrieg nahe dem Inn als Vertriebenensiedlung?
+    schwierigkeit: mittel
+    antworten:
+      - text: Waldkraiburg
+        richtig: true
+        erklaerung: Ähnlich wie Geretsried wuchs Waldkraiburg nach 1945 auf dem Gelände eines ehemaligen Werks zur Industriestadt heran.
+      - text: Passau
+        richtig: false
+        erklaerung: Passau ist eine über 2.000 Jahre alte Stadt an der Donau.
+      - text: Freising
+        richtig: false
+        erklaerung: Freising zählt zu den ältesten Städten Bayerns.
+      - text: Wasserburg am Inn
+        richtig: false
+        erklaerung: Wasserburg ist eine mittelalterliche Stadt auf einer Innhalbinsel.
+    quelle: https://de.wikipedia.org/wiki/Waldkraiburg
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_492
+    liga: de
+    paket: de_01_01_05
+    nr: 492
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_028
+    begriff: Pocking
+    typ: dazu
+    frage: Welche niederbayerische Stadt im Rottal liegt nahe dem unteren Inn und bildet mit Bad Füssing das Bäderdreieck-Umfeld?
+    schwierigkeit: schwer
+    antworten:
+      - text: Mittenwald
+        richtig: false
+        erklaerung: Mittenwald liegt im Hochgebirge an der oberen Isar.
+      - text: Pocking
+        richtig: true
+        erklaerung: Pocking ist das wirtschaftliche Zentrum der Pockinger Heide unweit der Grenze zu Oberösterreich.
+      - text: Garching bei München
+        richtig: false
+        erklaerung: Garching liegt direkt am nördlichen Stadtrand von München.
+      - text: Innsbruck
+        richtig: false
+        erklaerung: Innsbruck liegt in Tirol in Österreich.
+    quelle: https://de.wikipedia.org/wiki/Pocking
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_493
+    liga: de
+    paket: de_01_01_05
+    nr: 493
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_029
+    begriff: Neuhaus am Inn
+    typ: dazu
+    frage: Welche niederbayerische Gemeinde liegt am Inn genau gegenüber der berühmten österreichischen Barockstadt Schärding?
+    schwierigkeit: schwer
+    antworten:
+      - text: Rosenheim
+        richtig: false
+        erklaerung: Rosenheim liegt weit flussaufwärts in Oberbayern.
+      - text: Bad Tölz
+        richtig: false
+        erklaerung: Bad Tölz liegt an der Isar südlich von München.
+      - text: Neuhaus am Inn
+        richtig: true
+        erklaerung: Über die Alte Innbrücke spaziert man von Neuhaus am Inn in wenigen Minuten hinüber nach Schärding.
+      - text: Landshut
+        richtig: false
+        erklaerung: Landshut liegt mitten in Niederbayern an der Isar.
+    quelle: https://de.wikipedia.org/wiki/Neuhaus_am_Inn
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_494
+    liga: de
+    paket: de_01_01_05
+    nr: 494
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_030
+    begriff: Kiefersfelden
+    typ: dazu
+    frage: Welche oberbayerische Gemeinde am Inn liegt direkt an der Grenze zu Tirol gegenüber von Kufstein?
+    schwierigkeit: mittel
+    antworten:
+      - text: Passau
+        richtig: false
+        erklaerung: Passau liegt an der Grenze zu Oberösterreich an der Donau.
+      - text: Freising
+        richtig: false
+        erklaerung: Freising liegt weit nördlich von München an der Isar.
+      - text: Dingolfing
+        richtig: false
+        erklaerung: Dingolfing liegt in Niederbayern an der Isar.
+      - text: Kiefersfelden
+        richtig: true
+        erklaerung: Bei Kiefersfelden überquert die Inntalautobahn A93 die Grenze nach Österreich.
+    quelle: https://de.wikipedia.org/wiki/Kiefersfelden
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_495
+    liga: de
+    paket: de_01_01_05
+    nr: 495
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_031
+    begriff: Oberaudorf
+    typ: dazu
+    frage: Welche Urlaubsgemeinde im bayerischen Inntal nördlich von Kiefersfelden ist für das Skigebiet Hocheck bekannt?
+    schwierigkeit: mittel
+    antworten:
+      - text: Oberaudorf
+        richtig: true
+        erklaerung: Oberaudorf liegt malerisch zwischen dem Inn und den Bergen des Mangfallgebirges.
+      - text: Deggendorf
+        richtig: false
+        erklaerung: Deggendorf liegt in Niederbayern an der Donau.
+      - text: Plattling
+        richtig: false
+        erklaerung: Plattling liegt im flachen Gäuboden Niederbayerns.
+      - text: Garching bei München
+        richtig: false
+        erklaerung: Garching liegt in der flachen Münchner Schotterebene.
+    quelle: https://de.wikipedia.org/wiki/Oberaudorf
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_496
+    liga: de
+    paket: de_01_01_05
+    nr: 496
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_032
+    begriff: Brannenburg
+    typ: dazu
+    frage: Von welcher Gemeinde im bayerischen Inntal startet die historische Zahnradbahn hinauf auf den Wendelstein?
+    schwierigkeit: mittel
+    antworten:
+      - text: Rosenheim
+        richtig: false
+        erklaerung: Rosenheim liegt weiter nördlich im Becken ohne Zahnradbahn.
+      - text: Brannenburg
+        richtig: true
+        erklaerung: Die Wendelsteinbahn von 1912 ist die älteste Hochgebirgsbahn Deutschlands und startet in Brannenburg.
+      - text: Bad Tölz
+        richtig: false
+        erklaerung: Bad Tölz liegt an der Isar, nicht am Wendelstein.
+      - text: Passau
+        richtig: false
+        erklaerung: Passau liegt weit im Osten an der Donau.
+    quelle: https://de.wikipedia.org/wiki/Brannenburg
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_497
+    liga: de
+    paket: de_01_01_05
+    nr: 497
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_033
+    begriff: Raubling
+    typ: dazu
+    frage: Welche Gemeinde südlich von Rosenheim liegt direkt am Autobahndreieck Inntal, wo die A93 von der A8 abzweigt?
+    schwierigkeit: schwer
+    antworten:
+      - text: Landshut
+        richtig: false
+        erklaerung: Landshut liegt in Niederbayern an der A92.
+      - text: Freising
+        richtig: false
+        erklaerung: Freising liegt nördlich von München an der A92.
+      - text: Raubling
+        richtig: true
+        erklaerung: Fast jeder Brenner-Urlauber kennt das Dreieck Inntal auf dem Gebiet der Gemeinde Raubling.
+      - text: Mittenwald
+        richtig: false
+        erklaerung: Mittenwald liegt an der B2 an der Grenze zu Tirol.
+    quelle: https://de.wikipedia.org/wiki/Raubling
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_498
+    liga: de
+    paket: de_01_01_05
+    nr: 498
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_034
+    begriff: Kolbermoor
+    typ: dazu
+    frage: Welche junge Stadt direkt westlich von Rosenheim wuchs im 19. Jahrhundert rund um eine große Baumwollspinnerei an der Mangfall?
+    schwierigkeit: schwer
+    antworten:
+      - text: Passau
+        richtig: false
+        erklaerung: Passau ist eine über 2.000 Jahre alte Stadt an der Donau.
+      - text: Mittenwald
+        richtig: false
+        erklaerung: Mittenwald liegt hoch im Gebirge an der oberen Isar.
+      - text: St. Moritz
+        richtig: false
+        erklaerung: St. Moritz liegt im Schweizer Engadin.
+      - text: Kolbermoor
+        richtig: true
+        erklaerung: Die alte Spinnerei ist bis heute das historische Herzstück von Kolbermoor.
+    quelle: https://de.wikipedia.org/wiki/Kolbermoor
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_499
+    liga: de
+    paket: de_01_01_05
+    nr: 499
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_035
+    begriff: Bad Aibling
+    typ: dazu
+    frage: Welche Kurstadt westlich von Rosenheim ist Bayerns ältestes Moorheilbad?
+    schwierigkeit: leicht
+    antworten:
+      - text: Bad Aibling
+        richtig: true
+        erklaerung: In Bad Aibling werden schon seit 1845 Moorbäder zur Heilung angeboten.
+      - text: Dingolfing
+        richtig: false
+        erklaerung: Dingolfing ist eine Industriestadt an der Isar, kein Moorheilbad.
+      - text: Garching bei München
+        richtig: false
+        erklaerung: Garching ist eine Universitäts- und Forschungsstadt.
+      - text: Kufstein
+        richtig: false
+        erklaerung: Kufstein ist eine Tiroler Festungsstadt am Inn.
+    quelle: https://de.wikipedia.org/wiki/Bad_Aibling
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_500
+    liga: de
+    paket: de_01_01_05
+    nr: 500
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_036
+    begriff: Schärding
+    typ: dazu
+    frage: Welche oberösterreichische Barockstadt am Inn ist weltberühmt für ihre bunte „Silberzeile“ am Stadtplatz?
+    schwierigkeit: mittel
+    antworten:
+      - text: Rosenheim
+        richtig: false
+        erklaerung: Rosenheim liegt in Oberbayern und hat keine Silberzeile.
+      - text: Schärding
+        richtig: true
+        erklaerung: Die pastellfarbenen Bürgerhäuser der Silberzeile machen Schärding zu einer der schönsten Städte am Inn.
+      - text: Passau
+        richtig: false
+        erklaerung: Passau liegt in Bayern an der Donau.
+      - text: Landshut
+        richtig: false
+        erklaerung: Landshut liegt in Niederbayern an der Isar.
+    quelle: https://de.wikipedia.org/wiki/Sch%C3%A4rding
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_501
+    liga: de
+    paket: de_01_01_05
+    nr: 501
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_037
+    begriff: Hall in Tirol
+    typ: dazu
+    frage: Welche Tiroler Stadt östlich von Innsbruck war im Mittelalter durch Salzbergbau und die berühmte Münzstätte „Münze ...“ reich?
+    schwierigkeit: mittel
+    antworten:
+      - text: Kufstein
+        richtig: false
+        erklaerung: Kufstein liegt an der bayerischen Grenze und ist für seine Festung bekannt.
+      - text: Rosenheim
+        richtig: false
+        erklaerung: Rosenheim liegt in Bayern, nicht in Tirol.
+      - text: Hall in Tirol
+        richtig: true
+        erklaerung: In Hall in Tirol wurde 1486 der erste große Silbertaler Europas geprägt.
+      - text: Freising
+        richtig: false
+        erklaerung: Freising liegt in Oberbayern an der Isar.
+    quelle: https://de.wikipedia.org/wiki/Hall_in_Tirol
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_502
+    liga: de
+    paket: de_01_01_05
+    nr: 502
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_038
+    begriff: Schwaz
+    typ: dazu
+    frage: Welche Tiroler Stadt im Inntal war um 1500 dank ihres riesigen Silberbergwerks die zweitgrößte Stadt des Habsburgerreichs?
+    schwierigkeit: mittel
+    antworten:
+      - text: Passau
+        richtig: false
+        erklaerung: Passau liegt in Bayern an der Donau.
+      - text: Bad Tölz
+        richtig: false
+        erklaerung: Bad Tölz liegt an der Isar in Oberbayern.
+      - text: Braunau am Inn
+        richtig: false
+        erklaerung: Braunau liegt in Oberösterreich ohne das berühmte Silberbergwerk.
+      - text: Schwaz
+        richtig: true
+        erklaerung: Das historische Silberbergwerk von Schwaz machte die Stadt im Mittelalter zu einer echten Bergbaumetropole.
+    quelle: https://de.wikipedia.org/wiki/Schwaz
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_503
+    liga: de
+    paket: de_01_01_05
+    nr: 503
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_039
+    begriff: Wörgl
+    typ: dazu
+    frage: Welche Tiroler Stadt im Unterinntal ist ein wichtiger Eisenbahnknoten und bekannt für das „Freigeld“-Experiment von 1932?
+    schwierigkeit: mittel
+    antworten:
+      - text: Wörgl
+        richtig: true
+        erklaerung: Das „Wunder von Wörgl“ mit eigenem Notgeld während der Weltwirtschaftskrise ging in die Wirtschaftsgeschichte ein.
+      - text: Innsbruck
+        richtig: false
+        erklaerung: Innsbruck ist die Landeshauptstadt Tirols, aber nicht Ort des Freigeld-Experiments.
+      - text: Rosenheim
+        richtig: false
+        erklaerung: Rosenheim liegt in Bayern, nicht in Tirol.
+      - text: St. Moritz
+        richtig: false
+        erklaerung: St. Moritz liegt in der Schweiz im Engadin.
+    quelle: https://de.wikipedia.org/wiki/W%C3%B6rgl
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_504
+    liga: de
+    paket: de_01_01_05
+    nr: 504
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_040
+    begriff: Landeck
+    typ: dazu
+    frage: Welche Stadt im Tiroler Oberland liegt genau dort, wo die Sanna vom Arlberg kommend in den Inn mündet?
+    schwierigkeit: mittel
+    antworten:
+      - text: Kufstein
+        richtig: false
+        erklaerung: Kufstein liegt ganz im Osten Tirols an der Grenze zu Bayern.
+      - text: Landeck
+        richtig: true
+        erklaerung: Über Landeck thront ein mittelalterliches Schloss am wichtigen Verkehrsknoten Richtung Arlberg und Reschenpass.
+      - text: Passau
+        richtig: false
+        erklaerung: Passau liegt in Niederbayern an der Donau.
+      - text: München
+        richtig: false
+        erklaerung: München liegt in Oberbayern an der Isar.
+    quelle: https://de.wikipedia.org/wiki/Landeck_(Tirol)
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_505
+    liga: de
+    paket: de_01_01_05
+    nr: 505
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_041
+    begriff: Imst
+    typ: dazu
+    frage: Welche Stadt im Tiroler Oberland nahe dem Inn ist berühmt für das historische Fasnachtsfest „Schemenlaufen“ (UNESCO-Kulturerbe)?
+    schwierigkeit: mittel
+    antworten:
+      - text: Rosenheim
+        richtig: false
+        erklaerung: Rosenheim liegt in Bayern ohne das Tiroler Schemenlaufen.
+      - text: Landshut
+        richtig: false
+        erklaerung: Landshut ist für die Landshuter Hochzeit bekannt, nicht für das Schemenlaufen.
+      - text: Imst
+        richtig: true
+        erklaerung: Alle vier Jahre ziehen beim Schemenlaufen in Imst hunderte kunstvoll geschnitzte Holzmasken durch die Stadt.
+      - text: Freising
+        richtig: false
+        erklaerung: Freising liegt nördlich von München an der Isar.
+    quelle: https://de.wikipedia.org/wiki/Imst
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_506
+    liga: de
+    paket: de_01_01_05
+    nr: 506
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_042
+    begriff: St. Moritz
+    typ: dazu
+    frage: Welcher weltberühmte Schweizer Wintersportort im Oberengadin liegt ganz am Anfang des Inns?
+    schwierigkeit: leicht
+    antworten:
+      - text: Innsbruck
+        richtig: false
+        erklaerung: Innsbruck liegt in Österreich, nicht in der Schweiz.
+      - text: Kufstein
+        richtig: false
+        erklaerung: Kufstein liegt in Tirol an der Grenze zu Bayern.
+      - text: Bad Tölz
+        richtig: false
+        erklaerung: Bad Tölz liegt an der Isar in Oberbayern.
+      - text: St. Moritz
+        richtig: true
+        erklaerung: Im mondänen St. Moritz im Kanton Graubünden fanden 1928 und 1948 die Olympischen Winterspiele statt.
+    quelle: https://de.wikipedia.org/wiki/St._Moritz
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_507
+    liga: de
+    paket: de_01_01_05
+    nr: 507
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_043
+    begriff: Grünwald
+    typ: dazu
+    frage: Welche wohlhabende Gemeinde am Hochufer der Isar südlich von München ist berühmt für die Bavaria Filmstadt?
+    schwierigkeit: leicht
+    antworten:
+      - text: Grünwald
+        richtig: true
+        erklaerung: Im Ortsteil Geiselgasteig von Grünwald entstehen seit über 100 Jahren bekannte deutsche Filme und Serien.
+      - text: Passau
+        richtig: false
+        erklaerung: Passau liegt in Niederbayern weit entfernt von der Bavaria Filmstadt.
+      - text: Rosenheim
+        richtig: false
+        erklaerung: Rosenheim liegt am Inn im Chiemsee-Vorland.
+      - text: Dingolfing
+        richtig: false
+        erklaerung: Dingolfing liegt in Niederbayern und ist für BMW bekannt.
+    quelle: https://de.wikipedia.org/wiki/Gr%C3%BCnwald
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_508
+    liga: de
+    paket: de_01_01_05
+    nr: 508
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_044
+    begriff: Pullach im Isartal
+    typ: dazu
+    frage: Welche Gemeinde direkt südlich von München am westlichen Isarhochufer war jahrzehntelang der Hauptsitz des Bundesnachrichtendienstes (BND)?
+    schwierigkeit: mittel
+    antworten:
+      - text: Freising
+        richtig: false
+        erklaerung: Freising liegt nördlich von München und war nicht Sitz des BND.
+      - text: Pullach im Isartal
+        richtig: true
+        erklaerung: Die alte BND-Zentrale in Pullach ist bis heute ein bekannter Standort des deutschen Auslandsgeheimdienstes.
+      - text: Bad Tölz
+        richtig: false
+        erklaerung: Bad Tölz liegt deutlich weiter südlich im Oberland.
+      - text: Wasserburg am Inn
+        richtig: false
+        erklaerung: Wasserburg liegt am Inn weit östlich von München.
+    quelle: https://de.wikipedia.org/wiki/Pullach_im_Isartal
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_509
+    liga: de
+    paket: de_01_01_05
+    nr: 509
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_045
+    begriff: Unterföhring
+    typ: dazu
+    frage: Welche Gemeinde nordöstlich von München nahe der Isar gilt als eine der wichtigsten deutschen Fernseh- und Medienstädte (u. a. ProSiebenSat.1 und Sky)?
+    schwierigkeit: leicht
+    antworten:
+      - text: Mittenwald
+        richtig: false
+        erklaerung: Mittenwald liegt im Karwendel an der Grenze zu Tirol.
+      - text: Passau
+        richtig: false
+        erklaerung: Passau liegt an der österreichischen Grenze an der Donau.
+      - text: Unterföhring
+        richtig: true
+        erklaerung: In Unterföhring sitzen gleich mehrere große TV-Sender und Produktionsfirmen direkt vor den Toren Münchens.
+      - text: Innsbruck
+        richtig: false
+        erklaerung: Innsbruck ist die Landeshauptstadt von Tirol.
+    quelle: https://de.wikipedia.org/wiki/Unterf%C3%B6hring
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: pitanje dugo (151 znakova)"
+  - id: duell_de_01_01_05_510
+    liga: de
+    paket: de_01_01_05
+    nr: 510
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_046
+    begriff: Wörth an der Isar
+    typ: dazu
+    frage: Welche niederbayerische Gemeinde liegt an der Autobahn A92 genau zwischen Landshut und Dingolfing?
+    schwierigkeit: schwer
+    antworten:
+      - text: St. Moritz
+        richtig: false
+        erklaerung: St. Moritz liegt hoch in den Schweizer Alpen am Inn.
+      - text: Kufstein
+        richtig: false
+        erklaerung: Kufstein liegt in Tirol am Inn.
+      - text: Bad Tölz
+        richtig: false
+        erklaerung: Bad Tölz liegt südlich von München im bayerischen Oberland.
+      - text: Wörth an der Isar
+        richtig: true
+        erklaerung: Wörth an der Isar liegt mitten im breiten unteren Isartal im Landkreis Landshut.
+    quelle: https://de.wikipedia.org/wiki/W%C3%B6rth_an_der_Isar
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_511
+    liga: de
+    paket: de_01_01_05
+    nr: 511
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_047
+    begriff: Wallersdorf
+    typ: dazu
+    frage: Welcher niederbayerische Markt nahe der unteren Isar liegt zwischen Landau und Plattling direkt an der A92?
+    schwierigkeit: schwer
+    antworten:
+      - text: Wallersdorf
+        richtig: true
+        erklaerung: Wallersdorf liegt im Landkreis Dingolfing-Landau am Rand des Gäubodens.
+      - text: Innsbruck
+        richtig: false
+        erklaerung: Innsbruck liegt in Tirol am Inn.
+      - text: Mittenwald
+        richtig: false
+        erklaerung: Mittenwald liegt ganz im Süden Oberbayerns im Karwendel.
+      - text: Rosenheim
+        richtig: false
+        erklaerung: Rosenheim liegt in Oberbayern am Inn.
+    quelle: https://de.wikipedia.org/wiki/Wallersdorf
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_512
+    liga: de
+    paket: de_01_01_05
+    nr: 512
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_048
+    begriff: Krün
+    typ: dazu
+    frage: Auf dem Gemeindegebiet welches oberbayerischen Dorfes an der oberen Isar liegt das berühmte Schloss Elmau (G7-Gipfel)?
+    schwierigkeit: mittel
+    antworten:
+      - text: Passau
+        richtig: false
+        erklaerung: Passau liegt in Niederbayern weit weg von Schloss Elmau.
+      - text: Krün
+        richtig: true
+        erklaerung: In der kleinen Gemeinde Krün trafen sich 2015 und 2022 die Staats- und Regierungschefs der G7-Staaten.
+      - text: Landshut
+        richtig: false
+        erklaerung: Landshut liegt in Niederbayern ohne G7-Gipfelort.
+      - text: Rosenheim
+        richtig: false
+        erklaerung: Rosenheim liegt am Inn, nicht bei Schloss Elmau.
+    quelle: https://de.wikipedia.org/wiki/Kr%C3%BCn
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_513
+    liga: de
+    paket: de_01_01_05
+    nr: 513
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_049
+    begriff: Wallgau
+    typ: dazu
+    frage: Welcher oberbayerische Urlaubsort an der oberen Isar neben Krün ist die Heimat der erfolgreichen Biathletin Magdalena Neuner?
+    schwierigkeit: mittel
+    antworten:
+      - text: Dingolfing
+        richtig: false
+        erklaerung: Dingolfing liegt im flachen Niederbayern an der unteren Isar.
+      - text: Freising
+        richtig: false
+        erklaerung: Freising liegt nördlich von München am Flughafen.
+      - text: Wallgau
+        richtig: true
+        erklaerung: Das Bergdorf Wallgau im Werdenfelser Land ist bekannt für seine Lüftlmalerei und Wintersporttradition.
+      - text: Wasserburg am Inn
+        richtig: false
+        erklaerung: Wasserburg liegt am Inn im Alpenvorland.
+    quelle: https://de.wikipedia.org/wiki/Wallgau
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_01_01_05_514
+    liga: de
+    paket: de_01_01_05
+    nr: 514
+    katalog_code: 01.01.10
+    gruppe: "01.01"
+    begriff_code: 01.01.10_050
+    begriff: Scharnitz
+    typ: dazu
+    frage: In welchem Tiroler Grenzort direkt südlich von Mittenwald verlässt die noch junge Isar Österreich Richtung Bayern?
+    schwierigkeit: mittel
+    antworten:
+      - text: Passau
+        richtig: false
+        erklaerung: In Passau verlässt die Donau Deutschland Richtung Österreich.
+      - text: Kufstein
+        richtig: false
+        erklaerung: Bei Kufstein fließt der Inn nach Bayern, nicht die Isar.
+      - text: St. Moritz
+        richtig: false
+        erklaerung: St. Moritz liegt in der Schweiz am jungen Inn.
+      - text: Scharnitz
+        richtig: true
+        erklaerung: Durch das Karwendeltal fließt die Isar nach Scharnitz und überquert dort die Grenze nach Deutschland.
+    quelle: https://de.wikipedia.org/wiki/Scharnitz
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true

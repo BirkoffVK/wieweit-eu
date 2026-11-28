@@ -15,37 +15,95 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 01 Geografie Deutschlands - kontrolirana verzija.xlsx#01.03
-stand: 2026-11-19
+quelle: 01 Geografie Deutschlands - prosirena verzija.xlsx#01.03
+stand: 2026-11-27
 pv_zeitraum: 60 dana do 2026-11-19
 leichtigkeit: 7
 frage_quelle: Nenne eine ehemalige oder aktuelle Hansestadt.
 antworten:
-  - { code: 01.03.08_001, name: Hamburg, aliase: [], pv_monat: 52215, pv_quelle: wiki, status: Pregled }
-  - { code: 01.03.08_024, name: Köln, aliase: [], pv_monat: 36090, pv_quelle: wiki, status: Pregled }
-  - { code: 01.03.08_020, name: Hannover, aliase: [], pv_monat: 28935, pv_quelle: wiki, status: Pregled }
-  - { code: 01.03.08_002, name: Bremen, aliase: [], pv_monat: 25365, pv_quelle: wiki, status: Pregled }
-  - { code: 01.03.08_018, name: Magdeburg, aliase: [], pv_monat: 24975, pv_quelle: wiki, status: Pregled }
-  - { code: 01.03.08_003, name: Lübeck, aliase: [], pv_monat: 23220, pv_quelle: wiki, status: Pregled }
-  - { code: 01.03.08_021, name: Dortmund, aliase: [], pv_monat: 18360, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 01.03.08_004, name: Rostock, aliase: [], pv_monat: 16890, pv_quelle: wiki, status: Pregled }
-  - { code: 01.03.08_008, name: Lüneburg, aliase: [], pv_monat: 16185, pv_quelle: wiki, status: Pregled }
-  - { code: 01.03.08_025, name: Duisburg, aliase: [], pv_monat: 15795, pv_quelle: wiki, status: Pregled }
-  - { code: 01.03.08_005, name: Wismar, aliase: [], pv_monat: 15690, pv_quelle: wiki, status: Pregled }
-  - { code: 01.03.08_006, name: Stralsund, aliase: [], pv_monat: 14535, pv_quelle: wiki, status: Pregled }
-  - { code: 01.03.08_007, name: Greifswald, aliase: [], pv_monat: 13050, pv_quelle: wiki, status: Pregled }
-  - { code: 01.03.08_009, name: Stade, aliase: [], pv_monat: 9915, pv_quelle: wiki, status: Pregled }
-  - { code: 01.03.08_022, name: Soest, aliase: [], pv_monat: 9600, pv_quelle: wiki, status: Pregled }
-  - { code: 01.03.08_010, name: Buxtehude, aliase: [], pv_monat: 7815, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 01.03.08_017, name: Stendal, aliase: [], pv_monat: 7650, pv_quelle: wiki, status: Pregled }
-  - { code: 01.03.08_019, name: Havelberg, aliase: [], pv_monat: 5970, pv_quelle: wiki, status: Pregled }
-  - { code: 01.03.08_013, name: Anklam, aliase: [], pv_monat: 5715, pv_quelle: wiki, status: Pregled }
-  - { code: 01.03.08_016, name: Salzwedel, aliase: [], pv_monat: 5655, pv_quelle: wiki, status: Pregled }
-  - { code: 01.03.08_012, name: Demmin, aliase: [], pv_monat: 4740, pv_quelle: wiki, status: Pregled }
-  - { code: 01.03.08_014, name: Wolgast, aliase: [], pv_monat: 4620, pv_quelle: wiki, status: Pregled }
-  - { code: 01.03.08_015, name: Pasewalk, aliase: [], pv_monat: 4620, pv_quelle: wiki, status: Pregled }
-  - { code: 01.03.08_011, name: Waren (Müritz), aliase: [], pv_monat: 4230, pv_quelle: wiki, status: Pregled }
-  - { code: 01.03.08_023, name: Attendorn, aliase: [], pv_monat: 2970, pv_quelle: wiki, status: Pregled }
+  - { code: 01.03.08_001, name: Hamburg, aliase: [], pv_monat: 52215, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.08_024, name: Köln, aliase: [], pv_monat: 36090, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.08_020, name: Hannover, aliase: [], pv_monat: 28935, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.08_002, name: Bremen, aliase: [], pv_monat: 25365, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.08_018, name: Magdeburg, aliase: [], pv_monat: 24975, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.08_003, name: Lübeck, aliase: [], pv_monat: 23220, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.08_021, name: Dortmund, aliase: [], pv_monat: 18360, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.03.08_004, name: Rostock, aliase: [], pv_monat: 16890, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.08_008, name: Lüneburg, aliase: [], pv_monat: 16185, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.08_025, name: Duisburg, aliase: [], pv_monat: 15795, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.08_005, name: Wismar, aliase: [], pv_monat: 15690, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.08_006, name: Stralsund, aliase: [], pv_monat: 14535, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.08_007, name: Greifswald, aliase: [], pv_monat: 13050, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.08_009, name: Stade, aliase: [], pv_monat: 9915, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.08_022, name: Soest, aliase: [], pv_monat: 9600, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.08_010, name: Buxtehude, aliase: [], pv_monat: 7815, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.03.08_017, name: Stendal, aliase: [], pv_monat: 7650, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.08_019, name: Havelberg, aliase: [], pv_monat: 5970, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.08_013, name: Anklam, aliase: [], pv_monat: 5715, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.08_016, name: Salzwedel, aliase: [], pv_monat: 5655, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.08_012, name: Demmin, aliase: [], pv_monat: 4740, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.08_014, name: Wolgast, aliase: [], pv_monat: 4620, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.08_015, name: Pasewalk, aliase: [], pv_monat: 4620, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.08_011, name: Waren (Müritz), aliase: [], pv_monat: 4230, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.08_023, name: Attendorn, aliase: [], pv_monat: 2970, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.08_026, name: Braunschweig, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_027, name: Münster, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_028, name: Osnabrück, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_029, name: Bielefeld, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_030, name: Paderborn, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_031, name: Göttingen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_032, name: Hildesheim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_033, name: Goslar, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_034, name: Hameln, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_035, name: Einbeck, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_036, name: Northeim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_037, name: Uelzen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_038, name: Kiel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_039, name: Bochum, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_040, name: Essen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_041, name: Hagen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_042, name: Hamm, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_043, name: Unna, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_044, name: Kamen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_045, name: Schwerte, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_046, name: Lippstadt, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_047, name: Herford, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_048, name: Lemgo, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_049, name: Minden, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_050, name: Warburg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_051, name: Brilon, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_052, name: Arnsberg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_053, name: Wesel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_054, name: Emmerich am Rhein, aliase: [ Emmerich ], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_055, name: Neuss, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_056, name: Solingen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_057, name: Wipperfürth, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_058, name: Korbach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_059, name: Erfurt, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_060, name: Mühlhausen/Thüringen, aliase: [ Mühlhausen ], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_061, name: Nordhausen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_062, name: Halle (Saale), aliase: [ Halle ], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_063, name: Halberstadt, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_064, name: Quedlinburg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_065, name: Aschersleben, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_066, name: Tangermünde, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_067, name: Gardelegen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_068, name: Osterburg (Altmark), aliase: [ Osterburg ], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_069, name: Seehausen (Altmark), aliase: [ Seehausen ], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_070, name: Werben (Elbe), aliase: [ Werben ], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_071, name: Brandenburg an der Havel, aliase: [ Brandenburg ], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_072, name: Frankfurt (Oder), aliase: [ Frankfurt ], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_073, name: Berlin, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_074, name: Perleberg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_075, name: Pritzwalk, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_076, name: Kyritz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_077, name: Ueckermünde, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_078, name: Barth, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_079, name: Malchin, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_080, name: Teterow, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_081, name: Güstrow, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_082, name: Parchim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.08_083, name: Breckerfeld, aliase: [], pv_monat: null, status: Aktivno }

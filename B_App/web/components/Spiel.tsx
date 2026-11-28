@@ -16,6 +16,7 @@ import { RegioSperre } from "./Abo";
 import Navi, { ANSICHTEN, type Ansicht } from "./Navi";
 import { FahrgastAnsicht } from "./Fahrgast";
 import { ErfolgeAnsicht } from "./Erfolge";
+import { StatistikAnsicht } from "./Statistik";
 import { Fuss, Kopf, Marke, TestTag } from "./Teile";
 import { KarteAnsicht, RegelnAnsicht } from "./Ansichten";
 import { LigenAnsicht } from "./Ligen";
@@ -37,12 +38,14 @@ const PFAD_NAME: Record<Ansicht, TextKey> = {
   regeln: "hilfe.so_funktionierts",
   karte: "pfad.deine_karte",
   erfolge: "pfad.erfolge",
+  statistik: "pfad.statistik",
 };
 // stranica otvorena izravno (adresa, Reisen, e-pošta): karta i Erfolge su pod Fahrgast (26. 11. 2026: „Mehr“ više nema)
-const standardPfad = (a: Ansicht): Ansicht[] => (a === "karte" || a === "erfolge" ? ["fahrgast"] : []);
-import { HEUTE_EVENT, TESTMODUS, heutigerTag } from "./spiel/allgemein";
+const standardPfad = (a: Ansicht): Ansicht[] => (a === "karte" || a === "erfolge" || a === "statistik" ? ["fahrgast"] : []);
+import { HEUTE_EVENT, TAG_EVENT, heutigerTag, tagWunschNehmen, useTestmodus } from "./spiel/allgemein";
 
-import { t, type TextKey } from "@/lib/texte";
+import { spracheBereit, t, type TextKey } from "@/lib/texte";
+import { versionBeiWechsel, versionStarten } from "@/lib/version";
 const text = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
 function adresseSetzen(l: Liga) {
@@ -101,6 +104,7 @@ export default function Spiel({ startLiga }: { startLiga?: string }) {
   const wechseln = useCallback(async (id: string, adresse: boolean) => {
     try {
       const l = await ligaLaden(id);
+      await spracheBereit(l.info.sprache); // 44-01: jezik sučelja i jezik igre prije prvog prikaza
       ligaSetzen(l);
       setFehler(null);
       setLiga(l.id);
@@ -158,11 +162,30 @@ export default function Spiel({ startLiga }: { startLiga?: string }) {
 }
 
 function SpielAnsicht() {
+  const TESTMODUS = useTestmodus(); // Sprint 39: samo testeri
+  useEffect(() => versionStarten(), []); // Sprint 40: automatsko osvježavanje na novu verziju
   const [tagNr, setTagNr] = useState<number | null>(null);
   useEffect(() => {
     const p = new URLSearchParams(window.location.search).get("tag");
     const n = p ? parseInt(p, 10) : NaN;
-    setTagNr(n >= 1 ? n : heutigerTag());
+    const w = tagWunschNehmen(); // 37-13: dan iz Fahrtenbucha druge lige
+    // Sprint 39: ?tag=N u budućnost samo u Testmodusu (nalaz 37-13); pri učitavanju Testmodus još nije poznat → ograniči na danas
+    setTagNr(n >= 1 ? (TESTMODUS ? n : Math.min(n, heutigerTag())) : (w ?? heutigerTag()));
+    if (w != null && !(n >= 1)) window.history.replaceState(null, "", `${window.location.pathname}?tag=${w}`);
+  }, []);
+  // 37-13 (odluka Kresimira 27. 11. 2026): ponovna vožnja – drugi dan iste lige (Fahrtenbuch, „Zurück zu heute“)
+  useEffect(() => {
+    const f = (e: Event) => {
+      const n = (e as CustomEvent<number>).detail;
+      const heute = heutigerTag();
+      window.history.replaceState(null, "", n === heute ? window.location.pathname : `${window.location.pathname}?tag=${n}`);
+      setTagNr(n);
+      setAnsicht("heute");
+      setPfad([]);
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener(TAG_EVENT, f);
+    return () => window.removeEventListener(TAG_EVENT, f);
   }, []);
   const [ansicht, setAnsicht] = useState<Ansicht>("heute");
   // Test 24. 11. 2026 (odluke Kresimira): put do podstranice („‹ Heute › Fahrgast“) – roditelj je stranica s koje je igrač došao
@@ -233,6 +256,7 @@ function SpielAnsicht() {
     if (ersetzen) window.history.replaceState({ ansicht: a, pfad: p }, "", url);
     else if (url !== `${window.location.pathname}${window.location.search}`) window.history.pushState({ ansicht: a, pfad: p, app: true }, "", url);
     window.scrollTo(0, 0);
+    versionBeiWechsel(); // Sprint 40: nova verzija pri promjeni prikaza (ako ništa nije u tijeku)
   }, []);
   // korak puta: unutar igre natrag kroz povijest (kao tipka „natrag“), inače (stranica otvorena izravno) zamjena adrese
   const pfadGehen = useCallback(
@@ -254,6 +278,7 @@ function SpielAnsicht() {
       const st = ev.state as { pfad?: Ansicht[] } | null;
       setPfad(Array.isArray(st?.pfad) ? st.pfad : standardPfad(neu));
       window.scrollTo(0, 0);
+      versionBeiWechsel();
     };
     window.addEventListener("popstate", zurueck);
     return () => window.removeEventListener("popstate", zurueck);
@@ -378,6 +403,7 @@ function SpielAnsicht() {
       {/* 26. 11. 2026: stara adresa ?ansicht=mehr vodi na Fahrgast (tamo su Test i „Sponsor werden“) */}
       {(ansicht === "fahrgast" || ansicht === "mehr") && <FahrgastAnsicht nav={nav} tagNr={tagNr} wechsleTag={wechsleTag} />}
       {ansicht === "erfolge" && <ErfolgeAnsicht nav={nav} />}
+      {ansicht === "statistik" && <StatistikAnsicht nav={nav} />}
     </PfadKontext.Provider>
   );
 }

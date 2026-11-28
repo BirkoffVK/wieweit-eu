@@ -15,62 +15,86 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 06 Handwerk, Bau & Renovierung.xlsx#06.03
-stand: 2026-11-19
+quelle: 06 Handwerk, Bau & Renovierung - prosirena verzija.xlsx#06.03
+stand: 2026-11-27
 pv_zeitraum: 60 dana do 2026-11-19
 leichtigkeit: 6
 frage_quelle: Nenne einen Dämmstoff zur Isolierung von Häusern.
 antworten:
-  - { code: 06.03.03_021, name: Hanf, aliase: [], pv_monat: 5445, pv_quelle: wiki, status: Pregled }
-  - { code: 06.03.03_027, name: Baumwolle, aliase: [], pv_monat: 4980, pv_quelle: wiki, status: Pregled }
-  - { code: 06.03.03_010, name: Styropor, aliase: [], artikel: Polystyrol, pv_monat: 4815, pv_quelle: wiki, status: Pregled }
-  - { code: 06.03.03_006, name: Zellulose, aliase: [], artikel: Cellulose, pv_monat: 3180, pv_quelle: wiki, status: Pregled }
-  - { code: 06.03.03_040, name: Aerogel, aliase: [], pv_monat: 2490, pv_quelle: wiki, status: Pregled }
-  - { code: 06.03.03_001, name: Mineralwolle, aliase: [], pv_monat: 2235, pv_quelle: wiki, status: Pregled }
-  - { code: 06.03.03_002, name: Steinwolle, aliase: [], artikel: Mineralwolle, pv_monat: 2235, pv_quelle: wiki, status: Pregled }
-  - { code: 06.03.03_003, name: Glaswolle, aliase: [], artikel: Mineralwolle, pv_monat: 2235, pv_quelle: wiki, status: Pregled }
-  - { code: 06.03.03_029, name: Jute, aliase: [], pv_monat: 1950, pv_quelle: wiki, status: Pregled }
-  - { code: 06.03.03_019, name: Kork, aliase: [], pv_monat: 1620, pv_quelle: wiki, status: Pregled }
-  - { code: 06.03.03_036, name: Vermiculit, aliase: [], pv_monat: 1605, pv_quelle: wiki, status: Pregled }
-  - { code: 06.03.03_038, name: Kalziumsilikatplatte, aliase: [], pv_monat: 1395, pv_quelle: wiki, status: Pregled }
-  - { code: 06.03.03_037, name: Blähton, aliase: [], pv_monat: 1245, pv_quelle: wiki, status: Pregled }
-  - { code: 06.03.03_018, name: Schaumglas, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Pregled }
-  - { code: 06.03.03_005, name: Holzweichfaserplatte, aliase: [], artikel: Holzfaserdämmplatte, pv_monat: 885, pv_quelle: wiki, status: Pregled }
-  - { code: 06.03.03_025, name: Schafwolle, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 06.03.03_030, name: Stroh, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 06.03.03_012, name: Extruderschaum, aliase: [], artikel: Extrudierter Polystyrolschaum, pv_monat: 525, pv_quelle: wiki, status: Pregled }
-  - { code: 06.03.03_041, name: Vakuumdämmplatte, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Pregled }
-  - { code: 06.03.03_007, name: Zellulosedämmung, aliase: [], artikel: Dämmstoff, pv_monat: 390, pv_quelle: wiki, status: Pregled }
-  - { code: 06.03.03_031, name: Strohballen, aliase: [], artikel: Ballenpresse (Landwirtschaft), pv_monat: 360, pv_quelle: wiki, status: Pregled }
-  - { code: 06.03.03_049, name: Kokosfaser, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Pregled }
-  - { code: 06.03.03_039, name: Calciumsilikat, aliase: [], artikel: Calciumsilicat, pv_monat: 225, pv_quelle: wiki, status: Pregled }
-  - { code: 06.03.03_016, name: Polyisocyanurat, aliase: [], artikel: Polyisocyanurate, pv_monat: 210, pv_quelle: wiki, status: Pregled }
-  - { code: 06.03.03_008, name: Einblasdämmung, aliase: [], artikel: Einblasdämmstoff, pv_monat: 90, pv_quelle: wiki, status: Pregled }
-  - { code: 06.03.03_048, name: Leichtlehm, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Pregled }
-  - { code: 06.03.03_004, name: Holzfaserdämmung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 06.03.03_009, name: EPS, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 06.03.03_011, name: XPS, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 06.03.03_013, name: PUR, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 06.03.03_014, name: PIR, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 06.03.03_015, name: Polyurethan-Hartschaum, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 06.03.03_017, name: Phenolharzschaum, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 06.03.03_020, name: Korkdämmung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 06.03.03_022, name: Hanfdämmung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 06.03.03_023, name: Flachs, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 06.03.03_024, name: Flachsdämmung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 06.03.03_026, name: Schafwolldämmung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 06.03.03_028, name: Baumwolldämmung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 06.03.03_032, name: Schilf, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 06.03.03_033, name: Schilfplatten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 06.03.03_034, name: Perlit, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 06.03.03_035, name: Blähperlit, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 06.03.03_042, name: VIP, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 06.03.03_043, name: Resol-Hartschaum, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 06.03.03_044, name: Synthetikkautschuk, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 06.03.03_045, name: Elastomerschaum, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 06.03.03_046, name: PE-Schaum, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 06.03.03_047, name: Polyethylenschaum, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 06.03.03_050, name: Seegrasdämmung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 06.03.03_021, name: Hanf, aliase: [], pv_monat: 5445, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.03_027, name: Baumwolle, aliase: [], pv_monat: 4980, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.03_010, name: Styropor, aliase: [ EPS ], artikel: Polystyrol, pv_monat: 4815, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.03_006, name: Zellulose, aliase: [], artikel: Cellulose, pv_monat: 3180, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.03_040, name: Aerogel, aliase: [], pv_monat: 2490, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.03_001, name: Mineralwolle, aliase: [], pv_monat: 2235, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.03_002, name: Steinwolle, aliase: [], artikel: Mineralwolle, pv_monat: 2235, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.03_003, name: Glaswolle, aliase: [], artikel: Mineralwolle, pv_monat: 2235, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.03_029, name: Jute, aliase: [], pv_monat: 1950, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.03_019, name: Kork, aliase: [], pv_monat: 1620, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.03_036, name: Vermiculit, aliase: [], pv_monat: 1605, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.03_038, name: Kalziumsilikatplatte, aliase: [ Calciumsilikat ], pv_monat: 1395, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.03_037, name: Blähton, aliase: [ Blahton ], pv_monat: 1245, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.03_018, name: Schaumglas, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.03_005, name: Holzweichfaserplatte, aliase: [], artikel: Holzfaserdämmplatte, pv_monat: 885, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.03_025, name: Schafwolle, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 06.03.03_030, name: Stroh, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 06.03.03_012, name: Extruderschaum, aliase: [], artikel: Extrudierter Polystyrolschaum, pv_monat: 525, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.03_041, name: Vakuumdämmplatte, aliase: [ VIP, Vakuumdammplatte ], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.03_007, name: Zellulosedämmung, aliase: [ Zellulosedammung ], artikel: Dämmstoff, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.03_031, name: Strohballen, aliase: [], artikel: Ballenpresse (Landwirtschaft), pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.03_049, name: Kokosfaser, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.03_039, name: Calciumsilikat, aliase: [], artikel: Calciumsilicat, pv_monat: 225, pv_quelle: wiki, status: Neaktivno }
+  - { code: 06.03.03_016, name: Polyisocyanurat, aliase: [ PIR ], artikel: Polyisocyanurate, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.03_008, name: Einblasdämmung, aliase: [ Einblasdammung ], artikel: Einblasdämmstoff, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.03_048, name: Leichtlehm, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.03_004, name: Holzfaserdämmung, aliase: [ Holzfaserdammung ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.03_009, name: EPS, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 06.03.03_011, name: XPS, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.03.03_013, name: PUR, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 06.03.03_014, name: PIR, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 06.03.03_015, name: Polyurethan-Hartschaum, aliase: [ PUR, PU-Schaum ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.03_017, name: Phenolharzschaum, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.03_020, name: Korkdämmung, aliase: [ Korkdammung ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.03_022, name: Hanfdämmung, aliase: [ Hanfdammung ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.03_023, name: Flachs, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.03.03_024, name: Flachsdämmung, aliase: [ Flachsdammung ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.03_026, name: Schafwolldämmung, aliase: [ Schafwolldammung ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.03_028, name: Baumwolldämmung, aliase: [ Baumwolldammung ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.03_032, name: Schilf, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.03.03_033, name: Schilfplatten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.03_034, name: Perlit, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.03.03_035, name: Blähperlit, aliase: [ Blahperlit ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.03_042, name: VIP, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 06.03.03_043, name: Resol-Hartschaum, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.03_044, name: Synthetikkautschuk, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.03_045, name: Elastomerschaum, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.03_046, name: PE-Schaum, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 06.03.03_047, name: Polyethylenschaum, aliase: [ PE-Schaum ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.03_050, name: Seegrasdämmung, aliase: [ Seegrasdammung ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.03_051, name: Styrodur, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.03_052, name: Neopor, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.03_053, name: Hartschaumplatte, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.03_054, name: Perimeterdämmung, aliase: [ Perimeterdammung ], pv_monat: null, status: Aktivno }
+  - { code: 06.03.03_055, name: Kerndämmung, aliase: [ Kerndammung ], pv_monat: null, status: Aktivno }
+  - { code: 06.03.03_056, name: Dämmputz, aliase: [ Dammputz ], pv_monat: null, status: Aktivno }
+  - { code: 06.03.03_057, name: Wärmedämmputz, aliase: [ Warmedammputz ], pv_monat: null, status: Aktivno }
+  - { code: 06.03.03_058, name: Blähglas, aliase: [ Blahglas ], pv_monat: null, status: Aktivno }
+  - { code: 06.03.03_059, name: Schaumglasschotter, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.03_060, name: Holzwolle, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.03_061, name: Holzwolle-Leichtbauplatte, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.03_062, name: Holzspäne, aliase: [ Holzspane ], pv_monat: null, status: Aktivno }
+  - { code: 06.03.03_063, name: Sägespäne, aliase: [ Sagespane ], pv_monat: null, status: Aktivno }
+  - { code: 06.03.03_064, name: Wiesengrasdämmung, aliase: [ Wiesengrasdammung ], pv_monat: null, status: Aktivno }
+  - { code: 06.03.03_065, name: Torf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.03_066, name: Bimsgranulat, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.03_067, name: Porenbeton-Dämmplatte, aliase: [ Porenbeton-Dammplatte ], pv_monat: null, status: Aktivno }
+  - { code: 06.03.03_068, name: Multipor, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.03_069, name: Mineralschaumplatte, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.03_070, name: Melaminharzschaum, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.03_071, name: Basotect, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.03_072, name: Silikatplatte, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.03_073, name: Rohrisolierung, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.03_074, name: Trittschalldämmung, aliase: [ Trittschalldammung ], pv_monat: null, status: Aktivno }

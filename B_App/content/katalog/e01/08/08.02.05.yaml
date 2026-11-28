@@ -15,41 +15,86 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
+status: bereit
 freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-25
+    spiel: de
+    tag: 40
 status_katalog: Spremno
-quelle: 08 Küche, Haushalt & Garten.xlsx#08.02
-stand: 2026-11-20
+quelle: 08 Küche, Haushalt & Garten - prosirena verzija.xlsx#08.02
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 10
 frage_quelle: Nenne ein Teil des Essgeschirrs oder Bestecks auf dem Esstisch.
 antworten:
-  - { code: 08.02.05_001, name: Teller, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 08.02.05_002, name: Suppenteller, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 08.02.05_003, name: Dessertteller, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 08.02.05_004, name: Essteller, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 08.02.05_005, name: Schüssel, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 08.02.05_006, name: Müslischale, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 08.02.05_007, name: Untertasse, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 08.02.05_008, name: Tasse, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 08.02.05_009, name: Kaffeetasse, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 08.02.05_010, name: Gabel, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 08.02.05_011, name: Messer, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 08.02.05_012, name: Löffel, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 08.02.05_013, name: Teelöffel, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 08.02.05_014, name: Esslöffel, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 08.02.05_015, name: Kuchengabel, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 08.02.05_016, name: Fischmesser, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 08.02.05_017, name: Fischgabel, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 08.02.05_018, name: Salatbesteck, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 08.02.05_019, name: Servierplatte, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 08.02.05_020, name: Servierschüssel, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 08.02.05_021, name: Eierbecher, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 08.02.05_022, name: Brotteller, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
-  - { code: 08.02.05_023, name: Kaffeelöffel, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
-  - { code: 08.02.05_024, name: Tortenheber, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
-  - { code: 08.02.05_025, name: Buttermesser, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
-  - { code: 08.02.05_026, name: Salatteller, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
-  - { code: 08.02.05_027, name: Dipschale, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
-  - { code: 08.02.05_028, name: Sauciere, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 08.02.05_029, name: Dessertschale, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 08.02.05_001, name: Teller, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_002, name: Suppenteller, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_003, name: Dessertteller, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_004, name: Essteller, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_005, name: Schüssel, aliase: [ Schussel ], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_006, name: Müslischale, aliase: [ Muslischale ], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_007, name: Untertasse, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_008, name: Tasse, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_009, name: Kaffeetasse, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_010, name: Gabel, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_011, name: Messer, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_012, name: Löffel, aliase: [ Loffel ], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_013, name: Teelöffel, aliase: [ Teeloffel ], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_014, name: Esslöffel, aliase: [ Essloffel ], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_015, name: Kuchengabel, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_016, name: Fischmesser, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_017, name: Fischgabel, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_018, name: Salatbesteck, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_019, name: Servierplatte, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_020, name: Servierschüssel, aliase: [ Servierschussel ], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_021, name: Eierbecher, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 08.02.05_022, name: Brotteller, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_023, name: Kaffeelöffel, aliase: [ Kaffeeloffel ], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_024, name: Tortenheber, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_025, name: Buttermesser, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_026, name: Salatteller, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_027, name: Dipschale, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_028, name: Sauciere, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 08.02.05_029, name: Dessertschale, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_030, name: Frühstücksteller, aliase: [ Fruhstucksteller ], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_031, name: Kuchenteller, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_032, name: Pastateller, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_033, name: Pizzateller, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_034, name: Vorspeisenteller, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_035, name: Platzteller, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_036, name: Suppenschale, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_037, name: Suppentasse, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_038, name: Salatschüssel, aliase: [ Salatschussel ], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_039, name: Obstschale, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_040, name: Reisschale, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_041, name: Teetasse, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_042, name: Espressotasse, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_043, name: Becher, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_044, name: Wasserglas, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_045, name: Weinglas, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_046, name: Sektglas, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_047, name: Steakmesser, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_048, name: Tafelmesser, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_049, name: Tafelgabel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_050, name: Tafellöffel, aliase: [ Tafelloffel ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_051, name: Suppenlöffel, aliase: [ Suppenloffel ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_052, name: Dessertlöffel, aliase: [ Dessertloffel ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_053, name: Dessertgabel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_054, name: Latte-macchiato-Löffel, aliase: [ Latte-macchiato-Loffel ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_055, name: Eislöffel, aliase: [ Eisloffel ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_056, name: Zuckerlöffel, aliase: [ Zuckerloffel ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_057, name: Vorlegelöffel, aliase: [ Vorlegeloffel ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_058, name: Vorlegegabel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_059, name: Suppenkelle, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_060, name: Saucenlöffel, aliase: [ Saucenloffel ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_061, name: Zuckerzange, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_062, name: Essstäbchen, aliase: [ Essstabchen ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_063, name: Serviettenring, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_064, name: Salzstreuer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_065, name: Pfefferstreuer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_066, name: Milchkännchen, aliase: [ Milchkannchen ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_067, name: Zuckerdose, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_068, name: Kaffeekanne, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_069, name: Teekanne, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.02.05_070, name: Karaffe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

@@ -1,59 +1,49 @@
 # Tag 19 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
 # (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
 # Paare:
-#   Passau – Rügen: 934 km über München, Bamberg
-#   Passau – Dortmund: 763 km über Heilbronn, Köln
-#   Rügen – Dortmund: 796 km über Osnabrück, Marburg
+#   Bielefeld – Görlitz: 721 km über Dortmund, Göttingen
+#   Bielefeld – Konstanz: 704 km über Essen, Freiburg im Breisgau
+#   Görlitz – Konstanz: 916 km über Braunschweig
 format: 2
 tag: 19
 netz: de
 stationen:
-  - passau
-  - ruegen
-  - dortmund
+  - bielefeld
+  - goerlitz
+  - konstanz
 trassen:
-  passau>ruegen:
-    ueber: [muenchen, bamberg]
-    km: 934
-    ids: [passau, bad_fuessing, muenchen, ingolstadt, nuernberg, bamberg, erfurt, wernigerode, magdeburg, neuruppin, neubrandenburg, ruegen]
-  ruegen>passau:
-    ueber: [bamberg, muenchen]
-    km: 934
-    ids: [ruegen, neubrandenburg, neuruppin, magdeburg, wernigerode, erfurt, bamberg, nuernberg, ingolstadt, muenchen, bad_fuessing, passau]
-  passau>dortmund:
-    ueber: [heilbronn, koeln]
-    km: 763
-    ids: [passau, bad_fuessing, muenchen, augsburg, ulm, goeppingen, stuttgart, heilbronn, heidelberg, mannheim, mainz, wiesbaden, koblenz, bonn, koeln, duesseldorf, essen, dortmund]
-  dortmund>passau:
-    ueber: [koeln, heilbronn]
-    km: 763
-    ids: [dortmund, essen, duesseldorf, koeln, bonn, koblenz, wiesbaden, mainz, mannheim, heidelberg, heilbronn, stuttgart, goeppingen, ulm, augsburg, muenchen, bad_fuessing, passau]
-  ruegen>dortmund:
-    ueber: [osnabrueck, marburg]
-    km: 796
-    ids: [ruegen, rostock, schwerin, luebeck, hamburg, bremen, osnabrueck, bielefeld, paderborn, marburg, siegen, dortmund]
-  dortmund>ruegen:
-    ueber: [marburg, osnabrueck]
-    km: 796
-    ids: [dortmund, siegen, marburg, paderborn, bielefeld, osnabrueck, bremen, hamburg, luebeck, schwerin, rostock, ruegen]
+  bielefeld>goerlitz:
+    ueber: [dortmund, goettingen]
+    km: 721
+    ids: [bielefeld, muenster, dortmund, paderborn, kassel, goettingen, eisenach, erfurt, jena, zwickau, chemnitz, dresden, goerlitz]
+  goerlitz>bielefeld:
+    ueber: [goettingen, dortmund]
+    km: 721
+    ids: [goerlitz, dresden, chemnitz, zwickau, jena, erfurt, eisenach, goettingen, kassel, paderborn, dortmund, muenster, bielefeld]
+  bielefeld>konstanz:
+    ueber: [essen, freiburg]
+    km: 704
+    ids: [bielefeld, muenster, dortmund, essen, duesseldorf, koeln, bonn, koblenz, wiesbaden, mainz, mannheim, heidelberg, karlsruhe, baden_baden, freiburg, konstanz]
+  konstanz>bielefeld:
+    ueber: [freiburg, essen]
+    km: 704
+    ids: [konstanz, freiburg, baden_baden, karlsruhe, heidelberg, mannheim, mainz, wiesbaden, koblenz, bonn, koeln, duesseldorf, essen, dortmund, muenster, bielefeld]
+  goerlitz>konstanz:
+    ueber: [braunschweig]
+    km: 916
+    ids: [goerlitz, cottbus, wittenberg, magdeburg, braunschweig, goslar, goettingen, kassel, fulda, wuerzburg, heilbronn, stuttgart, tuebingen, konstanz]
+  konstanz>goerlitz:
+    ueber: [braunschweig]
+    km: 916
+    ids: [konstanz, tuebingen, stuttgart, heilbronn, wuerzburg, fulda, kassel, goettingen, goslar, braunschweig, magdeburg, wittenberg, cottbus, goerlitz]
 hinfahrt:
-  - biersorten
-  - saenger_international
-  - offen_rot
-  - hauptstaedte_asien
-  - katzenrassen
-  - blutgruppen
-  - zu_zweit
-  - kuechengeraete
-rueckfahrt:
-  - fitnessstudio
-  - offen_urlaub_machen
-  - verkehrsmittel
-  - tierkinder
-  - vulkane
-  - disney_filme
-  - huelsenfruechte
-  - grundrechenarten
+  - kat_e01_04_01_04
+  - kat_e01_07_03_06
+  - kat_e01_11_04_09
+  - kat_e01_23_01_09
+  - kat_e01_15_06_08
+  - regenbogenfarben
+  - kat_e01_02_05_09
+  - kat_e01_24_04_09
 routenfrage:
-  ersetzt_platz: 5
-  rueck_ersetzt_platz: 7
+  ersetzt_platz: 3

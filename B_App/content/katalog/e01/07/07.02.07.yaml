@@ -15,30 +15,62 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
+status: bereit
 freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-29
+    spiel: de
+    tag: 44
 status_katalog: Spremno
-quelle: 07 Berufe & Arbeitswelt.xlsx#07.02
-stand: 2026-11-20
+quelle: 07 Berufe & Arbeitswelt - prosirena verzija.xlsx#07.02
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 7
 frage_quelle: Nenne einen Beruf rund um Geburt und Kinderheilkunde.
 antworten:
-  - { code: 07.02.07_001, name: Hebamme, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.07_002, name: Entbindungspfleger, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.07_003, name: Frauenarzt, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.07_004, name: Gynäkologe, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.07_005, name: Kinderarzt, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.07_006, name: Pädiater, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.07_007, name: Neonatologe, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.07_008, name: Kinderkrankenpfleger, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.07_009, name: Gesundheits- und Kinderkrankenpfleger, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.07_010, name: Stillberater, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 07.02.07_011, name: Familienhebamme, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.07_012, name: Kinderchirurg, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.07_013, name: Kinderkardiologe, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.07_014, name: Kinderintensivpfleger, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.07_015, name: Geburtshelfer, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.07_016, name: Perinatalmediziner, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 07.02.07_017, name: Kinderpsychologe, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.07_018, name: Kinderphysiotherapeut, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 07.02.07_001, name: Hebamme, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.07_002, name: Entbindungspfleger, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.07_003, name: Frauenarzt, aliase: [ Gynäkologe, Gynakologe, Gynäkologin, Gynakologin ], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.07_004, name: Gynäkologe, aliase: [ Gynakologe ], pv_monat: 16541, status: Neaktivno, pv_quelle: rang }
+  - { code: 07.02.07_005, name: Kinderarzt, aliase: [ Pädiater, Padiater, Pädiaterin, Padiaterin ], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.07_006, name: Pädiater, aliase: [ Padiater ], pv_monat: 11122, status: Neaktivno, pv_quelle: rang }
+  - { code: 07.02.07_007, name: Neonatologe, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.07_008, name: Kinderkrankenpfleger, aliase: [ Gesundheits- und Kinderkrankenpfleger ], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.07_009, name: Gesundheits- und Kinderkrankenpfleger, aliase: [], pv_monat: 6132, status: Neaktivno, pv_quelle: rang }
+  - { code: 07.02.07_010, name: Stillberater, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 07.02.07_011, name: Familienhebamme, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.07_012, name: Kinderchirurg, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.07_013, name: Kinderkardiologe, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.07_014, name: Kinderintensivpfleger, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.07_015, name: Geburtshelfer, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.07_016, name: Perinatalmediziner, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 07.02.07_017, name: Kinderpsychologe, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.07_018, name: Kinderphysiotherapeut, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.07_019, name: Doula, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.07_020, name: Beleghebamme, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.07_021, name: Wochenbettbetreuer, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.07_022, name: Säuglingsschwester, aliase: [ Sauglingsschwester ], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.07_023, name: Kinderpfleger, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.07_024, name: Kinder- und Jugendpsychiater, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.07_025, name: Kinder- und Jugendlichenpsychotherapeut, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.07_026, name: Kinderneurologe, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.07_027, name: Kinderonkologe, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.07_028, name: Kinderorthopäde, aliase: [ Kinderorthopade ], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.07_029, name: Kinderzahnarzt, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.07_030, name: Kinderpneumologe, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.07_031, name: Kinderendokrinologe, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.07_032, name: Kinderergotherapeut, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.07_033, name: Kinderlogopäde, aliase: [ Kinderlogopade ], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.07_034, name: Frühförderer, aliase: [ Fruhforderer ], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.07_035, name: Heilpädagoge, aliase: [ Heilpadagoge ], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.07_036, name: Trageberater, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.07_037, name: Schlafberater, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.07_038, name: Babymassage-Kursleiter, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.07_039, name: Rückbildungstrainer, aliase: [ Ruckbildungstrainer ], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.07_040, name: Geburtsvorbereiter, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.07_041, name: Pränataldiagnostiker, aliase: [ Pranataldiagnostiker ], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.07_042, name: Reproduktionsmediziner, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.07_043, name: Humangenetiker, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.07_044, name: Anästhesist, aliase: [ Anasthesist ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.07_045, name: Medizinische Fachangestellte, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.07_046, name: Sozialpädagoge, aliase: [ Sozialpadagoge ], pv_monat: 10, status: Aktivno, pv_quelle: rang }

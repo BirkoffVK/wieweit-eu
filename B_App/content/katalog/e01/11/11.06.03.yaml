@@ -15,45 +15,77 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 11 Gesundheit, Medizin & Körperpflege.xlsx#11.06
-stand: 2026-11-20
+quelle: 11 Gesundheit, Medizin & Körperpflege - prosirena verzija.xlsx#11.06
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 9
 frage_quelle: Nenne ein Hilfsmittel für die Rasur und Bartpflege.
 antworten:
-  - { code: 11.06.03_001, name: Rasierer, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 11.06.03_002, name: Nassrasierer, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 11.06.03_003, name: Trockenrasierer, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 11.06.03_004, name: Elektrorasierer, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 11.06.03_005, name: Rasiermesser, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 11.06.03_006, name: Rasierhobel, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 11.06.03_007, name: Einwegrasierer, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 11.06.03_008, name: Rasierklinge, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 11.06.03_009, name: Rasierpinsel, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 11.06.03_010, name: Rasierschaum, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 11.06.03_011, name: Rasiergel, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 11.06.03_012, name: Rasiercreme, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 11.06.03_013, name: Rasierseife, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 11.06.03_014, name: Aftershave, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 11.06.03_015, name: Aftershave-Balsam, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 11.06.03_016, name: Barttrimmer, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 11.06.03_017, name: Bartschneider, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 11.06.03_018, name: Haarschneider, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 11.06.03_019, name: Nasenhaartrimmer, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 11.06.03_020, name: Ohrhaartrimmer, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 11.06.03_021, name: Bartkamm, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
-  - { code: 11.06.03_022, name: Bartbürste, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
-  - { code: 11.06.03_023, name: Bartöl, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
-  - { code: 11.06.03_024, name: Bartwachs, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 11.06.03_025, name: Bartbalsam, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
-  - { code: 11.06.03_026, name: Bartshampoo, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
-  - { code: 11.06.03_027, name: Bartschere, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
-  - { code: 11.06.03_028, name: Rasierständer, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
-  - { code: 11.06.03_029, name: Klingenhalter, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
-  - { code: 11.06.03_030, name: Rasierhandtuch, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
-  - { code: 11.06.03_031, name: Elektrischer Barttrimmer, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
-  - { code: 11.06.03_032, name: Konturenschneider, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
-  - { code: 11.06.03_033, name: Bartpflege-Set, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang }
+  - { code: 11.06.03_001, name: Rasierer, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_002, name: Nassrasierer, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_003, name: Trockenrasierer, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_004, name: Elektrorasierer, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_005, name: Rasiermesser, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_006, name: Rasierhobel, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 11.06.03_007, name: Einwegrasierer, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_008, name: Rasierklinge, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_009, name: Rasierpinsel, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_010, name: Rasierschaum, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_011, name: Rasiergel, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_012, name: Rasiercreme, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_013, name: Rasierseife, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_014, name: Aftershave, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_015, name: Aftershave-Balsam, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_016, name: Barttrimmer, aliase: [ Bartschneider ], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_017, name: Bartschneider, aliase: [], pv_monat: 1254, status: Neaktivno, pv_quelle: rang }
+  - { code: 11.06.03_018, name: Haarschneider, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_019, name: Nasenhaartrimmer, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_020, name: Ohrhaartrimmer, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_021, name: Bartkamm, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_022, name: Bartbürste, aliase: [ Bartburste ], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_023, name: Bartöl, aliase: [ Bartol ], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_024, name: Bartwachs, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 11.06.03_025, name: Bartbalsam, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_026, name: Bartshampoo, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_027, name: Bartschere, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_028, name: Rasierständer, aliase: [ Rasierstander ], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_029, name: Klingenhalter, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_030, name: Rasierhandtuch, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_031, name: Elektrischer Barttrimmer, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_032, name: Konturenschneider, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_033, name: Bartpflege-Set, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_034, name: Systemrasierer, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_035, name: Wechselklinge, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_036, name: Ersatzklinge, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_037, name: Rasierschale, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_038, name: Rasiertiegel, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_039, name: Alaunstein, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_040, name: Blutstillstift, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_041, name: Rasierwasser, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_042, name: Pre-Shave, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_043, name: Pre-Shave-Öl, aliase: [ Pre-Shave-Ol ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_044, name: Rasieröl, aliase: [ Rasierol ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_045, name: Bartseife, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_046, name: Bart-Conditioner, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_047, name: Bartwichse, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_048, name: Schnurrbartwachs, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_049, name: Schnurrbartkamm, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_050, name: Abziehriemen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_051, name: Streichriemen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_052, name: Schleifstein, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_053, name: Reinigungsstation, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_054, name: Reinigungskartusche, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_055, name: Scherfolie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_056, name: Scherkopf, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_057, name: Schermaschine, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_058, name: Bartschablone, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_059, name: Rasierschürze, aliase: [ Rasierschurze ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_060, name: Bart-Auffangtuch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_061, name: Rasierspiegel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_062, name: Duschspiegel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_063, name: Reiseetui, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_064, name: Desinfektionsspray, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.03_065, name: Puder, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

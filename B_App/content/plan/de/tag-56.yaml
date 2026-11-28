@@ -1,0 +1,49 @@
+# Tag 56 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Augsburg – Münster: 707 km über Marburg, Bonn
+#   Augsburg – Frankfurt (Oder): 792 km über Göttingen, Neuruppin
+#   Münster – Frankfurt (Oder): 769 km über Lübeck, Lutherstadt Wittenberg
+format: 2
+tag: 56
+netz: de
+stationen:
+  - augsburg
+  - muenster
+  - frankfurt_oder
+trassen:
+  augsburg>muenster:
+    ueber: [marburg, bonn]
+    km: 707
+    ids: [augsburg, ingolstadt, nuernberg, bamberg, wuerzburg, fulda, marburg, siegen, bonn, koeln, duesseldorf, essen, dortmund, muenster]
+  muenster>augsburg:
+    ueber: [bonn, marburg]
+    km: 707
+    ids: [muenster, dortmund, essen, duesseldorf, koeln, bonn, siegen, marburg, fulda, wuerzburg, bamberg, nuernberg, ingolstadt, augsburg]
+  augsburg>frankfurt_oder:
+    ueber: [goettingen, neuruppin]
+    km: 792
+    ids: [augsburg, ingolstadt, nuernberg, bamberg, eisenach, goettingen, goslar, wernigerode, magdeburg, neuruppin, berlin, frankfurt_oder]
+  frankfurt_oder>augsburg:
+    ueber: [neuruppin, goettingen]
+    km: 792
+    ids: [frankfurt_oder, berlin, neuruppin, magdeburg, wernigerode, goslar, goettingen, eisenach, bamberg, nuernberg, ingolstadt, augsburg]
+  muenster>frankfurt_oder:
+    ueber: [luebeck, wittenberg]
+    km: 769
+    ids: [muenster, osnabrueck, bremen, hamburg, luebeck, schwerin, magdeburg, wittenberg, potsdam, berlin, frankfurt_oder]
+  frankfurt_oder>muenster:
+    ueber: [wittenberg, luebeck]
+    km: 769
+    ids: [frankfurt_oder, berlin, potsdam, wittenberg, magdeburg, schwerin, luebeck, hamburg, bremen, osnabrueck, muenster]
+hinfahrt:
+  - kat_e01_18_02_05
+  - franzoesische_kueche
+  - kontinente
+  - kat_e01_14_01_04
+  - kat_e01_17_06_10
+  - kat_e01_20_02_08
+  - kat_e01_07_06_04
+  - kat_e01_16_03_09
+routenfrage:
+  ersetzt_platz: 8

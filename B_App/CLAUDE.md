@@ -67,6 +67,10 @@ B_App/
 - **Tekst sučelja nikad izravno u kodu (Sprint 37, odluka Kresimira 25. 11. 2026):** svaki tekst koji igrač vidi ide u
   `web/texte/de-DE.json` i čita se preko `t()` / `tn()` / `tx()` (`web/lib/texte.ts`; Worker: `worker/src/texte.ts`, isti JSON).
   Server (`fahrt`) šalje kod greške, ne tekst. Pravila i oblik: `web/texte/README.md`. Prije predaje sprinta: `npm run texte:pruefen`.
+- **Jezik sučelja ≠ jezik igre (Sprint 44, odluka Kresimira 28. 11. 2026)** – u igri, adminu i editoru: `ui_sprache` (gumbi, natpisi) i
+  `spiel` (karta, pitanja, ljestvica; njezin `sprache` iz `spiele.yaml`), nikad jedno za oboje. Novi jezik sučelja = nova datoteka u
+  `web/texte/` bez izmjene koda (igra je učitava po odabiru, Worker po kolačiću `wieweit_ui`, admin `?sprache=`); pseudo-jezik `xx`
+  (Testmodus) pokazuje tekst koji nije izvučen. Naziv svugdje **„WieWeit? – Quiz“** (kratko „WieWeit?“). Plan: `A_Doku/AC_Sprint/44_…`.
 - **Objašnjenja preko `Tipp` (odluka Kresimira 25. 11. 2026, zlatno pravilo 1.9):** pojam koji treba objašnjenje dobiva ⓘ
   (`web/components/Tipp.tsx`) – dodir otvara oblačić s jednom rečenicom; tekst i oznaka (`aria-label`) u `de-DE.json` (`tipp.*`).
   **Obavezno za svaku novu stranicu i opciju.** Nikad ⓘ unutar gumba/poveznice; objašnjenje ne stoji stalno na ekranu (pravilo 1.7).
@@ -87,7 +91,7 @@ schwierigkeit: mittel     # leicht | mittel | schwer – po vožnji 4 lakih, 2 s
 basis: kantone            # izvor podataka; više kategorija (varijanti) može dijeliti isti
 typ: geschlossen          # geschlossen = konačan popis | offen = otvorena kategorija
 komplett: true            # popis je potpun (zatvoren skup, npr. 16 Landeshauptstädte) – npm run pruefen ne traži minimum
-kurzliste: true           # samo kratki zatvoreni popisi (planeti, horoskop …): barem jedan dnevno – tu igrači upisuju smiješne krive odgovore
+kurzliste: true           # samo kratki zatvoreni popisi (planeti, horoskop …): jedan dnevno ako ga ima – tu igrači upisuju smiješne krive odgovore
 modus: hinfahrt           # hinfahrt | rueckfahrt (u kojem setu se pojavljuje; bodovanje je isto); bez polja = hinfahrt
 routen: [ch]              # na kojim rutama se može pojaviti
 quelle: "wikidata:Q23058" # ili "llm", "manuell"
@@ -134,7 +138,10 @@ Polja i površine (km²) računa `web/scripts/felder.mjs` pri buildu; bodovanje 
 - **Endstation = polje u kojem je vlak stao.** Rückfahrt u Von-polje = Streckenmeister; **Von-polje se tada računa još jednom** (bonus, rijetko).
 - Ocjena = **% od mogućeg** na izabranoj trasi (Hin: sva polja puta uključivo polazno; Rück: nova polja povratnog puta). Prikazuju se km² i %.
 - Nakon Hinfahrta igrač vidi pitanja i sve odgovore; **Rückfahrt se otključava `rueckfahrt_sperre_h` (4) sata nakon kraja Hinfahrta, tko završi Hin poslije 19:30 čeka samo `rueckfahrt_sperre_spaet_h` (1 h); pokrenuti se može samo do `rueckfahrt_spaetestens` (23:30) istog dana**. Dani su apsolutni (Tag 1 = 16. 11. 2026) i ne ponavljaju se.
-- Testmodus (`TESTMODUS` u `Spiel.tsx`, prije puštanja online isključiti): kao odgovor broj = km vozila (15 … 175), 0 = ništa.
+- Testmodus (Sprint 39, odluka Kresimira 27. 11. 2026): **samo prijavljeni računi s popisa `testmodus_emails`** (Admin → Einstellungen, do 5 adresa;
+  baza `bin_tester()` / `ist_tester(uid)`; `lib/testmodus.ts` + `useTestmodus()`; Edge Function po zahtjevu). Kao odgovor broj = km vozila
+  (15 … 175), 0 = ništa; izbor dana, „Tag zurücksetzen“, „Feier testen“, erkennung-ispis. Secret `WIEWEIT_TESTMODUS=0` gasi sve. Prije
+  objave ništa ne treba isključivati – popis se isprazni. Bez servera (lokalni razvoj) Testmodus je uvijek uključen.
 - Rezultat dana sprema se u pregledniku (`wieweit:de:ergebnisse`: dnevni %, km², osvojena polja); stanje partije `wieweit:de:v3:tag:N` (v3 = Tagesdreieck). Kasnije službena vožnja na serveru (Sprint 02).
 
 ## Područja i raspored
@@ -142,8 +149,12 @@ Polja i površine (km²) računa `web/scripts/felder.mjs` pri buildu; bodovanje 
 8 stalnih područja (`bereich`), svaki dan po jedna kategorija iz svakog:
 `geografie`, `natur`, `essen`, `sport`, `kultur`, `wissenschaft`, `alltag`, `offen`.
 Ideje i varijante: `content/ideen.md`.
+**Katalog po područjima (odluka Kresimira 27. 11. 2026, Sprint 37-10b):** 24 grupe → 8 područja, **točno 3 po području** (zalihe ujednačene):
+geografie 01·02·05 · natur 04·20·21 · essen („Essen & Zuhause“) 08·09·11 · sport („Sport & Freizeit“) 15·18·19 · kultur 13·14·24 ·
+wissenschaft 10·16·22 · alltag 06·07·12 · offen 03·17·23; `regional` = pitanja s rute. Izvor: `content/katalog/e01/gruppen.yaml`
+(editor → Područja); igra ga dobiva kao `katalog_gruppen` (build-data). Sve što se radi s pitanjima mora biti provedeno i u editoru.
 **Ponavljanje (odluka 17. 11. 2026):** kategorija se vraća nasumično nakon 30–60 dana (prosjek ~45), nikad dvaput u istom danu;
-isti `basis` ne isti dan. Svaki dan barem jedna `kurzliste` (plan ih štedi: jedna dnevno ako ima drugih). `npm run plan -- --ueberschreiben`
+isti `basis` ne isti dan. Svaki dan jedna `kurzliste` **ako je ima** (bira se ciljano, najviše jedna dnevno; bez nje dan ide dalje – odluka Kresimira 27. 11.). `npm run plan -- --ueberschreiben`
 slaže dane redom dok sadržaj dopušta (najviše 40) i ispiše što nedostaje. Za početak treba rezerva za ~40 dana
 (≈ 450–500 kategorija: ~270 lakih, ~135 srednjih, ~65 teških).
 **Popis odgovora u YAML-u je stalan;** odgovori igrača spremaju se posebno, po pojavljivanju kategorije –
@@ -264,6 +275,12 @@ Na Windowsu umjesto `python` po potrebi `py`.
 - Plan uzima samo `status: bereit` + `freigabe: true`; `npm run supabase:tage` upisuje `veroeffentlicht` i `freigabe: false`.
   Objavljeno pitanje uvoz ne dira. Detalji: `A_Doku/AC_Sprint/Done/11_Izdanja_i_objava.md`.
 - `content/kategorien/` i `content/routenfragen/` = `status: test` (brišu se prije puštanja, ne idu u masovnu obradu).
+- **QA sadržaja (27. 11. 2026):** Excel u `source-liste/DE-DE` je Gemini-pregledana verzija (1440 „Spremno“, odgovori
+  `Aktivno`/`Neaktivno`). `Neaktivno` = spojen u alias drugog odgovora ili uljez → **ne ulazi u igru** (filtar u
+  `web/scripts/katalog.mjs`), ostaje u YAML-u. `npm run import -- --freigabe` postavlja „Spremno“ + `entwurf` → `bereit`
+  + `freigabe` i označava kratke popise (≤12 aktivnih: `kurzliste`+`komplett`, ≤20: `komplett`). Alias koji je ime/alias
+  drugog aktivnog odgovora ostaje samo kod češćeg. Ispravke sadržaja idu u Excel (list `Audit_Protokoll`), ne u YAML.
+  Nalaz: `A_Doku/AC_Sprint/Done/39_Inhalt_QA_Katalog.md`.
 
 ## Fahrtenbuch i samo Hinfahrt (Sprint 06a, odluke Kresimira 20. 11. 2026)
 
@@ -314,7 +331,7 @@ lige – nikad e-poštu. Detalji: `A_Doku/AC_Sprint/Done/18_Sprint_Freundesligen
 - Fahrgast redom: Konto/Anmelden · Abo · Fahrtenbuch · Bilanz · Name · Heimat · Daten · Hilfe; odjeljci imaju id `fg-<bereich>`.
   Skok: `fahrgastOeffnen("abo")` / `bereichZeigen()` u `components/Konto.tsx`, adresa `?ansicht=fahrgast&bereich=abo`.
 - Odjava briše spremljene dane računa u pregledniku (`wieweit:<liga>:v3:tag:*`, `…:ergebnisse`, `…:nachberechnet:*`; tema ostaje).
-- Razvojni alati (`TestTag`, brisanje spremljenih vožnji) samo kad je `TESTMODUS` (`components/spiel/allgemein.ts`).
+- Razvojni alati (`TestTag`, brisanje spremljenih vožnji) samo za testere (`useTestmodus()`, Sprint 39).
 - Zaglavlje: natpis „Anmelden“ samo na 600–899 i ≥ 1100 px; stranice bez karte na ≥ 900 px imaju zaglavlje pune širine.
 - Detalji: `A_Doku/AC_Sprint/Done/13_Pozivnice_i_lige.md`.
 
@@ -325,7 +342,7 @@ lige – nikad e-poštu. Detalji: `A_Doku/AC_Sprint/Done/18_Sprint_Freundesligen
 - U preglednicima unutar aplikacija (Instagram, TikTok, Facebook) gumb se ne prikazuje – ondje ostaje e-pošta.
 - Googleov znak je iznimka od pravila „bez tuđih marki“: samo službena, nepromijenjena datoteka `public/anmelden/google-g.png`.
 - Adrese za povratak moraju biti u Supabase → Authentication → URL Configuration → Redirect URLs; Client Secret samo u Supabaseu.
-- Detalji i testna lista: `A_Doku/AC_Sprint/25-0_Sprint_Prijava_Google_Apple.md`.
+- Detalji i testna lista: `A_Doku/AC_Sprint/Done/25-0_Sprint_Prijava_Google_Apple.md` (Apple dio → `AC_Sprint/43_Sprint_Prijava_Apple.md`).
 
 ## Stranice kolodvora (Sprint 16, odluke Kresimira 21. 11. 2026)
 - **Jedna stranica po mjestu** `/de/bahnhof/<id s „-“>/` za sve lige (252 mjesta: 81 Bundesliga + 171 Regio); podaci po ligi.
@@ -367,7 +384,7 @@ lige – nikad e-poštu. Detalji: `A_Doku/AC_Sprint/Done/18_Sprint_Freundesligen
 - **Erfolg = obitelj s TOČNO 8 razina** (37-07, „uniformnost“; `erfolg_familien`: gruppe, metrik, stufen[8], punkte[8], text_eins, ikona);
   **zbirka Andenken** = Erfolg čija je metrika **zbroj svih događaja** stavki (37-07b: prag 1 = svaki put, prag > 1 = jednom; `andenken_anzahl`;
   razine 1 · 10 · 25 · 50 · 100 · 200 · 500 · 1000; stavke = retci sa `sammlung = 'andenken'`, 1 prag, bez Bahnpunkte, tajne s `hinweis`). Dosegnute razine `erfolg_stufen_erreicht` (nikad se ne brišu). Sve zajedno za sve lige. Katalog 15 + zbirka:
-  `A_Doku/AC_Sprint/37-07_Sprint_Erfolge_Katalog_v2.md` (pragovi iz simulacije prosječnog igrača). Preračun svih: u obrocima (`fortschritt_teil`).
+  `A_Doku/AC_Sprint/Done/37-07_Sprint_Erfolge_Katalog_v2.md` (pragovi iz simulacije prosječnog igrača). Preračun svih: u obrocima (`fortschritt_teil`).
 - **Brojke i tekstovi Erfolga žive u bazi** i podešavaju se u adminu („Erfolge“: `admin_erfolge`, `admin_erfolg_setzen`,
   `admin_bp_setzen`, „Alle neu berechnen“ = `admin_fortschritt_neu`). `content/erfolge.yaml` je samo početno punjenje
   (`npm run supabase:erfolge` dodaje nove, `-- --ueberschreiben` prepiše). Nazivi Erfolga nisu u datoteci jezika.
@@ -385,7 +402,7 @@ lige – nikad e-poštu. Detalji: `A_Doku/AC_Sprint/Done/18_Sprint_Freundesligen
 - **Ikone (Blender):** izvor `A_Doku/AB_Art/blender/` (`ikone_svg.py` → `render_ikone.py`); u igri `web/public/erfolge/<ikona>.webp`
   (podloga u boji skupine + slika), `erfolge/rand/<1–8>.webp` (rub = razina, slaže se preko), `ikonen/` (stufe, bahnpunkte,
   fahrschein …), `fahrzeuge/`. Prikaz: `components/Erfolge.tsx` (`Abzeichen`, `StufeZeichen`, `StufeMarke`, stranica Erfolge,
-  `FahrtPunkte`, `LigaMonatTabelle`). Detalji: `A_Doku/AC_Sprint/37-06_Sprint_Erfolge_Bahnpunkte.md`.
+  `FahrtPunkte`, `LigaMonatTabelle`). Detalji: `A_Doku/AC_Sprint/Done/37-06_Sprint_Erfolge_Bahnpunkte.md`.
 
 ## Statistika i Mediadaten (Sprint 22, odluke Kresimira 23. 11. 2026)
 - Za sada **samo admin** (`admin/statistik.js`, kartica „Statistik“); javna stranica tek kad se imamo čime hvaliti.
@@ -406,7 +423,7 @@ lige – nikad e-poštu. Detalji: `A_Doku/AC_Sprint/Done/18_Sprint_Freundesligen
   Sponsoren). Detalji: `A_Doku/AC_Sprint/Done/23_Sprint_Sponzori_Vozila.md`.
 - **37-09 Partner (odluke 26. 11.):** prodaja **po tjednima (pon–ned) iz admina „Partner“** (`admin/partner.js`, `admin_partner*`);
   logo u **Supabase Storage** (bucket `partner`, upis samo admin, bez prepisivanja; `sponsor_buchungen.logo_url`); prodano vozilo u
-  igri = **logo umjesto ikone** (`FahrzeugBild` + `spiel`/`datum`); 8 vozila **ispod karte na početnoj** (`.start-legende`).
+  igri = **logo umjesto ikone** (`FahrzeugBild` + `spiel`/`datum`); 8 vozila na početnoj (od 37-11: `Legende gross`, odjeljak `.start-fahrzeuge`, 2 × 4 s nazivom i km).
   Dogovor po zakupu: tjedna cijena, TKP, jamstvo (kombinacija). Brojke: prikaz u vožnji (po odgovoru), prikaz naslovnice
   (`startseite_gesehen`, jednom po igraču/danu/ligi, mobil/desktop, sat → `partner_start`, `statistik_start_tag`), doseg, klikovi;
   bez admina i testnih vožnji; dan −2 i stariji `fest` (ne prepisuje se); zakup kraj + 2 dana → `abschluss` (zaključan izvještaj).
@@ -432,4 +449,39 @@ lige – nikad e-poštu. Detalji: `A_Doku/AC_Sprint/Done/18_Sprint_Freundesligen
 - **Vremenska zona igrača** (za prozore): Worker `POST /api/zone` uzima `request.cf.timezone` (IP) i upisuje `profiles.zeitzone`
   preko `zeitzone_melden` s tajnom (`WIEWEIT_ZONE_GEHEIM` u Workeru = `server_geheimnisse.zone_worker` u bazi); bez nje Europe/Berlin.
 - Sve računa baza (`fahrscheine_auffuellen`, `fahrscheine_stand`, okidači); igra samo prikazuje (`components/Fahrscheine.tsx`).
-  Detalji: `A_Doku/AC_Sprint/37-04_Sprint_Fahrscheine.md`, `37-05_Sprint_Gruppenfahrscheine_Zeitfenster.md`.
+  Detalji: `A_Doku/AC_Sprint/Done/37-04_Sprint_Fahrscheine.md`, `37-05_Sprint_Gruppenfahrscheine_Zeitfenster.md`.
+
+## Statistika igrača (Sprint 37-10, odluke Kresimira 27. 11. 2026)
+- Jedna stranica **Statistik** (`components/Statistik.tsx`, prikaz `statistik`, natrag na Fahrgast); pločice u Fahrgastu otvaraju odjeljak
+  (`statistikOeffnen(odjeljak, liga)`). Čipovi „Alle · lige“ (zadano sve lige; karta / „erobert“ tada Bundesliga).
+- Sve brojke iz baze: `meine_statistik(p_spiel)`; razine provjerava baza – gost ništa, Konto pregled + Wissen ukratko (ostalo zaključano
+  s gumbom „Mit Abo freischalten“ / „7 Tage gratis testen“), Abo i proba (`recht('premium')`) sve. Zaključani dijelovi se ne šalju.
+- „Abo se ne reklamira“ = bez iznenadnih skočnih prozora; gumb za Abo na zaključanom sadržaju je u redu (Kresimir 27. 11.).
+- Detalji: `A_Doku/AC_Sprint/Done/37-10_Sprint_Statistik_Spieler.md`.
+
+## Naslovnica (Sprint 37-11, odluke Kresimira 27. 11. 2026)
+- „Čisto i jednako svugdje“: početna je `seite ohne-karte start-seite` – jedan stupac i na računalu, **bez stalne karte lijevo**
+  (karta lijevo ostaje samo tijekom vožnje).
+- **37-11b (27. 11.): jedna širina svugdje** – igra i Worker na računalu: zaglavlje i sadržaj u istom stupcu od **980 px** (`.seite.ohne-karte`,
+  Worker `.kopf` / `.inhalt`), bez posebnih širina po stranici; isti favicon (SVG logo); **bez „Tag N“ u zaglavlju**; red liga tirkizan i na Workeru.
+- **37-11c: zaglavlje, navigacija i čipovi (red liga) imaju JEDAN izvor – `web/app/kopf.css`.** Igra ga uvozi, Worker ga pri deployu kopira u svoj
+  `stil.css` (`vorbereiten.mjs` → `daten.kopfCss`). Nikad ne pisati ta pravila u `globals.css` ni u `worker/src/stil.ts`. Širina stupca je
+  `--stupac` u `globals.css` (`:root`). HTML zaglavlja u Workeru (`seiten.ts` `rahmen`) mora imati iste klase kao `Kopf` / `Navi` u igri.
+- **37-11d:** vozila i na Workeru kao slike iz Blendera, prodano vozilo = logo partnera (`worker/src/klient.ts`, „Deine Fahrt“); stil vozila i
+  oznake partnera (`.fz-bild`, `.fz-logo`, `.sponsor`, `.sp-anzeige`) također u `kopf.css`.
+- Redoslijed: liga-red → Tagesdreieck → **mala karta tek nakon izbora polazišta** (`gewaehlt.von`) → Abfahrt → **vozila 2 × 4**
+  (`<Legende … gross />`: ikona 60 px, naziv, „+km“; prodano vozilo `SponsorMarke kurz`) → Duell → sljedeći prozor.
+- Ne kopirati izgled Doklea – preuzeto je samo načelo (jedan stupac, vozila kao glavni lik).
+
+## Automatsko osvježavanje na novu verziju (Sprint 40, odluka Kresimira 27. 11. 2026)
+- Bez service workera: build upisuje oznaku u kod i u `out/version.json` (`web/next.config.mjs`); `web/lib/version.ts` provjerava pri povratku
+  u prvi plan i svakih 15 min, a osvježava tiho pri povratku iz pozadine ili promjeni prikaza – **samo kad ništa nije u tijeku**.
+- **Novo stanje koje se ne smije prekinuti** (igra u tijeku, nespremljen unos, plaćanje) dobiva `useVersionSperre(aktiv)` (u komponenti) ili
+  `versionSperre(ime, an)` (izvan komponente). Polje s fokusom i vidljiv dijalog (`role="dialog"` / `aria-modal`) blokiraju sami.
+- Detalji: `A_Doku/AC_Sprint/Done/40_Sprint_Automatsko_osvjezavanje.md`.
+
+## Pravilo dodirljivosti (Kresimir 27. 11. 2026)
+- „Ako je neka pločica klikabilna, mora nešto raditi – ili nije klikabilna. Jednostavno pravilo.“ Element koji izgleda dodirljivo (pokazivač,
+  promjena ruba pri prelasku, ›) mora otvoriti popis, skočiti na odjeljak ili otvoriti stranicu; čisti prikaz nema efekt dodira.
+  Primjer: Statistik → Antworten (`KachelKlick` u `components/Statistik.tsx`: s `onClick` gumb, bez njega samo prikaz; ⓘ izvan gumba).
+

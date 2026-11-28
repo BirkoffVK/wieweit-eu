@@ -15,35 +15,76 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 07 Berufe & Arbeitswelt.xlsx#07.03
-stand: 2026-11-20
+quelle: 07 Berufe & Arbeitswelt - prosirena verzija.xlsx#07.03
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 9
 frage_quelle: Nenne einen klassischen Ausbildungsberuf im Handwerk.
 antworten:
-  - { code: 07.03.01_001, name: Tischler, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 07.03.01_002, name: Zimmerer, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 07.03.01_003, name: Maurer, aliase: [ Maurerin ], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 07.03.01_004, name: Dachdecker, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 07.03.01_005, name: Bäcker, aliase: [ Bäckerin ], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 07.03.01_006, name: Fleischer, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 07.03.01_007, name: Friseur, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 07.03.01_008, name: Elektroniker, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 07.03.01_009, name: "Anlagenmechaniker für Sanitär-, Heizungs- und Klimatechnik", aliase: [ Anlagenmechaniker fuer Sanitaer-, Heizungs- und Klimatechnik ], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 07.03.01_010, name: Maler und Lackierer, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 07.03.01_011, name: Schlosser, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 07.03.01_012, name: Kfz-Mechatroniker, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 07.03.01_013, name: Konditor, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 07.03.01_014, name: Metallbauer, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 07.03.01_015, name: Glaser, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 07.03.01_016, name: Steinmetz, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 07.03.01_017, name: Goldschmied, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 07.03.01_018, name: Schuhmacher, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 07.03.01_019, name: Raumausstatter, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 07.03.01_020, name: Uhrmacher, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 07.03.01_021, name: Schornsteinfeger, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 07.03.01_022, name: Karosserie- und Fahrzeugbaumechaniker, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
-  - { code: 07.03.01_023, name: Feinwerkmechaniker, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
+  - { code: 07.03.01_001, name: Tischler, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_002, name: Zimmerer, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_003, name: Maurer, aliase: [ Maurerin ], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_004, name: Dachdecker, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_005, name: Bäcker, aliase: [ Bäckerin, Backerin, Backer ], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_006, name: Fleischer, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_007, name: Friseur, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_008, name: Elektroniker, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_009, name: "Anlagenmechaniker für Sanitär-, Heizungs- und Klimatechnik", aliase: [ Anlagenmechaniker fuer Sanitaer-, Heizungs- und Klimatechnik, SHK-Anlagenmechaniker, Klempner, Installateur, Heizungsbauer, Anlagenmechaniker fur Sanitar- ], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_010, name: Maler und Lackierer, aliase: [ Maler, Lackierer ], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_011, name: Schlosser, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_012, name: Kfz-Mechatroniker, aliase: [ Automechaniker, Kfz-Mechaniker ], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_013, name: Konditor, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_014, name: Metallbauer, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_015, name: Glaser, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_016, name: Steinmetz, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_017, name: Goldschmied, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_018, name: Schuhmacher, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_019, name: Raumausstatter, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_020, name: Uhrmacher, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 07.03.01_021, name: Schornsteinfeger, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 07.03.01_022, name: Karosserie- und Fahrzeugbaumechaniker, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_023, name: Feinwerkmechaniker, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_024, name: Fliesenleger, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_025, name: Stuckateur, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_026, name: Estrichleger, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_027, name: Bodenleger, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_028, name: Parkettleger, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_029, name: Gerüstbauer, aliase: [ Gerustbauer ], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_030, name: Straßenbauer, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_031, name: Kanalbauer, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_032, name: Beton- und Stahlbetonbauer, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_033, name: Trockenbaumonteur, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_034, name: Kälteanlagenbauer, aliase: [ Kalteanlagenbauer ], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_035, name: Ofen- und Luftheizungsbauer, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_036, name: Schneider, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_037, name: Maßschneider, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_038, name: Sattler, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_039, name: Polsterer, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_040, name: Kürschner, aliase: [ Kurschner ], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_041, name: Augenoptiker, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_042, name: Hörakustiker, aliase: [ Horakustiker ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_043, name: Zahntechniker, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_044, name: Orthopädietechnik-Mechaniker, aliase: [ Orthopadietechnik-Mechaniker ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_045, name: Orthopädieschuhmacher, aliase: [ Orthopadieschuhmacher ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_046, name: Zweiradmechatroniker, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_047, name: Land- und Baumaschinenmechatroniker, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_048, name: Bootsbauer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_049, name: Orgelbauer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_050, name: Geigenbauer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_051, name: Klavierbauer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_052, name: Buchbinder, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_053, name: Schilder- und Lichtreklamehersteller, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_054, name: Fotograf, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_055, name: Gebäudereiniger, aliase: [ Gebaudereiniger ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_056, name: Textilreiniger, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_057, name: Kosmetiker, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_058, name: Brauer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_059, name: Müller, aliase: [ Muller ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_060, name: Töpfer, aliase: [ Topfer ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_061, name: Holzbildhauer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_062, name: Drechsler, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_063, name: Böttcher, aliase: [ Bottcher ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.01_064, name: Seiler, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

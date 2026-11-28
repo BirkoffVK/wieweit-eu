@@ -1,0 +1,24 @@
+// Wie weit? – Cloudflare Worker (Sprint 04f, odluka Kresimira 19. 11. 2026: varijanta C)
+// Jedan Worker: statična igra (web/out, `npm run build` u web/) + stranice Reisen iz baze (/de/reisen/…, sitemap.xml, robots.txt).
+// Statične datoteke imaju prednost; Worker dobiva samo zahtjeve koji nisu datoteka igre.
+{
+  "name": "wieweit",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "../web/out",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "vars": {
+    "SUPABASE_URL": "https://fjbgvvpywfjjprdkdnxv.supabase.co",
+    // "1" tek kod objave (posao prije objave, Sprint 08): do tada sve stranice noindex i robots.txt Disallow
+    "INDEXIEREN": "0",
+    // Sprint 22: token Cloudflare Web Analytics (javni, stoji u stranici; Cloudflare → Web Analytics → Add a site).
+    // Prazno = stranice Reisen/Bahnhof bez brojanja posjeta (lokalno uvijek prazno). Postavlja se kod objave (Sprint 07/08).
+    "CF_ANALYTICS_TOKEN": ""
+  }
+  // SUPABASE_PUBLISHABLE_KEY (javni ključ, sb_publishable_…): lokalno .dev.vars (piše scripts/vorbereiten.mjs iz web/.env.local),
+  // kod objave šalje ga scripts/deploy.mjs (--var). Tajni ključ Worker nikad ne treba.
+}

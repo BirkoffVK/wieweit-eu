@@ -15,28 +15,55 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 02 DACH-Nachbarn & Europa.xlsx#02.01
-stand: 2026-11-19
+quelle: 02 DACH-Nachbarn & Europa - prosirena verzija.xlsx#02.01
+stand: 2026-11-27
 pv_zeitraum: 60 dana do 2026-11-19
 leichtigkeit: 5
 frage_quelle: Nenne eine Stadt an der österreichischen Donau.
 antworten:
-  - { code: 02.01.06_001, name: Wien, aliase: [], pv_monat: 47460, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.06_002, name: Linz, aliase: [], pv_monat: 15450, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.06_003, name: Krems an der Donau, aliase: [], pv_monat: 5340, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.06_006, name: Klosterneuburg, aliase: [], pv_monat: 3180, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.06_005, name: Tulln an der Donau, aliase: [], pv_monat: 2655, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.06_004, name: Melk, aliase: [], pv_monat: 2205, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 02.01.06_013, name: Dürnstein, aliase: [], pv_monat: 2175, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 02.01.06_010, name: Enns, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.06_008, name: Ybbs an der Donau, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.06_007, name: Hainburg an der Donau, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.06_011, name: Grein, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.06_012, name: Mauthausen, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.06_009, name: Pöchlarn, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.06_014, name: Spitz an der Donau, aliase: [], artikel: Spitz (Niederösterreich), pv_monat: 885, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.06_016, name: Orth an der Donau, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.06_015, name: Persenbeug-Gottsdorf, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Pregled }
+  - { code: 02.01.06_001, name: Wien, aliase: [], pv_monat: 47460, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.06_002, name: Linz, aliase: [], pv_monat: 15450, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.06_003, name: Krems an der Donau, aliase: [ Krems ], pv_monat: 5340, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.06_006, name: Klosterneuburg, aliase: [], pv_monat: 3180, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.06_005, name: Tulln an der Donau, aliase: [ Tulln ], pv_monat: 2655, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.06_004, name: Melk, aliase: [], pv_monat: 2205, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.01.06_013, name: Dürnstein, aliase: [ Durnstein ], pv_monat: 2175, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.01.06_010, name: Enns, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.06_008, name: Ybbs an der Donau, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.06_007, name: Hainburg an der Donau, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.06_011, name: Grein, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.06_012, name: Mauthausen, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.06_009, name: Pöchlarn, aliase: [ Pochlarn ], pv_monat: 885, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.06_014, name: Spitz an der Donau, aliase: [], artikel: Spitz (Niederösterreich), pv_monat: 885, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.06_016, name: Orth an der Donau, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.06_015, name: Persenbeug-Gottsdorf, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.06_017, name: Korneuburg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.06_018, name: Mautern an der Donau, aliase: [ Mautern ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.06_019, name: Traismauer, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.06_020, name: Zwentendorf an der Donau, aliase: [ Zwentendorf ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.06_021, name: Weißenkirchen in der Wachau, aliase: [ Weißenkirchen ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.06_022, name: Rossatz-Arnsdorf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.06_023, name: Aggsbach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.06_024, name: Emmersdorf an der Donau, aliase: [ Emmersdorf ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.06_025, name: Marbach an der Donau, aliase: [ Marbach ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.06_026, name: Krummnußbaum, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.06_027, name: Sarmingstein, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.06_028, name: Struden, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.06_029, name: Ardagger, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.06_030, name: Wallsee-Sindelburg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.06_031, name: Steyregg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.06_032, name: Ottensheim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.06_033, name: Wilhering, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.06_034, name: Aschach an der Donau, aliase: [ Aschach ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.06_035, name: Engelhartszell, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.06_036, name: Schlögen, aliase: [ Schlogen ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.06_037, name: Niederranna, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.06_038, name: Obermühl, aliase: [ Obermuhl ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.06_039, name: Fischamend, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.06_040, name: Petronell-Carnuntum, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.06_041, name: Bad Deutsch-Altenburg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.06_042, name: Stockerau, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.06_043, name: Langenlebarn, aliase: [], pv_monat: null, status: Aktivno }

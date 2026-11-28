@@ -15,43 +15,79 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 15 Schule, Spiele & Kindheit.xlsx#15.04
-stand: 2026-11-20
+quelle: 15 Schule, Spiele & Kindheit - prosirena verzija.xlsx#15.04
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 10
 frage_quelle: Nenne ein klassisches Kinderspielzeug für drinnen.
 antworten:
-  - { code: 15.04.01_001, name: Puppe, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 15.04.01_002, name: Teddybär, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 15.04.01_003, name: Lego, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 15.04.01_004, name: Playmobil, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 15.04.01_005, name: Bauklötze, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 15.04.01_006, name: Spielzeugauto, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 15.04.01_007, name: Holzeisenbahn, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 15.04.01_008, name: Kugelbahn, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 15.04.01_009, name: Puzzle, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 15.04.01_010, name: Puppenhaus, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 15.04.01_011, name: Kaufladen, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 15.04.01_012, name: Spielküche, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 15.04.01_013, name: Knete, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 15.04.01_014, name: Maltafel, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 15.04.01_015, name: Brettspiel, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 15.04.01_016, name: Kartenspiel, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 15.04.01_017, name: Stofftier, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 15.04.01_018, name: Actionfigur, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 15.04.01_019, name: Barbie, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 15.04.01_020, name: Modellauto, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 15.04.01_021, name: Bauwagen, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
-  - { code: 15.04.01_022, name: Bagger, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
-  - { code: 15.04.01_023, name: Memory, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
-  - { code: 15.04.01_024, name: Kreisel, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
-  - { code: 15.04.01_025, name: Roboter, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
-  - { code: 15.04.01_026, name: Murmelbahn, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
-  - { code: 15.04.01_027, name: Kinderwerkbank, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
-  - { code: 15.04.01_028, name: Musikspielzeug, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
-  - { code: 15.04.01_029, name: Spielzeugtelefon, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 15.04.01_030, name: Bausteine, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
-  - { code: 15.04.01_031, name: Fingerpuppe, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 15.04.01_001, name: Puppe, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_002, name: Teddybär, aliase: [ Teddy ], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_003, name: Lego, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_004, name: Playmobil, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_005, name: Bauklötze, aliase: [ Bausteine ], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_006, name: Spielzeugauto, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_007, name: Holzeisenbahn, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_008, name: Kugelbahn, aliase: [ Murmelbahn ], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_009, name: Puzzle, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_010, name: Puppenhaus, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_011, name: Kaufladen, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_012, name: Spielküche, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_013, name: Knete, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_014, name: Maltafel, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_015, name: Brettspiel, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_016, name: Kartenspiel, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_017, name: Stofftier, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_018, name: Actionfigur, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_019, name: Barbie, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_020, name: Modellauto, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_021, name: Bauwagen, aliase: [], pv_monat: 567, status: Neaktivno, pv_quelle: rang }
+  - { code: 15.04.01_022, name: Bagger, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_023, name: Memory, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_024, name: Kreisel, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_025, name: Roboter, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_026, name: Murmelbahn, aliase: [], pv_monat: 210, status: Neaktivno, pv_quelle: rang }
+  - { code: 15.04.01_027, name: Kinderwerkbank, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_028, name: Musikspielzeug, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_029, name: Spielzeugtelefon, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 15.04.01_030, name: Bausteine, aliase: [], pv_monat: 95, status: Neaktivno, pv_quelle: rang }
+  - { code: 15.04.01_031, name: Fingerpuppe, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 15.04.01_032, name: Handpuppe, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_033, name: Kasperletheater, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_034, name: Marionette, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_035, name: Schaukelpferd, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_036, name: Puppenwagen, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_037, name: Puppenbett, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_038, name: Arztkoffer, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_039, name: Werkzeugkasten, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_040, name: Modelleisenbahn, aliase: [ Eisenbahn ], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_041, name: Carrerabahn, aliase: [ Rennbahn ], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_042, name: Parkhaus, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_043, name: Spielteppich, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_044, name: Spielzeugbauernhof, aliase: [ Bauernhof ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_045, name: Ritterburg, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_046, name: Piratenschiff, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_047, name: Tierfiguren, aliase: [ Schleich-Tiere ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_048, name: Domino, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_049, name: Mikado, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_050, name: Jenga, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_051, name: Steckspiel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_052, name: Sortierbox, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_053, name: Magnetbausteine, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_054, name: Kapla-Steine, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_055, name: Würfelspiel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_056, name: Malbuch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_057, name: Zaubertafel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_058, name: Spieluhr, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_059, name: Xylophon, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_060, name: Jo-Jo, aliase: [ Yo-Yo ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_061, name: Murmeln, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_062, name: Kaleidoskop, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_063, name: Kinderzelt, aliase: [ Tipi ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_064, name: Bügelperlen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_065, name: Duplo, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_066, name: Kuscheltier, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.01_067, name: Spielzeugkasse, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

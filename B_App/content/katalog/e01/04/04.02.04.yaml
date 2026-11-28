@@ -15,42 +15,89 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 04 Seen, Berge & Natur.xlsx#04.02
-stand: 2026-11-19
+quelle: 04 Seen, Berge & Natur - prosirena verzija.xlsx#04.02
+stand: 2026-11-27
 pv_zeitraum: 60 dana do 2026-11-19
 leichtigkeit: 5
 frage_quelle: Nenne einen bekannten Berg in Österreich.
 antworten:
-  - { code: 04.02.04_004, name: Zugspitze, aliase: [], pv_monat: 20880, pv_quelle: wiki, status: Pregled }
-  - { code: 04.02.04_001, name: Großglockner, aliase: [], pv_monat: 12870, pv_quelle: wiki, status: Pregled }
-  - { code: 04.02.04_027, name: Traunstein, aliase: [], pv_monat: 6660, pv_quelle: wiki, status: Pregled }
-  - { code: 04.02.04_007, name: Hoher Dachstein, aliase: [], artikel: Dachstein (Berg), pv_monat: 5070, pv_quelle: wiki, status: Pregled }
-  - { code: 04.02.04_013, name: Kaisergebirge, aliase: [], pv_monat: 4770, pv_quelle: wiki, status: Pregled }
-  - { code: 04.02.04_011, name: Untersberg, aliase: [], pv_monat: 3600, pv_quelle: wiki, status: Pregled }
-  - { code: 04.02.04_006, name: Hochkönig, aliase: [], pv_monat: 2805, pv_quelle: wiki, status: Pregled }
-  - { code: 04.02.04_002, name: Großvenediger, aliase: [], pv_monat: 2745, pv_quelle: wiki, status: Pregled }
-  - { code: 04.02.04_012, name: Kitzsteinhorn, aliase: [], pv_monat: 2115, pv_quelle: wiki, status: Pregled }
-  - { code: 04.02.04_003, name: Wildspitze, aliase: [], pv_monat: 1965, pv_quelle: wiki, status: Pregled }
-  - { code: 04.02.04_015, name: Piz Buin, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Pregled }
-  - { code: 04.02.04_009, name: Rax, aliase: [], pv_monat: 1620, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 04.02.04_026, name: Grimming, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Pregled }
-  - { code: 04.02.04_024, name: Großer Priel, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Pregled }
-  - { code: 04.02.04_029, name: Hochschwab, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Pregled }
-  - { code: 04.02.04_017, name: Patscherkofel, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Pregled }
-  - { code: 04.02.04_018, name: Hohe Salve, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 04.02.04_028, name: Ötscher, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Pregled }
-  - { code: 04.02.04_019, name: Kitzbüheler Horn, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Pregled }
-  - { code: 04.02.04_023, name: Hoher Sonnblick, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Pregled }
-  - { code: 04.02.04_025, name: Loser, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Pregled }
-  - { code: 04.02.04_030, name: Großer Speikkogel, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Pregled }
-  - { code: 04.02.04_016, name: Hafelekar, aliase: [], artikel: Hafelekarspitze, pv_monat: 525, pv_quelle: wiki, status: Pregled }
-  - { code: 04.02.04_021, name: Schmittenhöhe, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Pregled }
-  - { code: 04.02.04_014, name: Hochobir, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Pregled }
-  - { code: 04.02.04_005, name: Dachstein, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 04.02.04_008, name: Schneeberg, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 04.02.04_010, name: Schafberg, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 04.02.04_020, name: Kreuzjoch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 04.02.04_022, name: Sonnblick, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 04.02.04_004, name: Zugspitze, aliase: [], pv_monat: 20880, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.04_001, name: Großglockner, aliase: [], pv_monat: 12870, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.04_027, name: Traunstein, aliase: [], pv_monat: 6660, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.04_007, name: Hoher Dachstein, aliase: [], artikel: Dachstein (Berg), pv_monat: 5070, pv_quelle: wiki, status: Neaktivno }
+  - { code: 04.02.04_013, name: Kaisergebirge, aliase: [], pv_monat: 4770, pv_quelle: wiki, status: Neaktivno }
+  - { code: 04.02.04_011, name: Untersberg, aliase: [], pv_monat: 3600, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.04_006, name: Hochkönig, aliase: [ Hochkonig ], pv_monat: 2805, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.04_002, name: Großvenediger, aliase: [], pv_monat: 2745, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.04_012, name: Kitzsteinhorn, aliase: [], pv_monat: 2115, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.04_003, name: Wildspitze, aliase: [], pv_monat: 1965, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.04_015, name: Piz Buin, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.04_009, name: Rax, aliase: [], pv_monat: 1620, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 04.02.04_026, name: Grimming, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.04_024, name: Großer Priel, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.04_029, name: Hochschwab, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.04_017, name: Patscherkofel, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.04_018, name: Hohe Salve, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 04.02.04_028, name: Ötscher, aliase: [ Otscher ], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.04_019, name: Kitzbüheler Horn, aliase: [ Kitzbuheler Horn ], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.04_023, name: Hoher Sonnblick, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Neaktivno }
+  - { code: 04.02.04_025, name: Loser, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.04_030, name: Großer Speikkogel, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.04_016, name: Hafelekar, aliase: [], artikel: Hafelekarspitze, pv_monat: 525, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.04_021, name: Schmittenhöhe, aliase: [ Schmittenhohe ], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.04_014, name: Hochobir, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.04_005, name: Dachstein, aliase: [ Hoher Dachstein ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.02.04_008, name: Schneeberg, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.02.04_010, name: Schafberg, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.02.04_020, name: Kreuzjoch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.02.04_022, name: Sonnblick, aliase: [ Hoher Sonnblick ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.02.04_031, name: Weißkugel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_032, name: Zuckerhütl, aliase: [ Zuckerhutl ], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_033, name: Similaun, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_034, name: Olperer, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_035, name: Hochfeiler, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_036, name: Wiesbachhorn, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_037, name: Johannisberg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_038, name: Ankogel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_039, name: Hochalmspitze, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_040, name: Petzeck, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_041, name: Hochschober, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_042, name: Birkkarspitze, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_043, name: Parseierspitze, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_044, name: Schesaplana, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_045, name: Zimba, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_046, name: Pfänder, aliase: [ Pfander ], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_047, name: Karren, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_048, name: Diedamskopf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_049, name: Kanisfluh, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_050, name: Hahnenkamm, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_051, name: Ellmauer Halt, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_052, name: Wilder Kaiser, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_053, name: Pendling, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_054, name: Kellerjoch, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_055, name: Serles, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_056, name: Habicht, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_057, name: Elfer, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_058, name: Stubaier Wildspitze, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_059, name: Hochgolling, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_060, name: Planai, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_061, name: Krippenstein, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_062, name: Feuerkogel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_063, name: Katrin, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_064, name: Zwölferhorn, aliase: [ Zwolferhorn ], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_065, name: Gaisberg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_066, name: Dobratsch, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_067, name: Mittagskogel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_068, name: Gerlitzen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_069, name: Koralpe, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_070, name: Zirbitzkogel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_071, name: Schöckl, aliase: [ Schockl ], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_072, name: Stuhleck, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_073, name: Semmering, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_074, name: Hohe Wand, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_075, name: Kahlenberg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_076, name: Leopoldsberg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.04_077, name: Geschriebenstein, aliase: [], pv_monat: null, status: Aktivno }

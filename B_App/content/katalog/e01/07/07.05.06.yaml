@@ -15,32 +15,68 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 07 Berufe & Arbeitswelt.xlsx#07.05
-stand: 2026-11-20
+quelle: 07 Berufe & Arbeitswelt - prosirena verzija.xlsx#07.05
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 8
 frage_quelle: Nenne einen Beruf im Bereich Einkauf, Verkauf und Vertrieb.
 antworten:
-  - { code: 07.05.06_001, name: Verkäufer, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 07.05.06_002, name: Einzelhandelskaufmann, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 07.05.06_003, name: Großhandelskaufmann, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 07.05.06_004, name: Einkäufer, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 07.05.06_005, name: Vertriebsmitarbeiter, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 07.05.06_006, name: Vertriebsleiter, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 07.05.06_007, name: Account-Manager, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 07.05.06_008, name: Key-Account-Manager, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 07.05.06_009, name: Außendienstmitarbeiter, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 07.05.06_010, name: Innendienstmitarbeiter, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 07.05.06_011, name: Handelsvertreter, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 07.05.06_012, name: Category-Manager, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 07.05.06_013, name: Beschaffungsmanager, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 07.05.06_014, name: Sales-Manager, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 07.05.06_015, name: Produktberater, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 07.05.06_016, name: Kundenberater, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 07.05.06_017, name: Filialleiter, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 07.05.06_018, name: Exportkaufmann, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 07.05.06_019, name: Vertriebsingenieur, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 07.05.06_020, name: Disponent, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
+  - { code: 07.05.06_001, name: Verkäufer, aliase: [ Verkaufer ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_002, name: Einzelhandelskaufmann, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_003, name: Großhandelskaufmann, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_004, name: Einkäufer, aliase: [ Einkaufer ], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_005, name: Vertriebsmitarbeiter, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_006, name: Vertriebsleiter, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_007, name: Account-Manager, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_008, name: Key-Account-Manager, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_009, name: Außendienstmitarbeiter, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_010, name: Innendienstmitarbeiter, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_011, name: Handelsvertreter, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 07.05.06_012, name: Category-Manager, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 07.05.06_013, name: Beschaffungsmanager, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_014, name: Sales-Manager, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_015, name: Produktberater, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_016, name: Kundenberater, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_017, name: Filialleiter, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_018, name: Exportkaufmann, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_019, name: Vertriebsingenieur, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_020, name: Disponent, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_021, name: Fachverkäufer, aliase: [ Fachverkaufer ], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_022, name: Kassierer, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_023, name: Automobilverkäufer, aliase: [ Automobilverkaufer ], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_024, name: Immobilienmakler, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_025, name: Pharmareferent, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_026, name: Medizinprodukteberater, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_027, name: Telesales-Mitarbeiter, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_028, name: Callcenter-Agent, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_029, name: Business-Development-Manager, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_030, name: Area-Sales-Manager, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_031, name: Regional-Sales-Manager, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_032, name: Inside-Sales-Manager, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_033, name: Pre-Sales-Consultant, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_034, name: After-Sales-Manager, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_035, name: Customer-Success-Manager, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_036, name: Vertriebscontroller, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_037, name: Vertriebsassistent, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_038, name: Strategischer Einkäufer, aliase: [ Strategischer Einkaufer ], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_039, name: Operativer Einkäufer, aliase: [ Operativer Einkaufer ], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_040, name: Technischer Einkäufer, aliase: [ Technischer Einkaufer ], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_041, name: Zentraleinkäufer, aliase: [ Zentraleinkaufer ], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_042, name: Einkaufsleiter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_043, name: Einkaufssachbearbeiter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_044, name: Materialdisponent, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_045, name: Supply-Chain-Manager, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_046, name: Importkaufmann, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_047, name: Außenhandelskaufmann, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_048, name: Marktleiter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_049, name: Abteilungsleiter Handel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_050, name: Bezirksleiter Handel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_051, name: Merchandiser, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_052, name: Promoter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_053, name: Messehostess, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_054, name: Auktionator, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_055, name: Händler, aliase: [ Handler ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.06_056, name: Kaufmann im E-Commerce, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

@@ -25,6 +25,10 @@ const karte = lesen(path.join(WEB, "data", "karte_de.json"));
 const css = fs.readFileSync(path.join(WEB, "app", "globals.css"), "utf8");
 const bloecke = [...css.matchAll(/(:root, \[data-theme="hell"\]|\[data-theme="dunkel"\]) \{[^}]*\}/g)].map((m) => m[0]);
 if (bloecke.length < 2) throw new Error("globals.css: nisu pronađeni blokovi boja (hell/dunkel)");
+// 37-11c: ljestvice (veličine slova, zaobljenja, širina stupca --stupac) i zajednički CSS zaglavlja/navigacije/reda liga iz igre
+const ljestvice = css.match(/^:root \{[^}]*--fs-xs[^}]*\}/m)?.[0];
+if (!ljestvice) throw new Error("globals.css: nije pronađen blok :root s ljestvicama (--fs-xs …)");
+const kopfCss = fs.readFileSync(path.join(WEB, "app", "kopf.css"), "utf8");
 
 // okvir karte = obris Njemačke (+ rub), da ispod ne ostaje prazno (karte_de ima i susjedna jezera)
 const xs = [];
@@ -150,6 +154,11 @@ for (const s of spieleInfo) {
 }
 for (const id of Object.keys(medien)) if (!orte[id]) throw new Error(`bahnhof_medien.yaml: nepoznato mjesto ${id}`);
 
+// 44-01: ostali jezici sučelja (de-DE Worker uvozi izravno) – novi jezik = nova datoteka u web/texte/, bez izmjene koda
+const TEXTE_DIR = path.join(WEB, "texte");
+const texte = Object.fromEntries(
+  fs.readdirSync(TEXTE_DIR).filter((f) => f.endsWith(".json") && f !== "de-DE.json").map((f) => [f.slice(0, -5), JSON.parse(fs.readFileSync(path.join(TEXTE_DIR, f), "utf8"))]),
+);
 const R = spiel.regeln;
 const daten = {
   w: karte.w,
@@ -161,13 +170,17 @@ const daten = {
   kanten: spiel.netz.kanten.map(([a, b, km]) => [a, b, km]),
   fahrzeuge: R.fahrzeuge.map((f) => ({ id: f.id, e: f.emoji, ab: f.ab_seltenheit ?? 0 })),
   jackpot: { id: R.jackpot.id, e: R.jackpot.emoji },
-  cssVars: bloecke.join("\n"),
+  cssVars: [ljestvice, ...bloecke].join("\n"),
+  kopfCss, // 37-11c: web/app/kopf.css – zaglavlje, navigacija, red liga (isti izvor kao igra)
   // Sprint 16
   spiele: spieleInfo,
   orte,
   karten,
   kantenSpiel,
   medien,
+  // Sprint 40c: verzija objave – ključ cachea (index.ts) i ?v= na stil.css/fahrt.js, da nakon deploya nitko ne vidi staru stranicu
+  version: Date.now().toString(36),
+  texte, // 44-01: jezici sučelja osim ugrađenog de-DE (web/texte/*.json) – src/texte.ts
 };
 fs.mkdirSync(path.join(W, "src"), { recursive: true });
 fs.writeFileSync(path.join(W, "src", "daten.json"), JSON.stringify(daten));
@@ -187,7 +200,7 @@ if (fs.existsSync(envPfad)) {
 const key = env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "";
 if (key) {
   if (!key.startsWith("sb_publishable_")) throw new Error("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY mora počinjati sa sb_publishable_");
-  const url = env.NEXT_PUBLIC_SUPABASE_URL || "https://fjbgvvpywfjjprdkdnxv.supabase.co";
+  const url = env.NEXT_PUBLIC_SUPABASE_URL || "https://auth.wieweit.com";
   fs.writeFileSync(path.join(W, ".dev.vars"), `SUPABASE_URL=${url}\nSUPABASE_PUBLISHABLE_KEY=${key}\n`);
   console.log("worker: .dev.vars (javni ključ iz web/.env.local)");
 } else {

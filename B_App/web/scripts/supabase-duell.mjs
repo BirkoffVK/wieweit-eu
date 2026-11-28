@@ -164,13 +164,24 @@ const KEY = env.SUPABASE_SECRET_KEY;
 if (!URL_ || !KEY) throw new Error("u .env.local nedostaje NEXT_PUBLIC_SUPABASE_URL ili SUPABASE_SECRET_KEY");
 if (!KEY.startsWith("sb_secret_")) throw new Error("SUPABASE_SECRET_KEY mora počinjati sa sb_secret_");
 
-const res = await fetch(`${URL_}/rest/v1/rpc/duell_fragen_laden`, {
-  method: "POST",
-  headers: { apikey: KEY, "Content-Type": "application/json" },
-  body: JSON.stringify({ p_fragen: fragen, p_alle: true }),
-});
-const text = await res.text();
-if (!res.ok) throw new Error(`supabase:duell: ${res.status} ${text}`);
-const r = JSON.parse(text);
-console.log(`supabase:duell: poslano – novih ${r.neu}, ažuriranih ${r.aktualisiert}, neaktivnih ${r.deaktiviert}`);
+// 27. 11. 2026: u obrocima (9.656 odjednom → „statement timeout“); na kraju duell_fragen_deaktivieren za sve kojih više nema
+const OBROK = 1500;
+async function rpc(ime, body) {
+  const res = await fetch(`${URL_}/rest/v1/rpc/${ime}`, {
+    method: "POST",
+    headers: { apikey: KEY, "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  const text = await res.text();
+  if (!res.ok) throw new Error(`supabase:duell: ${ime} ${res.status} ${text}`);
+  return JSON.parse(text);
+}
+let neu = 0, aktualisiert = 0;
+for (let i = 0; i < fragen.length; i += OBROK) {
+  const r = await rpc("duell_fragen_laden", { p_fragen: fragen.slice(i, i + OBROK), p_alle: false });
+  neu += r.neu; aktualisiert += r.aktualisiert;
+  console.log(`supabase:duell: obrok ${Math.min(i + OBROK, fragen.length)} / ${fragen.length}`);
+}
+const r = await rpc("duell_fragen_deaktivieren", { p_ids: fragen.map((f) => f.id) });
+console.log(`supabase:duell: poslano – novih ${neu}, ažuriranih ${aktualisiert}, neaktivnih ${r.deaktiviert}`);
 console.log(`supabase:duell: aktivno u bazi po području ${Object.entries(r.aktiv_pro_bereich ?? {}).map(([b, n]) => `${b} ${n}`).join(" · ")}`);

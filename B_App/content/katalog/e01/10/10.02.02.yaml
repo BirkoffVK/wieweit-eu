@@ -15,40 +15,74 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 10 Auto, Technik & Elektronik.xlsx#10.02
-stand: 2026-11-20
+quelle: 10 Auto, Technik & Elektronik - prosirena verzija.xlsx#10.02
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 9
 frage_quelle: Nenne eine deutsche Automarke.
 antworten:
-  - { code: 10.02.02_001, name: Volkswagen, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.02_002, name: Mercedes-Benz, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.02_003, name: BMW, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.02_004, name: Audi, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.02_005, name: Opel, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.02_006, name: Porsche, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.02_007, name: Smart, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.02_008, name: Mini, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.02_009, name: Maybach, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.02_010, name: Wiesmann, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.02_011, name: Alpina, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.02_012, name: Borgward, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.02_013, name: NSU, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.02_014, name: Trabant, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 10.02.02_015, name: Wartburg, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 10.02.02_016, name: DKW, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.02_017, name: Horch, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.02_018, name: Auto Union, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.02_019, name: Lloyd, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.02_020, name: Glas, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.02_021, name: Gumpert, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.02_022, name: Artega, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.02_023, name: Isdera, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.02_024, name: Ruf, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.02_025, name: Melkus, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.02_026, name: Bitter, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.02_027, name: Apollo Automobil, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
-  - { code: 10.02.02_028, name: Elaris, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 10.02.02_001, name: Volkswagen, aliase: [ VW ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_002, name: Mercedes-Benz, aliase: [ Mercedes, Benz ], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_003, name: BMW, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_004, name: Audi, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_005, name: Opel, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_006, name: Porsche, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_007, name: Smart, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_008, name: Mini, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_009, name: Maybach, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_010, name: Wiesmann, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_011, name: Alpina, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_012, name: Borgward, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_013, name: NSU, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_014, name: Trabant, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 10.02.02_015, name: Wartburg, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 10.02.02_016, name: DKW, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_017, name: Horch, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_018, name: Auto Union, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_019, name: Lloyd, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_020, name: Glas, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_021, name: Gumpert, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_022, name: Artega, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_023, name: Isdera, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_024, name: Ruf, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_025, name: Melkus, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_026, name: Bitter, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_027, name: Apollo Automobil, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_028, name: Elaris, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_029, name: Adler, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_030, name: Wanderer, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_031, name: Hanomag, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_032, name: Goliath, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_033, name: Hansa, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_034, name: Gutbrod, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_035, name: Messerschmitt, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_036, name: Heinkel, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_037, name: Zündapp, aliase: [ Zundapp ], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_038, name: Barkas, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_039, name: Sachsenring, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_040, name: IFA, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_041, name: EMW, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_042, name: AWZ, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_043, name: Framo, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_044, name: Multicar, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_045, name: Setra, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_046, name: Neoplan, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_047, name: MAN, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_048, name: Magirus-Deutz, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_049, name: Büssing, aliase: [ Bussing ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_050, name: Kässbohrer, aliase: [ Kassbohrer ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_051, name: Unimog, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_052, name: Brabus, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_053, name: ABT, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_054, name: Mansory, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_055, name: e.GO, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_056, name: Sono Motors, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_057, name: ElectricBrands, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_058, name: StreetScooter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_059, name: Yes!, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_060, name: Loremo, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_061, name: Veritas, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.02_062, name: Amphicar, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

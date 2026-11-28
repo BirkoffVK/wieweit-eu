@@ -15,37 +15,44 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 03 Verkehr, Bahn & Autobahn.xlsx#03.04
-stand: 2026-11-19
+quelle: 03 Verkehr, Bahn & Autobahn - prosirena verzija.xlsx#03.04
+stand: 2026-11-27
 pv_zeitraum: 60 dana do 2026-11-19
 leichtigkeit: 8
 frage_quelle: Nenne einen internationalen Flughafen in Deutschland.
 antworten:
-  - { code: 03.04.01_001, name: Flughafen Frankfurt Main, aliase: [], pv_monat: 10740, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.01_003, name: Flughafen Berlin Brandenburg, aliase: [], pv_monat: 10110, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.01_002, name: Flughafen München, aliase: [], pv_monat: 8625, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.01_004, name: Flughafen Düsseldorf, aliase: [], pv_monat: 4815, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.01_006, name: Flughafen Köln/Bonn, aliase: [], pv_monat: 4260, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.01_023, name: Flughafen Frankfurt-Hahn, aliase: [], pv_monat: 4260, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.01_005, name: Flughafen Hamburg, aliase: [], pv_monat: 3780, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.01_007, name: Flughafen Stuttgart, aliase: [], pv_monat: 3585, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.01_015, name: Flughafen Memmingen, aliase: [], pv_monat: 3315, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 03.04.01_011, name: Flughafen Leipzig/Halle, aliase: [], pv_monat: 3285, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.01_008, name: Flughafen Hannover, aliase: [], pv_monat: 2880, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.01_016, name: Flughafen Weeze, aliase: [], artikel: Flughafen Niederrhein, pv_monat: 2685, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 03.04.01_009, name: Flughafen Nürnberg, aliase: [], pv_monat: 2445, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.01_017, name: Flughafen Münster/Osnabrück, aliase: [], pv_monat: 2100, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.01_010, name: Flughafen Bremen, aliase: [], pv_monat: 2025, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.01_013, name: Flughafen Dortmund, aliase: [], pv_monat: 1920, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.01_014, name: Flughafen Karlsruhe/Baden-Baden, aliase: [], pv_monat: 1890, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.01_025, name: Flughafen Kassel-Calden, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.01_012, name: Flughafen Dresden, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.01_021, name: Flughafen Rostock-Laage, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.01_019, name: Flughafen Friedrichshafen, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.01_018, name: Flughafen Paderborn/Lippstadt, aliase: [], pv_monat: 1335, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.01_022, name: Flughafen Erfurt-Weimar, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.01_024, name: Flughafen Lübeck, aliase: [], artikel: Flughafen Lübeck-Blankensee, pv_monat: 1200, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.01_020, name: Flughafen Saarbrücken, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Pregled }
+  - { code: 03.04.01_001, name: Flughafen Frankfurt Main, aliase: [ Frankfurt Airport, FRA, Flughafen Frankfurt, Frankfurt Main ], pv_monat: 10740, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.01_003, name: Flughafen Berlin Brandenburg, aliase: [ BER, Berlin Brandenburg ], pv_monat: 10110, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.01_002, name: Flughafen München, aliase: [ Flughafen Munchen, MUC, Flughafen Franz Josef Strauß, München, Munchen ], pv_monat: 8625, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.01_004, name: Flughafen Düsseldorf, aliase: [ Flughafen Dusseldorf, DUS, Düsseldorf, Dusseldorf ], pv_monat: 4815, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.01_006, name: Flughafen Köln/Bonn, aliase: [ Flughafen Koln/Bonn, CGN, Köln/Bonn, Koln/Bonn ], pv_monat: 4260, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.01_023, name: Flughafen Frankfurt-Hahn, aliase: [ Frankfurt-Hahn ], pv_monat: 4260, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.01_005, name: Flughafen Hamburg, aliase: [ HAM, Hamburg ], pv_monat: 3780, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.01_007, name: Flughafen Stuttgart, aliase: [ STR, Stuttgart ], pv_monat: 3585, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.01_015, name: Flughafen Memmingen, aliase: [ Memmingen ], pv_monat: 3315, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 03.04.01_011, name: Flughafen Leipzig/Halle, aliase: [ Leipzig/Halle ], pv_monat: 3285, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.01_008, name: Flughafen Hannover, aliase: [ Hannover ], pv_monat: 2880, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.01_016, name: Flughafen Weeze, aliase: [ Weeze ], artikel: Flughafen Niederrhein, pv_monat: 2685, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 03.04.01_009, name: Flughafen Nürnberg, aliase: [ Flughafen Nurnberg, Nürnberg, Nurnberg ], pv_monat: 2445, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.01_017, name: Flughafen Münster/Osnabrück, aliase: [ Flughafen Munster/Osnabruck, Münster/Osnabrück, Munster/Osnabruck ], pv_monat: 2100, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.01_010, name: Flughafen Bremen, aliase: [ Bremen ], pv_monat: 2025, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.01_013, name: Flughafen Dortmund, aliase: [ Dortmund ], pv_monat: 1920, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.01_014, name: Flughafen Karlsruhe/Baden-Baden, aliase: [ Karlsruhe/Baden-Baden ], pv_monat: 1890, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.01_025, name: Flughafen Kassel-Calden, aliase: [ Kassel-Calden ], pv_monat: 1800, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.01_012, name: Flughafen Dresden, aliase: [ Dresden ], pv_monat: 1650, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.01_021, name: Flughafen Rostock-Laage, aliase: [ Rostock-Laage ], pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.01_019, name: Flughafen Friedrichshafen, aliase: [ Friedrichshafen ], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.01_018, name: Flughafen Paderborn/Lippstadt, aliase: [ Paderborn/Lippstadt ], pv_monat: 1335, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.01_022, name: Flughafen Erfurt-Weimar, aliase: [ Erfurt-Weimar ], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.01_024, name: Flughafen Lübeck, aliase: [ Flughafen Lubeck, Lübeck, Lubeck ], artikel: Flughafen Lübeck-Blankensee, pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.01_020, name: Flughafen Saarbrücken, aliase: [ Flughafen Saarbrucken, Saarbrücken, Saarbrucken ], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.01_026, name: Flughafen Sylt, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.01_027, name: Flughafen Heringsdorf, aliase: [ Heringsdorf ], pv_monat: null, status: Aktivno }
+  - { code: 03.04.01_028, name: Flughafen Braunschweig-Wolfsburg, aliase: [ Braunschweig-Wolfsburg ], pv_monat: null, status: Aktivno }
+  - { code: 03.04.01_029, name: Flughafen Mannheim, aliase: [ Mannheim ], pv_monat: null, status: Aktivno }
+  - { code: 03.04.01_030, name: Flughafen Augsburg, aliase: [ Augsburg ], pv_monat: null, status: Aktivno }
+  - { code: 03.04.01_031, name: Flughafen Oberpfaffenhofen, aliase: [ Oberpfaffenhofen ], pv_monat: null, status: Aktivno }
+  - { code: 03.04.01_032, name: Flughafen Lahr, aliase: [], pv_monat: null, status: Aktivno }

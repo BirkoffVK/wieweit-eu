@@ -15,41 +15,71 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 15 Schule, Spiele & Kindheit.xlsx#15.01
-stand: 2026-11-20
+quelle: 15 Schule, Spiele & Kindheit - prosirena verzija.xlsx#15.01
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 10
 frage_quelle: Nenne ein klassisches Schulfach in der Schule.
 antworten:
-  - { code: 15.01.01_001, name: Deutsch, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.01_002, name: Mathematik, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.01_003, name: Englisch, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.01_004, name: Sport, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.01_005, name: Biologie, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.01_006, name: Chemie, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.01_007, name: Physik, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.01_008, name: Geschichte, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.01_009, name: Geografie, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.01_010, name: Erdkunde, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.01_011, name: Religion, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.01_012, name: Ethik, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.01_013, name: Kunst, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.01_014, name: Musik, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.01_015, name: Französisch, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.01_016, name: Latein, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.01_017, name: Spanisch, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.01_018, name: Informatik, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.01_019, name: Politik, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.01_020, name: Sozialkunde, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.01_021, name: Wirtschaft, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.01_022, name: Technik, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.01_023, name: Hauswirtschaft, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 15.01.01_024, name: Werken, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 15.01.01_025, name: Philosophie, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.01_026, name: Naturwissenschaften, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.01_027, name: Sachunterricht, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.01_028, name: Gemeinschaftskunde, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.01_029, name: Deutsch als Zweitsprache, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 15.01.01_001, name: Deutsch, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_002, name: Mathematik, aliase: [ Mathe ], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_003, name: Englisch, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_004, name: Sport, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_005, name: Biologie, aliase: [ Bio ], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_006, name: Chemie, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_007, name: Physik, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_008, name: Geschichte, aliase: [ Geschi ], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_009, name: Geografie, aliase: [ Erdkunde, Geographie ], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_010, name: Erdkunde, aliase: [], pv_monat: 5029, status: Neaktivno, pv_quelle: rang }
+  - { code: 15.01.01_011, name: Religion, aliase: [ Reli ], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_012, name: Ethik, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_013, name: Kunst, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_014, name: Musik, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_015, name: Französisch, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_016, name: Latein, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_017, name: Spanisch, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_018, name: Informatik, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_019, name: Politik, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_020, name: Sozialkunde, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_021, name: Wirtschaft, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_022, name: Technik, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_023, name: Hauswirtschaft, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 15.01.01_024, name: Werken, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 15.01.01_025, name: Philosophie, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_026, name: Naturwissenschaften, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_027, name: Sachunterricht, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_028, name: Gemeinschaftskunde, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_029, name: Deutsch als Zweitsprache, aliase: [ DaZ ], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_030, name: Italienisch, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_031, name: Russisch, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_032, name: Altgriechisch, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_033, name: Darstellendes Spiel, aliase: [ Theater ], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_034, name: Pädagogik, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_035, name: Psychologie, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_036, name: Recht, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_037, name: Wirtschaftskunde, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_038, name: Arbeitslehre, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_039, name: Textilgestaltung, aliase: [ Handarbeit ], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_040, name: Ernährungslehre, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_041, name: Astronomie, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_042, name: Geologie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_043, name: Sozialwissenschaften, aliase: [ Sowi ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_044, name: Gesellschaftslehre, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_045, name: Politik und Wirtschaft, aliase: [ PoWi ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_046, name: Werte und Normen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_047, name: Praktische Philosophie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_048, name: Lebenskunde, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_049, name: Heimat- und Sachkunde, aliase: [ Heimatkunde ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_050, name: Schwimmen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_051, name: Medienkunde, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_052, name: Kunstgeschichte, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_053, name: Betriebswirtschaftslehre, aliase: [ BWL ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_054, name: Volkswirtschaftslehre, aliase: [ VWL ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_055, name: Rechnungswesen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_056, name: Evangelische Religion, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_057, name: Katholische Religion, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_058, name: Islamischer Religionsunterricht, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.01_059, name: Schulgarten, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

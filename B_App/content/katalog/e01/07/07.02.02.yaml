@@ -15,30 +15,64 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 07 Berufe & Arbeitswelt.xlsx#07.02
-stand: 2026-11-20
+quelle: 07 Berufe & Arbeitswelt - prosirena verzija.xlsx#07.02
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 6
 frage_quelle: Nenne einen medizinischen Assistenz- oder Therapieberuf.
 antworten:
-  - { code: 07.02.02_001, name: Medizinische Fachangestellte, aliase: [ MFA ], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.02_002, name: Physiotherapeut, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.02_003, name: Ergotherapeut, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.02_004, name: Logopäde, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 07.02.02_005, name: Diätassistent, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.02_006, name: Masseur, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.02_007, name: Medizinisch-technischer Radiologieassistent, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.02_008, name: Medizinischer Technologe für Laboratoriumsanalytik, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.02_009, name: Operationstechnischer Assistent, aliase: [ OTA ], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.02_010, name: Anästhesietechnischer Assistent, aliase: [ ATA ], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.02_011, name: Podologe, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.02_012, name: Orthoptist, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 07.02.02_013, name: Heilmittelerbringer, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.02_014, name: Rettungssanitäter, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.02_015, name: Medizinischer Technologe für Radiologie, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.02_016, name: Arztassistent, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.02_017, name: Atmungstherapeut, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 07.02.02_018, name: Osteopath, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 07.02.02_001, name: Medizinische Fachangestellte, aliase: [ MFA, Arzthelferin ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_002, name: Physiotherapeut, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_003, name: Ergotherapeut, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_004, name: Logopäde, aliase: [ Logopade ], pv_monat: 16541, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 07.02.02_005, name: Diätassistent, aliase: [ Diatassistent ], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_006, name: Masseur, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_007, name: Medizinisch-technischer Radiologieassistent, aliase: [ Medizinischer Technologe für Radiologie, Medizinischer Technologe fur Radiologie, MTRA, MTR ], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_008, name: Medizinischer Technologe für Laboratoriumsanalytik, aliase: [ Medizinischer Technologe fur Laboratoriumsanalytik ], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_009, name: Operationstechnischer Assistent, aliase: [ OTA ], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_010, name: Anästhesietechnischer Assistent, aliase: [ ATA, Anasthesietechnischer Assistent ], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_011, name: Podologe, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_012, name: Orthoptist, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 07.02.02_013, name: Heilmittelerbringer, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_014, name: Rettungssanitäter, aliase: [ Rettungssanitater ], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_015, name: Medizinischer Technologe für Radiologie, aliase: [ Medizinischer Technologe fur Radiologie ], pv_monat: 1864, status: Neaktivno, pv_quelle: rang }
+  - { code: 07.02.02_016, name: Arztassistent, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_017, name: Atmungstherapeut, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_018, name: Osteopath, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_019, name: Zahnmedizinische Fachangestellte, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_020, name: Tiermedizinische Fachangestellte, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_021, name: Pharmazeutisch-technischer Assistent, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_022, name: Medizinischer Technologe für Funktionsdiagnostik, aliase: [ Medizinischer Technologe fur Funktionsdiagnostik ], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_023, name: Medizinischer Technologe für Veterinärmedizin, aliase: [ Medizinischer Technologe fur Veterinarmedizin ], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_024, name: Kardiotechniker, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_025, name: Chirurgisch-technischer Assistent, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_026, name: Zytologieassistent, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_027, name: Medizinischer Bademeister, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_028, name: Krankengymnast, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_029, name: Sporttherapeut, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_030, name: Bewegungstherapeut, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_031, name: Musiktherapeut, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_032, name: Kunsttherapeut, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_033, name: Tanztherapeut, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_034, name: Reittherapeut, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_035, name: Sprachtherapeut, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_036, name: "Atem-, Sprech- und Stimmlehrer", aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_037, name: Schmerztherapeut, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_038, name: Lymphtherapeut, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_039, name: Chiropraktiker, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_040, name: Heilpraktiker, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_041, name: Ernährungstherapeut, aliase: [ Ernahrungstherapeut ], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_042, name: Diabetesberater, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_043, name: Wundtherapeut, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_044, name: Stomatherapeut, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_045, name: Orthopädietechniker, aliase: [ Orthopadietechniker ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_046, name: Hörakustiker, aliase: [ Horakustiker ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_047, name: Augenoptiker, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_048, name: Sterilisationsassistent, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_049, name: Notfallsanitäter, aliase: [ Notfallsanitater ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_050, name: Physician Assistant, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_051, name: Pflegeassistent, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.02.02_052, name: Entspannungstherapeut, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

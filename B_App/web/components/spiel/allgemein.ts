@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import { TESTMODUS, TESTMODUS_EVENT, testmodusSetzen } from "@/lib/testmodus";
 // Sprint 12 – zajednički dijelovi igre dana (iz starog Spiel.tsx). Sve što ovisi o ligi čita se pri pozivu
 // (lib/liga.ts – žive vrijednosti), nikad u konstanti modula.
 import type { Ergebnis, Frage, PfadPunkt, Regeln, Tag } from "@/lib/typen";
@@ -13,9 +15,21 @@ export const LEER = new Set<string>();
 // Varijanta C (25. 11. 2026): „Heute“ u navigaciji vraća s Tagesbilanza na početnu (C2)
 export const HEUTE_EVENT = "wieweit:heute";
 export const REPLAY_SCHRITT_MS = 750; // trajanje jednog odgovora u Replayu
-// Testmodus (prototip): kao odgovor se može upisati broj = km vozila (15, 30 … 175 ili skalirana vrijednost s karte), 0 = ništa.
-// Prije puštanja online staviti na false.
-export const TESTMODUS = true;
+// Testmodus (Sprint 39, odluka Kresimira 27. 11. 2026): testne mogućnosti (izbor dana, „Tag zurücksetzen“, „Feier testen“,
+// broj kao odgovor = km vozila, 0 = ništa, erkennung-ispis) samo za prijavljene račune s popisa `testmodus_emails`
+// (Admin → Einstellungen). Vrijednost postavlja lib/server.ts (bin_tester) nakon prijave; bez servera (lokalni razvoj) uvijek true.
+// Komponente čitaju `useTestmodus()`; `TESTMODUS` je živa vrijednost za kod izvan komponenti.
+export { TESTMODUS, TESTMODUS_EVENT, testmodusSetzen };
+export function useTestmodus(): boolean {
+  const [an, setAn] = useState(TESTMODUS);
+  useEffect(() => {
+    setAn(TESTMODUS);
+    const f = () => setAn(TESTMODUS);
+    window.addEventListener(TESTMODUS_EVENT, f);
+    return () => window.removeEventListener(TESTMODUS_EVENT, f);
+  }, []);
+  return an;
+}
 
 // Rückfahrt je izbačen (odluka Kresimira 20. 11. 2026): igra dana ima samo Hinfahrt
 export type Phase = "start" | "lesen" | "frage" | "fahrt" | "karte" | "ende";
@@ -49,6 +63,30 @@ export function heutigerTagFuer(start: string | undefined): number {
   return Math.round((heute.getTime() - new Date(j, m - 1, d).getTime()) / 86400000) + 1;
 }
 export const heutigerTag = () => heutigerTagFuer(D.spiel?.start);
+
+// 37-13 (odluka Kresimira 27. 11. 2026): ponovna vožnja – prijelaz na drugi dan (i ligu) „nur zum Spaß“
+export const TAG_EVENT = "wieweit:tag"; // detail: broj dana aktivne lige
+let tagWunsch: number | null = null; // dan za ligu koja se tek učitava (Spiel ga preuzme pri pokretanju)
+export function tagWunschNehmen(): number | null {
+  const n = tagWunsch;
+  tagWunsch = null;
+  return n;
+}
+// Tag N za datum JJJJ-MM-DD u ligi s početkom start
+export function tagFuerDatum(start: string | undefined, d: string): number {
+  const [j, m, t] = (start ?? "2026-11-16").split("-").map(Number);
+  const [j2, m2, t2] = d.split("-").map(Number);
+  return Math.round((Date.UTC(j2, m2 - 1, t2) - Date.UTC(j, m - 1, t)) / 86400000) + 1;
+}
+// spielStart: početak lige (SpielInfo.start); ligaEvent: naziv događaja za promjenu lige (lib/liga LIGA_EVENT)
+export function tagFahren(spiel: string, d: string, aktiv: string, spielStart: string | undefined, ligaEvent: string) {
+  const n = tagFuerDatum(spielStart, d);
+  if (spiel === aktiv) window.dispatchEvent(new CustomEvent(TAG_EVENT, { detail: n }));
+  else {
+    tagWunsch = n;
+    window.dispatchEvent(new CustomEvent(ligaEvent, { detail: spiel }));
+  }
+}
 
 // pitanja vožnje (lib/fahrt.ts) s lokalnim pitanjima lige
 export const hinFragen = (tag: Tag, pfad: PfadPunkt[]): Frage[] => hinFragenAus(tag, pfad, D.routenfragen);

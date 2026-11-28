@@ -1,0 +1,49 @@
+# Tag 57 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Bremen – Tübingen: 749 km über Halle (Saale)
+#   Bremen – Görlitz: 706 km über Lüneburg, Neubrandenburg
+#   Tübingen – Görlitz: 701 km über Lutherstadt Wittenberg
+format: 2
+tag: 57
+netz: de
+stationen:
+  - bremen
+  - tuebingen
+  - goerlitz
+trassen:
+  bremen>tuebingen:
+    ueber: [halle]
+    km: 749
+    ids: [bremen, hannover, braunschweig, magdeburg, halle, jena, bayreuth, nuernberg, goeppingen, stuttgart, tuebingen]
+  tuebingen>bremen:
+    ueber: [halle]
+    km: 749
+    ids: [tuebingen, stuttgart, goeppingen, nuernberg, bayreuth, jena, halle, magdeburg, braunschweig, hannover, bremen]
+  bremen>goerlitz:
+    ueber: [lueneburg, neubrandenburg]
+    km: 706
+    ids: [bremen, hamburg, lueneburg, schwerin, rostock, neubrandenburg, neuruppin, berlin, cottbus, goerlitz]
+  goerlitz>bremen:
+    ueber: [neubrandenburg, lueneburg]
+    km: 706
+    ids: [goerlitz, cottbus, berlin, neuruppin, neubrandenburg, rostock, schwerin, lueneburg, hamburg, bremen]
+  tuebingen>goerlitz:
+    ueber: [wittenberg]
+    km: 701
+    ids: [tuebingen, stuttgart, goeppingen, nuernberg, bayreuth, jena, halle, wittenberg, cottbus, goerlitz]
+  goerlitz>tuebingen:
+    ueber: [wittenberg]
+    km: 701
+    ids: [goerlitz, cottbus, wittenberg, halle, jena, bayreuth, nuernberg, goeppingen, stuttgart, tuebingen]
+hinfahrt:
+  - kat_e01_14_01_10
+  - kat_e01_11_03_01
+  - himmelsrichtungen
+  - kat_e01_23_01_03
+  - kat_e01_20_03_06
+  - kat_e01_22_02_10
+  - kat_e01_18_03_10
+  - kat_e01_12_05_02
+routenfrage:
+  ersetzt_platz: 4

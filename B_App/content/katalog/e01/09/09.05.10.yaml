@@ -15,39 +15,78 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 09 Essen, Trinken & Supermarkt.xlsx#09.05
-stand: 2026-11-20
+quelle: 09 Essen, Trinken & Supermarkt - prosirena verzija.xlsx#09.05
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 10
 frage_quelle: Nenne ein heißes Getränk für kalte Tage.
 antworten:
-  - { code: 09.05.10_001, name: Tee, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 09.05.10_002, name: Schwarzer Tee, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 09.05.10_003, name: Grüner Tee, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 09.05.10_004, name: Kräutertee, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 09.05.10_005, name: Früchtetee, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 09.05.10_006, name: Kamillentee, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 09.05.10_007, name: Pfefferminztee, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 09.05.10_008, name: Ingwertee, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 09.05.10_009, name: Hagebuttentee, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 09.05.10_010, name: Kaffee, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 09.05.10_011, name: Milchkaffee, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 09.05.10_012, name: Cappuccino, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 09.05.10_013, name: Espresso, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 09.05.10_014, name: Heiße Schokolade, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 09.05.10_015, name: Kakao, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 09.05.10_016, name: Glühwein, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 09.05.10_017, name: Kinderpunsch, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 09.05.10_018, name: Punsch, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 09.05.10_019, name: Grog, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 09.05.10_020, name: Chai Latte, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 09.05.10_021, name: Heiße Milch, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
-  - { code: 09.05.10_022, name: Honigmilch, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 09.05.10_023, name: Salbeitee, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
-  - { code: 09.05.10_024, name: Rooibostee, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
-  - { code: 09.05.10_025, name: Matcha Latte, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
-  - { code: 09.05.10_026, name: Heißer Apfelsaft, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
-  - { code: 09.05.10_027, name: Heißer Holundersaft, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
+  - { code: 09.05.10_001, name: Tee, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_002, name: Schwarzer Tee, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_003, name: Grüner Tee, aliase: [ Gruner Tee ], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_004, name: Kräutertee, aliase: [ Krautertee ], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_005, name: Früchtetee, aliase: [ Fruchtetee ], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_006, name: Kamillentee, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_007, name: Pfefferminztee, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_008, name: Ingwertee, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_009, name: Hagebuttentee, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_010, name: Kaffee, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_011, name: Milchkaffee, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_012, name: Cappuccino, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_013, name: Espresso, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_014, name: Heiße Schokolade, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_015, name: Kakao, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_016, name: Glühwein, aliase: [ Gluhwein ], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_017, name: Kinderpunsch, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_018, name: Punsch, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_019, name: Grog, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 09.05.10_020, name: Chai Latte, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_021, name: Heiße Milch, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_022, name: Honigmilch, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 09.05.10_023, name: Salbeitee, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_024, name: Rooibostee, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_025, name: Matcha Latte, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_026, name: Heißer Apfelsaft, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_027, name: Heißer Holundersaft, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_028, name: Feuerzangenbowle, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_029, name: Jagertee, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_030, name: Lumumba, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_031, name: Eierpunsch, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_032, name: Glühgin, aliase: [ Gluhgin ], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_033, name: Glühbier, aliase: [ Gluhbier ], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_034, name: Glühmost, aliase: [ Gluhmost ], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_035, name: Apfelpunsch, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_036, name: Orangenpunsch, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_037, name: Weißer Glühwein, aliase: [ Weisser Gluhwein ], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_038, name: Heiße Zitrone, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_039, name: Ingwer-Zitronen-Tee, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_040, name: Fencheltee, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_041, name: Brennnesseltee, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_042, name: Lindenblütentee, aliase: [ Lindenblutentee ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_043, name: Melissentee, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_044, name: Earl Grey, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_045, name: Darjeeling, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_046, name: Assam, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_047, name: Ostfriesentee, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_048, name: Weißer Tee, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_049, name: Oolong-Tee, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_050, name: Jasmin-Tee, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_051, name: Mate-Tee, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_052, name: Wintertee, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_053, name: Weihnachtstee, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_054, name: Zimttee, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_055, name: Latte macchiato, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_056, name: Irish Coffee, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_057, name: Pharisäer, aliase: [ Pharisaer ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_058, name: Rüdesheimer Kaffee, aliase: [ Rudesheimer Kaffee ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_059, name: Goldene Milch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_060, name: Kurkuma Latte, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_061, name: Heiße Brühe, aliase: [ Heisse Bruhe ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_062, name: Gemüsebrühe, aliase: [ Gemusebruhe ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_063, name: Hühnerbrühe, aliase: [ Huhnerbruhe ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_064, name: Heißer Met, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_065, name: Warmer Kakao mit Sahne, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.05.10_066, name: Heiße Weiße Schokolade, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

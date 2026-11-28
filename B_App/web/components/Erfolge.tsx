@@ -153,10 +153,20 @@ function naechsterSchritt(e: ErfolgFamilie): { von: number; bis: number; q: numb
   return { von, bis, q: Math.max(0, Math.min(1, (e.wert - von) / Math.max(1, bis - von))) };
 }
 
+// Fahrgast kompakt (odluka Kresimira 27. 11. 2026): Erfolge imaju vlastitu karticu; kartica bodova otvara karticu „Bahnpunkte“
+let tabWunsch: "erfolge" | "bahnpunkte" | null = null;
+export function erfolgeOeffnen(tab: "erfolge" | "bahnpunkte") {
+  tabWunsch = tab;
+  window.dispatchEvent(new CustomEvent(ANSICHT_EVENT, { detail: "erfolge" }));
+}
+
 export function ErfolgeTeil({ karte = false }: { karte?: boolean }) {
   const [f, setF] = useState<MeinFortschritt | null | undefined>(undefined);
   const [fehler, setFehler] = useState<string | null>(null);
-  const [tab, setTab] = useState<"erfolge" | "bahnpunkte">("erfolge");
+  const [tab, setTab] = useState<"erfolge" | "bahnpunkte">(() => tabWunsch ?? "erfolge");
+  useEffect(() => {
+    if (!karte) tabWunsch = null;
+  }, [karte]);
   const [filter, setFilter] = useState<"alle" | "erreicht" | "offen">("alle");
   const [meldung, setMeldung] = useState<string | null>(null);
   const [laeuft, setLaeuft] = useState(false);
@@ -185,13 +195,36 @@ export function ErfolgeTeil({ karte = false }: { karte?: boolean }) {
   if (f === undefined) return <p className="leise">{t("allgemein.laedt")}</p>;
   if (!f) return <p className="leise">{t("erfolge.noch_keine")}</p>;
   if (karte) {
+    const erreicht = f.familien.filter((e) => e.stufe > 0);
+    const gewaehltK = f.abzeichen
+      .map((k) => f.familien.find((e) => `${e.id}@${e.spiel}` === k))
+      .filter((e): e is ErfolgFamilie => !!e && e.stufe > 0);
+    const zeigen = (gewaehltK.length ? gewaehltK : [...erreicht].sort((a, b) => b.stufe - a.stufe)).slice(0, 3);
     return (
-      <button type="button" className="bp-kopf bp-knopf" onClick={() => window.dispatchEvent(new CustomEvent(ANSICHT_EVENT, { detail: "erfolge" }))}>
-        <BpInhalt f={f} />
-        <span className="bp-pfeil" aria-hidden>
-          ›
-        </span>
-      </button>
+      <div className="fg-erf-reihe">
+        <button type="button" className="bp-kopf bp-knopf" onClick={() => erfolgeOeffnen("bahnpunkte")}>
+          <BpInhalt f={f} />
+          <span className="bp-pfeil" aria-hidden>
+            ›
+          </span>
+        </button>
+        <button type="button" className="bp-kopf bp-knopf erf-kurz" onClick={() => erfolgeOeffnen("erfolge")}>
+          <span className="erf-kurz-text">
+            <b>{t("pfad.erfolge")}</b>
+            <span className="leise klein">
+              {erreicht.length} / {f.familien.length}
+            </span>
+          </span>
+          <span className="erf-kurz-abz">
+            {zeigen.map((e) => (
+              <Abzeichen key={`${e.id}@${e.spiel}`} ikona={e.ikona} stufe={e.stufe} groesse={34} titel={`${e.name} · ${stufeName(e.stufe)}`} />
+            ))}
+          </span>
+          <span className="bp-pfeil" aria-hidden>
+            ›
+          </span>
+        </button>
+      </div>
     );
   }
 
@@ -257,12 +290,17 @@ export function ErfolgeTeil({ karte = false }: { karte?: boolean }) {
               <li key={`${e.id}@${e.spiel}`}>
                 <Abzeichen ikona={e.ikona} stufe={e.stufe + 1} groesse={36} aus />
                 <span>
-                  <b>{e.name}</b>
-                  {spielName(e.spiel) && <span className="leise"> · {spielName(e.spiel)}</span>}
+                  {/* Kresimir 27. 11. 2026: „noch N bis …“ u retku naziva (redak manje) */}
+                  <span className="erf-fast-kopf">
+                    <span>
+                      <b>{e.name}</b>
+                      {spielName(e.spiel) && <span className="leise"> · {spielName(e.spiel)}</span>}
+                    </span>
+                    <span className="leise klein">{t("erfolge.fast_noch", { n: zahl(Math.max(0, (s?.bis ?? 0) - (e.wert ?? 0))), stufe: stufeName(e.stufe + 1) })}</span>
+                  </span>
                   <span className="bp-balken klein">
                     <span style={{ width: `${Math.round((s?.q ?? 0) * 100)}%` }} />
                   </span>
-                  <span className="leise klein">{t("erfolge.fast_noch", { n: zahl(Math.max(0, (s?.bis ?? 0) - (e.wert ?? 0))), stufe: stufeName(e.stufe + 1) })}</span>
                 </span>
               </li>
             ))}

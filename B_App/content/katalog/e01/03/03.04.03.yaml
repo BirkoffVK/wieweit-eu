@@ -15,52 +15,92 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 03 Verkehr, Bahn & Autobahn.xlsx#03.04
-stand: 2026-11-19
+quelle: 03 Verkehr, Bahn & Autobahn - prosirena verzija.xlsx#03.04
+stand: 2026-11-27
 pv_zeitraum: 60 dana do 2026-11-19
 leichtigkeit: 7
 frage_quelle: Nenne eine bekannte europäische Fluggesellschaft (Airline).
 antworten:
-  - { code: 03.04.03_001, name: Lufthansa, aliase: [], pv_monat: 26760, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.03_004, name: Discover Airlines, aliase: [], pv_monat: 12390, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.03_002, name: Eurowings, aliase: [], pv_monat: 12015, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.03_008, name: Ryanair, aliase: [], pv_monat: 11550, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.03_026, name: Wizz Air, aliase: [], pv_monat: 9255, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.03_039, name: Corendon Airlines, aliase: [], pv_monat: 8400, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.03_006, name: Austrian Airlines, aliase: [], pv_monat: 8160, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.03_005, name: SWISS, aliase: [], artikel: Swiss, pv_monat: 8055, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.03_007, name: Edelweiss Air, aliase: [], pv_monat: 6615, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.03_019, name: SunExpress, aliase: [], artikel: Sunexpress, pv_monat: 6570, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.03_017, name: Turkish Airlines, aliase: [], pv_monat: 6390, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.03_009, name: easyJet, aliase: [], artikel: EasyJet, pv_monat: 6105, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.03_012, name: KLM, aliase: [], artikel: KLM Royal Dutch Airlines, pv_monat: 5685, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.03_018, name: Pegasus Airlines, aliase: [], pv_monat: 4965, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.03_016, name: ITA Airways, aliase: [], pv_monat: 4305, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.03_033, name: airBaltic, aliase: [], artikel: Air Baltic, pv_monat: 4035, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.03_011, name: Air France, aliase: [], pv_monat: 3585, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.03_010, name: British Airways, aliase: [], pv_monat: 3570, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.03_034, name: Smartwings, aliase: [], pv_monat: 3480, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.03_040, name: Air Europa, aliase: [], pv_monat: 3300, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.03_027, name: Aegean Airlines, aliase: [], pv_monat: 3270, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.03_015, name: TAP Air Portugal, aliase: [], pv_monat: 3105, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.03_014, name: Vueling, aliase: [], artikel: Vueling Airlines, pv_monat: 2985, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.03_025, name: Aer Lingus, aliase: [], pv_monat: 2625, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.03_031, name: Brussels Airlines, aliase: [], pv_monat: 2385, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.03_020, name: LOT Polish Airlines, aliase: [], artikel: Polskie Linie Lotnicze LOT, pv_monat: 2145, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.03_032, name: Luxair, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 03.04.03_035, name: Transavia, aliase: [], artikel: Transavia Airlines, pv_monat: 2040, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.03_023, name: Finnair, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.03_029, name: Air Serbia, aliase: [], pv_monat: 1890, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.03_022, name: Norwegian Air Shuttle, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.03_024, name: Icelandair, aliase: [], pv_monat: 1740, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 03.04.03_036, name: Volotea, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.03_037, name: Jet2.com, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.03_030, name: Croatia Airlines, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.03_028, name: Olympic Air, aliase: [], pv_monat: 915, pv_quelle: wiki, status: Pregled }
-  - { code: 03.04.03_003, name: Condor, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 03.04.03_013, name: Iberia, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 03.04.03_021, name: SAS, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 03.04.03_038, name: TUI fly Deutschland, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 03.04.03_001, name: Lufthansa, aliase: [], pv_monat: 26760, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.03_004, name: Discover Airlines, aliase: [], pv_monat: 12390, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.03_002, name: Eurowings, aliase: [], pv_monat: 12015, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.03_008, name: Ryanair, aliase: [], pv_monat: 11550, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.03_026, name: Wizz Air, aliase: [], pv_monat: 9255, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.03_039, name: Corendon Airlines, aliase: [], pv_monat: 8400, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.03_006, name: Austrian Airlines, aliase: [], pv_monat: 8160, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.03_005, name: SWISS, aliase: [], artikel: Swiss, pv_monat: 8055, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.03_007, name: Edelweiss Air, aliase: [], pv_monat: 6615, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.03_019, name: SunExpress, aliase: [], artikel: Sunexpress, pv_monat: 6570, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.03_017, name: Turkish Airlines, aliase: [], pv_monat: 6390, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.03_009, name: easyJet, aliase: [], artikel: EasyJet, pv_monat: 6105, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.03_012, name: KLM, aliase: [], artikel: KLM Royal Dutch Airlines, pv_monat: 5685, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.03_018, name: Pegasus Airlines, aliase: [], pv_monat: 4965, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.03_016, name: ITA Airways, aliase: [], pv_monat: 4305, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.03_033, name: airBaltic, aliase: [], artikel: Air Baltic, pv_monat: 4035, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.03_011, name: Air France, aliase: [], pv_monat: 3585, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.03_010, name: British Airways, aliase: [], pv_monat: 3570, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.03_034, name: Smartwings, aliase: [], pv_monat: 3480, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.03_040, name: Air Europa, aliase: [], pv_monat: 3300, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.03_027, name: Aegean Airlines, aliase: [], pv_monat: 3270, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.03_015, name: TAP Air Portugal, aliase: [], pv_monat: 3105, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.03_014, name: Vueling, aliase: [], artikel: Vueling Airlines, pv_monat: 2985, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.03_025, name: Aer Lingus, aliase: [], pv_monat: 2625, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.03_031, name: Brussels Airlines, aliase: [], pv_monat: 2385, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.03_020, name: LOT Polish Airlines, aliase: [], artikel: Polskie Linie Lotnicze LOT, pv_monat: 2145, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.03_032, name: Luxair, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 03.04.03_035, name: Transavia, aliase: [], artikel: Transavia Airlines, pv_monat: 2040, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.03_023, name: Finnair, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.03_029, name: Air Serbia, aliase: [], pv_monat: 1890, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.03_022, name: Norwegian Air Shuttle, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.03_024, name: Icelandair, aliase: [], pv_monat: 1740, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 03.04.03_036, name: Volotea, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.03_037, name: Jet2.com, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.03_030, name: Croatia Airlines, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.03_028, name: Olympic Air, aliase: [], pv_monat: 915, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.03_003, name: Condor, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.04.03_013, name: Iberia, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.04.03_021, name: SAS, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.04.03_038, name: TUI fly Deutschland, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.04.03_041, name: Air Dolomiti, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.03_042, name: Lufthansa CityLine, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.03_043, name: Sundair, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.03_044, name: Marabu, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.03_045, name: Binter Canarias, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.03_046, name: Air Nostrum, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.03_047, name: Iberia Express, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.03_048, name: Level, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.03_049, name: Neos, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.03_050, name: Air Corsica, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.03_051, name: HOP!, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.03_052, name: Corsair, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.03_053, name: French bee, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.03_054, name: Loganair, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.03_055, name: Virgin Atlantic, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.03_056, name: TUI Airways, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.03_057, name: Eastern Airways, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.03_058, name: Aurigny, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.03_059, name: PLAY, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.03_060, name: Atlantic Airways, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.03_061, name: Widerøe, aliase: [ Wideroe ], pv_monat: null, status: Aktivno }
+  - { code: 03.04.03_062, name: Air Greenland, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.03_063, name: TAROM, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.03_064, name: Bulgaria Air, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.03_065, name: Air Montenegro, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.03_066, name: KM Malta Airlines, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.03_067, name: Cyprus Airways, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.03_068, name: Sky Express, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.03_069, name: Enter Air, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.03_070, name: Buzz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.03_071, name: Lauda Europe, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.03_072, name: Chair Airlines, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.03_073, name: Helvetic Airways, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.03_074, name: SkyAlps, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.03_075, name: Aeroflot, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.03_076, name: S7 Airlines, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.03_077, name: AJet, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.03_078, name: Freebird Airlines, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.03_079, name: Tailwind Airlines, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.03_080, name: SATA Azores Airlines, aliase: [], pv_monat: null, status: Aktivno }

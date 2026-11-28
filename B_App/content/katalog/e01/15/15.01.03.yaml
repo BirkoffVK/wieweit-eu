@@ -9,48 +9,84 @@ code: 15.01.03
 edition: "01"
 gruppe: "15"
 untergruppe: "15.01"
-frage: Nenne einen Raum in einem großen Schulgebäude (z. B. Aula, Turnhalle).
+frage: Nenne einen Raum in einem großen Schulgebäude.
 grenzen: null
 bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 15 Schule, Spiele & Kindheit.xlsx#15.01
-stand: 2026-11-20
+quelle: 15 Schule, Spiele & Kindheit - prosirena verzija.xlsx#15.01
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 10
-frage_quelle: Nenne einen Raum in einem großen Schulgebäude (z. B. Aula, Turnhalle).
+frage_quelle: Nenne einen Raum in einem großen Schulgebäude.
 antworten:
-  - { code: 15.01.03_001, name: Klassenzimmer, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.03_002, name: Turnhalle, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.03_003, name: Aula, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.03_004, name: Lehrerzimmer, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.03_005, name: Sekretariat, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.03_006, name: Bibliothek, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.03_007, name: Schulbücherei, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.03_008, name: Computerraum, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.03_009, name: Chemieraum, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.03_010, name: Physikraum, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.03_011, name: Biologieraum, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.03_012, name: Musikraum, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.03_013, name: Kunstraum, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.03_014, name: Werkraum, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.03_015, name: Schulküche, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.03_016, name: Mensa, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.03_017, name: Cafeteria, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.03_018, name: Toilette, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.03_019, name: Umkleidekabine, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.03_020, name: Direktorenzimmer, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.03_021, name: Hausmeisterbüro, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.03_022, name: Lagerraum, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.03_023, name: Materialraum, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.03_024, name: Schulflur, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.03_025, name: Treppenhaus, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.03_026, name: Sanitätsraum, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 15.01.03_027, name: Mehrzweckraum, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.03_028, name: Sprachlabor, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 15.01.03_029, name: Medienraum, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
-  - { code: 15.01.03_030, name: Schulsozialarbeitsraum, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 15.01.03_001, name: Klassenzimmer, aliase: [ Klassenraum ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_002, name: Turnhalle, aliase: [ Sporthalle ], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_003, name: Aula, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_004, name: Lehrerzimmer, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_005, name: Sekretariat, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_006, name: Bibliothek, aliase: [ Schulbücherei, Bücherei ], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_007, name: Schulbücherei, aliase: [], pv_monat: 9120, status: Neaktivno, pv_quelle: rang }
+  - { code: 15.01.03_008, name: Computerraum, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_009, name: Chemieraum, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_010, name: Physikraum, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_011, name: Biologieraum, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_012, name: Musikraum, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_013, name: Kunstraum, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_014, name: Werkraum, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_015, name: Schulküche, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_016, name: Mensa, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_017, name: Cafeteria, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_018, name: Toilette, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_019, name: Umkleidekabine, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_020, name: Direktorenzimmer, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_021, name: Hausmeisterbüro, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_022, name: Lagerraum, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_023, name: Materialraum, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_024, name: Schulflur, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_025, name: Treppenhaus, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_026, name: Sanitätsraum, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 15.01.03_027, name: Mehrzweckraum, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_028, name: Sprachlabor, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 15.01.03_029, name: Medienraum, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_030, name: Schulsozialarbeitsraum, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_031, name: Pausenhalle, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_032, name: Foyer, aliase: [ Eingangshalle ], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_033, name: Garderobe, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_034, name: Kopierraum, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_035, name: Archiv, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_036, name: Besprechungsraum, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_037, name: Konferenzraum, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_038, name: Gruppenraum, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_039, name: Förderraum, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_040, name: Differenzierungsraum, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_041, name: Ruheraum, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_042, name: Betreuungsraum, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_043, name: Hortraum, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_044, name: Kiosk, aliase: [ Schulkiosk ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_045, name: Teeküche, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_046, name: Lehrküche, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_047, name: Nähraum, aliase: [ Textilraum ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_048, name: Töpferraum, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_049, name: Fotolabor, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_050, name: Theaterraum, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_051, name: Bandraum, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_052, name: Fitnessraum, aliase: [ Kraftraum ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_053, name: Schwimmhalle, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_054, name: Geräteraum, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_055, name: Putzraum, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_056, name: Heizungsraum, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_057, name: Technikraum, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_058, name: Serverraum, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_059, name: Keller, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_060, name: Krankenzimmer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_061, name: Beratungsraum, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_062, name: Oberstufenraum, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_063, name: Selbstlernzentrum, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_064, name: Leseraum, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_065, name: Aufenthaltsraum, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.03_066, name: Kartenraum, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

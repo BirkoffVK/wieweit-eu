@@ -15,30 +15,37 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 22 Wissenschaft, Forschung & Entdeckungen.xlsx#22.01
-stand: 2026-11-20
+quelle: 22 Wissenschaft, Forschung & Entdeckungen - prosirena verzija.xlsx#22.01
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 7
 frage_quelle: Nenne einen Aggregatzustand oder Phasenübergang (z. B. fest, flüssig, gasförmig, schmelzen).
 antworten:
-  - { code: 22.01.09_001, name: Fest, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 22.01.09_002, name: Flüssig, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 22.01.09_003, name: Gasförmig, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 22.01.09_004, name: Plasma, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 22.01.09_005, name: Schmelzen, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 22.01.09_006, name: Erstarren, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 22.01.09_007, name: Gefrieren, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 22.01.09_008, name: Verdampfen, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 22.01.09_009, name: Verdunsten, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 22.01.09_010, name: Sieden, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 22.01.09_011, name: Kondensieren, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 22.01.09_012, name: Sublimieren, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 22.01.09_013, name: Resublimieren, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 22.01.09_014, name: Ionisieren, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 22.01.09_015, name: Rekombinieren, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 22.01.09_016, name: Kristallisieren, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 22.01.09_017, name: Verflüssigen, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 22.01.09_018, name: Deposition, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
+  - { code: 22.01.09_001, name: Fest, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.09_002, name: Flüssig, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.09_003, name: Gasförmig, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.09_004, name: Plasma, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.09_005, name: Schmelzen, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.09_006, name: Erstarren, aliase: [ Gefrieren ], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.09_007, name: Gefrieren, aliase: [], pv_monat: 9120, status: Neaktivno, pv_quelle: rang }
+  - { code: 22.01.09_008, name: Verdampfen, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.09_009, name: Verdunsten, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.09_010, name: Sieden, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.09_011, name: Kondensieren, aliase: [ Verflüssigen ], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.09_012, name: Sublimieren, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.09_013, name: Resublimieren, aliase: [ Deposition ], pv_monat: 2773, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 22.01.09_014, name: Ionisieren, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.09_015, name: Rekombinieren, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 22.01.09_016, name: Kristallisieren, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.09_017, name: Verflüssigen, aliase: [], pv_monat: 1254, status: Neaktivno, pv_quelle: rang }
+  - { code: 22.01.09_018, name: Deposition, aliase: [], pv_monat: 1028, status: Neaktivno, pv_quelle: rang }
+  - { code: 22.01.09_019, name: Bose-Einstein-Kondensat, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.09_020, name: Überkritisches Fluid, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.09_021, name: Suprafluid, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.09_022, name: Quark-Gluon-Plasma, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.09_023, name: Auftauen, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.09_024, name: Tauen, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.09_025, name: Kochen, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }

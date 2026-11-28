@@ -19,7 +19,7 @@ import { SERVER_AKTIV, startseiteGesehen } from "@/lib/server";
 import { heuteDatum } from "@/lib/speicher";
 
 import { t, tx, tId } from "@/lib/texte";
-// zaglavlje igre dana: marka, navigacija, Tag, (km uživo), pomoć, račun, tema. Izbor lige je od 26. 11. na Heute (LigaLeiste).
+// zaglavlje igre dana: marka, navigacija, (km uživo), pomoć, račun, tema. Izbor lige je od 26. 11. na Heute (LigaLeiste).
 // liga = false usred vožnje (pitanja): na mobitelu samo logo bez natpisa.
 export function SpielKopf({ nav, tagNr, extra, liga = true }: { nav: React.ReactNode; tagNr: number; extra?: React.ReactNode; liga?: boolean }) {
   return (
@@ -29,8 +29,8 @@ export function SpielKopf({ nav, tagNr, extra, liga = true }: { nav: React.React
       <h1 className="sr">{t("kopf.sr_titel", { n: tagNr })}</h1>
       <Marke />
       {nav}
+      {/* 37-11b (odluka Kresimira 27. 11. 2026): bez „Tag N“ u zaglavlju – zbunjuje; zaglavlje isto na svim prikazima i na Workeru */}
       <div className="kopf-info">
-        <span className="kopf-tag">{t("spiel.tag_nr", { n: tagNr })}</span>
         {extra}
         <HilfeKnopf />
         <KontoKnopf />
@@ -124,25 +124,38 @@ export function StadtKarte({ id, name }: { id: string; name: string }) {
 
 // Sprint 23: s datumom se uz vozilo prikazuje sponzor toga dana; ispod legende „Dein Logo hier?“ za slobodna mjesta
 // Sprint 27 (A5): ohneFrei = bez „Dein Logo hier?“ (početni zaslon); logotipi zakupljenih sponzora ostaju
-export function Legende({ R, faktor, datum, ohneFrei = false }: { R: Regeln; faktor: number; datum?: string; ohneFrei?: boolean }) {
+// gross (37-11, odluka Kresimira 27. 11. 2026): početna – velika vozila 2 × 4 s nazivom i km (prodano vozilo: logo, ime partnera, „Anzeige“)
+export function Legende({ R, faktor, datum, ohneFrei = false, gross = false }: { R: Regeln; faktor: number; datum?: string; ohneFrei?: boolean; gross?: boolean }) {
   const sp = useSponsoren(datum ? SPIEL_ID : null);
   const alle = [...R.fahrzeuge, R.jackpot];
   return (
     <>
-    <div className="legende">
+    <div className={gross ? "legende gross" : "legende"}>
       {alle.map((f) => {
         const b = datum ? sponsorAm(sp, f.id, datum) : null;
         return (
           <div key={f.id} className="leg-item">
-            <span className="leg-emoji leg-bild">
-              <FahrzeugBild f={f} groesse={44} titel={false} spiel={datum ? SPIEL_ID : null} datum={datum} />
+            {/* 27. 11. 2026 (odluka Kresimira): bez retka „+km“ ispod vozila (na mobitelu nepotreban red) –
+                naziv i km samo kao tooltip / čitač zaslona */}
+            <span
+              className="leg-emoji leg-bild"
+              title={`${tId("fahrzeug.", f.id, f.name)} · ${t("einheit.plus_km", { n: Math.round(f.km * faktor) })}`}
+            >
+              <FahrzeugBild f={f} groesse={gross ? 60 : 44} titel={false} spiel={datum ? SPIEL_ID : null} datum={datum} />
             </span>
-            {/* Sprint 26 (B7): naziv samo kao tooltip / čitač zaslona; „+79 km“ s jedinicom */}
-            <span className="sr">{tId("fahrzeug.", f.id, f.name)}</span>
-            <span className="leg-km" title={tId("fahrzeug.", f.id, f.name)}>
-              {t("einheit.plus_km", { n: Math.round(f.km * faktor) })}
-            </span>
-            {b && <SponsorMarke b={b} kurz />}
+            {gross ? (
+              <>
+                {b ? <SponsorMarke b={b} kurz /> : <span className="leg-name">{tId("fahrzeug.", f.id, f.name)}</span>}
+                <span className="leg-km">{t("einheit.plus_km", { n: Math.round(f.km * faktor) })}</span>
+              </>
+            ) : (
+              <>
+                <span className="sr">
+                  {tId("fahrzeug.", f.id, f.name)}, {t("einheit.plus_km", { n: Math.round(f.km * faktor) })}
+                </span>
+                {b && <SponsorMarke b={b} kurz />}
+              </>
+            )}
           </div>
         );
       })}

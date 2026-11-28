@@ -21,7 +21,8 @@ export function Marke() {
     >
       <img className="marke-logo" src="/wieweit-logo.svg" alt="" width={20} height={25} />
       <span className="marke-name">
-        Wie weit<span className="gelb">?</span>{/* texte:ignore – ime igre (marka) */}
+        {/* 44-01 (odluka Kresimira 28. 11. 2026): naziv „WieWeit? – Quiz“ svugdje isti; „– Quiz“ samo gdje u zaglavlju ima mjesta (kopf.css) */}
+        WieWeit<span className="gelb">?</span><span className="marke-quiz"> – Quiz</span>{/* texte:ignore – ime igre (marka) */}
       </span>
     </button>
   );

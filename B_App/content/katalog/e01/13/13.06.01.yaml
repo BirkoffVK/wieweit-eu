@@ -15,45 +15,97 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 13 Fernsehen, Film & Serien.xlsx#13.06
-stand: 2026-11-20
+quelle: 13 Fernsehen, Film & Serien - prosirena verzija.xlsx#13.06
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 10
 frage_quelle: Nenne eine weltberühmte US-Serie oder Streaming-Serie.
 antworten:
-  - { code: 13.06.01_001, name: Breaking Bad, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.01_002, name: Game of Thrones, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.01_003, name: Stranger Things, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.01_004, name: Friends, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.01_005, name: The Big Bang Theory, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.01_006, name: The Walking Dead, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.01_007, name: Lost, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.01_008, name: Prison Break, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.01_009, name: "24", aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 13.06.01_010, name: Dexter, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.01_011, name: The Sopranos, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.01_012, name: The Wire, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.01_013, name: Better Call Saul, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.01_014, name: The Office, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.01_015, name: How I Met Your Mother, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.01_016, name: Grey's Anatomy, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.01_017, name: House of the Dragon, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.01_018, name: The Last of Us, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.01_019, name: The Boys, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.01_020, name: The Mandalorian, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.01_021, name: The Crown, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.01_022, name: Bridgerton, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.01_023, name: Wednesday, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.01_024, name: Squid Game, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.01_025, name: Money Heist, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.01_026, name: Haus des Geldes, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.01_027, name: Narcos, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.01_028, name: Yellowstone, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.01_029, name: Succession, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.01_030, name: Euphoria, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.01_031, name: Ozark, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.01_032, name: Westworld, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.01_033, name: The Bear, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 13.06.01_001, name: Breaking Bad, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_002, name: Game of Thrones, aliase: [ GoT ], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_003, name: Stranger Things, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_004, name: Friends, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_005, name: The Big Bang Theory, aliase: [ Big Bang Theory, TBBT ], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_006, name: The Walking Dead, aliase: [ TWD ], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_007, name: Lost, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_008, name: Prison Break, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_009, name: "24", aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 13.06.01_010, name: Dexter, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_011, name: The Sopranos, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_012, name: The Wire, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_013, name: Better Call Saul, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_014, name: The Office, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_015, name: How I Met Your Mother, aliase: [ HIMYM ], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_016, name: Grey's Anatomy, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_017, name: House of the Dragon, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_018, name: The Last of Us, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_019, name: The Boys, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_020, name: The Mandalorian, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_021, name: The Crown, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_022, name: Bridgerton, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_023, name: Wednesday, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_024, name: Squid Game, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_025, name: Money Heist, aliase: [], pv_monat: 256, status: Neaktivno, pv_quelle: rang }
+  - { code: 13.06.01_026, name: Haus des Geldes, aliase: [ Money Heist, La Casa de Papel ], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_027, name: Narcos, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_028, name: Yellowstone, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_029, name: Succession, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_030, name: Euphoria, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_031, name: Ozark, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_032, name: Westworld, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_033, name: The Bear, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 13.06.01_034, name: House of Cards, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_035, name: Mad Men, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_036, name: Fargo, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_037, name: True Detective, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_038, name: Severance, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_039, name: Ted Lasso, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_040, name: The White Lotus, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_041, name: The Handmaid's Tale, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_042, name: The Witcher, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_043, name: Black Mirror, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_044, name: Dark, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_045, name: Peaky Blinders, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_046, name: Vikings, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_047, name: Sons of Anarchy, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_048, name: Homeland, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_049, name: Suits, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_050, name: Desperate Housewives, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_051, name: Sex and the City, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_052, name: Gilmore Girls, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_053, name: Gossip Girl, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_054, name: Vampire Diaries, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_055, name: Supernatural, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_056, name: Dr. House, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_057, name: Scrubs, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_058, name: Modern Family, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_059, name: Brooklyn Nine-Nine, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_060, name: Two and a Half Men, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_061, name: Seinfeld, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_062, name: Die Simpsons, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_063, name: South Park, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_064, name: Rick and Morty, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_065, name: Chernobyl, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_066, name: Das Damengambit, aliase: [ The Queen's Gambit ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_067, name: Lupin, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_068, name: Emily in Paris, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_069, name: You – Du wirst mich lieben, aliase: [ You ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_070, name: Cobra Kai, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_071, name: Fallout, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_072, name: Shōgun, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_073, name: Andor, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_074, name: Arcane, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_075, name: Mindhunter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_076, name: Boardwalk Empire, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_077, name: Six Feet Under, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_078, name: Twin Peaks, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_079, name: Akte X, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_080, name: Orange Is the New Black, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_081, name: Tote Mädchen lügen nicht, aliase: [ 13 Reasons Why ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_082, name: Reacher, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_083, name: Outer Banks, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_084, name: The Umbrella Academy, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.01_085, name: Lucifer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

@@ -15,31 +15,63 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 07 Berufe & Arbeitswelt.xlsx#07.03
-stand: 2026-11-20
+quelle: 07 Berufe & Arbeitswelt - prosirena verzija.xlsx#07.03
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 7
 frage_quelle: Nenne einen Handwerksberuf rund um Holz und Möbel.
 antworten:
-  - { code: 07.03.03_001, name: Tischler, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 07.03.03_002, name: Schreiner, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 07.03.03_003, name: Zimmerer, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 07.03.03_004, name: Holzbildhauer, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 07.03.03_005, name: Drechsler, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 07.03.03_006, name: Parkettleger, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 07.03.03_007, name: Bootsbauer, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 07.03.03_008, name: Böttcher, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 07.03.03_009, name: Küfer, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 07.03.03_010, name: Holzmechaniker, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 07.03.03_011, name: Möbelbauer, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 07.03.03_012, name: Stellmacher, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 07.03.03_013, name: Holzspielzeugmacher, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 07.03.03_014, name: Schnitzer, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 07.03.03_015, name: Klavierbauer, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 07.03.03_016, name: Furnierer, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 07.03.03_017, name: Rahmenmacher, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 07.03.03_018, name: Korbmacher, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 07.03.03_019, name: Orgelbauer, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
+  - { code: 07.03.03_001, name: Tischler, aliase: [ Schreiner, Schreinerin ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_002, name: Schreiner, aliase: [], pv_monat: 24600, status: Neaktivno, pv_quelle: rang }
+  - { code: 07.03.03_003, name: Zimmerer, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_004, name: Holzbildhauer, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_005, name: Drechsler, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_006, name: Parkettleger, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_007, name: Bootsbauer, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_008, name: Böttcher, aliase: [ Küfer, Kufer, Fassbinder, Bottcher ], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_009, name: Küfer, aliase: [ Kufer ], pv_monat: 6132, status: Neaktivno, pv_quelle: rang }
+  - { code: 07.03.03_010, name: Holzmechaniker, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_011, name: Möbelbauer, aliase: [ Mobelbauer ], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_012, name: Stellmacher, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_013, name: Holzspielzeugmacher, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_014, name: Schnitzer, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_015, name: Klavierbauer, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 07.03.03_016, name: Furnierer, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_017, name: Rahmenmacher, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_018, name: Korbmacher, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 07.03.03_019, name: Orgelbauer, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_020, name: Bautischler, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_021, name: Möbeltischler, aliase: [ Mobeltischler ], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_022, name: Kunsttischler, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_023, name: Restaurator, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_024, name: Treppenbauer, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_025, name: Fensterbauer, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_026, name: Türenbauer, aliase: [ Turenbauer ], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_027, name: Messebauer, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_028, name: Ladenbauer, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_029, name: Küchenbauer, aliase: [ Kuchenbauer ], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_030, name: Sargtischler, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_031, name: Geigenbauer, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_032, name: Gitarrenbauer, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_033, name: Zupfinstrumentenmacher, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_034, name: Holzblasinstrumentenmacher, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_035, name: Bogenmacher, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_036, name: Modellbauer, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_037, name: Anschauungsmodellbauer, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_038, name: Sägewerker, aliase: [ Sagewerker ], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_039, name: Holzbearbeitungsmechaniker, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_040, name: Forstwirt, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_041, name: Holzfäller, aliase: [ Holzfaller ], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_042, name: Schindelmacher, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_043, name: Holzschuhmacher, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_044, name: Bürsten- und Pinselmacher, aliase: [ Bursten- und Pinselmacher ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_045, name: Stockmacher, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_046, name: Pfeifenmacher, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_047, name: Polsterer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_048, name: Raumausstatter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_049, name: Vergolder, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_050, name: Holzschutzfachkraft, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.03_051, name: Dachstuhlbauer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

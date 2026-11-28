@@ -15,33 +15,60 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 02 DACH-Nachbarn & Europa.xlsx#02.01
-stand: 2026-11-19
+quelle: 02 DACH-Nachbarn & Europa - prosirena verzija.xlsx#02.01
+stand: 2026-11-27
 pv_zeitraum: 60 dana do 2026-11-19
 leichtigkeit: 5
 frage_quelle: Nenne eine Kur- oder Thermenstadt in Österreich.
 antworten:
-  - { code: 02.01.10_003, name: Bad Gastein, aliase: [], pv_monat: 4455, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.10_002, name: Bad Ischl, aliase: [], pv_monat: 4155, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.10_001, name: Baden bei Wien, aliase: [], artikel: Baden (Niederösterreich), pv_monat: 3600, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 02.01.10_007, name: Bad Radkersburg, aliase: [], pv_monat: 2265, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.10_004, name: Bad Hofgastein, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.10_018, name: Bad Goisern am Hallstättersee, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.10_005, name: Bad Aussee, aliase: [], pv_monat: 1845, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.10_020, name: Bad Mitterndorf, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.10_012, name: Bad Vöslau, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.10_013, name: Bad Hall, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.10_006, name: Bad Gleichenberg, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.10_010, name: Bad Tatzmannsdorf, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.10_014, name: Bad Schallerbach, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.10_008, name: Bad Waltersdorf, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.10_015, name: Bad Kleinkirchheim, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.10_011, name: Bad Sauerbrunn, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.10_016, name: Bad Erlach, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.10_009, name: Bad Blumau, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 02.01.10_019, name: Bad Häring, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.10_021, name: Laßnitzhöhe, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.10_017, name: Bad Fischau-Brunn, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Pregled }
+  - { code: 02.01.10_003, name: Bad Gastein, aliase: [], pv_monat: 4455, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.10_002, name: Bad Ischl, aliase: [], pv_monat: 4155, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.10_001, name: Baden bei Wien, aliase: [], artikel: Baden (Niederösterreich), pv_monat: 3600, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.01.10_007, name: Bad Radkersburg, aliase: [], pv_monat: 2265, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.10_004, name: Bad Hofgastein, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.10_018, name: Bad Goisern am Hallstättersee, aliase: [ Bad Goisern am Hallstattersee ], pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.10_005, name: Bad Aussee, aliase: [], pv_monat: 1845, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.10_020, name: Bad Mitterndorf, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.10_012, name: Bad Vöslau, aliase: [ Bad Voslau ], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.10_013, name: Bad Hall, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.10_006, name: Bad Gleichenberg, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.10_010, name: Bad Tatzmannsdorf, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.10_014, name: Bad Schallerbach, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.10_008, name: Bad Waltersdorf, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.10_015, name: Bad Kleinkirchheim, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.10_011, name: Bad Sauerbrunn, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.10_016, name: Bad Erlach, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.10_009, name: Bad Blumau, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.01.10_019, name: Bad Häring, aliase: [ Bad Haring ], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.10_021, name: Laßnitzhöhe, aliase: [ Lassnitzhohe ], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.10_017, name: Bad Fischau-Brunn, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.10_022, name: Loipersdorf bei Fürstenfeld, aliase: [ Loipersdorf bei Furstenfeld, Loipersdorf ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.10_023, name: Bad Loipersdorf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.10_024, name: Sebersdorf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.10_025, name: Bad Schönau, aliase: [ Bad Schonau ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.10_026, name: Bad Deutsch-Altenburg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.10_027, name: Bad Pirawarth, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.10_028, name: Bad Großpertholz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.10_029, name: Bad Traunstein, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.10_030, name: Laa an der Thaya, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.10_031, name: Geinberg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.10_032, name: Bad Zell, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.10_033, name: Bad Leonfelden, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.10_034, name: Bad Kreuzen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.10_035, name: Bad Wimsbach-Neydharting, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.10_036, name: Bad Goisern, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.10_037, name: Bad Vigaun, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.10_038, name: Bad Dürrnberg, aliase: [ Bad Durrnberg ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.10_039, name: Bad Bleiberg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.10_040, name: Warmbad-Villach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.10_041, name: Bad St. Leonhard im Lavanttal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.10_042, name: Stegersbach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.10_043, name: Lutzmannsburg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.10_044, name: Frauenkirchen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.10_045, name: Längenfeld, aliase: [ Langenfeld ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.10_046, name: Kaprun, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.10_047, name: Fügen, aliase: [ Fugen ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.10_048, name: Schruns, aliase: [], pv_monat: null, status: Aktivno }

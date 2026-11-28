@@ -32,6 +32,7 @@
 // Sprint 04a (odluka Kresimira 19. 11. 2026): po pitanju samo JEDAN kandidat (igrač ga bira nakon vožnje; jedini upis =
 // automatski kandidat); u red za pregled ulazi samo kandidat, preračun uzima samo njega. Redci prije 04a: stari način.
 // Igrač koji otvori igru (aktion fahrt) odmah dobiva preračun svoje vožnje ako čeka u redu.
+import { AsyncLocalStorage } from "node:async_hooks";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { PaddleFehler, portalLinks } from "../_shared/paddle.ts";
 import { SPIELDATEN } from "../_shared/spieldaten.ts";
@@ -73,8 +74,22 @@ function spielDaten(spiel: string): SpielDaten {
 // glavna igra: zajednička pravila (vozila, prag „novog“ odgovora), postaje profila
 const R = ALLE_SPIELDATEN.de.regeln;
 const NETZ = ALLE_SPIELDATEN.de.netz;
-// razvoj: brojevi kao odgovori (km vozila) i Rückfahrt bez čekanja – `npx supabase secrets set WIEWEIT_TESTMODUS=1`
-const TESTMODUS = Deno.env.get("WIEWEIT_TESTMODUS") === "1";
+// Testmodus (Sprint 39, odluka Kresimira 27. 11. 2026): brojevi kao odgovori (km vozila), erkennung-ispis, Rückfahrt bez čekanja,
+// heute_loeschen – samo za prijavljene račune s popisa `testmodus_emails` (Admin → Einstellungen; baza: ist_tester).
+// Secret WIEWEIT_TESTMODUS ostaje glavni prekidač: 0 = nitko (zadano uključeno). Po zahtjevu, bez dijeljenja među zahtjevima.
+const TESTMODUS_GLOBAL = Deno.env.get("WIEWEIT_TESTMODUS") !== "0";
+const testCtx = new AsyncLocalStorage<boolean>();
+const testmodus = () => testCtx.getStore() === true;
+const testerCache = new Map<string, { bis: number; ja: boolean }>(); // 60 s po korisniku (jedan upit manje po zahtjevu)
+async function istTester(uid: string): Promise<boolean> {
+  if (!TESTMODUS_GLOBAL) return false;
+  const c = testerCache.get(uid);
+  if (c && c.bis > Date.now()) return c.ja;
+  const { data, error } = await admin.rpc("ist_tester", { p_uid: uid });
+  const ja = !error && data === true;
+  testerCache.set(uid, { bis: Date.now() + 60000, ja });
+  return ja;
+}
 const RUECK_DAUER_MAX_MS = 45 * 60000; // Rückfahrt pokrenuta do 23:30 smije završiti najkasnije 45 min poslije
 
 function geheimerSchluessel(): string {
@@ -355,7 +370,7 @@ type Eingabe = { eingabe?: unknown; ja?: unknown; versuche?: unknown; zeit?: unk
 function auswerten(frage: Frage, faktor: number, e: Eingabe, R: Regeln): { idx: number | null; erkennung: string; korrigiert: boolean } {
   const t = text(e?.eingabe);
   if (!t) return { idx: null, erkennung: "keine Antwort", korrigiert: false };
-  if (TESTMODUS && /^\d+$/.test(t)) {
+  if (testmodus() && /^\d+$/.test(t)) {
     const zahl = parseInt(t, 10);
     if (zahl === 0) return { idx: null, erkennung: "Test 0", korrigiert: false };
     const idx = testAntwort(frage, zahl, faktor, R);
@@ -393,7 +408,7 @@ function ergebnisAus(frage: Frage, faktor: number, e: Eingabe, R: Regeln): Ergeb
     versuche,
     ...(eingabe ? { eingabe } : {}),
     ...(a.idx != null ? { korrigiert: a.korrigiert } : {}),
-    ...(TESTMODUS ? { erkennung: a.erkennung } : {}),
+    ...(testmodus() ? { erkennung: a.erkennung } : {}),
   };
 }
 
@@ -515,7 +530,7 @@ function ergAusZeilen(
       versuche: z.attempts ?? [],
       ...(z.raw_answer ? { eingabe: z.raw_answer } : {}),
       ...(z.answer_index != null ? { korrigiert: z.recognition !== "exakt" } : {}),
-      ...(TESTMODUS ? { erkennung: z.recognition } : {}),
+      ...(testmodus() ? { erkennung: z.recognition } : {}),
       ...(pruef?.get(`${richtung}${z.position}`)?.length ? { pruefung: pruef.get(`${richtung}${z.position}`) } : {}),
       ...kandidaturAus(z, offen),
       // Test 24. 11. 2026 (transparentnost): km pri dolasku, samo kad se preračunom promijenio
@@ -608,7 +623,7 @@ async function fahrtAntwort(t: TagDaten, j: any) {
     nach: j.destination,
     status: j.status,
     hin_fertig: hinFertig,
-    rueck_fenster: TESTMODUS ? { ab: 0, bis: null } : rueckFenster(hinFertig, hk.R),
+    rueck_fenster: testmodus() ? { ab: 0, bis: null } : rueckFenster(hinFertig, hk.R),
     hin: { ende: j.hin_result, erg: hErg, fragen: hFragen },
     rueck,
     nachberechnet: j.recalculated_at ?? null, // 03b: vrijeme zadnjeg preračuna (obavijest u igri: 03d)
@@ -654,17 +669,17 @@ async function aktionAntwort(b: any) {
       fahrzeug: kmFuer(a, k.R, k.faktor).fahrzeug,
       korrigiert,
       ...(anteil != null ? { anteil } : {}),
-      ...(TESTMODUS ? { grund } : {}),
+      ...(testmodus() ? { grund } : {}),
     };
   };
-  if (TESTMODUS && /^\d+$/.test(eingabe)) {
+  if (testmodus() && /^\d+$/.test(eingabe)) {
     const zahl = parseInt(eingabe, 10);
     if (zahl === 0) return { typ: "nichts", grund: "Test 0" };
     const idx = testAntwort(frage, zahl, k.faktor, k.R);
     if (idx != null) return await treffer(idx, false, `Test ${zahl}`);
   }
   const r = erkennen(eingabe, indexBauen(frage));
-  const grund = TESTMODUS ? { grund: r.grund } : {};
+  const grund = testmodus() ? { grund: r.grund } : {};
   if (r.typ === "treffer") return await treffer(r.idx, r.korrigiert, r.grund);
   if (r.typ === "vorschlag" && b.ja === true) return await treffer(r.idx, true, `Meinst du – ja (${r.grund})`);
   if (r.typ === "vorschlag") return { typ: "vorschlag", idx: r.idx, name: name(r.idx), ...grund };
@@ -712,7 +727,7 @@ async function aktionRueck(uid: string, b: any) {
 
   const jetzt = Date.now();
   const gestartet = zeit(b.gestartet) ? Date.parse(zeit(b.gestartet)!) : jetzt;
-  if (!TESTMODUS) {
+  if (!testmodus()) {
     const f = rueckFenster(Date.parse(j.hin_completed_at), R);
     if (jetzt < f.ab || gestartet < f.ab - 60000) throw new Fehler(409, "rueck_gesperrt");
     if (gestartet > f.bis || jetzt > f.bis + RUECK_DAUER_MAX_MS) throw new Fehler(409, "rueck_vorbei");
@@ -1217,7 +1232,7 @@ async function aktionProfil(uid: string, b: any) {
 
 // Test 24. 11. 2026 (odluka Kresimira): samo u Testmodusu – današnje vožnje prijavljenog igrača (sve lige) i današnji bodovi
 async function aktionHeuteLoeschen(uid: string) {
-  if (!TESTMODUS) throw new Fehler(403, "nur_testmodus");
+  if (!testmodus()) throw new Fehler(403, "nur_testmodus");
   const { data, error } = await admin.rpc("test_heute_loeschen", { p_user: uid });
   if (error) throw new Fehler(500, error.message);
   return { geloescht: (data as number) ?? 0 };
@@ -1255,6 +1270,7 @@ Deno.serve(async (req) => {
     const b: any = await req.json().catch(() => {
       throw new Fehler(400, "anfrage_ungueltig");
     });
+    return await testCtx.run(await istTester(uid), async () => {
     switch (b?.aktion) {
       case "antwort":
         return json(await aktionAntwort(b));
@@ -1283,6 +1299,7 @@ Deno.serve(async (req) => {
       default:
         throw new Fehler(400, "aktion_unbekannt");
     }
+    });
   } catch (e) {
     if (e instanceof Fehler || e instanceof PaddleFehler) return fehlerJson(e);
     console.error(e);

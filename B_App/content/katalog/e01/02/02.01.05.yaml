@@ -15,36 +15,95 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 02 DACH-Nachbarn & Europa.xlsx#02.01
-stand: 2026-11-19
+quelle: 02 DACH-Nachbarn & Europa - prosirena verzija.xlsx#02.01
+stand: 2026-11-27
 pv_zeitraum: 60 dana do 2026-11-19
 leichtigkeit: 7
 frage_quelle: Nenne einen bekannten Wintersportort in Österreich.
 antworten:
-  - { code: 02.01.05_013, name: Bad Gastein, aliase: [], pv_monat: 4455, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.05_001, name: Kitzbühel, aliase: [], pv_monat: 3540, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.05_003, name: Sölden, aliase: [], pv_monat: 3315, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.05_009, name: Zell am See, aliase: [], pv_monat: 3195, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.05_012, name: Schladming, aliase: [], pv_monat: 3090, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.05_023, name: Ellmau, aliase: [], pv_monat: 2535, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.05_024, name: Sankt Johann in Tirol, aliase: [], artikel: St. Johann in Tirol, pv_monat: 2505, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.05_007, name: Mayrhofen, aliase: [], pv_monat: 2340, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.05_015, name: Seefeld in Tirol, aliase: [], pv_monat: 2205, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.05_005, name: Lech am Arlberg, aliase: [], artikel: Lech (Vorarlberg), pv_monat: 1995, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.05_016, name: Serfaus, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.05_010, name: Kaprun, aliase: [], pv_monat: 1575, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 02.01.05_011, name: Obertauern, aliase: [], pv_monat: 1530, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.05_002, name: Ischgl, aliase: [], pv_monat: 1455, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 02.01.05_004, name: Sankt Anton am Arlberg, aliase: [], artikel: St. Anton am Arlberg, pv_monat: 1335, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.05_008, name: Saalbach-Hinterglemm, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.05_019, name: Gerlos, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.05_017, name: Fiss, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.05_020, name: Hintertux, aliase: [], artikel: Tux (Tirol), pv_monat: 765, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.05_022, name: Nassfeld, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.05_018, name: Obergurgl, aliase: [], artikel: Gurgl, pv_monat: 525, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.05_006, name: Zürs, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.05_021, name: Hochgurgl, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Pregled }
-  - { code: 02.01.05_014, name: Flachau, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
+  - { code: 02.01.05_013, name: Bad Gastein, aliase: [], pv_monat: 4455, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.05_001, name: Kitzbühel, aliase: [ Kitzbuhel ], pv_monat: 3540, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.05_003, name: Sölden, aliase: [ Solden ], pv_monat: 3315, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.05_009, name: Zell am See, aliase: [], pv_monat: 3195, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.05_012, name: Schladming, aliase: [], pv_monat: 3090, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.05_023, name: Ellmau, aliase: [], pv_monat: 2535, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.05_024, name: Sankt Johann in Tirol, aliase: [ St. Johann in Tirol, Sankt Johann ], artikel: St. Johann in Tirol, pv_monat: 2505, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.05_007, name: Mayrhofen, aliase: [], pv_monat: 2340, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.05_015, name: Seefeld in Tirol, aliase: [ Seefeld ], pv_monat: 2205, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.05_005, name: Lech am Arlberg, aliase: [ Lech ], artikel: Lech (Vorarlberg), pv_monat: 1995, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.05_016, name: Serfaus, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.05_010, name: Kaprun, aliase: [], pv_monat: 1575, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.01.05_011, name: Obertauern, aliase: [], pv_monat: 1530, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.05_002, name: Ischgl, aliase: [], pv_monat: 1455, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.01.05_004, name: Sankt Anton am Arlberg, aliase: [ St. Anton, St. Anton am Arlberg, Sankt Anton ], artikel: St. Anton am Arlberg, pv_monat: 1335, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.05_008, name: Saalbach-Hinterglemm, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.05_019, name: Gerlos, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.05_017, name: Fiss, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.05_020, name: Hintertux, aliase: [], artikel: Tux (Tirol), pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.05_022, name: Nassfeld, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.05_018, name: Obergurgl, aliase: [], artikel: Gurgl, pv_monat: 525, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.05_006, name: Zürs, aliase: [ Zurs ], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.05_021, name: Hochgurgl, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.05_014, name: Flachau, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.01.05_025, name: Ladis, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_026, name: Stuben am Arlberg, aliase: [ Stuben ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_027, name: Warth, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_028, name: Schröcken, aliase: [ Schrocken ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_029, name: Damüls, aliase: [ Damuls ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_030, name: Mellau, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_031, name: Schruns, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_032, name: Gargellen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_033, name: Brand (Vorarlberg), aliase: [ Brand ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_034, name: Kaltenbach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_035, name: Fügen, aliase: [ Fugen ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_036, name: Zell am Ziller, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_037, name: Tux, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_038, name: Kirchberg in Tirol, aliase: [ Kirchberg ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_039, name: Brixen im Thale, aliase: [ Brixen ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_040, name: Westendorf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_041, name: Söll, aliase: [ Soll ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_042, name: Scheffau am Wilden Kaiser, aliase: [ Scheffau ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_043, name: Going am Wilden Kaiser, aliase: [ Going ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_044, name: Fieberbrunn, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_045, name: Waidring, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_046, name: Alpbach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_047, name: Auffach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_048, name: Nauders, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_049, name: Galtür, aliase: [ Galtur ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_050, name: Kappl, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_051, name: See (Tirol), aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_052, name: Lermoos, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_053, name: Ehrwald, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_054, name: Kühtai, aliase: [ Kuhtai ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_055, name: Axams, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_056, name: Neustift im Stubaital, aliase: [ Neustift ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_057, name: Fulpmes, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_058, name: Kals am Großglockner, aliase: [ Kals ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_059, name: Matrei in Osttirol, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_060, name: Bad Hofgastein, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_061, name: Dorfgastein, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_062, name: Wagrain, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_063, name: Zauchensee, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_064, name: Altenmarkt im Pongau, aliase: [ Altenmarkt ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_065, name: Radstadt, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_066, name: Filzmoos, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_067, name: Mühlbach am Hochkönig, aliase: [ Muhlbach am Hochkonig, Mühlbach, Muhlbach ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_068, name: Maria Alm, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_069, name: Leogang, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_070, name: Lofer, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_071, name: Neukirchen am Großvenediger, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_072, name: Bramberg am Wildkogel, aliase: [ Bramberg ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_073, name: Krimml, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_074, name: Ramsau am Dachstein, aliase: [ Ramsau ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_075, name: Haus im Ennstal, aliase: [ Haus ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_076, name: Tauplitz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_077, name: Kreischberg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_078, name: Turracher Höhe, aliase: [ Turracher Hohe ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_079, name: Bad Kleinkirchheim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_080, name: Katschberg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_081, name: Heiligenblut am Großglockner, aliase: [ Heiligenblut ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_082, name: Mölltaler Gletscher, aliase: [ Molltaler Gletscher ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.05_083, name: Semmering, aliase: [], pv_monat: null, status: Aktivno }

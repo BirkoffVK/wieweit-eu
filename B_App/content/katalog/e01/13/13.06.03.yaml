@@ -9,43 +9,77 @@ code: 13.06.03
 edition: "01"
 gruppe: "13"
 untergruppe: "13.06"
-frage: Nenne eine bekannte Arzt- oder Krankenhausserie (z. B. Grey's Anatomy, Schwarzwaldklinik).
+frage: Nenne eine bekannte Arzt- oder Krankenhausserie.
 grenzen: null
 bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 13 Fernsehen, Film & Serien.xlsx#13.06
-stand: 2026-11-20
+quelle: 13 Fernsehen, Film & Serien - prosirena verzija.xlsx#13.06
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 9
-frage_quelle: Nenne eine bekannte Arzt- oder Krankenhausserie (z. B. Grey's Anatomy, Schwarzwaldklinik).
+frage_quelle: Nenne eine bekannte Arzt- oder Krankenhausserie.
 antworten:
-  - { code: 13.06.03_001, name: Grey's Anatomy, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.03_002, name: Dr. House, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.03_003, name: Scrubs, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.03_004, name: Emergency Room, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.03_005, name: ER, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.03_006, name: Chicago Med, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.03_007, name: The Good Doctor, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.03_008, name: New Amsterdam, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.03_009, name: Private Practice, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.03_010, name: The Resident, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.03_011, name: Nip/Tuck, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.03_012, name: The Knick, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.03_013, name: Schwarzwaldklinik, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.03_014, name: In aller Freundschaft, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.03_015, name: In aller Freundschaft – Die jungen Ärzte, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.03_016, name: Der Bergdoktor, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.03_017, name: Die Klinik am Südring, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.03_018, name: Doctor's Diary, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 13.06.03_019, name: Doc Martin, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.03_020, name: Call the Midwife, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.03_021, name: Hospital Playlist, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.03_022, name: Charité, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.03_023, name: Nurse Jackie, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.03_024, name: Chicago Hope, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
-  - { code: 13.06.03_025, name: Dr. Quinn – Ärztin aus Leidenschaft, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 13.06.03_001, name: Grey's Anatomy, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_002, name: Dr. House, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_003, name: Scrubs, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_004, name: Emergency Room, aliase: [ ER ], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_005, name: ER, aliase: [], pv_monat: 13564, status: Neaktivno, pv_quelle: rang }
+  - { code: 13.06.03_006, name: Chicago Med, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_007, name: The Good Doctor, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_008, name: New Amsterdam, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_009, name: Private Practice, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_010, name: The Resident, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_011, name: Nip/Tuck, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_012, name: The Knick, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_013, name: Schwarzwaldklinik, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_014, name: In aller Freundschaft, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_015, name: In aller Freundschaft – Die jungen Ärzte, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_016, name: Der Bergdoktor, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_017, name: Die Klinik am Südring, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_018, name: Doctor's Diary, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 13.06.03_019, name: Doc Martin, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_020, name: Call the Midwife, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_021, name: Hospital Playlist, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_022, name: Charité, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_023, name: Nurse Jackie, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_024, name: Chicago Hope, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_025, name: Dr. Quinn – Ärztin aus Leidenschaft, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 13.06.03_026, name: Bettys Diagnose, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_027, name: Der Landarzt, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_028, name: Familie Dr. Kleist, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_029, name: Die Eifelpraxis, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_030, name: Die Landarztpraxis, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_031, name: Die Spreewaldklinik, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_032, name: Praxis Bülowbogen, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_033, name: Stadtklinik, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_034, name: Alphateam, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_035, name: St. Angela, aliase: [ Sankt Angela ], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_036, name: Nikola, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_037, name: Dr. Stefan Frank, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_038, name: Klinik unter Palmen, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_039, name: Tierärztin Dr. Mertens, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_040, name: In aller Freundschaft – Die Krankenschwestern, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_041, name: Club der roten Bänder, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_042, name: M*A*S*H, aliase: [ MASH ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_043, name: "Doogie Howser, M.D.", aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_044, name: Code Black, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_045, name: The Night Shift, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_046, name: Royal Pains, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_047, name: Saving Hope, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_048, name: Transplant, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_049, name: Dr. Nice, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_050, name: Die Praxis mit Meerblick, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_051, name: Doktor Ballouz, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_052, name: Dr. Klein, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_053, name: Nachtschwestern, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_054, name: The Pitt, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_055, name: Station 19, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_056, name: Casualty, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_057, name: Holby City, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_058, name: This Is Going to Hurt, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.06.03_059, name: Sankt Maik, aliase: [ St. Maik ], pv_monat: 10, status: Aktivno, pv_quelle: rang }

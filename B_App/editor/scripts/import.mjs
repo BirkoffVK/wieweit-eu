@@ -5,6 +5,9 @@
 // Pokretanje (iz B_App/editor; jednom `npm install`):
 //   npm run import                 ← uvoz svih datoteka iz content/source-liste (+ izvješće)
 //   npm run import -- --trocken    ← samo izvješće, ništa se ne piše
+//   npm run import -- --freigabe   ← uz uvoz: pitanja „Spremno“ u Excelu (QA 27. 11.) koja su još „entwurf“ postaju
+//                                    „bereit“ + freigabe; kratki zatvoreni popisi dobivaju kurzliste/komplett (≤12 / ≤20
+//                                    aktivnih odgovora). Objavljena pitanja i ona s drugim statusom se ne diraju.
 //   npm run import -- --regio nord ← Regio: content/source-liste/DE-R1/ → content/katalog-regio/nord/
 //
 // Izvorne liste od 20. 11. 2026: content/source-liste/DE-DE/ (glavna igra) i DE-<liga>/ (Regio, liga iz spiele.yaml).
@@ -30,6 +33,7 @@ import XLSX from "xlsx";
 import { B_APP, QUELLE, REGIO, LIGA, EDITION, KATALOG as ZIEL, heute, norm, lesenYaml, schreibenYaml, FRAGE_KOPF, sortierenAntworten, schaetzen } from "../lib/katalog.mjs";
 
 const TROCKEN = process.argv.includes("--trocken");
+const FREIGABE = process.argv.includes("--freigabe");
 const HEUTE = heute();
 
 // prag za „prekratak popis“ – isto pravilo kao B_App/CLAUDE.md (otvorena 100+, ostala 30+; komplett = bez minimuma).
@@ -297,6 +301,18 @@ function main() {
     }
     for (const a of altAnt) if (!genutzt.has(a) && !a.eigen && !ohneAlias.some((b) => norm(b.name) === norm(a.name))) probleme.weg.push(`${qc}: „${a.name}“ (nema ga više u Excelu)`);
     const alle = sortierenAntworten(ohneAlias);
+    // alias koji je ime ili alias drugog aktivnog odgovora istog pitanja: ostaje kod češćeg (ranijeg) odgovora, kod
+    // ostalih se skida (QA 27. 11.: „Türgriff“ s aliasom „Türklinke“ uz zaseban odgovor „Türklinke“)
+    const zauzeto = new Map(alle.filter((a) => a.status !== "Neaktivno").map((a) => [norm(a.name), a.code]));
+    for (const a of alle) {
+      if (a.status === "Neaktivno") continue;
+      a.aliase = (a.aliase ?? []).filter((t) => {
+        const n = norm(t);
+        if (zauzeto.has(n) && zauzeto.get(n) !== a.code) return false;
+        zauzeto.set(n, a.code);
+        return true;
+      });
+    }
     const frageUredjena = alt && alt.frage_quelle != null && alt.frage !== alt.frage_quelle;
     const obj = {
       ...(alt ?? {}), // polja koja je editor dodao (schwierigkeit, kurzliste, leichtigkeit, umbenannt, entfernt …) ostaju
@@ -321,6 +337,18 @@ function main() {
     };
     // privremena procjena učestalosti iz ranga, osim pitanja s Wikipedijom (20. 11. 2026); sortira na mjestu
     schaetzen(obj);
+    // --freigabe (QA 27. 11. 2026): „Spremno“ iz Excela → bereit + freigabe (samo još neuređena „entwurf“ pitanja bez objave);
+    // odgovori „Neaktivno“ (spojeni/uljezi) ne ulaze u igru (web/scripts/katalog.mjs), pa se broje samo aktivni
+    if (FREIGABE && obj.status === "entwurf" && obj.status_katalog === "Spremno" && !(obj.veroeffentlicht ?? []).length) {
+      obj.status = "bereit";
+      obj.freigabe = true;
+      const aktiv = obj.antworten.filter((a) => a.status !== "Neaktivno").length;
+      if (obj.kurzliste == null && obj.komplett == null) {
+        if (aktiv <= 12) { obj.kurzliste = true; obj.komplett = true; }
+        else if (aktiv <= 20) obj.komplett = true;
+      }
+      stat.freigabe = (stat.freigabe ?? 0) + 1;
+    }
     const geaendert = !alt || vergleich(obj) !== vergleich(alt);
     if (geaendert) obj.stand = HEUTE;
     if (geaendert && alt && process.env.UVOZ_DIFF) {
@@ -344,6 +372,7 @@ function main() {
     // provjere
     const seen = new Map();
     for (const a of alle) {
+      if (a.status === "Neaktivno") continue; // spojen u alias drugog odgovora ili uljez – ne ulazi u igru
       for (const t of [a.name, ...(a.aliase ?? [])]) {
         const n = norm(t);
         if (seen.has(n) && seen.get(n) !== a.code) probleme.duplikat.push(`${qc}: „${t}“ (${seen.get(n)} i ${a.code})`);
@@ -408,6 +437,7 @@ ${probleme.ohnePv.slice(0, 200).map((x) => `- ${x}`).join("\n") || "—"}${pv0 >
   console.log(
     `katalog: ${fragen.size} pitanja u Katalogu · s odgovorima ${stat.neu + stat.aktualisiert + stat.unveraendert} (novih ${stat.neu}, dopunjenih ${stat.aktualisiert}) · ${stat.antworten} odgovora · bez posjećenosti ${pv0} · kratkih ${probleme.kurz.length} · duplikata ${probleme.duplikat.length}`
   );
+  if (FREIGABE) console.log(`katalog: --freigabe – ${stat.freigabe ?? 0} pitanja → bereit + freigabe${TROCKEN ? " (--trocken)" : ""}`);
   console.log(TROCKEN ? "katalog: --trocken, ništa nije zapisano" : `katalog: izvješće u ${path.relative(B_APP, path.join(ZIEL, "uvoz-izvjesce.md")).replace(/\\/g, "/")}`);
 }
 

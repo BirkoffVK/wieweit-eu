@@ -15,41 +15,81 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
+status: bereit
 freigabe: false
+veroeffentlicht:
+  - datum: 2027-01-02
+    spiel: de
+    tag: 48
 status_katalog: Spremno
-quelle: 20 Tiere & Tierwelt.xlsx#20.02
-stand: 2026-11-20
+quelle: 20 Tiere & Tierwelt - prosirena verzija.xlsx#20.02
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 10
 frage_quelle: Nenne eine beliebte Hunderasse in Deutschland.
 antworten:
-  - { code: 20.02.01_001, name: Labrador Retriever, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 20.02.01_002, name: Golden Retriever, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 20.02.01_003, name: Deutscher Schäferhund, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 20.02.01_004, name: Französische Bulldogge, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 20.02.01_005, name: Dackel, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 20.02.01_006, name: Pudel, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 20.02.01_007, name: Chihuahua, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 20.02.01_008, name: Jack Russell Terrier, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 20.02.01_009, name: Border Collie, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 20.02.01_010, name: Australian Shepherd, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 20.02.01_011, name: Beagle, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 20.02.01_012, name: Mops, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 20.02.01_013, name: Rottweiler, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 20.02.01_014, name: Boxer, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 20.02.01_015, name: Dobermann, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 20.02.01_016, name: Berner Sennenhund, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 20.02.01_017, name: Cocker Spaniel, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 20.02.01_018, name: Havaneser, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 20.02.01_019, name: Malteser, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 20.02.01_020, name: Shih Tzu, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 20.02.01_021, name: Yorkshire Terrier, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
-  - { code: 20.02.01_022, name: Zwergspitz, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
-  - { code: 20.02.01_023, name: Dalmatiner, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
-  - { code: 20.02.01_024, name: Weimaraner, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
-  - { code: 20.02.01_025, name: Rhodesian Ridgeback, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 20.02.01_026, name: Siberian Husky, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
-  - { code: 20.02.01_027, name: Deutsche Dogge, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
-  - { code: 20.02.01_028, name: Schnauzer, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
-  - { code: 20.02.01_029, name: Mischlingshund, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 20.02.01_001, name: Labrador Retriever, aliase: [ Labrador ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_002, name: Golden Retriever, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_003, name: Deutscher Schäferhund, aliase: [ Schäferhund ], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_004, name: Französische Bulldogge, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_005, name: Dackel, aliase: [ Teckel, Dachshund ], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_006, name: Pudel, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_007, name: Chihuahua, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_008, name: Jack Russell Terrier, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_009, name: Border Collie, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_010, name: Australian Shepherd, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_011, name: Beagle, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_012, name: Mops, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_013, name: Rottweiler, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_014, name: Boxer, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_015, name: Dobermann, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_016, name: Berner Sennenhund, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_017, name: Cocker Spaniel, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_018, name: Havaneser, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_019, name: Malteser, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_020, name: Shih Tzu, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_021, name: Yorkshire Terrier, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_022, name: Zwergspitz, aliase: [ Pomeranian ], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_023, name: Dalmatiner, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_024, name: Weimaraner, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_025, name: Rhodesian Ridgeback, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 20.02.01_026, name: Siberian Husky, aliase: [ Husky ], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_027, name: Deutsche Dogge, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_028, name: Schnauzer, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_029, name: Mischlingshund, aliase: [], pv_monat: 116, status: Neaktivno, pv_quelle: rang, jackpot: true }
+  - { code: 20.02.01_030, name: Magyar Vizsla, aliase: [ Vizsla ], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_031, name: Shiba Inu, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_032, name: Akita Inu, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_033, name: Cavalier King Charles Spaniel, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_034, name: Bichon Frisé, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_035, name: Bolonka Zwetna, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_036, name: West Highland White Terrier, aliase: [ Westie ], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_037, name: Foxterrier, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_038, name: Airedale Terrier, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_039, name: Bullterrier, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_040, name: Staffordshire Bullterrier, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_041, name: Englische Bulldogge, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_042, name: Cane Corso, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_043, name: Bernhardiner, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_044, name: Neufundländer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_045, name: Leonberger, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_046, name: Hovawart, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_047, name: Collie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_048, name: Sheltie, aliase: [ Shetland Sheepdog ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_049, name: Corgi, aliase: [ Welsh Corgi ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_050, name: Belgischer Schäferhund, aliase: [ Malinois ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_051, name: Weißer Schweizer Schäferhund, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_052, name: Samojede, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_053, name: Alaskan Malamute, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_054, name: Whippet, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_055, name: Greyhound, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_056, name: Windhund, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_057, name: Chow-Chow, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_058, name: Shar-Pei, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_059, name: Basset Hound, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_060, name: Deutsch Drahthaar, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_061, name: Deutsch Kurzhaar, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_062, name: Kleiner Münsterländer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_063, name: Irish Setter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_064, name: Labradoodle, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.02.01_065, name: Goldendoodle, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

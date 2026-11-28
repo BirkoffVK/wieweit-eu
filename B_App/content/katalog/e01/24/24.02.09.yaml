@@ -15,40 +15,50 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 24 Sprache, Literatur & Redewendungen.xlsx#24.02
-stand: 2026-11-20
+quelle: 24 Sprache, Literatur & Redewendungen - prosirena verzija.xlsx#24.02
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 7
 frage_quelle: Nenne ein deutsches Wort für das Endstück eines Brotlaibs (z. B. Kanten, Scherzl, Knust).
 antworten:
-  - { code: 24.02.09_001, name: Kanten, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 24.02.09_002, name: Knust, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 24.02.09_003, name: Scherzl, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 24.02.09_004, name: Scherzerl, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 24.02.09_005, name: Kruste, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 24.02.09_006, name: Knäppchen, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 24.02.09_007, name: Knäuschen, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 24.02.09_008, name: Käppele, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 24.02.09_009, name: Knustchen, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 24.02.09_010, name: Knerzel, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 24.02.09_011, name: Ranft, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 24.02.09_012, name: Ränftel, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 24.02.09_013, name: Brotanschnitt, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 24.02.09_014, name: Brotendstück, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 24.02.09_015, name: Brotende, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 24.02.09_016, name: Endstück, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 24.02.09_017, name: Brotzipfel, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 24.02.09_018, name: Brotknäppchen, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 24.02.09_019, name: Knorz, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 24.02.09_020, name: Knaust, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 24.02.09_021, name: Knoorz, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
-  - { code: 24.02.09_022, name: Knieft, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
-  - { code: 24.02.09_023, name: Riebele, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
-  - { code: 24.02.09_024, name: Giggerle, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 24.02.09_025, name: Knurtz, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
-  - { code: 24.02.09_026, name: Scherf, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
-  - { code: 24.02.09_027, name: Kruscht, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
-  - { code: 24.02.09_028, name: Knäusle, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
+  - { code: 24.02.09_001, name: Kanten, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.09_002, name: Knust, aliase: [ Knustchen ], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.09_003, name: Scherzl, aliase: [ Scherzerl ], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.09_004, name: Scherzerl, aliase: [], pv_monat: 16541, status: Neaktivno, pv_quelle: rang }
+  - { code: 24.02.09_005, name: Kruste, aliase: [], pv_monat: 13564, status: Neaktivno, pv_quelle: rang }
+  - { code: 24.02.09_006, name: Knäppchen, aliase: [ Brotknäppchen ], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.09_007, name: Knäuschen, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.09_008, name: Käppele, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.09_009, name: Knustchen, aliase: [], pv_monat: 6132, status: Neaktivno, pv_quelle: rang }
+  - { code: 24.02.09_010, name: Knerzel, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 24.02.09_011, name: Ranft, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.09_012, name: Ränftel, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.09_013, name: Brotanschnitt, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.09_014, name: Brotendstück, aliase: [ Brotende ], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.09_015, name: Brotende, aliase: [], pv_monat: 1864, status: Neaktivno, pv_quelle: rang }
+  - { code: 24.02.09_016, name: Endstück, aliase: [], pv_monat: 1529, status: Neaktivno, pv_quelle: rang }
+  - { code: 24.02.09_017, name: Brotzipfel, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.09_018, name: Brotknäppchen, aliase: [], pv_monat: 1028, status: Neaktivno, pv_quelle: rang }
+  - { code: 24.02.09_019, name: Knorz, aliase: [ Knoorz ], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.09_020, name: Knaust, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.09_021, name: Knoorz, aliase: [], pv_monat: 567, status: Neaktivno, pv_quelle: rang }
+  - { code: 24.02.09_022, name: Knieft, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.09_023, name: Riebele, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.09_024, name: Giggerle, aliase: [], pv_monat: 312, status: Neaktivno, pv_quelle: rang, jackpot: true }
+  - { code: 24.02.09_025, name: Knurtz, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.09_026, name: Scherf, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.09_027, name: Kruscht, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.09_028, name: Knäusle, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.09_029, name: Kantenstück, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.09_030, name: Anschnitt, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.09_031, name: Rampft, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.09_032, name: Rämpftchen, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.09_033, name: Knorzen, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.09_034, name: Knärzchen, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.09_035, name: Kipf, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.09_036, name: Kipfel, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.09_037, name: Mürggu, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.09_038, name: Aahau, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }

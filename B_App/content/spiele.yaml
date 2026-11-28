@@ -10,12 +10,12 @@
 #   fr-FR …); zeitzone = vremenska zona domicilne države (promjena dana u ponoć). Regio igre bez tih polja nasljeđuju ih od glavne igre.
 # Svaka igra u jednom retku (čita i tools/netz.py, bez YAML biblioteke).
 spiele:
-  - { id: de, name: "Wie weit?", art: haupt, pfad: "/", start: "2026-11-16", sprache: de-DE, zeitzone: Europe/Berlin }
-  - { id: de-regio-nord, name: "Wie weit? Regio Nord", kurz: "Nord", art: regio, regio: nord, liga: R1, pfad: "/de/regio/nord/", start: "2026-11-20", laender: [SH, HH, HB, NI] }
-  - { id: de-regio-ost, name: "Wie weit? Regio Ost", kurz: "Ost", art: regio, regio: ost, pfad: "/de/regio/ost/", start: "2026-11-20", laender: [BE, BB, MV, SN, ST, TH] }
-  - { id: de-regio-west, name: "Wie weit? Regio West", kurz: "West", art: regio, regio: west, pfad: "/de/regio/west/", start: "2026-11-20", laender: [NW, RP, SL] }
-  - { id: de-regio-suedwest, name: "Wie weit? Regio Südwest", kurz: "Südwest", art: regio, regio: suedwest, pfad: "/de/regio/suedwest/", start: "2026-11-20", laender: [BW, HE] }
-  - { id: de-regio-bayern, name: "Wie weit? Regio Bayern", kurz: "Bayern", art: regio, regio: bayern, pfad: "/de/regio/bayern/", start: "2026-11-20", laender: [BY] }
+  - { id: de, name: "WieWeit?", art: haupt, pfad: "/", start: "2026-11-16", sprache: de-DE, zeitzone: Europe/Berlin }
+  - { id: de-regio-nord, name: "WieWeit? Regio Nord", kurz: "Nord", art: regio, regio: nord, liga: R1, pfad: "/de/regio/nord/", start: "2026-11-20", laender: [SH, HH, HB, NI] }
+  - { id: de-regio-ost, name: "WieWeit? Regio Ost", kurz: "Ost", art: regio, regio: ost, pfad: "/de/regio/ost/", start: "2026-11-20", laender: [BE, BB, MV, SN, ST, TH] }
+  - { id: de-regio-west, name: "WieWeit? Regio West", kurz: "West", art: regio, regio: west, pfad: "/de/regio/west/", start: "2026-11-20", laender: [NW, RP, SL] }
+  - { id: de-regio-suedwest, name: "WieWeit? Regio Südwest", kurz: "Südwest", art: regio, regio: suedwest, pfad: "/de/regio/suedwest/", start: "2026-11-20", laender: [BW, HE] }
+  - { id: de-regio-bayern, name: "WieWeit? Regio Bayern", kurz: "Bayern", art: regio, regio: bayern, pfad: "/de/regio/bayern/", start: "2026-11-20", laender: [BY] }
 
 # Pravila za svih 5 Regio igara (Claudeov prijedlog 20. 11. 2026 – Kresimir potvrđuje u testu).
 # Ostalo (vrijeme po pitanju, vozila, rijetkost …) kao u regeln.yaml; radar skaliran s ziel_km / 1000,

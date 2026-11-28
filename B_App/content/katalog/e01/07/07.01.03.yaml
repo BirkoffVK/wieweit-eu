@@ -15,34 +15,70 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 07 Berufe & Arbeitswelt.xlsx#07.01
-stand: 2026-11-20
+quelle: 07 Berufe & Arbeitswelt - prosirena verzija.xlsx#07.01
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 6
 frage_quelle: Nenne einen Beruf rund um Planung und Bauleitung.
 antworten:
-  - { code: 07.01.03_001, name: Architekt, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 07.01.03_002, name: Bauingenieur, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 07.01.03_003, name: Bauleiter, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 07.01.03_004, name: Bauzeichner, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 07.01.03_005, name: Bautechniker, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 07.01.03_006, name: Projektleiter, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 07.01.03_007, name: Statiker, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 07.01.03_008, name: Vermessungsingenieur, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 07.01.03_009, name: Vermessungstechniker, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 07.01.03_010, name: Bauplaner, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 07.01.03_011, name: Tragwerksplaner, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 07.01.03_012, name: Fachplaner, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 07.01.03_013, name: Bauüberwacher, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 07.01.03_014, name: Baukoordinator, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 07.01.03_015, name: Bauprojektmanager, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 07.01.03_016, name: Bauoberleiter, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 07.01.03_017, name: Baukalkulator, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 07.01.03_018, name: Baubetriebswirt, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 07.01.03_019, name: Sicherheits- und Gesundheitsschutzkoordinator, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 07.01.03_020, name: Bauabrechner, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 07.01.03_021, name: Polier, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
-  - { code: 07.01.03_022, name: Baukontrolleur, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 07.01.03_001, name: Architekt, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_002, name: Bauingenieur, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_003, name: Bauleiter, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_004, name: Bauzeichner, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_005, name: Bautechniker, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_006, name: Projektleiter, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_007, name: Statiker, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 07.01.03_008, name: Vermessungsingenieur, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_009, name: Vermessungstechniker, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_010, name: Bauplaner, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_011, name: Tragwerksplaner, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_012, name: Fachplaner, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_013, name: Bauüberwacher, aliase: [ Bauuberwacher ], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_014, name: Baukoordinator, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_015, name: Bauprojektmanager, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_016, name: Bauoberleiter, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_017, name: Baukalkulator, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_018, name: Baubetriebswirt, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_019, name: Sicherheits- und Gesundheitsschutzkoordinator, aliase: [ SiGeKo ], pv_monat: 843, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 07.01.03_020, name: Bauabrechner, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_021, name: Polier, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_022, name: Baukontrolleur, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_023, name: Innenarchitekt, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_024, name: Landschaftsarchitekt, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_025, name: Stadtplaner, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_026, name: Raumplaner, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_027, name: Verkehrsplaner, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_028, name: TGA-Planer, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_029, name: Elektroplaner, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_030, name: Brandschutzplaner, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_031, name: Bauphysiker, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_032, name: Energieberater, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_033, name: BIM-Manager, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_034, name: BIM-Koordinator, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_035, name: CAD-Konstrukteur, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_036, name: Technischer Zeichner, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_037, name: Technischer Systemplaner, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_038, name: Bauökonom, aliase: [ Bauokonom ], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_039, name: Baukostenplaner, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_040, name: Ausschreibungsmanager, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_041, name: Vergabemanager, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_042, name: Nachtragsmanager, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_043, name: Qualitätsmanager Bau, aliase: [ Qualitatsmanager Bau ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_044, name: Bausachverständiger, aliase: [ Bausachverstandiger ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_045, name: Baugutachter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_046, name: Prüfingenieur, aliase: [ Prufingenieur ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_047, name: Geotechniker, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_048, name: Bodengutachter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_049, name: Projektentwickler, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_050, name: Projektsteuerer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_051, name: Objektüberwacher, aliase: [ Objektuberwacher ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_052, name: Werkpolier, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_053, name: Oberbauleiter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_054, name: Teilbauleiter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_055, name: Baumanager, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_056, name: Immobilienentwickler, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_057, name: Umweltplaner, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.03_058, name: Schallschutzgutachter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

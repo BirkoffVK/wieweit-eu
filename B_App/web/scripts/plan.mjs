@@ -57,7 +57,7 @@ function yamlDateien(dir) {
 // (ona se ne troši). Dnevno: nijedna kategorija ni isti "basis" dvaput, barem jedna `kurzliste`
 // (koja nije zamijenjena). Prikazana kategorija smije se ponovno pojaviti tek nakon 30–60 dana (nasumično).
 // Dani se slažu redom dok ima sadržaja (najviše MAX_TAGE) – broj dana = rezerva.
-const MAX_TAGE = 40;
+const MAX_TAGE = 60; // 27. 11. 2026: zatvoreni test treba ≥ 45 dana rezerve (bilo 40)
 const PAUSE_MIN = 30, PAUSE_MAX = 60;
 const MIN = { leicht: 4, mittel: 2, schwer: 1 };
 const KATS = [];
@@ -114,12 +114,16 @@ function fahrtPlanen(t, heute, basisHeute) {
   for (const b of offen) zuweisung[b] = "leicht";
   const plan = {};
   const lokalH = new Set(heute), lokalB = new Set(basisHeute);
-  for (const b of mischen(BEREICHE)) {
+  // kratka lista: točno jedna dnevno, ciljano (27. 11.: nasumičan izbor ju je uz ~50 preostalih gotovo nikad pogodio → plan stao
+  // na danu 55 iako je pitanja bilo za 180). Bira se područje u kojem slobodna kratka lista ima traženu težinu; ako nema, dan ide bez nje.
+  const reihe = mischen(BEREICHE);
+  const kurzFrei = (b) => KATS.filter((k) => k.kurz && k.bereich === b && k.s === zuweisung[b] && k.frei <= t && !lokalH.has(k.id) && !lokalB.has(k.basis));
+  const kurzB = heute.size ? null : waehle(reihe.filter((b) => kurzFrei(b).length)) ?? null;
+  for (const b of reihe) {
     let pool = KATS.filter((k) => k.bereich === b && k.s === zuweisung[b] && k.frei <= t && !lokalH.has(k.id) && !lokalB.has(k.basis));
     if (!pool.length) return null;
-    // kratke liste štedimo: najviše jedna dnevno ako ima drugih
-    const kurzHeute = KATS.some((k) => k.kurz && lokalH.has(k.id));
-    if (kurzHeute && pool.some((k) => !k.kurz)) pool = pool.filter((k) => !k.kurz);
+    if (b === kurzB) pool = pool.filter((k) => k.kurz);
+    else if (pool.some((k) => !k.kurz)) pool = pool.filter((k) => !k.kurz); // kratke liste štedimo: najviše jedna dnevno
     const k = bester(pool);
     plan[b] = k;
     lokalH.add(k.id);
@@ -140,7 +144,7 @@ for (let t = 0; t < MAX_TAGE; t++) {
     const rueck = MIT_RUECK ? fahrtPlanen(t, hin.lokalH, hin.lokalB) : null;
     if (MIT_RUECK && !rueck) continue;
     const gezeigt = [hin, rueck].filter(Boolean).flatMap((f) => BEREICHE.filter((b) => b !== f.extra).map((b) => f.plan[b]));
-    if (!gezeigt.some((k) => k.kurz)) continue;
+    if (!gezeigt.some((k) => k.kurz) && KATS.some((k) => k.kurz && k.frei <= t)) continue; // bez kratke liste samo kad ih više nema
     tag = { hin, rueck, gezeigt };
   }
   if (!tag) break;
@@ -278,10 +282,14 @@ function waehleDreieck() {
     const pool = p < 3000 ? kandidaten.filter((k) => !gestern.has(k)) : kandidaten;
     // izbor iz manje korištenih: od nasumičnog uzorka uzmi najmanje korištene
     const uzorak = mischen(pool).slice(0, 24).sort((x, y) => einsatz[x] - einsatz[y]);
-    const a = uzorak[0];
-    const b = uzorak.find((x) => x !== a && luft(a, x) >= MIN_LUFT);
-    if (!b) continue;
-    const c = uzorak.find((x) => x !== a && x !== b && luft(a, x) >= MIN_LUFT && luft(b, x) >= MIN_LUFT);
+    // najmanje korištena stanica koja u uzorku ima dva partnera na ≥ MIN_LUFT; stanice u sredini Njemačke (Kassel,
+    // Göttingen, Erfurt …) ih imaju malo i prije su blokirale izbor (27. 11.: plan stao na danu 45 od 60)
+    let a = null, b = null, c = null;
+    for (const x of uzorak) {
+      const bb = uzorak.find((y) => y !== x && luft(x, y) >= MIN_LUFT);
+      const cc = bb && uzorak.find((y) => y !== x && y !== bb && luft(x, y) >= MIN_LUFT && luft(bb, y) >= MIN_LUFT);
+      if (cc) { a = x; b = bb; c = cc; break; }
+    }
     if (!c) continue;
     const st = mischen([a, b, c]);
     const trassen = {};

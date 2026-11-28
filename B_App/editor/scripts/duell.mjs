@@ -258,7 +258,9 @@ if (NUR_PRUEFEN) {
       console.log(`duell: ${name} – ${e.message}`);
       continue;
     }
-    const paket = zeilen.find((z) => z.paket)?.paket || name.replace(/^duell_|\.xlsx$/gi, "");
+    // 27. 11. 2026: paket = ime datoteke (duell_de_01_03_03.xlsx → de_01_03_03). Generator (duell-generator) u stupac „paket“ piše
+    // ime grupe (de-01) za sve podgrupe, pa su se datoteke iste grupe međusobno pregazile (481 umjesto ~5.000 pitanja).
+    const paket = name.replace(/^duell_|\.xlsx$/gi, "");
     const liga = zeilen.find((z) => z.liga)?.liga || "";
     if (!LIGEN.includes(liga)) {
       bericht.push(`## ${name}`, `**Nepoznata liga „${liga}“** – datoteka preskočena.`, "");
@@ -267,6 +269,7 @@ if (NUR_PRUEFEN) {
     const fragen = zeilen.map((z, i) => ({
       id: `duell_${paket}_${String(z.nr ?? i + 1).padStart(3, "0")}`,
       ...z,
+      paket,
       freigabe: false,
     }));
     auswerten(`${name} → ${liga}/${paket}`, fragen, liga);

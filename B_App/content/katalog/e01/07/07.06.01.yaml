@@ -15,33 +15,78 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
+status: bereit
 freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-16
+    spiel: de
+    tag: 31
 status_katalog: Spremno
-quelle: 07 Berufe & Arbeitswelt.xlsx#07.06
-stand: 2026-11-20
+quelle: 07 Berufe & Arbeitswelt - prosirena verzija.xlsx#07.06
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 8
 frage_quelle: Nenne einen typischen Beruf in der IT- oder Softwarebranche.
 antworten:
-  - { code: 07.06.01_001, name: Softwareentwickler, aliase: [ Software-Entwickler ], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 07.06.01_002, name: Programmierer, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 07.06.01_003, name: Informatiker, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 07.06.01_004, name: Webentwickler, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 07.06.01_005, name: Systemadministrator, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 07.06.01_006, name: IT-Support-Mitarbeiter, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 07.06.01_007, name: Netzwerkadministrator, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 07.06.01_008, name: IT-Sicherheitsanalyst, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 07.06.01_009, name: DevOps-Engineer, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 07.06.01_010, name: Datenbankadministrator, aliase: [ DBA ], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 07.06.01_011, name: Frontend-Entwickler, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 07.06.01_012, name: Backend-Entwickler, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 07.06.01_013, name: Full-Stack-Entwickler, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 07.06.01_014, name: Softwarearchitekt, aliase: [ Software-Architekt ], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 07.06.01_015, name: IT-Projektmanager, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 07.06.01_016, name: Cloud-Engineer, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 07.06.01_017, name: App-Entwickler, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 07.06.01_018, name: Systemingenieur, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 07.06.01_019, name: QA-Engineer, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 07.06.01_020, name: Testautomatisierer, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 07.06.01_021, name: IT-Berater, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 07.06.01_001, name: Softwareentwickler, aliase: [ Software-Entwickler, Developer, Dev ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_002, name: Programmierer, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_003, name: Informatiker, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_004, name: Webentwickler, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_005, name: Systemadministrator, aliase: [ Sysadmin, Admin ], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_006, name: IT-Support-Mitarbeiter, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_007, name: Netzwerkadministrator, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_008, name: IT-Sicherheitsanalyst, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_009, name: DevOps-Engineer, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_010, name: Datenbankadministrator, aliase: [ DBA ], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_011, name: Frontend-Entwickler, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_012, name: Backend-Entwickler, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_013, name: Full-Stack-Entwickler, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_014, name: Softwarearchitekt, aliase: [ Software-Architekt ], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_015, name: IT-Projektmanager, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_016, name: Cloud-Engineer, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 07.06.01_017, name: App-Entwickler, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_018, name: Systemingenieur, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_019, name: QA-Engineer, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_020, name: Testautomatisierer, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 07.06.01_021, name: IT-Berater, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_022, name: Fachinformatiker, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_023, name: Fachinformatiker für Anwendungsentwicklung, aliase: [ Fachinformatiker fur Anwendungsentwicklung ], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_024, name: Fachinformatiker für Systemintegration, aliase: [ Fachinformatiker fur Systemintegration ], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_025, name: IT-Systemelektroniker, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_026, name: IT-Systemkaufmann, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_027, name: Wirtschaftsinformatiker, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_028, name: Medieninformatiker, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_029, name: Bioinformatiker, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_030, name: Scrum-Master, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_031, name: Product-Owner, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_032, name: Agile-Coach, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_033, name: Softwaretester, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_034, name: IT-Auditor, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_035, name: Penetrationstester, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_036, name: Ethical Hacker, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_037, name: Security-Engineer, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_038, name: CISO, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_039, name: Cloud-Architekt, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_040, name: Enterprise-Architekt, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_041, name: Solution-Architekt, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_042, name: SAP-Berater, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_043, name: SAP-Entwickler, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_044, name: ERP-Berater, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_045, name: CRM-Berater, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_046, name: Data-Scientist, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_047, name: Data-Engineer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_048, name: Datenanalyst, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_049, name: Machine-Learning-Engineer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_050, name: KI-Entwickler, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_051, name: Embedded-Entwickler, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_052, name: Spieleentwickler, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_053, name: UX-Designer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_054, name: UI-Designer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_055, name: Webdesigner, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_056, name: Helpdesk-Mitarbeiter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_057, name: First-Level-Support, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_058, name: IT-Manager, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_059, name: IT-Leiter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_060, name: CTO, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_061, name: CIO, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.01_062, name: Site-Reliability-Engineer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

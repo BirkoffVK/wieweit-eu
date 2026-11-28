@@ -28,6 +28,7 @@ import { fahrgastOeffnen } from "./Konto";
 import { Tipp } from "./Tipp";
 
 import { fmtZahl, t, tn } from "@/lib/texte";
+import { useVersionSperre } from "@/lib/version";
 const text = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
 type Sicht = { art: "liste" } | { art: "neu" } | { art: "spiel"; id: string } | { art: "detail"; id: string };
@@ -122,6 +123,7 @@ function GruppeNeu({ ligaId, abbrechen, los }: { ligaId: string; abbrechen: () =
   const [themen, setThemen] = useState<string[]>([]);
   const [fehler, setFehler] = useState<string | null>(null);
   const [laeuft, setLaeuft] = useState(false);
+  useVersionSperre(true); // Sprint 40: nespremljen izbor protivnika i tema
   useEffect(() => {
     gruppeAngebot(ligaId)
       .then((x) => {
@@ -213,6 +215,7 @@ function GruppeNeu({ ligaId, abbrechen, los }: { ligaId: string; abbrechen: () =
 function GruppeSpiel({ id, zurueck }: { id: string; zurueck: () => void }) {
   const [f, setF] = useState<GruppeFrage | null>(null);
   const [fehler, setFehler] = useState<string | null>(null);
+  useVersionSperre(true); // Sprint 40: ne usred grupnog izazova
   const laden = useCallback(() => {
     setFehler(null);
     gruppeFrage(id)

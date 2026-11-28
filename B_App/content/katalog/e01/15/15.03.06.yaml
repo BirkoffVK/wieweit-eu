@@ -9,48 +9,78 @@ code: 15.03.06
 edition: "01"
 gruppe: "15"
 untergruppe: "15.03"
-frage: Nenne einen Bestandteil eines Brettspiels (z. B. Würfel, Spielfigur, Sanduhr).
+frage: Nenne einen Bestandteil eines Brettspiels.
 grenzen: null
 bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 15 Schule, Spiele & Kindheit.xlsx#15.03
-stand: 2026-11-20
+quelle: 15 Schule, Spiele & Kindheit - prosirena verzija.xlsx#15.03
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 9
-frage_quelle: Nenne einen Bestandteil eines Brettspiels (z. B. Würfel, Spielfigur, Sanduhr).
+frage_quelle: Nenne einen Bestandteil eines Brettspiels.
 antworten:
-  - { code: 15.03.06_001, name: Würfel, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 15.03.06_002, name: Spielfigur, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 15.03.06_003, name: Spielbrett, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 15.03.06_004, name: Spielkarte, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 15.03.06_005, name: Sanduhr, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 15.03.06_006, name: Spielgeld, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 15.03.06_007, name: Pöppel, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 15.03.06_008, name: Spielstein, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 15.03.06_009, name: Zählstein, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 15.03.06_010, name: Punkteblock, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 15.03.06_011, name: Wertungsleiste, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 15.03.06_012, name: Spielanleitung, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 15.03.06_013, name: Ereigniskarte, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 15.03.06_014, name: Aktionskarte, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 15.03.06_015, name: Figurenständer, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 15.03.06_016, name: Kartenhalter, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 15.03.06_017, name: Würfelbecher, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 15.03.06_018, name: Würfelturm, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 15.03.06_019, name: Spielplan, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 15.03.06_020, name: Drehscheibe, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 15.03.06_021, name: Holzmarker, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
-  - { code: 15.03.06_022, name: Ressourcenmarker, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
-  - { code: 15.03.06_023, name: Startfeld, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
-  - { code: 15.03.06_024, name: Zielfeld, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
-  - { code: 15.03.06_025, name: Plättchen, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
-  - { code: 15.03.06_026, name: Spielchip, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
-  - { code: 15.03.06_027, name: Spielertableau, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
-  - { code: 15.03.06_028, name: Spielertafel, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
-  - { code: 15.03.06_029, name: Kartenstapel, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
-  - { code: 15.03.06_030, name: Würfelablage, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 15.03.06_001, name: Würfel, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_002, name: Spielfigur, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_003, name: Spielbrett, aliase: [ Spielplan ], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_004, name: Spielkarte, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_005, name: Sanduhr, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_006, name: Spielgeld, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_007, name: Pöppel, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 15.03.06_008, name: Spielstein, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_009, name: Zählstein, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_010, name: Punkteblock, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_011, name: Wertungsleiste, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_012, name: Spielanleitung, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_013, name: Ereigniskarte, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_014, name: Aktionskarte, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_015, name: Figurenständer, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_016, name: Kartenhalter, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_017, name: Würfelbecher, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_018, name: Würfelturm, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 15.03.06_019, name: Spielplan, aliase: [], pv_monat: 843, status: Neaktivno, pv_quelle: rang }
+  - { code: 15.03.06_020, name: Drehscheibe, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_021, name: Holzmarker, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_022, name: Ressourcenmarker, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_023, name: Startfeld, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_024, name: Zielfeld, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_025, name: Plättchen, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_026, name: Spielchip, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_027, name: Spielertableau, aliase: [ Spielertafel ], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_028, name: Spielertafel, aliase: [], pv_monat: 141, status: Neaktivno, pv_quelle: rang }
+  - { code: 15.03.06_029, name: Kartenstapel, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_030, name: Würfelablage, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_031, name: Meeple, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_032, name: Spielmünze, aliase: [ Münze ], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_033, name: Geldschein, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_034, name: Spielschachtel, aliase: [ Schachtel ], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_035, name: Inlay, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_036, name: Regelheft, aliase: [ Spielregel ], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_037, name: Übersichtskarte, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_038, name: Sichtschirm, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_039, name: Kartenhülle, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_040, name: Ablagestapel, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_041, name: Nachziehstapel, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_042, name: Punktezähler, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_043, name: Rundenmarker, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_044, name: Startspielermarker, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_045, name: Spielmarker, aliase: [ Token ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_046, name: Hexfeld, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_047, name: Landschaftsplättchen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_048, name: Spielkegel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_049, name: Klingel, aliase: [ Glocke ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_050, name: Buzzer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_051, name: Stoffbeutel, aliase: [ Ziehbeutel ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_052, name: Notizblock, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_053, name: Bleistift, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_054, name: Kartenbox, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_055, name: Ereignisfeld, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_056, name: Gefängnisfeld, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_057, name: Drehzeiger, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_058, name: Holzwürfel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_059, name: Miniatur, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.06_060, name: Siegpunktmarker, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

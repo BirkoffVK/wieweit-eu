@@ -15,30 +15,65 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 02 DACH-Nachbarn & Europa.xlsx#02.02
-stand: 2026-11-19
+quelle: 02 DACH-Nachbarn & Europa - prosirena verzija.xlsx#02.02
+stand: 2026-11-27
 pv_zeitraum: 60 dana do 2026-11-19
 leichtigkeit: 5
 frage_quelle: Nenne eine Schweizer Stadt am Rhein oder an der Aare.
 antworten:
-  - { code: 02.02.09_008, name: Bern, aliase: [], pv_monat: 15570, pv_quelle: wiki, status: Pregled }
-  - { code: 02.02.09_001, name: Basel, aliase: [], pv_monat: 15060, pv_quelle: wiki, status: Pregled }
-  - { code: 02.02.09_002, name: Schaffhausen, aliase: [], pv_monat: 6630, pv_quelle: wiki, status: Pregled }
-  - { code: 02.02.09_013, name: Biel/Bienne, aliase: [], pv_monat: 4590, pv_quelle: wiki, status: Pregled }
-  - { code: 02.02.09_012, name: Solothurn, aliase: [], pv_monat: 4560, pv_quelle: wiki, status: Pregled }
-  - { code: 02.02.09_010, name: Aarau, aliase: [], pv_monat: 4020, pv_quelle: wiki, status: Pregled }
-  - { code: 02.02.09_009, name: Thun, aliase: [], pv_monat: 3930, pv_quelle: wiki, status: Pregled }
-  - { code: 02.02.09_011, name: Olten, aliase: [], pv_monat: 3330, pv_quelle: wiki, status: Pregled }
-  - { code: 02.02.09_018, name: Interlaken, aliase: [], pv_monat: 2895, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 02.02.09_004, name: Kreuzlingen, aliase: [], pv_monat: 2610, pv_quelle: wiki, status: Pregled }
-  - { code: 02.02.09_003, name: Stein am Rhein, aliase: [], pv_monat: 2265, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 02.02.09_005, name: Rheinfelden AG, aliase: [], pv_monat: 2100, pv_quelle: wiki, status: Pregled }
-  - { code: 02.02.09_014, name: Brugg AG, aliase: [], artikel: Brugg, pv_monat: 1560, pv_quelle: wiki, status: Pregled }
-  - { code: 02.02.09_007, name: Laufenburg AG, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Pregled }
-  - { code: 02.02.09_006, name: Eglisau, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Pregled }
-  - { code: 02.02.09_015, name: Büren an der Aare, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Pregled }
-  - { code: 02.02.09_016, name: Wangen an der Aare, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Pregled }
-  - { code: 02.02.09_017, name: Nidau, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Pregled }
+  - { code: 02.02.09_008, name: Bern, aliase: [], pv_monat: 15570, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.09_001, name: Basel, aliase: [], pv_monat: 15060, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.09_002, name: Schaffhausen, aliase: [], pv_monat: 6630, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.09_013, name: Biel/Bienne, aliase: [ Biel, Bienne ], pv_monat: 4590, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.09_012, name: Solothurn, aliase: [], pv_monat: 4560, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.09_010, name: Aarau, aliase: [], pv_monat: 4020, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.09_009, name: Thun, aliase: [], pv_monat: 3930, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.09_011, name: Olten, aliase: [], pv_monat: 3330, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.09_018, name: Interlaken, aliase: [], pv_monat: 2895, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.02.09_004, name: Kreuzlingen, aliase: [], pv_monat: 2610, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.09_003, name: Stein am Rhein, aliase: [], pv_monat: 2265, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.02.09_005, name: Rheinfelden AG, aliase: [ Rheinfelden ], pv_monat: 2100, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.09_014, name: Brugg AG, aliase: [ Brugg ], artikel: Brugg, pv_monat: 1560, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.09_007, name: Laufenburg AG, aliase: [ Laufenburg ], pv_monat: 1185, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.09_006, name: Eglisau, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.09_015, name: Büren an der Aare, aliase: [ Buren an der Aare, Büren, Buren ], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.09_016, name: Wangen an der Aare, aliase: [ Wangen ], pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.09_017, name: Nidau, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.09_019, name: Chur, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.09_020, name: Landquart, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.09_021, name: Maienfeld, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.09_022, name: Bad Ragaz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.09_023, name: Sargans, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.09_024, name: Buchs SG, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.09_025, name: Altstätten, aliase: [ Altstatten ], pv_monat: null, status: Aktivno }
+  - { code: 02.02.09_026, name: Diepoldsau, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.09_027, name: Rheineck, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.09_028, name: Rorschach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.09_029, name: Steckborn, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.09_030, name: Diessenhofen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.09_031, name: Neuhausen am Rheinfall, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.09_032, name: Rheinau, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.09_033, name: Kaiserstuhl AG, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.09_034, name: Bad Zurzach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.09_035, name: Koblenz AG, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.09_036, name: Möhlin, aliase: [ Mohlin ], pv_monat: null, status: Aktivno }
+  - { code: 02.02.09_037, name: Kaiseraugst, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.09_038, name: Pratteln, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.09_039, name: Muttenz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.09_040, name: Meiringen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.09_041, name: Brienz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.09_042, name: Münsingen, aliase: [ Munsingen ], pv_monat: null, status: Aktivno }
+  - { code: 02.02.09_043, name: Belp, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.09_044, name: Aarberg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.09_045, name: Lyss, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.09_046, name: Grenchen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.09_047, name: Aarburg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.09_048, name: Aarwangen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.09_049, name: Schönenwerd, aliase: [ Schonenwerd ], pv_monat: null, status: Aktivno }
+  - { code: 02.02.09_050, name: Buchs AG, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.09_051, name: Wildegg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.09_052, name: Klingnau, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.09_053, name: Döttingen, aliase: [ Dottingen ], pv_monat: null, status: Aktivno }

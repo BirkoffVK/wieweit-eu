@@ -15,41 +15,79 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 08 Küche, Haushalt & Garten.xlsx#08.05
-stand: 2026-11-20
+quelle: 08 Küche, Haushalt & Garten - prosirena verzija.xlsx#08.05
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 8
 frage_quelle: Nenne ein Hilfsmittel zur Ordnung im Kleiderschrank oder Abstellraum.
 antworten:
-  - { code: 08.05.07_001, name: Kleiderbügel, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 08.05.07_002, name: Kleiderstange, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 08.05.07_003, name: Schubladenorganizer, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 08.05.07_004, name: Aufbewahrungsbox, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 08.05.07_005, name: Schuhregal, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 08.05.07_006, name: Schuhkarton, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 08.05.07_007, name: Trennfach, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 08.05.07_008, name: Ordnungsbox, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 08.05.07_009, name: Vakuumbeutel, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 08.05.07_010, name: Kleiderhülle, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 08.05.07_011, name: Wäschekorb, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 08.05.07_012, name: Regal, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 08.05.07_013, name: Kleiderständer, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 08.05.07_014, name: Hängeorganizer, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 08.05.07_015, name: Schrankkorb, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 08.05.07_016, name: Fachtrenner, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 08.05.07_017, name: Kleiderhaken, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 08.05.07_018, name: Korb, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 08.05.07_019, name: Etikett, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 08.05.07_020, name: Aufbewahrungsbeutel, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 08.05.07_021, name: Schuhhalter, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
-  - { code: 08.05.07_022, name: Kleideraufbewahrungstasche, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
-  - { code: 08.05.07_023, name: Wäschebox, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
-  - { code: 08.05.07_024, name: Schubladeneinsatz, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
-  - { code: 08.05.07_025, name: Kleidersack, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
-  - { code: 08.05.07_026, name: Vorratsbox, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
-  - { code: 08.05.07_027, name: Hängekorb, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
-  - { code: 08.05.07_028, name: Stapelbox, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
-  - { code: 08.05.07_029, name: Unterbettbox, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 08.05.07_001, name: Kleiderbügel, aliase: [ Bügel, Bugel, Kleiderbugel ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_002, name: Kleiderstange, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_003, name: Schubladenorganizer, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_004, name: Aufbewahrungsbox, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_005, name: Schuhregal, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_006, name: Schuhkarton, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_007, name: Trennfach, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_008, name: Ordnungsbox, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_009, name: Vakuumbeutel, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 08.05.07_010, name: Kleiderhülle, aliase: [ Kleiderhulle ], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_011, name: Wäschekorb, aliase: [ Waschekorb ], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_012, name: Regal, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_013, name: Kleiderständer, aliase: [ Kleiderstander ], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_014, name: Hängeorganizer, aliase: [ Hangeorganizer ], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_015, name: Schrankkorb, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_016, name: Fachtrenner, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_017, name: Kleiderhaken, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_018, name: Korb, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_019, name: Etikett, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_020, name: Aufbewahrungsbeutel, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_021, name: Schuhhalter, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_022, name: Kleideraufbewahrungstasche, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_023, name: Wäschebox, aliase: [ Waschebox ], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_024, name: Schubladeneinsatz, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_025, name: Kleidersack, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_026, name: Vorratsbox, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_027, name: Hängekorb, aliase: [ Hangekorb ], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_028, name: Stapelbox, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_029, name: Unterbettbox, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 08.05.07_030, name: Hosenbügel, aliase: [ Hosenbugel ], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_031, name: Rockbügel, aliase: [ Rockbugel ], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_032, name: Krawattenhalter, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_033, name: Gürtelhalter, aliase: [ Gurtelhalter ], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_034, name: Schalhalter, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_035, name: Taschenorganizer, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_036, name: Schmuckkästchen, aliase: [ Schmuckkastchen ], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_037, name: Schmuckorganizer, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_038, name: Sockenorganizer, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_039, name: Unterwäsche-Organizer, aliase: [ Unterwasche-Organizer ], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_040, name: Faltbox, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_041, name: Stoffbox, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_042, name: Plastikbox, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_043, name: Eurobox, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_044, name: Klappbox, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_045, name: Kiste, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_046, name: Umzugskarton, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_047, name: Regalboden, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_048, name: Einlegeboden, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_049, name: Schwerlastregal, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_050, name: Kellerregal, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_051, name: Steckregal, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_052, name: Wandregal, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_053, name: Besenhalter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_054, name: Gerätehalter, aliase: [ Geratehalter ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_055, name: Werkzeughalter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_056, name: Lochwand, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_057, name: S-Haken, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_058, name: Türhaken, aliase: [ Turhaken ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_059, name: Türgarderobe, aliase: [ Turgarderobe ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_060, name: Schuhbox, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_061, name: Stiefelspanner, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_062, name: Beschriftungsgerät, aliase: [ Beschriftungsgerat ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_063, name: Aufkleber, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_064, name: Kabelbinder, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_065, name: Kabelbox, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_066, name: Rollcontainer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.05.07_067, name: Drehteller, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

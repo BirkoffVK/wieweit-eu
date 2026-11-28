@@ -15,42 +15,108 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 04 Seen, Berge & Natur.xlsx#04.05
-stand: 2026-11-19
+quelle: 04 Seen, Berge & Natur - prosirena verzija.xlsx#04.05
+stand: 2026-11-27
 pv_zeitraum: 60 dana do 2026-11-19
 leichtigkeit: 8
 frage_quelle: Nenne einen weltberühmten Nationalpark in Europa oder der Welt.
 antworten:
-  - { code: 04.05.04_001, name: Yellowstone-Nationalpark, aliase: [], pv_monat: 6570, pv_quelle: wiki, status: Pregled }
-  - { code: 04.05.04_003, name: Grand-Canyon-Nationalpark, aliase: [], artikel: Grand Canyon, pv_monat: 4290, pv_quelle: wiki, status: Pregled }
-  - { code: 04.05.04_002, name: Yosemite-Nationalpark, aliase: [], pv_monat: 3540, pv_quelle: wiki, status: Pregled }
-  - { code: 04.05.04_010, name: Kruger-Nationalpark, aliase: [], pv_monat: 3510, pv_quelle: wiki, status: Pregled }
-  - { code: 04.05.04_009, name: Serengeti-Nationalpark, aliase: [], artikel: Serengeti, pv_monat: 3000, pv_quelle: wiki, status: Pregled }
-  - { code: 04.05.04_004, name: Banff-Nationalpark, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Pregled }
-  - { code: 04.05.04_011, name: Etosha-Nationalpark, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Pregled }
-  - { code: 04.05.04_020, name: Nationalpark Krka, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Pregled }
-  - { code: 04.05.04_028, name: Nationalpark Timanfaya, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Pregled }
-  - { code: 04.05.04_022, name: Nationalpark Hohe Tauern, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Pregled }
-  - { code: 04.05.04_017, name: Kakadu-Nationalpark, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Pregled }
-  - { code: 04.05.04_005, name: Jasper-Nationalpark, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Pregled }
-  - { code: 04.05.04_029, name: Nationalpark Sarek, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Pregled }
-  - { code: 04.05.04_021, name: Nationalpark Triglav, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Pregled }
-  - { code: 04.05.04_012, name: Chobe-Nationalpark, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Pregled }
-  - { code: 04.05.04_018, name: Uluru-Kata-Tjuta-Nationalpark, aliase: [], artikel: Uluṟu-Kata-Tjuṯa-Nationalpark, pv_monat: 300, pv_quelle: wiki, status: Pregled }
-  - { code: 04.05.04_024, name: Nationalpark Gran Paradiso, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Pregled }
-  - { code: 04.05.04_015, name: Komodo-Nationalpark, aliase: [], artikel: Nationalpark Komodo, pv_monat: 285, pv_quelle: wiki, status: Pregled }
-  - { code: 04.05.04_016, name: Fiordland-Nationalpark, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Pregled }
-  - { code: 04.05.04_023, name: Nationalpark Cinque Terre, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Pregled }
-  - { code: 04.05.04_025, name: Nationalpark Vatnajökull, aliase: [], artikel: Vatnajökull-Nationalpark, pv_monat: 180, pv_quelle: wiki, status: Pregled }
-  - { code: 04.05.04_013, name: Kilimandscharo-Nationalpark, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Pregled }
-  - { code: 04.05.04_006, name: Torres-del-Paine-Nationalpark, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 04.05.04_007, name: Los-Glaciares-Nationalpark, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 04.05.04_008, name: Iguazú-Nationalpark, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 04.05.04_014, name: Galápagos-Nationalpark, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled, jackpot: true }
-  - { code: 04.05.04_019, name: Plitvicer-Seen-Nationalpark, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled, jackpot: true }
-  - { code: 04.05.04_026, name: Thingvellir-Nationalpark, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 04.05.04_027, name: Nationalpark Teide, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 04.05.04_030, name: Nationalpark Jotunheimen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 04.05.04_001, name: Yellowstone-Nationalpark, aliase: [ Yellowstone ], pv_monat: 6570, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.04_003, name: Grand-Canyon-Nationalpark, aliase: [ Grand-Canyon ], artikel: Grand Canyon, pv_monat: 4290, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.04_002, name: Yosemite-Nationalpark, aliase: [ Yosemite ], pv_monat: 3540, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.04_010, name: Kruger-Nationalpark, aliase: [ Kruger ], pv_monat: 3510, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.04_009, name: Serengeti-Nationalpark, aliase: [ Serengeti ], artikel: Serengeti, pv_monat: 3000, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.04_004, name: Banff-Nationalpark, aliase: [ Banff ], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.04_011, name: Etosha-Nationalpark, aliase: [ Etosha ], pv_monat: 1125, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.04_020, name: Nationalpark Krka, aliase: [ Krka ], pv_monat: 1005, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.04_028, name: Nationalpark Timanfaya, aliase: [ Timanfaya ], pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.04_022, name: Nationalpark Hohe Tauern, aliase: [ Hohe Tauern ], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.04_017, name: Kakadu-Nationalpark, aliase: [ Kakadu ], pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.04_005, name: Jasper-Nationalpark, aliase: [ Jasper ], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.04_029, name: Nationalpark Sarek, aliase: [ Sarek ], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.04_021, name: Nationalpark Triglav, aliase: [ Triglav ], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.04_012, name: Chobe-Nationalpark, aliase: [ Chobe ], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.04_018, name: Uluru-Kata-Tjuta-Nationalpark, aliase: [ Uluru-Kata-Tjuta ], artikel: Uluṟu-Kata-Tjuṯa-Nationalpark, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.04_024, name: Nationalpark Gran Paradiso, aliase: [ Gran Paradiso ], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.04_015, name: Komodo-Nationalpark, aliase: [ Komodo ], artikel: Nationalpark Komodo, pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.04_016, name: Fiordland-Nationalpark, aliase: [ Fiordland ], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.04_023, name: Nationalpark Cinque Terre, aliase: [ Cinque Terre ], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.04_025, name: Nationalpark Vatnajökull, aliase: [ Nationalpark Vatnajokull, Vatnajökull, Vatnajokull ], artikel: Vatnajökull-Nationalpark, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.04_013, name: Kilimandscharo-Nationalpark, aliase: [ Kilimandscharo ], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.04_006, name: Torres-del-Paine-Nationalpark, aliase: [ Torres-del-Paine ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 04.05.04_007, name: Los-Glaciares-Nationalpark, aliase: [ Los-Glaciares ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 04.05.04_008, name: Iguazú-Nationalpark, aliase: [ Iguazú ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 04.05.04_014, name: Galápagos-Nationalpark, aliase: [ Galápagos ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 04.05.04_019, name: Plitvicer-Seen-Nationalpark, aliase: [ Plitvicer-Seen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 04.05.04_026, name: Thingvellir-Nationalpark, aliase: [ Thingvellir ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 04.05.04_027, name: Nationalpark Teide, aliase: [ Teide ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 04.05.04_030, name: Nationalpark Jotunheimen, aliase: [ Jotunheimen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 04.05.04_031, name: Zion-Nationalpark, aliase: [ Zion ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_032, name: Bryce-Canyon-Nationalpark, aliase: [ Bryce-Canyon ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_033, name: Arches-Nationalpark, aliase: [ Arches ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_034, name: Death-Valley-Nationalpark, aliase: [ Death-Valley ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_035, name: Joshua-Tree-Nationalpark, aliase: [ Joshua-Tree ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_036, name: Sequoia-Nationalpark, aliase: [ Sequoia ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_037, name: Everglades-Nationalpark, aliase: [ Everglades ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_038, name: Glacier-Nationalpark, aliase: [ Glacier ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_039, name: Grand-Teton-Nationalpark, aliase: [ Grand-Teton ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_040, name: Denali-Nationalpark, aliase: [ Denali ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_041, name: Rocky-Mountain-Nationalpark, aliase: [ Rocky-Mountain ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_042, name: Great-Smoky-Mountains-Nationalpark, aliase: [ Great-Smoky-Mountains ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_043, name: Acadia-Nationalpark, aliase: [ Acadia ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_044, name: Olympic-Nationalpark, aliase: [ Olympic ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_045, name: Badlands-Nationalpark, aliase: [ Badlands ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_046, name: Canyonlands-Nationalpark, aliase: [ Canyonlands ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_047, name: Capitol-Reef-Nationalpark, aliase: [ Capitol-Reef ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_048, name: Hawaii-Volcanoes-Nationalpark, aliase: [ Hawaii-Volcanoes ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_049, name: Yoho-Nationalpark, aliase: [ Yoho ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_050, name: Waterton-Lakes-Nationalpark, aliase: [ Waterton-Lakes ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_051, name: Masai-Mara-Nationalpark, aliase: [ Masai-Mara ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_052, name: Amboseli-Nationalpark, aliase: [ Amboseli ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_053, name: Tsavo-Nationalpark, aliase: [ Tsavo ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_054, name: Tarangire-Nationalpark, aliase: [ Tarangire ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_055, name: Hwange-Nationalpark, aliase: [ Hwange ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_056, name: Addo-Elephant-Nationalpark, aliase: [ Addo-Elephant ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_057, name: Tafelberg-Nationalpark, aliase: [ Tafelberg ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_058, name: Namib-Naukluft-Nationalpark, aliase: [ Namib-Naukluft ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_059, name: Tongariro-Nationalpark, aliase: [ Tongariro ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_060, name: Abel-Tasman-Nationalpark, aliase: [ Abel-Tasman ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_061, name: Mount-Cook-Nationalpark, aliase: [ Mount-Cook ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_062, name: Blue-Mountains-Nationalpark, aliase: [ Blue-Mountains ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_063, name: Daintree-Nationalpark, aliase: [ Daintree ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_064, name: Great-Barrier-Reef-Marine-Park, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_065, name: Corbett-Nationalpark, aliase: [ Corbett ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_066, name: Ranthambore-Nationalpark, aliase: [ Ranthambore ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_067, name: Kaziranga-Nationalpark, aliase: [ Kaziranga ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_068, name: Chitwan-Nationalpark, aliase: [ Chitwan ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_069, name: Sagarmatha-Nationalpark, aliase: [ Sagarmatha ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_070, name: Fuji-Hakone-Izu-Nationalpark, aliase: [ Fuji-Hakone-Izu ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_071, name: Zhangjiajie-Nationalpark, aliase: [ Zhangjiajie ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_072, name: Tikal-Nationalpark, aliase: [ Tikal ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_073, name: Manuel-Antonio-Nationalpark, aliase: [ Manuel-Antonio ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_074, name: Corcovado-Nationalpark, aliase: [ Corcovado ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_075, name: Tierra-del-Fuego-Nationalpark, aliase: [ Tierra-del-Fuego ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_076, name: Lake-District-Nationalpark, aliase: [ Lake-District ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_077, name: Snowdonia-Nationalpark, aliase: [ Snowdonia ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_078, name: Cairngorms-Nationalpark, aliase: [ Cairngorms ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_079, name: Peak-District-Nationalpark, aliase: [ Peak-District ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_080, name: Nationalpark Abisko, aliase: [ Abisko ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_081, name: Nationalpark Hardangervidda, aliase: [ Hardangervidda ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_082, name: Nationalpark Rondane, aliase: [ Rondane ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_083, name: Nationalpark Picos de Europa, aliase: [ Picos de Europa ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_084, name: Nationalpark Ordesa y Monte Perdido, aliase: [ Ordesa y Monte Perdido ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_085, name: Nationalpark Doñana, aliase: [ Doñana ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_086, name: Nationalpark Sierra Nevada, aliase: [ Sierra Nevada ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_087, name: Nationalpark Stelvio, aliase: [ Stelvio ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_088, name: Nationalpark Dolomiti Bellunesi, aliase: [ Dolomiti Bellunesi ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_089, name: Nationalpark Calanques, aliase: [ Calanques ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_090, name: Nationalpark Mercantour, aliase: [ Mercantour ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_091, name: Nationalpark Paklenica, aliase: [ Paklenica ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_092, name: Nationalpark Kornaten, aliase: [ Kornaten ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_093, name: Nationalpark Mljet, aliase: [ Mljet ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_094, name: Nationalpark Durmitor, aliase: [ Durmitor ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_095, name: Nationalpark Pirin, aliase: [ Pirin ], pv_monat: null, status: Aktivno }
+  - { code: 04.05.04_096, name: Nationalpark Hohe Tatra, aliase: [ Hohe Tatra ], pv_monat: null, status: Aktivno }

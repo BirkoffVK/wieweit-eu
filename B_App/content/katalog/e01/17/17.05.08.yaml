@@ -9,47 +9,72 @@ code: 17.05.08
 edition: "01"
 gruppe: "17"
 untergruppe: "17.05"
-frage: Nenne ein Familienfest oder Lebensereignis (z. B. Taufe, Einschulung, Abitur).
+frage: Nenne ein Familienfest oder Lebensereignis.
 grenzen: null
 bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 17 Traditionen, Feste & Jahreszeiten.xlsx#17.05
-stand: 2026-11-20
+quelle: 17 Traditionen, Feste & Jahreszeiten - prosirena verzija.xlsx#17.05
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 10
-frage_quelle: Nenne ein Familienfest oder Lebensereignis (z. B. Taufe, Einschulung, Abitur).
+frage_quelle: Nenne ein Familienfest oder Lebensereignis.
 antworten:
-  - { code: 17.05.08_001, name: Geburtstag, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 17.05.08_002, name: Taufe, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 17.05.08_003, name: Einschulung, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 17.05.08_004, name: Erster Schultag, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 17.05.08_005, name: Kommunion, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 17.05.08_006, name: Konfirmation, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 17.05.08_007, name: Firmung, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 17.05.08_008, name: Jugendweihe, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 17.05.08_009, name: Abitur, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 17.05.08_010, name: Schulabschluss, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 17.05.08_011, name: Hochzeit, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 17.05.08_012, name: Verlobung, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 17.05.08_013, name: Polterabend, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 17.05.08_014, name: Silberhochzeit, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 17.05.08_015, name: Goldene Hochzeit, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 17.05.08_016, name: Geburt, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 17.05.08_017, name: Babyparty, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 17.05.08_018, name: Babyshower, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 17.05.08_019, name: Junggesellenabschied, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 17.05.08_020, name: Hochzeitsjubiläum, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 17.05.08_021, name: Runder Geburtstag, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
-  - { code: 17.05.08_022, name: Studienabschluss, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
-  - { code: 17.05.08_023, name: Ausbildungabschluss, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
-  - { code: 17.05.08_024, name: Ruhestand, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
-  - { code: 17.05.08_025, name: Renteneintritt, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
-  - { code: 17.05.08_026, name: Umzug, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
-  - { code: 17.05.08_027, name: Einweihungsfeier, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
-  - { code: 17.05.08_028, name: Namensfeier, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 17.05.08_029, name: Willkommensfest, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
+  - { code: 17.05.08_001, name: Geburtstag, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_002, name: Taufe, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_003, name: Einschulung, aliase: [ Erster Schultag ], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_004, name: Erster Schultag, aliase: [], pv_monat: 16541, status: Neaktivno, pv_quelle: rang }
+  - { code: 17.05.08_005, name: Kommunion, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_006, name: Konfirmation, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_007, name: Firmung, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_008, name: Jugendweihe, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_009, name: Abitur, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_010, name: Schulabschluss, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_011, name: Hochzeit, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_012, name: Verlobung, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_013, name: Polterabend, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_014, name: Silberhochzeit, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_015, name: Goldene Hochzeit, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_016, name: Geburt, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_017, name: Babyparty, aliase: [ Babyshower, Baby Shower ], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_018, name: Babyshower, aliase: [], pv_monat: 1028, status: Neaktivno, pv_quelle: rang }
+  - { code: 17.05.08_019, name: Junggesellenabschied, aliase: [ JGA ], pv_monat: 843, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 17.05.08_020, name: Hochzeitsjubiläum, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_021, name: Runder Geburtstag, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_022, name: Studienabschluss, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_023, name: Ausbildungsabschluss, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_024, name: Ruhestand, aliase: [ Renteneintritt, Rente ], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_025, name: Renteneintritt, aliase: [], pv_monat: 256, status: Neaktivno, pv_quelle: rang }
+  - { code: 17.05.08_026, name: Umzug, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_027, name: Einweihungsfeier, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_028, name: Namensfeier, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 17.05.08_029, name: Willkommensfest, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_030, name: Volljährigkeit, aliase: [ 18. Geburtstag ], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_031, name: Diamantene Hochzeit, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_032, name: Richtfest, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_033, name: Hauskauf, aliase: [ Hausbau ], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_034, name: Führerschein, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_035, name: Berufseinstieg, aliase: [ Erster Job ], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_036, name: Beförderung, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_037, name: Dienstjubiläum, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_038, name: Firmenjubiläum, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_039, name: Familientreffen, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_040, name: Klassentreffen, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_041, name: Weihnachten, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_042, name: Ostern, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_043, name: Silvester, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_044, name: Muttertag, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_045, name: Vatertag, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_046, name: Namenstag, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_047, name: Bar Mizwa, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_048, name: Bat Mizwa, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_049, name: Beschneidungsfest, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_050, name: Beerdigung, aliase: [ Trauerfeier ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_051, name: Abschiedsfeier, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_052, name: Gartenparty, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_053, name: Sommerfest, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.05.08_054, name: Promotion, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

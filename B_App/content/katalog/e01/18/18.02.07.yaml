@@ -15,37 +15,72 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 18 Fußball – Vereine, Stadien & Legenden.xlsx#18.02
-stand: 2026-11-20
+quelle: 18 Fußball – Vereine, Stadien & Legenden - prosirena verzija.xlsx#18.02
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 8
 frage_quelle: Nenne einen bekannten Fußballverein aus Frankreich, den Niederlanden oder Portugal.
 antworten:
-  - { code: 18.02.07_001, name: Paris Saint-Germain, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 18.02.07_002, name: Olympique Marseille, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 18.02.07_003, name: Olympique Lyon, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 18.02.07_004, name: AS Monaco, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 18.02.07_005, name: OSC Lille, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 18.02.07_006, name: RC Lens, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 18.02.07_007, name: OGC Nizza, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 18.02.07_008, name: FC Nantes, aliase: [ Nantes ], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 18.02.07_009, name: Stade Rennes, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 18.02.07_010, name: AS Saint-Étienne, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 18.02.07_011, name: Girondins Bordeaux, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 18.02.07_012, name: Ajax Amsterdam, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 18.02.07_013, name: PSV Eindhoven, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 18.02.07_014, name: Feyenoord Rotterdam, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 18.02.07_015, name: AZ Alkmaar, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 18.02.07_016, name: FC Twente, aliase: [ Twente ], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 18.02.07_017, name: FC Utrecht, aliase: [ Utrecht ], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 18.02.07_018, name: SC Heerenveen, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 18.02.07_019, name: Sparta Rotterdam, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 18.02.07_020, name: FC Porto, aliase: [ Porto ], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 18.02.07_021, name: Benfica Lissabon, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
-  - { code: 18.02.07_022, name: Sporting Lissabon, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
-  - { code: 18.02.07_023, name: Sporting Braga, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
-  - { code: 18.02.07_024, name: Vitória Guimarães, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
-  - { code: 18.02.07_025, name: Boavista Porto, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 18.02.07_001, name: Paris Saint-Germain, aliase: [ PSG ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_002, name: Olympique Marseille, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_003, name: Olympique Lyon, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_004, name: AS Monaco, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_005, name: OSC Lille, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_006, name: RC Lens, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_007, name: OGC Nizza, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_008, name: FC Nantes, aliase: [ Nantes ], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_009, name: Stade Rennes, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_010, name: AS Saint-Étienne, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_011, name: Girondins Bordeaux, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_012, name: Ajax Amsterdam, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_013, name: PSV Eindhoven, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_014, name: Feyenoord Rotterdam, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_015, name: AZ Alkmaar, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_016, name: FC Twente, aliase: [ Twente ], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_017, name: FC Utrecht, aliase: [ Utrecht ], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_018, name: SC Heerenveen, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_019, name: Sparta Rotterdam, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 18.02.07_020, name: FC Porto, aliase: [ Porto ], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_021, name: Benfica Lissabon, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_022, name: Sporting Lissabon, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_023, name: Sporting Braga, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_024, name: Vitória Guimarães, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_025, name: Boavista Porto, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 18.02.07_026, name: Stade Brest, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_027, name: Stade Reims, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_028, name: RC Straßburg, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_029, name: FC Toulouse, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_030, name: HSC Montpellier, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_031, name: AJ Auxerre, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_032, name: FC Lorient, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_033, name: FC Metz, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_034, name: SCO Angers, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_035, name: Le Havre AC, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_036, name: SM Caen, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_037, name: FC Sochaux, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_038, name: AS Nancy, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_039, name: SC Bastia, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_040, name: NEC Nijmegen, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_041, name: Vitesse Arnheim, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_042, name: FC Groningen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_043, name: Willem II Tilburg, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_044, name: NAC Breda, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_045, name: Roda JC Kerkrade, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_046, name: Go Ahead Eagles, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_047, name: Fortuna Sittard, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_048, name: PEC Zwolle, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_049, name: Heracles Almelo, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_050, name: RKC Waalwijk, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_051, name: ADO Den Haag, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_052, name: Rio Ave FC, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_053, name: FC Famalicão, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_054, name: Gil Vicente FC, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_055, name: GD Estoril Praia, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_056, name: Marítimo Funchal, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_057, name: Belenenses Lissabon, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_058, name: FC Paços de Ferreira, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_059, name: Moreirense FC, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.02.07_060, name: CD Santa Clara, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

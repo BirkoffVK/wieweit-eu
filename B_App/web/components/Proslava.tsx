@@ -6,14 +6,35 @@
 // Baza pamti dan proslave (profiles.proslava_tag) i do kada su nove razine viđene (erfolge_gesehen) – erfolge_neu / erfolge_gefeiert.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Abzeichen, fuell, stufeName } from "./Erfolge";
-import { ANSICHT_EVENT, fahrgastOeffnen } from "./Konto";
+import { ANSICHT_EVENT } from "./Konto";
 import { klang } from "@/lib/klang";
 import { teilenMeldung, teilenOderKopieren } from "@/lib/teilen";
-import { DUELL_EVENT, ERFOLGE_PRUEFEN, SERVER_AKTIV, erfolgeGefeiert, erfolgeNeu, type ErfolgeNeu } from "@/lib/server";
+import { DUELL_EVENT, ERFOLGE_PRUEFEN, SERVER_AKTIV, erfolgeGefeiert, erfolgeNeu, meinFortschritt, type ErfolgNeuZeile, type ErfolgeNeu } from "@/lib/server";
 import { heuteDatum } from "@/lib/speicher";
 import { t, tn } from "@/lib/texte";
 
 const FERTIG = "wieweit:proslava:tag"; // danas već slavljeno (ovaj preglednik) – bez daljnjih upita do sutra
+// 27. 11. 2026 (zahtjev Kresimira): testni gumb u Fahrgastu (samo TESTMODUS) prisilno pokreće proslavu –
+// najviša dosegnuta razina igrača iz mein_fortschritt; ne dira bazu (bez erfolge_gefeiert) ni oznaku „danas slavljeno“
+// naslov retka: Erfolg „Name · Razina“, stavka zbirke samo ime
+const zeilenTitel = (z: ErfolgNeuZeile) => (z.teil ? z.name : [z.name, stufeName(z.stufe)].join(" · "));
+export const PROSLAVA_TEST = "wieweit:proslava-test";
+async function testDaten(): Promise<ErfolgeNeu | null> {
+  const m = await meinFortschritt();
+  const fam = (m?.familien ?? []).filter((f) => !f.verdeckt && f.name && f.stufen?.length);
+  if (!fam.length) return null;
+  const dosegnute = fam.filter((f) => f.stufe > 0);
+  const liste: ErfolgNeuZeile[] = [...(dosegnute.length ? dosegnute : fam.slice(0, 1))]
+    .sort((a, b) => b.stufe - a.stufe)
+    .slice(0, 40)
+    .map((f) => {
+      const stufe = Math.max(1, f.stufe);
+      const prag = f.stufen?.[stufe - 1] ?? null;
+      const text = (prag === 1 && f.text_eins ? f.text_eins : f.text) ?? "";
+      return { id: f.id, name: f.name ?? "", gruppe: f.gruppe, ikona: f.ikona, teil: false, seite: f.id, stufe, prag, text };
+    });
+  return { feiern: true, anzahl: liste.length, haupt: liste[0], liste };
+}
 const KONFETTI = ["#F2B705", "#1C6E8C", "#E8743B", "#3FAD6A", "#B0386E", "#5B3F8C"];
 
 // usred vožnje (pitanja) ne prekidati – zaglavlje vožnje je vidljivo
@@ -29,6 +50,7 @@ const heuteFertig = () => {
 export function ProslavaHost() {
   const [neu, setNeu] = useState<ErfolgeNeu | null>(null);
   const [meldung, setMeldung] = useState<string | null>(null);
+  const [liste, setListe] = useState(false); // 37-08b: drugi dijalog s popisom svih novih Erfolga
   const zuletzt = useRef(0);
   const weiterRef = useRef<HTMLButtonElement>(null);
 
@@ -68,12 +90,24 @@ export function ProslavaHost() {
     const sofort = () => void pruefen(true);
     const spaeter = () => void pruefen();
     const sichtbar = () => !document.hidden && void pruefen();
+    const test = () => {
+      testDaten()
+        .then((n) => {
+          if (n) {
+            setNeu(n);
+            klang("erfolg");
+          }
+        })
+        .catch(() => {});
+    };
+    window.addEventListener(PROSLAVA_TEST, test);
     window.addEventListener(ERFOLGE_PRUEFEN, sofort);
     window.addEventListener(ANSICHT_EVENT, spaeter);
     window.addEventListener(DUELL_EVENT, spaeter);
     document.addEventListener("visibilitychange", sichtbar);
     return () => {
       window.clearTimeout(prvi);
+      window.removeEventListener(PROSLAVA_TEST, test);
       window.removeEventListener(ERFOLGE_PRUEFEN, sofort);
       window.removeEventListener(ANSICHT_EVENT, spaeter);
       window.removeEventListener(DUELL_EVENT, spaeter);
@@ -82,12 +116,16 @@ export function ProslavaHost() {
   }, [pruefen]);
 
   useEffect(() => {
+    if (!neu) setListe(false);
+  }, [neu]);
+
+  useEffect(() => {
     if (!neu) return;
     weiterRef.current?.focus();
     const zu = (e: KeyboardEvent) => e.key === "Escape" && setNeu(null);
     document.addEventListener("keydown", zu);
     return () => document.removeEventListener("keydown", zu);
-  }, [neu]);
+  }, [neu, liste]);
 
   if (!neu?.haupt) return null;
   const h = neu.haupt;
@@ -98,6 +136,37 @@ export function ProslavaHost() {
     const url = `${window.location.origin}/de/erfolge/${h.seite}/`;
     const r = await teilenOderKopieren({ title: t("proslava.teilen_titel"), text: t("proslava.teilen_text", { erfolg: titel }), url });
     setMeldung(teilenMeldung(r));
+  }
+  if (liste) {
+    const zeilen = neu.liste?.length ? neu.liste : [h];
+    return (
+      <div className="proslava-grund" onClick={(e) => e.target === e.currentTarget && setNeu(null)}>
+        <div className="proslava proslava-liste" role="dialog" aria-modal="true" aria-labelledby="proslava-liste-titel">
+          <p className="proslava-kopf" id="proslava-liste-titel">
+            {tn("proslava.liste_titel", zeilen.length)}
+          </p>
+          <ul className="pl-zeilen">
+            {zeilen.map((z) => (
+              <li key={z.id}>
+                <Abzeichen ikona={z.ikona} stufe={z.stufe ?? 6} groesse={48} />
+                <span>
+                  <b>{zeilenTitel(z)}</b>
+                  <small className="leise">{z.teil ? t("proslava.neues_andenken") : fuell(z.text, z.prag)}</small>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <div className="proslava-knoepfe">
+            <button className="knopf" onClick={() => setListe(false)}>
+              {t("allgemein.zurueck")}
+            </button>
+            <button className="knopf haupt" ref={weiterRef} onClick={() => setNeu(null)}>
+              {t("proslava.weiter")}
+            </button>
+          </div>
+        </div>
+      </div>
+    );
   }
   return (
     <div className="proslava-grund" onClick={(e) => e.target === e.currentTarget && setNeu(null)}>
@@ -112,13 +181,9 @@ export function ProslavaHost() {
         <h2 id="proslava-titel">{titel}</h2>
         <p className="leise">{fuell(h.text, h.prag)}</p>
         {weitere > 0 && (
-          <button
-            className="link-knopf"
-            onClick={() => {
-              setNeu(null);
-              fahrgastOeffnen("erfolge");
-            }}
-          >
+          // 37-08b (odluka Kresimira 27. 11. 2026): proslava je nešto posebno – „+N weitere“ otvara drugi dijalog s popisom svih novih,
+          // ne običnu stranicu Erfolge
+          <button className="link-knopf" onClick={() => setListe(true)}>
             {tn("proslava.weitere", weitere)}
           </button>
         )}

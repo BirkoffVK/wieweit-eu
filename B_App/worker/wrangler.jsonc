@@ -5,6 +5,8 @@
   "name": "wieweit",
   "main": "src/index.ts",
   "compatibility_date": "2025-09-01",
+  // 44-01: AsyncLocalStorage – jezik sučelja po zahtjevu (src/texte.ts)
+  "compatibility_flags": ["nodejs_als"],
   "assets": {
     "directory": "../web/out",
     "binding": "ASSETS",
@@ -12,7 +14,7 @@
     "not_found_handling": "none"
   },
   "vars": {
-    "SUPABASE_URL": "https://fjbgvvpywfjjprdkdnxv.supabase.co",
+    "SUPABASE_URL": "https://auth.wieweit.com",
     // "1" tek kod objave (posao prije objave, Sprint 08): do tada sve stranice noindex i robots.txt Disallow
     "INDEXIEREN": "0",
     // Sprint 22: token Cloudflare Web Analytics (javni, stoji u stranici; Cloudflare → Web Analytics → Add a site).

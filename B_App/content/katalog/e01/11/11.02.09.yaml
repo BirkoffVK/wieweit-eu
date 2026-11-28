@@ -9,39 +9,63 @@ code: 11.02.09
 edition: "01"
 gruppe: "11"
 untergruppe: "11.02"
-frage: Nenne eine Zahnart im menschlichen Gebiss (z. B. Backenzahn).
+frage: Nenne eine Zahnart im menschlichen Gebiss.
 grenzen: null
 bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 11 Gesundheit, Medizin & Körperpflege.xlsx#11.02
-stand: 2026-11-20
+quelle: 11 Gesundheit, Medizin & Körperpflege - prosirena verzija.xlsx#11.02
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 9
-frage_quelle: Nenne eine Zahnart im menschlichen Gebiss (z. B. Backenzahn).
+frage_quelle: Nenne eine Zahnart im menschlichen Gebiss.
 antworten:
-  - { code: 11.02.09_001, name: Schneidezahn, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 11.02.09_002, name: Eckzahn, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 11.02.09_003, name: Backenzahn, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 11.02.09_004, name: Mahlzahn, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 11.02.09_005, name: Vormahlzahn, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 11.02.09_006, name: Prämolar, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 11.02.09_007, name: Molar, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 11.02.09_008, name: Weisheitszahn, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 11.02.09_009, name: Dritter Molar, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 11.02.09_010, name: Milchschneidezahn, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 11.02.09_011, name: Milcheckzahn, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 11.02.09_012, name: Milchbackenzahn, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 11.02.09_013, name: Oberer Schneidezahn, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 11.02.09_014, name: Unterer Schneidezahn, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 11.02.09_015, name: Seitlicher Schneidezahn, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 11.02.09_016, name: Mittlerer Schneidezahn, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 11.02.09_017, name: Erster Backenzahn, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 11.02.09_018, name: Zweiter Backenzahn, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 11.02.09_019, name: Erster Prämolar, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 11.02.09_020, name: Zweiter Prämolar, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 11.02.09_021, name: Dritter Backenzahn, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
+  - { code: 11.02.09_001, name: Schneidezahn, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 11.02.09_002, name: Eckzahn, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 11.02.09_003, name: Backenzahn, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 11.02.09_004, name: Mahlzahn, aliase: [ Molar ], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 11.02.09_005, name: Vormahlzahn, aliase: [ Prämolar, Pramolar ], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 11.02.09_006, name: Prämolar, aliase: [ Pramolar ], pv_monat: 11122, status: Neaktivno, pv_quelle: rang }
+  - { code: 11.02.09_007, name: Molar, aliase: [], pv_monat: 9120, status: Neaktivno, pv_quelle: rang }
+  - { code: 11.02.09_008, name: Weisheitszahn, aliase: [ Dritter Molar ], pv_monat: 7479, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 11.02.09_009, name: Dritter Molar, aliase: [], pv_monat: 6132, status: Neaktivno, pv_quelle: rang }
+  - { code: 11.02.09_010, name: Milchschneidezahn, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 11.02.09_011, name: Milcheckzahn, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 11.02.09_012, name: Milchbackenzahn, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 11.02.09_013, name: Oberer Schneidezahn, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 11.02.09_014, name: Unterer Schneidezahn, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 11.02.09_015, name: Seitlicher Schneidezahn, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 11.02.09_016, name: Mittlerer Schneidezahn, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 11.02.09_017, name: Erster Backenzahn, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 11.02.09_018, name: Zweiter Backenzahn, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 11.02.09_019, name: Erster Prämolar, aliase: [ Erster Pramolar ], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 11.02.09_020, name: Zweiter Prämolar, aliase: [ Zweiter Pramolar ], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 11.02.09_021, name: Dritter Backenzahn, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 11.02.09_022, name: Milchzahn, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 11.02.09_023, name: Bleibender Zahn, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 11.02.09_024, name: Frontzahn, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 11.02.09_025, name: Seitenzahn, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 11.02.09_026, name: Stockzahn, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 11.02.09_027, name: Großer Backenzahn, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 11.02.09_028, name: Kleiner Backenzahn, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 11.02.09_029, name: Augenzahn, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 11.02.09_030, name: Oberer Eckzahn, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 11.02.09_031, name: Unterer Eckzahn, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 11.02.09_032, name: Erster Molar, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 11.02.09_033, name: Zweiter Molar, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 11.02.09_034, name: Erster Mahlzahn, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 11.02.09_035, name: Zweiter Mahlzahn, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 11.02.09_036, name: Dritter Mahlzahn, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 11.02.09_037, name: Erster Vormahlzahn, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 11.02.09_038, name: Zweiter Vormahlzahn, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 11.02.09_039, name: Sechsjahrmolar, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 11.02.09_040, name: Zwölfjahrmolar, aliase: [ Zwolfjahrmolar ], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 11.02.09_041, name: Incisivus, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 11.02.09_042, name: Caninus, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.02.09_043, name: Milchmolar, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.02.09_044, name: Ersatzzahn, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.02.09_045, name: Zuwachszahn, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

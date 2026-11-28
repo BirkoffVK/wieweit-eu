@@ -15,45 +15,89 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 05 Urlaub & Reisen.xlsx#05.05
-stand: 2026-11-19
+quelle: 05 Urlaub & Reisen - prosirena verzija.xlsx#05.05
+stand: 2026-11-27
 pv_zeitraum: 60 dana do 2026-11-19
 leichtigkeit: 10
 frage_quelle: Was nimmt man mit an den Strand oder ins Freibad?
 antworten:
-  - { code: 05.05.01_022, name: Handy, aliase: [], artikel: Mobiltelefon, pv_monat: 4290, pv_quelle: wiki, status: Pregled }
-  - { code: 05.05.01_002, name: Bikini, aliase: [], pv_monat: 3300, pv_quelle: wiki, status: Pregled }
-  - { code: 05.05.01_020, name: Buch, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Pregled }
-  - { code: 05.05.01_030, name: Wasserball, aliase: [], pv_monat: 1215, pv_quelle: wiki, status: Pregled }
-  - { code: 05.05.01_021, name: Zeitschrift, aliase: [], pv_monat: 1035, pv_quelle: wiki, status: Pregled }
-  - { code: 05.05.01_023, name: Kopfhörer, aliase: [], pv_monat: 945, pv_quelle: wiki, status: Pregled }
-  - { code: 05.05.01_031, name: Spielzeug, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Pregled }
-  - { code: 05.05.01_007, name: Sonnenbrille, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Pregled }
-  - { code: 05.05.01_001, name: Badehose, aliase: [], artikel: Badebekleidung, pv_monat: 570, pv_quelle: wiki, status: Pregled }
-  - { code: 05.05.01_016, name: Wasserflasche, aliase: [], artikel: Flasche, pv_monat: 555, pv_quelle: wiki, status: Pregled }
-  - { code: 05.05.01_014, name: Flip-Flops, aliase: [], artikel: Flip-Flop, pv_monat: 450, pv_quelle: wiki, status: Pregled }
-  - { code: 05.05.01_006, name: Sonnencreme, aliase: [], artikel: Sonnenschutzmittel, pv_monat: 390, pv_quelle: wiki, status: Pregled }
-  - { code: 05.05.01_003, name: Badeanzug, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Pregled }
-  - { code: 05.05.01_004, name: Handtuch, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Pregled }
-  - { code: 05.05.01_010, name: Sonnenschirm, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Pregled }
-  - { code: 05.05.01_026, name: Schnorchel, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Pregled }
-  - { code: 05.05.01_015, name: Badeschuhe, aliase: [], artikel: Badeschuh, pv_monat: 120, pv_quelle: wiki, status: Pregled }
-  - { code: 05.05.01_028, name: Schwimmflügel, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Pregled, jackpot: true }
-  - { code: 05.05.01_012, name: Liegestuhl, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled }
-  - { code: 05.05.01_019, name: Kühlbox, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled }
-  - { code: 05.05.01_024, name: Strandball, aliase: [], artikel: Wasserball (Spielzeug), pv_monat: 60, pv_quelle: wiki, status: Pregled }
-  - { code: 05.05.01_025, name: Schwimmbrille, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled }
-  - { code: 05.05.01_029, name: Luftmatratze, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Pregled }
-  - { code: 05.05.01_005, name: Strandtuch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 05.05.01_008, name: Sonnenhut, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 05.05.01_009, name: Kappe, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 05.05.01_011, name: Strandmuschel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled, jackpot: true }
-  - { code: 05.05.01_013, name: Strandmatte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 05.05.01_017, name: Getränke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 05.05.01_018, name: Snacks, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 05.05.01_027, name: Taucherbrille, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 05.05.01_032, name: Strandtasche, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
-  - { code: 05.05.01_033, name: Wechselkleidung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Pregled }
+  - { code: 05.05.01_022, name: Handy, aliase: [], artikel: Mobiltelefon, pv_monat: 4290, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.01_002, name: Bikini, aliase: [], pv_monat: 3300, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.01_020, name: Buch, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.01_030, name: Wasserball, aliase: [], pv_monat: 1215, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.01_021, name: Zeitschrift, aliase: [], pv_monat: 1035, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.01_023, name: Kopfhörer, aliase: [ Kopfhorer ], pv_monat: 945, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.01_031, name: Spielzeug, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.01_007, name: Sonnenbrille, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.01_001, name: Badehose, aliase: [], artikel: Badebekleidung, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.01_016, name: Wasserflasche, aliase: [], artikel: Flasche, pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.01_014, name: Flip-Flops, aliase: [], artikel: Flip-Flop, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.01_006, name: Sonnencreme, aliase: [], artikel: Sonnenschutzmittel, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.01_003, name: Badeanzug, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.01_004, name: Handtuch, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.01_010, name: Sonnenschirm, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.01_026, name: Schnorchel, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.01_015, name: Badeschuhe, aliase: [], artikel: Badeschuh, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.01_028, name: Schwimmflügel, aliase: [ Schwimmflugel ], pv_monat: 120, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.05.01_012, name: Liegestuhl, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.01_019, name: Kühlbox, aliase: [ Kuhlbox ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.01_024, name: Strandball, aliase: [], artikel: Wasserball (Spielzeug), pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.01_025, name: Schwimmbrille, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.01_029, name: Luftmatratze, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.01_005, name: Strandtuch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.01_008, name: Sonnenhut, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.05.01_009, name: Kappe, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.05.01_011, name: Strandmuschel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 05.05.01_013, name: Strandmatte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.01_017, name: Getränke, aliase: [ Getranke ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.01_018, name: Snacks, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.01_027, name: Taucherbrille, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.05.01_032, name: Strandtasche, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.01_033, name: Wechselkleidung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.01_034, name: Badetuch, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_035, name: Strandlaken, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_036, name: Picknickdecke, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_037, name: After-Sun, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_038, name: Lippenbalsam, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_039, name: Haargummi, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_040, name: Kamm, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_041, name: Haarbürste, aliase: [ Haarburste ], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_042, name: Duschgel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_043, name: Shampoo, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_044, name: Bademantel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_045, name: Pareo, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_046, name: Strandkleid, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_047, name: T-Shirt, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_048, name: Shorts, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_049, name: Sandalen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_050, name: Schwimmflossen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_051, name: Schwimmreifen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_052, name: Schwimmnudel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_053, name: Badekappe, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_054, name: Nasenklammer, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_055, name: Ohrstöpsel, aliase: [ Ohrstopsel, Ohropax ], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_056, name: Eimer, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_057, name: Schaufel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_058, name: Förmchen, aliase: [ Formchen ], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_059, name: Frisbee, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_060, name: Beachball, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_061, name: Federball, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_062, name: Kartenspiel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_063, name: Bluetooth-Lautsprecher, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_064, name: Powerbank, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_065, name: E-Reader, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_066, name: Kreuzworträtsel, aliase: [ Kreuzwortratsel ], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_067, name: Geld, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_068, name: Kleingeld, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_069, name: Eintrittskarte, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_070, name: Obst, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_071, name: Wassermelone, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_072, name: Kühltasche, aliase: [ Kuhltasche ], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_073, name: Kühlakku, aliase: [ Kuhlakku ], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_074, name: Müllbeutel, aliase: [ Mullbeutel ], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_075, name: Feuchttücher, aliase: [ Feuchttucher ], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_076, name: Taschentücher, aliase: [ Taschentucher ], pv_monat: null, status: Aktivno }
+  - { code: 05.05.01_077, name: Pflaster, aliase: [], pv_monat: null, status: Aktivno }

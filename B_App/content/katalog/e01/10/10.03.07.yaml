@@ -15,42 +15,75 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 10 Auto, Technik & Elektronik.xlsx#10.03
-stand: 2026-11-20
+quelle: 10 Auto, Technik & Elektronik - prosirena verzija.xlsx#10.03
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 9
 frage_quelle: Nenne ein Verschleißteil am Auto, das regelmäßig gewechselt wird.
 antworten:
-  - { code: 10.03.07_001, name: Bremsbeläge, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 10.03.07_002, name: Bremsscheiben, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 10.03.07_003, name: Reifen, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 10.03.07_004, name: Scheibenwischer, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 10.03.07_005, name: Ölfilter, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 10.03.07_006, name: Luftfilter, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 10.03.07_007, name: Innenraumfilter, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 10.03.07_008, name: Kraftstofffilter, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 10.03.07_009, name: Zündkerzen, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 10.03.07_010, name: Glühkerzen, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 10.03.07_011, name: Keilriemen, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 10.03.07_012, name: Zahnriemen, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 10.03.07_013, name: Kupplung, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 10.03.07_014, name: Batterie, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 10.03.07_015, name: Glühlampe, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 10.03.07_016, name: Bremsbacken, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 10.03.07_017, name: Stoßdämpfer, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 10.03.07_018, name: Feder, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 10.03.07_019, name: Radlager, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 10.03.07_020, name: Auspufftopf, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 10.03.07_021, name: Dichtung, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
-  - { code: 10.03.07_022, name: Wischerblatt, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
-  - { code: 10.03.07_023, name: Wasserpumpe, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
-  - { code: 10.03.07_024, name: Schläuche, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
-  - { code: 10.03.07_025, name: Bremsschlauch, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
-  - { code: 10.03.07_026, name: Motoröl, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
-  - { code: 10.03.07_027, name: Getriebeöl, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
-  - { code: 10.03.07_028, name: Bremsflüssigkeit, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
-  - { code: 10.03.07_029, name: Kühlmittel, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
-  - { code: 10.03.07_030, name: Wischerflüssigkeit, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 10.03.07_001, name: Bremsbeläge, aliase: [ Bremsbelage ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_002, name: Bremsscheiben, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_003, name: Reifen, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_004, name: Scheibenwischer, aliase: [ Wischerblatt, Wischerblätter, Wischerblatter ], pv_monat: 16541, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 10.03.07_005, name: Ölfilter, aliase: [ Olfilter ], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_006, name: Luftfilter, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_007, name: Innenraumfilter, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_008, name: Kraftstofffilter, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_009, name: Zündkerzen, aliase: [ Zundkerzen ], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_010, name: Glühkerzen, aliase: [ Gluhkerzen ], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_011, name: Keilriemen, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_012, name: Zahnriemen, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_013, name: Kupplung, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_014, name: Batterie, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_015, name: Glühlampe, aliase: [ Glühbirne, Gluhbirne, Birne, Gluhlampe ], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_016, name: Bremsbacken, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_017, name: Stoßdämpfer, aliase: [ Stossdampfer ], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_018, name: Feder, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_019, name: Radlager, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_020, name: Auspufftopf, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 10.03.07_021, name: Dichtung, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_022, name: Wischerblatt, aliase: [], pv_monat: 465, status: Neaktivno, pv_quelle: rang }
+  - { code: 10.03.07_023, name: Wasserpumpe, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_024, name: Schläuche, aliase: [ Schlauche ], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_025, name: Bremsschlauch, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_026, name: Motoröl, aliase: [ Motorol ], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_027, name: Getriebeöl, aliase: [ Getriebeol ], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_028, name: Bremsflüssigkeit, aliase: [ Bremsflussigkeit ], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_029, name: Kühlmittel, aliase: [ Kuhlmittel ], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_030, name: Wischerflüssigkeit, aliase: [ Wischerflussigkeit ], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_031, name: Pollenfilter, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_032, name: Aktivkohlefilter, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_033, name: Partikelfilter, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_034, name: Keilrippenriemen, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_035, name: Steuerkette, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_036, name: Spannrolle, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_037, name: Umlenkrolle, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_038, name: Zündspule, aliase: [ Zundspule ], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_039, name: Zündkabel, aliase: [ Zundkabel ], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_040, name: Auspuff, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_041, name: Endschalldämpfer, aliase: [ Endschalldampfer ], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_042, name: Flexrohr, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_043, name: Katalysator, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_044, name: Lambdasonde, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_045, name: Querlenker, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_046, name: Koppelstange, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_047, name: Spurstangenkopf, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_048, name: Traggelenk, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_049, name: Domlager, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_050, name: Achsmanschette, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_051, name: Bremsklötze, aliase: [ Bremsklotze ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_052, name: Bremstrommel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_053, name: Handbremsseil, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_054, name: Kupplungsscheibe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_055, name: Ausrücklager, aliase: [ Ausrucklager ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_056, name: Zweimassenschwungrad, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_057, name: Gasdruckfeder, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_058, name: Heckklappendämpfer, aliase: [ Heckklappendampfer ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_059, name: Fußmatten, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_060, name: Schlüsselbatterie, aliase: [ Schlusselbatterie ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_061, name: Kältemittel, aliase: [ Kaltemittel ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_062, name: AdBlue, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.07_063, name: Sicherung, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

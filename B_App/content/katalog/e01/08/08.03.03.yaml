@@ -15,36 +15,70 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 08 Küche, Haushalt & Garten.xlsx#08.03
-stand: 2026-11-20
+quelle: 08 Küche, Haushalt & Garten - prosirena verzija.xlsx#08.03
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 9
 frage_quelle: Nenne einen Gegenstand zur Gartenbewässerung.
 antworten:
-  - { code: 08.03.03_001, name: Gießkanne, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.03_002, name: Gartenschlauch, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.03_003, name: Rasensprenger, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.03_004, name: Sprinkler, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.03_005, name: Regentonne, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.03_006, name: Gießbrause, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.03_007, name: Schlauchwagen, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.03_008, name: Tropfschlauch, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.03_009, name: Tropfbewässerung, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.03_010, name: Bewässerungscomputer, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.03_011, name: Wasserhahn, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.03_012, name: Regenwassertank, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.03_013, name: Schlauchkupplung, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.03_014, name: Sprühpistole, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.03_015, name: Versenkregner, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.03_016, name: Gartenpumpe, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.03_017, name: Tauchpumpe, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.03_018, name: Gießstab, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.03_019, name: Wassertonne, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.03_020, name: Bewässerungsuhr, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.03_021, name: Schlauchanschluss, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.03_022, name: Regensammler, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 08.03.03_023, name: Perlschlauch, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.03_024, name: Gartendusche, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 08.03.03_001, name: Gießkanne, aliase: [ Kanne ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_002, name: Gartenschlauch, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_003, name: Rasensprenger, aliase: [ Sprinkler, Gartensprenger ], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_004, name: Sprinkler, aliase: [], pv_monat: 16541, status: Neaktivno, pv_quelle: rang }
+  - { code: 08.03.03_005, name: Regentonne, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_006, name: Gießbrause, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_007, name: Schlauchwagen, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_008, name: Tropfschlauch, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_009, name: Tropfbewässerung, aliase: [ Tropfbewasserung ], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_010, name: Bewässerungscomputer, aliase: [ Bewasserungscomputer ], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_011, name: Wasserhahn, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_012, name: Regenwassertank, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_013, name: Schlauchkupplung, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_014, name: Sprühpistole, aliase: [ Spruhpistole ], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_015, name: Versenkregner, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_016, name: Gartenpumpe, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_017, name: Tauchpumpe, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_018, name: Gießstab, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_019, name: Wassertonne, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_020, name: Bewässerungsuhr, aliase: [ Bewasserungsuhr ], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_021, name: Schlauchanschluss, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_022, name: Regensammler, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 08.03.03_023, name: Perlschlauch, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_024, name: Gartendusche, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 08.03.03_025, name: Schlauchtrommel, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_026, name: Wand-Schlauchbox, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_027, name: Schlauchhalter, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_028, name: Spiralschlauch, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_029, name: Flexschlauch, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_030, name: Viereckregner, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_031, name: Kreisregner, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_032, name: Impulsregner, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_033, name: Sektorregner, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_034, name: Schwenkregner, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_035, name: Sprühregner, aliase: [ Spruhregner ], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_036, name: Micro-Drip-System, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_037, name: Bewässerungskugel, aliase: [ Bewasserungskugel ], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_038, name: Tonkegel, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_039, name: Blumat, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_040, name: Olla, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_041, name: Bewässerungssack, aliase: [ Bewasserungssack ], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_042, name: Baumbewässerungssack, aliase: [ Baumbewasserungssack ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_043, name: Zisterne, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_044, name: IBC-Container, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_045, name: Hauswasserwerk, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_046, name: Regenfasspumpe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_047, name: Tiefbrunnenpumpe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_048, name: Handschwengelpumpe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_049, name: Brunnen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_050, name: Wasserverteiler, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_051, name: Y-Verteiler, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_052, name: Hahnstück, aliase: [ Hahnstuck ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_053, name: Schlauchverbinder, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_054, name: Wasserstop, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_055, name: Sprühflasche, aliase: [ Spruhflasche ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_056, name: Drucksprüher, aliase: [ Druckspruher ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_057, name: Bodenfeuchtesensor, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.03_058, name: Regensensor, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

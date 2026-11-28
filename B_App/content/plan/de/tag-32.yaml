@@ -1,0 +1,49 @@
+# Tag 32 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Münster – Augsburg: 706 km über Zwickau
+#   Münster – Frankfurt (Oder): 752 km über Göttingen, Schwerin
+#   Augsburg – Frankfurt (Oder): 813 km über Heidelberg
+format: 2
+tag: 32
+netz: de
+stationen:
+  - muenster
+  - augsburg
+  - frankfurt_oder
+trassen:
+  muenster>augsburg:
+    ueber: [zwickau]
+    km: 706
+    ids: [muenster, bielefeld, paderborn, kassel, eisenach, erfurt, jena, zwickau, bayreuth, nuernberg, ingolstadt, augsburg]
+  augsburg>muenster:
+    ueber: [zwickau]
+    km: 706
+    ids: [augsburg, ingolstadt, nuernberg, bayreuth, zwickau, jena, erfurt, eisenach, kassel, paderborn, bielefeld, muenster]
+  muenster>frankfurt_oder:
+    ueber: [goettingen, schwerin]
+    km: 752
+    ids: [muenster, bielefeld, paderborn, kassel, goettingen, goslar, braunschweig, lueneburg, schwerin, neuruppin, berlin, frankfurt_oder]
+  frankfurt_oder>muenster:
+    ueber: [schwerin, goettingen]
+    km: 752
+    ids: [frankfurt_oder, berlin, neuruppin, schwerin, lueneburg, braunschweig, goslar, goettingen, kassel, paderborn, bielefeld, muenster]
+  augsburg>frankfurt_oder:
+    ueber: [heidelberg]
+    km: 813
+    ids: [augsburg, ulm, goeppingen, stuttgart, heilbronn, heidelberg, wuerzburg, bamberg, bayreuth, zwickau, chemnitz, dresden, cottbus, frankfurt_oder]
+  frankfurt_oder>augsburg:
+    ueber: [heidelberg]
+    km: 813
+    ids: [frankfurt_oder, cottbus, dresden, chemnitz, zwickau, bayreuth, bamberg, wuerzburg, heidelberg, heilbronn, stuttgart, goeppingen, ulm, augsburg]
+hinfahrt:
+  - kat_e01_13_04_09
+  - cocktails
+  - kat_e01_23_01_07
+  - kat_e01_07_03_08
+  - kat_e01_16_06_07
+  - kat_e01_05_05_07
+  - kat_e01_19_02_07
+  - kat_e01_21_04_02
+routenfrage:
+  ersetzt_platz: 4

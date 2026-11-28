@@ -15,30 +15,67 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
+status: bereit
 freigabe: false
+veroeffentlicht:
+  - datum: 2027-01-05
+    spiel: de
+    tag: 51
 status_katalog: Spremno
-quelle: 07 Berufe & Arbeitswelt.xlsx#07.05
-stand: 2026-11-20
+quelle: 07 Berufe & Arbeitswelt - prosirena verzija.xlsx#07.05
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 6
 frage_quelle: Nenne einen Beruf im Bereich Personalwesen (HR).
 antworten:
-  - { code: 07.05.07_001, name: Personalreferent, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 07.05.07_002, name: Personalsachbearbeiter, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 07.05.07_003, name: Personalmanager, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 07.05.07_004, name: HR-Manager, aliase: [ Human-Resources-Manager ], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 07.05.07_005, name: Recruiter, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 07.05.07_006, name: Personalentwickler, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 07.05.07_007, name: Personalleiter, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 07.05.07_008, name: Lohnbuchhalter, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 07.05.07_009, name: Entgeltabrechner, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 07.05.07_010, name: HR-Business-Partner, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 07.05.07_011, name: Talent-Acquisition-Manager, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 07.05.07_012, name: Arbeitsrechtler, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 07.05.07_013, name: Personaldisponent, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 07.05.07_014, name: Ausbildungsleiter, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 07.05.07_015, name: Organisationsentwickler, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 07.05.07_016, name: Employer-Branding-Manager, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 07.05.07_017, name: Headhunter, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 07.05.07_018, name: Betriebspsychologe, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 07.05.07_001, name: Personalreferent, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_002, name: Personalsachbearbeiter, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_003, name: Personalmanager, aliase: [ HR-Manager, Human-Resources-Manager ], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_004, name: HR-Manager, aliase: [ Human-Resources-Manager ], pv_monat: 16541, status: Neaktivno, pv_quelle: rang }
+  - { code: 07.05.07_005, name: Recruiter, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_006, name: Personalentwickler, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_007, name: Personalleiter, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_008, name: Lohnbuchhalter, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_009, name: Entgeltabrechner, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_010, name: HR-Business-Partner, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_011, name: Talent-Acquisition-Manager, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_012, name: Arbeitsrechtler, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_013, name: Personaldisponent, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_014, name: Ausbildungsleiter, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_015, name: Organisationsentwickler, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_016, name: Employer-Branding-Manager, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_017, name: Headhunter, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 07.05.07_018, name: Betriebspsychologe, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 07.05.07_019, name: Personalberater, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_020, name: Personalvermittler, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_021, name: Personalkaufmann, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_022, name: Personaldienstleistungskaufmann, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_023, name: Personalassistent, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_024, name: HR-Generalist, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_025, name: HR-Spezialist, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_026, name: HR-Controller, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_027, name: Personalcontroller, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_028, name: HR-Coordinator, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_029, name: HR-Administrator, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_030, name: HR-Consultant, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_031, name: People-and-Culture-Manager, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_032, name: Feelgood-Manager, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_033, name: Active-Sourcer, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_034, name: IT-Recruiter, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_035, name: Tech-Recruiter, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_036, name: Talent-Manager, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_037, name: Onboarding-Manager, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_038, name: Compensation-and-Benefits-Manager, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_039, name: Payroll-Specialist, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_040, name: Lohn- und Gehaltsbuchhalter, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_041, name: Ausbilder, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_042, name: Ausbildungskoordinator, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_043, name: Weiterbildungsmanager, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_044, name: Trainer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_045, name: Coach, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_046, name: Betriebsrat, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_047, name: Betriebsratsvorsitzender, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_048, name: Gleichstellungsbeauftragter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_049, name: Diversity-Manager, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_050, name: Betrieblicher Gesundheitsmanager, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.07_051, name: Fachkraft für Arbeitssicherheit, aliase: [ Fachkraft fur Arbeitssicherheit ], pv_monat: 10, status: Aktivno, pv_quelle: rang }

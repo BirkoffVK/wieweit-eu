@@ -9,43 +9,75 @@ code: 08.03.02
 edition: "01"
 gruppe: "08"
 untergruppe: "08.03"
-frage: Nenne ein motorisiertes Gartengerät (z. B. Rasenmäher).
+frage: Nenne ein motorisiertes Gartengerät.
 grenzen: null
 bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 08 Küche, Haushalt & Garten.xlsx#08.03
-stand: 2026-11-20
+quelle: 08 Küche, Haushalt & Garten - prosirena verzija.xlsx#08.03
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 9
-frage_quelle: Nenne ein motorisiertes Gartengerät (z. B. Rasenmäher).
+frage_quelle: Nenne ein motorisiertes Gartengerät.
 antworten:
-  - { code: 08.03.02_001, name: Rasenmäher, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.02_002, name: Rasentrimmer, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.02_003, name: Mähroboter, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 08.03.02_004, name: Heckenschneider, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.02_005, name: Elektroheckenschere, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.02_006, name: Motorsäge, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.02_007, name: Kettensäge, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.02_008, name: Laubbläser, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.02_009, name: Laubsauger, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.02_010, name: Vertikutierer, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.02_011, name: Häcksler, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.02_012, name: Motorhacke, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.02_013, name: Gartenfräse, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.02_014, name: Hochdruckreiniger, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.02_015, name: Benzinrasenmäher, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.02_016, name: Akku-Rasenmäher, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.02_017, name: Elektro-Rasenmäher, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.02_018, name: Freischneider, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.02_019, name: Motorpumpe, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.02_020, name: Tauchpumpe, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.02_021, name: Gartenpumpe, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.02_022, name: Akku-Astschere, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.02_023, name: Holzspalter, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 08.03.02_024, name: Erdbohrgerät, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.02_025, name: Motorisierte Heckenschere, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.02_001, name: Rasenmäher, aliase: [ Rasenmaher ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_002, name: Rasentrimmer, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_003, name: Mähroboter, aliase: [ Mahroboter ], pv_monat: 20172, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 08.03.02_004, name: Heckenschneider, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_005, name: Elektroheckenschere, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_006, name: Motorsäge, aliase: [ Kettensäge, Kettensage, Motorsage ], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_007, name: Kettensäge, aliase: [ Kettensage ], pv_monat: 9120, status: Neaktivno, pv_quelle: rang }
+  - { code: 08.03.02_008, name: Laubbläser, aliase: [ Laubblaser ], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_009, name: Laubsauger, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_010, name: Vertikutierer, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_011, name: Häcksler, aliase: [ Hacksler ], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_012, name: Motorhacke, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_013, name: Gartenfräse, aliase: [ Gartenfrase ], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_014, name: Hochdruckreiniger, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_015, name: Benzinrasenmäher, aliase: [ Benzinrasenmaher ], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_016, name: Akku-Rasenmäher, aliase: [ Akku-Rasenmaher ], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_017, name: Elektro-Rasenmäher, aliase: [ Elektro-Rasenmaher ], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_018, name: Freischneider, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_019, name: Motorpumpe, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_020, name: Tauchpumpe, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_021, name: Gartenpumpe, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_022, name: Akku-Astschere, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_023, name: Holzspalter, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 08.03.02_024, name: Erdbohrgerät, aliase: [ Erdbohrgerat ], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_025, name: Motorisierte Heckenschere, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_026, name: Rasentraktor, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_027, name: Aufsitzmäher, aliase: [ Aufsitzmaher ], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_028, name: Balkenmäher, aliase: [ Balkenmaher ], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_029, name: Spindelmäher elektrisch, aliase: [ Spindelmaher elektrisch ], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_030, name: Motorsense, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_031, name: Rasenkantenschneider elektrisch, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_032, name: Akku-Grasschere, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_033, name: Akku-Strauchschere, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_034, name: Akku-Heckenschere, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_035, name: Benzin-Heckenschere, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_036, name: Teleskop-Heckenschere, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_037, name: Hochentaster, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_038, name: Akku-Kettensäge, aliase: [ Akku-Kettensage ], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_039, name: Elektro-Kettensäge, aliase: [ Elektro-Kettensage ], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_040, name: Mini-Kettensäge, aliase: [ Mini-Kettensage ], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_041, name: Wippsäge, aliase: [ Wippsage ], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_042, name: Gartenhäcksler, aliase: [ Gartenhacksler ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_043, name: Leisehäcksler, aliase: [ Leisehacksler ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_044, name: Messerhäcksler, aliase: [ Messerhacksler ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_045, name: Walzenhäcksler, aliase: [ Walzenhacksler ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_046, name: Motor-Vertikutierer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_047, name: Rasenlüfter, aliase: [ Rasenlufter ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_048, name: Bodenhacke, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_049, name: Einachser, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_050, name: Kehrmaschine, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_051, name: Akku-Fugenbürste, aliase: [ Akku-Fugenburste ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_052, name: Unkrautbrenner, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_053, name: Schneefräse, aliase: [ Schneefrase ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_054, name: Hauswasserwerk, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_055, name: Schmutzwasserpumpe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_056, name: Akku-Drucksprüher, aliase: [ Akku-Druckspruher ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.02_057, name: Akku-Streuer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

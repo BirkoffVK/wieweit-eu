@@ -9,42 +9,86 @@ code: 12.01.08
 edition: "01"
 gruppe: "12"
 untergruppe: "12.01"
-frage: Nenne eine Mützen- oder Schalart (z. B. Pudelmütze, Schlauchschal).
+frage: Nenne eine Mützen- oder Schalart.
 grenzen: null
 bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
+status: bereit
 freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-27
+    spiel: de
+    tag: 42
 status_katalog: Spremno
-quelle: 12 Kleidung, Schuhe & Mode.xlsx#12.01
-stand: 2026-11-20
+quelle: 12 Kleidung, Schuhe & Mode - prosirena verzija.xlsx#12.01
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 9
-frage_quelle: Nenne eine Mützen- oder Schalart (z. B. Pudelmütze, Schlauchschal).
+frage_quelle: Nenne eine Mützen- oder Schalart.
 antworten:
-  - { code: 12.01.08_001, name: Beanie, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 12.01.08_002, name: Pudelmütze, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 12.01.08_003, name: Bommelmütze, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 12.01.08_004, name: Strickmütze, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 12.01.08_005, name: Wollmütze, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 12.01.08_006, name: Schirmmütze, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 12.01.08_007, name: Baskenmütze, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 12.01.08_008, name: Sturmhaube, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 12.01.08_009, name: Schiebermütze, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 12.01.08_010, name: Fellmütze, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 12.01.08_011, name: Fleecemütze, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 12.01.08_012, name: Uschanka, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 12.01.08_013, name: Ohrenklappenmütze, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 12.01.08_014, name: Stirnband, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 12.01.08_015, name: Halstuch, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 12.01.08_016, name: Wollschal, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 12.01.08_017, name: Strickschal, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 12.01.08_018, name: Schlauchschal, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 12.01.08_019, name: Loop-Schal, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 12.01.08_020, name: Seidenschal, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 12.01.08_021, name: Kaschmirschal, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
-  - { code: 12.01.08_022, name: Dreieckstuch, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
-  - { code: 12.01.08_023, name: Pashmina, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 12.01.08_024, name: Multifunktionstuch, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
+  - { code: 12.01.08_001, name: Beanie, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_002, name: Pudelmütze, aliase: [ Bommelmütze, Bommelmutze, Pudelmutze ], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_003, name: Bommelmütze, aliase: [ Bommelmutze ], pv_monat: 20172, status: Neaktivno, pv_quelle: rang }
+  - { code: 12.01.08_004, name: Strickmütze, aliase: [ Strickmutze ], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_005, name: Wollmütze, aliase: [ Wollmutze ], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_006, name: Schirmmütze, aliase: [ Kappe, Cap, Käppi, Kappi, Schirmmutze ], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_007, name: Baskenmütze, aliase: [ Baskenmutze ], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_008, name: Sturmhaube, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_009, name: Schiebermütze, aliase: [ Schiebermutze ], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_010, name: Fellmütze, aliase: [ Fellmutze ], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_011, name: Fleecemütze, aliase: [ Fleecemutze ], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_012, name: Uschanka, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 12.01.08_013, name: Ohrenklappenmütze, aliase: [ Ohrenklappenmutze ], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_014, name: Stirnband, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_015, name: Halstuch, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_016, name: Wollschal, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_017, name: Strickschal, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_018, name: Schlauchschal, aliase: [ Loop-Schal, Loop ], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_019, name: Loop-Schal, aliase: [], pv_monat: 843, status: Neaktivno, pv_quelle: rang }
+  - { code: 12.01.08_020, name: Seidenschal, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_021, name: Kaschmirschal, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_022, name: Dreieckstuch, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_023, name: Pashmina, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 12.01.08_024, name: Multifunktionstuch, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_025, name: Baseballcap, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_026, name: Snapback, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_027, name: Trucker-Cap, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_028, name: Flatcap, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_029, name: Ballonmütze, aliase: [ Ballonmutze ], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_030, name: Prinz-Heinrich-Mütze, aliase: [ Prinz-Heinrich-Mutze ], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_031, name: Elbsegler, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_032, name: Matrosenmütze, aliase: [ Matrosenmutze ], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_033, name: Schiffchen, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_034, name: Barett, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_035, name: Badekappe, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_036, name: Duschhaube, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_037, name: Schlafmütze, aliase: [ Schlafmutze ], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_038, name: Nachtmütze, aliase: [ Nachtmutze ], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_039, name: Zipfelmütze, aliase: [ Zipfelmutze ], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_040, name: Nikolausmütze, aliase: [ Nikolausmutze ], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_041, name: Kochmütze, aliase: [ Kochmutze ], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_042, name: Dockermütze, aliase: [ Dockermutze ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_043, name: Umschlagmütze, aliase: [ Umschlagmutze ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_044, name: Long-Beanie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_045, name: Balaclava, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_046, name: Skimütze, aliase: [ Skimutze ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_047, name: Laufmütze, aliase: [ Laufmutze ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_048, name: Schirmkappe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_049, name: Fleeceschal, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_050, name: Baumwollschal, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_051, name: Leinenschal, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_052, name: XXL-Schal, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_053, name: Oversize-Schal, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_054, name: Fransenschal, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_055, name: Fanschal, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_056, name: Vereins-Schal, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_057, name: Palästinensertuch, aliase: [ Palastinensertuch ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_058, name: Shemagh, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_059, name: Bandana, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_060, name: Nickituch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_061, name: Stola, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_062, name: Boa, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_063, name: Federboa, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.01.08_064, name: Pelzkragen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

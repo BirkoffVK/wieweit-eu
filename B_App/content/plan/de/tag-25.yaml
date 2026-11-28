@@ -1,0 +1,49 @@
+# Tag 25 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Rostock – Düsseldorf: 700 km über Neubrandenburg, Kassel
+#   Rostock – Regensburg: 772 km über Fulda
+#   Düsseldorf – Regensburg: 702 km über Trier, Ulm
+format: 2
+tag: 25
+netz: de
+stationen:
+  - rostock
+  - duesseldorf
+  - regensburg
+trassen:
+  rostock>duesseldorf:
+    ueber: [neubrandenburg, kassel]
+    km: 700
+    ids: [rostock, neubrandenburg, neuruppin, magdeburg, wernigerode, goslar, goettingen, kassel, paderborn, dortmund, essen, duesseldorf]
+  duesseldorf>rostock:
+    ueber: [kassel, neubrandenburg]
+    km: 700
+    ids: [duesseldorf, essen, dortmund, paderborn, kassel, goettingen, goslar, wernigerode, magdeburg, neuruppin, neubrandenburg, rostock]
+  rostock>regensburg:
+    ueber: [fulda]
+    km: 772
+    ids: [rostock, schwerin, lueneburg, braunschweig, goslar, goettingen, kassel, fulda, wuerzburg, bamberg, nuernberg, regensburg]
+  regensburg>rostock:
+    ueber: [fulda]
+    km: 772
+    ids: [regensburg, nuernberg, bamberg, wuerzburg, fulda, kassel, goettingen, goslar, braunschweig, lueneburg, schwerin, rostock]
+  duesseldorf>regensburg:
+    ueber: [trier, ulm]
+    km: 702
+    ids: [duesseldorf, aachen, trier, saarbruecken, kaiserslautern, karlsruhe, stuttgart, goeppingen, ulm, augsburg, ingolstadt, regensburg]
+  regensburg>duesseldorf:
+    ueber: [ulm, trier]
+    km: 702
+    ids: [regensburg, ingolstadt, augsburg, ulm, goeppingen, stuttgart, karlsruhe, kaiserslautern, saarbruecken, trier, aachen, duesseldorf]
+hinfahrt:
+  - monate_31_tage
+  - kat_e01_17_06_06
+  - kat_e01_20_04_05
+  - kat_e01_14_02_02
+  - kat_e01_10_04_06
+  - kartoffelsorten
+  - kat_e01_18_02_08
+  - kat_e01_05_06_07
+routenfrage:
+  ersetzt_platz: 8

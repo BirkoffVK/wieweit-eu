@@ -1,59 +1,49 @@
 # Tag 6 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
 # (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
 # Paare:
-#   Frankfurt (Oder) – Konstanz: 787 km über Würzburg, Göppingen
-#   Frankfurt (Oder) – Münster: 769 km über Magdeburg, Lübeck
-#   Konstanz – Münster: 735 km über Göppingen, Erfurt
+#   Passau – Aachen: 770 km über Wiesbaden, Kaiserslautern
+#   Passau – Neuruppin: 863 km über Paderborn
+#   Aachen – Neuruppin: 813 km über Saarbrücken
 format: 2
 tag: 6
 netz: de
 stationen:
-  - frankfurt_oder
-  - konstanz
-  - muenster
+  - passau
+  - aachen
+  - neuruppin
 trassen:
-  frankfurt_oder>konstanz:
-    ueber: [wuerzburg, goeppingen]
-    km: 787
-    ids: [frankfurt_oder, cottbus, dresden, chemnitz, zwickau, bayreuth, bamberg, wuerzburg, heilbronn, stuttgart, goeppingen, ulm, konstanz]
-  konstanz>frankfurt_oder:
-    ueber: [goeppingen, wuerzburg]
-    km: 787
-    ids: [konstanz, ulm, goeppingen, stuttgart, heilbronn, wuerzburg, bamberg, bayreuth, zwickau, chemnitz, dresden, cottbus, frankfurt_oder]
-  frankfurt_oder>muenster:
-    ueber: [magdeburg, luebeck]
-    km: 769
-    ids: [frankfurt_oder, berlin, potsdam, wittenberg, magdeburg, schwerin, luebeck, hamburg, bremen, osnabrueck, muenster]
-  muenster>frankfurt_oder:
-    ueber: [luebeck, magdeburg]
-    km: 769
-    ids: [muenster, osnabrueck, bremen, hamburg, luebeck, schwerin, magdeburg, wittenberg, potsdam, berlin, frankfurt_oder]
-  konstanz>muenster:
-    ueber: [goeppingen, erfurt]
-    km: 735
-    ids: [konstanz, ulm, goeppingen, nuernberg, bamberg, erfurt, eisenach, kassel, paderborn, bielefeld, muenster]
-  muenster>konstanz:
-    ueber: [erfurt, goeppingen]
-    km: 735
-    ids: [muenster, bielefeld, paderborn, kassel, eisenach, erfurt, bamberg, nuernberg, goeppingen, ulm, konstanz]
+  passau>aachen:
+    ueber: [wiesbaden, kaiserslautern]
+    km: 770
+    ids: [passau, regensburg, nuernberg, bamberg, wuerzburg, frankfurt, wiesbaden, mainz, kaiserslautern, saarbruecken, trier, aachen]
+  aachen>passau:
+    ueber: [kaiserslautern, wiesbaden]
+    km: 770
+    ids: [aachen, trier, saarbruecken, kaiserslautern, mainz, wiesbaden, frankfurt, wuerzburg, bamberg, nuernberg, regensburg, passau]
+  passau>neuruppin:
+    ueber: [paderborn]
+    km: 863
+    ids: [passau, regensburg, nuernberg, bamberg, eisenach, kassel, paderborn, hannover, braunschweig, magdeburg, neuruppin]
+  neuruppin>passau:
+    ueber: [paderborn]
+    km: 863
+    ids: [neuruppin, magdeburg, braunschweig, hannover, paderborn, kassel, eisenach, bamberg, nuernberg, regensburg, passau]
+  aachen>neuruppin:
+    ueber: [saarbruecken]
+    km: 813
+    ids: [aachen, trier, saarbruecken, kaiserslautern, mainz, wiesbaden, frankfurt, marburg, kassel, goettingen, goslar, wernigerode, magdeburg, neuruppin]
+  neuruppin>aachen:
+    ueber: [saarbruecken]
+    km: 813
+    ids: [neuruppin, magdeburg, wernigerode, goslar, goettingen, kassel, marburg, frankfurt, wiesbaden, mainz, kaiserslautern, saarbruecken, trier, aachen]
 hinfahrt:
-  - wm_kader_1990
-  - offen_schule
-  - laender_nachbarn_de
-  - hunderassen
-  - elemente_metall
-  - gemuese
-  - kinderlieder
-  - biermarken
-rueckfahrt:
-  - verkehrszeichen
-  - offen_camping
-  - automarken_alt
-  - fluesse_europa
-  - sportarten_schlaeger
-  - weihnachtsmarkt
-  - schlager
-  - saeugetiere_heimisch
+  - kat_e01_21_04_07
+  - kat_e01_24_04_06
+  - kat_e01_19_02_05
+  - kat_e01_09_03_05
+  - chinesisches_horoskop
+  - kat_e01_17_03_09
+  - kat_e01_22_02_09
+  - kat_e01_05_01_04
 routenfrage:
-  ersetzt_platz: 5
-  rueck_ersetzt_platz: 4
+  ersetzt_platz: 7

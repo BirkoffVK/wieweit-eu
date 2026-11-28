@@ -1,0 +1,49 @@
+# Tag 34 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Rostock – Passau: 830 km über Berlin
+#   Rostock – Koblenz: 758 km über Potsdam, Halle (Saale)
+#   Passau – Koblenz: 700 km über Jena
+format: 2
+tag: 34
+netz: de
+stationen:
+  - rostock
+  - passau
+  - koblenz
+trassen:
+  rostock>passau:
+    ueber: [berlin]
+    km: 830
+    ids: [rostock, neubrandenburg, neuruppin, berlin, potsdam, wittenberg, halle, jena, bayreuth, nuernberg, regensburg, passau]
+  passau>rostock:
+    ueber: [berlin]
+    km: 830
+    ids: [passau, regensburg, nuernberg, bayreuth, jena, halle, wittenberg, potsdam, berlin, neuruppin, neubrandenburg, rostock]
+  rostock>koblenz:
+    ueber: [potsdam, halle]
+    km: 758
+    ids: [rostock, neubrandenburg, neuruppin, potsdam, wittenberg, halle, jena, erfurt, eisenach, fulda, frankfurt, wiesbaden, koblenz]
+  koblenz>rostock:
+    ueber: [halle, potsdam]
+    km: 758
+    ids: [koblenz, wiesbaden, frankfurt, fulda, eisenach, erfurt, jena, halle, wittenberg, potsdam, neuruppin, neubrandenburg, rostock]
+  passau>koblenz:
+    ueber: [jena]
+    km: 700
+    ids: [passau, regensburg, nuernberg, bayreuth, jena, erfurt, eisenach, fulda, frankfurt, wiesbaden, koblenz]
+  koblenz>passau:
+    ueber: [jena]
+    km: 700
+    ids: [koblenz, wiesbaden, frankfurt, fulda, eisenach, erfurt, jena, bayreuth, nuernberg, regensburg, passau]
+hinfahrt:
+  - kat_e01_05_05_05
+  - kat_e01_04_03_09
+  - kat_e01_18_02_03
+  - kat_e01_10_04_07
+  - kaffeespezialitaeten
+  - kat_e01_12_05_05
+  - kat_e01_14_04_01
+  - kat_e01_17_04_02
+routenfrage:
+  ersetzt_platz: 5

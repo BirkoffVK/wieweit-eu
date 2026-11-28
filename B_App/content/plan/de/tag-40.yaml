@@ -1,0 +1,49 @@
+# Tag 40 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Frankfurt (Oder) – Emden: 753 km über Schwerin, Bielefeld
+#   Frankfurt (Oder) – Stuttgart: 708 km über Ingolstadt
+#   Emden – Stuttgart: 798 km über Osnabrück, Braunschweig
+format: 2
+tag: 40
+netz: de
+stationen:
+  - frankfurt_oder
+  - emden
+  - stuttgart
+trassen:
+  frankfurt_oder>emden:
+    ueber: [schwerin, bielefeld]
+    km: 753
+    ids: [frankfurt_oder, berlin, neuruppin, schwerin, lueneburg, hannover, bielefeld, osnabrueck, oldenburg, emden]
+  emden>frankfurt_oder:
+    ueber: [bielefeld, schwerin]
+    km: 753
+    ids: [emden, oldenburg, osnabrueck, bielefeld, hannover, lueneburg, schwerin, neuruppin, berlin, frankfurt_oder]
+  frankfurt_oder>stuttgart:
+    ueber: [ingolstadt]
+    km: 708
+    ids: [frankfurt_oder, cottbus, dresden, chemnitz, zwickau, bayreuth, nuernberg, ingolstadt, augsburg, ulm, goeppingen, stuttgart]
+  stuttgart>frankfurt_oder:
+    ueber: [ingolstadt]
+    km: 708
+    ids: [stuttgart, goeppingen, ulm, augsburg, ingolstadt, nuernberg, bayreuth, zwickau, chemnitz, dresden, cottbus, frankfurt_oder]
+  emden>stuttgart:
+    ueber: [osnabrueck, braunschweig]
+    km: 798
+    ids: [emden, oldenburg, osnabrueck, bielefeld, hannover, braunschweig, goslar, goettingen, kassel, fulda, wuerzburg, heilbronn, stuttgart]
+  stuttgart>emden:
+    ueber: [braunschweig, osnabrueck]
+    km: 798
+    ids: [stuttgart, heilbronn, wuerzburg, fulda, kassel, goettingen, goslar, braunschweig, hannover, bielefeld, osnabrueck, oldenburg, emden]
+hinfahrt:
+  - kat_e01_16_01_01
+  - kat_e01_03_01_09
+  - big_five
+  - kat_e01_08_02_05
+  - kat_e01_12_01_07
+  - kat_e01_01_02_10
+  - kat_e01_18_02_06
+  - kat_e01_13_05_10
+routenfrage:
+  ersetzt_platz: 8

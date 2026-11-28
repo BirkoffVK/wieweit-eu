@@ -15,42 +15,74 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 10 Auto, Technik & Elektronik.xlsx#10.01
-stand: 2026-11-20
+quelle: 10 Auto, Technik & Elektronik - prosirena verzija.xlsx#10.01
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 8
 frage_quelle: Nenne eine Anzeige oder Kontrollleuchte im Armaturenbrett (Tacho).
 antworten:
-  - { code: 10.01.02_001, name: Tachometer, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 10.01.02_002, name: Drehzahlmesser, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 10.01.02_003, name: Tankanzeige, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 10.01.02_004, name: Temperaturanzeige, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 10.01.02_005, name: Öldruckwarnleuchte, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 10.01.02_006, name: Motorkontrollleuchte, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 10.01.02_007, name: Batteriewarnleuchte, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 10.01.02_008, name: Bremswarnleuchte, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 10.01.02_009, name: ABS-Warnleuchte, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 10.01.02_010, name: Airbag-Warnleuchte, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 10.01.02_011, name: Reifendruckkontrollleuchte, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 10.01.02_012, name: Gurtwarnleuchte, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 10.01.02_013, name: Fernlichtkontrollleuchte, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 10.01.02_014, name: Blinkerkontrollleuchte, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 10.01.02_015, name: Nebelschlussleuchten-Kontrollleuchte, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 10.01.02_016, name: ESP-Kontrollleuchte, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 10.01.02_017, name: Vorglühkontrollleuchte, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 10.01.02_018, name: Kühlmittelwarnleuchte, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 10.01.02_019, name: Wischwasseranzeige, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 10.01.02_020, name: Serviceanzeige, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 10.01.02_021, name: Kilometerzähler, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
-  - { code: 10.01.02_022, name: Tageskilometerzähler, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
-  - { code: 10.01.02_023, name: Verbrauchsanzeige, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
-  - { code: 10.01.02_024, name: Geschwindigkeitsanzeige, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
-  - { code: 10.01.02_025, name: Außentemperaturanzeige, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
-  - { code: 10.01.02_026, name: Gangempfehlungsanzeige, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
-  - { code: 10.01.02_027, name: Reichweitenanzeige, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
-  - { code: 10.01.02_028, name: Parkbremsanzeige, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
-  - { code: 10.01.02_029, name: AdBlue-Warnleuchte, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 10.01.02_030, name: Spurhalteassistent-Anzeige, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 10.01.02_001, name: Tachometer, aliase: [ Geschwindigkeitsanzeige, Tacho ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_002, name: Drehzahlmesser, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_003, name: Tankanzeige, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_004, name: Temperaturanzeige, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_005, name: Öldruckwarnleuchte, aliase: [ Oldruckwarnleuchte ], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_006, name: Motorkontrollleuchte, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_007, name: Batteriewarnleuchte, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_008, name: Bremswarnleuchte, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_009, name: ABS-Warnleuchte, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_010, name: Airbag-Warnleuchte, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_011, name: Reifendruckkontrollleuchte, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_012, name: Gurtwarnleuchte, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_013, name: Fernlichtkontrollleuchte, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_014, name: Blinkerkontrollleuchte, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_015, name: Nebelschlussleuchten-Kontrollleuchte, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_016, name: ESP-Kontrollleuchte, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_017, name: Vorglühkontrollleuchte, aliase: [ Vorgluhkontrollleuchte ], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_018, name: Kühlmittelwarnleuchte, aliase: [ Kuhlmittelwarnleuchte ], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_019, name: Wischwasseranzeige, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 10.01.02_020, name: Serviceanzeige, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_021, name: Kilometerzähler, aliase: [ Kilometerzahler ], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_022, name: Tageskilometerzähler, aliase: [ Tageskilometerzahler ], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_023, name: Verbrauchsanzeige, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_024, name: Geschwindigkeitsanzeige, aliase: [], pv_monat: 312, status: Neaktivno, pv_quelle: rang }
+  - { code: 10.01.02_025, name: Außentemperaturanzeige, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_026, name: Gangempfehlungsanzeige, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_027, name: Reichweitenanzeige, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_028, name: Parkbremsanzeige, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_029, name: AdBlue-Warnleuchte, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 10.01.02_030, name: Spurhalteassistent-Anzeige, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_031, name: Reserveleuchte, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_032, name: Tankwarnleuchte, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_033, name: Abblendlicht-Anzeige, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_034, name: Standlicht-Anzeige, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_035, name: Nebelscheinwerfer-Anzeige, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_036, name: Tempomat-Anzeige, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_037, name: Uhrzeit, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_038, name: Uhr, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_039, name: Ganganzeige, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_040, name: Öltemperaturanzeige, aliase: [ Oltemperaturanzeige ], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_041, name: Ölstandswarnleuchte, aliase: [ Olstandswarnleuchte ], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_042, name: Bremsbelagverschleißanzeige, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_043, name: Partikelfilter-Warnleuchte, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_044, name: DPF-Warnleuchte, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_045, name: Servolenkung-Warnleuchte, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_046, name: Glatteiswarnung, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_047, name: Frostwarnung, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_048, name: Tür-offen-Warnung, aliase: [ Tur-offen-Warnung ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_049, name: Kofferraum-offen-Warnung, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_050, name: Motorhaube-offen-Warnung, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_051, name: Wegfahrsperren-Anzeige, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_052, name: Start-Stopp-Anzeige, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_053, name: Ladestandsanzeige, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_054, name: Batteriestandsanzeige, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_055, name: Rekuperationsanzeige, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_056, name: Ladedruckanzeige, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_057, name: Bordcomputer-Display, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_058, name: Head-up-Display, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_059, name: Verkehrszeichenanzeige, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_060, name: Navigationsanzeige, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_061, name: Totwinkelwarnung, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.02_062, name: Abstandswarnung, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

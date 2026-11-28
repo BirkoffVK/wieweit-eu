@@ -36,11 +36,55 @@ export const KLIENT_JS = `(function () {
   function heuteBerlin() { return new Intl.DateTimeFormat("sv-SE", { timeZone: cfg.zone || "Europe/Berlin" }).format(new Date()); }
   function minusTag(iso) { var d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); }
   function zeige(html) { el.innerHTML = html; el.hidden = false; }
-  function emojiFuerS(a) {
+  // 37-11d (odluka Kresimira 27. 11. 2026): vozila kao u igri (components/FahrzeugBild.tsx) – slika iz Blendera
+  // (/fahrzeuge/<id>.webp); uz vlastiti odgovor prodano vozilo = logo partnera u krugu + „Anzeige“ (zakupi: public.sponsoren,
+  // po datumu dana – kao lib/sponsoren.ts). Slika ili logo koji se ne učita → slika vozila / emoji.
+  var BILDER = { zu_fuss: 1, fahrrad: 1, bus: 1, auto: 1, zug: 1, schnellzug: 1, flugzeug: 1, rakete: 1 };
+  var sp = null;
+  function zakup(id) {
+    var l = (sp && sp.buchungen) || [];
+    for (var i = 0; i < l.length; i++) if (l[i].fahrzeug === id && l[i].von <= datum && datum <= l[i].bis) return l[i];
+    return null;
+  }
+  function logoUrl(b) { return b.logo_url || "/sponsoren/" + encodeURIComponent(b.logo); }
+  function spTitel(b) { return esc((cfg.spt || "").split("{name}").join(b.name)); }
+  function bild(id, gr, mitLogo) {
+    if (!id) return "";
+    var n = esc((cfg.fn && cfg.fn[id]) || id);
+    var b = mitLogo ? zakup(id) : null;
+    if (b) return '<span class="fz-logo" data-fz="' + esc(id) + '" data-gr="' + gr + '" style="width:' + gr + "px;height:" + gr + 'px" title="' + spTitel(b) + '"><img src="' + esc(logoUrl(b)) + '" alt="' + n + " · " + esc(b.name) + '"></span>';
+    var e = (cfg.fz && cfg.fz[id]) || "";
+    if (!BILDER[id]) return e;
+    return '<img class="fz-bild" data-e="' + esc(e) + '" src="/fahrzeuge/' + id + '.webp" alt="' + n + '" title="' + n + '" width="' + gr + '" height="' + gr + '">';
+  }
+  function marke(id) {
+    var b = zakup(id);
+    if (!b) return "";
+    var inn = '<span class="sp-name-kurz">' + esc(b.name) + '</span> <span class="sp-anzeige">' + esc(cfg.anz || "") + "</span>";
+    if (!b.url) return ' <span class="sponsor kurz" title="' + spTitel(b) + '">' + inn + "</span>";
+    return ' <a class="sponsor kurz" data-sp="' + esc(b.id) + '" href="' + esc(b.url) + '" target="_blank" rel="sponsored noopener noreferrer" title="' + spTitel(b) + '">' + inn + "</a>";
+  }
+  function fzFuerS(a) {
     if (a.j) return cfg.j || "";
-    var e = cfg.fs && cfg.fs.length ? cfg.fs[0][1] : "";
-    for (var i = 0; i < (cfg.fs || []).length; i++) if (a.s >= cfg.fs[i][0]) e = cfg.fs[i][1];
-    return e;
+    var id = cfg.fs && cfg.fs.length ? cfg.fs[0][1] : "";
+    for (var i = 0; i < (cfg.fs || []).length; i++) if (a.s >= cfg.fs[i][0]) id = cfg.fs[i][1];
+    return id;
+  }
+  function rpc(fn, args) {
+    return fetch(cfg.url + "/rest/v1/rpc/" + fn, { method: "POST", headers: { "Content-Type": "application/json", apikey: cfg.key }, body: JSON.stringify(args) });
+  }
+  // nakon iscrtavanja: rezerva za slike koje se ne učitaju, klik na partnera (+1 po danu, kao u igri)
+  function nachZeichnen() {
+    var bl = el.querySelectorAll("img.fz-bild");
+    for (var i = 0; i < bl.length; i++) bl[i].addEventListener("error", function () { this.replaceWith(document.createTextNode(this.getAttribute("data-e") || "")); });
+    var lg = el.querySelectorAll(".fz-logo img");
+    for (var j = 0; j < lg.length; j++) lg[j].addEventListener("error", function () {
+      var s = this.parentNode, t = document.createElement("span");
+      t.innerHTML = bild(s.getAttribute("data-fz"), +s.getAttribute("data-gr"), false);
+      s.replaceWith(t.firstChild || document.createTextNode(""));
+    });
+    var sl = el.querySelectorAll("a.sponsor[data-sp]");
+    for (var k = 0; k < sl.length; k++) sl[k].addEventListener("click", function () { rpc("sponsor_klick", { p_id: this.getAttribute("data-sp") }).catch(function () {}); });
   }
 
   var s = null;
@@ -65,7 +109,12 @@ export const KLIENT_JS = `(function () {
         if (!kompakt) zeige("<h2>" + T("deine_fahrt") + "</h2><p>" + T("gefahren", { strecke: "<b>" + esc(name(j.fahrt.von)) + " → " + esc(name(j.fahrt.nach)) + "</b>" }) + "</p><p>" + T("details_abo", { abo: "<b>Meine Fahrtenbuch</b>" }) + "</p>");
         return;
       }
-      zeichnen(j.fahrt);
+      // 37-11d: zakupi lige za logo partnera (bez njih: slike vozila)
+      if (kompakt) return zeichnen(j.fahrt); // kratki redak na /de/reisen bez vozila
+      return rpc("sponsoren", { p_spiel: spiel })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; })
+        .then(function (d) { sp = d; zeichnen(j.fahrt); });
     })
     .catch(function () {});
 
@@ -91,15 +140,15 @@ export const KLIENT_JS = `(function () {
     for (var k = 0; k < t.fragen.length; k++) {
       var f = t.fragen[k], erg = (t.erg || [])[k] || {};
       var a = erg.antwort != null && f.antworten ? f.antworten[erg.antwort] : null;
-      var fz = erg.fahrzeug && cfg.fz ? cfg.fz[erg.fahrzeug] || "" : "⚠️";
+      var fz = erg.fahrzeug ? bild(erg.fahrzeug, 34, true) : "⚠️"; // 37-11d: kao odgovori u igri (34 px, logo partnera)
       h += "<li><div class=\\"leise klein\\">" + esc(f.frage) + "</div>";
-      h += '<div class="df-antwort"><span>' + fz + " <b>" + (a ? esc(a.n) : "–") + "</b></span><span>" + T("plus_km", { n: Math.round(Number(erg.km) || 0) }) + "</span></div>";
+      h += '<div class="df-antwort"><span class="df-fz">' + fz + " <b>" + (a ? esc(a.n) : "–") + "</b>" + (a ? marke(erg.fahrzeug) : "") + "</span><span>" + T("plus_km", { n: Math.round(Number(erg.km) || 0) }) + "</span></div>";
       h += status(erg);
       var alle = (f.antworten || []).filter(function (x) { return x; });
       if (alle.length && !f.nur_eigene) {
         alle.sort(function (x, y) { return x.s - y.s || String(x.n).localeCompare(String(y.n), cfg.sprache || "de"); });
         h += "<details><summary>" + T("alle_antworten", { n: alle.length }) + "</summary><ul>";
-        for (var i = 0; i < alle.length; i++) h += "<li>" + emojiFuerS(alle[i]) + " " + esc(alle[i].n) + "</li>";
+        for (var i = 0; i < alle.length; i++) h += "<li>" + bild(fzFuerS(alle[i]), 22, false) + " " + esc(alle[i].n) + "</li>"; // kao u igri: bez loga
         h += "</ul></details>";
       }
       h += "</li>";
@@ -121,6 +170,7 @@ export const KLIENT_JS = `(function () {
     h += '<p class="leise klein">' + teilText(f.hin, false) + (f.rueck ? " · " + teilText(f.rueck, true) : T("ohne_rueckfahrt")) + "</p>";
     h += liste(T("hinfahrt"), f.hin) + liste(T("rueckfahrt"), f.rueck);
     zeige(h);
+    nachZeichnen();
   }
 })();
 `;

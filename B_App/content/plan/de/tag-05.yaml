@@ -1,59 +1,49 @@
 # Tag 5 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
 # (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
 # Paare:
-#   Neubrandenburg – Trier: 786 km über Siegen, Aachen
-#   Neubrandenburg – Berchtesgaden: 965 km über Halle (Saale), Fulda
-#   Trier – Berchtesgaden: 808 km über Kassel
+#   Cottbus – Sylt: 747 km über Bremen
+#   Cottbus – Göppingen: 701 km über Leipzig, Heidelberg
+#   Sylt – Göppingen: 854 km über Heilbronn
 format: 2
 tag: 5
 netz: de
 stationen:
-  - neubrandenburg
-  - trier
-  - berchtesgaden
+  - cottbus
+  - sylt
+  - goeppingen
 trassen:
-  neubrandenburg>trier:
-    ueber: [siegen, aachen]
-    km: 786
-    ids: [neubrandenburg, neuruppin, magdeburg, wernigerode, goslar, goettingen, kassel, marburg, siegen, bonn, koeln, aachen, trier]
-  trier>neubrandenburg:
-    ueber: [aachen, siegen]
-    km: 786
-    ids: [trier, aachen, koeln, bonn, siegen, marburg, kassel, goettingen, goslar, wernigerode, magdeburg, neuruppin, neubrandenburg]
-  neubrandenburg>berchtesgaden:
-    ueber: [halle, fulda]
-    km: 965
-    ids: [neubrandenburg, neuruppin, potsdam, wittenberg, halle, jena, erfurt, eisenach, fulda, wuerzburg, bamberg, nuernberg, ingolstadt, muenchen, berchtesgaden]
-  berchtesgaden>neubrandenburg:
-    ueber: [fulda, halle]
-    km: 965
-    ids: [berchtesgaden, muenchen, ingolstadt, nuernberg, bamberg, wuerzburg, fulda, eisenach, erfurt, jena, halle, wittenberg, potsdam, neuruppin, neubrandenburg]
-  trier>berchtesgaden:
-    ueber: [kassel]
-    km: 808
-    ids: [trier, koblenz, siegen, marburg, kassel, eisenach, bamberg, nuernberg, ingolstadt, muenchen, berchtesgaden]
-  berchtesgaden>trier:
-    ueber: [kassel]
-    km: 808
-    ids: [berchtesgaden, muenchen, ingolstadt, nuernberg, bamberg, eisenach, kassel, marburg, siegen, koblenz, trier]
+  cottbus>sylt:
+    ueber: [bremen]
+    km: 747
+    ids: [cottbus, wittenberg, magdeburg, braunschweig, hannover, bremen, hamburg, kiel, flensburg, sylt]
+  sylt>cottbus:
+    ueber: [bremen]
+    km: 747
+    ids: [sylt, flensburg, kiel, hamburg, bremen, hannover, braunschweig, magdeburg, wittenberg, cottbus]
+  cottbus>goeppingen:
+    ueber: [leipzig, heidelberg]
+    km: 701
+    ids: [cottbus, wittenberg, leipzig, zwickau, bayreuth, bamberg, wuerzburg, heidelberg, heilbronn, stuttgart, goeppingen]
+  goeppingen>cottbus:
+    ueber: [heidelberg, leipzig]
+    km: 701
+    ids: [goeppingen, stuttgart, heilbronn, heidelberg, wuerzburg, bamberg, bayreuth, zwickau, leipzig, wittenberg, cottbus]
+  sylt>goeppingen:
+    ueber: [heilbronn]
+    km: 854
+    ids: [sylt, flensburg, kiel, hamburg, lueneburg, braunschweig, goslar, goettingen, kassel, fulda, wuerzburg, heilbronn, stuttgart, goeppingen]
+  goeppingen>sylt:
+    ueber: [heilbronn]
+    km: 854
+    ids: [goeppingen, stuttgart, heilbronn, wuerzburg, fulda, kassel, goettingen, goslar, braunschweig, lueneburg, hamburg, kiel, flensburg, sylt]
 hinfahrt:
-  - fussball_strafen
-  - teichtiere
-  - waehrungen
-  - erfindungen_modern
-  - blasinstrumente
-  - staedte_usa
-  - offen_nervt
-  - schokolade
-rueckfahrt:
-  - fruehstueck
-  - beatles_songs
-  - fussballer_welt
-  - gartengeraete
-  - knochen
-  - sehenswuerdigkeiten_de
-  - offen_bahnhof
-  - zimmerpflanzen
+  - kat_e01_22_05_05
+  - kat_e01_05_04_05
+  - kat_e01_20_04_06
+  - kat_e01_15_01_08
+  - kat_e01_07_01_08
+  - kat_e01_09_05_01
+  - kat_e01_17_04_10
+  - kat_e01_24_01_06
 routenfrage:
-  ersetzt_platz: 6
-  rueck_ersetzt_platz: 3
+  ersetzt_platz: 5

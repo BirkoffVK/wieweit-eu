@@ -1,0 +1,2879 @@
+# Wie weit? – duel-pitanja, paket de_02_02_02 (Sprint 19). Izvor: duell_de_02_02_02.xlsx (ChatGPT, prompt A_Doku/AC_Sprint/19a_…).
+# Točan odgovor = pojam. pruefung = pogreške (F) i upozorenja (W) iz uvoza. U igru samo status ok, bez F, freigabe: true.
+# Uređuje se ovdje; ponovni uvoz piše <paket>.neu.yaml.
+paket: de_02_02_02
+liga: de
+quelle_datei: duell_de_02_02_02.xlsx
+importiert: 2026-11-27
+fragen:
+  - id: duell_de_02_02_02_027
+    liga: de
+    paket: de_02_02_02
+    nr: 27
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_001
+    begriff: Zürich
+    typ: dazu
+    frage: Welche größte Stadt der Schweiz liegt am Nordende eines gleichnamigen Sees und ist das Finanzzentrum des Landes?
+    schwierigkeit: leicht
+    antworten:
+      - text: Zürich
+        richtig: true
+        erklaerung: Zürich liegt an der Limmat und am Zürichsee und ist die einwohnerstärkste Stadt der Schweiz.
+      - text: Genf
+        richtig: false
+        erklaerung: Genf liegt im französischsprachigen Südwesten der Schweiz am Genfersee.
+      - text: Basel
+        richtig: false
+        erklaerung: Basel liegt im Dreiländereck an der Grenze zu Deutschland und Frankreich.
+      - text: Bern
+        richtig: false
+        erklaerung: Bern ist die Bundesstadt der Schweiz, aber deutlich kleiner als Zürich.
+    quelle: https://de.wikipedia.org/wiki/Z%C3%BCrich
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_028
+    liga: de
+    paket: de_02_02_02
+    nr: 28
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_002
+    begriff: Genf
+    typ: dazu
+    frage: Welche französischsprachige Schweizer Stadt am Westende des Genfersees ist Sitz zahlreicher UN-Organisationen?
+    schwierigkeit: leicht
+    antworten:
+      - text: Lausanne
+        richtig: false
+        erklaerung: Lausanne liegt weiter nordöstlich am Nordufer des Genfersees und ist Sitz des IOC.
+      - text: Genf
+        richtig: true
+        erklaerung: Genf beherbergt unter anderem den europäischen Hauptsitz der Vereinten Nationen und das Rote Kreuz.
+      - text: Zürich
+        richtig: false
+        erklaerung: Zürich liegt in der Deutschschweiz an der Limmat und nicht am Genfersee.
+      - text: Bern
+        richtig: false
+        erklaerung: Bern ist die Schweizer Bundesstadt im Mittelland, ohne direkten Seezugang.
+    quelle: https://de.wikipedia.org/wiki/Genf
+    status: unsicher
+    hinweis: pojam je u pitanju (curenje)
+    freigabe: false
+    pruefung:
+      - "W: pitanje sadrži pojam (otkriva odgovor?)"
+      - "W: ChatGPT nesiguran: pojam je u pitanju (curenje)"
+  - id: duell_de_02_02_02_029
+    liga: de
+    paket: de_02_02_02
+    nr: 29
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_003
+    begriff: Basel
+    typ: dazu
+    frage: Welche Schweizer Großstadt liegt im Dreiländereck am Rhein und ist für ihre Pharmaindustrie und Museen berühmt?
+    schwierigkeit: leicht
+    antworten:
+      - text: Zürich
+        richtig: false
+        erklaerung: Zürich liegt an der Limmat und am Zürichsee, nicht direkt an der deutschen Grenze.
+      - text: Schaffhausen
+        richtig: false
+        erklaerung: Schaffhausen liegt ebenfalls am Hochrhein, ist aber deutlich kleiner und bekannt für den Rheinfall.
+      - text: Basel
+        richtig: true
+        erklaerung: Basel grenzt direkt an Deutschland und Frankreich und richtet jedes Jahr die bekannte Fasnacht aus.
+      - text: Genf
+        richtig: false
+        erklaerung: Genf liegt im Südwesten der Schweiz an der Grenze zu Frankreich.
+    quelle: https://de.wikipedia.org/wiki/Basel
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_030
+    liga: de
+    paket: de_02_02_02
+    nr: 30
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_004
+    begriff: Bern
+    typ: dazu
+    frage: Welche Schweizer Stadt an der Aare ist der Regierungssitz des Landes und wird offiziell Bundesstadt genannt?
+    schwierigkeit: leicht
+    antworten:
+      - text: Zürich
+        richtig: false
+        erklaerung: Zürich ist zwar die größte Stadt der Schweiz, aber nicht der Regierungssitz.
+      - text: Genf
+        richtig: false
+        erklaerung: Genf liegt im Westen der Schweiz am Genfersee und ist Sitz internationaler Organisationen.
+      - text: Luzern
+        richtig: false
+        erklaerung: Luzern liegt am Vierwaldstättersee in der Zentralschweiz.
+      - text: Bern
+        richtig: true
+        erklaerung: Bern besitzt eine historische Altstadt in einer Aareschleife, die zum UNESCO-Welterbe gehört.
+    quelle: https://de.wikipedia.org/wiki/Bern
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_031
+    liga: de
+    paket: de_02_02_02
+    nr: 31
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_005
+    begriff: Lausanne
+    typ: dazu
+    frage: Welche französischsprachige Stadt am Nordufer des Genfersees ist Sitz des Internationalen Olympischen Komitees?
+    schwierigkeit: leicht
+    antworten:
+      - text: Lausanne
+        richtig: true
+        erklaerung: Lausanne liegt im Kanton Waadt und gilt wegen des IOC als Olympische Hauptstadt.
+      - text: Genf
+        richtig: false
+        erklaerung: Genf liegt am Westende des Genfersees und ist vor allem für UNO und Rotes Kreuz bekannt.
+      - text: Montreux
+        richtig: false
+        erklaerung: Montreux liegt am Ostufer des Genfersees und ist berühmt für sein Jazz-Festival.
+      - text: Neuenburg
+        richtig: false
+        erklaerung: Neuenburg liegt am Neuenburgersee am Fuß des Juragebirges.
+    quelle: https://de.wikipedia.org/wiki/Lausanne
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_032
+    liga: de
+    paket: de_02_02_02
+    nr: 32
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_006
+    begriff: Luzern
+    typ: dazu
+    frage: Welche Zentralschweizer Stadt am Vierwaldstättersee ist weltberühmt für ihre hölzerne Kapellbrücke?
+    schwierigkeit: leicht
+    antworten:
+      - text: Zug
+        richtig: false
+        erklaerung: Zug liegt am Zugersee nordöstlich von Luzern und besitzt keine berühmte Kapellbrücke.
+      - text: Luzern
+        richtig: true
+        erklaerung: Luzern liegt am Ausfluss der Reuss aus dem Vierwaldstättersee zwischen Pilatus und Rigi.
+      - text: Thun
+        richtig: false
+        erklaerung: Thun liegt im Berner Oberland am Ausfluss der Aare aus dem Thunersee.
+      - text: Lugano
+        richtig: false
+        erklaerung: Lugano liegt im italienischsprachigen Tessin am Luganersee.
+    quelle: https://de.wikipedia.org/wiki/Luzern
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_033
+    liga: de
+    paket: de_02_02_02
+    nr: 33
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_007
+    begriff: Sankt Gallen
+    typ: dazu
+    frage: Welche Ostschweizer Stadt südlich des Bodensees ist berühmt für ihren barocken Stiftsbezirk und ihre Stickereien?
+    schwierigkeit: leicht
+    antworten:
+      - text: Winterthur
+        richtig: false
+        erklaerung: Winterthur liegt im Kanton Zürich und ist vor allem als Industrie- und Museumsstadt bekannt.
+      - text: Chur
+        richtig: false
+        erklaerung: Chur liegt im Kanton Graubünden im Alpenrheintal und gilt als älteste Stadt der Schweiz.
+      - text: Sankt Gallen
+        richtig: true
+        erklaerung: Sankt Gallen ist der Hauptort des gleichnamigen Kantons und beherbergt die weltbekannte Stiftsbibliothek.
+      - text: Frauenfeld
+        richtig: false
+        erklaerung: Frauenfeld ist der Hauptort des Kantons Thurgau, ohne weltberühmten UNESCO-Stiftsbezirk.
+    quelle: https://de.wikipedia.org/wiki/St.%2AGallen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_034
+    liga: de
+    paket: de_02_02_02
+    nr: 34
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_008
+    begriff: Winterthur
+    typ: dazu
+    frage: Welche sechstgrößte Stadt der Schweiz liegt nordöstlich von Zürich und ist für ihre Industriekultur und Kunstmuseen bekannt?
+    schwierigkeit: mittel
+    antworten:
+      - text: Uster
+        richtig: false
+        erklaerung: Uster liegt am Greifensee im Zürcher Oberland und ist deutlich kleiner.
+      - text: Sankt Gallen
+        richtig: false
+        erklaerung: Sankt Gallen liegt weiter östlich im eigenen Kanton nahe dem Bodensee.
+      - text: Baden AG
+        richtig: false
+        erklaerung: Baden liegt im Kanton Aargau an der Limmat nordwestlich von Zürich.
+      - text: Winterthur
+        richtig: true
+        erklaerung: Winterthur liegt im Kanton Zürich zwischen Zürich und Frauenfeld und beherbergt das Science Center Technorama.
+    quelle: https://de.wikipedia.org/wiki/Winterthur
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_035
+    liga: de
+    paket: de_02_02_02
+    nr: 35
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_009
+    begriff: Lugano
+    typ: dazu
+    frage: Welche größte Stadt des italienischsprachigen Kantons Tessin liegt an einem See nahe der italienischen Grenze?
+    schwierigkeit: leicht
+    antworten:
+      - text: Lugano
+        richtig: true
+        erklaerung: Lugano liegt am Luganersee zwischen den Aussichtsbergen Monte Brè und Monte San Salvatore.
+      - text: Locarno
+        richtig: false
+        erklaerung: Locarno liegt am Lago Maggiore im Tessin und ist für sein Filmfestival bekannt.
+      - text: Bellinzona
+        richtig: false
+        erklaerung: Bellinzona ist der Hauptort des Tessins, liegt aber im Tal ohne großen See.
+      - text: Luzern
+        richtig: false
+        erklaerung: Luzern liegt in der deutschsprachigen Zentralschweiz am Vierwaldstättersee.
+    quelle: https://de.wikipedia.org/wiki/Lugano
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_036
+    liga: de
+    paket: de_02_02_02
+    nr: 36
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_010
+    begriff: Biel/Bienne
+    typ: dazu
+    frage: Welche größte offiziell zweisprachige Stadt der Schweiz liegt am Ostende eines Jurasees und ist Zentrum der Uhrenindustrie?
+    schwierigkeit: mittel
+    antworten:
+      - text: Fribourg
+        richtig: false
+        erklaerung: Fribourg liegt ebenfalls an der Sprachgrenze, hat aber keinen großen See und weniger Uhrenkonzerne.
+      - text: Biel/Bienne
+        richtig: true
+        erklaerung: Biel/Bienne liegt im Kanton Bern am Bielersee, wo Deutsch und Französisch gleichberechtigt gesprochen werden.
+      - text: La Chaux-de-Fonds
+        richtig: false
+        erklaerung: La Chaux-de-Fonds liegt im Neuenburger Jura und ist überwiegend französischsprachig.
+      - text: Solothurn
+        richtig: false
+        erklaerung: Solothurn liegt weiter östlich an der Aare und ist rein deutschsprachig.
+    quelle: https://de.wikipedia.org/wiki/Biel/Bienne
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_037
+    liga: de
+    paket: de_02_02_02
+    nr: 37
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_011
+    begriff: Thun
+    typ: dazu
+    frage: Welche Stadt im Kanton Bern liegt genau dort, wo die Aare den Thunersee verlässt, und gilt als Tor zum Berner Oberland?
+    schwierigkeit: mittel
+    antworten:
+      - text: Interlaken
+        richtig: false
+        erklaerung: Interlaken liegt am anderen Ende zwischen Thunersee und Brienzersee.
+      - text: Bern
+        richtig: false
+        erklaerung: Bern liegt rund 30 Kilometer weiter flussabwärts an der Aare.
+      - text: Thun
+        richtig: true
+        erklaerung: Thun wird von einem markanten mittelalterlichen Schloss überragt und bietet Blick auf Eiger, Mönch und Jungfrau.
+      - text: Spiez
+        richtig: false
+        erklaerung: Spiez liegt am Südufer des Thunersees und nicht am Aare-Ausfluss.
+    quelle: https://de.wikipedia.org/wiki/Thun
+    status: unsicher
+    hinweis: pojam je u pitanju (curenje)
+    freigabe: false
+    pruefung:
+      - "W: pitanje sadrži pojam (otkriva odgovor?)"
+      - "W: ChatGPT nesiguran: pojam je u pitanju (curenje)"
+  - id: duell_de_02_02_02_038
+    liga: de
+    paket: de_02_02_02
+    nr: 38
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_012
+    begriff: Chur
+    typ: dazu
+    frage: Welche Hauptstadt des Kantons Graubünden gilt aufgrund ihrer über 5.000-jährigen Siedlungsgeschichte als älteste Stadt der Schweiz?
+    schwierigkeit: mittel
+    antworten:
+      - text: Davos
+        richtig: false
+        erklaerung: Davos liegt hoch oben im Landwassertal und ist vor allem als Weltwirtschaftsforum-Ort bekannt.
+      - text: Sankt Moritz
+        richtig: false
+        erklaerung: Sankt Moritz liegt im Oberengadin und ist ein weltberühmter Nobel-Wintersportort.
+      - text: Sitten
+        richtig: false
+        erklaerung: Sitten ist der Hauptort des Kantons Wallis im Rhonetal.
+      - text: Chur
+        richtig: true
+        erklaerung: Chur liegt im Bündner Rheintal und ist ein wichtiger Ausgangspunkt für Fahrten mit der Rhätischen Bahn.
+    quelle: https://de.wikipedia.org/wiki/Chur
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_039
+    liga: de
+    paket: de_02_02_02
+    nr: 39
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_013
+    begriff: Schaffhausen
+    typ: dazu
+    frage: Welche nördlichste Kantonshauptstadt der Schweiz liegt am Hochrhein nahe dem größten Wasserfall Europas?
+    schwierigkeit: leicht
+    antworten:
+      - text: Schaffhausen
+        richtig: true
+        erklaerung: Schaffhausen wird von der Rundfestung Munot überragt und liegt unmittelbar beim Rheinfall von Neuhausen.
+      - text: Basel
+        richtig: false
+        erklaerung: Basel liegt weiter westlich am Rheinknie im Dreiländereck zu Deutschland und Frankreich.
+      - text: Kreuzlingen
+        richtig: false
+        erklaerung: Kreuzlingen liegt am Bodensee direkt gegenüber von Konstanz.
+      - text: Frauenfeld
+        richtig: false
+        erklaerung: Frauenfeld liegt im Kanton Thurgau südlich des Rheins.
+    quelle: https://de.wikipedia.org/wiki/Schaffhausen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_040
+    liga: de
+    paket: de_02_02_02
+    nr: 40
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_014
+    begriff: Fribourg
+    typ: dazu
+    frage: Welche zweisprachige Universitätsstadt im Schweizer Mittelland liegt hoch über den Windungen der Saane?
+    schwierigkeit: mittel
+    antworten:
+      - text: Neuenburg
+        richtig: false
+        erklaerung: Neuenburg liegt am Nordufer des Neuenburgersees und ist französischsprachig.
+      - text: Fribourg
+        richtig: true
+        erklaerung: Fribourg (deutsch Freiburg im Üechtland) liegt direkt auf dem sogenannten Röstigraben zwischen Deutsch- und Westschweiz.
+      - text: Bern
+        richtig: false
+        erklaerung: Bern liegt an der Aare im deutschsprachigen Teil des Mittellands.
+      - text: Biel/Bienne
+        richtig: false
+        erklaerung: Biel/Bienne liegt weiter nördlich am Bielersee.
+    quelle: https://de.wikipedia.org/wiki/Freiburg_im_%C3%9Cechtland
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_041
+    liga: de
+    paket: de_02_02_02
+    nr: 41
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_015
+    begriff: Neuenburg
+    typ: dazu
+    frage: Welche französischsprachige Schweizer Kantonshauptstadt liegt am Nordufer des größten ganz in der Schweiz liegenden Sees?
+    schwierigkeit: mittel
+    antworten:
+      - text: Yverdon-les-Bains
+        richtig: false
+        erklaerung: Yverdon-les-Bains liegt am Südwestende des Neuenburgersees im Kanton Waadt.
+      - text: Lausanne
+        richtig: false
+        erklaerung: Lausanne liegt weiter südlich am Genfersee.
+      - text: Neuenburg
+        richtig: true
+        erklaerung: Neuenburg (Neuchâtel) beeindruckt mit seiner aus gelbem Jurakalkstein erbauten Altstadt und dem Schloss.
+      - text: Delémont
+        richtig: false
+        erklaerung: Delémont ist der Hauptort des Kantons Jura und liegt nicht an einem großen See.
+    quelle: https://de.wikipedia.org/wiki/Neuenburg_NE
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_042
+    liga: de
+    paket: de_02_02_02
+    nr: 42
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_016
+    begriff: Montreux
+    typ: dazu
+    frage: Welcher elegante Kurort am Ostufer des Genfersees ist weltberühmt für sein Jazz-Festival und das nahe Schloss Chillon?
+    schwierigkeit: leicht
+    antworten:
+      - text: Vevey
+        richtig: false
+        erklaerung: Vevey liegt direkt nordwestlich von Montreux und ist Sitz des Lebensmittelkonzerns Nestlé.
+      - text: Lausanne
+        richtig: false
+        erklaerung: Lausanne ist die größere Kantonshauptstadt weiter westlich am Genfersee.
+      - text: Locarno
+        richtig: false
+        erklaerung: Locarno liegt im Tessin am Lago Maggiore und richtet ein Filmfestival aus.
+      - text: Montreux
+        richtig: true
+        erklaerung: Montreux liegt an der Waadtländer Riviera zwischen steilen Weinbergen und dem Genfersee.
+    quelle: https://de.wikipedia.org/wiki/Montreux
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_043
+    liga: de
+    paket: de_02_02_02
+    nr: 43
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_017
+    begriff: Zug
+    typ: dazu
+    frage: Welche Zentralschweizer Kantonshauptstadt am gleichnamigen See ist bekannt für ihre Kirschtorte und tiefe Unternehmenssteuern?
+    schwierigkeit: mittel
+    antworten:
+      - text: Zug
+        richtig: true
+        erklaerung: Zug liegt zwischen Zürich und Luzern und ist ein bedeutender Sitz internationaler Rohstoff- und Handelsfirmen.
+      - text: Luzern
+        richtig: false
+        erklaerung: Luzern liegt am Vierwaldstättersee und ist deutlich größer als Zug.
+      - text: Schwyz
+        richtig: false
+        erklaerung: Schwyz liegt weiter südlich zwischen Vierwaldstättersee und Lauerzersee.
+      - text: Aarau
+        richtig: false
+        erklaerung: Aarau liegt im Mittelland an der Aare im Kanton Aargau.
+    quelle: https://de.wikipedia.org/wiki/Zug%2A(Stadt)
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_044
+    liga: de
+    paket: de_02_02_02
+    nr: 44
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_018
+    begriff: Locarno
+    typ: dazu
+    frage: Welche Tessiner Stadt am Nordufer des Lago Maggiore ist berühmt für ihre Piazza Grande und ihr internationales Filmfestival?
+    schwierigkeit: leicht
+    antworten:
+      - text: Lugano
+        richtig: false
+        erklaerung: Lugano liegt weiter südlich am Luganersee und ist die größte Stadt des Tessins.
+      - text: Locarno
+        richtig: true
+        erklaerung: Locarno gilt als einer der wärmsten Orte der Schweiz und liegt am Ausgang des Maggiatals.
+      - text: Ascona
+        richtig: false
+        erklaerung: Ascona liegt gleich neben Locarno am Lago Maggiore, richtet aber nicht das große Filmfestival aus.
+      - text: Bellinzona
+        richtig: false
+        erklaerung: Bellinzona liegt im Tessiner Haupttal und ist vor allem für seine drei Burgen bekannt.
+    quelle: https://de.wikipedia.org/wiki/Locarno
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_045
+    liga: de
+    paket: de_02_02_02
+    nr: 45
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_019
+    begriff: Solothurn
+    typ: dazu
+    frage: Welche Schweizer Barockstadt an der Aare ist berühmt für ihre Vorliebe für die Zahl Elf?
+    schwierigkeit: mittel
+    antworten:
+      - text: Aarau
+        richtig: false
+        erklaerung: Aarau liegt weiter flussabwärts an der Aare im Kanton Aargau ohne die Zahl-Elf-Symbolik.
+      - text: Olten
+        richtig: false
+        erklaerung: Olten ist ein wichtiger Eisenbahnknotenpunkt im Kanton Solothurn, aber nicht die Kantonshauptstadt.
+      - text: Solothurn
+        richtig: true
+        erklaerung: Solothurn besitzt elf Kirchen und Kapellen, elf Brunnen, elf Türme sowie eine Kathedrale mit elf Altären.
+      - text: Biel/Bienne
+        richtig: false
+        erklaerung: Biel/Bienne liegt westlich davon am Bielersee.
+    quelle: https://de.wikipedia.org/wiki/Solothurn
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_046
+    liga: de
+    paket: de_02_02_02
+    nr: 46
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_020
+    begriff: Bellinzona
+    typ: dazu
+    frage: Welche Tessiner Kantonshauptstadt ist weltberühmt für ihre drei mittelalterlichen Burgen Castelgrande, Montebello und Sasso Corbaro?
+    schwierigkeit: mittel
+    antworten:
+      - text: Lugano
+        richtig: false
+        erklaerung: Lugano liegt weiter südlich am Luganersee und ist zwar größer, aber nicht der Kantonshauptort.
+      - text: Locarno
+        richtig: false
+        erklaerung: Locarno liegt am Lago Maggiore und ist für sein Filmfestival und die Wallfahrtskirche Madonna del Sasso bekannt.
+      - text: Chur
+        richtig: false
+        erklaerung: Chur ist der Hauptort des Kantons Graubünden nördlich der Alpen.
+      - text: Bellinzona
+        richtig: true
+        erklaerung: Bellinzona riegelt das Tal des Ticino vor den Alpenpässen ab und zählt mit seinen Burgen zum UNESCO-Welterbe.
+    quelle: https://de.wikipedia.org/wiki/Bellinzona
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_047
+    liga: de
+    paket: de_02_02_02
+    nr: 47
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_021
+    begriff: Sitten
+    typ: dazu
+    frage: Welche Hauptstadt des zweisprachigen Kantons Wallis wird von den zwei markanten Burghügeln Valeria und Tourbillon überragt?
+    schwierigkeit: mittel
+    antworten:
+      - text: Sitten
+        richtig: true
+        erklaerung: Sitten (französisch Sion) liegt mitten im sonnigen Rhonetal und ist umgeben von Weinbergen.
+      - text: Martigny
+        richtig: false
+        erklaerung: Martigny liegt weiter westlich am Rhoneknie Richtung Großer Sankt Bernhard.
+      - text: Brig-Glis
+        richtig: false
+        erklaerung: Brig-Glis liegt im deutschsprachigen Oberwallis am Fuß des Simplonpasses.
+      - text: Sierre
+        richtig: false
+        erklaerung: Sierre liegt etwas weiter östlich im Rhonetal direkt an der Sprachgrenze.
+    quelle: https://de.wikipedia.org/wiki/Sitten
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_048
+    liga: de
+    paket: de_02_02_02
+    nr: 48
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_022
+    begriff: Aarau
+    typ: dazu
+    frage: Welche Schweizer Kantonshauptstadt an der Aare ist berühmt für ihre farbenfroh bemalten Dachuntersichten („Dachhimmel“)?
+    schwierigkeit: mittel
+    antworten:
+      - text: Baden AG
+        richtig: false
+        erklaerung: Baden liegt weiter östlich an der Limmat und ist als Thermalbäderstadt bekannt.
+      - text: Aarau
+        richtig: true
+        erklaerung: Aarau liegt im Schweizer Mittelland am Südfuß des Juras und ist der Hauptort des Kantons Aargau.
+      - text: Solothurn
+        richtig: false
+        erklaerung: Solothurn liegt weiter flussaufwärts an der Aare im eigenen Kanton.
+      - text: Lenzburg
+        richtig: false
+        erklaerung: Lenzburg liegt östlich von Aarau und ist vor allem für sein großes Schloss bekannt.
+    quelle: https://de.wikipedia.org/wiki/Aarau
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_049
+    liga: de
+    paket: de_02_02_02
+    nr: 49
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_023
+    begriff: Frauenfeld
+    typ: dazu
+    frage: Welche Schweizer Stadt an der Murg und Thur ist der Hauptort des Kantons Thurgau?
+    schwierigkeit: mittel
+    antworten:
+      - text: Kreuzlingen
+        richtig: false
+        erklaerung: Kreuzlingen liegt direkt am Bodensee neben Konstanz, ist aber nicht der Kantonshauptort.
+      - text: Weinfelden
+        richtig: false
+        erklaerung: Weinfelden liegt im Zentrum des Thurgaus an der Thur und ist für seine Wein- und Gewerbeausstellung bekannt.
+      - text: Frauenfeld
+        richtig: true
+        erklaerung: Frauenfeld besitzt ein altes Schloss aus dem 13. Jahrhundert und liegt zwischen Winterthur und Konstanz.
+      - text: Sankt Gallen
+        richtig: false
+        erklaerung: Sankt Gallen ist der Hauptort des Nachbarkantons St. Gallen.
+    quelle: https://de.wikipedia.org/wiki/Frauenfeld
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_050
+    liga: de
+    paket: de_02_02_02
+    nr: 50
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_024
+    begriff: Rapperswil-Jona
+    typ: dazu
+    frage: Welche „Rosenstadt“ am oberen Zürichsee ist durch einen langen Seedamm mit dem gegenüberliegenden Ufer verbunden?
+    schwierigkeit: mittel
+    antworten:
+      - text: Uster
+        richtig: false
+        erklaerung: Uster liegt am Greifensee im Kanton Zürich und besitzt keinen Seedamm über den Zürichsee.
+      - text: Wädenswil
+        richtig: false
+        erklaerung: Wädenswil liegt am linken Ufer des Zürichsees im Kanton Zürich.
+      - text: Zug
+        richtig: false
+        erklaerung: Zug liegt am Zugersee, nicht am Zürichsee.
+      - text: Rapperswil-Jona
+        richtig: true
+        erklaerung: Rapperswil-Jona liegt im Kanton St. Gallen und wird von einem Schloss mit Hirschpark überragt.
+    quelle: https://de.wikipedia.org/wiki/Rapperswil-Jona
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_02_02_02_051
+    liga: de
+    paket: de_02_02_02
+    nr: 51
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_025
+    begriff: Uster
+    typ: dazu
+    frage: Welche drittgrößte Stadt des Kantons Zürich liegt am Ostufer des Greifensees im Zürcher Oberland?
+    schwierigkeit: schwer
+    antworten:
+      - text: Uster
+        richtig: true
+        erklaerung: Uster ist das regionale Zentrum des Zürcher Oberlands und besitzt ein markantes Schloss über der Stadt.
+      - text: Winterthur
+        richtig: false
+        erklaerung: Winterthur ist die zweitgrößte Stadt des Kantons Zürich und liegt weiter nördlich ohne Greifensee.
+      - text: Wetzikon
+        richtig: false
+        erklaerung: Wetzikon liegt südöstlich von Uster am Pfäffikersee.
+      - text: Dübendorf
+        richtig: false
+        erklaerung: Dübendorf liegt näher an Zürich im Glattal.
+    quelle: https://de.wikipedia.org/wiki/Uster
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_052
+    liga: de
+    paket: de_02_02_02
+    nr: 52
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_026
+    begriff: Davos
+    typ: dazu
+    frage: Welcher hochgelegene Bündner Kur- und Wintersportort ist jedes Jahr Gastgeber des Weltwirtschaftsforums WEF?
+    schwierigkeit: leicht
+    antworten:
+      - text: Sankt Moritz
+        richtig: false
+        erklaerung: Sankt Moritz liegt im Oberengadin und ist vor allem durch Olympische Winterspiele und Poloturniere bekannt.
+      - text: Davos
+        richtig: true
+        erklaerung: Davos liegt auf über 1.500 Metern im Landwassertal und ist auch für seinen Eishockeyclub HCD berühmt.
+      - text: Chur
+        richtig: false
+        erklaerung: Chur liegt tiefer im Bündner Rheintal und richtet nicht das Weltwirtschaftsforum aus.
+      - text: Zermatt
+        richtig: false
+        erklaerung: Zermatt liegt im Kanton Wallis am Fuß des Matterhorns.
+    quelle: https://de.wikipedia.org/wiki/Davos
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_053
+    liga: de
+    paket: de_02_02_02
+    nr: 53
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_027
+    begriff: Interlaken
+    typ: dazu
+    frage: Welcher weltbekannte Ferienort im Berner Oberland liegt auf einer Schwemmebene genau zwischen Thunersee und Brienzersee?
+    schwierigkeit: leicht
+    antworten:
+      - text: Thun
+        richtig: false
+        erklaerung: Thun liegt am nordwestlichen Ausfluss des Thunersees Richtung Bern.
+      - text: Spiez
+        richtig: false
+        erklaerung: Spiez liegt am Südufer des Thunersees an der Lötschbergbahn.
+      - text: Interlaken
+        richtig: true
+        erklaerung: Interlaken ist der wichtigste Ausgangspunkt für Ausflüge in die Jungfrau-Region und aufs Jungfraujoch.
+      - text: Zermatt
+        richtig: false
+        erklaerung: Zermatt liegt im Kanton Wallis am Matterhorn und nicht im Berner Oberland.
+    quelle: https://de.wikipedia.org/wiki/Interlaken
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_054
+    liga: de
+    paket: de_02_02_02
+    nr: 54
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_028
+    begriff: Baden AG
+    typ: dazu
+    frage: Welche Aargauer Stadt an der Limmat ist schon seit der Römerzeit für ihre heißen Schwefelthermalquellen bekannt?
+    schwierigkeit: mittel
+    antworten:
+      - text: Aarau
+        richtig: false
+        erklaerung: Aarau liegt an der Aare und ist der Hauptort des Kantons Aargau.
+      - text: Wettingen
+        richtig: false
+        erklaerung: Wettingen grenzt direkt an Baden an der Limmat, hat aber nicht die historischen Thermalbäder.
+      - text: Brugg AG
+        richtig: false
+        erklaerung: Brugg liegt weiter westlich an der Aare nahe dem Wasserschloss der Schweiz.
+      - text: Baden AG
+        richtig: true
+        erklaerung: Baden AG liegt nordwestlich von Zürich und war lange ein wichtiger Tagungsort der Alten Eidgenossenschaft.
+    quelle: https://de.wikipedia.org/wiki/Baden_AG
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_055
+    liga: de
+    paket: de_02_02_02
+    nr: 55
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_029
+    begriff: Köniz
+    typ: dazu
+    frage: Welche größte Vorortsgemeinde der Schweiz grenzt unmittelbar südwestlich an die Bundesstadt Bern?
+    schwierigkeit: schwer
+    antworten:
+      - text: Köniz
+        richtig: true
+        erklaerung: Köniz gehört zum Verwaltungskreis Bern-Mittelland und erstreckt sich bis auf den Hausberg Gurten.
+      - text: Thun
+        richtig: false
+        erklaerung: Thun liegt rund 30 Kilometer südöstlich von Bern am Thunersee.
+      - text: Burgdorf BE
+        richtig: false
+        erklaerung: Burgdorf liegt nordöstlich von Bern im Emmental.
+      - text: Biel/Bienne
+        richtig: false
+        erklaerung: Biel/Bienne liegt nordwestlich von Bern am Bielersee.
+    quelle: https://de.wikipedia.org/wiki/K%C3%B6niz
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_056
+    liga: de
+    paket: de_02_02_02
+    nr: 56
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_030
+    begriff: La Chaux-de-Fonds
+    typ: dazu
+    frage: Welche hochgelegene Stadt im Neuenburger Jura ist wegen ihres schachbrettartigen Grundrisses als Uhrenmetropole UNESCO-Welterbe?
+    schwierigkeit: mittel
+    antworten:
+      - text: Biel/Bienne
+        richtig: false
+        erklaerung: Biel/Bienne liegt tiefer am Bielersee im Kanton Bern und besitzt keinen solchen Schachbrett-Grundriss.
+      - text: La Chaux-de-Fonds
+        richtig: true
+        erklaerung: La Chaux-de-Fonds liegt auf rund 1.000 Metern Höhe und ist auch der Geburtsort des Architekten Le Corbusier.
+      - text: Neuenburg
+        richtig: false
+        erklaerung: Neuenburg liegt unten am Neuenburgersee und ist die Kantonshauptstadt.
+      - text: Delémont
+        richtig: false
+        erklaerung: Delémont liegt weiter nordöstlich im Kanton Jura.
+    quelle: https://de.wikipedia.org/wiki/La_Chaux-de-Fonds
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_057
+    liga: de
+    paket: de_02_02_02
+    nr: 57
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_031
+    begriff: Vernier
+    typ: dazu
+    frage: Welche zweitgrößte Stadt des Kantons Genf liegt an der Rhone direkt westlich der Stadt Genf?
+    schwierigkeit: schwer
+    antworten:
+      - text: Carouge
+        richtig: false
+        erklaerung: Carouge liegt südlich der Arve und ist für seinen mediterran-sardischen Baustil bekannt.
+      - text: Meyrin
+        richtig: false
+        erklaerung: Meyrin liegt nordwestlich von Genf und beherbergt einen großen Teil des Forschungszentrums CERN.
+      - text: Vernier
+        richtig: true
+        erklaerung: Vernier gehört zur direkten Agglomeration Genfs und liegt in unmittelbarer Nähe des Flughafens Genf.
+      - text: Nyon
+        richtig: false
+        erklaerung: Nyon liegt bereits im Kanton Waadt weiter nördlich am Genfersee.
+    quelle: https://de.wikipedia.org/wiki/Vernier
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_058
+    liga: de
+    paket: de_02_02_02
+    nr: 58
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_032
+    begriff: Yverdon-les-Bains
+    typ: dazu
+    frage: Welche zweitgrößte Stadt des Kantons Waadt liegt am Südwestufer des Neuenburgersees und ist für ihre Thermalbäder bekannt?
+    schwierigkeit: mittel
+    antworten:
+      - text: Neuenburg
+        richtig: false
+        erklaerung: Neuenburg liegt am gegenüberliegenden Nordufer im gleichnamigen Kanton.
+      - text: Lausanne
+        richtig: false
+        erklaerung: Lausanne liegt weiter südlich am Genfersee und ist die Hauptstadt des Kantons Waadt.
+      - text: Morges
+        richtig: false
+        erklaerung: Morges liegt am Nordufer des Genfersees westlich von Lausanne.
+      - text: Yverdon-les-Bains
+        richtig: true
+        erklaerung: Yverdon-les-Bains besitzt ein bekanntes Schloss, in dem einst der Pädagoge Johann Heinrich Pestalozzi wirkte.
+    quelle: https://de.wikipedia.org/wiki/Yverdon-les-Bains
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_059
+    liga: de
+    paket: de_02_02_02
+    nr: 59
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_033
+    begriff: Dübendorf
+    typ: dazu
+    frage: Welche viertgrößte Stadt des Kantons Zürich liegt östlich der Stadt Zürich im Glattal und beherbergt einen großen Militärflugplatz?
+    schwierigkeit: schwer
+    antworten:
+      - text: Dübendorf
+        richtig: true
+        erklaerung: Dübendorf grenzt direkt an Zürich-Stettbach und ist Standort bedeutender Forschungsinstitute wie der Empa.
+      - text: Kloten
+        richtig: false
+        erklaerung: Kloten liegt weiter nördlich und beherbergt den großen internationalen Flughafen Zürich.
+      - text: Uster
+        richtig: false
+        erklaerung: Uster liegt weiter südöstlich am Greifensee.
+      - text: Dietikon
+        richtig: false
+        erklaerung: Dietikon liegt westlich von Zürich im Limmattal.
+    quelle: https://de.wikipedia.org/wiki/D%C3%BCbendorf
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_060
+    liga: de
+    paket: de_02_02_02
+    nr: 60
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_034
+    begriff: Kriens
+    typ: dazu
+    frage: Welche zweitgrößte Stadt des Kantons Luzern grenzt südwestlich direkt an Luzern und liegt am Fuß des Pilatus?
+    schwierigkeit: schwer
+    antworten:
+      - text: Emmen
+        richtig: false
+        erklaerung: Emmen liegt nördlich von Luzern an der Reuss und Kleinen Emme.
+      - text: Kriens
+        richtig: true
+        erklaerung: Von Kriens führt die Gondelbahn hinauf auf den Luzerner Hausberg Pilatus.
+      - text: Luzern
+        richtig: false
+        erklaerung: Luzern ist die Kantonshauptstadt direkt am Vierwaldstättersee.
+      - text: Zug
+        richtig: false
+        erklaerung: Zug liegt im Nachbarkanton Zug am Zugersee.
+    quelle: https://de.wikipedia.org/wiki/Kriens
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_061
+    liga: de
+    paket: de_02_02_02
+    nr: 61
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_035
+    begriff: Dietikon
+    typ: dazu
+    frage: Welche fünftgrößte Stadt des Kantons Zürich ist der Hauptort des Limmattals westlich von Zürich?
+    schwierigkeit: schwer
+    antworten:
+      - text: Schlieren
+        richtig: false
+        erklaerung: Schlieren liegt östlich von Dietikon näher an der Stadt Zürich.
+      - text: Baden AG
+        richtig: false
+        erklaerung: Baden liegt weiter flussabwärts an der Limmat im Kanton Aargau.
+      - text: Dietikon
+        richtig: true
+        erklaerung: Dietikon liegt an der Limmat an der Grenze zum Kanton Aargau und ist ein wichtiger Verkehrsknotenpunkt.
+      - text: Dübendorf
+        richtig: false
+        erklaerung: Dübendorf liegt östlich von Zürich im Glattal.
+    quelle: https://de.wikipedia.org/wiki/Dietikon
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_062
+    liga: de
+    paket: de_02_02_02
+    nr: 62
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_036
+    begriff: Emmen
+    typ: dazu
+    frage: Welche Gemeinde im Kanton Luzern liegt nördlich der Stadt Luzern an der Mündung der Kleinen Emme in die Reuss?
+    schwierigkeit: schwer
+    antworten:
+      - text: Kriens
+        richtig: false
+        erklaerung: Kriens liegt südwestlich von Luzern am Fuß des Pilatus.
+      - text: Bern
+        richtig: false
+        erklaerung: Bern liegt im Schweizer Mittelland an der Aare.
+      - text: Aarau
+        richtig: false
+        erklaerung: Aarau liegt im Kanton Aargau ebenfalls an der Aare.
+      - text: Emmen
+        richtig: true
+        erklaerung: Emmen umfasst unter anderem den großen Ortsteil Emmenbrücke und einen bekannten Militärflugplatz.
+    quelle: https://de.wikipedia.org/wiki/Emmen_LU
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_063
+    liga: de
+    paket: de_02_02_02
+    nr: 63
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_037
+    begriff: Meyrin
+    typ: dazu
+    frage: Auf dem Gemeindegebiet welches Genfer Vororts befindet sich ein Großteil des europäischen Kernforschungszentrums CERN?
+    schwierigkeit: mittel
+    antworten:
+      - text: Meyrin
+        richtig: true
+        erklaerung: Meyrin liegt nordwestlich von Genf direkt an der französischen Grenze und am Flughafen.
+      - text: Vernier
+        richtig: false
+        erklaerung: Vernier liegt südlich davon an der Rhone ohne das Hauptgelände des CERN.
+      - text: Carouge
+        richtig: false
+        erklaerung: Carouge liegt südlich der Genfer Innenstadt jenseits der Arve.
+      - text: Renens
+        richtig: false
+        erklaerung: Renens liegt weiter östlich im Kanton Waadt bei Lausanne.
+    quelle: https://de.wikipedia.org/wiki/Meyrin
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_064
+    liga: de
+    paket: de_02_02_02
+    nr: 64
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_038
+    begriff: Bulle
+    typ: dazu
+    frage: Welche französischsprachige Stadt ist das Zentrum des Greyerzerlands im Kanton Fribourg?
+    schwierigkeit: schwer
+    antworten:
+      - text: Fribourg
+        richtig: false
+        erklaerung: Fribourg liegt weiter nördlich an der Saane und ist die Kantonshauptstadt.
+      - text: Bulle
+        richtig: true
+        erklaerung: Bulle liegt nahe dem Schloss Greyerz und ist berühmt für seine Käse- und Alpwirtschaftstradition.
+      - text: Montreux
+        richtig: false
+        erklaerung: Montreux liegt südwestlich davon am Genfersee im Kanton Waadt.
+      - text: Vevey
+        richtig: false
+        erklaerung: Vevey liegt am Genfersee zwischen Lausanne und Montreux.
+    quelle: https://de.wikipedia.org/wiki/Bulle_FR
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_065
+    liga: de
+    paket: de_02_02_02
+    nr: 65
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_039
+    begriff: Kreuzlingen
+    typ: dazu
+    frage: Welche Thurgauer Stadt am Bodensee bildet zusammen mit dem deutschen Konstanz eine grenzüberschreitende Agglomeration?
+    schwierigkeit: leicht
+    antworten:
+      - text: Romanshorn
+        richtig: false
+        erklaerung: Romanshorn liegt weiter südöstlich am Bodensee und ist ein wichtiger Fährhafen.
+      - text: Frauenfeld
+        richtig: false
+        erklaerung: Frauenfeld liegt im Landesinneren des Kantons Thurgau an der Murg.
+      - text: Kreuzlingen
+        richtig: true
+        erklaerung: Kreuzlingen ist die größte Schweizer Stadt am Bodensee und geht nahtlos in Konstanz über.
+      - text: Schaffhausen
+        richtig: false
+        erklaerung: Schaffhausen liegt weiter westlich am Hochrhein nahe dem Rheinfall.
+    quelle: https://de.wikipedia.org/wiki/Kreuzlingen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_066
+    liga: de
+    paket: de_02_02_02
+    nr: 66
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_040
+    begriff: Wetzikon
+    typ: dazu
+    frage: Welche Stadt im Zürcher Oberland liegt am Südostufer des Pfäffikersees?
+    schwierigkeit: schwer
+    antworten:
+      - text: Uster
+        richtig: false
+        erklaerung: Uster liegt weiter nordwestlich am Greifensee.
+      - text: Rapperswil-Jona
+        richtig: false
+        erklaerung: Rapperswil-Jona liegt weiter südlich am oberen Zürichsee.
+      - text: Winterthur
+        richtig: false
+        erklaerung: Winterthur liegt weiter nördlich im Kanton Zürich.
+      - text: Wetzikon
+        richtig: true
+        erklaerung: Wetzikon ist ein regionales Zentrum im Bezirk Hinwil südöstlich von Uster.
+    quelle: https://de.wikipedia.org/wiki/Wetzikon
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_067
+    liga: de
+    paket: de_02_02_02
+    nr: 67
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_041
+    begriff: Wil SG
+    typ: dazu
+    frage: Welche drittgrößte Stadt des Kantons St. Gallen liegt im Fürstenland an der Thur nahe der Thurgauer Grenze?
+    schwierigkeit: schwer
+    antworten:
+      - text: Wil SG
+        richtig: true
+        erklaerung: Wil SG besitzt eine gut erhaltene historische Altstadt mit dem Hof zu Wil.
+      - text: Gossau SG
+        richtig: false
+        erklaerung: Gossau liegt weiter östlich näher an der Kantonshauptstadt St. Gallen.
+      - text: Sankt Gallen
+        richtig: false
+        erklaerung: Sankt Gallen liegt weiter östlich und ist die Kantonshauptstadt.
+      - text: Frauenfeld
+        richtig: false
+        erklaerung: Frauenfeld liegt weiter westlich im Kanton Thurgau.
+    quelle: https://de.wikipedia.org/wiki/Wil_SG
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_068
+    liga: de
+    paket: de_02_02_02
+    nr: 68
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_042
+    begriff: Baar
+    typ: dazu
+    frage: Welche einwohnerstarke Gemeinde im Kanton Zug liegt direkt nördlich der Stadt Zug zwischen Zuger- und Zürichsee?
+    schwierigkeit: schwer
+    antworten:
+      - text: Zug
+        richtig: false
+        erklaerung: Zug liegt südlich von Baar direkt am Ufer des Zugersees.
+      - text: Baar
+        richtig: true
+        erklaerung: Baar liegt an der Lorze und ist bekannt für die Tropfsteinhöhlen Höllgrotten.
+      - text: Horgen
+        richtig: false
+        erklaerung: Horgen liegt bereits im Kanton Zürich am linken Ufer des Zürichsees.
+      - text: Luzern
+        richtig: false
+        erklaerung: Luzern liegt südwestlich am Vierwaldstättersee.
+    quelle: https://de.wikipedia.org/wiki/Baar_ZG
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_069
+    liga: de
+    paket: de_02_02_02
+    nr: 69
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_043
+    begriff: Riehen
+    typ: dazu
+    frage: Welche große Basler Vorortsgemeinde beherbergt die weltberühmte Kunstsammlung Fondation Beyeler?
+    schwierigkeit: mittel
+    antworten:
+      - text: Allschwil
+        richtig: false
+        erklaerung: Allschwil liegt westlich von Basel im Kanton Basel-Landschaft an der Grenze zum Elsass.
+      - text: Muttenz
+        richtig: false
+        erklaerung: Muttenz liegt südöstlich von Basel im Kanton Basel-Landschaft.
+      - text: Riehen
+        richtig: true
+        erklaerung: Riehen liegt im Kanton Basel-Stadt zwischen der Stadt Basel und der deutschen Grenze bei Lörrach.
+      - text: Basel
+        richtig: false
+        erklaerung: Basel ist die angrenzende Großstadt, die Fondation Beyeler steht aber in der Nachbargemeinde.
+    quelle: https://de.wikipedia.org/wiki/Riehen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_070
+    liga: de
+    paket: de_02_02_02
+    nr: 70
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_044
+    begriff: Carouge
+    typ: dazu
+    frage: Welche Genfer Nachbargemeinde südlich der Arve wurde im 18. Jahrhundert vom König von Sardinien-Piemont als Konkurrenzstadt gebaut?
+    schwierigkeit: mittel
+    antworten:
+      - text: Vernier
+        richtig: false
+        erklaerung: Vernier liegt westlich von Genf an der Rhone.
+      - text: Meyrin
+        richtig: false
+        erklaerung: Meyrin liegt nordwestlich von Genf am Forschungszentrum CERN.
+      - text: Nyon
+        richtig: false
+        erklaerung: Nyon liegt im Kanton Waadt am Genfersee.
+      - text: Carouge
+        richtig: true
+        erklaerung: Carouge besticht heute durch seine mediterranen Plätze, Handwerksateliers und Cafés.
+    quelle: https://de.wikipedia.org/wiki/Carouge
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_071
+    liga: de
+    paket: de_02_02_02
+    nr: 71
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_045
+    begriff: Wädenswil
+    typ: dazu
+    frage: Welche Stadt am linken Ufer des Zürichsees im Bezirk Horgen ist Standort einer großen Hochschule für Angewandte Wissenschaften?
+    schwierigkeit: schwer
+    antworten:
+      - text: Wädenswil
+        richtig: true
+        erklaerung: Wädenswil liegt südöstlich von Horgen und ist für seinen Obst- und Weinbau bekannt.
+      - text: Horgen
+        richtig: false
+        erklaerung: Horgen liegt etwas weiter nordwestlich am linken Zürichseeufer.
+      - text: Rapperswil-Jona
+        richtig: false
+        erklaerung: Rapperswil-Jona liegt am gegenüberliegenden rechten Ufer am oberen Zürichsee.
+      - text: Thalwil
+        richtig: false
+        erklaerung: Thalwil liegt näher an der Stadt Zürich am linken Zürichseeufer.
+    quelle: https://de.wikipedia.org/wiki/W%C3%A4denswil
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_072
+    liga: de
+    paket: de_02_02_02
+    nr: 72
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_046
+    begriff: Allschwil
+    typ: dazu
+    frage: Welche einwohnerstärkste Gemeinde des Kantons Basel-Landschaft grenzt westlich direkt an Basel und an das französische Elsass?
+    schwierigkeit: schwer
+    antworten:
+      - text: Liestal
+        richtig: false
+        erklaerung: Liestal ist der Hauptort des Kantons Basel-Landschaft im Ergolztal.
+      - text: Allschwil
+        richtig: true
+        erklaerung: Allschwil liegt im Leimental und ist für seine erhaltenen Sundgauer Fachwerkhäuser bekannt.
+      - text: Riehen
+        richtig: false
+        erklaerung: Riehen liegt nordöstlich von Basel im Kanton Basel-Stadt.
+      - text: Binningen
+        richtig: false
+        erklaerung: Binningen liegt ebenfalls im Leimental, ist aber kleiner als Allschwil.
+    quelle: https://de.wikipedia.org/wiki/Allschwil
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_073
+    liga: de
+    paket: de_02_02_02
+    nr: 73
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_047
+    begriff: Renens
+    typ: dazu
+    frage: Welche viertgrößte Stadt des Kantons Waadt liegt unmittelbar westlich von Lausanne und beherbergt einen großen Rangierbahnhof?
+    schwierigkeit: schwer
+    antworten:
+      - text: Morges
+        richtig: false
+        erklaerung: Morges liegt weiter westlich direkt am Ufer des Genfersees.
+      - text: Nyon
+        richtig: false
+        erklaerung: Nyon liegt deutlich weiter südwestlich am Genfersee Richtung Genf.
+      - text: Renens
+        richtig: true
+        erklaerung: Renens gehört zur westlichen Agglomeration von Lausanne nahe der Universität und ETH Lausanne.
+      - text: Vevey
+        richtig: false
+        erklaerung: Vevey liegt östlich von Lausanne an der Waadtländer Riviera.
+    quelle: https://de.wikipedia.org/wiki/Renens
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_074
+    liga: de
+    paket: de_02_02_02
+    nr: 74
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_048
+    begriff: Horgen
+    typ: dazu
+    frage: Welcher Bezirkshauptort am linken Ufer des Zürichsees ist über eine Autofähre direkt mit Meilen verbunden?
+    schwierigkeit: schwer
+    antworten:
+      - text: Thalwil
+        richtig: false
+        erklaerung: Thalwil liegt nördlich von Horgen näher an der Stadt Zürich.
+      - text: Wädenswil
+        richtig: false
+        erklaerung: Wädenswil liegt südöstlich von Horgen am Zürichsee.
+      - text: Uster
+        richtig: false
+        erklaerung: Uster liegt nicht am Zürichsee, sondern am Greifensee.
+      - text: Horgen
+        richtig: true
+        erklaerung: Horgen liegt auf einer Terrasse über dem Zürichsee südlich von Thalwil.
+    quelle: https://de.wikipedia.org/wiki/Horgen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_075
+    liga: de
+    paket: de_02_02_02
+    nr: 75
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_049
+    begriff: Nyon
+    typ: dazu
+    frage: Welche Stadt am Genfersee zwischen Genf und Lausanne ist der Sitz der Europäischen Fußball-Union UEFA?
+    schwierigkeit: mittel
+    antworten:
+      - text: Nyon
+        richtig: true
+        erklaerung: Nyon liegt im Kanton Waadt und besitzt ein weißes Schloss hoch über dem See.
+      - text: Lausanne
+        richtig: false
+        erklaerung: Lausanne ist Sitz des IOC, während die UEFA etwas weiter südwestlich residiert.
+      - text: Genf
+        richtig: false
+        erklaerung: Genf liegt südwestlich von Nyon und ist Sitz von UNO-Organisationen.
+      - text: Morges
+        richtig: false
+        erklaerung: Morges liegt näher an Lausanne am Genfersee.
+    quelle: https://de.wikipedia.org/wiki/Nyon
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_076
+    liga: de
+    paket: de_02_02_02
+    nr: 76
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_050
+    begriff: Vevey
+    typ: dazu
+    frage: Welche Waadtländer Stadt am Genfersee zwischen Lausanne und Montreux ist der Hauptsitz des Lebensmittelkonzerns Nestlé?
+    schwierigkeit: mittel
+    antworten:
+      - text: Montreux
+        richtig: false
+        erklaerung: Montreux liegt direkt südöstlich von Vevey und ist für sein Jazz-Festival bekannt.
+      - text: Vevey
+        richtig: true
+        erklaerung: Vevey war auch der langjährige Alterswohnsitz von Filmlegende Charlie Chaplin.
+      - text: Lausanne
+        richtig: false
+        erklaerung: Lausanne liegt nordwestlich von Vevey und ist die Kantonshauptstadt.
+      - text: Nyon
+        richtig: false
+        erklaerung: Nyon liegt zwischen Genf und Lausanne und ist Sitz der UEFA.
+    quelle: https://de.wikipedia.org/wiki/Vevey
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_077
+    liga: de
+    paket: de_02_02_02
+    nr: 77
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_051
+    begriff: Kloten
+    typ: dazu
+    frage: Auf dem Gemeindegebiet welcher Zürcher Stadt nördlich von Zürich liegt der größte internationale Flughafen der Schweiz?
+    schwierigkeit: leicht
+    antworten:
+      - text: Dübendorf
+        richtig: false
+        erklaerung: Dübendorf liegt weiter südöstlich und besitzt einen Militärflugplatz statt des großen Verkehrsflughafens.
+      - text: Bülach
+        richtig: false
+        erklaerung: Bülach liegt weiter nördlich im Zürcher Unterland.
+      - text: Kloten
+        richtig: true
+        erklaerung: Kloten im Glattal ist vor allem als Standort des Flughafens Zürich bekannt.
+      - text: Opfikon
+        richtig: false
+        erklaerung: Opfikon grenzt südlich an den Flughafen an, das Hauptareal liegt aber in Kloten.
+    quelle: https://de.wikipedia.org/wiki/Kloten
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_078
+    liga: de
+    paket: de_02_02_02
+    nr: 78
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_052
+    begriff: Bülach
+    typ: dazu
+    frage: Welcher Hauptort des gleichnamigen Bezirks im Zürcher Unterland liegt nördlich des Flughafens Zürich?
+    schwierigkeit: schwer
+    antworten:
+      - text: Kloten
+        richtig: false
+        erklaerung: Kloten liegt südlich von Bülach direkt am Flughafen Zürich.
+      - text: Winterthur
+        richtig: false
+        erklaerung: Winterthur liegt östlich von Bülach an der Töss.
+      - text: Regensdorf
+        richtig: false
+        erklaerung: Regensdorf liegt im Furttal westlich von Kloten.
+      - text: Bülach
+        richtig: true
+        erklaerung: Bülach besitzt eine historische Altstadt und war früher für seine Glashütte bekannt.
+    quelle: https://de.wikipedia.org/wiki/B%C3%BClach
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_079
+    liga: de
+    paket: de_02_02_02
+    nr: 79
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_053
+    begriff: Gossau SG
+    typ: dazu
+    frage: Welche zweitgrößte Stadt des Kantons St. Gallen liegt rund zehn Kilometer westlich der Kantonshauptstadt?
+    schwierigkeit: schwer
+    antworten:
+      - text: Gossau SG
+        richtig: true
+        erklaerung: Gossau SG ist ein wichtiger Verkehrs- und Gewerbeort im Fürstenland und beherbergt den Walter Zoo.
+      - text: Wil SG
+        richtig: false
+        erklaerung: Wil liegt weiter westlich nahe der Grenze zum Kanton Thurgau.
+      - text: Sankt Gallen
+        richtig: false
+        erklaerung: Sankt Gallen ist die Kantonshauptstadt östlich von Gossau.
+      - text: Herisau
+        richtig: false
+        erklaerung: Herisau liegt südlich davon bereits im Kanton Appenzell Ausserrhoden.
+    quelle: https://de.wikipedia.org/wiki/Gossau_SG
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_080
+    liga: de
+    paket: de_02_02_02
+    nr: 80
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_054
+    begriff: Wettingen
+    typ: dazu
+    frage: Welche einwohnerstärkste Gemeinde des Kantons Aargau liegt an der Limmat direkt gegenüber von Baden?
+    schwierigkeit: schwer
+    antworten:
+      - text: Baden AG
+        richtig: false
+        erklaerung: Baden liegt auf der anderen Seite der Limmat und besitzt Stadtrecht.
+      - text: Wettingen
+        richtig: true
+        erklaerung: Wettingen bildet zusammen mit Baden ein dicht bebautes Zentrum und beherbergt ein ehemaliges Zisterzienserkloster.
+      - text: Aarau
+        richtig: false
+        erklaerung: Aarau liegt weiter westlich an der Aare und ist die Kantonshauptstadt.
+      - text: Dietikon
+        richtig: false
+        erklaerung: Dietikon liegt weiter flussaufwärts an der Limmat im Kanton Zürich.
+    quelle: https://de.wikipedia.org/wiki/Wettingen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_081
+    liga: de
+    paket: de_02_02_02
+    nr: 81
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_055
+    begriff: Olten
+    typ: dazu
+    frage: Welche Solothurner Stadt an der Aare gilt wegen ihrer zentralen Lage als wichtigster Eisenbahnknotenpunkt der Schweiz?
+    schwierigkeit: mittel
+    antworten:
+      - text: Solothurn
+        richtig: false
+        erklaerung: Solothurn ist zwar die Kantonshauptstadt, liegt aber weiter westlich an der Aare.
+      - text: Aarau
+        richtig: false
+        erklaerung: Aarau liegt nordöstlich von Olten im Kanton Aargau.
+      - text: Olten
+        richtig: true
+        erklaerung: Olten liegt am Fuß des Juras und ist ein traditioneller Treffpunkt für Tagungen und Reisende aus allen Landesteilen.
+      - text: Zofingen
+        richtig: false
+        erklaerung: Zofingen liegt südlich von Olten ebenfalls im Kanton Aargau.
+    quelle: https://de.wikipedia.org/wiki/Olten
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_082
+    liga: de
+    paket: de_02_02_02
+    nr: 82
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_056
+    begriff: Schlieren
+    typ: dazu
+    frage: Welche Limmattaler Stadt grenzt direkt westlich an den Zürcher Stadtteil Altstetten?
+    schwierigkeit: schwer
+    antworten:
+      - text: Dietikon
+        richtig: false
+        erklaerung: Dietikon liegt weiter westlich im Limmattal jenseits von Urdorf.
+      - text: Regensdorf
+        richtig: false
+        erklaerung: Regensdorf liegt nördlich davon im Furttal.
+      - text: Adliswil
+        richtig: false
+        erklaerung: Adliswil liegt südlich von Zürich im Sihltal.
+      - text: Schlieren
+        richtig: true
+        erklaerung: Schlieren ist ein bedeutender Wirtschafts- und Biotechnologiestandort vor den Toren Zürichs.
+    quelle: https://de.wikipedia.org/wiki/Schlieren
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_083
+    liga: de
+    paket: de_02_02_02
+    nr: 83
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_057
+    begriff: Volketswil
+    typ: dazu
+    frage: Welche Zürcher Gemeinde liegt östlich von Dübendorf zwischen Glattal und Greifensee?
+    schwierigkeit: schwer
+    antworten:
+      - text: Volketswil
+        richtig: true
+        erklaerung: Volketswil ist bekannt für seine großen Einkaufs- und Fachmarktzentren sowie mehrere historische Ortsteile.
+      - text: Uster
+        richtig: false
+        erklaerung: Uster liegt weiter südöstlich direkt am Ufer des Greifensees.
+      - text: Dübendorf
+        richtig: false
+        erklaerung: Dübendorf liegt westlich von Volketswil näher an Zürich.
+      - text: Opfikon
+        richtig: false
+        erklaerung: Opfikon liegt nordwestlich davon nahe dem Flughafen Zürich.
+    quelle: https://de.wikipedia.org/wiki/Volketswil
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_084
+    liga: de
+    paket: de_02_02_02
+    nr: 84
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_058
+    begriff: Opfikon
+    typ: dazu
+    frage: Welche Zürcher Stadt mit dem bekannten Quartier Glattbrugg liegt unmittelbar zwischen Zürich-Nord und dem Flughafen?
+    schwierigkeit: schwer
+    antworten:
+      - text: Kloten
+        richtig: false
+        erklaerung: Kloten liegt nördlich von Opfikon und beherbergt das Hauptgelände des Flughafens.
+      - text: Opfikon
+        richtig: true
+        erklaerung: Opfikon ist ein dynamischer Wirtschaftsstandort im Glattal direkt an der Stadtgrenze Zürichs.
+      - text: Dübendorf
+        richtig: false
+        erklaerung: Dübendorf liegt südöstlich von Opfikon.
+      - text: Schlieren
+        richtig: false
+        erklaerung: Schlieren liegt westlich von Zürich im Limmattal.
+    quelle: https://de.wikipedia.org/wiki/Opfikon
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_085
+    liga: de
+    paket: de_02_02_02
+    nr: 85
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_059
+    begriff: Adliswil
+    typ: dazu
+    frage: Welche Stadt im Zürcher Sihltal liegt am Fuß der Felsenegg und grenzt direkt an den Süden der Stadt Zürich?
+    schwierigkeit: schwer
+    antworten:
+      - text: Thalwil
+        richtig: false
+        erklaerung: Thalwil liegt östlich davon jenseits des Zimmerbergs direkt am Zürichsee.
+      - text: Horgen
+        richtig: false
+        erklaerung: Horgen liegt weiter südlich am linken Ufer des Zürichsees.
+      - text: Adliswil
+        richtig: true
+        erklaerung: Von Adliswil führt eine Luftseilbahn auf den Grat der Albiskette zur Felsenegg.
+      - text: Schlieren
+        richtig: false
+        erklaerung: Schlieren liegt westlich von Zürich im Limmattal.
+    quelle: https://de.wikipedia.org/wiki/Adliswil
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_086
+    liga: de
+    paket: de_02_02_02
+    nr: 86
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_060
+    begriff: Thalwil
+    typ: dazu
+    frage: Welche Zürcher Gemeinde liegt am linken Ufer des Zürichsees zwischen Rüschlikon und Oberrieden?
+    schwierigkeit: schwer
+    antworten:
+      - text: Horgen
+        richtig: false
+        erklaerung: Horgen liegt weiter südlich am linken Zürichseeufer.
+      - text: Wädenswil
+        richtig: false
+        erklaerung: Wädenswil liegt noch weiter südöstlich am Zürichsee.
+      - text: Adliswil
+        richtig: false
+        erklaerung: Adliswil liegt im Sihltal auf der anderen Seite des Zimmerbergs.
+      - text: Thalwil
+        richtig: true
+        erklaerung: Thalwil erstreckt sich vom Seeufer bis auf den Zimmerberg und ist ein wichtiger Bahnknoten.
+    quelle: https://de.wikipedia.org/wiki/Thalwil
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_087
+    liga: de
+    paket: de_02_02_02
+    nr: 87
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_061
+    begriff: Regensdorf
+    typ: dazu
+    frage: Welche Gemeinde im Zürcher Furttal liegt nordwestlich von Zürich und ist auch für eine große Justizvollzugsanstalt bekannt?
+    schwierigkeit: schwer
+    antworten:
+      - text: Regensdorf
+        richtig: true
+        erklaerung: Regensdorf liegt zwischen Hönggerberg und Lägern und umfasst auch den Ortsteil Watt.
+      - text: Bülach
+        richtig: false
+        erklaerung: Bülach liegt weiter nördlich im Zürcher Unterland.
+      - text: Schlieren
+        richtig: false
+        erklaerung: Schlieren liegt südlich davon im Limmattal.
+      - text: Opfikon
+        richtig: false
+        erklaerung: Opfikon liegt östlich davon im Glattal nahe dem Flughafen.
+    quelle: https://de.wikipedia.org/wiki/Regensdorf
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_088
+    liga: de
+    paket: de_02_02_02
+    nr: 88
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_062
+    begriff: Grenchen
+    typ: dazu
+    frage: Welche zweitgrößte Stadt des Kantons Solothurn liegt am Jurasüdfuß zwischen Solothurn und Biel/Bienne?
+    schwierigkeit: schwer
+    antworten:
+      - text: Olten
+        richtig: false
+        erklaerung: Olten liegt ganz im Osten des Kantons Solothurn an der Aare.
+      - text: Grenchen
+        richtig: true
+        erklaerung: Grenchen ist traditionell ein bedeutendes Zentrum der Schweizer Uhren- und Präzisionsindustrie.
+      - text: Solothurn
+        richtig: false
+        erklaerung: Solothurn ist die Kantonshauptstadt östlich von Grenchen.
+      - text: Biel/Bienne
+        richtig: false
+        erklaerung: Biel/Bienne liegt westlich davon im Kanton Bern am Bielersee.
+    quelle: https://de.wikipedia.org/wiki/Grenchen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_089
+    liga: de
+    paket: de_02_02_02
+    nr: 89
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_063
+    begriff: Burgdorf BE
+    typ: dazu
+    frage: Welche Berner Stadt an der Emme gilt als „Tor zum Emmental“ und wird von einem großen Zähringerschloss überragt?
+    schwierigkeit: mittel
+    antworten:
+      - text: Langenthal
+        richtig: false
+        erklaerung: Langenthal liegt weiter nordöstlich im Oberaargau.
+      - text: Thun
+        richtig: false
+        erklaerung: Thun liegt südlich von Bern am Ausfluss des Thunersees.
+      - text: Burgdorf BE
+        richtig: true
+        erklaerung: Burgdorf BE liegt nordöstlich von Bern und war einst Wirkungsstätte des Pädagogen Pestalozzi.
+      - text: Köniz
+        richtig: false
+        erklaerung: Köniz grenzt südwestlich direkt an die Stadt Bern.
+    quelle: https://de.wikipedia.org/wiki/Burgdorf_BE
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_090
+    liga: de
+    paket: de_02_02_02
+    nr: 90
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_064
+    begriff: Langenthal
+    typ: dazu
+    frage: Welche Stadt an der Langete ist das wirtschaftliche und kulturelle Zentrum des Berner Oberaargaus?
+    schwierigkeit: schwer
+    antworten:
+      - text: Burgdorf BE
+        richtig: false
+        erklaerung: Burgdorf liegt weiter südwestlich im Emmental.
+      - text: Olten
+        richtig: false
+        erklaerung: Olten liegt nordöstlich davon im Kanton Solothurn an der Aare.
+      - text: Zofingen
+        richtig: false
+        erklaerung: Zofingen liegt östlich davon im Kanton Aargau.
+      - text: Langenthal
+        richtig: true
+        erklaerung: Langenthal liegt im Nordosten des Kantons Bern nahe der Grenze zu den Kantonen Solothurn und Aargau.
+    quelle: https://de.wikipedia.org/wiki/Langenthal
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_091
+    liga: de
+    paket: de_02_02_02
+    nr: 91
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_065
+    begriff: Steffisburg
+    typ: dazu
+    frage: Welche Berner Gemeinde grenzt unmittelbar nördlich an Thun und liegt am Eingang ins Zulgtal?
+    schwierigkeit: schwer
+    antworten:
+      - text: Steffisburg
+        richtig: true
+        erklaerung: Steffisburg ist eine der größten Gemeinden im Verwaltungskreis Thun im Berner Oberland.
+      - text: Thun
+        richtig: false
+        erklaerung: Thun liegt südlich davon direkt am Thunersee und besitzt Stadtrecht.
+      - text: Spiez
+        richtig: false
+        erklaerung: Spiez liegt am Südufer des Thunersees.
+      - text: Köniz
+        richtig: false
+        erklaerung: Köniz liegt bei Bern am Gurten.
+    quelle: https://de.wikipedia.org/wiki/Steffisburg
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_092
+    liga: de
+    paket: de_02_02_02
+    nr: 92
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_066
+    begriff: Spiez
+    typ: dazu
+    frage: Welche Berner Gemeinde am Südufer des Thunersees liegt am Fuß des pyramidenförmigen Berges Niesen?
+    schwierigkeit: mittel
+    antworten:
+      - text: Thun
+        richtig: false
+        erklaerung: Thun liegt am nordwestlichen Ende des Thunersees am Ausfluss der Aare.
+      - text: Spiez
+        richtig: true
+        erklaerung: Spiez besitzt ein malerisches Schloss direkt am See und ist ein wichtiger Bahnknoten Richtung Lötschberg.
+      - text: Interlaken
+        richtig: false
+        erklaerung: Interlaken liegt am östlichen Ende des Thunersees zwischen zwei Seen.
+      - text: Steffisburg
+        richtig: false
+        erklaerung: Steffisburg liegt nördlich von Thun und nicht direkt am Thunersee.
+    quelle: https://de.wikipedia.org/wiki/Spiez
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_093
+    liga: de
+    paket: de_02_02_02
+    nr: 93
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_067
+    begriff: Liestal
+    typ: dazu
+    frage: Welche Stadt im Ergolztal südöstlich von Basel ist der Hauptort des Kantons Basel-Landschaft?
+    schwierigkeit: mittel
+    antworten:
+      - text: Allschwil
+        richtig: false
+        erklaerung: Allschwil ist zwar die einwohnerstärkste Gemeinde im Baselbiet, aber nicht der Hauptort.
+      - text: Basel
+        richtig: false
+        erklaerung: Basel ist der Hauptort des eigenständigen Halbkantons Basel-Stadt.
+      - text: Liestal
+        richtig: true
+        erklaerung: Liestal besitzt eine historische Altstadt mit dem markanten Oberen Tor („Törli“).
+      - text: Muttenz
+        richtig: false
+        erklaerung: Muttenz liegt näher an Basel zwischen Rhein und Birs.
+    quelle: https://de.wikipedia.org/wiki/Liestal
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_094
+    liga: de
+    paket: de_02_02_02
+    nr: 94
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_068
+    begriff: Muttenz
+    typ: dazu
+    frage: Welche Baselbieter Gemeinde östlich von Basel ist für ihren großen Rangierbahnhof und die Wehrkirche St. Arbogast bekannt?
+    schwierigkeit: schwer
+    antworten:
+      - text: Pratteln
+        richtig: false
+        erklaerung: Pratteln liegt direkt östlich von Muttenz am Rhein.
+      - text: Liestal
+        richtig: false
+        erklaerung: Liestal liegt weiter südöstlich im Ergolztal und ist der Kantonshauptort.
+      - text: Binningen
+        richtig: false
+        erklaerung: Binningen liegt südlich von Basel im Leimental.
+      - text: Muttenz
+        richtig: true
+        erklaerung: Muttenz liegt zwischen Rhein, Birs und dem Hügel Wartenberg in der Agglomeration Basel.
+    quelle: https://de.wikipedia.org/wiki/Muttenz
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_095
+    liga: de
+    paket: de_02_02_02
+    nr: 95
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_069
+    begriff: Pratteln
+    typ: dazu
+    frage: Welche Baselbieter Gemeinde liegt am Rhein zwischen Muttenz und Liestal und besitzt ein historisches Weiherschloss?
+    schwierigkeit: schwer
+    antworten:
+      - text: Pratteln
+        richtig: true
+        erklaerung: Pratteln ist ein wichtiger Industrie- und Gewerbestandort östlich von Basel.
+      - text: Muttenz
+        richtig: false
+        erklaerung: Muttenz liegt westlich von Pratteln näher an der Stadt Basel.
+      - text: Rheinfelden AG
+        richtig: false
+        erklaerung: Rheinfelden liegt weiter flussaufwärts am Rhein bereits im Kanton Aargau.
+      - text: Allschwil
+        richtig: false
+        erklaerung: Allschwil liegt westlich von Basel an der Grenze zu Frankreich.
+    quelle: https://de.wikipedia.org/wiki/Pratteln
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_096
+    liga: de
+    paket: de_02_02_02
+    nr: 96
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_070
+    begriff: Binningen
+    typ: dazu
+    frage: Welche Gemeinde im Kanton Basel-Landschaft grenzt direkt südlich an die Stadt Basel und beherbergt ein bekanntes Weiherschloss?
+    schwierigkeit: schwer
+    antworten:
+      - text: Allschwil
+        richtig: false
+        erklaerung: Allschwil liegt westlich davon direkt an der französischen Grenze.
+      - text: Binningen
+        richtig: true
+        erklaerung: Binningen liegt am Birsig im Leimental und geht baulich nahtlos in Basel über.
+      - text: Riehen
+        richtig: false
+        erklaerung: Riehen liegt nordöstlich von Basel im Kanton Basel-Stadt.
+      - text: Liestal
+        richtig: false
+        erklaerung: Liestal liegt weiter südöstlich im Ergolztal.
+    quelle: https://de.wikipedia.org/wiki/Binningen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_097
+    liga: de
+    paket: de_02_02_02
+    nr: 97
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_071
+    begriff: Rheinfelden AG
+    typ: dazu
+    frage: Welche älteste Zähringerstadt der Schweiz liegt am Hochrhein gegenüber ihrer gleichnamigen deutschen Schwesterstadt?
+    schwierigkeit: mittel
+    antworten:
+      - text: Schaffhausen
+        richtig: false
+        erklaerung: Schaffhausen liegt weiter flussabwärts am Hochrhein nahe dem Rheinfall.
+      - text: Basel
+        richtig: false
+        erklaerung: Basel liegt weiter westlich am Rheinknie.
+      - text: Rheinfelden AG
+        richtig: true
+        erklaerung: Rheinfelden AG ist bekannt für seine historische Rheinbrücke, seine Brauerei und seine Solebäder.
+      - text: Lenzburg
+        richtig: false
+        erklaerung: Lenzburg liegt im Landesinneren des Kantons Aargau ohne Rheinufer.
+    quelle: https://de.wikipedia.org/wiki/Rheinfelden_AG
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_098
+    liga: de
+    paket: de_02_02_02
+    nr: 98
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_072
+    begriff: Brugg AG
+    typ: dazu
+    frage: Welche Aargauer Stadt an der Aare liegt nahe dem Zusammenfluss von Aare, Reuss und Limmat, dem „Wasserschloss der Schweiz“?
+    schwierigkeit: schwer
+    antworten:
+      - text: Baden AG
+        richtig: false
+        erklaerung: Baden liegt östlich davon an der Limmat.
+      - text: Aarau
+        richtig: false
+        erklaerung: Aarau liegt weiter flussaufwärts an der Aare und ist die Kantonshauptstadt.
+      - text: Lenzburg
+        richtig: false
+        erklaerung: Lenzburg liegt südlich von Brugg am Aabach.
+      - text: Brugg AG
+        richtig: true
+        erklaerung: Brugg AG besitzt eine historische Altstadt mit dem Schwarzen Turm und liegt nahe dem Römerlager Vindonissa.
+    quelle: https://de.wikipedia.org/wiki/Brugg_AG
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_099
+    liga: de
+    paket: de_02_02_02
+    nr: 99
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_073
+    begriff: Wohlen AG
+    typ: dazu
+    frage: Welche drittgrößte Gemeinde des Kantons Aargau liegt im Freiamt an der Bünz und war früher für ihre Strohgeflecht-Industrie berühmt?
+    schwierigkeit: schwer
+    antworten:
+      - text: Wohlen AG
+        richtig: true
+        erklaerung: Wohlen AG ist das regionale Zentrum des unteren Freiamts zwischen Lenzburg und Bremgarten.
+      - text: Lenzburg
+        richtig: false
+        erklaerung: Lenzburg liegt nordwestlich davon und ist bekannt für sein großes Schloss.
+      - text: Aarau
+        richtig: false
+        erklaerung: Aarau liegt weiter westlich an der Aare und ist die Kantonshauptstadt.
+      - text: Zofingen
+        richtig: false
+        erklaerung: Zofingen liegt im Südwesten des Kantons Aargau an der Wigger.
+    quelle: https://de.wikipedia.org/wiki/Wohlen_AG
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_100
+    liga: de
+    paket: de_02_02_02
+    nr: 100
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_074
+    begriff: Zofingen
+    typ: dazu
+    frage: Welche alte Zähringerstadt im Südwesten des Kantons Aargau besitzt eine der größten erhaltenen Altstädte des Mittellands?
+    schwierigkeit: mittel
+    antworten:
+      - text: Olten
+        richtig: false
+        erklaerung: Olten liegt nordwestlich davon an der Aare im Kanton Solothurn.
+      - text: Zofingen
+        richtig: true
+        erklaerung: Zofingen liegt im Wiggertal nahe Olten und richtet jedes Jahr das Open-Air-Festival Heitere Open Air aus.
+      - text: Aarau
+        richtig: false
+        erklaerung: Aarau liegt weiter nordöstlich an der Aare und ist die Kantonshauptstadt.
+      - text: Lenzburg
+        richtig: false
+        erklaerung: Lenzburg liegt weiter östlich im Kanton Aargau unterhalb seines gleichnamigen Schlosses.
+    quelle: https://de.wikipedia.org/wiki/Zofingen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_101
+    liga: de
+    paket: de_02_02_02
+    nr: 101
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_075
+    begriff: Lenzburg
+    typ: dazu
+    frage: Welche Aargauer Stadt wird von einer der ältesten und bedeutendsten Höhenburgen der Schweiz überragt?
+    schwierigkeit: mittel
+    antworten:
+      - text: Aarau
+        richtig: false
+        erklaerung: Aarau liegt westlich von Lenzburg an der Aare und ist die Kantonshauptstadt.
+      - text: Brugg AG
+        richtig: false
+        erklaerung: Brugg liegt nördlich von Lenzburg an der Aare.
+      - text: Lenzburg
+        richtig: true
+        erklaerung: Schloss Lenzburg thront auf einem markanten Molassehügel über der Altstadt im Kanton Aargau.
+      - text: Wohlen AG
+        richtig: false
+        erklaerung: Wohlen liegt südöstlich von Lenzburg im Freiamt.
+    quelle: https://de.wikipedia.org/wiki/Lenzburg
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_102
+    liga: de
+    paket: de_02_02_02
+    nr: 102
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_076
+    begriff: Arbon
+    typ: dazu
+    frage: Welche historische Thurgauer Stadt am Bodensee liegt zwischen Romanshorn und Rorschach?
+    schwierigkeit: schwer
+    antworten:
+      - text: Romanshorn
+        richtig: false
+        erklaerung: Romanshorn liegt nordwestlich von Arbon und ist bekannt für die Autofähre nach Friedrichshafen.
+      - text: Rorschach
+        richtig: false
+        erklaerung: Rorschach liegt südöstlich von Arbon bereits im Kanton St. Gallen.
+      - text: Kreuzlingen
+        richtig: false
+        erklaerung: Kreuzlingen liegt weiter nordwestlich direkt neben Konstanz.
+      - text: Arbon
+        richtig: true
+        erklaerung: Arbon blickt auf eine römische Vergangenheit zurück und besitzt ein markantes Schloss direkt am Seeufer.
+    quelle: https://de.wikipedia.org/wiki/Arbon
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_103
+    liga: de
+    paket: de_02_02_02
+    nr: 103
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_077
+    begriff: Amriswil
+    typ: dazu
+    frage: Welche Thurgauer Stadt liegt im Binnenland zwischen Frauenfeld und Romanshorn?
+    schwierigkeit: schwer
+    antworten:
+      - text: Amriswil
+        richtig: true
+        erklaerung: Amriswil ist ein regionales Zentrum im Oberthurgau und liegt an der Bahnlinie Winterthur–Romanshorn.
+      - text: Romanshorn
+        richtig: false
+        erklaerung: Romanshorn liegt östlich davon direkt am Ufer des Bodensees.
+      - text: Weinfelden
+        richtig: false
+        erklaerung: Weinfelden liegt westlich davon an der Thur.
+      - text: Arbon
+        richtig: false
+        erklaerung: Arbon liegt südöstlich davon direkt am Bodensee.
+    quelle: https://de.wikipedia.org/wiki/Amriswil
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_104
+    liga: de
+    paket: de_02_02_02
+    nr: 104
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_078
+    begriff: Weinfelden
+    typ: dazu
+    frage: Welche Stadt im Herzen des Kantons Thurgau liegt am Fuß des Ottenbergs an der Thur?
+    schwierigkeit: schwer
+    antworten:
+      - text: Frauenfeld
+        richtig: false
+        erklaerung: Frauenfeld liegt westlich davon und ist der offizielle Hauptort des Kantons Thurgau.
+      - text: Weinfelden
+        richtig: true
+        erklaerung: Weinfelden ist ein wichtiger Weinbauort und Tagungsort des Thurgauer Kantonsparlaments im Winterhalbjahr.
+      - text: Amriswil
+        richtig: false
+        erklaerung: Amriswil liegt weiter östlich im Oberthurgau.
+      - text: Kreuzlingen
+        richtig: false
+        erklaerung: Kreuzlingen liegt nördlich davon direkt am Bodensee.
+    quelle: https://de.wikipedia.org/wiki/Weinfelden
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_105
+    liga: de
+    paket: de_02_02_02
+    nr: 105
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_079
+    begriff: Romanshorn
+    typ: dazu
+    frage: Aus welcher Thurgauer Hafenstadt am Bodensee verkehrt die ganzjährige Autofähre ins deutsche Friedrichshafen?
+    schwierigkeit: mittel
+    antworten:
+      - text: Kreuzlingen
+        richtig: false
+        erklaerung: Kreuzlingen liegt direkt neben Konstanz ohne direkte Autofähre nach Friedrichshafen.
+      - text: Rorschach
+        richtig: false
+        erklaerung: Rorschach liegt weiter südöstlich im Kanton St. Gallen.
+      - text: Romanshorn
+        richtig: true
+        erklaerung: Romanshorn besitzt das größte Hafenbecken am Schweizer Bodenseeufer und ist ein wichtiger Bahnknoten.
+      - text: Arbon
+        richtig: false
+        erklaerung: Arbon liegt zwischen Romanshorn und Rorschach ohne internationale Autofähre.
+    quelle: https://de.wikipedia.org/wiki/Romanshorn
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_106
+    liga: de
+    paket: de_02_02_02
+    nr: 106
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_080
+    begriff: Rorschach
+    typ: dazu
+    frage: Welche St. Galler Hafenstadt liegt am südlichsten Punkt des Bodensees und besitzt ein barockes Kornhaus?
+    schwierigkeit: mittel
+    antworten:
+      - text: Romanshorn
+        richtig: false
+        erklaerung: Romanshorn liegt weiter nordwestlich im Kanton Thurgau.
+      - text: Arbon
+        richtig: false
+        erklaerung: Arbon liegt westlich von Rorschach ebenfalls im Kanton Thurgau.
+      - text: Sankt Gallen
+        richtig: false
+        erklaerung: Sankt Gallen liegt rund zehn Kilometer südwestlich im Landesinneren.
+      - text: Rorschach
+        richtig: true
+        erklaerung: Rorschach ist der Ausgangspunkt der Zahnradbahn hinauf nach Heiden im Appenzellerland.
+    quelle: https://de.wikipedia.org/wiki/Rorschach
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_107
+    liga: de
+    paket: de_02_02_02
+    nr: 107
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_081
+    begriff: Buchs SG
+    typ: dazu
+    frage: Welche St. Galler Stadt im Rheintal ist der Hauptort des Wahlkreises Werdenberg direkt gegenüber von Liechtenstein?
+    schwierigkeit: schwer
+    antworten:
+      - text: Buchs SG
+        richtig: true
+        erklaerung: Buchs SG liegt am Fuß des gleichnamigen Städtchens Werdenberg und ist ein wichtiger Grenzbahnhof nach Österreich.
+      - text: Altstätten
+        richtig: false
+        erklaerung: Altstätten liegt weiter nördlich im St. Galler Rheintal.
+      - text: Chur
+        richtig: false
+        erklaerung: Chur liegt weiter südlich im Kanton Graubünden.
+      - text: Rorschach
+        richtig: false
+        erklaerung: Rorschach liegt nördlich davon am Bodensee.
+    quelle: https://de.wikipedia.org/wiki/Buchs_SG
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_108
+    liga: de
+    paket: de_02_02_02
+    nr: 108
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_082
+    begriff: Altstätten
+    typ: dazu
+    frage: Welche historische St. Galler Kleinstadt im Rheintal ist berühmt für ihre Laubengänge und ihre Fasnacht?
+    schwierigkeit: schwer
+    antworten:
+      - text: Buchs SG
+        richtig: false
+        erklaerung: Buchs liegt weiter südlich im Rheintal gegenüber von Vaduz.
+      - text: Altstätten
+        richtig: true
+        erklaerung: Altstätten liegt am Fuß des Appenzeller Vorderlands zwischen Buchs SG und dem Bodensee.
+      - text: Appenzell
+        richtig: false
+        erklaerung: Appenzell liegt westlich davon in den Hügeln von Appenzell Innerrhoden.
+      - text: Rorschach
+        richtig: false
+        erklaerung: Rorschach liegt nördlich davon direkt am Bodensee.
+    quelle: https://de.wikipedia.org/wiki/Altst%C3%A4tten
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_109
+    liga: de
+    paket: de_02_02_02
+    nr: 109
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_083
+    begriff: Herisau
+    typ: dazu
+    frage: Welche Gemeinde im Hinterland ist der Sitz von Regierung und Parlament des Halbkantons Appenzell Ausserrhoden?
+    schwierigkeit: mittel
+    antworten:
+      - text: Appenzell
+        richtig: false
+        erklaerung: Appenzell ist der Hauptort des eigenständigen Halbkantons Appenzell Innerrhoden.
+      - text: Sankt Gallen
+        richtig: false
+        erklaerung: Sankt Gallen liegt benachbart, gehört aber zum Kanton St. Gallen.
+      - text: Herisau
+        richtig: true
+        erklaerung: Herisau liegt westlich von St. Gallen und gilt offiziell als Gemeinde ohne Stadtrecht.
+      - text: Gossau SG
+        richtig: false
+        erklaerung: Gossau liegt nördlich davon ebenfalls im Kanton St. Gallen.
+    quelle: https://de.wikipedia.org/wiki/Herisau
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_110
+    liga: de
+    paket: de_02_02_02
+    nr: 110
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_084
+    begriff: Appenzell
+    typ: dazu
+    frage: Welcher Hauptort des kleinsten Schweizer Kantons ist berühmt für seine bunt bemalten Holzhäuser und die Landsgemeinde?
+    schwierigkeit: leicht
+    antworten:
+      - text: Herisau
+        richtig: false
+        erklaerung: Herisau ist der Regierungssitz von Appenzell Ausserrhoden.
+      - text: Sankt Gallen
+        richtig: false
+        erklaerung: Sankt Gallen ist der Hauptort des umliegenden Kantons St. Gallen.
+      - text: Glarus
+        richtig: false
+        erklaerung: Glarus liegt weiter südwestlich im Linthtal.
+      - text: Appenzell
+        richtig: true
+        erklaerung: Appenzell ist das Zentrum von Appenzell Innerrhoden und liegt am Fuß des Alpsteins mit dem Säntis.
+    quelle: https://de.wikipedia.org/wiki/Appenzell_(Ort)
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_111
+    liga: de
+    paket: de_02_02_02
+    nr: 111
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_085
+    begriff: Glarus
+    typ: dazu
+    frage: Welche Schweizer Kantonshauptstadt im engen Linthtal wurde nach einem verheerenden Brand 1861 schachbrettartig neu aufgebaut?
+    schwierigkeit: mittel
+    antworten:
+      - text: Glarus
+        richtig: true
+        erklaerung: Glarus liegt am Fuß des markanten Gebirgsstocks Glärnisch und hält bis heute eine offene Landsgemeinde ab.
+      - text: Chur
+        richtig: false
+        erklaerung: Chur liegt im Bündner Rheintal und ist der Hauptort von Graubünden.
+      - text: Schwyz
+        richtig: false
+        erklaerung: Schwyz liegt westlich davon zwischen Vierwaldstättersee und Mythen.
+      - text: Altdorf UR
+        richtig: false
+        erklaerung: Altdorf liegt im Urner Reusstal südlich des Vierwaldstättersees.
+    quelle: https://de.wikipedia.org/wiki/Glarus
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_112
+    liga: de
+    paket: de_02_02_02
+    nr: 112
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_086
+    begriff: Altdorf UR
+    typ: dazu
+    frage: In welchem Hauptort des Kantons Uri soll Wilhelm Tell laut Sage den Apfel vom Kopf seines Sohnes geschossen haben?
+    schwierigkeit: leicht
+    antworten:
+      - text: Schwyz
+        richtig: false
+        erklaerung: Schwyz ist der Hauptort des benachbarten Kantons Schwyz.
+      - text: Altdorf UR
+        richtig: true
+        erklaerung: Auf dem Rathausplatz von Altdorf UR steht das berühmte bronzene Telldenkmal.
+      - text: Stans
+        richtig: false
+        erklaerung: Stans ist der Hauptort des Halbkantons Nidwalden.
+      - text: Sarnen
+        richtig: false
+        erklaerung: Sarnen ist der Hauptort des Halbkantons Obwalden.
+    quelle: https://de.wikipedia.org/wiki/Altdorf_UR
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_113
+    liga: de
+    paket: de_02_02_02
+    nr: 113
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_087
+    begriff: Schwyz
+    typ: dazu
+    frage: Welcher Hauptort eines Zentralschweizer Kantons am Fuß der beiden Mythen gab der gesamten Schweiz ihren Namen?
+    schwierigkeit: leicht
+    antworten:
+      - text: Altdorf UR
+        richtig: false
+        erklaerung: Altdorf ist der Hauptort des Kantons Uri im Reusstal.
+      - text: Luzern
+        richtig: false
+        erklaerung: Luzern liegt am Nordwestende des Vierwaldstättersees.
+      - text: Schwyz
+        richtig: true
+        erklaerung: In Schwyz befindet sich das Bundesbriefmuseum, in dem der Bundesbrief von 1291 aufbewahrt wird.
+      - text: Zug
+        richtig: false
+        erklaerung: Zug liegt nördlich davon am Zugersee.
+    quelle: https://de.wikipedia.org/wiki/Schwyz
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_114
+    liga: de
+    paket: de_02_02_02
+    nr: 114
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_088
+    begriff: Küssnacht SZ
+    typ: dazu
+    frage: In welcher Schwyzer Gemeinde zwischen Vierwaldstätter- und Zugersee liegt die Hohle Gasse aus der Wilhelm-Tell-Sage?
+    schwierigkeit: mittel
+    antworten:
+      - text: Altdorf UR
+        richtig: false
+        erklaerung: Altdorf im Kanton Uri ist der Ort des legendären Apfelschusses.
+      - text: Schwyz
+        richtig: false
+        erklaerung: Schwyz liegt weiter südöstlich am Fuß der Mythen.
+      - text: Luzern
+        richtig: false
+        erklaerung: Luzern liegt westlich davon am Ausfluss der Reuss aus dem Vierwaldstättersee.
+      - text: Küssnacht SZ
+        richtig: true
+        erklaerung: In Küssnacht SZ soll Wilhelm Tell den Landvogt Gessler erschossen haben.
+    quelle: https://de.wikipedia.org/wiki/K%C3%BCssnacht_SZ
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_115
+    liga: de
+    paket: de_02_02_02
+    nr: 115
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_089
+    begriff: Sarnen
+    typ: dazu
+    frage: Welche Gemeinde am Nordende des Sarnersees ist der Hauptort des Zentralschweizer Halbkantons Obwalden?
+    schwierigkeit: mittel
+    antworten:
+      - text: Sarnen
+        richtig: true
+        erklaerung: Sarnen liegt an der Sarner Aa südwestlich von Luzern.
+      - text: Stans
+        richtig: false
+        erklaerung: Stans ist der Hauptort des benachbarten Halbkantons Nidwalden.
+      - text: Altdorf UR
+        richtig: false
+        erklaerung: Altdorf ist der Hauptort des Kantons Uri südlich des Urnersees.
+      - text: Schwyz
+        richtig: false
+        erklaerung: Schwyz ist der Hauptort des Kantons Schwyz.
+    quelle: https://de.wikipedia.org/wiki/Sarnen
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_116
+    liga: de
+    paket: de_02_02_02
+    nr: 116
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_090
+    begriff: Stans
+    typ: dazu
+    frage: Welche Gemeinde am Fuß des Stanserhorns ist der Hauptort des Zentralschweizer Halbkantons Nidwalden?
+    schwierigkeit: mittel
+    antworten:
+      - text: Sarnen
+        richtig: false
+        erklaerung: Sarnen ist der Hauptort des benachbarten Halbkantons Obwalden am Sarnersee.
+      - text: Stans
+        richtig: true
+        erklaerung: Stans liegt südlich von Luzern nahe dem Vierwaldstättersee und ist durch eine Cabrio-Seilbahn aufs Stanserhorn bekannt.
+      - text: Altdorf UR
+        richtig: false
+        erklaerung: Altdorf ist der Hauptort des Kantons Uri.
+      - text: Luzern
+        richtig: false
+        erklaerung: Luzern liegt nördlich davon und ist Hauptort des Kantons Luzern.
+    quelle: https://de.wikipedia.org/wiki/Stans
+    status: unsicher
+    hinweis: pojam je u pitanju (curenje)
+    freigabe: false
+    pruefung:
+      - "W: pitanje sadrži pojam (otkriva odgovor?)"
+      - "W: ChatGPT nesiguran: pojam je u pitanju (curenje)"
+  - id: duell_de_02_02_02_117
+    liga: de
+    paket: de_02_02_02
+    nr: 117
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_091
+    begriff: Sierre
+    typ: dazu
+    frage: Welche Walliser Stadt im Rhonetal gilt als sonnenreichste Stadt der Schweiz und liegt direkt auf der Sprachgrenze?
+    schwierigkeit: schwer
+    antworten:
+      - text: Sitten
+        richtig: false
+        erklaerung: Sitten liegt weiter westlich im Rhonetal und ist die Kantonshauptstadt.
+      - text: Brig-Glis
+        richtig: false
+        erklaerung: Brig-Glis liegt im deutschsprachigen Oberwallis am Simplonpass.
+      - text: Sierre
+        richtig: true
+        erklaerung: Sierre (deutsch Siders) liegt östlich von Sitten im Zentrum des Walliser Weinbaugebiets.
+      - text: Martigny
+        richtig: false
+        erklaerung: Martigny liegt im Unterwallis am Rhoneknie.
+    quelle: https://de.wikipedia.org/wiki/Sierre
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_118
+    liga: de
+    paket: de_02_02_02
+    nr: 118
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_092
+    begriff: Martigny
+    typ: dazu
+    frage: Welche Walliser Stadt liegt am markanten Rhoneknie, wo die Straßen zum Großen Sankt Bernhard und Forclaz-Pass abzweigen?
+    schwierigkeit: mittel
+    antworten:
+      - text: Sitten
+        richtig: false
+        erklaerung: Sitten liegt weiter nordöstlich im Rhonetal und ist der Kantonshauptort.
+      - text: Monthey
+        richtig: false
+        erklaerung: Monthey liegt weiter flussabwärts im Unterwallis nahe dem Genfersee.
+      - text: Brig-Glis
+        richtig: false
+        erklaerung: Brig-Glis liegt viel weiter östlich im Oberwallis.
+      - text: Martigny
+        richtig: true
+        erklaerung: Martigny (deutsch Martinach) ist bekannt für seine römischen Ausgrabungen und die Kunststiftung Fondation Pierre Gianadda.
+    quelle: https://de.wikipedia.org/wiki/Martigny
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_119
+    liga: de
+    paket: de_02_02_02
+    nr: 119
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_093
+    begriff: Monthey
+    typ: dazu
+    frage: Welche größte Stadt des Walliser Chablais liegt im Unterwallis unweit des Genfersees?
+    schwierigkeit: schwer
+    antworten:
+      - text: Monthey
+        richtig: true
+        erklaerung: Monthey liegt am Ausgang des Val d’Illiez gegenüber von Bex im Kanton Waadt.
+      - text: Martigny
+        richtig: false
+        erklaerung: Martigny liegt weiter südöstlich am großen Knick der Rhone.
+      - text: Sitten
+        richtig: false
+        erklaerung: Sitten liegt weiter östlich im mittleren Wallis.
+      - text: Montreux
+        richtig: false
+        erklaerung: Montreux liegt bereits im Kanton Waadt direkt am Genfersee.
+    quelle: https://de.wikipedia.org/wiki/Monthey
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_120
+    liga: de
+    paket: de_02_02_02
+    nr: 120
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_094
+    begriff: Brig-Glis
+    typ: dazu
+    frage: Welche größte Stadt des deutschsprachigen Oberwallis liegt am Nordportal des Simplontunnels und beherbergt das Stockalperschloss?
+    schwierigkeit: mittel
+    antworten:
+      - text: Visp
+        richtig: false
+        erklaerung: Visp liegt wenige Kilometer weiter westlich am Eingang ins Mattertal Richtung Zermatt.
+      - text: Brig-Glis
+        richtig: true
+        erklaerung: Brig-Glis ist ein wichtiger Eisenbahnknotenpunkt auf dem Weg nach Italien und ins Goms.
+      - text: Sitten
+        richtig: false
+        erklaerung: Sitten liegt im französischsprachigen Mittelwallis und ist die Kantonshauptstadt.
+      - text: Zermatt
+        richtig: false
+        erklaerung: Zermatt liegt hoch oben im Mattertal am Fuß des Matterhorns.
+    quelle: https://de.wikipedia.org/wiki/Brig-Glis
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_121
+    liga: de
+    paket: de_02_02_02
+    nr: 121
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_095
+    begriff: Visp
+    typ: dazu
+    frage: Welche Oberwalliser Gemeinde liegt am Ausgang des Matter- und Saastals und ist ein wichtiger Umsteigebahnhof Richtung Zermatt?
+    schwierigkeit: schwer
+    antworten:
+      - text: Brig-Glis
+        richtig: false
+        erklaerung: Brig-Glis liegt etwas weiter östlich am Fuß des Simplonpasses.
+      - text: Zermatt
+        richtig: false
+        erklaerung: Zermatt liegt am Ende des Mattertals direkt unterhalb des Matterhorns.
+      - text: Visp
+        richtig: true
+        erklaerung: Visp liegt im Rhonetal westlich von Brig-Glis und ist auch als Chemiestandort bekannt.
+      - text: Sierre
+        richtig: false
+        erklaerung: Sierre liegt weiter westlich an der Sprachgrenze im Mittelwallis.
+    quelle: https://de.wikipedia.org/wiki/Visp
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_122
+    liga: de
+    paket: de_02_02_02
+    nr: 122
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_096
+    begriff: Zermatt
+    typ: dazu
+    frage: Welcher weltberühmte autofreie Bergort im Kanton Wallis liegt direkt am Fuß des Matterhorns?
+    schwierigkeit: leicht
+    antworten:
+      - text: Sankt Moritz
+        richtig: false
+        erklaerung: Sankt Moritz liegt im Bündner Oberengadin ohne das Matterhorn.
+      - text: Davos
+        richtig: false
+        erklaerung: Davos liegt im Kanton Graubünden und ist vor allem für das Weltwirtschaftsforum bekannt.
+      - text: Interlaken
+        richtig: false
+        erklaerung: Interlaken liegt im Berner Oberland zwischen Thuner- und Brienzersee.
+      - text: Zermatt
+        richtig: true
+        erklaerung: Zermatt ist nur mit der Zahnradbahn ab Täsch erreichbar und zählt zu den bekanntesten Alpenorten der Welt.
+    quelle: https://de.wikipedia.org/wiki/Zermatt
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_123
+    liga: de
+    paket: de_02_02_02
+    nr: 123
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_097
+    begriff: Sankt Moritz
+    typ: dazu
+    frage: Welcher mondäne Bündner Wintersportort im Oberengadin war schon zweimal Austragungsort Olympischer Winterspiele?
+    schwierigkeit: leicht
+    antworten:
+      - text: Sankt Moritz
+        richtig: true
+        erklaerung: Sankt Moritz liegt an einem gleichnamigen See und gilt als Wiege des alpinen Wintertourismus.
+      - text: Davos
+        richtig: false
+        erklaerung: Davos liegt im Landwassertal und richtet keine Olympischen Winterspiele aus.
+      - text: Zermatt
+        richtig: false
+        erklaerung: Zermatt liegt im Kanton Wallis am Fuß des Matterhorns.
+      - text: Chur
+        richtig: false
+        erklaerung: Chur liegt tiefer im Bündner Rheintal und ist der Kantonshauptort.
+    quelle: https://de.wikipedia.org/wiki/St._Moritz
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_124
+    liga: de
+    paket: de_02_02_02
+    nr: 124
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_098
+    begriff: Delémont
+    typ: dazu
+    frage: Welche französischsprachige Stadt ist der Hauptort des 1979 neu gegründeten Schweizer Kantons Jura?
+    schwierigkeit: mittel
+    antworten:
+      - text: La Chaux-de-Fonds
+        richtig: false
+        erklaerung: La Chaux-de-Fonds liegt im Kanton Neuenburg und ist als Uhrenstadt bekannt.
+      - text: Delémont
+        richtig: true
+        erklaerung: Delémont (deutsch Delsberg) liegt in einem weiten Talbecken südwestlich von Basel.
+      - text: Neuenburg
+        richtig: false
+        erklaerung: Neuenburg ist der Hauptort des Kantons Neuenburg am Neuenburgersee.
+      - text: Fribourg
+        richtig: false
+        erklaerung: Fribourg ist der Hauptort des zweisprachigen Kantons Fribourg.
+    quelle: https://de.wikipedia.org/wiki/Delsberg
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_125
+    liga: de
+    paket: de_02_02_02
+    nr: 125
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_099
+    begriff: Morges
+    typ: dazu
+    frage: Welche Waadtländer Stadt am Nordufer des Genfersees westlich von Lausanne ist bekannt für ihr Tulpenfest und ihr Schloss?
+    schwierigkeit: schwer
+    antworten:
+      - text: Nyon
+        richtig: false
+        erklaerung: Nyon liegt weiter südwestlich am Genfersee und ist Sitz der UEFA.
+      - text: Vevey
+        richtig: false
+        erklaerung: Vevey liegt östlich von Lausanne an der Waadtländer Riviera.
+      - text: Morges
+        richtig: true
+        erklaerung: Morges liegt zwischen Lausanne und Nyon und besitzt eine beliebte Seepromenade.
+      - text: Yverdon-les-Bains
+        richtig: false
+        erklaerung: Yverdon-les-Bains liegt nicht am Genfersee, sondern am Neuenburgersee.
+    quelle: https://de.wikipedia.org/wiki/Morges
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: odgovori vrlo različite duljine"
+  - id: duell_de_02_02_02_126
+    liga: de
+    paket: de_02_02_02
+    nr: 126
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_100
+    begriff: Mendrisio
+    typ: dazu
+    frage: Welcher Bezirkshauptort im südlichsten Zipfel des Kantons Tessin trägt wegen seiner vielen historischen Bauten den Beinamen „Magnifico Borgo“?
+    schwierigkeit: schwer
+    antworten:
+      - text: Chiasso
+        richtig: false
+        erklaerung: Chiasso liegt noch etwas weiter südlich direkt an der Grenze zu Como.
+      - text: Lugano
+        richtig: false
+        erklaerung: Lugano liegt nördlich davon am Luganersee.
+      - text: Bellinzona
+        richtig: false
+        erklaerung: Bellinzona liegt im nördlichen Tessin und ist die Kantonshauptstadt.
+      - text: Mendrisio
+        richtig: true
+        erklaerung: Mendrisio liegt zwischen Lugano und Chiasso nahe der italienischen Grenze und beherbergt die Tessiner Architekturakademie.
+    quelle: https://de.wikipedia.org/wiki/Mendrisio
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+    pruefung:
+      - "W: pitanje dugo (142 znakova)"
+  - id: duell_de_02_02_02_127
+    liga: de
+    paket: de_02_02_02
+    nr: 127
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_101
+    begriff: Chiasso
+    typ: dazu
+    frage: Welche südlichste Gemeinde der Schweiz liegt im Tessin direkt an der italienischen Grenze vor Como?
+    schwierigkeit: mittel
+    antworten:
+      - text: Chiasso
+        richtig: true
+        erklaerung: Chiasso ist ein bedeutender Eisenbahn- und Autobahngrenzübergang zwischen der Schweiz und Italien.
+      - text: Mendrisio
+        richtig: false
+        erklaerung: Mendrisio liegt etwas weiter nördlich im Mendrisiotto.
+      - text: Lugano
+        richtig: false
+        erklaerung: Lugano liegt weiter nördlich am Luganersee.
+      - text: Locarno
+        richtig: false
+        erklaerung: Locarno liegt am Nordufer des Lago Maggiore.
+    quelle: https://de.wikipedia.org/wiki/Chiasso
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true
+  - id: duell_de_02_02_02_128
+    liga: de
+    paket: de_02_02_02
+    nr: 128
+    katalog_code: 02.02.02
+    gruppe: "02.02"
+    begriff_code: 02.02.02_102
+    begriff: Ascona
+    typ: dazu
+    frage: Welcher malerische Tessiner Ferienort am Lago Maggiore liegt direkt neben Locarno und ist für seine Seepromenade berühmt?
+    schwierigkeit: leicht
+    antworten:
+      - text: Locarno
+        richtig: false
+        erklaerung: Locarno liegt direkt nordöstlich davon und richtet das bekannte Filmfestival aus.
+      - text: Ascona
+        richtig: true
+        erklaerung: Ascona liegt am Delta der Maggia und gilt als tiefstgelegener Ort der Schweiz.
+      - text: Lugano
+        richtig: false
+        erklaerung: Lugano liegt weiter südöstlich am Luganersee.
+      - text: Montreux
+        richtig: false
+        erklaerung: Montreux liegt in der Westschweiz am Genfersee.
+    quelle: https://de.wikipedia.org/wiki/Ascona
+    status: ok
+    hinweis: "geprüft: wissen"
+    freigabe: true

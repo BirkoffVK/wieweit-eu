@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { SERVER_AKTIV, abmelden, codeBestaetigen, codeSenden, kontoLaden, oauthRueckkehr, oauthStarten, type CodeArt, type Konto } from "@/lib/server";
 
 import { t, tn, tx } from "@/lib/texte";
+import { useVersionSperre } from "@/lib/version";
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 // Sprint 25-0: Google odbija prijavu u preglednicima unutar aplikacija (Instagram, TikTok, Facebook …) – ondje se gumb
@@ -219,6 +220,7 @@ export function KontoBox({ kompakt = false, titel = false }: { kompakt?: boolean
   const [laeuft, setLaeuft] = useState(false);
   const [meldung, setMeldung] = useState<string | null>(null);
   const [fertig, setFertig] = useState<string | null>(null);
+  useVersionSperre(art != null || laeuft || email !== "" || code !== ""); // Sprint 40: prijava u tijeku (kod)
 
   useEffect(() => {
     if (!SERVER_AKTIV) return;

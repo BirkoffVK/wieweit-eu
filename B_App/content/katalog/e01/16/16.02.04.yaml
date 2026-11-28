@@ -15,37 +15,62 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 16 Digitales, Internet & Gaming.xlsx#16.02
-stand: 2026-11-20
+quelle: 16 Digitales, Internet & Gaming - prosirena verzija.xlsx#16.02
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 10
 frage_quelle: Nenne ein Programm für Videokonferenzen und Online-Meetings.
 antworten:
-  - { code: 16.02.04_001, name: Zoom, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.04_002, name: Microsoft Teams, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.04_003, name: Google Meet, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.04_004, name: Cisco Webex, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.04_005, name: Skype, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.04_006, name: Jitsi Meet, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.04_007, name: Discord, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.04_008, name: Slack Huddles, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.04_009, name: GoTo Meeting, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.04_010, name: BigBlueButton, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.04_011, name: BlueJeans, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.04_012, name: Whereby, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.04_013, name: FaceTime, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 16.02.04_014, name: WhatsApp, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.04_015, name: Signal, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.04_016, name: Telegram, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.04_017, name: TeamViewer Meeting, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.04_018, name: Zoho Meeting, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.04_019, name: RingCentral Video, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.04_020, name: Adobe Connect, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.04_021, name: Nextcloud Talk, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.04_022, name: Element Call, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.04_023, name: Viber, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.04_024, name: LINE, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
-  - { code: 16.02.04_025, name: Tox, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang, jackpot: true }
+  - { code: 16.02.04_001, name: Zoom, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_002, name: Microsoft Teams, aliase: [ Teams ], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_003, name: Google Meet, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_004, name: Cisco Webex, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_005, name: Skype, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_006, name: Jitsi Meet, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_007, name: Discord, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_008, name: Slack Huddles, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_009, name: GoTo Meeting, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_010, name: BigBlueButton, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_011, name: BlueJeans, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_012, name: Whereby, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_013, name: FaceTime, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 16.02.04_014, name: WhatsApp, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_015, name: Signal, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_016, name: Telegram, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_017, name: TeamViewer Meeting, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_018, name: Zoho Meeting, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_019, name: RingCentral Video, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_020, name: Adobe Connect, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_021, name: Nextcloud Talk, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_022, name: Element Call, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_023, name: Viber, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_024, name: LINE, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_025, name: Tox, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 16.02.04_026, name: Facebook Messenger, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_027, name: Instagram, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_028, name: WeChat, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_029, name: Threema, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_030, name: Wire, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_031, name: Amazon Chime, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_032, name: Google Duo, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_033, name: Google Hangouts, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_034, name: StarLeaf, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_035, name: Lifesize, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_036, name: Pexip, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_037, name: 8x8 Meet, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_038, name: Livestorm, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_039, name: Demio, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_040, name: ClickMeeting, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_041, name: GoTo Webinar, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_042, name: WebinarJam, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_043, name: Gather, aliase: [ Gather.town ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_044, name: Wonder.me, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_045, name: Around, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_046, name: Loom, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_047, name: StreamYard, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_048, name: alfaview, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_049, name: edudip, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.02.04_050, name: OpenTalk, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

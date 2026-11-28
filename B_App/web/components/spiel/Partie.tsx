@@ -27,7 +27,8 @@ import { D, FM, SPEICHER_PREFIX, SPIEL_ID, ST, kmText } from "@/lib/spieldaten";
 import { zieleVon } from "@/lib/dreieck";
 import {
   LEER,
-  TESTMODUS,
+  TAG_EVENT,
+  useTestmodus,
   hinFragen,
   heutigerTag,
   neueFelder,
@@ -50,6 +51,7 @@ import { BahnhofLink } from "../BahnhofLink";
 import { Tipp } from "../Tipp"; // Sprint 27 (A3) ⓘ, od 25. 11. 2026 zajednička komponenta
 
 import { t, tx, fmtZahl } from "@/lib/texte";
+import { useVersionSperre } from "@/lib/version";
 const INTRO_KEY = "wieweit:intro:gesehen";
 
 // Sprint 27 (A1, odluka Kresimira 24. 11. 2026): uvod u 3 koraka s primjerom; pravilo 1.7 – po jedna kratka rečenica
@@ -102,6 +104,7 @@ export default function Partie({
   aktiv: boolean; // igra je vidljiva (nije otvoren drugi prikaz)
   meldePhase: (p: Phase) => void;
 }) {
+  const TESTMODUS = useTestmodus(); // Sprint 39: samo testeri
   const tag = D.tage[tagNr - 1];
   const R = D.regeln;
 
@@ -109,6 +112,7 @@ export default function Partie({
   const [sel, setSel] = useState({ von: tag.stationen[0], nach: zieleVon(tag, tag.stationen[0])[0] });
   const [gewaehlt, setGewaehlt] = useState({ von: false, nach: false });
   const [phase, setPhase] = useState<Phase>("start");
+  useVersionSperre(phase === "lesen" || phase === "frage" || phase === "fahrt" || phase === "karte"); // Sprint 40: ne usred vožnje
   // Odluka Kresimira 26. 11. 2026: C2 uklonjen – poslije današnje vožnje početna je uvijek Tagesbilanz
   const [i, setI] = useState(0);
   const [erg, setErg] = useState<Ergebnis[]>([]);
@@ -768,7 +772,8 @@ export default function Partie({
   if (phase === "start") {
     const bereit = gewaehlt.von && gewaehlt.nach;
     return (
-      <main className="seite">
+      // 37-11 (odluka Kresimira 27. 11. 2026): početna „čisto i jednako svugdje“ – jedan stupac i na računalu, bez stalne karte lijevo
+      <main className="seite ohne-karte start-seite">
         {kopf}
         {/* Sprint 27 (A1, odluka Kresimira 24. 11. 2026): pri prvom dolasku uvod u 3 koraka */}
         {!introGesehen && <Einfuehrung fertig={introFertig} />}
@@ -852,13 +857,38 @@ export default function Partie({
             </div>
           )}
         </section>
+        {/* 37-11 (odluka Kresimira 27. 11. 2026): karta tek nakon izbora polazišta, mala – pomaže izabrati odredište */}
+        {gewaehlt.von && (
+          <div className="karte-rahmen start-karte">
+            <Karte
+              netz={D.netz}
+              felder={D.felder}
+              zustand={bereit ? { moeglich: moeglicheIds(hinFolge) } : {}}
+              pfad={bereit ? pfad : null}
+              km={0}
+              kamera="dreieck"
+              dreieck={dreieckPfade.filter((d) => !bereit || d.key !== paarKey(sel.von, sel.nach)).map((d) => d.pfad)}
+              vonIds={tag.stationen}
+              nachIds={zieleVon(tag, sel.von)}
+              gewaehlt={{ von: sel.von, nach: gewaehlt.nach ? sel.nach : "" }}
+            />
+          </div>
+        )}
         {/* Sprint 15 (C1, prijedlog Claude, potvrdio Kresimir 20. 11. 2026): gumb Abfahrt odmah ispod Tagesdreiecka, prije karte –
             na mobitelu vidljiv bez pomicanja; na ≥ 900 px karta je lijevo, desno kartica → gumb → ostalo */}
         <section className="abfahrt-block">
           {SERVER_AKTIV && offiziell && (
             <p className="speicher-hinweis spass">{t("start.schon_gefahren")}</p>
           )}
-          {SERVER_AKTIV && !heute && <p className="speicher-hinweis spass">{t("start.nur_spass_heute")}</p>}
+          {!heute && (
+            <p className="speicher-hinweis spass">
+              {t("start.nur_spass_heute")}{" "}
+              {/* 37-13: natrag na današnji dan */}
+              <button className="link-knopf" onClick={() => window.dispatchEvent(new CustomEvent(TAG_EVENT, { detail: heutigerTag() }))}>
+                {t("spiel.zu_heute")}
+              </button>
+            </p>
+          )}
           {SERVER_AKTIV && speicher === "offline" && <p className="speicher-hinweis fehler">{t("start.offline")}</p>}
           <button className="knopf haupt gross" onClick={hinStarten} disabled={!bereit || speicher === "pruefe"}>
             {speicher === "pruefe"
@@ -870,27 +900,12 @@ export default function Partie({
                   : t("start.waehle_start")}
           </button>
         </section>
+        {/* 37-11 (odluka Kresimira 27. 11. 2026): vozila velika, 2 × 4, s nazivom i km (prodano vozilo = logo partnera) */}
+        <section className="start-fahrzeuge">
+          <Legende R={R} faktor={faktor} datum={datumFuerTag(tagNr)} ohneFrei gross />
+        </section>
         {/* Varijanta C1 (odluka Kresimira 25. 11. 2026): prije vožnje vožnja dominira, Duell kao traka ispod */}
         <DuellLeiste aktiv={aktiv} />
-        {/* Test 24. 11. 2026 (zahtjev Kresimira): karta na početnoj upola manja i samo oko dnevnog trokuta */}
-        <div className="karte-rahmen start-karte">
-          <Karte
-            netz={D.netz}
-            felder={D.felder}
-            zustand={bereit ? { moeglich: moeglicheIds(hinFolge) } : {}}
-            pfad={bereit ? pfad : null}
-            km={0}
-            kamera="dreieck"
-            dreieck={dreieckPfade.filter((d) => !bereit || d.key !== paarKey(sel.von, sel.nach)).map((d) => d.pfad)}
-            vonIds={tag.stationen}
-            nachIds={gewaehlt.von ? zieleVon(tag, sel.von) : []}
-            gewaehlt={gewaehlt.von ? { von: sel.von, nach: gewaehlt.nach ? sel.nach : "" } : undefined}
-          />
-          {/* Sprint 37-09 (odluka Kresimira 26. 11. 2026): 8 vozila odmah ispod karte – najvidljivije mjesto; prodano vozilo = logo partnera */}
-          <div className="start-legende">
-            <Legende R={R} faktor={faktor} datum={datumFuerTag(tagNr)} ohneFrei />
-          </div>
-        </div>
         <StartZaehler aktiv={heute} />
         {TESTMODUS && (
           <section className="karte-text">

@@ -15,44 +15,75 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 10 Auto, Technik & Elektronik.xlsx#10.05
-stand: 2026-11-20
+quelle: 10 Auto, Technik & Elektronik - prosirena verzija.xlsx#10.05
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 6
 frage_quelle: Nenne ein Teil aus dem Sicherungskasten.
 antworten:
-  - { code: 10.05.06_001, name: Leitungsschutzschalter, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 10.05.06_002, name: FI-Schutzschalter, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 10.05.06_003, name: RCD, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 10.05.06_004, name: Sicherungsautomat, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 10.05.06_005, name: Schmelzsicherung, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 10.05.06_006, name: Diazed-Sicherung, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 10.05.06_007, name: Neozed-Sicherung, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 10.05.06_008, name: Hauptschalter, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 10.05.06_009, name: Hauptsicherung, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 10.05.06_010, name: Überspannungsableiter, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 10.05.06_011, name: Überspannungsschutz, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 10.05.06_012, name: Stromzähler, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 10.05.06_013, name: Zählerfeld, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 10.05.06_014, name: Reihenklemme, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 10.05.06_015, name: Hutschiene, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 10.05.06_016, name: Phasenschiene, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 10.05.06_017, name: Sammelschiene, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 10.05.06_018, name: Neutralleiterschiene, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 10.05.06_019, name: Schutzleiterschiene, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 10.05.06_020, name: Klemmenblock, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 10.05.06_021, name: Klemmleiste, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
-  - { code: 10.05.06_022, name: Installationsschütz, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
-  - { code: 10.05.06_023, name: Relais, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
-  - { code: 10.05.06_024, name: Zeitschaltrelais, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
-  - { code: 10.05.06_025, name: Stromstoßschalter, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
-  - { code: 10.05.06_026, name: Fehlerstromschutzschalter, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
-  - { code: 10.05.06_027, name: Zählerautomat, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
-  - { code: 10.05.06_028, name: Lasttrennschalter, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
-  - { code: 10.05.06_029, name: Kabelkanal, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
-  - { code: 10.05.06_030, name: Klemmenabdeckung, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
-  - { code: 10.05.06_031, name: Sicherungshalter, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
-  - { code: 10.05.06_032, name: Dreipoliger Leitungsschutzschalter, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
+  - { code: 10.05.06_001, name: Leitungsschutzschalter, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_002, name: FI-Schutzschalter, aliase: [ RCD, FI-Schalter, FI, Fehlerstromschutzschalter ], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_003, name: RCD, aliase: [], pv_monat: 20172, status: Neaktivno, pv_quelle: rang }
+  - { code: 10.05.06_004, name: Sicherungsautomat, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_005, name: Schmelzsicherung, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_006, name: Diazed-Sicherung, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_007, name: Neozed-Sicherung, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_008, name: Hauptschalter, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_009, name: Hauptsicherung, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_010, name: Überspannungsableiter, aliase: [ Uberspannungsableiter ], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_011, name: Überspannungsschutz, aliase: [ Uberspannungsschutz ], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_012, name: Stromzähler, aliase: [ Stromzahler ], pv_monat: 3381, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 10.05.06_013, name: Zählerfeld, aliase: [ Zahlerfeld ], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_014, name: Reihenklemme, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_015, name: Hutschiene, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 10.05.06_016, name: Phasenschiene, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_017, name: Sammelschiene, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_018, name: Neutralleiterschiene, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_019, name: Schutzleiterschiene, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_020, name: Klemmenblock, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_021, name: Klemmleiste, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_022, name: Installationsschütz, aliase: [ Installationsschutz ], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_023, name: Relais, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_024, name: Zeitschaltrelais, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_025, name: Stromstoßschalter, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_026, name: Fehlerstromschutzschalter, aliase: [], pv_monat: 210, status: Neaktivno, pv_quelle: rang }
+  - { code: 10.05.06_027, name: Zählerautomat, aliase: [ Zahlerautomat ], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_028, name: Lasttrennschalter, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_029, name: Kabelkanal, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_030, name: Klemmenabdeckung, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_031, name: Sicherungshalter, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_032, name: Dreipoliger Leitungsschutzschalter, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_033, name: FI/LS-Schalter, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_034, name: RCBO, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_035, name: SLS-Schalter, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_036, name: Selektiver Hauptleitungsschutzschalter, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_037, name: NH-Sicherung, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_038, name: Panzersicherung, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_039, name: Klingeltrafo, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_040, name: Klingeltransformator, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_041, name: Zeitschaltuhr, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_042, name: Treppenhauslichtautomat, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_043, name: Dämmerungsschalter, aliase: [ Dammerungsschalter ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_044, name: Dimmer-Aktor, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_045, name: Smart-Home-Aktor, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_046, name: KNX-Aktor, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_047, name: Smart Meter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_048, name: Zweirichtungszähler, aliase: [ Zweirichtungszahler ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_049, name: Unterzähler, aliase: [ Unterzahler ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_050, name: Zwischenzähler, aliase: [ Zwischenzahler ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_051, name: Hauptleitungsabzweigklemme, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_052, name: Wago-Klemme, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_053, name: Aderendhülse, aliase: [ Aderendhulse ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_054, name: Verdrahtungskanal, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_055, name: Blindabdeckung, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_056, name: Abdeckstreifen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_057, name: Beschriftungsstreifen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_058, name: Schaltplan, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_059, name: Legende, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_060, name: Verteilertür, aliase: [ Verteilertur ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_061, name: Erdungsklemme, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_062, name: Potentialausgleichsschiene, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.05.06_063, name: Blitzstromableiter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

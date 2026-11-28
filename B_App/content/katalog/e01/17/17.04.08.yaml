@@ -15,34 +15,48 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
+status: bereit
 freigabe: false
+veroeffentlicht:
+  - datum: 2027-01-04
+    spiel: de
+    tag: 50
 status_katalog: Spremno
-quelle: 17 Traditionen, Feste & Jahreszeiten.xlsx#17.04
-stand: 2026-11-20
+quelle: 17 Traditionen, Feste & Jahreszeiten - prosirena verzija.xlsx#17.04
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 7
 frage_quelle: Nenne einen Feiertag im Islam oder Judentum.
 antworten:
-  - { code: 17.04.08_001, name: Ramadanfest, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 17.04.08_002, name: Zuckerfest, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 17.04.08_003, name: Eid al-Fitr, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 17.04.08_004, name: Opferfest, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 17.04.08_005, name: Eid al-Adha, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 17.04.08_006, name: Islamisches Neujahr, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 17.04.08_007, name: Aschura, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 17.04.08_008, name: Mawlid, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 17.04.08_009, name: Lailat al-Qadr, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 17.04.08_010, name: Fastenbrechen, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 17.04.08_011, name: Pessach, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 17.04.08_012, name: Rosch ha-Schana, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 17.04.08_013, name: Jom Kippur, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 17.04.08_014, name: Sukkot, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 17.04.08_015, name: Simchat Tora, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 17.04.08_016, name: Chanukka, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 17.04.08_017, name: Purim, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 17.04.08_018, name: Schawuot, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 17.04.08_019, name: Tu biSchevat, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 17.04.08_020, name: Tischa beAw, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 17.04.08_021, name: Lag baOmer, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 17.04.08_022, name: Schemini Azeret, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
+  - { code: 17.04.08_001, name: Ramadanfest, aliase: [], pv_monat: 30000, status: Neaktivno, pv_quelle: rang }
+  - { code: 17.04.08_002, name: Zuckerfest, aliase: [ Ramadanfest, Eid al-Fitr, Fastenbrechen, Fest des Fastenbrechens ], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.08_003, name: Eid al-Fitr, aliase: [], pv_monat: 20172, status: Neaktivno, pv_quelle: rang }
+  - { code: 17.04.08_004, name: Opferfest, aliase: [ Eid al-Adha ], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.08_005, name: Eid al-Adha, aliase: [], pv_monat: 13564, status: Neaktivno, pv_quelle: rang }
+  - { code: 17.04.08_006, name: Islamisches Neujahr, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.08_007, name: Aschura, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.08_008, name: Mawlid, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.08_009, name: Lailat al-Qadr, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.08_010, name: Fastenbrechen, aliase: [], pv_monat: 5029, status: Neaktivno, pv_quelle: rang }
+  - { code: 17.04.08_011, name: Pessach, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.08_012, name: Rosch ha-Schana, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.08_013, name: Jom Kippur, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.08_014, name: Sukkot, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.08_015, name: Simchat Tora, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.08_016, name: Chanukka, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.08_017, name: Purim, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.08_018, name: Schawuot, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.08_019, name: Tu biSchevat, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 17.04.08_020, name: Tischa beAw, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.08_021, name: Lag baOmer, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 17.04.08_022, name: Schemini Azeret, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.08_023, name: Schabbat, aliase: [ Sabbat ], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.08_024, name: Jom haSchoa, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.08_025, name: Jom haAtzmaut, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.08_026, name: Tu beAv, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.08_027, name: Lailat al-Miradsch, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.08_028, name: Lailat al-Bara'at, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.08_029, name: Tag von Arafat, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.08_030, name: Laubhüttenfest, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.08_031, name: Wochenfest, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.08_032, name: Lichterfest, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }

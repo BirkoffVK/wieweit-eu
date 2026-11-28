@@ -1,0 +1,49 @@
+# Tag 23 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Passau – Kiel: 864 km über Fulda
+#   Passau – Koblenz: 725 km über Jena, Kassel
+#   Kiel – Koblenz: 737 km über Neuruppin
+format: 2
+tag: 23
+netz: de
+stationen:
+  - passau
+  - kiel
+  - koblenz
+trassen:
+  passau>kiel:
+    ueber: [fulda]
+    km: 864
+    ids: [passau, regensburg, nuernberg, bamberg, wuerzburg, fulda, kassel, goettingen, goslar, braunschweig, lueneburg, hamburg, kiel]
+  kiel>passau:
+    ueber: [fulda]
+    km: 864
+    ids: [kiel, hamburg, lueneburg, braunschweig, goslar, goettingen, kassel, fulda, wuerzburg, bamberg, nuernberg, regensburg, passau]
+  passau>koblenz:
+    ueber: [jena, kassel]
+    km: 725
+    ids: [passau, regensburg, nuernberg, bayreuth, jena, erfurt, eisenach, kassel, marburg, siegen, koblenz]
+  koblenz>passau:
+    ueber: [kassel, jena]
+    km: 725
+    ids: [koblenz, siegen, marburg, kassel, eisenach, erfurt, jena, bayreuth, nuernberg, regensburg, passau]
+  kiel>koblenz:
+    ueber: [neuruppin]
+    km: 737
+    ids: [kiel, luebeck, schwerin, neuruppin, magdeburg, wernigerode, goslar, goettingen, kassel, marburg, siegen, koblenz]
+  koblenz>kiel:
+    ueber: [neuruppin]
+    km: 737
+    ids: [koblenz, siegen, marburg, kassel, goettingen, goslar, wernigerode, magdeburg, neuruppin, schwerin, luebeck, kiel]
+hinfahrt:
+  - kat_e01_02_02_07
+  - kat_e01_12_02_01
+  - kat_e01_24_06_09
+  - kat_e01_22_05_07
+  - kat_e01_19_01_01
+  - kat_e01_03_05_03
+  - kat_e01_11_05_05
+  - kat_e01_21_03_08
+routenfrage:
+  ersetzt_platz: 3

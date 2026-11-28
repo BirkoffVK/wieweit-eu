@@ -1,0 +1,20 @@
+        {/* Test 24. 11. 2026 (zahtjev Kresimira): karta na početnoj upola manja i samo oko dnevnog trokuta */}
+        <div className="karte-rahmen start-karte">
+          {/* Sprint 37-09 (odluka Kresimira 26. 11. 2026): 8 vozila uz kartu – prodano vozilo = logo partnera;
+              27. 11. 2026 (odluka Kresimira): vozila iznad karte, karta malo niža */}
+          <div className="start-legende">
+            <Legende R={R} faktor={faktor} datum={datumFuerTag(tagNr)} ohneFrei />
+          </div>
+          <Karte
+            netz={D.netz}
+            felder={D.felder}
+            zustand={bereit ? { moeglich: moeglicheIds(hinFolge) } : {}}
+            pfad={bereit ? pfad : null}
+            km={0}
+            kamera="dreieck"
+            dreieck={dreieckPfade.filter((d) => !bereit || d.key !== paarKey(sel.von, sel.nach)).map((d) => d.pfad)}
+            vonIds={tag.stationen}
+            nachIds={gewaehlt.von ? zieleVon(tag, sel.von) : []}
+            gewaehlt={gewaehlt.von ? { von: sel.von, nach: gewaehlt.nach ? sel.nach : "" } : undefined}
+          />
+        </div>

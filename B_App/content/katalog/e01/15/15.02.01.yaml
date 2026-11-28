@@ -15,42 +15,76 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 15 Schule, Spiele & Kindheit.xlsx#15.02
-stand: 2026-11-20
+quelle: 15 Schule, Spiele & Kindheit - prosirena verzija.xlsx#15.02
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 10
 frage_quelle: Was findet man in einem Federmäppchen oder auf dem Schreibtisch?
 antworten:
-  - { code: 15.02.01_001, name: Bleistift, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 15.02.01_002, name: Kugelschreiber, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 15.02.01_003, name: Füller, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 15.02.01_004, name: Radiergummi, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 15.02.01_005, name: Lineal, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 15.02.01_006, name: Spitzer, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 15.02.01_007, name: Textmarker, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 15.02.01_008, name: Filzstift, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang }
-  - { code: 15.02.01_009, name: Buntstift, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 15.02.01_010, name: Fineliner, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 15.02.01_011, name: Geodreieck, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 15.02.01_012, name: Zirkel, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 15.02.01_013, name: Klebestift, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 15.02.01_014, name: Schere, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 15.02.01_015, name: Tintenkiller, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 15.02.01_016, name: Patrone, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 15.02.01_017, name: Tintenpatrone, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 15.02.01_018, name: Marker, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 15.02.01_019, name: Notizzettel, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 15.02.01_020, name: Büroklammer, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 15.02.01_021, name: Heftklammer, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
-  - { code: 15.02.01_022, name: Korrekturroller, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
-  - { code: 15.02.01_023, name: Korrekturflüssigkeit, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang }
-  - { code: 15.02.01_024, name: Klebeband, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
-  - { code: 15.02.01_025, name: Anspitzer, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
-  - { code: 15.02.01_026, name: Druckbleistift, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
-  - { code: 15.02.01_027, name: Ersatzmine, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
-  - { code: 15.02.01_028, name: USB-Stick, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
-  - { code: 15.02.01_029, name: Stempel, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 15.02.01_030, name: Haftnotiz, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
+  - { code: 15.02.01_001, name: Bleistift, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_002, name: Kugelschreiber, aliase: [ Kuli ], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_003, name: Füller, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_004, name: Radiergummi, aliase: [ Radierer ], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_005, name: Lineal, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_006, name: Spitzer, aliase: [ Anspitzer, Bleistiftspitzer ], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_007, name: Textmarker, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_008, name: Filzstift, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_009, name: Buntstift, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_010, name: Fineliner, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_011, name: Geodreieck, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_012, name: Zirkel, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_013, name: Klebestift, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_014, name: Schere, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_015, name: Tintenkiller, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_016, name: Patrone, aliase: [], pv_monat: 1529, status: Neaktivno, pv_quelle: rang, jackpot: true }
+  - { code: 15.02.01_017, name: Tintenpatrone, aliase: [ Patrone ], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_018, name: Marker, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_019, name: Notizzettel, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_020, name: Büroklammer, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_021, name: Heftklammer, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_022, name: Korrekturroller, aliase: [ Tipp-Ex, Tipp-Ex-Maus ], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_023, name: Korrekturflüssigkeit, aliase: [ TippEx ], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_024, name: Klebeband, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_025, name: Anspitzer, aliase: [], pv_monat: 256, status: Neaktivno, pv_quelle: rang }
+  - { code: 15.02.01_026, name: Druckbleistift, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_027, name: Ersatzmine, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_028, name: USB-Stick, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_029, name: Stempel, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 15.02.01_030, name: Haftnotiz, aliase: [ Post-it, Klebezettel ], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_031, name: Wachsmalstift, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_032, name: Gelstift, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_033, name: Tintenroller, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_034, name: Permanentmarker, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_035, name: Whiteboardmarker, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_036, name: Tacker, aliase: [ Heftgerät ], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_037, name: Locher, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_038, name: Tesafilm, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_039, name: Flüssigkleber, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_040, name: Radierstift, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_041, name: Knetgummi, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_042, name: Löschpapier, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_043, name: Parabelschablone, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_044, name: Schablone, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_045, name: Taschenrechner, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_046, name: Stiftehalter, aliase: [ Stifteköcher ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_047, name: Schreibtischunterlage, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_048, name: Schreibtischlampe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_049, name: Kalender, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_050, name: Notizbuch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_051, name: Notizblock, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_052, name: Hausaufgabenheft, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_053, name: Stundenplan, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_054, name: Lesezeichen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_055, name: Reißzwecke, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_056, name: Pinnnadel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_057, name: Gummiband, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_058, name: Brieföffner, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_059, name: Briefbeschwerer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_060, name: Cuttermesser, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_061, name: Lupe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_062, name: Enthefter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_063, name: Vielzweckklammer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.02.01_064, name: Winkelmesser, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

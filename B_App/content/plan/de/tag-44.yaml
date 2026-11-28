@@ -1,0 +1,49 @@
+# Tag 44 – Tagesdreieck, generiert mit scripts/plan.mjs (seed 20261116). Ručne izmjene su dopuštene
+# (trasa = ids redom, susjedi u mreži; oba smjera para moraju ostati ista trasa).
+# Paare:
+#   Berlin – Koblenz: 764 km über Bremen, Essen
+#   Berlin – Berchtesgaden: 965 km über Zwickau, Konstanz
+#   Koblenz – Berchtesgaden: 746 km über Siegen, Erfurt
+format: 2
+tag: 44
+netz: de
+stationen:
+  - berlin
+  - koblenz
+  - berchtesgaden
+trassen:
+  berlin>koblenz:
+    ueber: [bremen, essen]
+    km: 764
+    ids: [berlin, neuruppin, schwerin, luebeck, hamburg, bremen, osnabrueck, muenster, dortmund, essen, duesseldorf, koeln, bonn, koblenz]
+  koblenz>berlin:
+    ueber: [essen, bremen]
+    km: 764
+    ids: [koblenz, bonn, koeln, duesseldorf, essen, dortmund, muenster, osnabrueck, bremen, hamburg, luebeck, schwerin, neuruppin, berlin]
+  berlin>berchtesgaden:
+    ueber: [zwickau, konstanz]
+    km: 965
+    ids: [berlin, potsdam, wittenberg, leipzig, zwickau, bayreuth, nuernberg, goeppingen, ulm, konstanz, lindau, fuessen, garmisch, berchtesgaden]
+  berchtesgaden>berlin:
+    ueber: [konstanz, zwickau]
+    km: 965
+    ids: [berchtesgaden, garmisch, fuessen, lindau, konstanz, ulm, goeppingen, nuernberg, bayreuth, zwickau, leipzig, wittenberg, potsdam, berlin]
+  koblenz>berchtesgaden:
+    ueber: [siegen, erfurt]
+    km: 746
+    ids: [koblenz, siegen, marburg, fulda, eisenach, erfurt, bamberg, nuernberg, ingolstadt, muenchen, berchtesgaden]
+  berchtesgaden>koblenz:
+    ueber: [erfurt, siegen]
+    km: 746
+    ids: [berchtesgaden, muenchen, ingolstadt, nuernberg, bamberg, erfurt, eisenach, fulda, marburg, siegen, koblenz]
+hinfahrt:
+  - kat_e01_19_02_02
+  - kat_e01_07_02_07
+  - kat_e01_11_01_02
+  - kat_e01_10_03_02
+  - kat_e01_21_01_10
+  - kat_e01_24_02_01
+  - kat_e01_01_04_05
+  - kat_e01_17_02_10
+routenfrage:
+  ersetzt_platz: 8

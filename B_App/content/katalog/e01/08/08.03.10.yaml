@@ -15,45 +15,85 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 08 Küche, Haushalt & Garten.xlsx#08.03
-stand: 2026-11-20
+quelle: 08 Küche, Haushalt & Garten - prosirena verzija.xlsx#08.03
+stand: 2026-11-27
 pv_zeitraum: null
 leichtigkeit: 9
 frage_quelle: Nenne ein Problem oder einen Schädling im Garten.
 antworten:
-  - { code: 08.03.10_001, name: Schnecke, aliase: [], pv_monat: 30000, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.10_002, name: Nacktschnecke, aliase: [], pv_monat: 24600, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.10_003, name: Blattlaus, aliase: [], pv_monat: 20172, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.10_004, name: Ameise, aliase: [], pv_monat: 16541, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.10_005, name: Maulwurf, aliase: [], pv_monat: 13564, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.10_006, name: Wühlmaus, aliase: [], pv_monat: 11122, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.10_007, name: Raupe, aliase: [], pv_monat: 9120, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.10_008, name: Buchsbaumzünsler, aliase: [], pv_monat: 7479, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 08.03.10_009, name: Mehltau, aliase: [], pv_monat: 6132, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.10_010, name: Blattfleckenkrankheit, aliase: [], pv_monat: 5029, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.10_011, name: Schimmel, aliase: [], pv_monat: 4123, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.10_012, name: Unkraut, aliase: [], pv_monat: 3381, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.10_013, name: Moos, aliase: [], pv_monat: 2773, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.10_014, name: Engerling, aliase: [], pv_monat: 2274, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.10_015, name: Spinnmilbe, aliase: [], pv_monat: 1864, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.10_016, name: Weiße Fliege, aliase: [], pv_monat: 1529, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.10_017, name: Trauermücke, aliase: [], pv_monat: 1254, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.10_018, name: Schneckenfraß, aliase: [], pv_monat: 1028, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.10_019, name: Pilzbefall, aliase: [], pv_monat: 843, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.10_020, name: Rostpilz, aliase: [], pv_monat: 691, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.10_021, name: Braunfäule, aliase: [], pv_monat: 567, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.10_022, name: Kartoffelkäfer, aliase: [], pv_monat: 465, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.10_023, name: Dickmaulrüssler, aliase: [], pv_monat: 381, status: Pregled, pv_quelle: rang, jackpot: true }
-  - { code: 08.03.10_024, name: Schildlaus, aliase: [], pv_monat: 312, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.10_025, name: Thrips, aliase: [], pv_monat: 256, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.10_026, name: Drahtwurm, aliase: [], pv_monat: 210, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.10_027, name: Wurzelfäule, aliase: [], pv_monat: 172, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.10_028, name: Rasenfilz, aliase: [], pv_monat: 141, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.10_029, name: Trockenheit, aliase: [], pv_monat: 116, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.10_030, name: Staunässe, aliase: [], pv_monat: 95, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.10_031, name: Frostschaden, aliase: [], pv_monat: 78, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.10_032, name: Sonnenbrand, aliase: [], pv_monat: 64, status: Pregled, pv_quelle: rang }
-  - { code: 08.03.10_033, name: Vogelfraß, aliase: [], pv_monat: 52, status: Pregled, pv_quelle: rang }
+  - { code: 08.03.10_001, name: Schnecke, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_002, name: Nacktschnecke, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_003, name: Blattlaus, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_004, name: Ameise, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_005, name: Maulwurf, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_006, name: Wühlmaus, aliase: [ Wuhlmaus ], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_007, name: Raupe, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_008, name: Buchsbaumzünsler, aliase: [ Buchsbaumzunsler ], pv_monat: 7479, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 08.03.10_009, name: Mehltau, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_010, name: Blattfleckenkrankheit, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_011, name: Schimmel, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_012, name: Unkraut, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_013, name: Moos, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_014, name: Engerling, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_015, name: Spinnmilbe, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_016, name: Weiße Fliege, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_017, name: Trauermücke, aliase: [ Trauermucke ], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_018, name: Schneckenfraß, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_019, name: Pilzbefall, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_020, name: Rostpilz, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_021, name: Braunfäule, aliase: [ Braunfaule ], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_022, name: Kartoffelkäfer, aliase: [ Kartoffelkafer ], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_023, name: Dickmaulrüssler, aliase: [ Dickmaulrussler ], pv_monat: 381, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 08.03.10_024, name: Schildlaus, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_025, name: Thrips, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_026, name: Drahtwurm, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_027, name: Wurzelfäule, aliase: [ Wurzelfaule ], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_028, name: Rasenfilz, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_029, name: Trockenheit, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_030, name: Staunässe, aliase: [ Staunasse ], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_031, name: Frostschaden, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_032, name: Sonnenbrand, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_033, name: Vogelfraß, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_034, name: Wolllaus, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_035, name: Schmierlaus, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_036, name: Blutlaus, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_037, name: Zikade, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_038, name: Wanze, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_039, name: Stinkwanze, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_040, name: Kirschfruchtfliege, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_041, name: Apfelwickler, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_042, name: Kohlweißling, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_043, name: Miniermotte, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_044, name: Gespinstmotte, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_045, name: Eichenprozessionsspinner, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_046, name: Borkenkäfer, aliase: [ Borkenkafer ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_047, name: Maikäfer, aliase: [ Maikafer ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_048, name: Junikäfer, aliase: [ Junikafer ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_049, name: Lilienhähnchen, aliase: [ Lilienhahnchen ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_050, name: Ohrwurm, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_051, name: Wespe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_052, name: Mücke, aliase: [ Mucke ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_053, name: Zecke, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_054, name: Maus, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_055, name: Feldmaus, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_056, name: Ratte, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_057, name: Kaninchen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_058, name: Marder, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_059, name: Waschbär, aliase: [ Waschbar ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_060, name: Sternrußtau, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_061, name: Kräuselkrankheit, aliase: [ Krauselkrankheit ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_062, name: Feuerbrand, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_063, name: Krautfäule, aliase: [ Krautfaule ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_064, name: Grauschimmel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_065, name: Giersch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_066, name: Löwenzahn, aliase: [ Lowenzahn ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_067, name: Brennnessel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_068, name: Quecke, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_069, name: Klee, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_070, name: Hagelschaden, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_071, name: Sturmschaden, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_072, name: Nährstoffmangel, aliase: [ Nahrstoffmangel ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.10_073, name: Chlorose, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

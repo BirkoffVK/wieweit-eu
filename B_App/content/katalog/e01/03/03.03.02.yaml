@@ -15,45 +15,72 @@ bereich: null
 typ: null
 komplett: null
 modus: null
-status: entwurf
-freigabe: false
+status: bereit
+freigabe: true
 status_katalog: Spremno
-quelle: 03 Verkehr, Bahn & Autobahn.xlsx#03.03
-stand: 2026-11-19
+quelle: 03 Verkehr, Bahn & Autobahn - prosirena verzija.xlsx#03.03
+stand: 2026-11-27
 pv_zeitraum: 60 dana do 2026-11-19
 leichtigkeit: 6
 frage_quelle: Nenne ein deutsches KFZ-Kennzeichen einer Großstadt mit zwei Buchstaben.
 antworten:
-  - { code: 03.03.02_029, name: FÜ, aliase: [], artikel: Fürth, pv_monat: 10410, pv_quelle: wiki, status: Pregled }
-  - { code: 03.03.02_001, name: HH, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 03.03.02_002, name: HB, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 03.03.02_003, name: DD, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 03.03.02_004, name: DU, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 03.03.02_005, name: BO, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 03.03.02_006, name: BI, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 03.03.02_007, name: BN, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 03.03.02_008, name: GE, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 03.03.02_009, name: MG, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 03.03.02_010, name: OB, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 03.03.02_011, name: RE, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 03.03.02_012, name: WI, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 03.03.02_013, name: HL, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 03.03.02_014, name: KI, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled, jackpot: true }
-  - { code: 03.03.02_015, name: BS, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 03.03.02_016, name: OS, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 03.03.02_017, name: MS, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 03.03.02_018, name: KS, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 03.03.02_019, name: DA, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 03.03.02_020, name: MA, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 03.03.02_021, name: HD, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 03.03.02_022, name: KA, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 03.03.02_023, name: FR, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 03.03.02_024, name: UL, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 03.03.02_025, name: AC, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 03.03.02_026, name: SU, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 03.03.02_027, name: EN, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 03.03.02_028, name: ER, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 03.03.02_030, name: OF, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 03.03.02_031, name: SB, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 03.03.02_032, name: TR, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled }
-  - { code: 03.03.02_033, name: LU, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Pregled, jackpot: true }
+  - { code: 03.03.02_029, name: FÜ, aliase: [ FU ], artikel: Fürth, pv_monat: 10410, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.03.02_001, name: HH, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.02_002, name: HB, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.02_003, name: DD, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.02_004, name: DU, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.02_005, name: BO, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.02_006, name: BI, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.02_007, name: BN, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.02_008, name: GE, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.02_009, name: MG, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.02_010, name: OB, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.02_011, name: RE, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.02_012, name: WI, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.02_013, name: HL, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.02_014, name: KI, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 03.03.02_015, name: BS, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.02_016, name: OS, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.02_017, name: MS, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.02_018, name: KS, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.02_019, name: DA, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.02_020, name: MA, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.02_021, name: HD, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.02_022, name: KA, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.02_023, name: FR, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.02_024, name: UL, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.02_025, name: AC, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.02_026, name: SU, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 03.03.02_027, name: EN, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 03.03.02_028, name: ER, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.02_030, name: OF, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.02_031, name: SB, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.02_032, name: TR, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.02_033, name: LU, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 03.03.02_034, name: DO, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.02_035, name: KR, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.02_036, name: HA, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.02_037, name: MH, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.02_038, name: SG, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.02_039, name: RS, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.02_040, name: GL, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.02_041, name: PB, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.02_042, name: SI, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.02_043, name: MO, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.02_044, name: GT, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.02_045, name: MD, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.02_046, name: EF, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.02_047, name: MZ, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.02_048, name: KL, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.02_049, name: KO, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.02_050, name: OL, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.02_051, name: HI, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.02_052, name: GÖ, aliase: [ GO ], pv_monat: null, status: Aktivno }
+  - { code: 03.03.02_053, name: SZ, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.02_054, name: IN, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.02_055, name: WÜ, aliase: [ WU ], pv_monat: null, status: Aktivno }
+  - { code: 03.03.02_056, name: HN, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.02_057, name: RT, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.02_058, name: PF, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.02_059, name: CB, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.02_060, name: FL, aliase: [], pv_monat: null, status: Aktivno }

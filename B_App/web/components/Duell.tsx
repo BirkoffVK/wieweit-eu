@@ -16,6 +16,7 @@ import { teilenMeldung, teilenOderKopieren } from "@/lib/teilen";
 import { ANSICHT_EVENT, fahrgastOeffnen } from "./Konto";
 import { GegnerZeile, ProfilKarte, RanglisteTab, StatistikTab, useDuellProfil } from "./DuellProfil";
 import { FahrscheinZeile, fsGesperrt, useFahrscheine } from "./Fahrscheine";
+import { statistikOeffnen } from "./Statistik";
 import { klang, klangVorladen } from "@/lib/klang";
 import {
   DUELL_EVENT,
@@ -48,6 +49,7 @@ import {
 } from "@/lib/server";
 
 import { t, tn, tx, type TextKey } from "@/lib/texte";
+import { useVersionSperre } from "@/lib/version";
 const text = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
 // nazivi područja za igrača (prijedlog Claude – neutralni, kratki)
@@ -175,7 +177,8 @@ export function DuellTeil({ d, fehler, oeffnen, startSuche }: { d: MeineDuelle |
   return (
     <section id="duelle" className="duell-teil">
       {/* Test 24. 11. 2026 (odluka Kresimira): bez drugog naslova „⚔️ Duelle“ – stranica već ima naslov „Duell“ */}
-      {fehler && /Konto/.test(fehler) ? (
+      {/* 44-02: poruka baze „duell:konto“ (isti tekst kao prije migracije) – bez traženja riječi, radi na svakom jeziku */}
+      {fehler && fehler === t("db.duell_konto") ? (
         <p className="leise klein">
           {/* Sprint 25 (I10, tekst): kratko */}
           {t("duell.teaser")}{" "}
@@ -219,7 +222,7 @@ export function DuellTeil({ d, fehler, oeffnen, startSuche }: { d: MeineDuelle |
           {profil && (
             <div className="duell-tabs" role="tablist" aria-label={t("navi.duell")}>
               {(["duelle", "statistik", "rangliste"] as const).map((k) => (
-                <button key={k} role="tab" id={`dt-${k}`} aria-selected={tab === k} aria-controls="dt-inhalt" className={tab === k ? "an" : ""} onClick={() => setTab(k)}>
+                <button key={k} role="tab" id={`dt-${k}`} aria-selected={tab === k} aria-controls="dt-inhalt" className={tab === k ? "an" : ""} onClick={() => (k === "statistik" ? statistikOeffnen("duell") : setTab(k))}>
                   {t(k === "duelle" ? "duell.tab_duelle" : k === "statistik" ? "duell.tab_statistik" : "duell.tab_rangliste")}
                 </button>
               ))}
@@ -287,6 +290,7 @@ function DuellSucheBox({ start, schliessen, offenDa }: { start: (id: string) => 
   const [fehler, setFehler] = useState<string | null>(null);
   const [laeuft, setLaeuft] = useState(false);
   const [jetzt, setJetzt] = useState(Date.now());
+  useVersionSperre(true); // Sprint 40: traženje drži rezerviran Fahrschein
   const gestartet = useRef(false);
   // povratne funkcije u refu: ponovno iscrtavanje roditelja (osvježavanje popisa) ne smije prekinuti traženje
   const startRef = useRef(start);
@@ -404,6 +408,7 @@ export function DuellAnsicht({ id, zurueck, oeffnen, meldeTitel }: { id: string;
   const [fehler, setFehler] = useState<string | null>(null);
   const [frage, setFrage] = useState<Extract<DuellFrage, { frage: string }> | null>(null);
   const [laeuft, setLaeuft] = useState(false);
+  useVersionSperre(!!frage || laeuft || d?.schritt.schritt === "waehlen"); // Sprint 40: ne usred duela
 
   const laden = useCallback(
     () =>

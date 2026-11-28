@@ -25,6 +25,17 @@ const lies = (p) => yaml.load(fs.readFileSync(path.join(CONTENT, p), "utf8"));
 const ENV = envLokal(WEB);
 const SPIEL = spielId(CONTENT, ENV);
 
+// Sprint 37-10: { "01": "geografie", … } iz najnovijeg izdanja Kataloga (bereich null = još nije raspoređeno)
+function katalogGruppen() {
+  const dir = path.join(CONTENT, "katalog");
+  if (!fs.existsSync(dir)) return {};
+  const ed = fs.readdirSync(dir).filter((x) => /^e\d{2}$/.test(x)).sort().pop();
+  const p = ed ? path.join(dir, ed, "gruppen.yaml") : null;
+  if (!p || !fs.existsSync(p)) return {};
+  const g = yaml.load(fs.readFileSync(p, "utf8")) ?? {};
+  return Object.fromEntries(Object.entries(g).map(([k, x]) => [k, x?.bereich ?? null]));
+}
+
 function yamlDateien(dir) {
   const out = [];
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -169,6 +180,9 @@ function bauen(S, mitPlan) {
     generiert: new Date().toISOString(),
     spiel: { id: S.id, name: S.name, kurz: S.kurz, art: S.art, pfad: S.pfad, start: S.start, sprache: S.sprache, zeitzone: S.zeitzone }, // Sprint 37: jezik i zona
     spiele: spieleListe(CONTENT),
+    // Sprint 37-10 (odluka Kresimira 27. 11. 2026): grupa Kataloga → područje (content/katalog/e01/gruppen.yaml) –
+    // statistika u dva stupnja (područje → grupe / teme duela)
+    katalog_gruppen: katalogGruppen(),
     regeln: {
       zeit_pro_frage_s: regeln.zeit_pro_frage_s,
       lesezeit_s: regeln.lesezeit_s,
@@ -245,6 +259,13 @@ for (const { id, b } of alleGebaut) {
   fs.writeFileSync(path.join(WEB, "public", "daten", `${id}.json`), JSON.stringify(fuerKlijent(b.spiel)));
   fs.writeFileSync(path.join(WEB, "public", "daten", `karte_${id}.json`), JSON.stringify(b.karte));
 }
+// 44-01: jezici sučelja za preglednik (lib/texte.ts učitava po odabiru); de-DE je ugrađen u igru
+const TEXTE_ZIEL = path.join(WEB, "public", "daten", "texte");
+fs.mkdirSync(TEXTE_ZIEL, { recursive: true });
+for (const f of fs.readdirSync(TEXTE_ZIEL)) if (f.endsWith(".json")) fs.rmSync(path.join(TEXTE_ZIEL, f)); // generirano – samo kopije iz texte/
+const sprachen = fs.readdirSync(path.join(WEB, "texte")).filter((f) => f.endsWith(".json") && f !== "de-DE.json");
+for (const f of sprachen) fs.copyFileSync(path.join(WEB, "texte", f), path.join(TEXTE_ZIEL, f));
+if (sprachen.length) console.log(`data: public/daten/texte – ${sprachen.join(", ")}`);
 console.log(`data: public/daten – ${alleGebaut.length} liga za preglednik (${alleGebaut.map((x) => `${x.id}: ${x.b.spiel.tage.length} dana`).join(", ")})`);
 console.log(`data: ugrađena glavna igra (data/spiel.json); spiel-voll.json = ${SPIEL} (${spiel.spiel.name})`);
 console.log(SERVER ? "data: Supabase način – spiel.json BEZ popisa odgovora (provjera na serveru)" : "data: lokalni način – spiel.json s odgovorima");
