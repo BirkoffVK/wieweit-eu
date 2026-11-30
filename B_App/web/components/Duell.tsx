@@ -18,6 +18,7 @@ import { GegnerZeile, ProfilKarte, RanglisteTab, StatistikTab, useDuellProfil } 
 import { FahrscheinZeile, fsGesperrt, useFahrscheine } from "./Fahrscheine";
 import { statistikOeffnen } from "./Statistik";
 import { klang, klangVorladen } from "@/lib/klang";
+import { SperreHinweis, useSperre } from "./Sperre";
 import {
   DUELL_EVENT,
   duellAblehnen,
@@ -160,6 +161,8 @@ export function DuellTeil({ d, fehler, oeffnen, startSuche }: { d: MeineDuelle |
   const [alleFertig, setAlleFertig] = useState(false);
   const profil = useDuellProfil(!fehler);
   const fs = useFahrscheine(!fehler); // Sprint 37-04: slanje izazova troši Fahrschein (gost: samo primljeni izazovi)
+  const sperre = useSperre(); // 45-02c2c: vlastita blokada (tvrda zaključava novi duel)
+  const hart = sperre?.stufe === "hart";
   if (fehler && /meine_duelle|duell_/.test(fehler)) return null; // baza još bez Sprinta 19b
   const aktiv = (x: DuellListeZeile) => x.status === "angefragt" || x.status === "angebot" || x.status === "offen" || x.status === "laeuft";
   const zeile = (x: DuellListeZeile) => (
@@ -194,7 +197,8 @@ export function DuellTeil({ d, fehler, oeffnen, startSuche }: { d: MeineDuelle |
         <>
           <ProfilKarte p={profil} rating={d.wertung.rating} s={d.wertung.siege} r={d.wertung.remis} n={d.wertung.niederlagen} />
           <FahrscheinZeile st={fs.st} laden={fs.laden} />
-          {suche ? (
+          <SperreHinweis sperre={sperre} />
+          {suche && !hart ? (
             <DuellSucheBox
               // 25. 11. 2026: već postoji otvoreni duel (baza dopušta 1) – nakon 6 s bez protivnika ne stvarati novi (greška),
               // nego tražiti dalje uz kratku napomenu
@@ -209,11 +213,11 @@ export function DuellTeil({ d, fehler, oeffnen, startSuche }: { d: MeineDuelle |
             <>
               <div className="zeile">
                 {/* Sprint 30 (E1, odluka Kresimira 23. 11. 2026): jedan gumb – protivnika sustav nađe sam */}
-                <button className="knopf haupt" onClick={() => setSuche(true)} disabled={d.grenzen.aktiv >= d.grenzen.gleichzeitig || fsGesperrt(fs.st)}>
+                <button className="knopf haupt" onClick={() => setSuche(true)} disabled={hart || d.grenzen.aktiv >= d.grenzen.gleichzeitig || fsGesperrt(fs.st)}>
                   {t("duell.starten")}
                 </button>
                 {/* Sprint 28 (E3): izazov prijatelju poveznicom */}
-                <FreundHerausfordern oeffnen={oeffnen} disabled={d.grenzen.aktiv >= d.grenzen.gleichzeitig || fsGesperrt(fs.st)} />
+                <FreundHerausfordern oeffnen={oeffnen} disabled={hart || d.grenzen.aktiv >= d.grenzen.gleichzeitig || fsGesperrt(fs.st)} />
               </div>
               {/* Sprint 25 (tekst): granica tek kad je dosegnuta */}
               {d.grenzen.aktiv >= d.grenzen.gleichzeitig && <p className="leise klein">{t("duell.max_laufen", { n: d.grenzen.gleichzeitig })}</p>}

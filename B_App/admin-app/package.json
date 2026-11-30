@@ -1,0 +1,26 @@
+{
+  "name": "wieweit-admin-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "WieWeit? – Quiz · Admin (Sprint 45): zasebna aplikacija na osnovi igre, admin.wieweit.com. Nikad u paketu igre.",
+  "scripts": {
+    "vorbereiten": "node scripts/vorbereiten.mjs",
+    "predev": "node scripts/vorbereiten.mjs",
+    "dev": "next dev -p 3001",
+    "prebuild": "node scripts/vorbereiten.mjs",
+    "build": "next build",
+    "pruefen": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.119.0",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^5.9.3"
+  }
+}

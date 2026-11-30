@@ -1,0 +1,28 @@
+EXP = {}
+FQ = {
+"10.05.02_001":"Welche gängige Rundzellen-Größe steckt oft in Fernbedienungen und trägt die Bezeichnung Mignon?",
+"10.05.02_002":"Welche besonders schlanke Standardgröße wird auch Micro genannt und steckt oft in Fernbedienungen?",
+"10.05.02_010":"Welche weit verbreitete wiederaufladbare Speicherfamilie nutzt das leichteste Metall als Ladungsträger und steckt in den meisten Smartphones?",
+"10.05.02_011":"Welche flache, oft folienverpackte Variante moderner Energiespeicher verwendet einen kunststoffhaltigen Elektrolyten?",
+"10.05.02_013":"Welcher Typ speichert Wasserstoff in einer Metalllegierung an der negativen Elektrode?",
+"10.05.02_014":"Welcher ältere Typ enthält das giftige Schwermetall Cd als Material der negativen Elektrode?",
+"10.05.02_016":"Welcher Energiespeicher ist nach seinem Einsatz im Pkw benannt und versorgt dort unter anderem den Anlasser?",
+"10.05.02_018":"Bei welcher Blei-Bauart wird der flüssige Elektrolyt durch eine saugfähige Glasfasermatte gebunden?",
+"10.05.02_021":"Welche günstige Einwegzelle mit einem Stab aus Graphit und einem Metallbecher war lange der Haushaltsstandard?",
+"10.05.02_022":"Welche Bauart nutzt Sauerstoff aus der Umgebung als Reaktionspartner und hat dafür kleine Öffnungen im Gehäuse?",
+"10.05.02_025":"Welche zylindrische Rundform für Lithium-Akkus misst nominell 21 Millimeter im Durchmesser und 70 Millimeter in der Länge?",
+"10.05.02_026":"Welche verbreitete Rundform für Lithium-Akkus ist nominell 18 Millimeter dick und 65 Millimeter lang?",
+"10.05.02_031":"Welche mittlere Rundbatterie hat rund 26 Millimeter Durchmesser und liegt zwischen Mignon und der größten Standardgröße?",
+"10.05.02_039":"Welche Rundform entspricht in der alkalischen Ausführung der IEC-Bezeichnung LR1 und liefert 1,5 Volt?",
+"10.05.02_040":"Welche kleine Rundform liefert zwölf Volt und steckt häufig in Funkfernbedienungen für Tore?",
+"10.05.02_045":"Welcher Energielieferant steckt in kleinen Hilfen für schwerhörige Menschen und ist nach diesem Einsatz benannt?",
+"10.05.02_046":"Welcher nach seinem Einsatz benannte kleine Energielieferant versorgt typischerweise das Quarzwerk am Handgelenk?",
+"10.05.02_048":"Welcher moderne Speichertyp nutzt statt Lithium das Element mit dem Symbol Na als beweglichen Ladungsträger?",
+"10.05.02_050":"Wie nennt man ein Speicherprinzip mit festem Elektrolyten, bei dem die Wiederaufladbarkeit offenbleibt?",
+"10.05.02_051":"Welcher Typ nutzt Pb und PbO2 als Elektroden und H2SO4 als Elektrolyt?",
+"10.05.02_052":"Welche verbesserte Nasszelle für einfache Start-Stopp-Systeme wird als Enhanced Flooded Battery bezeichnet?",
+"10.05.02_053":"Welcher Energiespeicher ist nach seiner Aufgabe benannt, den elektrischen Fahrantrieb mit Energie zu versorgen?",
+"10.05.02_065":"Wie nennt man im Alltag eine kleine scheibenförmige Energiequelle, die an einen Kleidungsverschluss erinnert?",
+"10.05.02_066":"Welche rechteckige Ausführung mit zwei Kontaktzungen besteht aus drei internen Zellen und liefert nominal 4,5 V?",
+}
+NEW = {}

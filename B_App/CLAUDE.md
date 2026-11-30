@@ -53,8 +53,11 @@ B_App/
                   texte_de.yaml = tekst i lokalni pozdrav po gradu (vrijedi za sve rute)
   supabase/       baza: migrations/ (SQL), functions/ (Edge Functions) – vidi supabase/README.md
   worker/         Cloudflare Worker (Sprint 04f): statična igra (web/out) + stranice Reisen iz baze (/de/reisen/…, sitemap) – vidi worker/README.md
-  editor/         lokalni urednik sadržaja (Sprint 09, nikad se ne objavljuje): uvoz Excel → content/katalog – vidi editor/README.md
+  editor/         urednik sadržaja (Sprint 09; zasad lokalno – odluka Kresimira 29. 11. 2026: u Sprintu 46 na web, pitanja u posebnom gitu): uvoz Excel → content/katalog – vidi editor/README.md
   admin/          zasebna admin stranica (moderacija odgovora, Sprint 03c): statična, bez builda, admin.wieweit.com – vidi admin/README.md
+  admin-app/      NOVA admin aplikacija (Sprint 45, makete odobrene 29. 11. 2026): Next.js kao igra, statični export za admin.wieweit.com;
+                  izgled i tekstovi iz web/ (kopf.css, globals.css, texte.ts – ključevi admin.app_*), nikad u paketu igre; stari admin/ radi usporedno
+                  dok novi ne pokrije sve. `npm run dev` → localhost:3001; uputa admin-app/ANLEITUNG.md
   tools/          skripte za prikupljanje i provjeru sadržaja (Python, samo stdlib)
                   orte_plz.py: popis mjesta s PLZ-om (GeoNames DE/AT/CH, `tools/.cache/geonames/`) za Fahrgast → Ort
                   bahnhof_medien.py: slike (Commons) i činjenice (Wikidata) za stranice kolodvora → content/routen/
@@ -71,6 +74,8 @@ B_App/
   `spiel` (karta, pitanja, ljestvica; njezin `sprache` iz `spiele.yaml`), nikad jedno za oboje. Novi jezik sučelja = nova datoteka u
   `web/texte/` bez izmjene koda (igra je učitava po odabiru, Worker po kolačiću `wieweit_ui`, admin `?sprache=`); pseudo-jezik `xx`
   (Testmodus) pokazuje tekst koji nije izvučen. Naziv svugdje **„WieWeit? – Quiz“** (kratko „WieWeit?“). Plan: `A_Doku/AC_Sprint/44_…`.
+- **Prompt za KI (moderacija) u potpunosti na jeziku igre, nikad na jeziku sučelja admina** (odluka Kresimira 29. 11. 2026): `tIn(jezikIgre, ključ)`
+  u `web/lib/texte.ts`; ključevi prompta popisani u `web/texte/README.md`.
 - **Objašnjenja preko `Tipp` (odluka Kresimira 25. 11. 2026, zlatno pravilo 1.9):** pojam koji treba objašnjenje dobiva ⓘ
   (`web/components/Tipp.tsx`) – dodir otvara oblačić s jednom rečenicom; tekst i oznaka (`aria-label`) u `de-DE.json` (`tipp.*`).
   **Obavezno za svaku novu stranicu i opciju.** Nikad ⓘ unutar gumba/poveznice; objašnjenje ne stoji stalno na ekranu (pravilo 1.7).
@@ -214,7 +219,9 @@ Ovo je najosjetljiviji dio igre; Dokle? je na tome radio najviše nakon lansiran
   do tada vrijedi `seltenheit_start`. Prvi igrači ne smiju pomicati vozila.
 - Duljinu rute kalibrirati tako da 8 najrjeđih odgovora (najbrže vozilo) stigne do cilja.
 - Nemoguće visok rezultat (iznad teorijskog maksimuma) = kazna, ne cilj.
-- Naknadno priznat odgovor preračunava se svugdje (partija, lige), bez zastoja igre.
+- **Rezultat vožnje je konačan čim je odigrana (45-P4, odluka Kresimira 29. 11. 2026):** boduje se rijetkošću s popisa (`seltenheit_start`);
+  odgovori igrača služe samo za prikaz (udio, „Im Vergleich“), nema ponoćnog preračuna. Naknadno se preračunava samo vožnja igrača čiji je
+  predloženi odgovor priznat (danas i jučer). Prekidač u Edge `fahrt`: `SELTENHEIT_AUS_SPIELERN`.
 - Mobitel: pitanje, opis i polje vidljivi s otvorenom tipkovnicom; Pošalji radi na prvi dodir
   i ne zapinje kad mreža zakaže.
 - Prijava mora raditi i u preglednicima unutar aplikacija (Instagram, TikTok, Messenger):
@@ -386,8 +393,11 @@ lige – nikad e-poštu. Detalji: `A_Doku/AC_Sprint/Done/18_Sprint_Freundesligen
   razine 1 · 10 · 25 · 50 · 100 · 200 · 500 · 1000; stavke = retci sa `sammlung = 'andenken'`, 1 prag, bez Bahnpunkte, tajne s `hinweis`). Dosegnute razine `erfolg_stufen_erreicht` (nikad se ne brišu). Sve zajedno za sve lige. Katalog 15 + zbirka:
   `A_Doku/AC_Sprint/Done/37-07_Sprint_Erfolge_Katalog_v2.md` (pragovi iz simulacije prosječnog igrača). Preračun svih: u obrocima (`fortschritt_teil`).
 - **Brojke i tekstovi Erfolga žive u bazi** i podešavaju se u adminu („Erfolge“: `admin_erfolge`, `admin_erfolg_setzen`,
-  `admin_bp_setzen`, „Alle neu berechnen“ = `admin_fortschritt_neu`). `content/erfolge.yaml` je samo početno punjenje
+  `admin_bp_setzen`; „Alle neu berechnen“ ukinut 29. 11. 2026). `content/erfolge.yaml` je samo početno punjenje
   (`npm run supabase:erfolge` dodaje nove, `-- --ueberschreiben` prepiše). Nazivi Erfolga nisu u datoteci jezika.
+  **Po jeziku (44-09, O3):** osnova (de-DE) u `erfolg_familien`, prijevodi u `erfolg_texte` (prazno = osnova); tekst uvijek preko
+  `erfolg_text(familie, jezik, polje)` – igrač na svom jeziku sučelja (`ui_sprache_von`), javna stranica na jeziku zahtjeva (`erfolge_oeffentlich(p_sprache)`),
+  admin uređuje po izabranom jeziku (`admin_erfolg_setzen` s `sprache`).
 - **Guthaben** = zarađeno − zamijenjeno (`bahnpunkte_tausch`); `bahnpunkte_tauschen(art, anzahl)`: 200 = 1 Fahrschein,
   500 = 1 Gruppenfahrschein (`fahrscheine.grund = 'tausch'`, vrijede kao besplatne: rok i zaliha). Greške `bp:xxx` → `erfolge.fehler_xxx`.
 - Grupni izazov: +10 odigran, +20 1. mjesto (od 3 gotova), najviše 3 dnevno (izvor `gruppe`).
@@ -396,8 +406,12 @@ lige – nikad e-poštu. Detalji: `A_Doku/AC_Sprint/Done/18_Sprint_Freundesligen
   promjena prikaza, povratak u karticu, duel, `ERFOLGE_PRUEFEN` (Tagesbilanz). Usred vožnje ne. Teilen → `/de/erfolge/<id>/`.
 - **Javna stranica Erfolga (37-08, Worker):** `/de/erfolge/`, `/de/erfolge/<id>/` iz `erfolge_oeffentlich()` (katalog + udio igrača,
   zbirno, i anon; tajne stavke bez imena) – `worker/src/erfolge.ts`; u sitemapu.
-- Sve računa baza: `fortschritt_berechnen(user)` (okidači: vožnje, odgovori, duel, lige, moderacija, grupni izazov, karte iz
-  prozora; noćni cron). Igra čita `mein_fortschritt`, `spieler_info`, `liga_monat`, `fahrt_punkte`; značke `abzeichen_setzen`
+- **„Samo dodaj“ (45-P2, odluka Kresimira 29. 11. 2026):** Erfolgi i Bahnpunkte se upisuju jednom, pri događaju (`fortschritt_fahrt`,
+  `fortschritt_duell`, `fortschritt_gruppe_*`, `fs_trg_fenster`, `fs_liga_werte`); osvojeno ostaje, ništa se ne ispravlja unatrag; moderacija i
+  preračun vožnje ne pokreću ništa. Noću `fortschritt_nacht` samo za zatvoren dan (Einsamer Wolf, Rarität, Tagesbester, pobjeda u ligi, priznati
+  odgovori). Puni izračun `fortschritt_berechnen` zove još samo spajanje gosta s postojećim računom (jednom, Edge `fahrt`) i brisanje testnog dana;
+  gumb „Alle neu berechnen“ je ukinut – cijela baza se nikad ne preračunava, promjene pragova vrijede za buduće događaje. **Novi okidač ili funkcija u bazi:
+  nikad puni izračun ni čitanje povijesti igrača pri događaju; ništa teško često.** Specifikacija: `A_Doku/AC_Sprint/45_…` („45-P1 … P3“). Igra čita `mein_fortschritt`, `spieler_info`, `liga_monat`, `fahrt_punkte`; značke `abzeichen_setzen`
   (`familie@spiel`, do 3).
 - **Ikone (Blender):** izvor `A_Doku/AB_Art/blender/` (`ikone_svg.py` → `render_ikone.py`); u igri `web/public/erfolge/<ikona>.webp`
   (podloga u boji skupine + slika), `erfolge/rand/<1–8>.webp` (rub = razina, slaže se preko), `ikonen/` (stufe, bahnpunkte,

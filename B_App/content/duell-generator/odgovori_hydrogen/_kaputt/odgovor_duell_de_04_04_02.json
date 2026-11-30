@@ -1,0 +1,36 @@
+Nastavljamo rad na projektu „Wie weit?“ (dnevni kviz za DACH, wieweit.com). Projektna mapa na mom računalu:
+C:\B_U_26\wieweit-eu (spojena kao wieweit-eu). Komunikacija na hrvatskom.
+
+Prije rada pročitaj:
+
+- B_App/CLAUDE.md (pravila za kod i sadržaj)
+- A_Doku/AA_Strategija/wie-weit-stanje.md (stanje projekta; u projektu claude/wieweit-stanje.md)
+- A_Doku/AC_Sprint/README.md (tablica sprintova)
+- zadnji sprintovi: A_Doku/AC_Sprint/37-07_Sprint_Erfolge_Katalog_v2.md, 37-08_Sprint_Proslava_Erfolge_Seite.md,
+  37-09_Sprint_Partner.md (u projektu claude/37-07…, 37-08…, 37-09…)
+
+Stalna pravila:
+
+- Ne testirati (build, preglednik) ako to izričito ne tražim; nakon svakog koraka napiši mi testnu listu.
+- Git radim samo ja – ti ne pokrećeš nikakve git naredbe (ni git status ni git --version).
+- Deploy (Supabase, Cloudflare), SQL Editor i npm install radim ja; ti pripremaš migracije i provjeravaš ih na
+  lokalnom Postgresu 16 u svom kontejneru.
+- Tajne (ključevi, lozinke) nikad u chat.
+- Ništa ne brisati – premještanje u B_App/_tmp je u redu.
+- Odluke donosimo zajedno; tvoj prijedlog nije odluka. Kod velikih zahvata prvo dokument sprinta, gradiš nakon moje potvrde.
+- Tekstovi nikad u kodu – samo web/texte/de-DE.json (npm run texte:pruefen, npm run texte:admin).
+- Pravilo 1.7: minimalan tekst u igri; ⓘ najviše 1–2 rečenice.
+- Nakon svakog koraka ažuriraj dokument sprinta, stanje projekta i dokumente u projektu (claude/…).
+- Provjere koje smiješ pokretati: tsc (web, worker), texte:pruefen, lokalni SQL.
+
+Gdje smo (27. 11. 2026): 37-06 do 37-09 su izvedeni i SQL je pokrenut. 37-09 Partner radi (admin, upload loga u
+Storage, logo partnera u igri umjesto ikone vozila). Otvoreni testovi: proslava (37-08), PDF/CSV izvještaji i Mediadaten
+(37-09), standardni TKP, vozila ispod karte na početnoj, 3D ikone vozila, red liga na Heute, katalog i Andenken (37-07),
+javna stranica /de/erfolge/ (Worker), ostatak testnih lista 37-05 i 37-06. Provjeriti jesu li deploy `fahrt` i
+`npm run supabase:duell` iz Sprintova 25–32 napravljeni.
+
+Kasnije: Werber (praćenje pozivnica), poveznica „Alle Erfolge“ na javnu stranicu, veća slika za dijeljenje Erfolga,
+logo partnera u „Alle Antworten“ i na Wegweiseru, stranica „Partner werden“, Sprint 33 (test s ljudima i njemački
+tekstovi), 34, 35/36 (objava); prije 35 odluka o pretplati.
+
+Prvo mi ukratko reci što si pročitao i što predlažeš za danas, pa krećemo.

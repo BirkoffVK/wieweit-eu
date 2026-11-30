@@ -6,7 +6,8 @@
 
 ## 1. Zašto (Kresimir 28. 11. 2026)
 S više jezika i **tri vrste pitanja** editor postaje **aplikacija za sebe** koja mora ispravno voditi sva ta pitanja.
-Za sada ostaje Kresimirov alat (lokalno, njegov git); kasnije – vidjet ćemo.
+~~Za sada ostaje Kresimirov alat (lokalno, njegov git); kasnije – vidjet ćemo.~~ → **Odluka Kresimira 29. 11. 2026: editor ide na web** („ne želim
+biti ovisan o PC-u“) – kao admin (prijava, zaštita), i **sadržaj (pitanja) dobiva poseban git repozitorij**. Sve se provjerava kad editor bude na webu.
 
 **Tri vrste pitanja:**
 | Vrsta | Što je | Danas |
@@ -33,7 +34,16 @@ moderacija iz admina → YAML. Sučelje na hrvatskom, tekstovi u kodu. Regio s `
 - **Isti izgled kao igra i admin** (jedna obitelj), računalo prvo (editor je alat za rad na računalu).
 
 ## 4. Za razgovor prije izvedbe
-- Ostaje li editor lokalan (bez prijave) ili jednom online s ulogama (kao admin)?
+- ~~Ostaje li editor lokalan (bez prijave) ili jednom online s ulogama (kao admin)?~~ ✅ **online** (odluka Kresimira 29. 11. 2026) – kako točno
+  (zaštita kao admin: Cloudflare Access + prijava + TOTP; gdje se spremaju izmjene – izravno u poseban git sadržaja ili preko baze) – razgovor prije izvedbe.
 - Kako podijeliti `content/` u vlastiti repozitorij (po igri / po vrsti pitanja)?
 - Koje radnje su najčešće (popis želja Kresimira)?
 - Uputa za korištenje (kao za admin – Kresimir 28. 11.: „i ja to zaboravim“).
+
+## Ulaz iz Sprinta 44-08 (odluke Kresimira 29. 11. 2026)
+- **Editor na webu** (ne ovisi o PC-u) i **poseban git repozitorij za pitanja** – vidi gore; danas je editor lokalni Node server koji
+  piše YAML u `B_App/content/` (isti git kao kod) – to se u ovom sprintu mijenja.
+- **Tekstovi sučelja editora** (danas ~200–250 u `editor.js`, `index.html` i porukama servera, hrvatski) idu u datoteku jezika (`editor/texte/hr.json`)
+  **u ovom sprintu** – nova aplikacija od prvog dana bez teksta u kodu (načelo Sprinta 37/44); u 44 se nisu izvlačili.
+- Od 44-08a: igra se bira s `--spiel <igra>` (`--regio` kratica), putanje iz `web/scripts/spiele.mjs → spielPfade`, posjećenost s Wikipedije jezika igre.
+  U aplikaciji: izbor igre u sučelju umjesto parametra pri pokretanju.

@@ -310,10 +310,18 @@ function tagMitExtras(t: TagDaten, ex: Extra[], st?: Stats | null): TagDaten {
   return { ...t, tag: { ...t.tag, hin: t.tag.hin.map(f), rueck: t.tag.rueck.map(f), routenfragen } };
 }
 
-// dan zatvoren (jučer i ranije): boduje se konačnom rijetkošću iz odgovora igrača (odluka Kresimira 17. 11. 2026)
+// 45-P4 (odluka Kresimira 29. 11. 2026): „konačna rijetkost ne mijenja rezultat … kako je bilo, bilo je“. Vožnja se uvijek boduje
+// rijetkošću s popisa (seltenheit_start); odgovori igrača (answer_daily_stats) služe samo za prikaz („Im Vergleich“, udio, Reisen).
+// Naknadno se preračunava samo vožnja igrača čiji je predloženi odgovor priznat (recalc_enqueue) – i ona rijetkošću s popisa.
+// Prekidač ostaje radi starog pravila (17. 11. 2026: zatvoren dan = rijetkost iz odgovora igrača + ponoćni preračun svih vožnji).
+const SELTENHEIT_AUS_SPIELERN = false;
+
 async function tagLadenVoll(datum: unknown, frisch = false, spiel = "de"): Promise<TagDaten> {
   const t = await tagLaden(datum, spiel);
-  const [ex, st] = await Promise.all([extrasLaden(t.offerId, frisch), t.datum < heute() ? statsLaden(t.offerId, frisch) : null]);
+  const [ex, st] = await Promise.all([
+    extrasLaden(t.offerId, frisch),
+    SELTENHEIT_AUS_SPIELERN && t.datum < heute() ? statsLaden(t.offerId, frisch) : null,
+  ]);
   return tagMitExtras(t, ex, st);
 }
 
@@ -578,6 +586,9 @@ async function fahrtAntwort(t: TagDaten, j: any) {
     .eq("journey_id", j.id)
     .order("position");
   if (error) throw new Fehler(500, error.message);
+  // 45-K7 (odluka Kresimira 29. 11. 2026): detalji odgovora čuvaju se 15 dana – završena starija vožnja bez redaka ima samo rezultat
+  // (kalendar Fahrtenbucha i dalje pokazuje km; ovdje poruka umjesto praznih pitanja)
+  if (!zeilen?.length && j.hin_completed_at && t.datum < gestern()) throw new Fehler(410, "details_abgelaufen");
   const pruef = await pruefungenLaden(j.id);
   const offen = t.datum === heute() && !j.superseded_at; // 04a: kandidat do kraja dana igre
   const voll = tagAbgeschlossen(t.datum); // 04b
@@ -628,7 +639,7 @@ async function fahrtAntwort(t: TagDaten, j: any) {
     rueck,
     nachberechnet: j.recalculated_at ?? null, // 03b: vrijeme zadnjeg preračuna (obavijest u igri: 03d)
     hin_start: j.hin_result_start ? kurz(j.hin_result_start) : null, // Test 24. 11. 2026: rezultat pri dolasku
-    endgueltig: voll, // dan zatvoren: km konačni (nakon ponoćnog preračuna)
+    endgueltig: voll, // dan zatvoren (45-P4: bez ponoćnog preračuna; mijenja se samo priznatim vlastitim odgovorom)
   };
 }
 
@@ -1103,8 +1114,8 @@ async function aktionCron(geheim: string) {
   // deno-lint-ignore no-explicit-any
   const bericht: Record<string, any> = { stunde };
 
-  // 1. „Stand“ statistike za danas (ne boduje se); 2. jučer: konačna rijetkost; ako se promijenila (ponoć ili
-  // naknadno priznanje) → preračun cijelog dana. Sprint 10b: za svako izdanje igre (glavna + Regio) koje ima dan.
+  // 1. „Stand“ statistike za danas (ne boduje se); 2. jučer: konačna rijetkost JEDNOM (ponoć) → preračun tog dana (45-P1: naknadno
+  // priznanje više ne preračunava cijeli dan). Sprint 10b: za svako izdanje igre (glavna + Regio) koje ima dan.
   const gDatum = gestern();
   for (const spiel of Object.keys(ALLE_SPIELDATEN)) {
     // deno-lint-ignore no-explicit-any
@@ -1115,13 +1126,19 @@ async function aktionCron(geheim: string) {
       b.heute = error ? error.message : data;
     }
     const gId = await angebotId(gDatum, spiel);
-    if (gId) {
+    // 45-P1 (odluka Kresimira 29. 11. 2026): konačna rijetkost JEDNOM (u ponoć; ako posao tada ne uspije, prvi sljedeći sat).
+    // Kad je dan konačan, više se ne slaže iznova i nikad se ne preračunava cijeli dan: odluka moderacije stavlja u red samo
+    // vožnje s tim odgovorom (recalc_enqueue), a brojač odgovora pomiče apply_recalc.
+    const { data: gSum } = gId ? await admin.from("daily_summary").select("final").eq("daily_offer_id", gId).maybeSingle() : { data: null };
+    if (gId && gSum?.final) b.gestern = "final";
+    else if (gId) {
       const { data, error } = await admin.rpc("stats_berechnen", { p_offer: gId, p_min: minF, p_k: k, p_final: true });
       if (error) b.gestern = error.message;
       else {
         b.gestern = data;
         STATS_CACHE.delete(gId);
-        if (data?.changed) {
+        // 45-P4: bez ponoćnog preračuna svih vožnji dana (rezultat ostaje kakav je bio) – statistika dana se samo zaključuje za prikaz
+        if (SELTENHEIT_AUS_SPIELERN && data?.changed) {
           const { data: n } = await admin.rpc("recalc_tag", { p_offer: gId, p_reason: `seltenheit:${spiel === "de" ? "" : spiel + ":"}${gDatum}:${new Date().toISOString().slice(0, 13)}` });
           b.preracun_dan = n;
         }
@@ -1189,6 +1206,9 @@ async function aktionZusammenfuehren(uid: string, b: any) {
   if (e3 && !/ligen_merge/.test(e3.message)) throw new Fehler(500, e3.message); // bez migracije 13: preskoči
   const { data: r, error: e2 } = await admin.rpc("merge_accounts", { p_alt: claims.sub, p_neu: uid });
   if (e2) throw new Fehler(500, e2.message);
+  // 45-P2: Erfolge i Bahnpunkte računa JEDNOM iznova – vožnje, dueli i lige gosta su upravo prešli na njega (okidači to više ne rade)
+  const { error: e4 } = await admin.rpc("fortschritt_sicher", { p_user: uid });
+  if (e4) console.error("fortschritt_sicher", e4.message);
   return r;
 }
 

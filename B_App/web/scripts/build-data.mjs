@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 import { dreieckPruefen } from "./dreieck.mjs";
 import { felderBerechnen } from "./felder.mjs";
 import { katalogLaden } from "./katalog.mjs";
-import { envLokal, spielId, spielKonfig, spieleLaden, spieleListe } from "./spiele.mjs";
+import { envLokal, hauptSpiele, hauptVon, spielId, spielKonfig, spielPfade, spieleLaden, spieleListe } from "./spiele.mjs";
 
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const WEB = path.resolve(HIER, "..");
@@ -24,10 +24,12 @@ const CONTENT = path.resolve(WEB, "../content");
 const lies = (p) => yaml.load(fs.readFileSync(path.join(CONTENT, p), "utf8"));
 const ENV = envLokal(WEB);
 const SPIEL = spielId(CONTENT, ENV);
+// 44-07: ugrađena glavna igra = prva glavna igra u spiele.yaml (danas de); ostale igre preglednik učitava iz public/daten/
+const STANDARD = hauptSpiele(CONTENT)[0]?.id ?? "de";
 
 // Sprint 37-10: { "01": "geografie", … } iz najnovijeg izdanja Kataloga (bereich null = još nije raspoređeno)
-function katalogGruppen() {
-  const dir = path.join(CONTENT, "katalog");
+function katalogGruppen(spielId) {
+  const dir = path.join(CONTENT, spielPfade(CONTENT, spielPfade(CONTENT, spielId).haupt).katalog); // 44-07: Katalog glavne igre
   if (!fs.existsSync(dir)) return {};
   const ed = fs.readdirSync(dir).filter((x) => /^e\d{2}$/.test(x)).sort().pop();
   const p = ed ? path.join(dir, ed, "gruppen.yaml") : null;
@@ -46,11 +48,11 @@ function yamlDateien(dir) {
   return out;
 }
 
-// Sve točke (imena za lokalna pitanja), uključujući AT/CH i nove Regio kolodvore
+// Sve točke (imena za lokalna pitanja), uključujući AT/CH i nove Regio kolodvore; 44-07: točke svih glavnih igara
 const orte = Object.fromEntries(
-  ["orte.yaml", "orte_at.yaml", "orte_ch.yaml", "orte_regio.yaml"]
-    .filter((f) => fs.existsSync(path.join(CONTENT, "routen", f)))
-    .flatMap((f) => lies(`routen/${f}`).orte ?? [])
+  [...new Set([...hauptSpiele(CONTENT).flatMap((h) => spielPfade(CONTENT, h.id).orte), "routen/orte_regio.yaml"])]
+    .filter((f) => fs.existsSync(path.join(CONTENT, f)))
+    .flatMap((f) => lies(f).orte ?? [])
     .map((o) => [o.id, o])
 );
 // Kategorije i pitanja s rute
@@ -72,10 +74,11 @@ for (const f of yamlDateien(path.join(CONTENT, "kategorien"))) {
   kategorien[kat.id] = kat;
 }
 // Katalog (Sprint 09e): sva uvezena pitanja kao kategorije kat_GG_PP_QQ (plan ih bira samo sa status: bereit)
-for (const { k } of katalogLaden(CONTENT).alle) kategorien[k.id] = k;
+// 44-07: Katalog svake glavne igre (de: kat_e01_…, druga: kat_<id>_e01_…)
+for (const h of hauptSpiele(CONTENT)) for (const { k } of katalogLaden(CONTENT, null, h.id).alle) kategorien[k.id] = k;
 // Regio katalog (Sprint 10b): kat_<regio>_GG_PP_QQ
 for (const sp of spieleLaden(CONTENT).spiele.filter((s) => s.art === "regio"))
-  for (const { k } of katalogLaden(CONTENT, sp.regio).alle) kategorien[k.id] = k;
+  for (const { k } of katalogLaden(CONTENT, sp.regio, hauptVon(spieleLaden(CONTENT).spiele, sp)?.id ?? "de").alle) kategorien[k.id] = k;
 const routenfragen = {};
 for (const f of yamlDateien(path.join(CONTENT, "routenfragen"))) {
   if (path.basename(f) === "codes.yaml") continue;
@@ -83,7 +86,8 @@ for (const f of yamlDateien(path.join(CONTENT, "routenfragen"))) {
   if (rf && rf.code) routenfragen[rf.code] = rf;
 }
 const kleinAlle = JSON.parse(fs.readFileSync(path.join(WEB, "data", "orte_klein.json"), "utf8")).orte;
-const alleTexte = lies("routen/texte_de.yaml");
+// 44-07: tekstovi kolodvora svih glavnih igara (routen/texte_<igra>.yaml)
+const alleTexte = Object.assign({}, ...hauptSpiele(CONTENT).map((h) => spielPfade(CONTENT, h.id).texte).filter((f) => fs.existsSync(path.join(CONTENT, f))).map((f) => lies(f)));
 
 // točka u poligonu (zbroj prstenova: otoci i rupe, pravilo parnosti)
 function innen([x, y], ringe) {
@@ -111,7 +115,7 @@ function bauen(S, mitPlan) {
   const planDir = path.join(CONTENT, "plan", S.id);
   const planDateien = fs.existsSync(planDir) ? fs.readdirSync(planDir).filter((f) => /^tag-\d+\.yaml$/.test(f)).sort() : [];
   if (mitPlan && !planDateien.length)
-    throw new Error(regio ? `nema plana za ${S.id}: pokreni 'npm run plan:regio -- --spiel ${S.id}'` : "nema plana: pokreni 'npm run plan'");
+    throw new Error(regio ? `nema plana za ${S.id}: pokreni 'npm run plan:regio -- --spiel ${S.id}'` : `nema plana: pokreni 'npm run plan${S.id === "de" ? "" : ` -- --spiel ${S.id}`}'`);
   const kat = (f, id) => {
     if (!kategorien[id]) throw new Error(`${S.id}/${f}: nepoznata kategorija ${id}`);
     return frageAus(kategorien[id]);
@@ -123,7 +127,7 @@ function bauen(S, mitPlan) {
   const fragenProOrt = {};
   if (!regio)
     for (const rf of Object.values(routenfragen)) {
-      if (!rf.ort || !(rf.routen || []).includes("de")) continue;
+      if (!rf.ort || !(rf.routen || []).includes(S.id)) continue; // 44-07: pitanja s rute ove igre
       (fragenProOrt[rf.ort] ||= []).push(rf.code);
     }
   for (const l of Object.values(fragenProOrt)) l.sort();
@@ -180,9 +184,10 @@ function bauen(S, mitPlan) {
     generiert: new Date().toISOString(),
     spiel: { id: S.id, name: S.name, kurz: S.kurz, art: S.art, pfad: S.pfad, start: S.start, sprache: S.sprache, zeitzone: S.zeitzone }, // Sprint 37: jezik i zona
     spiele: spieleListe(CONTENT),
+    domain: spieleLaden(CONTENT).domain, // 44-04: poddomene-ulazi (Worker)
     // Sprint 37-10 (odluka Kresimira 27. 11. 2026): grupa Kataloga → područje (content/katalog/e01/gruppen.yaml) –
     // statistika u dva stupnja (područje → grupe / teme duela)
-    katalog_gruppen: katalogGruppen(),
+    katalog_gruppen: katalogGruppen(S.id),
     regeln: {
       zeit_pro_frage_s: regeln.zeit_pro_frage_s,
       lesezeit_s: regeln.lesezeit_s,
@@ -228,7 +233,7 @@ let gewaehlt = null;
 const alleGebaut = [];
 for (const { id } of spieleLaden(CONTENT).spiele) {
   const S = spielKonfig(CONTENT, id);
-  const b = bauen(S, id === SPIEL || id === "de"); // Sprint 12: glavna igra uvijek s planom (ugrađena u preglednik)
+  const b = bauen(S, id === SPIEL || id === STANDARD); // Sprint 12: glavna igra uvijek s planom (ugrađena u preglednik)
   fs.writeFileSync(path.join(WEB, "data", "spiele", `${id}.json`), JSON.stringify(b.spiel));
   alleGebaut.push({ id, b });
   if (id === SPIEL) gewaehlt = b;
@@ -236,7 +241,7 @@ for (const { id } of spieleLaden(CONTENT).spiele) {
 }
 const { spiel, F, fragenProOrt } = gewaehlt;
 // Sprint 12: u preglednik je uvijek ugrađena GLAVNA igra (Regio lige igra učitava iz public/daten/)
-const haupt = alleGebaut.find((x) => x.id === "de")?.b ?? gewaehlt;
+const haupt = alleGebaut.find((x) => x.id === STANDARD)?.b ?? gewaehlt;
 // Puni podaci (s odgovorima) uvijek u data/spiel-voll.json – za supabase:tage i testdaten (ne ide u preglednik).
 fs.writeFileSync(path.join(WEB, "data", "spiel-voll.json"), JSON.stringify(spiel));
 // karta glavne igre (lib/liga.ts – ugrađena; Regio karte u public/daten/)
@@ -265,6 +270,8 @@ fs.mkdirSync(TEXTE_ZIEL, { recursive: true });
 for (const f of fs.readdirSync(TEXTE_ZIEL)) if (f.endsWith(".json")) fs.rmSync(path.join(TEXTE_ZIEL, f)); // generirano – samo kopije iz texte/
 const sprachen = fs.readdirSync(path.join(WEB, "texte")).filter((f) => f.endsWith(".json") && f !== "de-DE.json");
 for (const f of sprachen) fs.copyFileSync(path.join(WEB, "texte", f), path.join(TEXTE_ZIEL, f));
+// 44-05: popis jezika sučelja za izbor u Fahrgastu (de-DE + datoteke iz texte/)
+fs.writeFileSync(path.join(TEXTE_ZIEL, "index.json"), JSON.stringify(["de-DE", ...sprachen.map((f) => f.slice(0, -5))]));
 if (sprachen.length) console.log(`data: public/daten/texte – ${sprachen.join(", ")}`);
 console.log(`data: public/daten – ${alleGebaut.length} liga za preglednik (${alleGebaut.map((x) => `${x.id}: ${x.b.spiel.tage.length} dana`).join(", ")})`);
 console.log(`data: ugrađena glavna igra (data/spiel.json); spiel-voll.json = ${SPIEL} (${spiel.spiel.name})`);

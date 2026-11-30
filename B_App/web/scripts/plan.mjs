@@ -1,4 +1,4 @@
-// Raspored dana (Bahn-Netz, Tagesdreieck): content/plan/de/tag-XX.yaml (format 2)
+// Raspored dana (Bahn-Netz, Tagesdreieck): content/plan/<igra>/tag-XX.yaml (format 2; glavna igra de: content/plan/de/)
 // Svaki dan: 3 stanice (igrač bira polazište i jedno od preostala dva odredišta; sva tri para su krivudave
 // trase 700–1000 km), 8 pitanja za Hinfahrt i 8 drugih za Rückfahrt.
 // Pravila: po vožnji 4 leicht + 2 mittel + 1 schwer + 1 lokalno (polje `schwierigkeit` u kategoriji),
@@ -7,13 +7,14 @@
 // Broj dana = koliko sadržaj dopušta (najviše 40) – to je rezerva.
 // Lokalna pitanja (2 po igri): build-data.mjs svakom mjestu s pitanjima dnevno dodijeli dva; igra uzme
 // prvo mjesto na trasi (Hin od Von, Rück od Endstation) – vidi rueck/je_ort u build-data.mjs.
-// Pokretanje: npm run plan  (postojeće ne dira; -- --ueberschreiben za sve)
+// Pokretanje: npm run plan  (postojeće ne dira; -- --ueberschreiben za sve; 44-07: -- --spiel <glavna igra>, zadano de → content/plan/<igra>/)
 import fs from "node:fs";
 import path from "node:path";
 import * as yaml from "js-yaml";
 import { fileURLToPath } from "node:url";
 import { FORMAT, dreieckPruefen } from "./dreieck.mjs";
 import { katalogLaden } from "./katalog.mjs";
+import { spielId, spielKonfig, spielPfade } from "./spiele.mjs";
 
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const CONTENT = path.resolve(HIER, "../../content");
@@ -21,6 +22,11 @@ const SEED = 20261116;
 const UEBERSCHREIBEN = process.argv.includes("--ueberschreiben");
 const BEREICHE = ["geografie", "natur", "essen", "sport", "kultur", "wissenschaft", "alltag", "offen"];
 const lies = (p) => yaml.load(fs.readFileSync(path.join(CONTENT, p), "utf8"));
+// 44-07: glavna igra iz --spiel (zadano de); Regio igre: npm run plan:regio
+const SPIEL = spielId(CONTENT);
+const S = spielKonfig(CONTENT, SPIEL);
+if (S.art === "regio") throw new Error(`${SPIEL} je Regio igra – pokreni: npm run plan:regio -- --spiel ${SPIEL}`);
+const P = spielPfade(CONTENT, SPIEL);
 
 function rng(seed) {
   let a = seed >>> 0;
@@ -63,21 +69,21 @@ const MIN = { leicht: 4, mittel: 2, schwer: 1 };
 const KATS = [];
 for (const f of yamlDateien(path.join(CONTENT, "kategorien"))) {
   const k = yaml.load(fs.readFileSync(f, "utf8"));
-  if (!(k.routen || []).includes("de") || !BEREICHE.includes(k.bereich)) continue;
+  if (!(k.routen || []).includes(SPIEL) || !BEREICHE.includes(k.bereich)) continue;
   const s = k.schwierigkeit || "leicht";
   if (!MIN[s]) throw new Error(`${k.id}: nepoznata schwierigkeit "${s}"`);
   KATS.push({ id: k.id, bereich: k.bereich, basis: k.basis || k.id, s, kurz: !!k.kurzliste, frei: 0, genutzt: 0 });
 }
 // Katalog (Sprint 09e, odluke Kresimira 19. 11. 2026): samo `status: bereit`; ima prednost pred starim kategorijama
 // (miješa se dok Katalog ne preuzme sve); pitanje ide u igru samo jednom; basis = podgrupa (jedno dnevno).
-const KATALOG = katalogLaden(CONTENT);
+const KATALOG = katalogLaden(CONTENT, null, SPIEL);
 for (const { k } of KATALOG.bereit) {
   if (!BEREICHE.includes(k.bereich)) continue; // bez područja → ispis niže
   KATS.push({ id: k.id, bereich: k.bereich, basis: k.basis, s: k.schwierigkeit, kurz: !!k.kurzliste, frei: 0, genutzt: 0, katalog: true });
 }
 // bez --ueberschreiben postojeći dani ostaju: njihova pitanja iz Kataloga su potrošena
 if (!UEBERSCHREIBEN) {
-  const dir = path.join(CONTENT, "plan", "de");
+  const dir = path.join(CONTENT, P.plan);
   const vorhanden = new Set();
   if (fs.existsSync(dir))
     for (const f of fs.readdirSync(dir).filter((x) => /^tag-\d+\.yaml$/.test(x))) {
@@ -134,7 +140,7 @@ function fahrtPlanen(t, heute, basisHeute) {
   return { plan, extra, lokalH, lokalB };
 }
 // odluka Kresimira 20. 11. 2026: glavna igra samo Hinfahrt (regeln.yaml rueckfahrt: false) – Rückfahrt se ne planira
-const MIT_RUECK = lies("regeln.yaml").rueckfahrt !== false;
+const MIT_RUECK = lies(P.regeln).rueckfahrt !== false;
 const TAGESPLAN = []; // [{hin:{plan,extra}, rueck:{plan,extra} | null}]
 for (let t = 0; t < MAX_TAGE; t++) {
   let tag = null;
@@ -179,8 +185,8 @@ function fahrt(v) {
 }
 
 // --- mreža i najkraći putovi ---
-const orte = Object.fromEntries(lies("routen/orte.yaml").orte.map((o) => [o.id, o]));
-const kanten = lies("routen/netz_de.yaml").kanten;
+const orte = Object.fromEntries(S.orte.map((o) => [o.id, o])); // 44-07: točke i mreža igre (spielKonfig)
+const kanten = S.kanten;
 const nachbarn = Object.fromEntries(Object.keys(orte).map((id) => [id, []]));
 for (const [a, b, km] of kanten) {
   nachbarn[a].push([b, km]);
@@ -223,9 +229,9 @@ const luft = (a, b) => {
 // Trasa nije najkraći put nego "krivudava": 1–2 usputna grada (über), ukupno MIN_KM–MAX_KM kroz mrežu,
 // nijedna stanica (pa ni pruga) dvaput, nigdje okret veći od MAX_KNICK stupnjeva.
 // Lokalno pitanje: bilo koje mjesto na trasi s pitanjima (bira igra), pa svaka trasa mora proći kroz barem jedno.
-const MIN_KM = 700;
-const MAX_KM = 1000;
-const MIN_LUFT = 450;
+const MIN_KM = S.dreieck.minKm; // 44-07: iz spiele.yaml (dreieck), zadano 700 / 1000 / 450
+const MAX_KM = S.dreieck.maxKm;
+const MIN_LUFT = S.dreieck.minLuft;
 const MAX_KNICK = 120;
 const codes = lies("routenfragen/codes.yaml").orte;
 const mitFragen = new Set(codes.filter((c) => orte[c.ort] && c.fragen > 0).map((c) => c.ort));
@@ -311,7 +317,7 @@ function waehleDreieck() {
   throw new Error("ne mogu naći trokut od 3 stanice s trasama " + MIN_KM + "–" + MAX_KM + " km za sva tri para");
 }
 
-const ziel = path.join(CONTENT, "plan", "de");
+const ziel = path.join(CONTENT, P.plan);
 fs.mkdirSync(ziel, { recursive: true });
 let geschrieben = 0;
 const alleKm = [];
@@ -326,7 +332,7 @@ for (let t = 0; t < TAGE; t++) {
   const plan = {
     format: FORMAT,
     tag: t + 1,
-    netz: "de",
+    netz: SPIEL,
     stationen, // Tagesdreieck: 3 stanice; svaka je polazište s 2 cilja (preostale dvije)
     // trasa po smjeru "von>nach" (6 smjerova; obrnuti smjer para = ista trasa unatrag): usputni gradovi (über), km, sve stanice redom
     trassen: Object.fromEntries(Object.entries(trassen).map(([k, v]) => [k, { ueber: v.ueber, km: v.km, ids: v.ids }])),
@@ -367,5 +373,5 @@ for (const f of fs.readdirSync(ziel)) {
 alleKm.sort((a, b) => a - b);
 console.log(zusammenfassung.join("\n"));
 console.log(
-  `plan: ${geschrieben} dana u content/plan/de; ${alleKm.length} trasa: min ${alleKm[0]} km, medijan ${alleKm[alleKm.length >> 1]} km, max ${alleKm[alleKm.length - 1]} km; zaobilazak (km / najkraći put) medijan ${alleUmweg.sort((a, b) => a - b)[alleUmweg.length >> 1].toFixed(2)}, max ${alleUmweg[alleUmweg.length - 1].toFixed(2)}`
+  `plan: ${geschrieben} dana u content/${P.plan}; ${alleKm.length} trasa: min ${alleKm[0]} km, medijan ${alleKm[alleKm.length >> 1]} km, max ${alleKm[alleKm.length - 1]} km; zaobilazak (km / najkraći put) medijan ${alleUmweg.sort((a, b) => a - b)[alleUmweg.length >> 1].toFixed(2)}, max ${alleUmweg[alleUmweg.length - 1].toFixed(2)}`
 );

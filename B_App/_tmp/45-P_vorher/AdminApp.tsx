@@ -1,0 +1,208 @@
+"use client";
+// Sprint 45-01a: ulaz u admin – prijava kao u starom adminu (e-pošta + lozinka → TOTP, prvi put postavljanje aplikacije za kodove),
+// provjera u bazi (is_admin + aal2), jezik sučelja iz admin računa (44-06; ?sprache=xx = pseudo-jezik), izabrana igra, zatim ljuska.
+import { useCallback, useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
+import { AdminKontext, gemerktesSpiel, rpc, sb, spielMerken, type AdminIch, type AdminStand } from "@/lib/admin";
+import Shell from "./Shell";
+import { PSEUDO, spracheBereit, spracheSetzen, t, uiGespeichert, uiSpracheSetzen } from "@web/lib/texte";
+
+type Phase =
+  | { art: "laedt" }
+  | { art: "login" }
+  | { art: "mfa"; faktor: string }
+  | { art: "enroll"; faktor: string; qr: string; secret: string }
+  | { art: "bereit"; ich: AdminIch; email: string };
+
+const text = (e: unknown) => (e instanceof Error ? e.message : String(e));
+
+export default function AdminApp({ children }: { children: ReactNode }) {
+  const [phase, setPhase] = useState<Phase>({ art: "laedt" });
+  const [meldung, setMeldung] = useState<string | null>(null);
+  const [laeuft, setLaeuft] = useState(false);
+  const [spiel, setSpiel] = useState("");
+  const [offen, setOffen] = useState<number | null>(null);
+
+  const pruefen = useCallback(async () => {
+    const { data: s } = await sb().auth.getSession();
+    if (!s.session) return setPhase({ art: "login" });
+    const { data: aal, error: e1 } = await sb().auth.mfa.getAuthenticatorAssuranceLevel();
+    if (e1) {
+      setMeldung(e1.message);
+      return setPhase({ art: "login" });
+    }
+    if (aal.currentLevel !== "aal2") {
+      const { data: f, error: e2 } = await sb().auth.mfa.listFactors();
+      if (e2) {
+        setMeldung(e2.message);
+        return setPhase({ art: "login" });
+      }
+      const fertig = f.all.find((x) => x.factor_type === "totp" && x.status === "verified");
+      if (fertig) return setPhase({ art: "mfa", faktor: fertig.id });
+      // nedovršeni pokušaji postavljanja smetaju novom – brišu se (kao u starom adminu)
+      for (const x of f.all) if (x.factor_type === "totp" && x.status !== "verified") await sb().auth.mfa.unenroll({ factorId: x.id });
+      const { data: en, error: e3 } = await sb().auth.mfa.enroll({ factorType: "totp", friendlyName: `WieWeit Admin ${Date.now()}` });
+      if (e3 || !en) {
+        setMeldung(e3?.message ?? "");
+        return setPhase({ art: "login" });
+      }
+      const totp = (en as unknown as { totp: { qr_code: string; secret: string } }).totp;
+      return setPhase({ art: "enroll", faktor: en.id, qr: totp.qr_code, secret: totp.secret });
+    }
+    const ist = await rpc<boolean>("is_admin").catch((e) => {
+      setMeldung(text(e));
+      return false;
+    });
+    if (!ist) {
+      setMeldung(t("admin.kein_admin"));
+      await sb().auth.signOut();
+      return setPhase({ art: "login" });
+    }
+    const ich = await rpc<AdminIch>("admin_ich").catch((): AdminIch => ({ ui_sprache: null, alle: true, spiele: [] }));
+    // jezik iz admin računa ima prednost (drugi uređaj); xx ostaje samo u pregledniku
+    const ui = ich.ui_sprache ?? "";
+    if (uiGespeichert() !== PSEUDO && ui !== uiGespeichert()) return uiSpracheSetzen(ui);
+    const gem = gemerktesSpiel();
+    setSpiel(ich.spiele.some((x) => x.id === gem) ? gem : "");
+    setMeldung(null);
+    setPhase({ art: "bereit", ich, email: s.session.user.email ?? "" });
+  }, []);
+
+  useEffect(() => {
+    // ?sprache=xx (pseudo-jezik) / ?sprache=hr-HR / ?sprache= – kao u starom adminu; iznova učita jednom
+    const q = new URLSearchParams(window.location.search).get("sprache");
+    if (q !== null && q !== uiGespeichert()) return uiSpracheSetzen(q);
+    spracheBereit().then(pruefen);
+  }, [pruefen]);
+
+  const ich = phase.art === "bereit" ? phase.ich : null;
+  const sel = ich ? (ich.spiele.find((x) => x.id === spiel) ?? ich.spiele[0]) : undefined;
+  if (sel) spracheSetzen(sel.sprache, sel.zeitzone); // formati i zona po izabranoj igri (prije prikaza)
+
+  const offenNeu = useCallback(() => {
+    rpc<number>("admin_pending_count", { p_spiel: spiel || null })
+      .then(setOffen)
+      .catch(() => setOffen(null));
+  }, [spiel]);
+  useEffect(() => {
+    if (phase.art !== "bereit") return;
+    offenNeu();
+    const i = window.setInterval(offenNeu, 60_000);
+    return () => window.clearInterval(i);
+  }, [phase.art, offenNeu]);
+
+  const stand = useMemo<AdminStand | null>(
+    () =>
+      phase.art === "bereit"
+        ? {
+            ich: phase.ich,
+            email: phase.email,
+            spiel,
+            spielSetzen: (id) => {
+              spielMerken(id);
+              setSpiel(id);
+            },
+            offen,
+            offenNeu,
+            abmelden: () => {
+              sb()
+                .auth.signOut()
+                .finally(() => setPhase({ art: "login" }));
+            },
+          }
+        : null,
+    [phase, spiel, offen, offenNeu],
+  );
+
+  async function anmelden(ev: FormEvent<HTMLFormElement>) {
+    ev.preventDefault();
+    const f = new FormData(ev.currentTarget);
+    setLaeuft(true);
+    setMeldung(null);
+    const { error } = await sb().auth.signInWithPassword({ email: String(f.get("email") ?? "").trim(), password: String(f.get("passwort") ?? "") });
+    setLaeuft(false);
+    if (error) return setMeldung(t("server.anmeldung_fehlgeschlagen", { grund: error.message }));
+    await pruefen();
+  }
+  async function codePruefen(ev: FormEvent<HTMLFormElement>, faktor: string) {
+    ev.preventDefault();
+    const code = String(new FormData(ev.currentTarget).get("code") ?? "").trim();
+    setLaeuft(true);
+    const { error } = await sb().auth.mfa.challengeAndVerify({ factorId: faktor, code });
+    setLaeuft(false);
+    if (error) return setMeldung(t("admin.code_falsch", { grund: error.message }));
+    await pruefen();
+  }
+
+  if (stand)
+    return (
+      <AdminKontext.Provider value={stand}>
+        <Shell>{children}</Shell>
+      </AdminKontext.Provider>
+    );
+
+  return (
+    <main className="a-anmeldung">
+      <div className="a-karte a-anmeldung-karte">
+        <div className="a-marke">
+          <img src="/wieweit-logo.svg" alt="" width={20} height={25} />
+          <span>
+            WieWeit<span className="gelb">?</span>
+            {/* texte:ignore – ime igre (marka) */}
+          </span>
+          <span className="a-marke-admin">{t("admin.admin")}</span>
+        </div>
+        {meldung && (
+          <p className="a-meldung" role="alert">
+            {meldung}
+          </p>
+        )}
+        {phase.art === "laedt" && <p className="a-leise">{t("allgemein.laedt")}</p>}
+        {phase.art === "login" && (
+          <form className="a-formular" onSubmit={anmelden}>
+            <h1>{t("konto.anmelden")}</h1>
+            <label>
+              <span>{t("konto.email")}</span>
+              <input name="email" type="email" autoComplete="username" required />
+            </label>
+            <label>
+              <span>{t("admin.passwort")}</span>
+              <input name="passwort" type="password" autoComplete="current-password" required />
+            </label>
+            <button type="submit" className="a-knopf haupt" disabled={laeuft}>
+              {t("allgemein.weiter")}
+            </button>
+          </form>
+        )}
+        {phase.art === "mfa" && (
+          <form className="a-formular" onSubmit={(e) => codePruefen(e, phase.faktor)}>
+            <h1>{t("admin.mfa_titel")}</h1>
+            <label>
+              <span>{t("admin.code_6")}</span>
+              <input name="code" inputMode="numeric" autoComplete="one-time-code" pattern="\d{6}" maxLength={6} required autoFocus />
+            </label>
+            <button type="submit" className="a-knopf haupt" disabled={laeuft}>
+              {t("konto.bestaetigen")}
+            </button>
+          </form>
+        )}
+        {phase.art === "enroll" && (
+          <form className="a-formular" onSubmit={(e) => codePruefen(e, phase.faktor)}>
+            <h1>{t("admin.enroll_titel")}</h1>
+            <p>{t("admin.enroll_text")}</p>
+            <img src={phase.qr} alt={t("admin.qr_code")} className="a-qr" />
+            <p className="a-leise">
+              {t("admin.ohne_kamera")} <code>{phase.secret}</code>
+            </p>
+            <label>
+              <span>{t("admin.code_6")}</span>
+              <input name="code" inputMode="numeric" autoComplete="one-time-code" pattern="\d{6}" maxLength={6} required />
+            </label>
+            <button type="submit" className="a-knopf haupt" disabled={laeuft}>
+              {t("admin.einrichten")}
+            </button>
+          </form>
+        )}
+      </div>
+    </main>
+  );
+}

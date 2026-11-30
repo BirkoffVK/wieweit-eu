@@ -14,6 +14,10 @@ html { scrollbar-gutter: stable; }
 /* 44-01: „WieWeit? – Quiz“ – dodatak „– Quiz“ tanji; na mobitelu (< 600 px) i kad je navigacija gore a mjesta malo (900–1150 px) samo „WieWeit?“ */
 .marke-quiz { font-weight: 500; }
 @media (max-width: 599px), (min-width: 900px) and (max-width: 1150px) { .marke-quiz { display: none; } }
+/* 44-05: zastavice igara igrača (prikaz tek kad ih je više od jedne) – dodir 44 px, odabrana igra s rubom */
+.flaggen { display: flex; gap: 2px; }
+.flagge { min-width: 44px; min-height: 44px; font-size: 1.25rem; line-height: 1; background: none; border: 1px solid transparent; border-radius: 10px; cursor: pointer; padding: 0; }
+.flagge.an { border-color: var(--linie); cursor: default; }
 .marke-logo { height: 1.75em; width: auto; flex: none; margin: -0.2em 0; } /* 26. 11.: znak malo veći od najvećeg teksta, ne dominira; negativna margina da zaglavlje ne raste */
 .kopf-info { display: flex; gap: 12px; color: var(--leise); font-size: var(--fs-s); align-items: center; white-space: nowrap; flex: none; }
 /* okrugli gumbi zaglavlja – isti za <button> (igra) i <a> (Worker) */

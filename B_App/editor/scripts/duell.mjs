@@ -15,6 +15,7 @@ import path from "node:path";
 import XLSX from "xlsx";
 import YAML from "yaml";
 import { B_APP, heute } from "../lib/katalog.mjs";
+import { spielPfade, spieleLaden } from "../../web/scripts/spiele.mjs";
 // normalizacija kao u igri (web/lib/erkennen.ts normalisieren) – kopija, da editor ne uvozi .ts iz web/ (upozorenje Nodea)
 const ARTIKEL = /^(der|die|das|den|dem|des|ein|eine|einen|einem|einer) /;
 function normalisieren(s) {
@@ -28,7 +29,8 @@ function normalisieren(s) {
 
 const DUELL = path.join(B_APP, "content", "duell");
 const EINGANG = path.join(DUELL, "eingang");
-const LIGEN = ["de", "de-regio-nord", "de-regio-ost", "de-regio-west", "de-regio-suedwest", "de-regio-bayern"];
+// 44-08: sve igre iz content/spiele.yaml (glavne i Regio) – nova igra bez izmjene koda
+const LIGEN = spieleLaden(path.join(B_APP, "content")).spiele.map((s) => s.id);
 const SPALTEN = [
   "liga", "paket", "nr", "katalog_code", "gruppe", "begriff_code", "begriff", "typ", "frage", "schwierigkeit",
   "a1_text", "a1_richtig", "a1_erklaerung", "a2_text", "a2_richtig", "a2_erklaerung",
@@ -58,8 +60,8 @@ function yamlDateien(dir) {
 }
 const BEGRIFFE = new Map(); // liga → Map(begriff_code → name)
 function begriffeLaden() {
-  const quellen = [["de", path.join(B_APP, "content", "katalog")]];
-  for (const r of ["nord", "ost", "west", "suedwest", "bayern"]) quellen.push([`de-regio-${r}`, path.join(B_APP, "content", "katalog-regio", r)]);
+  // 44-08: Katalog svake igre po pravilu imena (spielPfade)
+  const quellen = LIGEN.map((id) => [id, path.join(B_APP, "content", spielPfade(path.join(B_APP, "content"), id).katalog)]);
   for (const [liga, dir] of quellen) {
     const m = new Map();
     for (const f of yamlDateien(dir)) {

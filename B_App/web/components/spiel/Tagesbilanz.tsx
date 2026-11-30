@@ -291,7 +291,8 @@ export default function Tagesbilanz(props: {
             desno veliki postotak, okomito u sredini; reci gušće (ništa se ne dodiruje) */}
         <div className="ergebnis-schild es-grid">
           {(() => {
-            const vorlaeufig = SERVER_AKTIV && !!props.start && !props.start.endgueltig && props.speicher !== "spass";
+            // 45-P4 (odluka Kresimira 29. 11. 2026): rezultat je konačan čim je vožnja odigrana – oznaka „vorläufig“ je uklonjena;
+            // promijeniti ga može samo naknadno priznat vlastiti odgovor (tada „Bei Ankunft … → endgültig …“ niže)
             const st = props.start?.start;
             const geaendert =
               SERVER_AKTIV && props.start?.endgueltig && st && hinEnde && props.speicher !== "spass" &&
@@ -307,20 +308,13 @@ export default function Tagesbilanz(props: {
                   <span>
                     {tx("bilanz.km_bis", { km: kmText(hinEnde?.km ?? 0), ort: <BahnhofLink key="o" id={hinEnde?.station ?? von} name={ST[hinEnde?.station ?? von].name} /> })}
                     {hinEnde?.station === nach ? t("bilanz.ziel_erreicht") : ""}
-                    {vorlaeufig && (
-                      <span className="leise">
-                        {" "}
-                        {t("bilanz.vorlaeufig")}
-                        <Tipp text={t("tipp.vorlaeufig")} label={t("tipp.vorlaeufig_label")} />
-                      </span>
-                    )}
                   </span>
                 )}
                 <span className="leise klein">
                   {tn("bilanz.felder_erobert", tagFelder.length)}
                   <Tipp text={t("start.felder_info")} label={t("start.felder_info_label")} />
                 </span>
-                {/* nakon ponoćnog preračuna: oba stanja */}
+                {/* nakon preračuna (priznat vlastiti odgovor): oba stanja */}
                 {geaendert && st && hinEnde ? (
                   <span className="leise klein">
                     {t("bilanz.bei_ankunft", { km1: kmText(st.km ?? 0), p1: prozText(st.proz ?? 0), km2: kmText(hinEnde.km), p2: prozText(hinEnde.proz) })}

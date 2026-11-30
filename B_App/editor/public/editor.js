@@ -40,7 +40,7 @@ async function laden() {
   U = await api("/api/uebersicht");
   if (U.regio || U.edition) {
     // Sprint 10b: --regio <ime> – Regio pitanja; izdanje (--edition, zadano 01) uvijek u naslovu
-    const t = `Editor${U.regio ? ` · Regio ${U.regio}` : ""} · izdanje ${U.edition ?? "01"}`;
+    const t = `Editor · ${U.spiel_name ?? (U.regio ? `Regio ${U.regio}` : "")} · izdanje ${U.edition ?? "01"}`; // 44-08: igra koja se uređuje
     document.title = `WieWeit? – ${t}`;
     document.querySelector("h1 span").textContent = t;
   }

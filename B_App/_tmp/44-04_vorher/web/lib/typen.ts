@@ -1,0 +1,108 @@
+// p (Test 24. 11. 2026): udio igrača s tim odgovorom (0–1) – sa servera, konačno nakon ponoći
+export type Antwort = { n: string; a: string[]; s: number; j?: number; p?: number };
+
+export type Frage = {
+  id: string;
+  frage: string;
+  grenzen: string;
+  typ: string;
+  bereich: string;
+  schwierigkeit?: "leicht" | "mittel" | "schwer";
+  code?: string;
+  ort?: string;
+  antworten: Antwort[]; // Supabase način: prazno (ili djelomično) dok server ne vrati rješenja
+  anzahl_antworten?: number; // Supabase način: broj odgovora na serveru
+  nur_eigene?: boolean; // 04b: dan još nije zatvoren – popis sadrži samo igračev odgovor (puni popis nakon ponoći)
+};
+
+export type Fahrzeug = { id: string; name: string; emoji: string; ab_seltenheit?: number; km: number; farbe: string };
+
+export type Regeln = {
+  zeit_pro_frage_s: number;
+  lesezeit_s: number;
+  fehlversuch_km: number;
+  ziel_km: number;
+  fahrzeuge: Fahrzeug[];
+  jackpot: Fahrzeug;
+  radar_ab_km: number;
+  radar_km: number;
+  rueckfahrt_sperre_h: number;
+  rueckfahrt_spaetestens?: string;
+  rueckfahrt_sperre_spaet_h?: number;
+  seltenheit_min_fahrten?: number; // Sprint 03e: prag za rijetkost iz odgovora igrača
+  seltenheit_k?: number; // Sprint 03e: seltenheit = 1 − ln(1 + k·udio) / ln(1 + k)
+  km_anteil_min?: number; // Sprint 09e: km = trasa × (min + (max − min) × seltenheit)
+  km_anteil_max?: number;
+  fragen_pro_tag?: number; // Sprint 10b: Regio 6
+  rueckfahrt?: boolean; // Sprint 10b: Regio false (samo Hinfahrt)
+};
+
+export type Station = { id: string; name: string; x: number; y: number; typ: string };
+export type PfadPunkt = Station & { km: number };
+export type Klein = { n: string; x: number; y: number };
+export type KleinAufPfad = Klein & { km: number };
+
+// polje (tarifna zona) = Voronoi ćelija stanice; d = oblik (granicu reže clipPath), a = km² na kopnu,
+// bl = Bundesland s najvećim udjelom, nb = susjedna polja, f = indeks boje
+export type Feld = { id: string; d: string; a: number; bl: string | null; nb: string[]; f: number };
+
+export type Netz = { orte: Station[]; kanten: [string, string, number][] };
+
+// trasa smjera Von → Nach (krivudava, iz plana): usputni gradovi, km i sve stanice redom
+export type Trasse = { ueber: string[]; km: number; ids: string[] };
+
+// Tagesdreieck (Sprint 01): 3 stanice; svaka je polazište s točno 2 cilja (preostale dvije) → 6 smjerova, 3 para.
+// Ciljevi se ne spremaju posebno nego izvode iz `stationen` (lib/dreieck.ts). Učitani dan provjerava `tagFehler`.
+export type Tag = {
+  tag: number;
+  format: 2;
+  stationen: [string, string, string];
+  trassen: Record<string, Trasse>; // ključ "von>nach", svih 6 smjerova
+  hin: Frage[];
+  rueck: Frage[];
+  // platz/rueck_platz: mjesto koje zamjenjuje lokalno pitanje; je_ort: mjesto → [šifra za Hin, šifra za Rück] (→ Spieldaten.routenfragen)
+  routenfrage: { platz: number; rueck_platz: number; je_ort: Record<string, string[]> };
+};
+
+// Sprint 10b: izdanje igre (content/spiele.yaml)
+// sprache/zeitzone: Sprint 37 (jezik sučelja i pitanja, zona domicilne države) – stari podaci bez polja: de-DE, Europe/Berlin
+export type SpielInfo = { id: string; name: string; kurz: string; art: string; pfad: string; start?: string; laender?: string[]; sprache?: string; zeitzone?: string };
+
+export type Spieldaten = {
+  generiert: string;
+  spiel?: SpielInfo;
+  spiele?: SpielInfo[];
+  katalog_gruppen?: Record<string, string | null>; // Sprint 37-10: grupa Kataloga → područje
+  regeln: Regeln;
+  netz: Netz;
+  felder: Feld[];
+  deutschland_km2: number;
+  klein: Klein[];
+  texte: Record<string, { gruss: string; text: string }>;
+  tage: Tag[];
+  routenfragen?: Record<string, Frage>;
+};
+
+export type Versuch = { text: string; grund: string; zeit?: string }; // zeit: vrijeme upisa (Sprint 03b, red za pregled)
+
+export type Ergebnis = {
+  antwort: number | null; // indeks u frage.antworten, null = ništa
+  fahrzeug: string | null;
+  km: number;
+  versuche: Versuch[];
+  bei?: string; // mjesto gdje je igrač bio kad je odgovorio
+  eingabe?: string; // što je igrač upisao (kad je priznato uz ispravak)
+  korrigiert?: boolean; // priznato uz ispravak zapisa
+  erkennung?: string; // razlog prepoznavanja (za Testmodus)
+  ja?: boolean; // prihvaćen „Meinst du?“ (server ga treba za ponovno prepoznavanje)
+  zeit?: string; // vrijeme konačnog upisa polja (ISO, Sprint 03b)
+  pruefung?: { text: string; status: "offen" | "anerkannt" | "abgelehnt"; als?: string }[]; // status neprepoznatih upisa (03d)
+  // 04a: nepriznati upisi pitanja; igrač kandidira jedan (nr), auto = jedini upis; offen = još se smije izabrati
+  kandidatur?: { upisi: { nr: number; text: string }[]; nr: number | null; auto?: boolean; offen: boolean };
+  // Test 24. 11. 2026 (transparentnost): km i vozilo pri dolasku, kad ih je preračun promijenio; današnji udio igrača
+  km_start?: number;
+  fahrzeug_start?: string | null;
+  anteil?: number;
+};
+
+export type Modus = "hin" | "rueck";

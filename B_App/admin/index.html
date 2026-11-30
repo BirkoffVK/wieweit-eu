@@ -18,6 +18,9 @@
       <button id="nav-partner" class="leise" data-t="admin.partner"></button>
     </nav>
     <div id="kopf-rechts" hidden>
+      <!-- 44-06: igra koja se administrira i jezik sučelja – odvojeno (vidljivo kad postoji više od jedne mogućnosti) -->
+      <select id="admin-spiel" data-t-aria-label="admin.spiel_aria" hidden></select>
+      <select id="admin-sprache" data-t-aria-label="admin.sprache_aria" hidden></select>
       <span id="offen-zahl" class="badge" data-t-title="admin.offene_antworten">0</span>
       <button id="abmelden" class="leise" data-t="konto.abmelden"></button>
     </div>
@@ -135,8 +138,7 @@
         <h3 data-t="admin.besuche"></h3>
         <p class="leise"><span data-t="admin.besuche_a"></span> <b>Cloudflare Web Analytics</b> <span data-t="admin.besuche_b"></span>
           <a href="https://dash.cloudflare.com/?to=/:account/web-analytics" target="_blank" rel="noopener noreferrer" data-t="admin.dashboard"></a>.</p>
-        <p class="leise"><span data-t="admin.nacht_hinweis"></span>
-          <button id="st-neu" class="leise" data-t="admin.zeitraum_neu"></button></p>
+        <p class="leise" data-t="admin.nacht_hinweis"></p>
       </div>
     </section>
 

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title data-t="admin.titel">WieWeit? – Quiz · Admin</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header>
+    <h1>WieWeit? <span data-t="admin.admin">Admin</span></h1>
+    <nav id="nav" hidden>
+      <button id="nav-moderation" class="leise" data-t="admin.moderation"></button>
+      <button id="nav-statistik" class="leise" data-t="admin.statistik"></button>
+      <button id="nav-einstellungen" class="leise" data-t="admin.einstellungen"></button>
+      <button id="nav-erfolge" class="leise" data-t="admin.erfolge"></button>
+      <button id="nav-partner" class="leise" data-t="admin.partner"></button>
+    </nav>
+    <div id="kopf-rechts" hidden>
+      <span id="offen-zahl" class="badge" data-t-title="admin.offene_antworten">0</span>
+      <button id="abmelden" class="leise" data-t="konto.abmelden"></button>
+    </div>
+  </header>
+
+  <main>
+    <p id="meldung" class="meldung" hidden></p>
+
+    <!-- 1. Anmeldung: E-Mail + Passwort -->
+    <form id="login" class="karte" method="post" hidden>
+      <h2 data-t="konto.anmelden"></h2>
+      <label><span data-t="konto.email"></span> <input id="login-email" type="email" autocomplete="username" required></label>
+      <label><span data-t="admin.passwort"></span> <input id="login-pw" type="password" autocomplete="current-password" required></label>
+      <button type="submit" data-t="allgemein.weiter"></button>
+    </form>
+
+    <!-- 2a. zweiter Faktor: Code aus der Authenticator-App -->
+    <form id="mfa" class="karte" method="post" hidden>
+      <h2 data-t="admin.mfa_titel"></h2>
+      <label><span data-t="admin.code_6"></span> <input id="mfa-code" inputmode="numeric" autocomplete="one-time-code" pattern="\d{6}" maxlength="6" required></label>
+      <button type="submit" data-t="konto.bestaetigen"></button>
+    </form>
+
+    <!-- 2b. erstes Mal: Authenticator-App einrichten -->
+    <form id="enroll" class="karte" method="post" hidden>
+      <h2 data-t="admin.enroll_titel"></h2>
+      <p data-t="admin.enroll_text"></p>
+      <img id="enroll-qr" alt="" data-t-alt="admin.qr_code">
+      <p class="leise"><span data-t="admin.ohne_kamera"></span> <code id="enroll-secret"></code></p>
+      <label><span data-t="admin.code_6"></span> <input id="enroll-code" inputmode="numeric" autocomplete="one-time-code" pattern="\d{6}" maxlength="6" required></label>
+      <button type="submit" data-t="admin.einrichten"></button>
+    </form>
+
+    <!-- 3. Warteschlange -->
+    <section id="queue" hidden>
+      <details id="llm" class="llm" open>
+        <summary><b data-t="admin.llm_hilfe"></b> <span class="leise" data-t="admin.llm_hinweis"></span></summary>
+        <div id="llm-gruppen"></div>
+      </details>
+      <div class="filter">
+        <label><span data-t="admin.status"></span>
+          <select id="f-status">
+            <option value="pending" selected data-t="admin.f_offen"></option>
+            <option value="erledigt" data-t="admin.f_erledigt"></option>
+            <option value="heute" data-t="admin.k_heute"></option>
+            <option value="dauerhaft" data-t="admin.k_dauerhaft"></option>
+            <option value="alias" data-t="admin.v_alias"></option>
+            <option value="falsch" data-t="admin.k_falsch"></option>
+            <option value="" data-t="bahnhof.alle"></option>
+          </select>
+        </label>
+        <label><span data-t="admin.ab_datum"></span> <input id="f-ab" type="date"></label>
+        <button id="neu-laden" class="leise" data-t="fehler.neu_laden"></button>
+        <span id="stand" class="leise"></span>
+      </div>
+      <div id="liste"></div>
+    </section>
+
+    <!-- 4. Statistik (Sprint 22): nur Summen pro Tag, keine einzelnen Spieler -->
+    <section id="statistik" hidden>
+      <div class="filter st-filter">
+        <label><span data-t="admin.von"></span> <input id="st-von" type="date" min="2026-11-16"></label>
+        <label><span data-t="admin.bis"></span> <input id="st-bis" type="date" min="2026-11-16"></label>
+        <label><span data-t="admin.gruppierung"></span>
+          <select id="st-gruppe">
+            <option value="tag" selected data-t="admin.sp_tag"></option>
+            <option value="woche" data-t="admin.woche"></option>
+            <option value="monat" data-t="ligen.monat"></option>
+          </select>
+        </label>
+        <label><span data-t="admin.spiel"></span>
+          <select id="st-spiel"><option value="alle" selected data-t="admin.alle_spiele"></option></select>
+        </label>
+        <span class="st-schnell">
+          <button class="leise" data-st-tage="7" data-t="admin.t7"></button>
+          <button class="leise" data-st-tage="30" data-t="admin.t30"></button>
+          <button class="leise" data-st-tage="90" data-t="admin.t90"></button>
+          <button class="leise" data-st-tage="0" data-t="admin.seit_start"></button>
+        </span>
+        <button id="st-laden" class="leise" data-t="fehler.neu_laden"></button>
+        <button id="st-csv" data-t="admin.csv_excel"></button>
+        <button id="st-druck" data-t="admin.drucken"></button>
+      </div>
+      <h2 id="st-titel" class="st-titel"></h2>
+      <p id="st-stand" class="leise"></p>
+      <div id="st-kacheln" class="kacheln"></div>
+      <div class="st-block">
+        <h3 id="st-diagramm-titel"></h3>
+        <div id="st-diagramm"></div>
+      </div>
+      <div class="st-block">
+        <h3 data-t="admin.verlauf"></h3>
+        <div class="st-scroll"><table id="st-tabelle" class="st-tab"></table></div>
+      </div>
+      <div class="st-block">
+        <h3 data-t="admin.spiele_zeitraum"></h3>
+        <p class="leise" data-t="admin.spiele_hinweis"></p>
+        <table id="st-spiele" class="st-tab"></table>
+      </div>
+      <div class="st-block">
+        <h3 data-t="admin.sponsoren_titel"></h3>
+        <p class="leise" data-t="admin.sponsoren_hinweis"></p>
+        <div class="st-scroll"><table id="sp-buchungen" class="st-tab"></table></div>
+        <h3 class="sp-zwischen" data-t="admin.plaetze"></h3>
+        <p class="leise" data-t="admin.plaetze_hinweis"></p>
+        <div class="st-scroll"><table id="sp-angebot" class="st-tab"></table></div>
+      </div>
+      <!-- Sprint 37-05: Fahrscheine i Gruppenfahrscheine (zbrojevi po danu, isto razdoblje) -->
+      <div class="st-block">
+        <h3 data-t="admin.fs_titel"></h3>
+        <p class="leise" data-t="admin.fs_hinweis"></p>
+        <div id="fs-statistik"></div>
+      </div>
+      <div class="st-block st-hinweis">
+        <h3 data-t="admin.besuche"></h3>
+        <p class="leise"><span data-t="admin.besuche_a"></span> <b>Cloudflare Web Analytics</b> <span data-t="admin.besuche_b"></span>
+          <a href="https://dash.cloudflare.com/?to=/:account/web-analytics" target="_blank" rel="noopener noreferrer" data-t="admin.dashboard"></a>.</p>
+        <p class="leise"><span data-t="admin.nacht_hinweis"></span>
+          <button id="st-neu" class="leise" data-t="admin.zeitraum_neu"></button></p>
+      </div>
+    </section>
+
+    <!-- Sprint 37-05: Einstellungen (Fahrscheine, Züge, Abo, Paket, Gruppe, Probe) -->
+    <section id="einstellungen" hidden>
+      <p class="leise" data-t="admin.es_hinweis"></p>
+      <div id="es-liste"></div>
+    </section>
+
+    <!-- Sprint 37-06: Erfolge, Bahnpunkte, Stufen, Tausch -->
+    <section id="erfolge" hidden>
+      <p id="ef-oben" class="ef-oben"></p>
+      <p class="leise" data-t="admin.ef_hinweis"></p>
+      <div id="ef-liste"></div>
+    </section>
+
+    <!-- Sprint 37-09: Partner (Fahrzeuge wochenweise verkaufen, Logo, Berichte, Rechnungsgrundlage, Mediadaten) -->
+    <section id="partner" hidden>
+      <div id="pa-oben" class="filter pa-oben"></div>
+      <p class="leise" data-t="admin.pa_hinweis"></p>
+      <div id="pa-form" class="st-block pa-form" hidden></div>
+      <div class="st-block">
+        <h3 data-t="admin.pa_raster"></h3>
+        <div class="st-scroll"><table id="pa-raster" class="st-tab pa-raster"></table></div>
+      </div>
+      <div class="st-block">
+        <h3 data-t="admin.pa_buchungen"></h3>
+        <div class="st-scroll"><table id="pa-liste" class="st-tab"></table></div>
+      </div>
+    </section>
+
+    <!-- Sprint 23: Bericht für einen Sponsor (nur zum Drucken / PDF) -->
+    <section id="sp-bericht" class="sp-bericht" hidden></section>
+  </main>
+
+  <script src="vendor/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="texte.js"></script>
+  <script src="admin.js"></script>
+  <script src="statistik.js"></script>
+  <script src="einstellungen.js"></script>
+  <script src="erfolge.js"></script>
+  <script src="partner.js"></script>
+</body>
+</html>

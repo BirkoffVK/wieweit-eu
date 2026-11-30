@@ -49,6 +49,14 @@ export const aktuelleSprache = () => FORMAT;
 export const aktuelleZone = () => ZONE;
 /** Jezik sučelja koji je igrač izabrao ("" = jezik igre). */
 export const uiSprache = () => UI;
+/** Izbor spremljen u pregledniku (i prije spracheBereit) – za usklađivanje s profilom (44-05). */
+export function uiGespeichert(): string {
+  try {
+    return localStorage.getItem(UI_SPEICHER) ?? "";
+  } catch {
+    return "";
+  }
+}
 
 // ---------- učitavanje jezika po odabiru (44-01) ----------
 const LADEN = new Map<string, Promise<void>>();
@@ -123,6 +131,14 @@ function ersetzen(text: string, vars?: Vars): string {
 /** Postoji li ključ (npr. kod greške sa servera: server.<kod>). */
 export const textDa = (key: string): key is TextKey => wert(key) !== undefined;
 
+/** Tekst na zadanom jeziku, neovisno o jeziku sučelja (45-01b2: prompt za KI uvijek u potpunosti na jeziku igre).
+ *  Datoteku jezika prije učitati (`await spracheLaden(sprache)`); bez nje vrijedi osnova jezika ili de-DE. */
+export function tIn(sprache: string, key: TextKey, vars?: Vars): string {
+  const w = kette(sprache, key) ?? (deDE as Record<string, Wert>)[key];
+  if (w === undefined) return key;
+  return ersetzen(typeof w === "string" ? w : w.other, vars);
+}
+
 /** Tekst za ključ, sa zamjenama {ime}. */
 export function t(key: TextKey, vars?: Vars): string {
   const w = wert(key);
@@ -153,6 +169,15 @@ export function tx(key: TextKey, teile: Record<string, ReactNode>): ReactNode[] 
     const m = /^\{(\w+)\}$/.exec(dio);
     return m && m[1] in teile ? teile[m[1]] : dio;
   });
+}
+
+/** Naziv jezika na samom tom jeziku (de-DE → „Deutsch (Deutschland)“, hr-HR → „hrvatski (Hrvatska)“) – za izbor jezika, bez prijevoda. */
+export function sprachName(code: string): string {
+  try {
+    return new Intl.DisplayNames([code], { type: "language" }).of(code) ?? code;
+  } catch {
+    return code;
+  }
 }
 
 /** Broj u formatu jezika (1.234,5). */

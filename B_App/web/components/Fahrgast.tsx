@@ -22,7 +22,7 @@ import { ABO_EVENT } from "@/lib/abo";
 import { anteilDeutschland } from "@/lib/felder";
 import { zonenDatum } from "@/lib/fahrt";
 import { D, SPIEL_ID, prozText } from "@/lib/spieldaten";
-import { L, LIGEN, ligaLaden, ligaName, type Liga } from "@/lib/liga";
+import { L, LIGEN, flagge, ligaLaden, ligaName, meineSpieleSetzen, type Liga } from "@/lib/liga";
 import { LAENDER, REGIONEN, regionName } from "@/lib/regionen";
 import {
   SERVER_AKTIV,
@@ -36,6 +36,7 @@ import {
   profilSpeichern,
   onlineEinstellen,
   statistikPrivatEinstellen,
+  sprachenEinstellen,
   zadanoIme,
   meinStatus,
   meineLigen,
@@ -44,7 +45,7 @@ import {
   type Profil,
 } from "@/lib/server";
 
-import { t, tn, tx, aktuelleSprache, aktuelleZone, fmtZahl } from "@/lib/texte";
+import { t, tn, tx, aktuelleSprache, aktuelleZone, fmtZahl, sprachName, uiSpracheSetzen } from "@/lib/texte";
 import { useVersionSperre } from "@/lib/version";
 const text = (e: unknown) => (e instanceof Error ? e.message : String(e));
 // Test 24. 11. 2026: traka skokova (SPRUENGE) maknuta – stranica je kraća; id-ovi fg-… ostaju za bereichZeigen
@@ -139,6 +140,7 @@ export function FahrgastAnsicht({ nav, tagNr, wechsleTag }: { nav: React.ReactNo
               <>
                 <NameTeil profil={profil} setProfil={setProfil} />
                 <HeimatTeil profil={profil} setProfil={setProfil} />
+                <SpracheTeil profil={profil} setProfil={setProfil} />
               </>
             )}
             {/* Test 24. 11. 2026: Konto, Abo i podaci više nisu na dnu – u dijalogu „Konto“ (gumb gore); „Hilfe“ maknuta */}
@@ -272,6 +274,101 @@ function PrivatSchalter({ profil, setProfil }: { profil: Profil; setProfil: (p: 
 }
 
 // ---------- Heimat ----------
+// ---------- 44-05: jezik sučelja i igre igrača (odluke Kresimira 28. 11. 2026, O2: zadano = jezik igre) ----------
+// Jezik sučelja (gumbi, natpisi) ≠ igra (karta, pitanja, tablica). Do 3 igre; „+ Sprache“ samo kad postoji igra koju igrač još nema
+// (pravilo dodirljivosti), uklanjanje samo kad ima više od jedne. Nazivi jezika na samom tom jeziku (sprachName).
+const BASISPFAD = process.env.NEXT_PUBLIC_WIEWEIT_BASEPATH ?? "";
+function SpracheTeil({ profil, setProfil }: { profil: Profil; setProfil: (p: Profil) => void }) {
+  const [liste, setListe] = useState<string[]>(["de-DE"]);
+  const [laeuft, setLaeuft] = useState(false);
+  const [meldung, setMeldung] = useState<string | null>(null);
+  useEffect(() => {
+    fetch(`${BASISPFAD}/daten/texte/index.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => Array.isArray(j) && j.length && setListe(j))
+      .catch(() => {});
+  }, []);
+  const haupt = LIGEN.filter((s) => s.art === "haupt");
+  const gewaehlt = (profil.spiele ?? []).map((id) => haupt.find((s) => s.id === id)).filter((s): s is (typeof haupt)[number] => !!s);
+  const meine = gewaehlt.length ? gewaehlt : haupt.slice(0, 1);
+  const weitere = haupt.filter((s) => !meine.includes(s));
+  const name = (s: { sprache?: string }) => sprachName(s.sprache ?? "de-DE");
+
+  async function speichern(ui: string | null, spiele: string[]) {
+    setLaeuft(true);
+    setMeldung(null);
+    try {
+      const r = await sprachenEinstellen(ui, spiele);
+      setProfil({ ...profil, ui_sprache: r.ui_sprache, spiele: r.spiele });
+      meineSpieleSetzen(r.spiele);
+      if ((r.ui_sprache ?? null) !== (profil.ui_sprache ?? null)) uiSpracheSetzen(r.ui_sprache ?? ""); // igra se iznova učita
+    } catch (e) {
+      setMeldung(text(e));
+    } finally {
+      setLaeuft(false);
+    }
+  }
+
+  return (
+    <div className="konto-box abstand" id="fg-sprache">
+      <label className="fg-feld">
+        <span>
+          {t("fahrgast.ui_sprache")}
+          <Tipp text={t("tipp.ui_sprache")} label={t("tipp.was_ist", { name: t("fahrgast.ui_sprache") })} />
+        </span>
+        <select value={profil.ui_sprache ?? ""} disabled={laeuft} onChange={(e) => speichern(e.target.value || null, meine.map((s) => s.id))}>
+          <option value="">{t("fahrgast.ui_wie_spiel")}</option>
+          {liste.map((s) => (
+            <option key={s} value={s}>
+              {sprachName(s)}
+            </option>
+          ))}
+        </select>
+      </label>
+      <div className="fg-feld">
+        <span>
+          {t("fahrgast.meine_spiele")}
+          <Tipp text={t("tipp.meine_spiele")} label={t("tipp.was_ist", { name: t("fahrgast.meine_spiele") })} />
+        </span>
+        <ul className="fg-spiele">
+          {meine.map((s) => (
+            <li key={s.id}>
+              <span aria-hidden="true">{flagge(s.sprache)}</span> {name(s)}
+              {meine.length > 1 && (
+                <button
+                  className="link-knopf"
+                  type="button"
+                  disabled={laeuft}
+                  aria-label={t("fahrgast.spiel_entfernen", { name: name(s) })}
+                  onClick={() => speichern(profil.ui_sprache ?? null, meine.filter((x) => x !== s).map((x) => x.id))}
+                >
+                  ✕
+                </button>
+              )}
+            </li>
+          ))}
+        </ul>
+        {weitere.length > 0 && meine.length < 3 && (
+          <select
+            value=""
+            disabled={laeuft}
+            aria-label={t("fahrgast.spiel_dazu")}
+            onChange={(e) => e.target.value && speichern(profil.ui_sprache ?? null, [...meine.map((x) => x.id), e.target.value])}
+          >
+            <option value="">{t("fahrgast.spiel_dazu")}</option>
+            {weitere.map((s) => (
+              <option key={s.id} value={s.id}>
+                {flagge(s.sprache)} {name(s)}
+              </option>
+            ))}
+          </select>
+        )}
+      </div>
+      {meldung && <p className="meldung">{meldung}</p>}
+    </div>
+  );
+}
+
 function HeimatTeil({ profil, setProfil }: { profil: Profil; setProfil: (p: Profil) => void }) {
   const [laeuft, setLaeuft] = useState(false);
   const [meldung, setMeldung] = useState<string | null>(null);

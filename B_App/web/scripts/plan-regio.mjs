@@ -19,7 +19,7 @@ import * as yaml from "js-yaml";
 import { fileURLToPath } from "node:url";
 import { FORMAT, dreieckPruefen } from "./dreieck.mjs";
 import { katalogLaden } from "./katalog.mjs";
-import { spielKonfig, spieleLaden } from "./spiele.mjs";
+import { spielKonfig, spielPfade, spieleLaden } from "./spiele.mjs";
 
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const CONTENT = path.resolve(HIER, "../../content");
@@ -55,7 +55,8 @@ function yamlDateien(dir) {
 // ---------- pitanja ----------
 function pitanjaLaden(S) {
   const KATS = [];
-  const reg = katalogLaden(CONTENT, S.regio);
+  const HAUPT = spielPfade(CONTENT, S.id).haupt; // 44-07: glavna igra regije (de)
+  const reg = katalogLaden(CONTENT, S.regio, HAUPT);
   for (const { k } of reg.bereit) {
     if (!BEREICHE.includes(k.bereich)) continue;
     KATS.push({ id: k.id, bereich: k.bereich, basis: k.basis, s: k.schwierigkeit, frei: 0, genutzt: 0, katalog: true });
@@ -64,11 +65,11 @@ function pitanjaLaden(S) {
   if (OPCE) {
     for (const f of yamlDateien(path.join(CONTENT, "kategorien"))) {
       const k = yaml.load(fs.readFileSync(f, "utf8"));
-      if (!(k.routen || []).includes("de") || !BEREICHE.includes(k.bereich)) continue;
+      if (!(k.routen || []).includes(HAUPT) || !BEREICHE.includes(k.bereich)) continue;
       KATS.push({ id: k.id, bereich: k.bereich, basis: k.basis || k.id, s: k.schwierigkeit || "leicht", frei: 0, genutzt: 0, opce: true });
       info.opce++;
     }
-    for (const { k } of katalogLaden(CONTENT).bereit) {
+    for (const { k } of katalogLaden(CONTENT, null, HAUPT).bereit) {
       if (!BEREICHE.includes(k.bereich)) continue;
       KATS.push({ id: k.id, bereich: k.bereich, basis: k.basis, s: k.schwierigkeit, frei: 0, genutzt: 0, katalog: true, opce: true });
       info.opce++;

@@ -11,7 +11,9 @@
     "directory": "../web/out",
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "none"
+    "not_found_handling": "none",
+    // 44-04: „/“ ide prvo Workeru – preusmjerava u igru jezika (zapamćena igra / jezik preglednika) i poddomene-ulaze
+    "run_worker_first": ["/"]
   },
   "vars": {
     "SUPABASE_URL": "https://auth.wieweit.com",

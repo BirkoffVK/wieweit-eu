@@ -27,12 +27,15 @@ export function useFahrscheine(aktiv: boolean) {
   useEffect(() => {
     if (!aktiv) return;
     laden();
-    const iv = window.setInterval(() => document.visibilityState === "visible" && laden(), 60000);
+    // 45-P3 (odluka Kresimira 29. 11. 2026): bez intervala od 60 s – stanje (i dopuna karata u bazi) samo pri otvaranju, povratku u karticu
+    // i nakon radnje koja ga mijenja (vožnja, duel, Abo)
+    const sichtbar = () => document.visibilityState === "visible" && laden();
     const evs = [DUELL_EVENT, HEUTE_EVENT, ABO_EVENT];
     evs.forEach((e) => window.addEventListener(e, laden));
+    document.addEventListener("visibilitychange", sichtbar);
     return () => {
-      window.clearInterval(iv);
       evs.forEach((e) => window.removeEventListener(e, laden));
+      document.removeEventListener("visibilitychange", sichtbar);
     };
   }, [aktiv, laden]);
   return { st, laden };

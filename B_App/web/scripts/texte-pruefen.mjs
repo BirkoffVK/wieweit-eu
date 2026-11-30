@@ -14,7 +14,7 @@ import { adminTexteJs } from "./texte-admin.mjs";
 const WEB = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PRESKOCI = new Set(["lib/texte.ts", "lib/erkennen.ts", "lib/felder.ts", "lib/netz.ts", "lib/fahrt.ts", "lib/typen.ts", "lib/dreieck.ts", "lib/regionen.ts"]); // regionen.ts: generirani nazivi mjesta (GeoNames)
 // ključevi koji se slažu u kodu (npr. server.<kod>) – ne javljaju se kao nekorišteni
-const DINAMICKI = ["server.", "db.", "duell.thema_", "duell.bereich_", "fahrzeug.", "stufe_mat.", "erfolg_gruppe.", "erfolge.fehler_", "klient.", "fahrscheine.fehler_", "gruppe.fehler_", "admin.es_fehler_", "admin.es_bereich_", "admin.es_h_", "admin.ef_g_", "admin.ef_fehler_", "admin.eb_h_", "admin.pa_fehler_"]; // klient.*: skripta Workera u pregledniku (T("…") bez prefiksa)
+const DINAMICKI = ["admin.app_bs_status_", "sperre.grund_", "admin.app_fehler_", "admin.app_pk_", "admin.app_sr_grund_", "server.", "db.", "duell.thema_", "duell.bereich_", "fahrzeug.", "stufe_mat.", "erfolg_gruppe.", "erfolge.fehler_", "klient.", "fahrscheine.fehler_", "gruppe.fehler_", "admin.es_fehler_", "admin.es_bereich_", "admin.es_h_", "admin.ef_g_", "admin.ef_fehler_", "admin.eb_h_", "admin.pa_fehler_"]; // klient.*: skripta Workera u pregledniku (T("…") bez prefiksa)
 
 function datoteke(dir) {
   const out = [];
@@ -30,7 +30,9 @@ const NJEM = /[äöüßÄÖÜ„“]|\b[A-ZÄÖÜ][a-zäöüß]{2,}\b.*\b[a-zä�
 const NIJE_TEKST = /^(\s*|[\w\-./:#@?=&%{}$[\]()*,|+]+|var\(.*|rgba?\(.*)$/;
 const nalazi = [];
 const koristeni = new Set();
-for (const rel of [...datoteke("app"), ...datoteke("components"), ...datoteke("lib")]) {
+// 45-01a: i nova admin aplikacija (admin-app) – isti tekstovi (admin.*), isto pravilo „bez teksta u kodu“
+const ADMIN_APP = ["../admin-app/app", "../admin-app/components", "../admin-app/lib"].filter((d) => fs.existsSync(path.join(WEB, d)));
+for (const rel of [...datoteke("app"), ...datoteke("components"), ...datoteke("lib"), ...ADMIN_APP.flatMap(datoteke)]) {
   const redovi = fs.readFileSync(path.join(WEB, rel), "utf8").split(/\r?\n/);
   let ignor = false;
   redovi.forEach((red, i) => {

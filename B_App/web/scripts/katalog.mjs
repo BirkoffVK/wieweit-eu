@@ -16,15 +16,21 @@ import * as yaml from "js-yaml";
 // područje grupe inače iz content/katalog/e<NN>/gruppen.yaml).
 // Objava: u plan idu samo `status: bereit` + `freigabe: true`; supabase:tage pri objavi upisuje `veroeffentlicht`
 // i stavlja freigabe: false (pitanje se ne vraća automatski).
-export const katId = (code, regio = null, edition = "01") =>
-  "kat_" + (regio ? regio + "_" : "") + "e" + edition + "_" + String(code).replace(/\./g, "_");
-// kat_[regio_]eNN_GG_PP_QQ → { regio, edition, code } (null ako nije pitanje Kataloga)
+// 44-07 (odluka Kresimira 29. 11. 2026): druga glavna igra <id> (npr. hr) – content/katalog-<id>/e<NN>/…, id kat_<id>_e<NN>_GG_PP_QQ.
+// Prefiks id-a: 2 slova = glavna igra, dulje = regija (nord, ost …). Glavna igra „de“ ostaje bez prefiksa (content/katalog/).
+const istHaupt = (p) => /^[a-z]{2}$/.test(p);
+export const hauptOrdner = (spiel = "de") => (spiel === "de" ? ["katalog"] : [`katalog-${spiel}`]);
+export const katId = (code, praefix = null, edition = "01") =>
+  "kat_" + (praefix ? praefix + "_" : "") + "e" + edition + "_" + String(code).replace(/\./g, "_");
+// kat_[praefix_]eNN_GG_PP_QQ → { regio, spiel, edition, code } (null ako nije pitanje Kataloga)
 export function katIdTeile(id) {
   const m = String(id).match(/^kat_(?:([a-z]+)_)?e(\d{2})_(\d{2})_(\d{2})_(\d{2})$/);
-  return m ? { regio: m[1] ?? null, edition: m[2], code: `${m[3]}.${m[4]}.${m[5]}` } : null;
+  if (!m) return null;
+  const p = m[1] ?? null;
+  return { regio: p && !istHaupt(p) ? p : null, spiel: p && istHaupt(p) ? p : null, edition: m[2], code: `${m[3]}.${m[4]}.${m[5]}` };
 }
 export const katPfad = (CONTENT, t) =>
-  path.join(CONTENT, ...(t.regio ? ["katalog-regio", t.regio] : ["katalog"]), `e${t.edition}`, t.code.slice(0, 2), `${t.code}.yaml`);
+  path.join(CONTENT, ...(t.regio ? ["katalog-regio", t.regio] : hauptOrdner(t.spiel ?? "de")), `e${t.edition}`, t.code.slice(0, 2), `${t.code}.yaml`);
 const ANTEIL = { leicht: 4 / 7, mittel: 6 / 7 };
 
 function seltenheiten(antworten) {
@@ -42,8 +48,10 @@ const top5 = (antworten) => {
 
 // Vraća { alle: [{ datei, k }], bereit: [...], ohneBereich: [code] }; k ima oblik kategorije (id, frage, grenzen,
 // bereich, schwierigkeit, basis, typ, kurzliste, komplett, routen, quelle, antworten[{id, name, aliase, seltenheit_start, jackpot}]).
-export function katalogLaden(CONTENT, regio = null) {
-  const basis = regio ? path.join(CONTENT, "katalog-regio", regio) : path.join(CONTENT, "katalog");
+// spiel = glavna igra (44-07; kod Regio igre glavna igra te regije) – zadano de
+export function katalogLaden(CONTENT, regio = null, spiel = "de") {
+  const basis = regio ? path.join(CONTENT, "katalog-regio", regio) : path.join(CONTENT, ...hauptOrdner(spiel));
+  const praefix = regio ?? (spiel === "de" ? null : spiel);
   if (!fs.existsSync(basis)) return { alle: [], bereit: [], ohneBereich: [] };
   const gLaden = (p) => (fs.existsSync(p) ? yaml.load(fs.readFileSync(p, "utf8")) ?? {} : {});
   const gruppenJe = {}; // izdanje → gruppen
@@ -53,7 +61,7 @@ export function katalogLaden(CONTENT, regio = null) {
     const em = e.match(/^e(\d{2})$/);
     if (!em || !fs.statSync(dir).isDirectory()) continue;
     const ed = em[1];
-    const gruppen = gLaden(path.join(CONTENT, "katalog", e, "gruppen.yaml"));
+    const gruppen = gLaden(path.join(CONTENT, ...hauptOrdner(spiel), e, "gruppen.yaml"));
     // Regio: vlastiti gruppen.yaml (uvoz/editor) – područje grupe iz njega, inače iz glavnog Kataloga
     if (regio)
       for (const [g, x] of Object.entries(gLaden(path.join(dir, "gruppen.yaml"))))
@@ -94,19 +102,19 @@ export function katalogLaden(CONTENT, regio = null) {
       }))
       .sort((x, y) => x.seltenheit_start - y.seltenheit_start);
     const k = {
-      id: katId(q.code, regio, ed),
+      id: katId(q.code, praefix, ed),
       edition: ed,
       code: q.code,
       frage: q.frage,
       grenzen: q.grenzen ?? "",
       bereich: q.bereich ?? gruppen?.[q.gruppe]?.bereich ?? null,
       schwierigkeit: q.schwierigkeit ?? stufe.get(datei) ?? "mittel",
-      basis: katId(q.untergruppe ?? q.code.slice(0, 5), regio, ed),
+      basis: katId(q.untergruppe ?? q.code.slice(0, 5), praefix, ed),
       typ: q.typ ?? "geschlossen",
       ...(q.kurzliste ? { kurzliste: true } : {}),
       ...(q.komplett ? { komplett: true } : {}),
       ...(q.modus ? { modus: q.modus } : {}),
-      routen: [regio ? `de-regio-${regio}` : "de"],
+      routen: [regio ? `${spiel}-regio-${regio}` : spiel],
       quelle: regio ? "katalog-regio" : "katalog",
       ...(regio ? { regio } : {}),
       status: q.status,

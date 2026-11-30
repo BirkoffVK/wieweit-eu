@@ -9,8 +9,17 @@
 # sprache = jezik sučelja i pitanja (Sprint 37, odluka Kresimira 25. 11. 2026: igrači se grupiraju po jeziku; de-DE, de-AT, de-CH,
 #   fr-FR …); zeitzone = vremenska zona domicilne države (promjena dana u ponoć). Regio igre bez tih polja nasljeđuju ih od glavne igre.
 # Svaka igra u jednom retku (čita i tools/netz.py, bez YAML biblioteke).
+# 44-04 (odluke Kresimira 28. 11. 2026): svaka glavna igra na putanji svog jezika (/de/, kasnije /hr/, /en/ …); „/“ vodi na zapamćenu igru,
+# inače po jeziku preglednika, inače na prvu glavnu igru (Worker). einstieg = lokalizirana poddomena-ulaz (<einstieg>.<domain> → pfad),
+# samo za igre koje postoje (O5); test., admin., auth., mail., www. se nikad ne preusmjeravaju.
+# 44-07 (odluka Kresimira 29. 11. 2026) – sadržaj nove glavne igre <id> (npr. hr), bez izmjene koda (web/scripts/spiele.mjs → spielPfade):
+#   routen/orte_<id>.yaml · routen/netz_<id>.yaml · routen/texte_<id>.yaml · web/data/karte_<id>.json · regeln_<id>.yaml (ako nema: regeln.yaml)
+#   katalog-<id>/e01/ (id pitanja kat_<id>_e01_GG_PP_QQ) · plan/<id>/ · duell/<id>/ · trokut: dreieck: { min_km, max_km, min_luft } (zadano 700/1000/450)
+#   Skripte: npm run plan -- --spiel <id> · npm run supabase:tage -- --spiel <id> · npm run supabase:duell -- --spiel <id>.
+#   Glavna igra de zadržava stare putanje (routen/orte.yaml, katalog/, id kat_e01_…).
+domain: wieweit.com
 spiele:
-  - { id: de, name: "WieWeit?", art: haupt, pfad: "/", start: "2026-11-16", sprache: de-DE, zeitzone: Europe/Berlin }
+  - { id: de, name: "WieWeit?", art: haupt, pfad: "/de/", einstieg: wieweit, start: "2026-11-16", sprache: de-DE, zeitzone: Europe/Berlin }
   - { id: de-regio-nord, name: "WieWeit? Regio Nord", kurz: "Nord", art: regio, regio: nord, liga: R1, pfad: "/de/regio/nord/", start: "2026-11-20", laender: [SH, HH, HB, NI] }
   - { id: de-regio-ost, name: "WieWeit? Regio Ost", kurz: "Ost", art: regio, regio: ost, pfad: "/de/regio/ost/", start: "2026-11-20", laender: [BE, BB, MV, SN, ST, TH] }
   - { id: de-regio-west, name: "WieWeit? Regio West", kurz: "West", art: regio, regio: west, pfad: "/de/regio/west/", start: "2026-11-20", laender: [NW, RP, SL] }

@@ -410,8 +410,6 @@ function Teil({
           {t("fahrtenbuch.bei_ankunft", { km: fmtZahl(Math.round(start.km ?? 0)), proz: prozText(start.proz ?? 0) })}{" "}
           {t("fahrtenbuch.km_proz", { km: fmtZahl(Math.round(ende.km)), proz: prozText(ende.proz) })}
         </li>
-      ) : !endgueltig ? (
-        <li className="fb-wende">{t("fahrtenbuch.vorlaeufig")}</li>
       ) : null}
     </ol>
   );

@@ -7,9 +7,9 @@
 // u igri mijenja adresu bez ponovnog učitavanja. Kasnije: /liga/<kod> (privatna liga), /duell/<kod> (dvoboj).
 // Rückfahrt je izbačen (odluka 20. 11. 2026); stari kod: B_App/web/_tmp/Spiel-vor-refaktoringa-2026-11-20.tsx.txt.
 import { useCallback, useEffect, useRef, useState } from "react";
-import { DUELL_EVENT, SERVER_AKTIV, duellDran, gruppeDran, duellLinkAnnehmen, meinStatus, onlineMelden, zusammenfuehren, type AboStatus } from "@/lib/server";
+import { DUELL_EVENT, SERVER_AKTIV, duellDran, gruppeDran, duellLinkAnnehmen, meinStatus, onlineMelden, profilLaden, zusammenfuehren, type AboStatus } from "@/lib/server";
 import { D, REGIO, SPIEL_ID } from "@/lib/spieldaten";
-import { LIGA_EVENT, ligaAusUrl, ligaInfo, ligaLaden, ligaSetzen, regioOffen, type Liga } from "@/lib/liga";
+import { LIGA_EVENT, ligaAusUrl, ligaInfo, ligaLaden, ligaSetzen, meineSpieleSetzen, regioOffen, startMerken, type Liga } from "@/lib/liga";
 import { ABO_EVENT } from "@/lib/abo";
 import { tagFehler } from "@/lib/dreieck";
 import { RegioSperre } from "./Abo";
@@ -44,13 +44,29 @@ const PFAD_NAME: Record<Ansicht, TextKey> = {
 const standardPfad = (a: Ansicht): Ansicht[] => (a === "karte" || a === "erfolge" || a === "statistik" ? ["fahrgast"] : []);
 import { HEUTE_EVENT, TAG_EVENT, heutigerTag, tagWunschNehmen, useTestmodus } from "./spiel/allgemein";
 
-import { spracheBereit, t, type TextKey } from "@/lib/texte";
+import { PSEUDO, spracheBereit, t, uiGespeichert, uiSpracheSetzen, type TextKey } from "@/lib/texte";
 import { versionBeiWechsel, versionStarten } from "@/lib/version";
 const text = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
 function adresseSetzen(l: Liga) {
-  const pfad = l.info.art === "regio" ? l.info.pfad : "/";
+  const pfad = l.info.pfad; // 44-04: i glavna igra na svojoj putanji (/de/)
   if (window.location.pathname !== pfad || window.location.search) window.history.pushState(null, "", pfad);
+}
+
+// 44-05: profil → igre igrača (zastavice) i jezik sučelja izabran na drugom uređaju (profil vrijedi; xx ostaje samo u pregledniku).
+// Uspoređuje se sa spremljenim izborom u pregledniku – nakon jednog usklađivanja (ponovno učitavanje) su isti.
+function useProfilSprachen() {
+  useEffect(() => {
+    if (!SERVER_AKTIV) return;
+    profilLaden()
+      .then((p) => {
+        if (!p) return;
+        meineSpieleSetzen(p.spiele);
+        const ui = p.ui_sprache ?? "";
+        if (uiGespeichert() !== PSEUDO && ui !== uiGespeichert()) uiSpracheSetzen(ui);
+      })
+      .catch(() => {});
+  }, []);
 }
 
 // Sprint 18 (L4): „online“ za Mitspieler – samo ako je igrač uključio; javlja se pri otvaranju, povratku u karticu i svake 4 min
@@ -98,6 +114,7 @@ function useDuellDran(abfrage: () => Promise<number> = duellDran): number {
 
 export default function Spiel({ startLiga }: { startLiga?: string }) {
   useOnlineMelden();
+  useProfilSprachen();
   const [liga, setLiga] = useState<string | null>(null);
   const [fehler, setFehler] = useState<string | null>(null);
 
@@ -106,6 +123,7 @@ export default function Spiel({ startLiga }: { startLiga?: string }) {
       const l = await ligaLaden(id);
       await spracheBereit(l.info.sprache); // 44-01: jezik sučelja i jezik igre prije prvog prikaza
       ligaSetzen(l);
+      startMerken(); // 44-04: „/“ sljedeći put vodi u ovu igru
       setFehler(null);
       setLiga(l.id);
       if (adresse) adresseSetzen(l);

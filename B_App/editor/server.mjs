@@ -8,7 +8,7 @@ import path from "node:path";
 import { spawn } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import { offeneRegeln, uebernehmen } from "./lib/moderation.mjs";
-import { EDITOR, B_APP, KATALOG, REGIO, EDITION, PLAN_ID, KAT_PREFIX, alleFragen, lesenYaml, schreibenYaml, FRAGE_KOPF, sortierenAntworten, fragePfad, heute, norm } from "./lib/katalog.mjs";
+import { EDITOR, B_APP, KATALOG, REGIO, SPIEL, SPIEL_NAME, HAUPT, START, EDITION, PLAN_ID, KAT_PREFIX, alleFragen, lesenYaml, schreibenYaml, FRAGE_KOPF, sortierenAntworten, fragePfad, heute, norm } from "./lib/katalog.mjs";
 
 const PORT = Number(process.env.EDITOR_PORT || 8095);
 const PUBLIC = path.join(EDITOR, "public");
@@ -65,7 +65,7 @@ function uebersicht() {
       objave: (d.veroeffentlicht ?? []).length,
     };
   });
-  return { gruppen, fragen, bereiche: BEREICHE, status: STATUS, regio: REGIO, edition: EDITION }; // 10b: Regio; izdanje
+  return { gruppen, fragen, bereiche: BEREICHE, status: STATUS, regio: REGIO, edition: EDITION, spiel: SPIEL, spiel_name: SPIEL_NAME }; // 10b: Regio; izdanje; 44-08: igra
 }
 
 // ---------- provjera i spremanje pitanja ----------
@@ -267,10 +267,10 @@ function skripta(name) {
 }
 
 // ---------- zalihe (09f): spremna pitanja Kataloga po području i težini, potrošena u planu ----------
-const START_DATUM = "2026-11-16"; // Tag 1 (isto kao Spiel.tsx / supabase-tage.mjs)
+const START_DATUM = START; // Tag 1 igre iz content/spiele.yaml (44-08)
 async function zalihen() {
   const { katalogLaden } = await import(pathToFileURL(path.join(WEB, "scripts", "katalog.mjs")).href);
-  const K = katalogLaden(path.join(B_APP, "content"), REGIO); // 10b: --regio → katalog-regio/<ime>
+  const K = katalogLaden(path.join(B_APP, "content"), REGIO, HAUPT); // 10b: --regio → katalog-regio/<ime>; 44-08: Katalog glavne igre
   // pitanja u postojećim danima plana
   const planDir = path.join(B_APP, "content", "plan", PLAN_ID);
   const imPlan = new Set();
@@ -362,6 +362,6 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, "127.0.0.1", () => {
-  const baza = REGIO ? `content/katalog-regio/${REGIO} (Regio)` : "content/katalog";
+  const baza = `${path.relative(B_APP, KATALOG).split(path.sep).join("/")} – igra ${SPIEL}`; // 44-08
   console.log(`editor: http://localhost:${PORT}  (baza: ${baza}, ${alleFragen().length} pitanja) – zaustavljanje: Ctrl+C`);
 });

@@ -35,7 +35,7 @@ export type Liga = {
 };
 
 function bauen(D: Spieldaten, karte: KarteDaten): Liga {
-  const info: SpielInfo = D.spiel ?? { id: "de", name: "WieWeit?", kurz: "Deutschland", art: "haupt", pfad: "/" }; // texte:ignore – zamjena kad podaci nemaju polje spiel
+  const info: SpielInfo = D.spiel ?? { id: "de", name: "WieWeit?", kurz: "Deutschland", art: "haupt", pfad: "/de/" }; // texte:ignore – zamjena kad podaci nemaju polje spiel
   return {
     id: info.id,
     info,
@@ -142,6 +142,34 @@ export const LIGA_EVENT = "wieweit:liga";
 
 // kratki naziv za izbornik i zaglavlje
 export const ligaName = (s: SpielInfo | undefined) => (!s ? "" : s.art === "regio" ? t("liga.regio_name", { kurz: s.kurz || s.name }) : t("liga.bundesliga"));
+
+// 44-04 (odluka Kresimira 28. 11. 2026, O1): svaka glavna igra na putanji svog jezika (/de/ …). Putanja igre aktivne lige
+// (Regio liga → njezina glavna igra: /de/regio/nord/ → /de/) – za poveznice (pozivnica, duel) i za „/“.
+export const startPfad = (pfad = L.info.pfad) => `/${pfad.split("/").filter(Boolean)[0] ?? "de"}/`;
+// zapamćena igra: Worker na „/“ šalje igrača na nju (prije jezika preglednika); godinu dana, samo ova domena
+export function startMerken(pfad = L.info.pfad) {
+  if (typeof document === "undefined") return;
+  document.cookie = `wieweit_start=${startPfad(pfad).slice(1, -1)}; path=/; max-age=31536000; SameSite=Lax`;
+}
+
+// 44-05: igre igrača (do 3, iz profila) – žive vrijednosti za zastavice u zaglavlju; bez profila = prva glavna igra
+export const MEINE_SPIELE_EVENT = "wieweit:meine-spiele";
+const HAUPTSPIELE = () => LIGEN.filter((s) => s.art === "haupt");
+let MEINE: string[] = [];
+export const meineSpiele = (): SpielInfo[] => {
+  const h = HAUPTSPIELE();
+  const m = MEINE.map((id) => h.find((s) => s.id === id)).filter((s): s is SpielInfo => !!s);
+  return m.length ? m : h.slice(0, 1);
+};
+export function meineSpieleSetzen(ids: string[] | null | undefined) {
+  MEINE = ids ?? [];
+  if (typeof window !== "undefined") window.dispatchEvent(new Event(MEINE_SPIELE_EVENT));
+}
+/** Glavne igre koje igrač još nema (za „+ Sprache“). */
+export const weitereSpiele = () => HAUPTSPIELE().filter((s) => !meineSpiele().some((m) => m.id === s.id));
+/** Zastava iz jezika igre (de-DE → 🇩🇪): regionalni znakovi, bez slika i tuđih marki. */
+export const flagge = (sprache = "de-DE") =>
+  String.fromCodePoint(...(sprache.split("-")[1] ?? "DE").toUpperCase().split("").map((c) => 0x1f1e6 + c.charCodeAt(0) - 65));
 
 // liga iz adrese: /de/regio/<ime>/ ili ?liga=<ime|id>; inače glavna igra
 export function ligaAusUrl(pfad: string, suche: string): string {

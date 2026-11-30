@@ -1,0 +1,271 @@
+/* Sprint 45-01a (makete odobrene 29. 11. 2026): samo raspored admina. Boje, veličine, font i tema dolaze iz web/app/globals.css
+   (varijable :root / [data-theme]) – admin izgleda kao igra. Na računalu 4 grupe lijevo, na mobitelu dolje (kao navigacija igre). */
+
+body { margin: 0; background: var(--bg); color: var(--tinte); }
+.a-leise { color: var(--leise); }
+.a-meldung { margin: 0; padding: 10px 14px; border-radius: var(--r-m); background: #FBEAEA; color: var(--gefahr); }
+
+/* ---------- prijava ---------- */
+.a-anmeldung { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; }
+.a-anmeldung-karte { width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 14px; }
+.a-formular { display: flex; flex-direction: column; gap: 12px; }
+.a-formular h1 { margin: 0; font-size: var(--fs-xl); }
+.a-formular label { display: flex; flex-direction: column; gap: 4px; font-size: var(--fs-s); color: var(--leise); }
+.a-formular input { font: inherit; font-size: var(--fs-m); color: var(--tinte); padding: 12px 14px; border: 1px solid var(--linie); border-radius: var(--r-m); background: var(--flaeche); }
+.a-qr { width: 200px; height: 200px; align-self: center; background: #fff; border-radius: var(--r-m); }
+
+/* ---------- gumbi i kartice (oblik kao .knopf u igri) ---------- */
+.a-knopf { font: inherit; font-weight: 600; min-height: var(--tap); padding: 8px 16px; border-radius: var(--r-m); border: 1px solid var(--linie); background: var(--flaeche); color: var(--tinte); cursor: pointer; }
+.a-knopf.haupt { background: var(--gelb); border-color: var(--gelb); color: #111; }
+.a-knopf.klein { min-height: 36px; padding: 4px 12px; font-size: var(--fs-s); }
+.a-knopf:disabled { opacity: 0.6; cursor: default; }
+.a-karte { background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--r-l); padding: 14px 18px; }
+
+/* ---------- ljuska ---------- */
+.a-app { min-height: 100vh; display: flex; flex-direction: column; }
+.a-kopf { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 10px 24px; background: var(--flaeche); border-bottom: 1px solid var(--linie); }
+.a-marke { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: var(--fs-l); color: var(--tinte); text-decoration: none; }
+.a-marke img { height: 1.6em; width: auto; }
+.a-marke-admin { font-weight: 600; font-size: var(--fs-s); color: var(--leise); }
+.a-kopf-rechts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-left: auto; }
+.a-wahl { display: flex; align-items: center; gap: 6px; font-size: var(--fs-s); color: var(--leise); }
+.a-wahl select { font: inherit; color: var(--tinte); padding: 6px 10px; border: 1px solid var(--linie); border-radius: var(--r-s); background: var(--flaeche); }
+.a-email { font-size: var(--fs-s); }
+
+.a-rumpf { flex: 1; display: flex; flex-wrap: wrap; gap: 24px; padding: 24px; width: 100%; max-width: 1280px; margin: 0 auto; box-sizing: border-box; }
+.a-navi { flex: 1 1 200px; max-width: 240px; display: flex; flex-direction: column; gap: 4px; }
+.a-navi-punkt { display: flex; align-items: center; gap: 12px; min-height: var(--tap); padding: 8px 14px; border-radius: var(--r-m); color: var(--tinte); text-decoration: none; font-weight: 600; }
+.a-navi-punkt:hover { background: var(--flaeche-2); }
+.a-navi-punkt.an { background: var(--teal); color: #fff; }
+.a-navi-text { flex: 1; }
+.a-navi-hilfe { margin-top: 16px; font-weight: 400; font-size: var(--fs-s); color: var(--leise); }
+.a-zahl { background: var(--gelb); color: #111; border-radius: var(--r-pill); padding: 0 8px; font-size: var(--fs-xs); font-weight: 700; }
+.a-inhalt { flex: 999 1 560px; min-width: 0; max-width: 980px; }
+
+/* mobitel: 4 grupe dolje (kao igra); Hilfe ostaje u zaglavlju grupe Heute */
+@media (max-width: 899px) {
+  .a-kopf { padding: 8px 16px; }
+  .a-email { display: none; }
+  .a-rumpf { padding: 16px 16px 96px; }
+  .a-navi { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; max-width: none; flex-direction: row; gap: 0;
+    background: var(--flaeche); border-top: 1px solid var(--linie); padding: 6px 4px 10px; }
+  .a-navi-punkt { flex: 1; flex-direction: column; gap: 2px; padding: 4px 0; font-size: var(--fs-xs); position: relative; }
+  .a-navi-punkt.an { background: none; color: var(--teal); }
+  .a-navi-text { flex: none; }
+  .a-navi-hilfe { display: none; }
+  .a-zahl { position: absolute; top: 0; right: calc(50% - 26px); }
+}
+
+/* ---------- stranice ---------- */
+.a-seite { display: flex; flex-direction: column; gap: 18px; }
+.a-titel { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.a-titel h1 { margin: 0; font-size: 1.6rem; }
+.a-block { display: flex; flex-direction: column; gap: 10px; }
+.a-block h2, .a-system h2, .a-hilfe h2 { margin: 0; font-size: 1.05rem; display: flex; align-items: center; gap: 6px; }
+.a-reiter { display: flex; flex-wrap: wrap; gap: 8px; }
+.a-reiter-punkt { padding: 6px 14px; border-radius: var(--r-pill); border: 1px solid var(--linie); background: var(--flaeche); color: var(--tinte); text-decoration: none; font-weight: 600; font-size: var(--fs-s); }
+.a-reiter-punkt.an { background: var(--tinte); border-color: var(--tinte); color: var(--bg); }
+.a-kommt p { margin: 0; color: var(--leise); }
+
+/* Heute */
+.a-system { display: flex; align-items: center; gap: 14px; }
+.a-system-text { flex: 1; min-width: 0; }
+.a-system-text p { margin: 2px 0 0; font-size: var(--fs-s); }
+.a-ampel { width: 14px; height: 14px; border-radius: var(--r-pill); flex: none; background: var(--uspjeh); }
+.a-system.gelb .a-ampel { background: var(--gelb); }
+.a-system.rot .a-ampel { background: var(--gefahr); }
+.a-aufgabe { display: flex; align-items: center; gap: 16px; color: var(--tinte); text-decoration: none; }
+.a-aufgabe:hover { border-color: var(--teal); }
+.a-aufgabe-zahl { font-size: 1.6rem; font-weight: 700; min-width: 48px; }
+.a-aufgabe-zahl.teal { color: var(--teal); }
+.a-aufgabe-zahl.gelb { color: var(--gelb-text); }
+.a-aufgabe-zahl.rot { color: var(--gefahr); }
+.a-aufgabe-zahl.grau { color: var(--leise); }
+.a-aufgabe-text { flex: 1; display: flex; flex-direction: column; }
+.a-aufgabe-text .a-leise { font-size: var(--fs-s); }
+.a-kacheln { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.a-kachel { display: flex; flex-direction: column; }
+.a-kachel .a-leise { font-size: var(--fs-s); }
+.a-kachel b { font-size: 1.5rem; }
+@media (max-width: 599px) { .a-kacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.a-hilfe p { margin: 4px 0 0; }
+
+/* ⓘ */
+.a-tipp { position: relative; display: inline-flex; }
+.a-tipp-knopf { width: 28px; height: 28px; border-radius: var(--r-pill); border: 0; background: none; color: var(--leise); font: inherit; cursor: pointer; }
+.a-tipp-text { position: absolute; top: 30px; left: 0; z-index: 30; width: max-content; max-width: 280px; padding: 10px 12px; border-radius: var(--r-m);
+  background: var(--tinte); color: var(--bg); font-size: var(--fs-s); font-weight: 400; line-height: 1.4; box-shadow: var(--schatten); }
+
+/* ---------- 45-01b: Inhalte › Antworten (maketa) ---------- */
+.a-klein { font-size: var(--fs-s); }
+.a-werkzeuge { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.a-luecke { flex: 1; }
+.a-filter { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+.a-filter label, .a-als { display: flex; flex-direction: column; gap: 4px; font-size: var(--fs-s); color: var(--leise); }
+.a-filter select, .a-filter input, .a-als input, .a-alias input { font: inherit; color: var(--tinte); padding: 8px 10px; border: 1px solid var(--linie); border-radius: var(--r-s); background: var(--flaeche); }
+.a-toast { align-self: flex-start; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 10px 16px; border-radius: var(--r-m); background: var(--tinte); color: var(--bg); font-size: var(--fs-s); }
+.a-toast-knopf { font: inherit; font-weight: 700; color: var(--gelb); background: none; border: 0; cursor: pointer; padding: 4px; min-height: 32px; }
+.a-fortschritt { display: flex; align-items: center; gap: 12px; }
+.a-balken { flex: 1; height: 6px; background: var(--flaeche-2); border-radius: var(--r-pill); overflow: hidden; }
+.a-balken > div { height: 6px; background: var(--teal); border-radius: var(--r-pill); }
+.a-antwort { display: flex; flex-direction: column; gap: 14px; padding: 20px 22px; box-shadow: var(--schatten); }
+.a-antwort h2 { margin: 2px 0 0; font-size: 1.2rem; }
+.a-etiketten { display: flex; flex-wrap: wrap; gap: 6px; font-size: var(--fs-xs); }
+.a-etiketten span { padding: 2px 10px; border-radius: var(--r-pill); background: var(--flaeche-2); }
+.a-etiketten .a-etikett-status { background: var(--tinte); color: var(--bg); }
+.a-eingabe { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.a-eingabe-text { font-size: 1.9rem; font-weight: 700; overflow-wrap: anywhere; }
+.a-zwei { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.a-hinweisbox { padding: 10px 14px; border-radius: var(--r-m); background: var(--bg); display: flex; flex-direction: column; gap: 2px; }
+.a-hinweisbox.gruen { background: #E6F2EC; }
+[data-theme="dunkel"] .a-hinweisbox.gruen { background: #12301F; }
+.a-entscheid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.a-entscheid-knopf { font: inherit; font-weight: 600; min-height: 56px; padding: 8px; border-radius: var(--r-m); border: 1px solid var(--linie); background: var(--flaeche); color: var(--tinte); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.a-entscheid-knopf:hover { border-color: var(--teal); }
+.a-entscheid-knopf.empfohlen { background: var(--gelb); border-color: var(--gelb); color: #111; }
+.a-entscheid-knopf.gefahr { color: var(--gefahr); border-color: #E8B4B4; }
+.a-entscheid-knopf.gefahr.empfohlen { color: #111; }
+.a-entscheid-knopf.offen { border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal); }
+.a-entscheid-knopf:disabled { opacity: 0.6; cursor: default; }
+.a-taste { font-weight: 400; font-size: var(--fs-xs); opacity: 0.75; }
+.a-alias { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: var(--r-m); background: var(--bg); }
+.a-alias-liste { display: flex; flex-wrap: wrap; gap: 6px; max-height: 220px; overflow: auto; }
+.a-nav-zeile { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.a-link-knopf { font: inherit; color: var(--link); background: none; border: 0; cursor: pointer; min-height: var(--tap); padding: 0 6px; }
+.a-link-knopf:disabled { color: var(--leise); opacity: 0.5; cursor: default; }
+.a-ki { display: flex; flex-direction: column; gap: 10px; }
+.a-ki h2 { margin: 0; font-size: 1.05rem; display: flex; align-items: center; gap: 6px; }
+/* 45-01b2: KI-Prüfung kao osnova – 8 paketa, jedno polje za odgovor KI-ja */
+.a-pakete { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.a-paket { font: inherit; min-height: 56px; padding: 8px; border-radius: var(--r-m); border: 1px solid var(--linie); background: var(--flaeche); color: var(--tinte); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.a-paket:hover:not(:disabled) { border-color: var(--teal); }
+.a-paket:disabled { opacity: 0.6; cursor: default; }
+.a-paket.aktiv { border-color: var(--teal); box-shadow: inset 0 0 0 1px var(--teal); }
+.a-liga-pakete { display: grid; grid-template-columns: 120px 1fr; align-items: center; gap: 8px; }
+.a-liga-name { font-weight: 600; font-size: var(--fs-s); }
+.a-pakete.eins { grid-template-columns: minmax(0, 1fr); max-width: calc(25% - 6px); }
+.a-ki-anzahl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.a-ki-anzahl input { font: inherit; width: 88px; padding: 6px 8px; border: 1px solid var(--linie); border-radius: var(--r-s); background: var(--flaeche); color: var(--tinte); }
+.a-ki-feld { display: flex; flex-direction: column; gap: 4px; }
+.a-ki-feld textarea, .a-ki-roh { font: inherit; font-size: var(--fs-s); min-height: 96px; padding: 8px 10px; border: 1px solid var(--linie); border-radius: var(--r-s); background: var(--flaeche); color: var(--tinte); resize: vertical; }
+.a-ki-roh { min-height: 120px; }
+.a-zeile-rechts { display: flex; justify-content: flex-end; gap: 8px; }
+.a-zwischentitel { margin: 0; font-size: 1.05rem; }
+@media (max-width: 899px) {
+  .a-zwei { grid-template-columns: minmax(0, 1fr); }
+  .a-entscheid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .a-taste, .a-nur-computer { display: none; }
+  .a-pakete { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .a-liga-pakete { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .a-pakete.eins { max-width: none; }
+}
+
+/* ---------- 45-01c: Betrieb › Regeln (maketa) ---------- */
+.a-regeln { display: flex; flex-direction: column; gap: 4px; }
+.a-regeln h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.a-regel { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 16px; padding: 8px 10px; border-radius: var(--r-m); border-top: 1px solid var(--linie); }
+.a-regeln h3 + .a-regel { border-top: 0; }
+.a-regel label { display: flex; flex-direction: column; gap: 2px; }
+.a-regel-wert { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+.a-regel-wert input { font: inherit; color: var(--tinte); width: 110px; padding: 8px 10px; border: 1px solid var(--linie); border-radius: var(--r-s); background: var(--flaeche); text-align: right; }
+.a-regel.breit { grid-template-columns: minmax(0, 1fr); }
+.a-regel.breit .a-regel-wert { justify-content: flex-start; }
+.a-regel.breit .a-regel-wert input { width: 100%; max-width: 520px; text-align: left; }
+.a-regel.geaendert { background: #FFF6D6; }
+.a-regel.geaendert .a-regel-wert input { border-color: var(--gelb); box-shadow: inset 0 0 0 1px var(--gelb); }
+[data-theme="dunkel"] .a-regel.geaendert { background: #3A3210; }
+.a-regeln-leiste { position: sticky; bottom: 12px; z-index: 5; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: var(--r-l); background: var(--tinte); color: var(--bg); box-shadow: var(--schatten); }
+.a-regeln-liste { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: var(--fs-s); }
+.a-regeln-liste ul { margin: 0; padding-left: 18px; max-height: 140px; overflow: auto; }
+.a-regeln-knoepfe { display: flex; gap: 8px; }
+/* 45-01c2: Erfolge */
+.a-erfolg { padding: 10px; border-top: 1px solid var(--linie); display: flex; flex-direction: column; gap: 10px; }
+.a-regeln h3 + .a-erfolg { border-top: 0; }
+.a-erfolg.aus { opacity: 0.6; }
+.a-erfolg-kopf { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.a-erfolg-kopf > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.a-erfolg-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; padding: 12px; border-radius: var(--r-m); background: var(--bg); }
+.a-erfolg-form label { display: flex; flex-direction: column; gap: 4px; font-size: var(--fs-s); color: var(--leise); }
+.a-erfolg-form label input:not([type="checkbox"]) { font: inherit; color: var(--tinte); padding: 8px 10px; border: 1px solid var(--linie); border-radius: var(--r-s); background: var(--flaeche); }
+.a-erfolg-haken { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.a-erfolg-haken label { flex-direction: row; align-items: center; gap: 6px; color: var(--tinte); min-height: var(--tap); }
+@media (max-width: 899px) {
+  .a-erfolg-form { grid-template-columns: minmax(0, 1fr); }
+  .a-regel { grid-template-columns: minmax(0, 1fr); }
+  .a-regel-wert { justify-content: flex-start; }
+  .a-regeln-leiste { bottom: 76px; }
+}
+
+/* ---------- 45-01d1: Betrieb › Zahlen ---------- */
+.a-kacheln-viele { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.a-kacheln .a-kachel:not(.a-karte) { padding: 10px 12px; border-radius: var(--r-m); background: var(--bg); }
+.a-tab-scroll { overflow-x: auto; }
+.a-tab { border-collapse: collapse; width: 100%; font-size: var(--fs-s); font-variant-numeric: tabular-nums; }
+.a-tab th, .a-tab td { padding: 6px 8px; border-bottom: 1px solid var(--linie); text-align: right; white-space: nowrap; }
+.a-tab th:first-child, .a-tab td:first-child { text-align: left; }
+.a-tab th { color: var(--leise); font-weight: 600; font-size: var(--fs-xs); }
+.a-diagramm { width: 100%; height: auto; display: block; }
+.a-dg-gitter { stroke: var(--linie); stroke-width: 1; }
+.a-dg-achse { fill: var(--leise); font-size: 11px; }
+.a-dg-linie { fill: none; stroke: var(--teal); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.a-dg-marke { fill: var(--teal); stroke: var(--flaeche); stroke-width: 2; }
+.a-dg-treffer { fill: transparent; }
+.a-filter .a-zeile-rechts { flex: 1; flex-wrap: wrap; }
+/* ---------- 45-01d2: Betrieb › Partner ---------- */
+.a-zeile { display: flex; align-items: center; gap: 8px; }
+.a-filter input.a-schmal { width: 90px; }
+.a-tab.a-links th, .a-tab.a-links td { text-align: left; }
+.a-tab tr.storniert td { color: var(--leise); text-decoration: line-through; }
+.a-raster td, .a-raster th { text-align: center; padding: 3px 4px; }
+.a-raster tr.liga td { text-align: left; font-weight: 700; background: var(--flaeche-2); padding: 6px 8px; }
+.a-raster th.jetzt { color: var(--teal); }
+.a-raster td.belegt { background: #E6F2EC; }
+.a-raster td.belegt.test { background: #FFF6D6; }
+.a-raster td.vorbei { background: var(--bg); }
+[data-theme="dunkel"] .a-raster td.belegt { background: #12301F; }
+[data-theme="dunkel"] .a-raster td.belegt.test { background: #3A3210; }
+.a-zelle { font: inherit; font-size: var(--fs-xs); width: 100%; min-width: 44px; min-height: 36px; max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: none; border: 0; color: var(--tinte); cursor: pointer; border-radius: var(--r-s); }
+.a-raster td.frei .a-zelle { color: var(--leise); }
+.a-zelle:hover { background: var(--flaeche-2); }
+.a-partner-form select, .a-erfolg-form label select { font: inherit; color: var(--tinte); padding: 8px 10px; border: 1px solid var(--linie); border-radius: var(--r-s); background: var(--flaeche); }
+.a-logo-vorschau { display: flex; align-items: center; gap: 10px; }
+.a-logo-vorschau img { border-radius: 50%; object-fit: contain; background: #fff; border: 1px solid var(--linie); }
+/* ---------- 45-02b: Spieler › Suche ---------- */
+.a-sp-feld { flex: 2 1 260px; }
+.a-sp-feld input { width: 100%; box-sizing: border-box; }
+
+/* ---------- 45-02a: Betrieb › System ---------- */
+.a-tab.a-umbruch td { white-space: normal; overflow-wrap: anywhere; }
+.a-tab.a-umbruch td:first-child { white-space: nowrap; }
+.a-tab tr.a-zeile-fehler td { color: var(--rot, #c0392b); }
+
+/* ---------- 45-01d2b: izvještaji partnera (pregled na ekranu, ispis / PDF) ---------- */
+.a-bericht { display: grid; gap: 12px; }
+.a-bericht-kopf { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.a-bericht-kopf h2 { margin: 0 0 4px; font-size: 1.25rem; }
+.a-bericht-kopf p { margin: 0; }
+.a-bericht-kopf img { max-height: 48px; max-width: 180px; }
+.a-kacheln-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.a-rechnung td { white-space: normal; text-align: left; }
+.a-rechnung td:first-child { color: var(--leise); width: 30%; }
+.a-links-2 th:nth-child(2), .a-links-2 td:nth-child(2) { text-align: left; }
+.a-stunden { max-width: 640px; }
+.a-stunden rect { fill: var(--teal); }
+@media (max-width: 599px) { .a-kacheln-3 { grid-template-columns: minmax(0, 1fr); } }
+/* Ispis: bez break-inside i bez ugniježđenih grid / flex spremnika oko izvještaja – ta je kombinacija rušila Chrome pri otvaranju ispisa
+   (29. 11. 2026). Izvještaj se za ispis slaže kao običan tok blokova; pločice u jednom redu. */
+@media print {
+  .a-app, .a-rumpf, .a-seite, .a-bericht { display: block !important; min-height: 0 !important; }
+  .a-rumpf { padding: 0 !important; max-width: none !important; }
+  .a-inhalt { max-width: none !important; }
+  .a-reiter { display: none !important; }
+  .a-bericht > * { margin: 0 0 12px; }
+  .a-bericht .a-kacheln { display: flex !important; gap: 12px; }
+  .a-bericht .a-kachel { flex: 1 1 0; }
+  .a-stunden rect { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+@media print {
+  .a-kopf, .a-navi, .a-titel, .a-nicht-drucken { display: none !important; }
+  .a-karte { border: 0; padding: 0; }
+}

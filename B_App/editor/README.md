@@ -25,7 +25,7 @@ npm install                      ← jednom
 npm run editor                   ← editor u pregledniku: http://localhost:8095 (zaustavljanje: Ctrl+C)
 npm run import                   ← uvoz iz content/source-liste → content/katalog (+ izvješće)
 npm run import -- --trocken      ← samo izvješće u konzoli, ništa se ne piše
-npm run pageviews                ← posjećenost de.wikipedia za odgovore koji je još nemaju (treba internet)
+npm run pageviews                ← posjećenost Wikipedije (jezik igre, de: de.wikipedia) za odgovore koji je još nemaju (treba internet)
 npm run pageviews -- --frage 01.01.01   ← samo jedno pitanje (ili --untergruppe 01.02, --gruppe 02)
 npm run pageviews -- --alle      ← ponovno izmjeriti sve (npr. jednom godišnje)
 
@@ -33,6 +33,11 @@ Regio pitanja (Sprint 10b) – isto, s --regio <nord|ost|west|suedwest|bayern>:
 npm run import -- --regio nord   ← content/source-liste/regio/nord/ → content/katalog-regio/nord/
 npm run pageviews -- --regio nord --gruppe 07
 npm run editor -- --regio nord   ← editor nad Regio pitanjima (naslov „Editor · Regio nord“)
+
+Igra (44-08, odluka Kresimira 28. 11. 2026 – jezik sučelja odvojen od igre): `--spiel <igra>` za editor i sve skripte (uvoz, procjena,
+posjećenost, duel) – `de` (zadano), `de-regio-nord` …, kasnije `hr` …; `--regio <ime>` ostaje kao kratica. Putanje po igri dolaze iz
+`web/scripts/spiele.mjs → spielPfade` (pravilo imena u zaglavlju `content/spiele.yaml`); posjećenost s Wikipedije jezika igre
+(`de` → de.wikipedia.org, predmemorija `.cache/wiki.json`; drugi jezik `.cache/wiki_<jezik>.json`). Naslov editora pokazuje igru.
 ```
 
 ## Editor (09c)

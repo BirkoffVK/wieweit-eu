@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import YAML from "yaml";
+import { hauptVon, spielPfade, spieleLaden } from "../../web/scripts/spiele.mjs";
 
 export const EDITOR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const B_APP = path.resolve(EDITOR, "..");
@@ -10,18 +11,26 @@ export const B_APP = path.resolve(EDITOR, "..");
 // content/source-liste/DE-<liga>/ = Regio (liga iz content/spiele.yaml, npr. nord → R1; šifre R1.GG.PP.QQ).
 // Sprint 10b – `--regio <ime>` (ili WIEWEIT_REGIO) prebacuje uvoz i editor na Regio → content/katalog-regio/<ime>/
 // (id u igri kat_<ime>_GG_PP_QQ).
-const REGIONEN = ["nord", "ost", "west", "suedwest", "bayern"];
-const regioArg = (() => {
-  const i = process.argv.indexOf("--regio");
-  return (i > 0 ? process.argv[i + 1] : null) || process.env.WIEWEIT_REGIO || null;
+// 44-08 (odluka Kresimira 28. 11. 2026: jezik sučelja ≠ igra): igra čiji se sadržaj uređuje – `--spiel <igra>` (de, de-regio-nord, hr …;
+// ili WIEWEIT_SPIEL), zadano prva glavna igra; `--regio <ime>` ostaje kao kratica. Putanje iz web/scripts/spiele.mjs → spielPfade (44-07).
+const CONTENT = path.join(B_APP, "content");
+const SPIELE = spieleLaden(CONTENT).spiele;
+const spielArg = (() => {
+  const wert = (n) => (process.argv.indexOf(n) > 0 ? process.argv[process.argv.indexOf(n) + 1] : null);
+  return wert("--spiel") || wert("--regio") || process.env.WIEWEIT_SPIEL || process.env.WIEWEIT_REGIO || null;
 })();
-if (regioArg && !REGIONEN.includes(regioArg)) throw new Error(`--regio: nepoznata regija „${regioArg}“ (${REGIONEN.join(", ")})`);
-export const REGIO = regioArg;
-export const LIGA = (() => {
-  if (!REGIO) return null;
-  const sp = YAML.parse(fs.readFileSync(path.join(B_APP, "content", "spiele.yaml"), "utf8"));
-  return (sp?.spiele ?? []).find((x) => x.regio === REGIO)?.liga ?? null;
-})();
+const SP = spielArg ? SPIELE.find((s) => s.id === spielArg || s.regio === spielArg) : SPIELE.find((s) => s.art === "haupt");
+if (!SP) throw new Error(`--spiel: nepoznata igra „${spielArg}“ (${SPIELE.map((s) => s.id).join(", ")})`);
+const HSP = hauptVon(SPIELE, SP) ?? SP;
+export const SPIEL = SP.id;
+export const SPIEL_NAME = SP.name ?? SP.id;
+export const REGIO = SP.art === "regio" ? SP.regio : null;
+export const HAUPT = HSP.id;
+export const SPRACHE = String(SP.sprache ?? HSP.sprache ?? "de-DE"); // jezik sadržaja (pitanja, Wikipedia)
+export const ZONE = String(SP.zeitzone ?? HSP.zeitzone ?? "Europe/Berlin");
+export const START = String(SP.start ?? "2026-11-16"); // Tag 1 igre
+export const LIGA = REGIO ? (SP.liga ?? null) : null;
+export const WIKI = SPRACHE.split("-")[0]; // Wikipedia jezika igre (de → de.wikipedia.org)
 // Izdanje (odluka Kresimira 20. 11. 2026): svaki očišćeni set pitanja je jedno izdanje (01, 02 …) – izdanja se ne
 // miješaju ni u bazi ni u igri. `--edition 02` (ili WIEWEIT_EDITION), zadano 01.
 // Izvor: source-liste/DE-DE/E<izdanje>/ (ako mapa postoji, inače izravno source-liste/DE-DE/); isto za DE-<liga>.
@@ -33,17 +42,19 @@ export const EDITION = (() => {
   if (!/^\d{2}$/.test(e)) throw new Error(`--edition: neispravno izdanje „${e}“ (npr. 01, 02)`);
   return e;
 })();
-const QUELLE_BASIS = path.join(B_APP, "content", "source-liste", REGIO ? `DE-${LIGA ?? "?"}` : "DE-DE");
+// izvorne liste: glavna igra source-liste/<JEZIK-ZEMLJA> (de-DE → DE-DE), Regio source-liste/<JEZIK>-<liga> (DE-R1)
+const QUELLE_BASIS = path.join(CONTENT, "source-liste", REGIO ? `${SPRACHE.split("-")[0].toUpperCase()}-${LIGA ?? "?"}` : SPRACHE.toUpperCase());
 export const QUELLE = fs.existsSync(path.join(QUELLE_BASIS, `E${EDITION}`)) ? path.join(QUELLE_BASIS, `E${EDITION}`) : QUELLE_BASIS;
-export const KATALOG = path.join(B_APP, "content", ...(REGIO ? ["katalog-regio", REGIO] : ["katalog"]), `e${EDITION}`);
-// Regio pitanja: područje (bereich) grupe dolazi iz glavnog content/katalog/e<izdanje>/gruppen.yaml ako ga regija nema
-export const KATALOG_HAUPT = path.join(B_APP, "content", "katalog", `e${EDITION}`);
-export const PLAN_ID = REGIO ? `de-regio-${REGIO}` : "de";
-export const KAT_PREFIX = (REGIO ? `kat_${REGIO}_` : "kat_") + `e${EDITION}_`;
+export const KATALOG = path.join(CONTENT, spielPfade(CONTENT, SPIEL).katalog, `e${EDITION}`);
+// Regio pitanja: područje (bereich) grupe dolazi iz Kataloga glavne igre (de: content/katalog/e<izdanje>/gruppen.yaml) ako ga regija nema
+export const KATALOG_HAUPT = path.join(CONTENT, spielPfade(CONTENT, HAUPT).katalog, `e${EDITION}`);
+export const PLAN_ID = SPIEL;
+// id: kat_[<regija>|<glavna igra osim de>_]e<NN>_ (44-07)
+export const KAT_PREFIX = "kat_" + (REGIO ? `${REGIO}_` : HAUPT === "de" ? "" : `${HAUPT}_`) + `e${EDITION}_`;
 export const katIdAus = (code) => KAT_PREFIX + String(code).replace(/\./g, "_");
 export const CACHE = path.join(EDITOR, ".cache");
 
-export const heute = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(new Date());
+export const heute = () => new Intl.DateTimeFormat("sv-SE", { timeZone: ZONE }).format(new Date()); // dan po zoni igre (44-08)
 
 // isto kao web/lib/erkennen.ts (normalisieren)
 const ARTIKEL = /^(der|die|das|den|dem|des|ein|eine|einen|einem|einer) /;
@@ -69,7 +80,7 @@ export const FRAGE_KOPF =
   " edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.\n" +
   " U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,\n" +
   " dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.\n" +
-  " pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.\n" +
+  ` pv_monat = posjećenost (pv_quelle: wiki = ${WIKI}.wikipedia, rang = privremena procjena iz ranga); artikel = članak.\n` +
   " Rijetkost se ne sprema: računa se iz pv_monat pri buildu.";
 
 export function schreibenYaml(p, kopfKommentar, obj, { trocken = false } = {}) {

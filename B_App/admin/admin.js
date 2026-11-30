@@ -11,7 +11,7 @@ const sb = supabase.createClient(WIEWEIT_ADMIN.url, WIEWEIT_ADMIN.key, {
 const $ = (id) => document.getElementById(id);
 const ANSICHTEN = ["login", "mfa", "enroll", "queue", "statistik", "einstellungen", "erfolge", "partner"]; // Sprint 37-05: + einstellungen; 37-06: + erfolge; 37-09: + partner
 // Sprint 37: tekstovi iz texte.js (web/texte/<jezik>.json → npm run texte:admin)
-const VORSCHLAG_TEXT = { alias: T("admin.v_alias"), neu: T("admin.v_neu"), falsch: T("admin.v_falsch") };
+const VORSCHLAG_TEXT = { alias: T("admin.v_alias"), neu: T("admin.v_neu"), heute: T("admin.s_heute"), falsch: T("admin.v_falsch") };
 const STATUS_TEXT = { pending: T("admin.s_offen"), heute: T("admin.s_heute"), dauerhaft: T("admin.s_dauerhaft"), alias: T("admin.v_alias"), falsch: T("admin.v_falsch") };
 let mfaFaktor = null;
 let ladeTimer = null;
@@ -46,13 +46,74 @@ function el(tag, attrs = {}, ...kinder) {
   return e;
 }
 
+// ---------- 44-06 (odluke Kresimira 28. 11. 2026): igra koja se administrira i jezik sučelja – odvojeno ----------
+// Igre koje admin smije dolaze iz baze (admin_ich); izabrana igra se pamti u pregledniku ("" = sve). Zona = zona izabrane igre.
+let ADMIN_SPIELE = [];
+function adminSpiel() {
+  try {
+    return localStorage.getItem("wieweit-admin:spiel") || "";
+  } catch {
+    return "";
+  }
+}
+const adminZone = () => (ADMIN_SPIELE.find((s) => s.id === adminSpiel()) ?? ADMIN_SPIELE[0])?.zeitzone || "Europe/Berlin";
+const sprachName = (c) => {
+  try {
+    return new Intl.DisplayNames([c], { type: "language" }).of(c) || c;
+  } catch {
+    return c;
+  }
+};
+function merken(k, v) {
+  try {
+    if (v) localStorage.setItem(k, v);
+    else localStorage.removeItem(k);
+  } catch {}
+}
+
+async function kopfEinrichten() {
+  const { data, error } = await sb.rpc("admin_ich");
+  if (error || !data) return; // baza bez migracije 44-06: zaglavlje bez izbora
+  // jezik iz admin računa ima prednost (drugi uređaj); xx samo iz adrese (?sprache=xx)
+  let lokal = "";
+  try {
+    lokal = localStorage.getItem("wieweit-admin:sprache") || "";
+  } catch {}
+  if (lokal !== "xx" && (data.ui_sprache || "de-DE") !== (lokal || "de-DE")) {
+    merken("wieweit-admin:sprache", data.ui_sprache);
+    location.reload();
+    return;
+  }
+  ADMIN_SPIELE = data.spiele || [];
+  if (adminSpiel() && !ADMIN_SPIELE.some((s) => s.id === adminSpiel())) merken("wieweit-admin:spiel", "");
+  const sp = $("admin-spiel");
+  sp.replaceChildren(el("option", { value: "" }, T("admin.spiel_alle")), ...ADMIN_SPIELE.map((s) => el("option", { value: s.id }, s.name)));
+  sp.value = adminSpiel();
+  sp.hidden = ADMIN_SPIELE.length < 2;
+  sp.onchange = () => {
+    merken("wieweit-admin:spiel", sp.value);
+    location.reload(); // rijetka radnja: svi dijelovi iznova za izabranu igru
+  };
+  const jezici = Object.keys(WIEWEIT_TEXTE_ALLE);
+  const sj = $("admin-sprache");
+  sj.replaceChildren(...jezici.map((c) => el("option", { value: c }, sprachName(c))));
+  sj.value = WIEWEIT_SPRACHE;
+  sj.hidden = jezici.length < 2;
+  sj.onchange = async () => {
+    const { error: e } = await sb.rpc("admin_ui_sprache_setzen", { p_ui: sj.value === "de-DE" ? null : sj.value });
+    if (e) return meldung(e.message, true);
+    merken("wieweit-admin:sprache", sj.value === "de-DE" ? "" : sj.value);
+    location.reload();
+  };
+}
+
 const fmtZeit = (iso) =>
-  iso ? new Date(iso).toLocaleString(WIEWEIT_SPRACHE, { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "";
+  iso ? new Date(iso).toLocaleString(WIEWEIT_SPRACHE, { timeZone: adminZone(), day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "";
 const fmtDatum = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString(WIEWEIT_SPRACHE, { weekday: "short", day: "2-digit", month: "2-digit", year: "numeric" });
 
 function berlinDatum(offsetTage = 0) {
   const d = new Date(Date.now() + offsetTage * 86400000);
-  return d.toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" }); // YYYY-MM-DD
+  return d.toLocaleDateString("sv-SE", { timeZone: adminZone() }); // YYYY-MM-DD (dan po zoni izabrane igre)
 }
 
 // ---------- prijava ----------
@@ -84,6 +145,7 @@ async function start() {
     await sb.auth.signOut();
     return;
   }
+  await kopfEinrichten(); // 44-06
   zeige("queue");
   if (!$("f-ab").value) $("f-ab").value = berlinDatum(-1);
   await laden();
@@ -142,7 +204,7 @@ async function frageLaden(r) {
 }
 
 async function zahlLaden() {
-  const { data } = await sb.rpc("admin_pending_count");
+  const { data } = await sb.rpc("admin_pending_count", { p_spiel: adminSpiel() || null });
   if (typeof data === "number") {
     $("offen-zahl").textContent = String(data);
     document.title = data ? `(${data}) ${T("admin.titel")}` : T("admin.titel");
@@ -155,11 +217,11 @@ const geschlossen = new Set((() => { try { return JSON.parse(localStorage.getIte
 async function laden() {
   const status = $("f-status").value || null;
   const ab = $("f-ab").value || null;
-  const { data, error } = await sb.rpc("admin_queue", { p_status: status, p_from: ab, p_limit: 300 });
+  const { data, error } = await sb.rpc("admin_queue", { p_status: status, p_from: ab, p_limit: 300, p_spiel: adminSpiel() || null });
   if (error) return meldung(error.message, true);
   await zahlLaden();
   llmLaden().catch((e) => meldung(`${T("admin.llm_hilfe")}: ${e.message || e}`, true));
-  $("stand").textContent = T("admin.stand", { zeit: new Date().toLocaleTimeString(WIEWEIT_SPRACHE, { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" }) });
+  $("stand").textContent = T("admin.stand", { zeit: new Date().toLocaleTimeString(WIEWEIT_SPRACHE, { timeZone: adminZone(), hour: "2-digit", minute: "2-digit" }) });
 
   // grupe: dan → paket (Hin 1–2 … Rück 7–8, isto kao LLM-Hilfe) → pitanje po poziciji
   const tage = new Map(); // datum → Map(paket → Map(pitanje → zeilen))
@@ -224,7 +286,7 @@ async function gruppeBauen(zeilen) {
 function zeileBauen(r, f, dlId) {
   const antworten = new Set(f.antworten || []);
   const name = el("input", {
-    value: r.canonical || (r.status === "pending" && r.vorschlag === "neu" && r.vorschlag_antwort) || r.sample,
+    value: r.canonical || (r.status === "pending" && (r.vorschlag === "neu" || r.vorschlag === "heute") && r.vorschlag_antwort) || r.sample,
     list: dlId,
     title: T("admin.name_titel"),
   });
@@ -345,7 +407,7 @@ const gruppeVon = (r) => (r.richtung === "hin" ? 0 : 4) + Math.ceil(r.position /
 let llmOffen = new Map(); // grupa → otvoreni upisi bez prijedloga
 
 async function llmLaden() {
-  const { data, error } = await sb.rpc("admin_queue", { p_status: "pending", p_from: null, p_limit: 2000 });
+  const { data, error } = await sb.rpc("admin_queue", { p_status: "pending", p_from: null, p_limit: 2000, p_spiel: adminSpiel() || null });
   if (error) throw error;
   llmOffen = new Map(GRUPPEN.map((x) => [x.g, []]));
   for (const r of data) if (!r.vorschlag && r.position) llmOffen.get(gruppeVon(r))?.push(r);
@@ -404,7 +466,8 @@ async function promptKopieren(x, roh) {
   }
   const text = [
     // Sprint 37: upute za LLM iz texte/ (format ID|art|… i riječi alias/neu/falsch/sicher čita antwortLesen – ne mijenjati u prijevodu)
-    ...T("admin.llm_prompt").split("\n"),
+    // 45-01b2: u prompt ide igra (jezik); vrsta „heute“ je nova u formatu
+    ...T("admin.llm_prompt", { spiel: sprachName((ADMIN_SPIELE.find((s) => s.id === adminSpiel()) ?? ADMIN_SPIELE[0])?.sprache || "de-DE") }).split("\n"),
     ...bloecke.flatMap((b) => [b, ""]),
   ].join("\n");
   try {

@@ -18,5 +18,9 @@ Odluka Kresimira 25. 11. 2026: **tekst sučelja nikad izravno u kodu.** Komponen
 - Posebne skupine: `server.<kod>` (kodovi grešaka servera `fahrt`), `fahrzeug.<id>`, `stufe.<id>`, `erfolg.<id>.name|text`,
   `erfolg_gruppe.<ključ>` (nazivi iz content/ po id-u), `worker.*` / `bahnhof.*` (javne stranice), `klient.*` (skripta u pregledniku na
   stranicama Workera), `admin.*` (admin stranica – nakon promjene `npm run texte:admin`, koji piše `admin/texte.js`).
+- **Prompt za KI-moderaciju uvijek na jeziku IGRE, nikad na jeziku sučelja (odluka Kresimira 29. 11. 2026):** `admin.llm_prompt`, `admin.p_frage`,
+  `admin.p_grenzen`, `admin.p_liste`, `admin.p_eingaben`, `admin.p_spieler`, `admin.auch` admin-app čita preko `tIn(jezikIgre, …)`. Zato ti ključevi
+  moraju biti prevedeni u datoteci svakog jezika igre (fr-FR, it-IT …); u datoteci „samo admin“ (`_nur_admin`) se za prompt ne koriste.
+  Format odgovora (`ID|art|Antwort|sicher|Grund`) i riječi `alias`, `neu`, `heute`, `falsch`, `sicher`, `unsicher` se **ne prevode**.
 - Provjera: `npm run texte:pruefen` (u `web/`) – njemački tekst koji je ostao u kodu, nekorišteni ključevi, ključevi drugih jezika kojih nema
   u de-DE, vozila/Erfolgi iz content/ bez teksta.

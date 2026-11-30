@@ -1,36 +1,1432 @@
-Nastavljamo rad na projektu „Wie weit?“ (dnevni kviz za DACH, wieweit.com). Projektna mapa na mom računalu:
-C:\B_U_26\wieweit-eu (spojena kao wieweit-eu). Komunikacija na hrvatskom.
-
-Prije rada pročitaj:
-
-- B_App/CLAUDE.md (pravila za kod i sadržaj)
-- A_Doku/AA_Strategija/wie-weit-stanje.md (stanje projekta; u projektu claude/wieweit-stanje.md)
-- A_Doku/AC_Sprint/README.md (tablica sprintova)
-- zadnji sprintovi: A_Doku/AC_Sprint/37-07_Sprint_Erfolge_Katalog_v2.md, 37-08_Sprint_Proslava_Erfolge_Seite.md,
-  37-09_Sprint_Partner.md (u projektu claude/37-07…, 37-08…, 37-09…)
-
-Stalna pravila:
-
-- Ne testirati (build, preglednik) ako to izričito ne tražim; nakon svakog koraka napiši mi testnu listu.
-- Git radim samo ja – ti ne pokrećeš nikakve git naredbe (ni git status ni git --version).
-- Deploy (Supabase, Cloudflare), SQL Editor i npm install radim ja; ti pripremaš migracije i provjeravaš ih na
-  lokalnom Postgresu 16 u svom kontejneru.
-- Tajne (ključevi, lozinke) nikad u chat.
-- Ništa ne brisati – premještanje u B_App/_tmp je u redu.
-- Odluke donosimo zajedno; tvoj prijedlog nije odluka. Kod velikih zahvata prvo dokument sprinta, gradiš nakon moje potvrde.
-- Tekstovi nikad u kodu – samo web/texte/de-DE.json (npm run texte:pruefen, npm run texte:admin).
-- Pravilo 1.7: minimalan tekst u igri; ⓘ najviše 1–2 rečenice.
-- Nakon svakog koraka ažuriraj dokument sprinta, stanje projekta i dokumente u projektu (claude/…).
-- Provjere koje smiješ pokretati: tsc (web, worker), texte:pruefen, lokalni SQL.
-
-Gdje smo (27. 11. 2026): 37-06 do 37-09 su izvedeni i SQL je pokrenut. 37-09 Partner radi (admin, upload loga u
-Storage, logo partnera u igri umjesto ikone vozila). Otvoreni testovi: proslava (37-08), PDF/CSV izvještaji i Mediadaten
-(37-09), standardni TKP, vozila ispod karte na početnoj, 3D ikone vozila, red liga na Heute, katalog i Andenken (37-07),
-javna stranica /de/erfolge/ (Worker), ostatak testnih lista 37-05 i 37-06. Provjeriti jesu li deploy `fahrt` i
-`npm run supabase:duell` iz Sprintova 25–32 napravljeni.
-
-Kasnije: Werber (praćenje pozivnica), poveznica „Alle Erfolge“ na javnu stranicu, veća slika za dijeljenje Erfolga,
-logo partnera u „Alle Antworten“ i na Wegweiseru, stranica „Partner werden“, Sprint 33 (test s ljudima i njemački
-tekstovi), 34, 35/36 (objava); prije 35 odluka o pretplati.
-
-Prvo mi ukratko reci što si pročitao i što predlažeš za danas, pa krećemo.
+[
+[
+"04.04.02_001",
+"dazu",
+"leicht",
+"Welches Mittelgebirge in Baden-Württemberg ist für Kuckucksuhren, Kirschtorte und den Feldberg bekannt?",
+"Das Mittelgebirge im Südwesten mit dem Feldberg als höchstem Gipfel ist berühmt für Kuckucksuhren und Kirschtorte.",
+[
+[
+"Odenwald",
+"Der Odenwald liegt weiter nördlich zwischen Main, Rhein und Neckar."
+],
+[
+"Spessart",
+"Der Spessart ist ein Mittelgebirge in Bayern und Hessen, nicht in Baden-Württemberg."
+],
+[
+"Kellerwald",
+"Der Kellerwald liegt in Nordhessen und hat keine Kuckucksuhren-Tradition."
+]
+],
+"Schwarzwald"
+],
+[
+"04.04.02_003",
+"dazu",
+"mittel",
+"Welches große zusammenhängende Gebiet in Rheinland-Pfalz bildet gemeinsam mit den Nordvogesen ein grenzüberschreitendes Biosphärenreservat?",
+"Das Biosphärenreservat Pfälzerwald-Nordvogesen liegt auf beiden Seiten der deutsch-französischen Grenze.",
+[
+[
+"Odenwald",
+"Der Odenwald liegt zwischen Main und Neckar, nicht an der französischen Grenze."
+],
+[
+"Schwarzwald",
+"Der Schwarzwald grenzt an den Rhein und Frankreich, bildet aber kein gemeinsames Biosphärenreservat mit den Vogesen."
+],
+[
+"Thüringer Wald",
+"Der Thüringer Wald liegt in Mitteldeutschland, weit entfernt von Frankreich."
+]
+],
+"Pfälzerwald"
+],
+[
+"04.04.02_004",
+"dazu",
+"mittel",
+"Auf welchem Höhenzug im Freistaat mit Erfurt als Hauptstadt verläuft der berühmte Rennsteig-Wanderweg?",
+"Der Rennsteig führt auf dem Kamm des Höhenzugs über mehr als hundert Kilometer von Hörschel bis Blankenstein.",
+[
+[
+"Spessart",
+"Im Spessart verläuft der Eselsweg als bekannter Höhenweg, nicht der Rennsteig."
+],
+[
+"Odenwald",
+"Im Odenwald gibt es den Nibelungensteig, aber keinen Rennsteig."
+],
+[
+"Schorfheide",
+"Die Schorfheide ist flach und liegt in Brandenburg."
+]
+],
+"Thüringer_Wald"
+],
+[
+"04.04.02_005",
+"dazu",
+"leicht",
+"In welchem Höhenzug steht das Hermannsdenkmal bei Detmold?",
+"Das Hermannsdenkmal erinnert an die Schlacht gegen die Römer und steht auf der Grotenburg bei Detmold.",
+[
+[
+"Odenwald",
+"Im Odenwald steht das Hermannsdenkmal nicht, dafür gibt es die Burg Frankenstein."
+],
+[
+"Spessart",
+"Im Spessart gibt es Schlösser wie Mespelbrunn, aber kein Hermannsdenkmal."
+],
+[
+"Kellerwald",
+"Der Kellerwald liegt in Hessen, weit südlich von Detmold."
+]
+],
+"Teutoburger_Wald"
+],
+[
+"04.04.02_006",
+"dazu",
+"mittel",
+"Welches Mittelgebirge im Main-Viereck ist für alte Eichen und eine Räubergeschichte von Wilhelm Hauff bekannt?",
+"Hauffs Erzählung „Das Wirtshaus im Spessart“ machte das Gebirge im bayerisch-hessischen Main-Viereck bekannt.",
+[
+[
+"Odenwald",
+"Der Odenwald ist mit Siegfried-Sagen verbunden, nicht mit Hauffs Wirtshaus."
+],
+[
+"Pfälzerwald",
+"Der Pfälzerwald liegt weiter südwestlich in Rheinland-Pfalz."
+],
+[
+"Kellerwald",
+"Der Kellerwald liegt in Nordhessen und gehört nicht zum Main-Viereck."
+]
+],
+"Spessart"
+],
+[
+"04.04.02_007",
+"dazu",
+"mittel",
+"Welches Mittelgebirge reicht von der Bergstraße bei Darmstadt und Heidelberg bis zum Main?",
+"Das Mittelgebirge liegt in Hessen, Baden-Württemberg und Bayern und fällt im Westen zur Bergstraße ab.",
+[
+[
+"Thüringer Wald",
+"Der Thüringer Wald liegt in Thüringen und nicht an der Bergstraße."
+],
+[
+"Kellerwald",
+"Der Kellerwald gehört zu Nordhessen und liegt weit nördlich."
+],
+[
+"Teutoburger Wald",
+"Der Teutoburger Wald liegt in Nordrhein-Westfalen und Niedersachsen."
+]
+],
+"Odenwald"
+],
+[
+"04.04.02_008",
+"dazu",
+"schwer",
+"Welches hessische Mittelgebirge am Edersee gehört mit seinen alten Buchenbeständen zum UNESCO-Weltnaturerbe?",
+"Die alten Buchenbestände am Edersee gehören seit 2011 zum UNESCO-Weltnaturerbe der Alten Buchenwälder.",
+[
+[
+"Odenwald",
+"Der Odenwald ist ein Naturpark und kein Teil des Weltnaturerbes."
+],
+[
+"Schwarzwald",
+"Der Schwarzwald hat keine UNESCO-Naturerbe-Buchenwälder."
+],
+[
+"Spessart",
+"Der Spessart ist für Eichen bekannt und nicht Teil des Buchen-Weltnaturerbes."
+]
+],
+"Kellerwald"
+],
+[
+"04.04.02_009",
+"dazu",
+"mittel",
+"Welcher Nationalpark in Thüringen ist für Urwald-Buchen und einen berühmten Baumkronenpfad bekannt?",
+"Der Nationalpark in Westthüringen schützt Buchenurwald und bietet einen Baumkronenpfad für Besucher.",
+[
+[
+"Spessart",
+"Der Spessart liegt in Bayern und Hessen und ist kein Nationalpark."
+],
+[
+"Kellerwald",
+"Der Kellerwald liegt in Hessen, nicht in Thüringen."
+],
+[
+"Odenwald",
+"Der Odenwald ist ein Naturpark in Hessen, Bayern und Baden-Württemberg, aber kein Nationalpark."
+]
+],
+"Nationalpark_Hainich"
+],
+[
+"04.04.02_013",
+"dazu",
+"schwer",
+"Welches Naturpark-Gebiet liegt zwischen Mulde und Elbe nördlich von Leipzig und Halle?",
+"Der Naturpark liegt in Sachsen und Sachsen-Anhalt zwischen den Flüssen Mulde und Elbe.",
+[
+[
+"Schorfheide",
+"Die Schorfheide liegt in Brandenburg nördlich von Berlin."
+],
+[
+"Lüneburger Heide",
+"Die Lüneburger Heide liegt in Niedersachsen südlich von Hamburg."
+],
+[
+"Sachsenwald",
+"Der Sachsenwald liegt bei Hamburg in Schleswig-Holstein."
+]
+],
+"Dübener_Heide"
+],
+[
+"04.04.02_015",
+"dazu",
+"schwer",
+"Welches Schutzgebiet in Mecklenburg-Vorpommern umfasst Seen, Kiefern und Moore rund um Deutschlands größten Binnensee?",
+"Das Schutzgebiet liegt in Mecklenburg-Vorpommern und schützt Seen, Kiefern und Moore in der Seenplatte.",
+[
+[
+"Schorfheide",
+"Die Schorfheide liegt in Brandenburg und ist ein Biosphärenreservat."
+],
+[
+"Hainich",
+"Der Hainich ist ein Nationalpark in Thüringen mit Buchenurwald."
+],
+[
+"Kellerwald",
+"Der Kellerwald liegt in Hessen und schützt Buchenbestände."
+]
+],
+"Müritz-Nationalpark"
+],
+[
+"04.04.02_020",
+"dazu",
+"schwer",
+"Welcher Höhenzug in Franken liegt zwischen Würzburg und Nürnberg und ist für Buchen sowie Weinbau am Rand bekannt?",
+"Der Höhenzug liegt zwischen Main und Aisch und fällt im Westen zum Weinland am Main ab.",
+[
+[
+"Spessart",
+"Der Spessart liegt im Nordwesten Bayerns, westlich von Würzburg."
+],
+[
+"Odenwald",
+"Der Odenwald liegt westlich und gehört zu mehreren Bundesländern."
+],
+[
+"Kellerwald",
+"Der Kellerwald liegt in Nordhessen und nicht in Franken."
+]
+],
+"Steigerwald"
+],
+[
+"04.04.02_010",
+"dazu",
+"mittel",
+"In welchem nordhessischen Gebiet steht die Sababurg, die als Dornröschenschloss gilt?",
+"Die Sababurg im Norden Hessens gilt als Schauplatz des Märchens Dornröschen der Brüder Grimm.",
+[
+[
+"Kellerwald",
+"Im Kellerwald liegt der Edersee, nicht die Sababurg."
+],
+[
+"Odenwald",
+"Der Odenwald liegt weiter südlich und hat die Burg Frankenstein."
+],
+[
+"Spessart",
+"Im Spessart steht das berühmte Wasserschloss Mespelbrunn, nicht die Sababurg."
+]
+],
+"Reinhardswald"
+],
+[
+"04.04.02_011",
+"dazu",
+"mittel",
+"In welchem grünen Berliner Revier liegt der Teufelsberg mit seiner früheren Abhörstation?",
+"Der Teufelsberg ist ein Trümmerberg im Südwesten Berlins, auf dem früher US-Radaranlagen standen.",
+[
+[
+"Schorfheide",
+"Die Schorfheide liegt in Brandenburg nördlich von Berlin."
+],
+[
+"Dresdner Heide",
+"Die Dresdner Heide liegt bei Dresden in Sachsen, weit entfernt von Berlin."
+],
+[
+"Sachsenwald",
+"Der Sachsenwald liegt bei Hamburg in Schleswig-Holstein."
+]
+],
+"Grunewald"
+],
+[
+"04.04.02_012",
+"dazu",
+"schwer",
+"Welches Gebiet nördlich von Berlin war Jagdrevier der Nazi- und DDR-Prominenz und ist heute UNESCO-Biosphärenreservat?",
+"Göring und später die DDR-Führung jagten hier, heute ist es Teil des Biosphärenreservats Schorfheide-Chorin.",
+[
+[
+"Dübener Heide",
+"Die Dübener Heide liegt südlich von Berlin zwischen Mulde und Elbe."
+],
+[
+"Dresdner Heide",
+"Die Dresdner Heide liegt bei Dresden in Sachsen und war kein Jagdrevier der Nazi-Größen."
+],
+[
+"Sachsenwald",
+"Der Sachsenwald liegt bei Hamburg in Schleswig-Holstein."
+]
+],
+"Schorfheide"
+],
+[
+"04.04.02_014",
+"dazu",
+"leicht",
+"Welche Landschaft rund um den Wilseder Berg in Niedersachsen leuchtet im Spätsommer lila und ist für Schnucken bekannt?",
+"Die Landschaft südlich von Hamburg ist für lila Blüte und Heidschnucken berühmt, der Wilseder Berg ist ihr höchster Punkt.",
+[
+[
+"Reinhardswald",
+"Der Reinhardswald ist ein Mittelgebirge in Nordhessen ohne Heideblüte."
+],
+[
+"Spessart",
+"Der Spessart ist ein Mittelgebirge in Bayern und kein Heidegebiet."
+],
+[
+"Sachsenwald",
+"Der Sachsenwald ist ein Gebiet bei Hamburg, aber ohne Heideflächen."
+]
+],
+"Lüneburger_Heide"
+],
+[
+"04.04.02_017",
+"dazu",
+"schwer",
+"Welches große zusammenhängende Gebiet liegt östlich von München und zählt zu den größten geschlossenen Waldgebieten Süddeutschlands?",
+"Das Gebiet östlich der bayerischen Landeshauptstadt ist ein Erholungsgebiet mit viel Fichte und Buche.",
+[
+[
+"Grunewald",
+"Der Grunewald liegt in Berlin und nicht in Bayern östlich von München."
+],
+[
+"Dresdner Heide",
+"Die Dresdner Heide liegt bei Dresden in Sachsen und nicht bei München."
+],
+[
+"Odenwald",
+"Der Odenwald liegt nördlich in Hessen, Bayern und Baden-Württemberg."
+]
+],
+"Ebersberger_Forst"
+],
+[
+"04.04.02_018",
+"dazu",
+"schwer",
+"Welches große Naherholungsgebiet nördlich der sächsischen Landeshauptstadt ist eines der größten zusammenhängenden Waldgebiete Sachsens?",
+"Das Naherholungsgebiet liegt nördlich der Elbestadt und ist ein beliebtes Ausflugsziel mit Kiefern und Buchen.",
+[
+[
+"Dübener Heide",
+"Die Dübener Heide liegt bei Leipzig, nicht bei Dresden."
+],
+[
+"Schorfheide",
+"Die Schorfheide liegt in Brandenburg nördlich von Berlin."
+],
+[
+"Spessart",
+"Der Spessart liegt in Bayern und Hessen, weit westlich von Dresden."
+]
+],
+"Dresdner_Heide"
+],
+[
+"04.04.02_019",
+"dazu",
+"schwer",
+"In welchem Schleswig-Holsteiner Gebiet bei Hamburg liegt Friedrichsruh, der Altersruhesitz Otto von Bismarcks?",
+"In Friedrichsruh lebte Bismarck nach seiner Entlassung, das Gebiet gehört zum Kreis Herzogtum Lauenburg.",
+[
+[
+"Schorfheide",
+"Die Schorfheide liegt in Brandenburg und nicht bei Hamburg."
+],
+[
+"Lüneburger Heide",
+"Die Lüneburger Heide liegt in Niedersachsen und hat keinen Bismarck-Sitz."
+],
+[
+"Reinhardswald",
+"Der Reinhardswald liegt in Nordhessen und hat mit Hamburg nichts zu tun."
+]
+],
+"Sachsenwald"
+],
+[
+"04.04.02_021",
+"dazu",
+"mittel",
+"Welches große grüne Areal südlich des Mains liegt in der Bankenmetropole mit dem Euroturm?",
+"Der Wald südlich des Mains gehört zur Stadt Frankfurt und zählt zu den größten Stadtwäldern Deutschlands.",
+[
+[
+"Grunewald",
+"Der Grunewald liegt am Westrand Berlins und hat mit Frankfurt nichts zu tun."
+],
+[
+"Reinhardswald",
+"Der Reinhardswald liegt in Nordhessen bei Kassel, nicht am Main."
+],
+[
+"Odenwald",
+"Der Odenwald ist ein Mittelgebirge südöstlich von Frankfurt und kein Stadtgebiet."
+]
+],
+"Frankfurter_Stadtwald"
+],
+[
+"04.04.02_002",
+"dazu",
+"mittel",
+"In welchem Mittelgebirge an der tschechischen Grenze wurde 1970 der erste deutsche Nationalpark eingerichtet?",
+"Der erste deutsche Nationalpark entstand 1970 im Grenzgebirge zu Böhmen, mit Rachel und Lusen als bekannten Bergen.",
+[
+[
+"Pfälzerwald",
+"Der Pfälzerwald liegt an der französischen Grenze und ist ein Biosphärenreservat."
+],
+[
+"Odenwald",
+"Der Odenwald ist ein Naturpark ohne Nationalpark-Status."
+],
+[
+"Spessart",
+"Der Spessart ist ein Naturpark im Westen Bayerns und liegt nicht an der tschechischen Grenze."
+]
+],
+"Nationalpark_Bayerischer_Wald"
+],
+[
+"04.04.02_022",
+"dazu",
+"schwer",
+"Welcher Höhenzug südlich der Mosel im Saarland und in Rheinland-Pfalz bildet den nordwestlichen Teil des Hunsrücks?",
+"Der Höhenzug erstreckt sich zwischen Saarland und Rheinland-Pfalz und bildet den Nordwestteil des Hunsrücks.",
+[
+[
+"Westerwald",
+"Der Westerwald liegt nordöstlich des Rheins und gehört nicht zum Hunsrück."
+],
+[
+"Solling",
+"Der Solling liegt im Weserbergland in Niedersachsen, weit entfernt vom Hunsrück."
+],
+[
+"Odenwald",
+"Der Odenwald liegt östlich des Rheins zwischen Main und Neckar."
+]
+],
+"Hochwald_(Hunsrück)"
+],
+[
+"04.04.02_023",
+"dazu",
+"schwer",
+"Welches Mittelgebirge östlich von Kassel liegt auf der Grenze zwischen Hessen und Niedersachsen?",
+"Das Mittelgebirge östlich von Kassel erstreckt sich über die Landesgrenze zwischen Hessen und Niedersachsen.",
+[
+[
+"Taunus",
+"Der Taunus liegt weit südlich bei Frankfurt und Wiesbaden."
+],
+[
+"Westerwald",
+"Der Westerwald liegt weit westlich zwischen Rhein, Lahn und Sieg."
+],
+[
+"Rothaargebirge",
+"Das Rothaargebirge liegt im Südosten von Nordrhein-Westfalen und im Westen Hessens."
+]
+],
+"Kaufunger_Wald"
+],
+[
+"04.04.02_024",
+"dazu",
+"leicht",
+"Welches Mittelgebirge ist mit dem Brocken als höchstem Gipfel Schauplatz der Hexensage zur Walpurgisnacht?",
+"In der Walpurgisnacht sollen sich Hexen auf dem Brocken treffen, dem höchsten Berg des Mittelgebirges.",
+[
+[
+"Taunus",
+"Der Taunus liegt im Rhein-Main-Gebiet und hat keine Brocken-Sage."
+],
+[
+"Westerwald",
+"Der Westerwald ist für Basalt und Töpferei bekannt, nicht für Hexen."
+],
+[
+"Rothaargebirge",
+"Das Rothaargebirge ist ein Quellgebiet von Flüssen im Sauerland."
+]
+],
+"Harz"
+],
+[
+"04.04.02_025",
+"dazu",
+"mittel",
+"In welchem Mittelgebirge in Nordrhein-Westfalen und Hessen entspringen die Flüsse Lahn, Sieg und Eder?",
+"Lahn, Sieg und Eder haben im Quellgebiet dieses Mittelgebirges ihren Ursprung, weshalb es auch Wasserscheide ist.",
+[
+[
+"Harz",
+"Im Harz entspringen unter anderem Oker und Bode, nicht Lahn und Sieg."
+],
+[
+"Solling",
+"Der Solling ist ein Weserbergland-Höhenzug und kein Quellgebiet dieser Flüsse."
+],
+[
+"Taunus",
+"Im Taunus entspringen Flüsse wie Usa und Weil, aber nicht Lahn und Sieg."
+]
+],
+"Rothaargebirge"
+],
+[
+"04.04.02_028",
+"dazu",
+"schwer",
+"Welches Mittelgebirge im äußersten Nordosten Bayerns grenzt an Thüringen und war für die Flößerei bekannt?",
+"Das Mittelgebirge im Nordosten Bayerns war lange Zentrum der Flößerei, bei der Stämme über die Flüsse transportiert wurden.",
+[
+[
+"Spessart",
+"Der Spessart liegt im Nordwesten Bayerns und grenzt an Hessen."
+],
+[
+"Taunus",
+"Der Taunus liegt in Hessen und Rheinland-Pfalz und nicht in Bayern."
+],
+[
+"Hunsrück",
+"Der Hunsrück liegt in Rheinland-Pfalz und im Saarland."
+]
+],
+"Frankenwald"
+],
+[
+"04.04.02_029",
+"dazu",
+"schwer",
+"Welches Grenzgebirge in Ostbayern liegt zwischen Fichtelgebirge und Böhmerwald an der tschechischen Grenze?",
+"Das Mittelgebirge in der Oberpfalz liegt an der Grenze zu Tschechien und bildet einen Naturpark.",
+[
+[
+"Spessart",
+"Der Spessart liegt im Westen Bayerns, weit entfernt von Tschechien."
+],
+[
+"Taunus",
+"Der Taunus liegt in Hessen und grenzt nicht an Tschechien."
+],
+[
+"Hunsrück",
+"Der Hunsrück liegt im Westen Deutschlands zwischen Mosel, Nahe und Rhein, weit weg von Tschechien."
+]
+],
+"Oberpfälzer_Wald"
+],
+[
+"04.04.02_030",
+"dazu",
+"mittel",
+"Welches Mittelgebirge zwischen Rhein, Lahn und Sieg ist für Basalt, Töpferei im Kannenbäckerland und raues Klima bekannt?",
+"Im Kannenbäckerland am Rand dieses Mittelgebirges werden seit Jahrhunderten Tonwaren gebrannt.",
+[
+[
+"Harz",
+"Der Harz liegt in Mitteldeutschland und ist für Bergbau und Brocken bekannt."
+],
+[
+"Spessart",
+"Der Spessart liegt östlich des Rheins im Main-Viereck."
+],
+[
+"Odenwald",
+"Der Odenwald liegt weiter südlich zwischen Main und Neckar."
+]
+],
+"Westerwald"
+],
+[
+"04.04.02_031",
+"dazu",
+"leicht",
+"Welches Mittelgebirge zwischen Main und Lahn nordwestlich von Frankfurt ist für Heilbäder wie Bad Homburg bekannt?",
+"Das Mittelgebirge im Rhein-Main-Gebiet ist reich an Mineralquellen, darauf gründen Kurorte wie Bad Homburg.",
+[
+[
+"Harz",
+"Der Harz liegt weit nordöstlich in Niedersachsen und Sachsen-Anhalt."
+],
+[
+"Thüringer Wald",
+"Der Thüringer Wald liegt in Thüringen und ist für den Rennsteig bekannt."
+],
+[
+"Rothaargebirge",
+"Das Rothaargebirge liegt nördlich im Sauerland und Siegerland."
+]
+],
+"Taunus"
+],
+[
+"04.04.02_032",
+"dazu",
+"mittel",
+"Welches Mittelgebirge zwischen Mosel, Nahe und Rhein ist für den Räuber Schinderhannes bekannt?",
+"Der Räuberhauptmann Schinderhannes trieb Ende des 18. Jahrhunderts in dieser Gegend sein Unwesen.",
+[
+[
+"Westerwald",
+"Der Westerwald liegt östlich des Rheins und ist für Basalt bekannt."
+],
+[
+"Odenwald",
+"Der Odenwald liegt in Hessen und Baden-Württemberg, nicht an der Mosel."
+],
+[
+"Harz",
+"Der Harz liegt weit im Nordosten und ist für Hexensagen bekannt."
+]
+],
+"Hunsrück"
+],
+[
+"04.04.02_033",
+"dazu",
+"schwer",
+"Welcher bewaldete Höhenzug im Nordosten des Hunsrücks erstreckt sich nördlich der Nahe?",
+"Der Höhenzug im Nordosten des Hunsrücks liegt nördlich der Nahe und gibt einem Naturpark den Namen.",
+[
+[
+"Bienwald",
+"Der Bienwald liegt in der Südpfalz an der französischen Grenze."
+],
+[
+"Kellerwald",
+"Der Kellerwald liegt in Hessen und gehört nicht zum Hunsrück."
+],
+[
+"Spessart",
+"Der Spessart liegt im Main-Viereck und gehört nicht zum Hunsrück."
+]
+],
+"Soonwald"
+],
+[
+"04.04.02_034",
+"dazu",
+"schwer",
+"Welcher bewaldete Höhenrücken im Hunsrück liegt bei der Edelsteinstadt Oberstein?",
+"Der Höhenrücken im südwestlichen Hunsrück liegt oberhalb der Edelsteinstadt an der Nahe.",
+[
+[
+"Bienwald",
+"Der Bienwald liegt weit südlich in der Südpfalz an der Grenze zu Frankreich."
+],
+[
+"Kellerwald",
+"Der Kellerwald liegt in Nordhessen und hat mit Edelsteinen nichts zu tun."
+],
+[
+"Spessart",
+"Der Spessart liegt im Main-Viereck, nicht im Hunsrück."
+]
+],
+"Idarwald"
+],
+[
+"04.04.02_035",
+"dazu",
+"schwer",
+"Welcher bewaldete Höhenzug am linken Rheinufer liegt dem Rüdesheimer Niederwald gegenüber?",
+"Der Höhenzug liegt am linken Rheinufer und markiert den Eingang des Mittelrheintals bei der Nahe-Mündung.",
+[
+[
+"Westerwald",
+"Der Westerwald liegt rechts des Rheins weiter nördlich."
+],
+[
+"Harz",
+"Der Harz liegt weit entfernt in Mitteldeutschland."
+],
+[
+"Odenwald",
+"Der Odenwald liegt rechts des Rheins und weiter südlich."
+]
+],
+"Binger_Wald"
+],
+[
+"04.04.02_037",
+"dazu",
+"schwer",
+"Welches große Gebiet zwischen Stuttgart und Tübingen war 1972 der erste Naturpark Baden-Württembergs?",
+"Der Naturpark zwischen Stuttgart und Tübingen wurde 1972 als erster seiner Art in Baden-Württemberg ausgewiesen.",
+[
+[
+"Schurwald",
+"Der Schurwald liegt östlich von Stuttgart zwischen Neckar und Fils."
+],
+[
+"Mainhardter Wald",
+"Der Mainhardter Wald liegt im Nordosten Baden-Württembergs bei Heilbronn."
+],
+[
+"Odenwald",
+"Der Odenwald liegt im Norden zwischen Main und Neckar."
+]
+],
+"Naturpark_Schönbuch"
+],
+[
+"04.04.02_038",
+"dazu",
+"schwer",
+"Welcher Höhenzug erstreckt sich östlich von Stuttgart zwischen Neckar und Fils bis nach Göppingen?",
+"Der Höhenzug liegt zwischen Neckar und Fils und reicht von Esslingen bis in die Gegend um Göppingen.",
+[
+[
+"Schönbuch",
+"Der Schönbuch liegt südwestlich von Stuttgart zwischen Stuttgart und Tübingen."
+],
+[
+"Welzheimer Wald",
+"Der Welzheimer Wald liegt nordöstlich zwischen Rems und Murr."
+],
+[
+"Odenwald",
+"Der Odenwald liegt weit im Norden und gehört zu Hessen, Bayern und Baden-Württemberg."
+]
+],
+"Schurwald"
+],
+[
+"04.04.02_039",
+"dazu",
+"schwer",
+"Welcher Höhenzug liegt zwischen Rems und Murr östlich von Winnenden und Backnang?",
+"Der Höhenzug zwischen Rems und Murr ist Teil eines Naturparks und von Limes-Spuren durchzogen.",
+[
+[
+"Schönbuch",
+"Der Schönbuch liegt weit südwestlich bei Tübingen."
+],
+[
+"Odenwald",
+"Der Odenwald liegt im Norden Baden-Württembergs und Hessens."
+],
+[
+"Spessart",
+"Der Spessart liegt in Bayern und Hessen und nicht in der Region Stuttgart."
+]
+],
+"Welzheimer_Wald"
+],
+[
+"04.04.02_041",
+"dazu",
+"schwer",
+"Welches große, kiefernreiche Revier umgibt die fränkische Stadt mit dem Christkindlesmarkt?",
+"Das Revier umgibt die fränkische Großstadt und besteht überwiegend aus Kiefern auf sandigen Böden.",
+[
+[
+"Spessart",
+"Der Spessart liegt im Westen Bayerns im Main-Viereck."
+],
+[
+"Odenwald",
+"Der Odenwald liegt im Nordwesten und gehört mehreren Bundesländern."
+],
+[
+"Perlacher Forst",
+"Der Perlacher Forst liegt in München und nicht in Mittelfranken."
+]
+],
+"Nürnberger_Reichswald"
+],
+[
+"04.04.02_026",
+"dazu",
+"schwer",
+"Welches Waldgebiet am Möhnesee im Sauerland zählt zu den größten zusammenhängenden Wäldern Nordrhein-Westfalens?",
+"Das große Waldgebiet am Möhnesee im Sauerland gilt als eine der größten zusammenhängenden Waldflächen des Landes.",
+[
+[
+"Westerwald",
+"Der Westerwald liegt in Rheinland-Pfalz, Hessen und NRW südlich des Siegerlands."
+],
+[
+"Taunus",
+"Der Taunus liegt im Rhein-Main-Gebiet in Hessen, weit entfernt vom Sauerland."
+],
+[
+"Hunsrück",
+"Der Hunsrück liegt in Rheinland-Pfalz und im Saarland."
+]
+],
+"Arnsberger_Wald"
+],
+[
+"04.04.02_036",
+"dazu",
+"schwer",
+"Welches große zusammenhängende Gebiet liegt in der Südpfalz an der Grenze zum Elsass nahe Wörth?",
+"Das zusammenhängende Gebiet liegt in der Südpfalz an der französischen Grenze und zählt zu den größten der Region.",
+[
+[
+"Westerwald",
+"Der Westerwald liegt weit nördlich zwischen Rhein, Lahn und Sieg."
+],
+[
+"Soonwald",
+"Der Soonwald liegt im Hunsrück nördlich der Nahe und nicht in der Pfalz."
+],
+[
+"Kellerwald",
+"Der Kellerwald liegt im Norden Hessens, nicht in der Pfalz."
+]
+],
+"Bienwald"
+],
+[
+"04.04.02_040",
+"dazu",
+"schwer",
+"Welcher Höhenzug im Nordosten Baden-Württembergs liegt zwischen Heilbronn und Schwäbisch Hall?",
+"Der Höhenzug im Nordosten Baden-Württembergs liegt zwischen Heilbronn und Schwäbisch Hall und gehört zum Naturpark Schwäbisch-Fränkischer Wald.",
+[
+[
+"Schönbuch",
+"Der Schönbuch liegt im Südwesten bei Tübingen, weit weg von Heilbronn."
+],
+[
+"Schurwald",
+"Der Schurwald liegt östlich von Stuttgart bei Esslingen und Göppingen."
+],
+[
+"Odenwald",
+"Der Odenwald liegt weiter nördlich, nicht zwischen Heilbronn und Hall."
+]
+],
+"Mainhardter_Wald"
+],
+[
+"04.04.02_042",
+"dazu",
+"schwer",
+"Welches Naherholungsgebiet im Südosten der bayerischen Landeshauptstadt wird von Joggern, Reitern und Radfahrern genutzt?",
+"Der Perlacher Forst erstreckt sich im Münchner Südosten rund um den Stadtteil Neuperlach und ist ein beliebter Stadtwald.",
+[
+[
+"Grunewald",
+"Der Grunewald liegt im Westen von Berlin und nicht im Raum München."
+],
+[
+"Dresdner Heide",
+"Die Dresdner Heide liegt nördlich von Dresden in Sachsen."
+],
+[
+"Eilenriede",
+"Die Eilenriede liegt mitten in Hannover und ist ein Stadtforst."
+]
+],
+"Perlacher_Forst"
+],
+[
+"04.04.02_043",
+"dazu",
+"schwer",
+"Welches umzäunte frühere Jagdrevier im Südwesten Münchens ist für sein Wildgehege und eine historische Mauer bekannt?",
+"Der frühere königliche Jagdbezirk im Südwesten Münchens ist von einer historischen Mauer umgeben und beherbergt Wildgehege.",
+[
+[
+"Grunewald",
+"Der Grunewald liegt in Berlin und nicht in Bayern."
+],
+[
+"Eilenriede",
+"Die Eilenriede liegt in Hannover in Niedersachsen."
+],
+[
+"Königsforst",
+"Der Königsforst liegt östlich von Köln in Nordrhein-Westfalen."
+]
+],
+"Forstenrieder_Park"
+],
+[
+"04.04.02_045",
+"dazu",
+"schwer",
+"Welches Gebiet im Allgäu bei der größten Stadt der Region ist ein beliebtes Naherholungsziel?",
+"Der Kemptener Wald liegt im Oberallgäu rund um die Stadt Kempten und ist ein großes zusammenhängendes Waldgebiet.",
+[
+[
+"Solling",
+"Der Solling liegt im Weserbergland in Niedersachsen und nicht im Allgäu."
+],
+[
+"Darßwald",
+"Der Darßwald liegt an der Ostsee in Mecklenburg-Vorpommern."
+],
+[
+"Tegeler Forst",
+"Der Tegeler Forst liegt in Berlin und nicht in Bayern."
+]
+],
+"Kemptener_Wald"
+],
+[
+"04.04.02_046",
+"nicht_dazu",
+"mittel",
+"Welches dieser Waldgebiete liegt NICHT im Bundesland Hessen?",
+"Der Solling liegt im Weserbergland in Niedersachsen und bildet mit dem Vogler einen Naturpark.",
+[
+[
+"Reinhardswald",
+"Der Reinhardswald liegt nördlich von Kassel in Nordhessen und ist durch die Sababurg bekannt."
+],
+[
+"Kellerwald",
+"Der Kellerwald liegt in Nordhessen am Edersee und ist Teil des Nationalparks Kellerwald-Edersee."
+],
+[
+"Burgwald",
+"Der Burgwald liegt in Mittelhessen zwischen Marburg und Frankenberg."
+]
+],
+"Solling"
+],
+[
+"04.04.02_047",
+"dazu",
+"schwer",
+"Welcher Höhenzug südwestlich von Hannover bei Springe war einst Steinkohle-Revier?",
+"Der Höhenzug südwestlich von Hannover ist ein Ort früheren Steinkohlenbergbaus, etwa bei Barsinghausen.",
+[
+[
+"Solling",
+"Der Solling liegt weiter südlich im Weserbergland bei Holzminden."
+],
+[
+"Harz",
+"Der Harz liegt weit südöstlich und ist für Erzbergbau bekannt."
+],
+[
+"Taunus",
+"Der Taunus liegt in Hessen und nicht bei Hannover."
+]
+],
+"Deister"
+],
+[
+"04.04.02_049",
+"dazu",
+"schwer",
+"Welches Gebiet in der Boddenlandschaft an der Ostsee ist für vom Wind verformte Bäume am Weststrand bekannt?",
+"Die Bäume am Weststrand wachsen windgeformt als Windflüchter, das Gebiet liegt im Nationalpark der Boddenlandschaft.",
+[
+[
+"Spreewald",
+"Der Spreewald liegt im Binnenland Brandenburgs, ohne Strand."
+],
+[
+"Kottenforst",
+"Der Kottenforst liegt im Rheinland, weit weg von der Ostsee."
+],
+[
+"Solling",
+"Der Solling liegt im Weserbergland ohne Küstenbezug."
+]
+],
+"Darßer_Wald"
+],
+[
+"04.04.02_050",
+"dazu",
+"schwer",
+"Welches große Gebiet liegt östlich der größten Stadt Mecklenburg-Vorpommerns und reicht bis zur Ostsee?",
+"Die Rostocker Heide ist ein großes Waldgebiet zwischen Rostock und dem Ostseebad Graal-Müritz.",
+[
+[
+"Göhrde",
+"Die Göhrde liegt im Binnenland Niedersachsens im Wendland."
+],
+[
+"Spreewald",
+"Der Spreewald liegt in Brandenburg und nicht an der Küste."
+],
+[
+"Grunewald",
+"Der Grunewald liegt am Rand Berlins ohne Küstenbezug."
+]
+],
+"Rostocker_Heide"
+],
+[
+"04.04.02_052",
+"dazu",
+"leicht",
+"Welche Flusslandschaft in Brandenburg ist für Kahnfahrten, Gurken und die sorbische Kultur bekannt?",
+"Das Biosphärenreservat bei Lübbenau und Lübben ist für Kahnfahrten, Spreewaldgurken und sorbische Traditionen berühmt.",
+[
+[
+"Hainich",
+"Der Hainich liegt in Thüringen und ist für Buchenurwald bekannt."
+],
+[
+"Lüneburger Heide",
+"Die Lüneburger Heide liegt in Niedersachsen und ist für Heideblüte bekannt."
+],
+[
+"Harz",
+"Der Harz ist ein Mittelgebirge ohne Kanäle und Kahnfahrten."
+]
+],
+"Spreewald"
+],
+[
+"04.04.02_053",
+"dazu",
+"schwer",
+"Welches große Revier im Norden Berlins gehört zum Bezirk Reinickendorf und grenzt an einen früheren Flughafen?",
+"Das Revier im Bezirk Reinickendorf grenzt an das Gelände des früheren Flughafens im Berliner Norden.",
+[
+[
+"Grunewald",
+"Der Grunewald liegt im Südwesten Berlins und nicht in Reinickendorf."
+],
+[
+"Eilenriede",
+"Die Eilenriede liegt in Hannover, nicht in Berlin."
+],
+[
+"Schorfheide",
+"Die Schorfheide liegt in Brandenburg nördlich von Berlin."
+]
+],
+"Tegeler_Forst"
+],
+[
+"04.04.02_054",
+"dazu",
+"schwer",
+"Welches Berliner Revier liegt im Südosten der Hauptstadt und umfasst Teile rund um den Müggelsee?",
+"Das Revier im Südosten Berlins reicht bis an den Müggelsee, den größten See der Hauptstadt.",
+[
+[
+"Grunewald",
+"Der Grunewald liegt im Südwesten Berlins am Rand der Havel."
+],
+[
+"Dübener Heide",
+"Die Dübener Heide liegt weit südwestlich in Sachsen und Sachsen-Anhalt."
+],
+[
+"Eilenriede",
+"Die Eilenriede liegt in Hannover und nicht in Berlin."
+]
+],
+"Köpenicker_Forst"
+],
+[
+"04.04.02_055",
+"dazu",
+"schwer",
+"Welches Berliner Revier gehört zum westlichsten Bezirk der Hauptstadt und liegt zwischen Havel und Brandenburg?",
+"Das Revier im äußersten Westen Berlins liegt zwischen Havel und der Grenze zu Brandenburg.",
+[
+[
+"Köpenicker Forst",
+"Der Köpenicker Forst liegt im Südosten Berlins am Müggelsee."
+],
+[
+"Eilenriede",
+"Die Eilenriede liegt in Hannover und nicht in Berlin."
+],
+[
+"Schorfheide",
+"Die Schorfheide liegt in Brandenburg, nicht in Berlin."
+]
+],
+"Spandauer_Forst"
+],
+[
+"04.04.02_056",
+"dazu",
+"mittel",
+"In welchem Gebiet oberhalb von Rüdesheim am Rhein steht das Denkmal zur Reichsgründung mit der Germania?",
+"Oberhalb von Rüdesheim steht auf dem Gebiet das 1883 eingeweihte Denkmal mit der Germania-Figur.",
+[
+[
+"Westerwald",
+"Der Westerwald liegt rechts des Rheins weit nördlich von Rüdesheim."
+],
+[
+"Kottenforst",
+"Der Kottenforst liegt bei Bonn und nicht am Rheingau."
+],
+[
+"Königsforst",
+"Der Königsforst liegt bei Köln im Bergischen Land."
+]
+],
+"Niederwald_(Rheingau)"
+],
+[
+"04.04.02_059",
+"dazu",
+"schwer",
+"Welches Mittelgebirge in Hessen liegt zwischen Marburg und Frankenberg an der Eder?",
+"Der Burgwald ist ein dicht bewaldetes Mittelgebirge in den Landkreisen Marburg-Biedenkopf und Waldeck-Frankenberg.",
+[
+[
+"Spessart",
+"Der Spessart liegt in Bayern und Hessen im Main-Viereck."
+],
+[
+"Odenwald",
+"Der Odenwald liegt im Süden Hessens an Neckar und Main."
+],
+[
+"Hainich",
+"Der Hainich liegt in Thüringen und nicht in Hessen."
+]
+],
+"Burgwald"
+],
+[
+"04.04.02_060",
+"dazu",
+"schwer",
+"Welches Naherholungsgebiet liegt westlich der früheren Bundeshauptstadt am Rand der Voreifel?",
+"Das Naherholungsgebiet liegt westlich von Bonn und ist durch viele Wanderwege erschlossen.",
+[
+[
+"Königsforst",
+"Der Königsforst liegt östlich von Köln im Bergischen Land."
+],
+[
+"Eilenriede",
+"Die Eilenriede liegt in Hannover und nicht in Nordrhein-Westfalen."
+],
+[
+"Grunewald",
+"Der Grunewald liegt in Berlin und nicht im Rheinland."
+]
+],
+"Kottenforst"
+],
+[
+"04.04.02_061",
+"nicht_dazu",
+"mittel",
+"Welches dieser Waldgebiete liegt NICHT im Großraum München?",
+"Der Königsforst liegt östlich von Köln im Bergischen Land und damit weit entfernt von München.",
+[
+[
+"Perlacher Forst",
+"Der Perlacher Forst liegt im Südosten Münchens rund um den Stadtteil Neuperlach."
+],
+[
+"Forstenrieder Park",
+"Der Forstenrieder Park liegt im Südwesten Münchens und war früher ein königlicher Jagdbezirk."
+],
+[
+"Grünwalder Forst",
+"Der Grünwalder Forst liegt südlich von München bei der Gemeinde Grünwald."
+]
+],
+"Königsforst"
+],
+[
+"04.04.02_062",
+"dazu",
+"schwer",
+"Welches große Gebiet bei Kleve an der niederländischen Grenze liegt am Niederrhein?",
+"Der Reichswald bei Kleve ist eines der größten zusammenhängenden Waldgebiete am Niederrhein und grenzt an die Niederlande.",
+[
+[
+"Königsforst",
+"Der Königsforst liegt östlich von Köln und nicht am Niederrhein."
+],
+[
+"Kottenforst",
+"Der Kottenforst liegt bei Bonn weit südlich der niederländischen Grenze."
+],
+[
+"Duisburger Stadtwald",
+"Der Duisburger Stadtwald liegt im Ruhrgebiet und nicht bei Kleve."
+]
+],
+"Reichswald_(Niederrhein)"
+],
+[
+"04.04.02_063",
+"dazu",
+"schwer",
+"Welches grüne Naherholungsgebiet im Ruhrgebiet gehört zur Stadt mit dem größten Binnenhafen Europas?",
+"Das grüne Naherholungsgebiet gehört zur Ruhrgebietsstadt am Zusammenfluss von Rhein und Ruhr mit dem größten Binnenhafen Europas.",
+[
+[
+"Eilenriede",
+"Die Eilenriede liegt in Hannover und nicht im Ruhrgebiet."
+],
+[
+"Grunewald",
+"Der Grunewald liegt in Berlin und nicht im Ruhrgebiet."
+],
+[
+"Königsforst",
+"Der Königsforst liegt östlich von Köln und nicht im Ruhrgebiet."
+]
+],
+"Duisburger_Stadtwald"
+],
+[
+"04.04.02_065",
+"dazu",
+"schwer",
+"Welches Revier südwestlich von Dresden gehört zum Standort einer der ältesten forstlichen Hochschulen der Welt?",
+"Im Kurort bei Dresden wurde 1811 eine der ältesten forstlichen Ausbildungsstätten der Welt gegründet.",
+[
+[
+"Dresdner Heide",
+"Die Dresdner Heide liegt nördlich von Dresden und nicht im Südwesten."
+],
+[
+"Dübener Heide",
+"Die Dübener Heide liegt bei Leipzig und nicht bei Dresden."
+],
+[
+"Spreewald",
+"Der Spreewald liegt in Brandenburg und ist keine Forstschule."
+]
+],
+"Tharandter_Wald"
+],
+[
+"04.04.02_066",
+"dazu",
+"schwer",
+"Welches Gebiet in Mittelsachsen liegt zwischen Nossen und Freiberg?",
+"Das Gebiet liegt in Mittelsachsen zwischen den Orten Nossen und Freiberg und ist zusammenhängend bewaldet.",
+[
+[
+"Spreewald",
+"Der Spreewald liegt in Brandenburg weit nordöstlich von Mittelsachsen."
+],
+[
+"Solling",
+"Der Solling liegt im Weserbergland in Niedersachsen."
+],
+[
+"Hainich",
+"Der Hainich liegt in Westthüringen und nicht in Sachsen."
+]
+],
+"Zellwald"
+],
+[
+"04.04.02_067",
+"dazu",
+"schwer",
+"Welches Gebiet in Westsachsen liegt bei Zwickau, Werdau und Crimmitschau?",
+"Das Gebiet liegt in Westsachsen im Landkreis Zwickau bei den Städten Werdau und Crimmitschau.",
+[
+[
+"Dübener Heide",
+"Die Dübener Heide liegt nördlich von Leipzig und nicht bei Zwickau."
+],
+[
+"Dresdner Heide",
+"Die Dresdner Heide liegt nördlich von Dresden in Ostsachsen."
+],
+[
+"Hainich",
+"Der Hainich liegt in Westthüringen und nicht in Sachsen."
+]
+],
+"Werdauer_Wald"
+],
+[
+"04.04.02_044",
+"dazu",
+"schwer",
+"Welches Revier südlich von München liegt östlich der Isar bei der Gemeinde mit der Burg und den Filmstudios?",
+"Die Gemeinde mit Burg und Filmstudios liegt am Isarhochufer, das Revier schließt sich südlich von München an.",
+[
+[
+"Spreewald",
+"Der Spreewald liegt in Brandenburg südöstlich von Berlin."
+],
+[
+"Kottenforst",
+"Der Kottenforst liegt bei Bonn in Nordrhein-Westfalen."
+],
+[
+"Köpenicker Forst",
+"Der Köpenicker Forst liegt im Südosten Berlins und nicht bei München."
+]
+],
+"Grünwalder_Forst"
+],
+[
+"04.04.02_048",
+"nicht_dazu",
+"schwer",
+"Welches dieser Waldgebiete liegt NICHT in Mecklenburg-Vorpommern?",
+"Die Göhrde liegt im Wendland in Niedersachsen, hier fand 1813 eine Schlacht gegen Napoleons Truppen statt.",
+[
+[
+"Darßwald",
+"Der Darßwald liegt auf der Halbinsel Fischland-Darß-Zingst in Mecklenburg-Vorpommern."
+],
+[
+"Rostocker Heide",
+"Die Rostocker Heide liegt östlich von Rostock und damit in Mecklenburg-Vorpommern."
+],
+[
+"Stubnitz",
+"Die Stubnitz liegt auf der Insel Rügen und damit in Mecklenburg-Vorpommern."
+]
+],
+"Göhrde"
+],
+[
+"04.04.02_051",
+"dazu",
+"schwer",
+"Welches Buchenwaldgebiet auf der Insel Rügen oberhalb der Kreidefelsen ist Teil des UNESCO-Weltnaturerbes?",
+"Die alten Buchenbestände oberhalb der Kreideküste auf Rügen zählen zum UNESCO-Weltnaturerbe der Alten Buchenwälder.",
+[
+[
+"Darßwald",
+"Der Darßwald liegt auf der Halbinsel Fischland-Darß-Zingst und nicht auf Rügen."
+],
+[
+"Rostocker Heide",
+"Die Rostocker Heide liegt auf dem Festland östlich von Rostock."
+],
+[
+"Spreewald",
+"Der Spreewald liegt im Binnenland Brandenburgs und nicht auf Rügen."
+]
+],
+"Stubnitz"
+],
+[
+"04.04.02_057",
+"dazu",
+"mittel",
+"Welches Mittelgebirge bei Kassel trägt auf seinem Gipfel das Wahrzeichen Herkules?",
+"Das Herkules-Denkmal thront auf dem Mittelgebirge westlich von Kassel über dem Bergpark Wilhelmshöhe.",
+[
+[
+"Kaufunger Wald",
+"Der Kaufunger Wald liegt östlich von Kassel und trägt keine Herkules-Statue."
+],
+[
+"Solling",
+"Der Solling liegt im Weserbergland nördlich von Göttingen."
+],
+[
+"Burgwald",
+"Der Burgwald liegt in Mittelhessen bei Marburg und trägt keine Herkules-Statue."
+]
+],
+"Habichtswald"
+],
+[
+"04.04.02_058",
+"dazu",
+"schwer",
+"Welcher Höhenzug liegt bei Hannoversch Münden zwischen Weser und dem Göttinger Raum?",
+"Der Höhenzug liegt bei Hannoversch Münden im südlichen Niedersachsen und trennt Weser und Leine.",
+[
+[
+"Deister",
+"Der Deister liegt weit nördlich bei Hannover und nicht bei Hannoversch Münden."
+],
+[
+"Taunus",
+"Der Taunus liegt in Hessen und nicht im südlichen Niedersachsen."
+],
+[
+"Spessart",
+"Der Spessart liegt in Bayern und Hessen im Main-Viereck."
+]
+],
+"Bramwald"
+],
+[
+"04.04.02_064",
+"nicht_dazu",
+"mittel",
+"Welches dieser Waldgebiete liegt NICHT im Stadtgebiet der Bundeshauptstadt?",
+"Die Eilenriede ist der Stadtwald von Hannover und liegt damit weit entfernt von Berlin.",
+[
+[
+"Grunewald",
+"Der Grunewald liegt im Südwesten Berlins und gehört zu den größten Waldgebieten der Hauptstadt."
+],
+[
+"Tegeler Forst",
+"Der Tegeler Forst liegt im Berliner Bezirk Reinickendorf und gehört damit zur Hauptstadt."
+],
+[
+"Köpenicker Forst",
+"Der Köpenicker Forst liegt im Südosten Berlins am Müggelsee und ist ein Berliner Revier."
+]
+],
+"Eilenriede"
+]
+]

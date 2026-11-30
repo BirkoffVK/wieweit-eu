@@ -105,19 +105,23 @@ if (fs.existsSync(medienPfad)) {
     };
   }
 }
-const spieleInfo = (spiel.spiele ?? [{ id: "de", name: "Wie weit?", kurz: "Wie weit?", art: "haupt", pfad: "/" }]).map((s) => ({
+const spieleInfo = (spiel.spiele ?? [{ id: "de", name: "WieWeit?", kurz: "WieWeit?", art: "haupt", pfad: "/de/" }]).map((s) => ({
   id: s.id,
   name: s.name,
   kurz: s.kurz ?? s.name,
   art: s.art,
   pfad: s.pfad,
+  // 44-04: „/“ po jeziku preglednika i poddomene-ulazi (index.ts)
+  ...(s.sprache ? { sprache: s.sprache } : {}),
+  ...(s.einstieg ? { einstieg: s.einstieg } : {}),
 }));
 const orte = {};
 const karten = {};
 const kantenSpiel = {};
 for (const s of spieleInfo) {
+  // 44-07: podaci i karta svake igre po pravilu imena (data/spiele/<igra>.json, data/karte_<igra>.json – i za de)
   const sp = s.id === "de" ? spiel : lesen(path.join(WEB, "data", "spiele", `${s.id}.json`));
-  const kp = path.join(WEB, "data", s.id === "de" ? "karte_de.json" : `karte_${s.id}.json`);
+  const kp = path.join(WEB, "data", `karte_${s.id}.json`);
   const k = lesen(kp);
   const kx = [];
   const ky = [];
@@ -180,6 +184,7 @@ const daten = {
   medien,
   // Sprint 40c: verzija objave – ključ cachea (index.ts) i ?v= na stil.css/fahrt.js, da nakon deploya nitko ne vidi staru stranicu
   version: Date.now().toString(36),
+  domain: spiel.domain ?? "wieweit.com", // 44-04: content/spiele.yaml → domain (poddomene-ulazi)
   texte, // 44-01: jezici sučelja osim ugrađenog de-DE (web/texte/*.json) – src/texte.ts
 };
 fs.mkdirSync(path.join(W, "src"), { recursive: true });

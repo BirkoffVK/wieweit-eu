@@ -1,0 +1,139 @@
+# WieWeit? – Admin · Anleitung
+
+Kurz und für jeden verständlich. Wird mit jedem Teil der neuen Admin-App ergänzt (Sprint 45).
+Stand: 45-02a (Rahmen, Anmeldung, Heute, Antworten mit KI-Prüfung, Regeln mit Erfolgen, Zahlen, Partner mit Berichten, System).
+
+## Anmelden
+
+1. E-Mail und Passwort eingeben → **Weiter**.
+2. Code aus der Authenticator-App (6 Ziffern) eingeben → **Bestätigen**.
+   Beim allerersten Mal: QR-Code mit der App scannen (Google Authenticator, Microsoft Authenticator, Aegis …), dann den Code eingeben.
+3. Nur Konten aus der Liste der Admins kommen hinein.
+
+**Abmelden** oben rechts. Das **?** oben rechts öffnet die Hilfe.
+
+## Die vier Bereiche
+
+Am Computer links, auf dem Handy unten – überall gleich.
+
+| Bereich | Wofür |
+|---|---|
+| **Heute** | Was heute zu tun ist und ob das System läuft. Jede Aufgabe führt direkt dorthin. |
+| **Inhalte** | Antworten der Spieler prüfen (eine nach der anderen); sehen, wie lange Fragen und Spielplan reichen. |
+| **Spieler** | Spieler finden, Fahrscheine schenken, sperren, Daten exportieren oder löschen; gemeldete Namen ändern. |
+| **Betrieb** | Partner und Fahrzeuge, Zahlen, alle Regeln und Einstellungen, System und Protokoll. |
+
+Ein **ⓘ** neben einer Überschrift erklärt die Seite in einem Satz.
+
+## Heute
+
+- **Ampel:** grün = alles läuft · gelb = bald etwas tun (z. B. Spielplan reicht keine 14 Tage mehr, ein Nachtjob lief länger nicht) ·
+  rot = jetzt nachsehen (ein Job ist fehlgeschlagen oder der Spielplan reicht keine 3 Tage).
+- **Wartet auf dich:** offene Antworten, Partner, deren Fahrzeug in den nächsten 7 Tagen endet, Spielplan unter 30 Tagen. Klick = zur Aufgabe.
+- **Heute bisher:** aktive Spieler, Fahrten, Duelle, Antworten – live.
+
+## Inhalte › Antworten
+
+Antworten, die das Spiel nicht erkannt hat. **Zuerst prüft die KI, du nur den Rest.**
+
+### KI-Prüfung (oben, die Grundlage)
+
+Jedes Spiel (jede Sprache) für sich – bei mehreren Spielen oben das Spiel wählen.
+
+1. Ein **Paket** anklicken – je Liga eine Zeile: Bundesliga *Fragen 1–2 … 7–8*, jede Regio-Liga ein Paket (*alle Fragen*), denn auch dort
+   schreiben Spieler neue Antworten. Die Zahl = offene Antworten ohne KI-Vorschlag. Der Prompt erscheint im Feld darunter
+   (so viele Antworten, wie im Feld „Eingaben pro Prompt“ steht – 10 bis 200, vorgegeben 50; zuerst die mit den meisten Spielern).
+2. **Prompt kopieren** → in ein KI-Programm einfügen.
+3. Die ganze Antwort der KI in **das eine Feld** einfügen → **Anwenden**.
+4. Die Zahlen werden neu gezählt. Für die nächsten Antworten dasselbe Paket noch einmal anklicken.
+
+Ist die KI **sicher**, wird sofort entschieden – *Alias* (Tippfehler), *Falsch*, *Heute gültig* oder *Dauerhaft* (neue Antwort für die Liste);
+betroffene Fahrten werden neu berechnet. Unsichere Antworten bleiben unten **für dich**, mit dem Vorschlag als gelbem Knopf.
+Was die KI entschieden hat, zeigt der Filter **Von KI entschieden** – dort mit **zurück** wieder öffnen, falls etwas nicht stimmt.
+
+### Für dich (eine nach der anderen)
+
+- Oben: Frage (und was gilt), groß die Eingabe des Spielers, wie oft und von wie vielen Spielern; daneben **Ähnlich auf der Liste** und der **Vorschlag der KI** (falls vorhanden).
+- **Gilt als:** unter welchem Namen die Antwort in die Liste kommt (für *Heute gültig* und *Dauerhaft*; vorbelegt mit der Eingabe bzw. dem Vorschlag).
+- Entscheiden:
+  - **Heute gültig** (Taste 1) – nur an diesem Tag richtig.
+  - **Dauerhaft** (Taste 2) – richtig, kommt in die Liste.
+  - **Alias von …** (Taste 3) – Tippfehler oder anderes Wort für eine Antwort der Liste: suchen, anklicken (Enter = erste).
+  - **Falsch** (Taste 4).
+  Der vorgeschlagene Knopf ist gelb. Danach kommt sofort die nächste Antwort; betroffene Fahrten werden gleich neu berechnet.
+- **Rückgängig** in der Meldung oder **Strg+Z** macht die letzte Entscheidung rückgängig. **← / →** blättern.
+- **Filter:** offen / erledigt / von KI entschieden / nach Entscheidung / alle, Liga (Bundesliga oder eine Regio-Liga), ab Datum. Bei erledigten Antworten: **zurück** = wieder offen.
+
+## Spiel und Sprache
+
+Gibt es mehrere Spiele (Sprachen) oder mehrere Sprachen der Oberfläche, erscheinen oben zwei Auswahlfelder:
+**Spiel** (welches Spiel du verwaltest, „Alle Spiele“ = alle, die du darfst) und **Sprache** (Sprache der Oberfläche; bleibt für dein Konto gespeichert).
+Mit nur einem Spiel und einer Sprache sind sie ausgeblendet.
+
+## Betrieb › Regeln
+
+Alle Einstellungen des Spiels, in Gruppen: kostenlose Fahrscheine, Züge (Zeitfenster), Abo, Paket, Gruppen-Herausforderung, Probe, Testmodus.
+
+- Neben jeder Einstellung steht in einem Satz, was sie bewirkt, darunter **Standard: …** (der Ausgangswert) und wann sie zuletzt geändert wurde.
+- Wert ändern → die Zeile wird gelb. **Noch ist nichts gespeichert.** *zurücksetzen* stellt den Standard ein.
+- Unten erscheint eine Leiste mit allen Änderungen (**alt → neu**): **Speichern** übernimmt alle auf einmal – sie gelten sofort für alle Spieler;
+  **Verwerfen** nimmt sie zurück. Ist ein Wert ungültig (z. B. „von“ nach „bis“ bei einem Zug), wird nichts gespeichert.
+- Nach dem Speichern: **Rückgängig** in der Meldung stellt die vorherigen Werte wieder her.
+- Zeiten der Züge = Ortszeit des Spielers; „bis“ ist ausschließlich (05:09 = letzte Minute 05:08).
+- **Erfolge & Bahnpunkte** (weiter unten auf derselben Seite):
+  - *Bahnpunkte, Stufen und Tausch*: die Zahlen (Punkte je Fahrt, Ziel, Rakete, Duell …, Stufen, Tausch gegen Fahrscheine) – ändern und speichern wie oben.
+  - *Erfolge* nach Gruppen: **Bearbeiten** öffnet Name, Text, Schwellen (Holz → Diamant, genau 8 Zahlen aufsteigend; Andenken: 1) und Bahnpunkte je Stufe,
+    *geheim* und *aktiv*. Nach dem Speichern: **Rückgängig** in der Meldung.
+  - Änderungen gelten für **künftige** Fahrten und Duelle – Erreichtes bleibt. Die ganze Datenbank wird nie neu berechnet.
+  - Texte der Erfolge in anderen Sprachen: vorerst im bisherigen Admin.
+
+## Betrieb › Zahlen
+
+Die Statistik: nur Summen, nie einzelne Spieler.
+
+- **Zeitraum** (von / bis oder 7 Tage · 30 Tage · 90 Tage · seit Start), **Gruppierung** (Tag / Woche / Monat) und **Spiel** (alle oder eine Liga) wählen –
+  die Seite lädt sofort neu.
+- **Kacheln:** aktive Spieler heute, im Schnitt, pro Woche und Monat, neue Spieler, Fahrten, Duelle, Rückkehr nach 1 / 7 / 30 Tagen, Serien, Ligen, Abos.
+  *Aktiv* = an dem Tag eine Fahrt oder eine Duell-Frage.
+- **Diagramm** (aktive Spieler), **Verlauf** (Tabelle je Tag / Woche / Monat), **Spiele im Zeitraum**, **Fahrscheine** (Bestand und pro Tag).
+- **CSV (Excel)** lädt die Tabelle herunter, **Drucken** macht daraus ein PDF.
+- **Heute zählt live mit** (jede Fahrt, jedes Duell erhöht die Zahlen sofort). In der Nacht (00:35 Uhr) wird der Tag abgeschlossen – erst dann stehen
+  Wochen- und Monatsaktive, Rückkehr, Serien, Ligen und Abos fest; tagsüber zeigen diese Kacheln den Stand des letzten abgeschlossenen Tages.
+- Nach Woche / Monat gruppiert: „Aktive gesamt“ = Wochen- bzw. Monatsaktive am letzten Tag (Monat = die letzten 30 Tage).
+  „Spiele im Zeitraum“: Spieler = Durchschnitt pro Tag.
+- Alte Tage werden nicht neu berechnet – die Zahlen stehen fest.
+- Besuche (Besucher, Länder, Geräte) stehen in Cloudflare Web Analytics.
+
+## Betrieb › Partner
+
+Fahrzeuge werden **wochenweise (Montag–Sonntag)** an Partner vergeben. Ein belegtes Fahrzeug zeigt im Spiel das Logo des Partners statt unseres Bildes.
+
+- **Belegung nach Wochen:** je Liga und Fahrzeug eine Zeile, je Woche eine Spalte. **+** = frei → neue Buchung genau dort; ein Name = belegt → Buchung öffnen.
+  Rechts: erwartete Anzeigen pro Woche und der Preis aus dem Standard-TKP.
+- Oben: ab welcher Woche und wie viele Wochen gezeigt werden, der **Standard-TKP** (Preis je 1.000 Anzeigen) und **Neue Buchung**.
+- **Buchung:** Partner, Link, Liga, Fahrzeug, ab Woche, Anzahl Wochen, Vereinbarung (Preis pro Woche, TKP, Garantie – auch kombiniert), Notiz,
+  **Logo** (PNG, SVG, WebP oder JPEG, höchstens 300 KB; die Vorschau zeigt es rund wie im Spiel).
+- **Regeln der Datenbank:** nichts wird gelöscht; keine Überschneidung auf demselben Fahrzeug; hat eine Buchung begonnen, bleiben Liga, Fahrzeug, Beginn
+  und Logo fest (Name, Link, Ende, Vereinbarung und Notiz lassen sich ändern); zwei Tage nach dem Ende ist sie abgeschlossen.
+  **Stornieren** geht nur vor dem Beginn.
+- **Buchungen:** Liste aller Buchungen im gezeigten Zeitraum mit Status (geplant, läuft, beendet, abgeschlossen, storniert).
+- **Berichte (in der Liste der Buchungen, je Buchung):** „Bericht (PDF)“ für den Partner (Kontakte, Reichweite, Klicks, Tage), „Rechnungsgrundlage (PDF)“
+  (Leistung, Zeitraum, Festpreis / TKP / Garantie – keine Rechnung), „CSV“ für Excel. Der Bericht erscheint zuerst auf dem Bildschirm;
+  „Drucken / PDF“ druckt nur ihn, „Schließen“ kehrt zur Liste zurück. Bis zwei Tage nach dem Ende ist er vorläufig, danach abgeschlossen (Zahlen fest).
+- **Oben:** „Mediadaten (PDF)“ (Reichweite, Kontakte und Preis je Fahrzeug und Woche, freie Wochen, Uhrzeiten) und „Alle Buchungen (CSV)“ für den gewählten Zeitraum.
+- Reichweite (verschiedene Spieler) wird beim Ende jeder Fahrt gezählt – die Einzelheiten der Antworten werden nach 15 Tagen gelöscht, der Bericht bleibt vollständig.
+
+## Betrieb › System
+
+Nur Anzeige – hier wird nichts geändert. Die Seite lädt beim Öffnen und mit „Neu laden“.
+
+- **Datenbank:** Größe gesamt und die größten Tabellen (Zeilen sind eine Schätzung der Datenbank).
+- **Neuberechnung wartet:** Fahrten, deren Ergebnis nach einer anerkannten eigenen Antwort neu berechnet wird. Normal: 0 oder wenige, die älteste nicht älter als eine Stunde.
+- **Zählfehler:** Fehler beim Mitzählen (Erfolge, Statistik, Zähler). Sie halten keine Fahrt auf, sollten aber 0 bleiben – steht hier etwas, den Text an Claude geben.
+- **Geplante Jobs:** jeder Job mit Zeitplan (UTC), letztem Lauf, Dauer und Status. Rot = fehlgeschlagen. Die Dauer der Nachtjobs zeigt früh, wenn etwas zu schwer wird.
+- **Nachtläufe:** wann Erfolge, Zahlen, Spieler-Statistik und das Löschen der Einzelheiten (älter als 15 Tage) zuletzt erledigt wurden.
+- **Server-Schlüssel:** nur ob hinterlegt, nie der Wert.
+
+## Noch im bisherigen Admin
+
+Spieler, Bestand und System (45-02) – bis dahin im bisherigen Admin.

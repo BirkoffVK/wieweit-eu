@@ -4,6 +4,7 @@
 //   npm run supabase:duell -- --trocken     ← samo pregled (piše data/supabase-duell.json), ništa se ne šalje
 //   npm run supabase:duell                  ← šalje sva pitanja spremna za igru (i testna iz content/duell/test/)
 //   npm run supabase:duell -- --ohne-test   ← bez testnih pitanja (prije objave)
+//   npm run supabase:duell -- --spiel de    ← 44-07: samo pitanja jedne igre (glavna igra s Regio ligama)
 //
 // U bazu idu samo pitanja: status ok, freigabe: true, bez pogrešaka (pruefung „F: …“), točno 4 odgovora i točno jedan
 // točan. Pitanja kojih više nema u popisu postaju u bazi neaktivna (ne brišu se – možda su u odigranim duelima).
@@ -17,6 +18,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import * as yaml from "js-yaml";
+import { hauptSpiele, spielPfade, spieleLaden } from "./spiele.mjs";
 
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const WEB = path.resolve(HIER, "..");
@@ -26,6 +28,8 @@ const DUELL = path.join(CONTENT, "duell");
 const args = new Set(process.argv.slice(2));
 const TROCKEN = args.has("--trocken");
 const OHNE_TEST = args.has("--ohne-test");
+// 44-07: --spiel <igra> → samo pitanja te igre (glavna igra uključuje svoje Regio lige); bez njega sve igre
+const NUR_SPIEL = process.argv.includes("--spiel") ? process.argv[process.argv.indexOf("--spiel") + 1] : null;
 
 const BEREICHE = ["geografie", "natur", "essen", "sport", "kultur", "wissenschaft", "alltag", "offen", "regional"];
 // isti prijedlog kao editor (editor/public/editor.js, Područja → „Preuzmi prijedlog“) – vrijedi dok gruppen.yaml nema bereich
@@ -55,35 +59,49 @@ function envLaden() {
 }
 
 // ───────────── grupe Kataloga: kod → područje, naziv → kod ─────────────
-const gruppenPfad = path.join(CONTENT, "katalog", "e01", "gruppen.yaml");
-const GRUPPEN = fs.existsSync(gruppenPfad) ? yaml.load(fs.readFileSync(gruppenPfad, "utf8")) ?? {} : {};
-const bereichFuerCode = (gg) => GRUPPEN[gg]?.bereich || PRIJEDLOG[gg] || null;
-const codeFuerName = new Map(Object.entries(GRUPPEN).map(([gg, g]) => [norm(g?.name), gg]));
+// 44-07: grupe iz Kataloga glavne igre pitanja (liga de / de-regio-* → content/katalog, druga igra → content/katalog-<igra>)
+const STANDARD = hauptSpiele(CONTENT)[0]?.id ?? "de";
+const GRUPPEN_JE = new Map();
+function gruppenFuer(liga) {
+  const id = spieleLaden(CONTENT).spiele.some((s) => s.id === liga) ? liga : STANDARD;
+  const h = spielPfade(CONTENT, id).haupt;
+  if (!GRUPPEN_JE.has(h)) {
+    const p = path.join(CONTENT, spielPfade(CONTENT, h).katalog, "e01", "gruppen.yaml");
+    GRUPPEN_JE.set(h, fs.existsSync(p) ? yaml.load(fs.readFileSync(p, "utf8")) ?? {} : {});
+  }
+  return GRUPPEN_JE.get(h);
+}
+const bereichFuerCode = (gg, liga) => gruppenFuer(liga)[gg]?.bereich || PRIJEDLOG[gg] || null;
+const codeFuerName = (liga) => new Map(Object.entries(gruppenFuer(liga)).map(([gg, g]) => [norm(g?.name), gg]));
 
 function bereichFinden(f) {
-  if (String(f.liga ?? "").startsWith("de-regio") || norm(f.gruppe) === "regional") return { bereich: "regional" };
+  const liga = String(f.liga ?? STANDARD);
+  if (liga.includes("-regio-") || norm(f.gruppe) === "regional") return { bereich: "regional" };
   if (f.bereich && BEREICHE.includes(f.bereich)) return { bereich: f.bereich };
-  const kod = String(f.katalog_code ?? "").trim().replace(/^R\d+\./i, "").replace(/^kat_e\d+_/i, "");
+  const kod = String(f.katalog_code ?? "").trim().replace(/^R\d+\./i, "").replace(/^kat_(?:[a-z]{2}_)?e\d+_/i, "");
   const gg = kod.match(/^(\d{2})/)?.[1];
-  if (gg && bereichFuerCode(gg)) return { bereich: bereichFuerCode(gg) };
+  if (gg && bereichFuerCode(gg, liga)) return { bereich: bereichFuerCode(gg, liga) };
   const n = norm(f.gruppe);
-  if (codeFuerName.has(n)) return { bereich: bereichFuerCode(codeFuerName.get(n)) ?? "offen" };
+  const namen = codeFuerName(liga);
+  if (namen.has(n)) return { bereich: bereichFuerCode(namen.get(n), liga) ?? "offen" };
   // naziv grupe malo drukčiji (npr. „Fernsehen, Film & Serien“ ↔ „Fernsehen, Serien & Kino“): prva riječ
   const prva = n.split(" ")[0];
-  const kandidati = [...codeFuerName.entries()].filter(([name]) => prva && name.split(" ")[0] === prva);
-  if (kandidati.length === 1) return { bereich: bereichFuerCode(kandidati[0][1]) ?? "offen" };
+  const kandidati = [...namen.entries()].filter(([name]) => prva && name.split(" ")[0] === prva);
+  if (kandidati.length === 1) return { bereich: bereichFuerCode(kandidati[0][1], liga) ?? "offen" };
   return { bereich: "offen", warnung: `područje nepoznato (grupa „${f.gruppe ?? ""}“) → offen` };
 }
 
 // Sprint 30 (odluke Kresimira 23./24. 11. 2026): tema duela = grupa Kataloga „01“…„24“ (i za Regio – bez „regional“)
 function themaFinden(f) {
+  const liga = String(f.liga ?? STANDARD); // 44-07: grupe Kataloga glavne igre pitanja
   const kod = String(f.katalog_code ?? "").trim().replace(/^R\d+\./i, "").replace(/^kat_e\d+_/i, "").replace(/^kat_[a-z]+_/i, "");
   const gg = kod.match(/^(\d{2})/)?.[1];
-  if (gg && GRUPPEN[gg]) return gg;
+  if (gg && gruppenFuer(liga)[gg]) return gg;
   const n = norm(f.gruppe);
-  if (codeFuerName.has(n)) return codeFuerName.get(n);
+  const namen = codeFuerName(liga);
+  if (namen.has(n)) return namen.get(n);
   const prva = n.split(" ")[0];
-  const kandidati = [...codeFuerName.entries()].filter(([name]) => prva && name.split(" ")[0] === prva);
+  const kandidati = [...namen.entries()].filter(([name]) => prva && name.split(" ")[0] === prva);
   if (kandidati.length === 1) return kandidati[0][1];
   return null;
 }
@@ -127,7 +145,7 @@ for (const datei of yamlDateien(DUELL)) {
     const thema = themaFinden(f);
     if (!thema) warnungen.push(`${f.id}: tema (grupa Kataloga) nepoznata – grupa „${f.gruppe ?? ""}“ (pitanje ide pod staro područje)`);
     fragen.push({
-      id: f.id, liga: f.liga ?? p.liga ?? "de", paket: f.paket ?? p.paket ?? null, typ: f.typ, frage: f.frage,
+      id: f.id, liga: f.liga ?? p.liga ?? STANDARD, paket: f.paket ?? p.paket ?? null, typ: f.typ, frage: f.frage,
       bereich: b.bereich, thema, schwierigkeit: f.schwierigkeit || null,
       antworten: a.map((x) => ({ text: String(x.text), richtig: x.richtig === true, erklaerung: String(x.erklaerung) })),
       quelle: f.quelle ?? null, test,
@@ -135,6 +153,14 @@ for (const datei of yamlDateien(DUELL)) {
     zaehl.ok++;
     if (test) zaehl.test++;
   }
+}
+
+if (NUR_SPIEL) {
+  const bekannt = new Set(spieleLaden(CONTENT).spiele.map((s) => s.id));
+  if (!bekannt.has(NUR_SPIEL)) throw new Error(`nepoznata igra "${NUR_SPIEL}" – vidi content/spiele.yaml`);
+  const vorher = fragen.length;
+  fragen.splice(0, fragen.length, ...fragen.filter((f) => f.liga === NUR_SPIEL || (bekannt.has(f.liga) && spielPfade(CONTENT, f.liga).haupt === NUR_SPIEL)));
+  console.log(`supabase:duell: --spiel ${NUR_SPIEL}: ${fragen.length} od ${vorher} pitanja`);
 }
 
 const proBereich = {};

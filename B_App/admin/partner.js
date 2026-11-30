@@ -383,7 +383,7 @@ function paMediadaten() {
     el("div", { class: "sp-kopf" }, el("div", {},
       el("h2", {}, T("admin.pa_m_titel")),
       el("p", { class: "leise" }, T("admin.pa_m_kopf")),
-      el("p", { class: "leise" }, T("admin.stand", { zeit: new Date().toLocaleString(WIEWEIT_SPRACHE, { timeZone: "Europe/Berlin" }) })))),
+      el("p", { class: "leise" }, T("admin.stand", { zeit: new Date().toLocaleString(WIEWEIT_SPRACHE, { timeZone: adminZone() }) })))),
     el("div", { class: "kacheln" },
       stKachel(T("admin.pa_m_spieler_woche"), stZahl(schnitt), T("admin.pa_m_spieler_woche_u")),
       stKachel(T("admin.pa_m_start_woche"), stZahl(startWoche), T("admin.pa_m_start_woche_u")),

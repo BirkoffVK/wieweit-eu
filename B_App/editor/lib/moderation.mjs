@@ -10,6 +10,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import YAML from "yaml";
+import { katIdTeile, katPfad } from "../../web/scripts/katalog.mjs";
 import { B_APP, KATALOG, fragePfad, lesenYaml, schreibenYaml, FRAGE_KOPF, sortierenAntworten, norm, heute } from "./katalog.mjs";
 
 const CONTENT = path.join(B_APP, "content");
@@ -64,13 +65,12 @@ function dateiIndex() {
     }
   return index;
 }
-// Katalog: kat_[<regija>_]e<NN>_GG_PP_QQ → content/katalog[-regio/<regija>]/e<NN>/GG/GG.PP.QQ.yaml (izdanja, 20. 11. 2026)
+// Katalog: kat_[<regija>|<igra>_]e<NN>_GG_PP_QQ → content/katalog[-regio/<regija> | -<igra>]/e<NN>/GG/GG.PP.QQ.yaml (44-08: katPfad iz web/scripts)
 function finden(qid) {
-  const m = qid.match(/^kat_(?:([a-z]+)_)?e(\d{2})_(\d{2})_(\d{2})_(\d{2})$/);
-  if (m) {
-    const code = `${m[3]}.${m[4]}.${m[5]}`;
-    const p = path.join(B_APP, "content", ...(m[1] ? ["katalog-regio", m[1]] : ["katalog"]), `e${m[2]}`, m[3], `${code}.yaml`);
-    return fs.existsSync(p) ? { art: "katalog", pfad: p, code } : null;
+  const t = katIdTeile(qid);
+  if (t) {
+    const p = katPfad(path.join(B_APP, "content"), t);
+    return fs.existsSync(p) ? { art: "katalog", pfad: p, code: t.code } : null;
   }
   return dateiIndex().get(qid) ?? null;
 }

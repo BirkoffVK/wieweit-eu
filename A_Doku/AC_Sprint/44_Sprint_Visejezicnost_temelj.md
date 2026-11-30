@@ -347,3 +347,218 @@ Kod igre nije mijenjan – build i deploy nisu potrebni.
 
 **Stanje:** SQL 44-03a i 44-03b izveden (Kresimir, 28. 11.). Provjera u SQL Editoru ✅: `de` · `Europe/Berlin` · `Europe/Berlin` · `de` ·
 `["de-regio-bayern","de-regio-ost","de-regio-west"]` (Regio lige otvorene taj dan – nova `regio_offen` preko `spiele.haupt` radi).
+
+### 44-04 – adrese: igra na `/de/`, ulaz preko `/` i poddomena (Claude Code, 29. 11. 2026) – ✅ kod gotov, bez SQL-a
+
+**Što je napravljeno** (kopije prije izmjene: `B_App/_tmp/44-04_vorher/`):
+- **`content/spiele.yaml`:** glavna igra `pfad: "/de/"` (prije „/“), `einstieg: wieweit` (poddomena-ulaz), novo `domain: wieweit.com`.
+  `spiele.mjs` / `build-data.mjs` prenose `einstieg` i `domain` u podatke igre (Worker ih čita pri deployu).
+- **Igra:** nova stranica `app/de/page.tsx` (igra kao dosad, liga iz adrese – `?liga=` radi i dalje); `app/page.tsx` (`/`) je samo rezervno
+  preusmjeravanje u pregledniku (lokalni razvoj bez Workera), uz zadržan upit i `#`. Adresa glavne igre u pregledniku je `/de/` (`adresseSetzen`).
+  Igra pamti igru u kolačiću `wieweit_start` (`startMerken` u `lib/liga.ts`). Poveznice pozivnice u Freundesligu i duela vode u igru lige:
+  `…/de/?einladung=KOD`, `…/de/?duell=KOD` (`startPfad()`).
+- **Worker:** `run_worker_first: ["/"]` (samo „/“ ide Workeru prije statičnih datoteka – ostale datoteke kao dosad). `/` → **302** na:
+  zapamćenu igru (kolačić) → igru po jeziku preglednika (`Accept-Language`, točan jezik pa osnovni: `de-AT` → de-AT igra, inače de) → prvu glavnu igru;
+  **upit ostaje** – stare poveznice `/?duell=…`, `/?einladung=…`, `/?ansicht=…`, `/?tag=…` i dalje rade. Poddomena-ulaz `<einstieg>.wieweit.com/`
+  → `https://wieweit.com/<igra>/` samo za igre koje postoje (O5); `test.`, `admin.`, `auth.`, `mail.`, `www.` i nepoznate poddomene se ne diraju.
+  Zaglavlje stranica Workera (logo, Heute, Freunde, Duell, ?, Konto) i stranica „nije pronađeno“ vode izravno na `/de/…`; sitemap: `/de/` umjesto `/`.
+- **PWA:** manifest ostaje `start_url: "/"`, `scope: "/"` – instalirana aplikacija kreće na `/`, Worker je šalje u zapamćenu igru; promjena jezika
+  ostaje unutar aplikacije. Bez novog upita „Review app name update“.
+- Impressum / Datenschutz ostaju na `/impressum/`, `/datenschutz/` (poveznica „natrag“ na `/` → zapamćena igra).
+
+**Provjera:** `tsc --noEmit` web ✅, worker ✅; `npm run texte:pruefen` ✅. Ništa nije pokrenuto.
+
+**Svjesno ostavljeno:**
+- Poddomene-ulazi rade samo za „/“ (npr. `wieweit.wieweit.com/`); dublje putanje na poddomeni nisu preusmjerene (Worker dobiva samo „/“ – inače bi
+  svaka datoteka igre prolazila kroz Worker).
+- **Cloudflare za poddomene se sada ne postavlja:** `wieweit.com` još nije igra (zatvoreni test je na `test.wieweit.com`). Kod objave (Sprint 50/51):
+  DNS `*` (proxied) + ruta Workera `*.wieweit.com/*` (ili svaka poddomena-ulaz kao Custom Domain).
+- Stranice Workera su i dalje samo njemačke putanje (`/de/reisen/…`); `/hr/reisen/…` dolazi s prvom drugom igrom.
+
+**Kresimir pokreće:**
+1. **Supabase → Authentication → URL Configuration → Redirect URLs:** dodati `https://test.wieweit.com/**` (ako već nije – pokriva `/de/` i Regio
+   `/de/regio/…`; prijava Googleom se vraća na adresu na kojoj je igrač). Za lokalni razvoj isto `http://localhost:3000/**` ako se koristi.
+2. `web/`: `npm run build` (uključuje `npm run data`) → `worker/`: `npm run deploy`.
+
+**Kresimir testira:**
+1. `test.wieweit.com/` → odmah `test.wieweit.com/de/`; igra radi (vožnja, Tagesbilanz, Duell, Freunde, Fahrgast). Adresa ostaje `/de/`.
+2. Stare poveznice: `test.wieweit.com/?ansicht=fahrgast` → `/de/?ansicht=fahrgast` (otvori Fahrgast); stara pozivnica `/?einladung=KOD` i
+   duel `/?duell=KOD` rade.
+3. Nova pozivnica / duel (Teilen): poveznica glasi `…/de/?einladung=…` / `…/de/?duell=…` i radi.
+4. Regio liga: `/de/regio/nord/` kao prije; promjena lige u redu liga mijenja adresu `/de/` ↔ `/de/regio/<ime>/`.
+5. Odjava → prijava Googleom → povratak na `/de/` prijavljen; prijava kodom e-poštom.
+6. Reisen / Bahnhof (Worker): logo i navigacija vode na `/de/…`; „Jetzt spielen“ vodi na `/de/`.
+7. Instalirana PWA na mobitelu: otvara se i radi (kreće s `/`, završi na `/de/`).
+8. (po želji) `test.wieweit.com/sitemap.xml` – prvi redak `/de/` (samo ako je indeksiranje uključeno).
+
+**Stanje:** build + deploy, Supabase Redirect URLs – Kresimir 29. 11.: „sve radi“.
+
+### 44-05 – profil igrača: jezik sučelja i do 3 igre (Claude Code, 29. 11. 2026) – ✅ kod gotov, **čeka SQL**
+
+**Što je napravljeno** (kopije prije izmjene: `B_App/_tmp/44-05_vorher/`):
+- **Migracija `supabase/migrations/20261129100000_sprint44_05_profil_sprachen.sql`:**
+  - `profiles.ui_sprache` (null = jezik igre, O2; oblik `de-DE`) i `profiles.spiele` (glavne igre igrača redom, 1–3; null = zadana igra).
+  - `meine_spiele(user)` – igre igrača (samo postojeće glavne igre), bez izbora zadana igra.
+  - `sprachen_einstellen(ui, spiele)` – igrač sprema oboje; baza provjerava (najviše 3, samo postojeće aktivne glavne igre, bez ponavljanja);
+    greške kao kodovi `sprache:…` (44-02).
+  - „Sve vožnje dana“ za besplatni Fahrschein i prozore (`fs_alle_fahrten`, `fs_fahrten_fenster`) = **igre igrača + njihove danas otvorene Regio lige**
+    (prije: zadana igra); Erfolgi po igri (`mein_fortschritt`) – redak za svaku igru igrača. Prepisano iz zadnje definicije, samo izraz igre.
+  - Parser (pglast): 10 izjava, 5 PL/pgSQL tijela – bez greške.
+- **Fahrgast → novi odjeljak (ispod Heimata, `#fg-sprache`):** „Sprache der Oberfläche“ (Wie das Spiel / jezici iz `web/texte/`, nazivi na
+  samom tom jeziku – `Intl.DisplayNames`, bez prijevoda) i „Deine Sprachen“ (zastava + jezik igre; ✕ samo kad ih je više; „+ Sprache“ **samo kad
+  postoji igra koju igrač još nema** – pravilo dodirljivosti, danas se zato ne prikazuje). Obje opcije s ⓘ (`tipp.ui_sprache`, `tipp.meine_spiele`).
+  Promjena jezika sučelja sprema se u profil i iznova učita igru.
+- **Usklađivanje među uređajima:** pri pokretanju igra pročita profil; ako je jezik sučelja izabran na drugom uređaju, preuzme ga (jedno ponovno
+  učitavanje; `xx` ostaje samo u pregledniku). Popis jezika sučelja: `npm run data` piše `public/daten/texte/index.json`.
+- **Zastavice u zaglavlju** (`Teile.tsx` `SpielFlaggen`, stil u `kopf.css`): do 3, **prikazuju se tek kad igrač ima više od jedne igre** (danas
+  nikad); dodir = druga igra u istoj aplikaciji.
+- Tekstovi: 12 novih ključeva (`fahrgast.*`, `tipp.*`, `kopf.*`, `db.sprache_*`).
+
+**Provjera:** `tsc --noEmit` web ✅, worker ✅; `npm run texte:pruefen` ✅; SQL parser ✅. SQL nije izveden.
+
+**Kresimir pokreće (ovim redom):**
+1. `web/`: `npm run build` → `worker/`: `npm run deploy` (igra radi i prije migracije – odjeljak „Sprache“ tada javlja grešku pri spremanju).
+2. **SQL Editor:** `migrations/20261129100000_sprint44_05_profil_sprachen.sql`.
+
+**Kresimir testira:**
+1. Fahrgast → ispod Heimata: „Sprache der Oberfläche“ (Wie das Spiel · Deutsch (Deutschland)) i „Deine Sprachen“: 🇩🇪 Deutsch (Deutschland), bez ✕ i bez „+ Sprache“.
+   ⓘ uz obje opcije otvara objašnjenje.
+2. Izabrati „Deutsch (Deutschland)“ → igra se iznova učita, sve isto (njemački); drugi uređaj (isti račun) nakon otvaranja isto. Natrag na „Wie das Spiel“.
+3. Zaglavlje: nema zastavica (jedna igra).
+4. Fahrscheine: besplatni Fahrschein za „sve vožnje dana“ i prozori (Frühzug/Pendlerzug) kao prije; Erfolge stranica kao prije.
+5. (po želji) SQL Editor: `select public.meine_spiele(id), ui_sprache, spiele from public.profiles limit 5;` → `{de}`, prazno, prazno.
+
+**Stanje:** build + deploy i SQL 44-05 izvedeni (Kresimir, 29. 11.).
+
+### 44-06 – admin: jezik sučelja i igra koja se administrira (Claude Code, 29. 11. 2026) – ✅ kod gotov, **čeka SQL**
+
+Temelj prema odj. 4 H (uloge, delegiranje i nova admin aplikacija – Sprint 45). Kopije prije izmjene: `B_App/_tmp/44-06_vorher/`.
+- **Migracija `supabase/migrations/20261129110000_sprint44_06_admin_sprache_spiel.sql`:**
+  - `admins.ui_sprache` (null = de-DE) i `admins.spiele` (glavne igre koje admin smije, s Regio ligama; null = sve – Kresimir).
+  - `admin_spiel_erlaubt(igra)`, `admin_review_erlaubt(odgovor)`, `admin_ich()` (jezik + igre koje admin smije, s jezikom i zonom),
+    `admin_ui_sprache_setzen(jezik)`.
+  - **Red za pregled po igri:** `admin_queue` (+ stupac `spiel`, parametar `p_spiel`) i `admin_pending_count(p_spiel)` – samo igre koje admin smije;
+    zbog novog potpisa drop + create, prava kao prije (03a/03g).
+  - Radnje nad odgovorom (`admin_decide`, `admin_frage`, `admin_lustig`, `admin_vorschlaege` po stavci) provjeravaju igru; izbor igre u Statistiku
+    (`admin_statistik_spiele`) samo igre koje admin smije. Prepisano iz zadnje definicije – dodane samo provjere/filtar.
+  - Parser (pglast): 20 izjava, 11 PL/pgSQL tijela – bez greške.
+- **Admin (lokalno):** u zaglavlju **izbor igre** („Alle Spiele“ / igra; pamti se u pregledniku) i **izbor jezika sučelja** (nazivi na samom jeziku;
+  pamti se u admin računu – drugi uređaj ga preuzme; `?sprache=xx` i dalje radi). **Oba izbornika vidljiva tek kad postoji više od jedne mogućnosti**
+  (danas jedna igra i jedan jezik → skriveni; isto načelo kao zastavice u igri). Moderacija i broj otvorenih po izabranoj igri; Statistik predizabere
+  igru iz zaglavlja. **Zona u adminu = zona izabrane igre** (`adminZone()`; `Europe/Berlin` samo kao rezerva) – datumi, „Stand“, zadani „ab“.
+- Tekstovi: `admin.spiel_alle`, `admin.spiel_aria`, `admin.sprache_aria`; `npm run texte:admin` pokrenut.
+
+**Provjera:** `npm run texte:pruefen` ✅; `node --check` admin skripti ✅; SQL parser ✅. Igra nije mijenjana (bez builda i deploya).
+
+**Svjesno ostavljeno (Sprint 45 / 45-03 uloge):** Partner, Sponsoren, Fahrscheine, Einstellungen i Erfolge se ne filtriraju po igri (Einstellungen,
+Erfolge i Fahrscheine su zajednički za sve igre); ograničenje admina na igre u tim dijelovima i uloge dolaze s novom admin aplikacijom.
+
+**Kresimir pokreće (ovim redom – admin s novim kodom treba novu funkciju):**
+1. **SQL Editor:** `migrations/20261129110000_sprint44_06_admin_sprache_spiel.sql`.
+2. Admin lokalno: osvježiti stranicu (Ctrl+F5).
+
+**Kresimir testira:**
+1. Admin: prijava, Moderation (popis, broj otvorenih u zaglavlju, odluka, alias, zurück, LLM-Hilfe) radi kao prije.
+2. Zaglavlje: nema izbornika igre i jezika (jedna igra, jedan jezik).
+3. Statistik, Partner, Einstellungen, Erfolge – kao prije; datumi i „Stand“ isto vrijeme kao prije.
+4. `?sprache=xx` → admin u zagradama; `?sprache=` → normalno.
+5. (po želji) SQL Editor: `select public.admin_ich();` (kao admin u adminu nije moguće iz Editora – Editor nije admin; dovoljno je da admin radi).
+
+**Stanje:** SQL 44-06 izveden (Kresimir, 29. 11.).
+
+### 44-07 – skripte i sadržaj po igri (Claude Code, 29. 11. 2026) – ✅ kod gotov, bez SQL-a
+
+**Odluka Kresimira (29. 11. 2026):** pravilo imena po prijedlogu – glavna igra `de` zadržava sve putanje; nova glavna igra `<id>` ima svoje datoteke
+po istom pravilu; **id pitanja nove igre `kat_<id>_e01_GG_PP_QQ`** (prefiks od 2 slova = glavna igra, dulji = regija).
+
+**Što je napravljeno** (kopije prije izmjene: `B_App/_tmp/44-07_vorher/`):
+- **`web/scripts/spiele.mjs` – `spielPfade(igra)`: jedino mjesto za putanje sadržaja** (točke, mreža, tekstovi kolodvora, karta, pravila, Katalog, plan,
+  duel-pitanja), `hauptSpiele()`, `hauptVon()`; `spielKonfig` za bilo koju glavnu igru (trokut iz `spiele.yaml` → `dreieck`, zadano 700/1000/450).
+- **`katalog.mjs`:** `katalog-<igra>/` i id `kat_<igra>_e01_…` za drugu glavnu igru (`katIdTeile`, `katPfad`, `katalogLaden(…, regio, igra)`).
+- **`plan.mjs`:** `--spiel <glavna igra>` (zadano de; Regio i dalje `plan:regio`), putanje i trokut iz igre.
+- **`build-data.mjs`:** ugrađena igra = prva glavna igra iz `spiele.yaml` (de); Katalog, tekstovi kolodvora i točke svih glavnih igara; pitanja s
+  rute po igri. **`plan-regio`:** Katalog glavne igre regije. **`pruefen`:** Katalog svake glavne igre. **`supabase-duell`:** grupe Kataloga glavne igre
+  pitanja i `--spiel <igra>` (samo pitanja te igre, glavna igra s Regio ligama). **Worker `vorbereiten.mjs`:** karta svake igre po pravilu imena.
+- `content/spiele.yaml`: pravilo imena opisano u zaglavlju (za autora nove igre).
+
+**Provjera:** `tsc --noEmit` web ✅; `node --check` svih izmijenjenih skripti ✅; **usporedba staro/novo bez pisanja datoteka:** `spielKonfig` svih 6 igara i
+Katalog (de 1440, Regio 600 + 4 × 300 pitanja) – **identično**. `npm run data` / `plan` nisu pokretani.
+
+**Svjesno ostavljeno:**
+- `testdaten.mjs` (testni podaci za zatvoreni test) ostaje samo za de i njegove Regio lige – razvojni alat.
+- Skripte editora (uvoz, procjena, duel, posjećenost s `<jezik>.wikipedia.org`) → **44-08** (editor).
+- Python alati za mrežu i kartu nove igre (`tools/netz.py`, karta) – kad nastane prva nova igra; stranice Workera za drugu igru (`/hr/reisen/…`) isto.
+
+**Kresimir pokreće:** ništa obavezno – sljedeći uobičajeni `npm run build` (uključuje `npm run data`) koristi nove skripte.
+Po želji provjera: `web/`: `npm run pruefen` (0 grešaka kao prije) i `npm run supabase:duell -- --trocken --spiel de`.
+
+**Kresimir testira:** pri sljedećem buildu igra izgleda i radi kao prije (dani, pitanja, Regio lige, Reisen/Bahnhöfe).
+
+### 44-08a – editor: izbor igre i skripte editora po igri (Claude Code, 29. 11. 2026) – ✅ kod gotov, bez SQL-a
+
+Kopije prije izmjene: `B_App/_tmp/44-08_vorher/`.
+- **`editor/lib/katalog.mjs`:** igra čiji se sadržaj uređuje – **`--spiel <igra>`** (de, de-regio-nord …, kasnije hr; ili `WIEWEIT_SPIEL`), zadano prva
+  glavna igra; `--regio <ime>` ostaje kao kratica. Putanje iz `spielPfade` (44-07): Katalog, Katalog glavne igre (grupe), plan, prefiks id-a,
+  izvorne liste (`source-liste/<JEZIK-ZEMLJA>` = DE-DE, Regio `<JEZIK>-<liga>` = DE-R1); dan po zoni igre; Tag 1 iz `spiele.yaml`.
+- **Editor:** naslov pokazuje igru („Editor · WieWeit? Regio Nord · izdanje 01“); zalihe računaju Katalog glavne igre i dane od početka **te** igre
+  (Regio: od 20. 11. – prije upisano 16. 11.); konzola pri pokretanju javlja mapu i igru.
+- **Skripte editora:** `import`, `schaetzung` i `pageviews` slijede `--spiel`; **posjećenost s Wikipedije jezika igre** (`de` → de.wikipedia.org;
+  predmemorija za drugi jezik zasebno `.cache/wiki_<jezik>.json`); `duell` – popis liga i izvori pojmova iz `spiele.yaml` (bez upisanih regija);
+  moderacija → YAML traži pitanje preko zajedničkog `katPfad` (i `kat_<igra>_…`).
+- `editor/README.md`: upute za `--spiel`.
+
+**Provjera:** `node --check` svih izmijenjenih datoteka ✅; vrijednosti za `de`, `--regio nord`, `--spiel de-regio-bayern` (samo čitanje) iste kao prije
+(`content/katalog/e01`, `kat_e01_`, `DE-DE`; `katalog-regio/nord/e01`, `kat_nord_e01_`, `DE-R1`); nepoznata igra → jasna greška. Editor nije pokretan.
+
+**Kresimir pokreće:** ništa obavezno. Po želji: `editor/`: `npm run editor` (naslov „Editor · WieWeit? · izdanje 01“), `npm run editor -- --regio nord`.
+
+**Editor na webu i poseban git za pitanja – odluka Kresimira 29. 11. 2026** (Sprint 46; zapisano u `46_Sprint_Editor_aplikacija.md`).
+
+**Tekstovi sučelja editora u datoteku jezika (44-08b) – odluka Kresimira 29. 11. 2026: u Sprintu 46** (nova editor aplikacija od prvog dana s
+tekstovima u datoteci jezika; sada se ne izvlači iz koda koji se ionako prepisuje). Bilješka u `46_Sprint_Editor_aplikacija.md`.
+
+### 44-09 – tekstovi Erfolga po jeziku u bazi (Claude Code, 29. 11. 2026) – ✅ kod gotov, **čeka SQL**
+
+Prema odluci O3 (baza po jeziku – admin ih ionako uređuje). Kopije prije izmjene: `B_App/_tmp/44-09_vorher/`.
+- **Migracija `supabase/migrations/20261129120000_sprint44_09_erfolg_texte.sql`:**
+  - nova tablica **`erfolg_texte`** (familie, sprache, name, text, text_eins, hinweis; prazno = osnova); osnova ostaje u `erfolg_familien` (de-DE).
+  - `erfolg_text(familie, jezik, polje)`, `ui_sprache_von(igrač)` (profil, inače jezik prve igre), `erfolg_basis_sprache()` = de-DE.
+  - Igrač vidi tekst na **svom jeziku sučelja**: `mein_fortschritt`, `erfolge_neu` (proslava), `fahrt_punkte` (Tagesbilanz), `abzeichen_info` (značke –
+    jezik onoga tko gleda). Javna stranica: **`erfolge_oeffentlich(p_sprache)`** (drop + create, prava anon/authenticated kao prije).
+  - Admin: `admin_erfolge` uz osnovu vraća i prijevode (`texte`); `admin_erfolg_setzen` s `sprache` (≠ de-DE) sprema u `erfolg_texte`, osnova se tada ne dira.
+  - Prepisano iz zadnje definicije (57 promijenjenih redaka, pregledani); parser: 19 izjava, 10 PL/pgSQL tijela – bez greške.
+- **Worker:** stranice `/de/erfolge/…` šalju jezik stranice (`p_sprache` = jezik sučelja iz kolačića, inače jezik igre).
+- **Admin → Erfolge:** izbor jezika teksta (vidljiv tek kad postoji više jezika); na drugom jeziku polja pokazuju prijevod, a osnova je u placeholderu.
+  Tekst `admin.ef_sprache_aria`; `npm run texte:admin` pokrenut.
+
+**Provjera:** `tsc --noEmit` web ✅, worker ✅; `npm run texte:pruefen` ✅; `node --check` admin ✅; SQL parser ✅.
+(Usput: generator je jednom pročitao vlastiti već kopirani izlaz kao izvor – uhvaćeno, generator sada preskače svoju datoteku; spremljena je ispravna verzija.)
+
+**Kresimir pokreće (ovim redom – Worker i admin trebaju novu funkciju):**
+1. **SQL Editor:** `migrations/20261129120000_sprint44_09_erfolg_texte.sql`.
+2. `web/`: `npm run build` → `worker/`: `npm run deploy`.
+3. Admin lokalno: osvježiti (Ctrl+F5).
+
+**Kresimir testira** (sve isto kao prije – nema prijevoda):
+1. Igra: Fahrgast → kartica Erfolge i stranica Erfolge (nazivi, opisi, tajne i Andenken), proslava nakon vožnje, „+… Bahnpunkte“ u Tagesbilanzu, značke uz ime.
+2. Worker: `/de/erfolge/` i jedna stranica Erfolga.
+3. Admin → Erfolge: popis i spremanje (npr. promijeniti i vratiti tekst jednog Erfolga); nema izbornika jezika.
+4. (po želji) SQL Editor: `select public.erfolg_text('fahrten', 'hr-HR', 'name'), public.erfolg_text('fahrten', 'de-DE', 'name');` → isti njemački naziv
+   (prijevoda nema → osnova).
+
+---
+
+## Sprint 44 – zaključak (29. 11. 2026)
+
+Kod svih podsprintova je gotov: 44-01 … 44-07, 44-08a i 44-09. Tekstovi editora (44-08b) idu odlukom Kresimira u Sprint 46. **Svi SQL-ovi izvedeni**
+(44-09: Kresimir 29. 11.); build + deploy za 44-07/44-09 kod sljedeće objave. Testovi 44-02 … 44-09 idu s ostalim testovima na kraju izmjena (41/42).
+
+**Kada je gotovo (odj. 6) – stanje:**
+1. ✅ Igra, Worker i admin rade na njemačkom; glavna igra na `/de/`, stare adrese preusmjeravaju (44-04).
+2. ✅ Pseudo-jezik `xx` u igri, na Workeru i u adminu (44-01) – Impressum/Datenschutz su statični (jezik s putanjom kasnije).
+3. ✅ Novi jezik sučelja = jedna datoteka u `web/texte/` (igra, Worker, admin); editor – Sprint 46.
+4. ✅ Nova igra = redak u `spiele.yaml` + sadržaj po pravilu imena + skripte s `--spiel` (44-07, 44-08a); Python alati za mrežu/kartu i stranice Workera
+   za drugu igru – kad nastane prva nova igra.
+5. ✅ Admin: jezik sučelja i igra biraju se odvojeno; red za pregled po igri (44-06); ostali dijelovi admina po igri – Sprint 45.
+6. ✅ Poruke iz baze su kodovi (44-02); zona iz igre (44-03a) – `game_today()` bez igre ostaje zona glavne igre dok ne dođe igra izvan srednjoeuropske zone.
+7. ✅ Poddomene-ulazi u kodu (44-04); Cloudflare (DNS `*`, ruta) kod objave (50/51).

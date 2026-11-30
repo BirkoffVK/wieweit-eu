@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FahrzeugBild } from "../FahrzeugBild";
 import Karte, { type FelderZustand, type Kamera, type Strecke } from "../Karte";
 import { Fuss, TestTag } from "../Teile";
+import { SperreHinweis, useSperre } from "../Sperre";
 import type { Ergebnis, Frage } from "@/lib/typen";
 import { erkennen, indexBauen, normalisieren } from "@/lib/erkennen";
 import { fahrzeugById, kleinAufPfad, ortBei, pfadAusIds, pfadFinden } from "@/lib/netz";
@@ -77,7 +78,7 @@ function Einfuehrung({ fertig }: { fertig: () => void }) {
   );
 }
 
-// Sprint 27 (B5, odluka Kresimira 24. 11. 2026): rijetkost odgovora riječju; tijekom dana to je međustanje (konačno u ponoć)
+// Sprint 27 (B5, odluka Kresimira 24. 11. 2026): rijetkost odgovora riječju (45-P4: rijetkost s popisa, rezultat konačan odmah)
 // Test 24. 11. 2026: „0,4 % der Fahrgäste“ (udio današnjih vožnji s tim odgovorom)
 function anteilText(x: number): string {
   const p = x * 100;
@@ -167,6 +168,7 @@ export default function Partie({
   // ---------- Supabase (Sprint 02c) ----------
   const heute = tagNr === heutigerTag();
   const datum = datumFuerTag(tagNr);
+  const sperre = useSperre(); // 45-02c2c: vlastita blokada (tvrda zaključava službenu vožnju)
   const [speicher, setSpeicher] = useState<Speicher>(SERVER_AKTIV ? "pruefe" : "lokal");
   const [stand, setStand] = useState<number | null>(null); // 03d: zadnje dohvaćanje službene vožnje („Stand“)
   const [nbNeu, setNbNeu] = useState<string | null>(null); // 03d: preračun koji igrač još nije potvrdio
@@ -890,7 +892,13 @@ export default function Partie({
             </p>
           )}
           {SERVER_AKTIV && speicher === "offline" && <p className="speicher-hinweis fehler">{t("start.offline")}</p>}
-          <button className="knopf haupt gross" onClick={hinStarten} disabled={!bereit || speicher === "pruefe"}>
+          {/* 45-02c2c: blokada – poruka s razlogom i rokom; tvrda zaključava službenu vožnju (runda „nur zum Spaß“ ostaje) */}
+          <SperreHinweis sperre={sperre} />
+          <button
+            className="knopf haupt gross"
+            onClick={hinStarten}
+            disabled={!bereit || speicher === "pruefe" || (SERVER_AKTIV && sperre?.stufe === "hart" && heute && !offiziell)}
+          >
             {speicher === "pruefe"
               ? t("start.verbinde")
               : bereit

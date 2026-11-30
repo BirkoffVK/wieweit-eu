@@ -22,6 +22,7 @@ import * as yaml from "js-yaml";
 import { fileURLToPath } from "node:url";
 import { abstand, erkennen, indexBauen, leicht, normalisieren, skelett, stamm } from "../lib/erkennen.ts";
 import { katalogLaden } from "./katalog.mjs";
+import { hauptSpiele } from "./spiele.mjs";
 
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const CONTENT = path.resolve(HIER, "../../content");
@@ -104,9 +105,12 @@ for (const f of yamlDateien(path.join(CONTENT, "kategorien"))) {
   pruefen(f, k, "kategorie");
 }
 // Katalog (Sprint 09e): provjeravaju se pitanja sa status: bereit (ostala se dovršavaju u editoru)
-const KATALOG = katalogLaden(CONTENT);
-for (const { datei, k } of KATALOG.bereit) pruefen(datei, k, "katalog");
-for (const id of KATALOG.ohneBereich) warnungen.push(`${id}: nema područja (gruppen.yaml ili bereich) – ne ulazi u plan`);
+// 44-07: Katalog svake glavne igre (de: content/katalog, druga: content/katalog-<igra>)
+for (const h of hauptSpiele(CONTENT)) {
+  const KATALOG = katalogLaden(CONTENT, null, h.id);
+  for (const { datei, k } of KATALOG.bereit) pruefen(datei, k, "katalog");
+  for (const id of KATALOG.ohneBereich) warnungen.push(`${id}: nema područja (gruppen.yaml ili bereich) – ne ulazi u plan`);
+}
 for (const f of yamlDateien(path.join(CONTENT, "routenfragen"))) {
   if (f.endsWith(".neu.yaml")) continue;
   const k = yaml.load(fs.readFileSync(f, "utf8"));

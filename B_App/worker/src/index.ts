@@ -46,7 +46,7 @@ import {
   type Uebersicht,
   type Umgebung,
 } from "./seiten";
-import { t as T, mitUiSprache, uiAusAnfrage } from "./texte";
+import { t as T, aktuelleSprache, mitUiSprache, uiAusAnfrage } from "./texte";
 import { erfolgPfad, seiteErfolg, seiteErfolge, type ErfolgeOeff } from "./erfolge";
 
 export interface Env {
@@ -152,10 +152,11 @@ async function seite(req: Request, env: Env, u: Umgebung, pfad: string, liga: st
   }
   if (pfad === "/de/bahnhof/") return antwort(seiteBahnhoefe(u, await alleListen(env), liga), "text/html", STUNDE);
   // Sprint 37-08: javna stranica Erfolga (zbirni podaci; udio igrača se mijenja polako – 1 h)
-  if (pfad === "/de/erfolge/") return antwort(seiteErfolge(u, await rpc<ErfolgeOeff>(env, "erfolge_oeffentlich")), "text/html", STUNDE);
+  // 44-09: tekstovi Erfolga na jeziku stranice (jezik sučelja iz kolačića, inače jezik igre)
+  if (pfad === "/de/erfolge/") return antwort(seiteErfolge(u, await rpc<ErfolgeOeff>(env, "erfolge_oeffentlich", { p_sprache: aktuelleSprache() })), "text/html", STUNDE);
   const ef = pfad.match(ERFOLG);
   if (ef) {
-    const f = (await rpc<ErfolgeOeff>(env, "erfolge_oeffentlich")).familien.find((x) => x.id === ef[1]);
+    const f = (await rpc<ErfolgeOeff>(env, "erfolge_oeffentlich", { p_sprache: aktuelleSprache() })).familien.find((x) => x.id === ef[1]);
     if (!f) return antwort(seiteNichtGefunden(u, pfad, T("eseite.fehlt")), "text/html", 10 * MIN, 404);
     return antwort(seiteErfolg(u, f), "text/html", STUNDE);
   }
@@ -196,6 +197,43 @@ async function seite(req: Request, env: Env, u: Umgebung, pfad: string, liga: st
   return antwort(seiteNichtGefunden(u, pfad, T("worker.seite_fehlt")), "text/html", 2 * MIN, 404);
 }
 
+// ---------- 44-04 (odluke Kresimira 28. 11. 2026, O1/O5): ulaz u igru ----------
+// Glavne igre su na putanji jezika (/de/ …). „/“ i poddomene-ulazi dolaze ovamo prije statičnih datoteka (wrangler.jsonc run_worker_first).
+const DOMAIN = (daten as { domain?: string }).domain ?? "wieweit.com";
+const HAUPTSPIELE = SPIELE.filter((s) => s.art === "haupt");
+const NIE_UMLEITEN = new Set(["test", "admin", "auth", "mail", "www"]);
+/** <einstieg>.wieweit.com (npr. kakodaleko.wieweit.com) → putanja igre; samo igre koje postoje (O5), ostalo se ne dira. */
+function einstieg(host: string): string | null {
+  if (!host.endsWith(`.${DOMAIN}`)) return null;
+  const sub = host.slice(0, -DOMAIN.length - 1);
+  if (sub.includes(".") || NIE_UMLEITEN.has(sub)) return null;
+  return HAUPTSPIELE.find((s) => s.einstieg === sub)?.pfad ?? null;
+}
+/** „/“ → zapamćena igra (kolačić wieweit_start, postavlja igra) > jezik preglednika > prva glavna igra. */
+function startPfad(req: Request): string {
+  const m = /(?:^|;\s*)wieweit_start=([a-z-]+)/.exec(req.headers.get("Cookie") ?? "");
+  const gemerkt = m ? HAUPTSPIELE.find((s) => s.pfad === `/${m[1]}/`) : undefined;
+  if (gemerkt) return gemerkt.pfad;
+  const wunsch = (req.headers.get("Accept-Language") ?? "")
+    .split(",")
+    .map((x) => {
+      const [tag, ...p] = x.trim().split(";");
+      const q = p.map((s) => s.trim()).find((s) => s.startsWith("q="));
+      return { tag: tag.toLowerCase(), q: q ? Number(q.slice(2)) || 0 : 1 };
+    })
+    .filter((x) => x.tag && x.tag !== "*" && x.q > 0)
+    .sort((a, b) => b.q - a.q);
+  for (const { tag } of wunsch) {
+    const s =
+      HAUPTSPIELE.find((h) => h.sprache?.toLowerCase() === tag) ??
+      HAUPTSPIELE.find((h) => h.sprache?.toLowerCase().split("-")[0] === tag.split("-")[0]);
+    if (s) return s.pfad;
+  }
+  return HAUPTSPIELE[0]?.pfad ?? "/de/";
+}
+const umleiten = (ziel: string) =>
+  new Response(null, { status: 302, headers: { Location: ziel, "Cache-Control": "no-store", Vary: "Cookie, Accept-Language" } });
+
 export default {
   // 44-01: jezik sučelja iz kolačića vrijedi za cijeli zahtjev (i nakon await)
   fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
@@ -209,6 +247,10 @@ async function anfrage(req: Request, env: Env, ctx: ExecutionContext, ui: string
     const pfad = url.pathname;
     if (pfad === "/api/zone" && req.method === "POST") return zoneMelden(req, env); // Sprint 37-05
     if (req.method !== "GET" && req.method !== "HEAD") return env.ASSETS.fetch(req);
+    // 44-04: poddomena-ulaz → glavna domena i putanja igre; „/“ → igra jezika (upit ostaje: ?duell=, ?einladung=, ?ansicht=, prijava)
+    const ulaz = einstieg(url.hostname);
+    if (ulaz) return umleiten(`https://${DOMAIN}${ulaz}${url.search}`);
+    if (pfad === "/") return umleiten(`${url.origin}${startPfad(req)}${url.search}`);
 
     // kanonski oblik s kosom crtom na kraju (kao igra: trailingSlash)
     if (pfad === "/de/reisen" || pfad === "/de/reisen/archiv" || pfad === "/de/bahnhof" || pfad === "/de/erfolge") return Response.redirect(`${url.origin}${pfad}/${url.search}`, 301);

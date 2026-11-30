@@ -5,7 +5,7 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { Antwort, Ergebnis, Frage } from "./typen";
 import type { Ende } from "./fahrt";
-import { D, SPIEL_ID } from "./spieldaten";
+import { D, SPIEL_ID, startPfad } from "./spieldaten";
 
 import { t, textDa } from "./texte";
 import { testmodusSetzen } from "./testmodus";
@@ -416,6 +416,8 @@ export type Profil = {
   heimat_region: string | null; // „DE|BW“
   online_zeigen?: boolean; // Sprint 18 (L4): oznaka „online“ za Mitspieler, zadano isključeno
   statistik_privat?: boolean; // Sprint 37-03: detaljna statistika skrivena od drugih
+  ui_sprache?: string | null; // 44-05: jezik sučelja (null = jezik igre)
+  spiele?: string[] | null; // 44-05: glavne igre igrača redom, do 3 (null = zadana igra)
 };
 // Sprint 29 (odluka Kresimira 24. 11. 2026): zadano ime „Gast-“ + zadnjih 6 znamenki (u bazi ostaje 8)
 export const zadanoIme = (nr: string) => `Gast-${nr.slice(-6)}`;
@@ -581,6 +583,9 @@ async function rpc<T>(ime: string, args: Record<string, unknown> = {}): Promise<
   if (error) throw dbFehler(error);
   return data as T;
 }
+// 45-02c2c: vlastita blokada (admin) – baza je vraća samo kad je treba javiti: tvrdu uvijek, tihu samo prijavljenom igraču
+export type Sperre = { stufe: "still" | "hart"; grund: string; bis: string | null };
+export const meineSperre = () => rpc<Sperre | null>("meine_sperre");
 export type LigaGrenzen = { erstellen: number; mitglied: number; mitglieder_pro_liga: number; premium: boolean };
 export type MeineLiga = { id: string; name: string; basis: string; rolle: "besitzer" | "mitglied"; mitglieder: number; besitzer: string | null; code: string | null };
 export type MeineLigen = { angemeldet: boolean; grenzen: LigaGrenzen; erstellt: number; ligen: MeineLiga[] };
@@ -724,6 +729,9 @@ export type SpielerKarteDaten = {
 };
 export const spielerKarte = (user: string) => rpc<SpielerKarteDaten>("spieler_karte", { p_user: user });
 export const statistikPrivatEinstellen = (an: boolean) => rpc<boolean>("statistik_privat_einstellen", { p_an: an });
+// 44-05: jezik sučelja i igre igrača (Fahrgast → Sprache); baza provjerava (najviše 3, samo postojeće glavne igre)
+export const sprachenEinstellen = (ui: string | null, spiele: string[]) =>
+  rpc<{ ui_sprache: string | null; spiele: string[] }>("sprachen_einstellen", { p_ui: ui, p_spiele: spiele });
 export const SPIELER_GEAENDERT = "wieweit:spieler-geaendert"; // blokada iz kartice – popis Mitspieler se osvježi
 // online: igra javlja „tu sam“ samo ako je igrač oznaku uključio (oznaka zapamćena na uređaju – bez nepotrebnih poziva)
 const ONLINE_KEY = "wieweit:online";
@@ -747,7 +755,8 @@ export function onlineMelden(): void {
 }
 
 // poveznica pozivnice (radi lokalno, u kućnoj mreži i online; kasnije ljepše /liga/<kod> preko Workera)
-export const einladungsLink = (code: string) => `${window.location.origin}/?einladung=${code}`;
+// 44-04: poveznica vodi u igru lige (/de/?einladung=…); stare poveznice /?einladung=… preusmjerava Worker (upit ostaje)
+export const einladungsLink = (code: string) => `${window.location.origin}${startPfad()}?einladung=${code}`;
 
 
 // ---------- Sprint 19: Duell (odluke Kresimira 20. i 22. 11. 2026) – sve preko funkcija baze duell_* ----------
@@ -914,7 +923,7 @@ export const duellOffenErstellen = () => duellGeaendert(rpc<string>("duell_offen
 export const duellLinkErstellen = () => duellGeaendert(rpc<{ duell: string; code: string }>("duell_link_erstellen"));
 export const duellLinkCode = (duell: string) => rpc<string | null>("duell_link_code", { p_duell: duell });
 export const duellLinkAnnehmen = (code: string) => duellGeaendert(rpc<string>("duell_link_annehmen", { p_code: code }));
-export const duellLinkUrl = (code: string) => `${typeof window !== "undefined" ? window.location.origin : "https://wieweit.com"}/?duell=${code}`;
+export const duellLinkUrl = (code: string) => `${typeof window !== "undefined" ? window.location.origin : "https://wieweit.com"}${startPfad()}?duell=${code}`; // 44-04
 export const duellRundeWaehlen = (duell: string, bereich: DuellBereich) =>
   rpc<DuellFrage>("duell_runde_waehlen", { p_duell: duell, p_bereich: bereich });
 export const duellFrage = (duell: string) => rpc<DuellFrage>("duell_frage", { p_duell: duell });

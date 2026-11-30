@@ -4,8 +4,10 @@ import ThemeSchalter from "./ThemeSchalter";
 import KlangSchalter from "./KlangSchalter";
 import { ANSICHT_EVENT, HilfeKnopf, KontoKnopf } from "./Konto";
 import { D } from "@/lib/spieldaten";
+import { useEffect, useState } from "react";
+import { LIGA_EVENT, MEINE_SPIELE_EVENT, flagge, meineSpiele, startPfad } from "@/lib/liga";
 
-import { t } from "@/lib/texte";
+import { sprachName, t } from "@/lib/texte";
 // marka igre: stari Dabrory logo (točke i linije = mreža pruga) postaje znak „Wie weit?“ (odluka 18. 11. 2026)
 // Logo i naziv vode na „Heute“ (18. 11. 2026, odluka Kresimira) – bez ponovnog učitavanja, igra dana ostaje
 export function Marke() {
@@ -28,6 +30,38 @@ export function Marke() {
   );
 }
 
+// 44-05 (odluka Kresimira 28. 11. 2026): do 3 zastavice = igre igrača; prikazuju se tek kad igrač ima više od jedne igre.
+// Dodir = druga igra (ista aplikacija, mijenja se putanja – Spiel.tsx sluša LIGA_EVENT).
+function SpielFlaggen() {
+  const [, neu] = useState(0);
+  useEffect(() => {
+    const f = () => neu((n) => n + 1);
+    window.addEventListener(MEINE_SPIELE_EVENT, f);
+    return () => window.removeEventListener(MEINE_SPIELE_EVENT, f);
+  }, []);
+  const meine = meineSpiele();
+  if (meine.length < 2) return null;
+  return (
+    <div className="flaggen" role="group" aria-label={t("kopf.spiele_aria")}>
+      {meine.map((s) => {
+        const an = startPfad() === s.pfad;
+        return (
+          <button
+            key={s.id}
+            type="button"
+            className={an ? "flagge an" : "flagge"}
+            aria-pressed={an}
+            aria-label={t("kopf.spiel_wechseln", { name: sprachName(s.sprache ?? "de-DE") })}
+            onClick={() => !an && window.dispatchEvent(new CustomEvent(LIGA_EVENT, { detail: s.id }))}
+          >
+            {flagge(s.sprache)}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 // zaglavlje: marka, navigacija (na računalu ovdje, na mobitelu traka dolje), dodatak desno, tema (izbor lige je na Heute – 26. 11.)
 export function Kopf({ nav, rechts }: { nav?: React.ReactNode; rechts?: React.ReactNode }) {
   return (
@@ -35,6 +69,7 @@ export function Kopf({ nav, rechts }: { nav?: React.ReactNode; rechts?: React.Re
       <Marke />
       {nav}
       <div className="kopf-info">
+        <SpielFlaggen />
         {rechts}
         <HilfeKnopf />
         <KontoKnopf />

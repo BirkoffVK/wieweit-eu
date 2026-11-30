@@ -1,4 +1,4 @@
-// Sprint 09b – posjećenost de.wikipedia za svaki odgovor u bazi pitanja (content/katalog).
+// Sprint 09b – posjećenost Wikipedije za svaki odgovor u bazi pitanja (content/katalog). 44-08: jezik igre (--spiel; de → de.wikipedia.org).
 // Odluka Kresimira 19. 11. 2026: posjećenost povlači editor; fer i provjerljivo (svatko može provjeriti na Wikipediji).
 //
 // Pokretanje (iz B_App/editor, treba internet – radi na Kresimirovom PC-u):
@@ -25,10 +25,10 @@
 // odbija zahtjeve (HTTP 429), skripta poštuje Retry-After, a nakon više odbijanja staje (izlaz 2) i kasnije nastavlja.
 import fs from "node:fs";
 import path from "node:path";
-import { B_APP, CACHE, KATALOG, alleFragen, lesenYaml, schreibenYaml, FRAGE_KOPF, sortierenAntworten, seltenheit, heute, argWert } from "../lib/katalog.mjs";
+import { B_APP, CACHE, KATALOG, WIKI, alleFragen, lesenYaml, schreibenYaml, FRAGE_KOPF, sortierenAntworten, seltenheit, heute, argWert } from "../lib/katalog.mjs";
 
 const USER_AGENT = "wieweit-editor/0.2 (https://wieweit.com; dabrory.games@gmail.com)";
-const API = "https://de.wikipedia.org/w/api.php";
+const API = `https://${WIKI}.wikipedia.org/w/api.php`; // 44-08: Wikipedia jezika igre (--spiel)
 const TAGE = 60; // prop=pageviews daje najviše 60 dana dnevnih pregleda
 const PAUSE_MS = 1500; // jedan zahtjev u isto vrijeme, s pauzom (Wikimedia: ograničenja po satu od 2026.)
 
@@ -38,7 +38,7 @@ const NEU_AUFLOESEN = process.argv.includes("--neu-aufloesen");
 const FILTER = argWert("--frage") ?? argWert("--untergruppe") ?? argWert("--gruppe") ?? "";
 
 // ---------- cache ----------
-const CACHE_DATEI = path.join(CACHE, "wiki.json");
+const CACHE_DATEI = path.join(CACHE, WIKI === "de" ? "wiki.json" : `wiki_${WIKI}.json`); // 44-08: zasebno po jeziku
 const IZVJESCE = FILTER ? `pageviews-izvjesce-${FILTER}.md` : "pageviews-izvjesce.md";
 let cache = { titel: {}, pv: {} };
 try {
@@ -229,7 +229,7 @@ async function main() {
     const fmt = (i) => `${l[i].name} (${l[i].pv_monat}/mj., r ${r[i].toFixed(2)})`;
     return `- ${f.d.code} ${f.d.frage}: ${fmt(0)} … ${fmt(l.length - 1)}`;
   });
-  const izvj = `# Posjećenost de.wikipedia – izvješće (${heute()})
+  const izvj = `# Posjećenost ${WIKI}.wikipedia – izvješće (${heute()})
 
 Razdoblje: ${z.text} (medijan dnevnih pregleda × 30) · filtar: ${FILTER || "sve"}${TROCKEN ? " · **--trocken: YAML nije mijenjan**" : ""}
 

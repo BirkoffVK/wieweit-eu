@@ -10,7 +10,7 @@ import { t as T, aktuelleSprache, type TextKey } from "./texte";
 import { kmHinweis, datumKurz, datumLang, esc, frageKarte, rahmen, reisenBasis, slug, zahl, zelle, type Frage, type Umgebung, type Zelle } from "./seiten";
 
 type Ort = { n: string; t: string; l: string; lat: number; lon: number; w?: string; tx?: string; g?: string; s: Record<string, [number, number, number | null]> };
-type SpielInfo = { id: string; name: string; kurz: string; art: string; pfad: string };
+type SpielInfo = { id: string; name: string; kurz: string; art: string; pfad: string; sprache?: string; einstieg?: string }; // 44-04: sprache, einstieg
 type Karte = { w: number; h: number; box: number[]; laender: string[]; seen: string[] };
 type Medien = {
   wiki?: string;

@@ -13,6 +13,11 @@ zlatna pravila i prompti za duel-pitanja u `KORIJEN-Sprint-21/`; tablica stanja 
 prijedlog Claude nije odluka.
 
 ## Ukratko – gdje smo
+- **29. 11. 2026 – Sprint 44 (višejezičnost – temelj): kod gotov** (44-01 … 44-07, 44-08a, 44-09; Claude Code). SQL izveden do 44-06, **44-09 čeka SQL**
+  (`20261129120000_sprint44_09_erfolg_texte.sql`, pa build + deploy). Igra na `/de/` (`/` → zapamćena igra / jezik preglednika), profil s jezikom sučelja i do 3 igre,
+  admin s jezikom i igrom, skripte i sadržaj po igri (`spielPfade`, id nove igre `kat_<igra>_e01_…`), Erfolgi po jeziku u bazi. **Odluke Kresimira 29. 11.:**
+  tekstovi editora → Sprint 46; **editor ide na web** (ne ovisi o PC-u) i **pitanja dobivaju poseban git** (Sprint 46). Testovi 44 idu s 41/42 na kraju izmjena.
+  Sljedeće: **Sprint 45** (admin aplikacija). Detalji: `AC_Sprint/44_Sprint_Visejezicnost_temelj.md` („Stanje provedbe“, „Sprint 44 – zaključak“).
 - **28. 11. 2026 (večer) – Sprint 44 (višejezičnost – temelj) u tijeku, Claude Code; kraj dana – nastavak sljedeći put s 44-04.**
   Odluke Kresimira 28. 11.: O1–O5 „sve po prijedlogu“, Elo po igri (O6), **manji podsprintovi 44-01 … 44-09** (SQL nakon svakog), brojila igrača
   po zoni igrača, funkcije duela po igri u Sprintu 47 (stupci već sada); **41/42 (test, dnevnik) čekaju kraj svih izmjena; 43 (Apple) čeka Appleovo

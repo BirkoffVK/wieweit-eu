@@ -446,6 +446,10 @@ h3 { font-size: var(--fs-m); margin: 0 0 4px; }
 .fg-name { margin: 0; font-size: var(--fs-xl); font-weight: 700; overflow-wrap: anywhere; }
 .fg-feld { display: flex; flex-direction: column; gap: 6px; }
 .fg-feld > span { font-size: var(--fs-s); font-weight: 600; color: var(--leise); }
+/* 44-05: igre igrača u Fahrgastu – zastava + naziv jezika, ✕ samo kad ih je više */
+.fg-spiele { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.fg-spiele li { display: flex; align-items: center; gap: 6px; }
+#fg-sprache .fg-feld + .fg-feld { margin-top: 12px; }
 .fg-feld select, .fg-ort select, .fg-ort input { padding: 10px 12px; border-radius: 12px; border: 1px solid var(--linie); background: var(--flaeche-2); color: inherit; font-size: var(--fs-m); }
 .fg-ort { display: flex; gap: 8px; }
 .fg-ort input { flex: 1; min-width: 0; }

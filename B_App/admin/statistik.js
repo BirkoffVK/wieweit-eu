@@ -36,6 +36,7 @@ async function stSpieleLaden() {
   if (error) return meldung(error.message, true);
   const sel = $("st-spiel");
   for (const s of data) sel.append(el("option", { value: s.spiel }, s.name));
+  if ([...sel.options].some((o) => o.value === adminSpiel())) sel.value = adminSpiel(); // 44-06: igra iz zaglavlja
   stSpieleGeladen = true;
 }
 
@@ -155,15 +156,7 @@ function stCsv() {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 
-async function stNeuBerechnen() {
-  const von = $("st-von").value, bis = $("st-bis").value;
-  $("st-neu").disabled = true;
-  const { data, error } = await sb.rpc("admin_statistik_nachholen", { p_von: von, p_bis: bis });
-  $("st-neu").disabled = false;
-  if (error) return meldung(error.message, true);
-  meldung(Tn("admin.tage_neu_berechnet", data));
-  await statistikLaden();
-}
+// 45-K1b (odluka Kresimira 29. 11. 2026): „Zeitraum neu berechnen“ je ukinut – statistika dolazi iz brojača dana, ne iz vožnji.
 
 // ---------- Sprint 23: Sponsoren (prikazi = vozilo dodijeljeno u službenim vožnjama, klikovi na logo) ----------
 // Sprint 37: emoji ostaje ovdje, naziv vozila iz texte/ (fahrzeug.<id>)
@@ -224,7 +217,7 @@ async function spBericht(id) {
       el("div", {},
         el("h2", {}, T("admin.sp_bericht_titel", { name: b.name })),
         el("p", { class: "leise" }, T("admin.sp_bericht_kopf", { platz: spFz(b.fahrzeug), liga: b.spiel_name, von: fmtDatum(b.von), bis: fmtDatum(b.bis) })),
-        el("p", { class: "leise" }, `${T("admin.stand", { zeit: new Date().toLocaleString(WIEWEIT_SPRACHE, { timeZone: "Europe/Berlin" }) })}${laeuft ? ` (${T("admin.sp_laeuft")})` : ""}`))),
+        el("p", { class: "leise" }, `${T("admin.stand", { zeit: new Date().toLocaleString(WIEWEIT_SPRACHE, { timeZone: adminZone() }) })}${laeuft ? ` (${T("admin.sp_laeuft")})` : ""}`))),
     el("div", { class: "kacheln" },
       stKachel(T("admin.sp_anzeigen"), stZahl(b.anzeigen), T("admin.sp_anzeigen_u")),
       stKachel(T("admin.sp_klicks_logo"), stZahl(b.klicks)),
@@ -259,6 +252,5 @@ for (const id of ["st-von", "st-bis", "st-gruppe", "st-spiel"]) $(id).addEventLi
 $("st-laden").addEventListener("click", statistikLaden);
 $("st-csv").addEventListener("click", stCsv);
 $("st-druck").addEventListener("click", () => window.print());
-$("st-neu").addEventListener("click", stNeuBerechnen);
 for (const b of document.querySelectorAll("[data-st-tage]"))
   b.addEventListener("click", () => { stZeitraum(Number(b.dataset.stTage)); statistikLaden(); });
