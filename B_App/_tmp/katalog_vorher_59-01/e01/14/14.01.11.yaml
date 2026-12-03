@@ -1,0 +1,250 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 14.01.11
+edition: "01"
+gruppe: "14"
+untergruppe: "14.01"
+frage: Nenne eine bekannte Band oder Musikgruppe aus Deutschland, Österreich oder der Schweiz.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 14 Musik & Konzerte - prosirena verzija.xlsx#14.01
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne eine bekannte Band oder Musikgruppe aus Deutschland, Österreich oder der Schweiz.
+entstanden:
+  aus: 14.01.01
+  prolaz: p1
+antworten:
+  - { code: 14.01.11_020, name: Sido, aliase: [], pv_monat: 48090, pv_quelle: wiki, status: Neaktivno }
+  - { code: 14.01.11_010, name: Tokio Hotel, aliase: [], pv_monat: 45570, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_142, name: No Angels, aliase: [], pv_monat: 35070, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_049, name: Falco, aliase: [], pv_monat: 34245, pv_quelle: wiki, status: Neaktivno }
+  - { code: 14.01.11_001, name: Rammstein, aliase: [], pv_monat: 31545, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_002, name: Die Ärzte, aliase: [], pv_monat: 20805, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_070, name: Böhse Onkelz, aliase: [], pv_monat: 20625, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_003, name: Die Toten Hosen, aliase: [], pv_monat: 20145, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_019, name: Die Fantastischen Vier, aliase: [ Fanta 4 ], pv_monat: 20130, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_119, name: Dune, aliase: [], pv_monat: 20085, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_048, name: Nena, aliase: [], pv_monat: 17700, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_052, name: Scorpions, aliase: [], pv_monat: 15720, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_007, name: Wir sind Helden, aliase: [], pv_monat: 13485, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_072, name: K.I.Z, aliase: [ KIZ ], pv_monat: 12345, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_109, name: Boney M., aliase: [], pv_monat: 12135, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_016, name: AnnenMayKantereit, aliase: [ AMK ], pv_monat: 11160, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_024, name: Rosenstolz, aliase: [], pv_monat: 11040, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_071, name: Frei.Wild, aliase: [], pv_monat: 10770, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_043, name: Erste Allgemeine Verunsicherung, aliase: [ EAV ], pv_monat: 10275, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_009, name: Unheilig, aliase: [], pv_monat: 9750, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_144, name: Bro'Sis, aliase: [], artikel: Bro’Sis, pv_monat: 9060, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_023, name: Jennifer Rostock, aliase: [], pv_monat: 8970, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_004, name: Silbermond, aliase: [], pv_monat: 8925, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_011, name: Die Prinzen, aliase: [], pv_monat: 8565, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_015, name: Kraftklub, aliase: [], pv_monat: 8235, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_195, name: Electric Callboy, aliase: [ Eskimo Callboy ], pv_monat: 8235, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_045, name: Dschinghis Khan, aliase: [], pv_monat: 8175, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 14.01.11_012, name: Pur, aliase: [], pv_monat: 8160, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_006, name: Sportfreunde Stiller, aliase: [], pv_monat: 7995, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_106, name: Helloween, aliase: [], pv_monat: 7575, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_064, name: In Extremo, aliase: [], pv_monat: 7560, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_110, name: Milli Vanilli, aliase: [], pv_monat: 7515, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_063, name: Ton Steine Scherben, aliase: [], pv_monat: 7350, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_018, name: Fettes Brot, aliase: [], pv_monat: 7005, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_082, name: Spider Murphy Gang, aliase: [], pv_monat: 6975, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_203, name: Granada, aliase: [], pv_monat: 6705, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_188, name: Accept, aliase: [], pv_monat: 6675, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_017, name: BAP, aliase: [], pv_monat: 6510, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_221, name: Hecht, aliase: [], pv_monat: 6450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_091, name: Comedian Harmonists, aliase: [], pv_monat: 6420, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_153, name: Antilopen Gang, aliase: [], pv_monat: 6405, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_076, name: Mia., aliase: [], artikel: Mia (Musikgruppe), pv_monat: 6360, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_021, name: Seeed, aliase: [], pv_monat: 6345, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_175, name: Wildecker Herzbuben, aliase: [], pv_monat: 6180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_059, name: Feine Sahne Fischfilet, aliase: [], pv_monat: 6120, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_035, name: Puhdys, aliase: [], pv_monat: 6030, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_174, name: Die Flippers, aliase: [], pv_monat: 5985, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_105, name: Guano Apes, aliase: [], pv_monat: 5910, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_093, name: Giant Rooks, aliase: [], pv_monat: 5850, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_028, name: Element of Crime, aliase: [], pv_monat: 5820, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_101, name: Modern Talking, aliase: [], pv_monat: 5820, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_029, name: Santiano, aliase: [], pv_monat: 5775, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_073, name: Deichkind, aliase: [], pv_monat: 5715, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_214, name: Yello, aliase: [], pv_monat: 5655, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_130, name: Einstürzende Neubauten, aliase: [], pv_monat: 5535, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_108, name: Fury in the Slaughterhouse, aliase: [], pv_monat: 5520, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_143, name: Monrose, aliase: [], pv_monat: 4950, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_186, name: Engerling, aliase: [], pv_monat: 4875, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_088, name: Wise Guys, aliase: [], pv_monat: 4740, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_103, name: Tangerine Dream, aliase: [], pv_monat: 4695, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_042, name: Seiler und Speer, aliase: [], pv_monat: 4635, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_136, name: Spliff, aliase: [], pv_monat: 4545, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_084, name: Bläck Fööss, aliase: [], pv_monat: 4515, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_154, name: Trailerpark, aliase: [], pv_monat: 4395, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_122, name: Reamonn, aliase: [], pv_monat: 4215, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_014, name: Söhne Mannheims, aliase: [], pv_monat: 4200, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_085, name: Höhner, aliase: [], pv_monat: 4200, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_115, name: Mr. President, aliase: [], pv_monat: 4080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_201, name: Parov Stelar, aliase: [], pv_monat: 4080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_066, name: Saltatio Mortis, aliase: [], pv_monat: 4050, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_075, name: Frida Gold, aliase: [], pv_monat: 3990, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_205, name: Zillertaler Schürzenjäger, aliase: [ Schürzenjäger ], artikel: Schürzenjäger (Band), pv_monat: 3885, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_146, name: Absolute Beginner, aliase: [ Beginner ], artikel: Beginner, pv_monat: 3840, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_053, name: Tocotronic, aliase: [], pv_monat: 3810, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_111, name: Snap!, aliase: [], pv_monat: 3720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_120, name: Cascada, aliase: [], pv_monat: 3705, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_138, name: Torfrock, aliase: [], pv_monat: 3705, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_139, name: Truck Stop, aliase: [], pv_monat: 3675, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_129, name: Propaganda, aliase: [], pv_monat: 3660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_134, name: Extrabreit, aliase: [], pv_monat: 3615, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_193, name: Powerwolf, aliase: [], pv_monat: 3600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_025, name: Ich + Ich, aliase: [], pv_monat: 3585, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_131, name: DAF, aliase: [ Deutsch Amerikanische Freundschaft ], artikel: Deutsch Amerikanische Freundschaft, pv_monat: 3555, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_060, name: Die Kassierer, aliase: [], pv_monat: 3525, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_160, name: Jupiter Jones, aliase: [], pv_monat: 3420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_145, name: US5, aliase: [], pv_monat: 3390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_127, name: Wolfsheim, aliase: [], pv_monat: 3360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_058, name: Broilers, aliase: [], pv_monat: 3315, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_067, name: Schandmaul, aliase: [], pv_monat: 3300, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_107, name: Kreator, aliase: [], pv_monat: 3285, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_218, name: Eluveitie, aliase: [], pv_monat: 3150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_086, name: Kasalla, aliase: [], pv_monat: 3135, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_032, name: Oomph!, aliase: [], pv_monat: 3105, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_033, name: Feuerschwanz, aliase: [], pv_monat: 3090, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_123, name: Liquido, aliase: [], pv_monat: 3075, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_065, name: Subway to Sally, aliase: [], pv_monat: 3060, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_124, name: H-Blockx, aliase: [], pv_monat: 2985, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_164, name: Killerpilze, aliase: [], pv_monat: 2880, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_083, name: Brings, aliase: [], pv_monat: 2805, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_114, name: La Bouche, aliase: [], pv_monat: 2775, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_022, name: Culcha Candela, aliase: [], pv_monat: 2760, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_141, name: Tic Tac Toe, aliase: [], artikel: Tic-Tac-Toe, pv_monat: 2745, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_187, name: Feeling B, aliase: [], pv_monat: 2685, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_189, name: Blind Guardian, aliase: [], pv_monat: 2625, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_135, name: Fehlfarben, aliase: [], pv_monat: 2610, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_050, name: 2raumwohnung, aliase: [], pv_monat: 2595, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_104, name: Fool's Garden, aliase: [], artikel: Fools Garden, pv_monat: 2595, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_038, name: Laith Al-Deen, aliase: [], pv_monat: 2565, pv_quelle: wiki, status: Neaktivno }
+  - { code: 14.01.11_161, name: Milky Chance, aliase: [], pv_monat: 2490, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_194, name: Heaven Shall Burn, aliase: [], pv_monat: 2475, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_172, name: Versengold, aliase: [], pv_monat: 2445, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_147, name: Freundeskreis, aliase: [], pv_monat: 2385, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_173, name: dArtagnan, aliase: [], artikel: DArtagnan, pv_monat: 2385, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_180, name: Biermösl Blosn, aliase: [], pv_monat: 2385, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_037, name: Keimzeit, aliase: [], pv_monat: 2355, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_057, name: Beatsteaks, aliase: [], pv_monat: 2355, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_137, name: Geier Sturzflug, aliase: [], pv_monat: 2325, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_159, name: Polarkreis 18, aliase: [], pv_monat: 2325, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_158, name: LaBrassBanda, aliase: [], pv_monat: 2235, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_112, name: Culture Beat, aliase: [], pv_monat: 2190, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_165, name: Donots, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_182, name: Rainbirds, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_183, name: Bell Book & Candle, aliase: [], pv_monat: 2100, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_166, name: Die Sterne, aliase: [], pv_monat: 2055, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_148, name: Massive Töne, aliase: [], pv_monat: 1995, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_089, name: Alte Bekannte, aliase: [], pv_monat: 1965, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_100, name: Pizzera & Jaus, aliase: [], pv_monat: 1890, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_152, name: Fünf Sterne deluxe, aliase: [], pv_monat: 1875, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_155, name: Die Atzen, aliase: [], pv_monat: 1860, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_197, name: Edguy, aliase: [], pv_monat: 1845, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_005, name: Juli, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_092, name: Von Wegen Lisbeth, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_199, name: Die Krupps, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_167, name: Muff Potter, aliase: [], pv_monat: 1755, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_149, name: Rödelheim Hartreim Projekt, aliase: [], pv_monat: 1740, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_196, name: Lord of the Lost, aliase: [], pv_monat: 1560, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_087, name: Querbeat, aliase: [], pv_monat: 1545, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_210, name: Russkaja, aliase: [], pv_monat: 1530, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_090, name: Maybebop, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_117, name: Masterboy, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_211, name: Mnozil Brass, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_031, name: Eisbrecher, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_207, name: Nockalm Quintett, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_150, name: Advanced Chemistry, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_179, name: Klee, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_125, name: Die Happy, aliase: [], pv_monat: 1365, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_056, name: Tomte, aliase: [], pv_monat: 1335, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_097, name: Patent Ochsner, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_171, name: Voxxclub, aliase: [], artikel: VoXXclub, pv_monat: 1290, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_121, name: Groove Coverage, aliase: [], pv_monat: 1245, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_077, name: Luxuslärm, aliase: [], artikel: Die Lärmer, pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_132, name: Neu!, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_069, name: Blutengel, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_181, name: Abstürzende Brieftauben, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_051, name: Kraftwerk, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_176, name: Cat Ballou, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_008, name: Revolverheld, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_177, name: Paveier, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_044, name: Die Seer, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_094, name: Provinz, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_098, name: Züri West, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_157, name: Moop Mama, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_118, name: Captain Hollywood Project, aliase: [], artikel: Captain Hollywood, pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_168, name: Turbostaat, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_169, name: Die Höchste Eisenbahn, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_113, name: Real McCoy, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_206, name: Die Paldauer, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_208, name: Klostertaler, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_178, name: Räuber, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_185, name: Rockhaus, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_163, name: Eisblume, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_220, name: Stiller Has, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_209, name: Die Mayrhofner, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_219, name: 77 Bombay Street, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_040, name: Bilderbuch, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_140, name: Haindling, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_095, name: Jeremias, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.11_151, name: Blumentopf, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_215, name: Lovebugs, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_013, name: Münchener Freiheit, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.01.11_026, name: Echt, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.01.11_027, name: Madsen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.01.11_030, name: Faun, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.01.11_034, name: Karat, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.01.11_036, name: City, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.01.11_039, name: Glasperlenspiel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.01.11_041, name: Wanda, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.01.11_046, name: Trio, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 14.01.11_047, name: Ideal, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.01.11_054, name: Blumfeld, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.01.11_055, name: Kettcar, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.01.11_061, name: WIZO, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.01.11_062, name: Slime, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.01.11_068, name: ASP, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.01.11_074, name: Scooter, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.01.11_078, name: Christina Stürmer Band, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 14.01.11_079, name: Silly, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.01.11_080, name: Pankow, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.01.11_081, name: Renft, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.01.11_096, name: Faber, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.01.11_099, name: STS, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.01.11_102, name: Alphaville, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_116, name: Fun Factory, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_126, name: Selig, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_128, name: Camouflage, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_133, name: Can, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_156, name: Ok Kid, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_162, name: Glashaus, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_170, name: Leoniden, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_184, name: Electra, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_190, name: Gamma Ray, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_191, name: Sodom, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_192, name: Running Wild, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_198, name: Warlock, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_200, name: Megaherz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_202, name: Opus, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_204, name: Edelweiss, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_212, name: Krokus, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_213, name: Gotthard, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_216, name: Lunik, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 14.01.11_217, name: Pegasus, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

@@ -1,0 +1,90 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 08.02.10
+edition: "01"
+gruppe: "08"
+untergruppe: "08.02"
+frage: Was aus Stoff braucht man in der Küche?
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 08 Küche, Haushalt & Garten - prosirena verzija.xlsx#08.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Was aus Stoff braucht man in der Küche?
+antworten:
+  - { code: 08.02.10_062, name: Teppich, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.02.10_029, name: Grubentuch, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.10_048, name: Kochmütze, aliase: [ Kochmutze ], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.10_055, name: Tuch, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.02.10_016, name: Sitzkissen, aliase: [], artikel: Kissen, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.10_064, name: Kissen, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.02.10_058, name: Gardine, aliase: [], artikel: Vorhang (Textilie), pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.02.10_054, name: Schürze, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.02.10_004, name: Küchenhandtuch, aliase: [ Kuchenhandtuch ], artikel: Handtuch, pv_monat: 255, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.10_024, name: Handtuch, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.10_032, name: Passiertuch, aliase: [], artikel: Seihtuch, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.10_033, name: Käsetuch, aliase: [ Kasetuch ], artikel: Seihtuch, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.10_034, name: Seihtuch, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.10_035, name: Mulltuch, aliase: [], artikel: Seihtuch, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.10_011, name: Mikrofasertuch, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.10_020, name: Wachstuch, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 08.02.10_051, name: Stoffbeutel, aliase: [], artikel: Beutel, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.10_026, name: Putzlappen, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.10_027, name: Wischtuch, aliase: [], artikel: Putzlappen, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.10_038, name: Eierwärmer, aliase: [ Eierwarmer ], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.10_053, name: Bienenwachstuch, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.10_007, name: Tischdecke, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.10_059, name: Tischtuch, aliase: [], artikel: Tischdecke, pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.02.10_001, name: Geschirrtuch, aliase: [ Geschirrhandtuch, Abtrockentuch ], pv_monat: 75, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.10_061, name: Küchentuch, aliase: [], artikel: Geschirrtuch, pv_monat: 75, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.02.10_002, name: Topflappen, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.10_039, name: Teewärmer, aliase: [ Teewarmer ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.10_040, name: Kaffeewärmer, aliase: [ Kaffeewarmer ], artikel: Teewärmer, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.10_041, name: Platzset, aliase: [], artikel: Tischset, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.10_042, name: Tischset, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.10_003, name: Ofenhandschuh, aliase: [], artikel: Topfhandschuh, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.10_028, name: Staubtuch, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.10_063, name: Vorleger, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.02.10_008, name: Tischläufer, aliase: [ Tischlaufer ], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.10_005, name: Spültuch, aliase: [ Spultuch ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.10_006, name: Küchenschürze, aliase: [ Kuchenschurze ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.10_009, name: Stoffserviette, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.10_010, name: Untersetzer aus Stoff, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.10_012, name: Abwaschlappen, aliase: [ Geschirrlappen, Spüllappen, Spullappen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.10_013, name: Geschirrlappen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 08.02.10_014, name: Küchenvorhang, aliase: [ Kuchenvorhang ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 08.02.10_015, name: Fenstergardine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.10_017, name: Trockentuch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.10_018, name: Küchenmatte, aliase: [ Kuchenmatte ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.10_019, name: Geschirrhandtuch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 08.02.10_021, name: Brotbeutel aus Stoff, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.10_022, name: Gläsertuch, aliase: [ Glasertuch ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.10_023, name: Poliertuch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.10_025, name: Gästehandtuch, aliase: [ Gastehandtuch ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.10_030, name: Leinentuch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.10_031, name: Baumwolltuch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.10_036, name: Teebeutel aus Stoff, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.10_037, name: Kaffeefilter aus Stoff, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.10_043, name: Brotkorb-Einlage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.10_044, name: Stuhlkissen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.10_045, name: Bankauflage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.10_046, name: Küchenteppich, aliase: [ Kuchenteppich ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.10_047, name: Küchenläufer, aliase: [ Kuchenlaufer ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.10_049, name: Bistroschürze, aliase: [ Bistroschurze ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.10_050, name: Einkaufsbeutel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.10_052, name: Gemüsenetz, aliase: [ Gemusenetz ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.10_056, name: Lappen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 08.02.10_057, name: Vorhang, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 08.02.10_060, name: Backhandschuh, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

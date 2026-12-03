@@ -1,0 +1,144 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 02.05.15
+edition: "01"
+gruppe: "02"
+untergruppe: "02.05"
+frage: Nenne eine Halbinsel.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 02 DACH-Nachbarn & Europa - prosirena verzija.xlsx#02.05
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 6
+frage_quelle: Nenne eine Halbinsel.
+entstanden:
+  aus: 02.05.07
+  prolaz: p1
+antworten:
+  - { code: 02.05.15_033, name: Wales, aliase: [], pv_monat: 14895, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_001, name: Istrien, aliase: [], pv_monat: 13170, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_066, name: Florida, aliase: [], pv_monat: 12555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_002, name: Balkanhalbinsel, aliase: [], pv_monat: 11340, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_003, name: Bretagne, aliase: [], pv_monat: 11220, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_028, name: Kalabrien, aliase: [], pv_monat: 10665, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_090, name: Katar, aliase: [], pv_monat: 10485, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_004, name: Peloponnes, aliase: [], pv_monat: 8730, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_005, name: Krim, aliase: [], pv_monat: 8145, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.05.15_073, name: Kleinasien, aliase: [ Anatolien ], pv_monat: 7665, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_068, name: Korea, aliase: [ Koreanische Halbinsel ], pv_monat: 7350, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_032, name: Cornwall, aliase: [], pv_monat: 6645, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_112, name: Halbinsel Wustrow, aliase: [], artikel: Wustrow (Halbinsel), pv_monat: 6450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_077, name: Nova Scotia, aliase: [ Neuschottland ], pv_monat: 5685, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_023, name: Athos, aliase: [], pv_monat: 5640, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_006, name: Iberische Halbinsel, aliase: [], pv_monat: 5550, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_007, name: Chalkidiki, aliase: [], pv_monat: 4530, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_069, name: Kamtschatka, aliase: [], pv_monat: 4455, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_060, name: Kurische Nehrung, aliase: [], pv_monat: 3780, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_070, name: Indochina, aliase: [], pv_monat: 3390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_065, name: Arabische Halbinsel, aliase: [], pv_monat: 3285, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_062, name: Zingst, aliase: [], pv_monat: 2760, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_047, name: Butjadingen, aliase: [], pv_monat: 2520, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_008, name: Kola-Halbinsel, aliase: [], artikel: Halbinsel Kola, pv_monat: 2355, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_079, name: Cape Cod, aliase: [], pv_monat: 2220, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_061, name: Darß, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_048, name: Nordholland, aliase: [], artikel: Provinz Noord-Holland, pv_monat: 2055, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_029, name: Salento, aliase: [], pv_monat: 1950, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_111, name: Halbinsel Priwall, aliase: [ Priwall ], artikel: Priwall, pv_monat: 1875, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_009, name: Apenninhalbinsel, aliase: [], pv_monat: 1815, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_030, name: Gargano, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_074, name: Malaiische Halbinsel, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_093, name: Kowloon, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_050, name: Médoc, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_044, name: Angeln, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_046, name: Wagrien, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_049, name: Walcheren, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_084, name: Tschuktschen-Halbinsel, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_010, name: Skandinavische Halbinsel, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_011, name: Cotentin, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_024, name: Pilion, aliase: [], artikel: Pilio, pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_085, name: Jamal-Halbinsel, aliase: [ Jamal ], pv_monat: 750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_076, name: Antarktische Halbinsel, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_051, name: Quiberon, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_080, name: Dekkan, aliase: [ Dekkan-Halbinsel ], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_086, name: Kap-York-Halbinsel, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_089, name: Musandam, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_055, name: Snæfellsnes, aliase: [ Snaefellsnes ], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_105, name: Fife, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_035, name: Pembrokeshire, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_083, name: Taimyr-Halbinsel, aliase: [ Taimyr ], artikel: Taimyrhalbinsel, pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_037, name: Dingle-Halbinsel, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_045, name: Schwansen, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_114, name: Mönchgut, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_082, name: Liaodong-Halbinsel, aliase: [], artikel: Liaodong, pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_091, name: Halbinsel Valdés, aliase: [], artikel: Valdés (Halbinsel), pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_027, name: Pelješac, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_012, name: Nordjütland, aliase: [ Nordjutland ], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_056, name: Westfjorde, aliase: [], artikel: Vestfirðir, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_063, name: Jasmund, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_052, name: Crozon, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_059, name: Taman-Halbinsel, aliase: [], artikel: Taman (Halbinsel), pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_075, name: Alaska-Halbinsel, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_092, name: Coromandel-Halbinsel, aliase: [], artikel: Coromandel Peninsula, pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_108, name: Halbinsel Bodanrück, aliase: [ Bodanrück ], artikel: Bodanrück, pv_monat: 240, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_110, name: Mettnau, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_078, name: Gaspé-Halbinsel, aliase: [], artikel: Gaspésie, pv_monat: 225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_081, name: Shandong-Halbinsel, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_040, name: Djursland, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_088, name: Kap-Halbinsel, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_113, name: Wittow, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_053, name: Cap Corse, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_094, name: Halbinsel Kertsch, aliase: [], artikel: Kertsch (Halbinsel), pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_107, name: Lizard-Halbinsel, aliase: [ The Lizard ], artikel: The Lizard, pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_102, name: Gower-Halbinsel, aliase: [ Gower ], pv_monat: 135, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_039, name: Beara-Halbinsel, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_057, name: Varangerhalbinsel, aliase: [], artikel: Varanger, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_058, name: Kanin-Halbinsel, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_115, name: Zudar, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_098, name: Karaburun, aliase: [], pv_monat: 105, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_099, name: Halbinsel Luštica, aliase: [ Luštica ], artikel: Luštica, pv_monat: 90, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_106, name: Inishowen, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_038, name: Iveragh-Halbinsel, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_087, name: Somali-Halbinsel, aliase: [ Horn von Afrika ], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_103, name: Llŷn-Halbinsel, aliase: [ Lleyn ], artikel: Lleyn-Halbinsel, pv_monat: 60, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_104, name: Black Isle, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_041, name: Stevns, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_042, name: Odsherred, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_043, name: Hornsherred, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.15_013, name: Halbinsel Jütland, aliase: [ Halbinsel Jutland ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 02.05.15_014, name: Bodrum-Halbinsel, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 02.05.15_015, name: Attika, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.05.15_016, name: Kassandra, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.05.15_017, name: Sithonia, aliase: [], pv_monat: 1200, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.05.15_018, name: Halbinsel Fischland-Darß-Zingst, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 02.05.15_019, name: Halbinsel Eiderstedt, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 02.05.15_020, name: Hel-Halbinsel, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 02.05.15_021, name: Halbinsel Sambia, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 02.05.15_022, name: Halbinsel Rybatschi, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 02.05.15_025, name: Mani, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.05.15_026, name: Gallipoli, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.05.15_031, name: Sorrentinische Halbinsel, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 02.05.15_034, name: Kintyre, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.05.15_036, name: Wirral, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.05.15_054, name: Reykjanes, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.05.15_064, name: Sinai, aliase: [], pv_monat: 6000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_067, name: Yucatán, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_071, name: Labrador, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_072, name: Baja California, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_095, name: Karpas-Halbinsel, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_096, name: Akrotiri, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_097, name: Halbinsel Datça, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_100, name: Halbinsel Setúbal, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_101, name: Halbinsel Giens, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 02.05.15_109, name: Höri, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

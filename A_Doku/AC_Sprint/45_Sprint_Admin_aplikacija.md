@@ -1000,3 +1000,175 @@ na popisu za sprint Skaliranje (dnevni brojač u `statistik_tag` ili indeks po d
 
 **Ostaje za K4:** `mein_fortschritt` za samog igrača još čita njegove stavke (zbroj po igri, zadnjih 15, 30 dana) – mali upiti po indeksu (igrač, vrijeme), osim zbroja po igri.
 
+
+## 45-03 Prijevod sučelja na hrvatski (hr-HR) – 1. 12. 2026
+
+**Nalog Kresimira 1. 12.:** prijevod na hrvatski za sučelje igre i admina, uz prekidač za jezik; nakon hrvatskog dolazi engleski. Editor ima svoje tekstove u kodu (hrvatski); na jezične datoteke prelazi kasnije (Sprint 46).
+
+- **Nova datoteka `B_App/web/texte/hr-HR.json`**: 2.113 ključeva, svi iz de-DE osim 7 ključeva KI-prompta (`admin.llm_prompt`, `admin.p_*`, `admin.auch`), koji se uvijek šalju na jeziku IGRE (README) – za njih vrijedi de-DE. Isti oblik i redoslijed kao de-DE. Množina s `one` / `few` / `other`.
+- **Kod se ne mijenja:** igra, admin-app i Worker same nalaze svaku datoteku u `web/texte/`. Prekidač postoji već od 44-05 / 44-06: igra Fahrgast → „Jezik sučelja“ (vidi ga svaki igrač s profilom, i gost); admin-app izbor jezika u zaglavlju (pojavi se čim postoje dva jezika); za probu `?sprache=hr-HR`. Oznaka `_nur_admin` nije potrebna, jer je prevedena i igra.
+- **Postupak:** 8 agenata (Opus) sa zajedničkim rječnikom pojmova (vožnja, putnik, vozna karta, pretplata, liga prijatelja, razina, željeznički bodovi, postignuća, dnevni trokut …); spajanje skriptom uz provjeru ključeva, zamjena `{…}`, množine i HTML-a; ručno ujednačeno: Feierabendzug = Večernji vlak, S/U/N = P · N · I, geblitzt = uhvaćen radarom, Tippfehler = pogreška u pisanju.
+- **Za pregled (izbori agenata):** igrač u muškom rodu („Danas si već vozio“); KI = „AI“; TKP = „CPM“; Angstgegner = „Najteži protivnik“; vlakovi po dobu dana: Rani vlak / Vlak za posao / Podnevni vlak / Večernji vlak; Impressum = „Impresum“; partneri se oslovljavaju s „Vi“ (njem. „Ihr“), igrači s „ti“. 31 tekst ostaje isti kao u de-DE (simboli, Status, Admin, Partner, Bundesliga, Lorem ipsum).
+
+**Kresimir pokreće:**
+1. `B_App/web`: `npm run data` (kopira u `public/daten/texte/` i dopisuje hr-HR u `index.json`), `npm run texte:admin` (stari admin, `admin/texte.js`), `npm run texte:pruefen` (smije javiti samo poznate stvari).
+2. Admin-app ponovno pokrenuti (`vorbereiten.mjs` kopira jezike) → u zaglavlju izabrati „hrvatski (Hrvatska)“.
+3. Igra: build + deploy; Worker deploy (javne stranice čitaju kolačić `wieweit_ui`).
+4. Proba: igra → Fahrgast → Jezik sučelja → hrvatski; proći Heute, vožnju, duel, Reisen, Fahrgast; admin – sve kartice. Što je preugo za gumb ili čudno zvuči → javi ključ / ekran.
+
+### 45-03b Jezik u zaglavlju, jezik i tema na vrhu Fahrgasta – 1. 12. 2026
+
+**Odluke Kresimira 1. 12.:** u zaglavlju igre zastava jezika umjesto gumba teme (tema se podesi jednom, jezik se mijenja češće); standardni pokazatelj sa zastavom; tema ide u Fahrgast uz jezik; zastava + kratica („🇭🇷 HR ▾“), da se razlikuje od zastavica IGARA; jezik i tema na pristupačnije mjesto u Fahrgastu.
+
+- **Novo `web/components/SprachKnopf.tsx`:** pilula „zastava + kratica ▾“ s nevidljivim pravim `<select>` preko nje (izbornik i pristupačnost od preglednika); prikazuje se samo kad postoje barem dva jezika. `spracheWaehlen()` jezik prvo sprema u profil (`sprachen_einstellen`, igre se šalju nepromijenjene iz profila) – inače bi ga `useProfilSprachen` pri učitavanju vratio – pa `uiSpracheSetzen` (ponovno učitavanje). `useSprachListe()` čita `/daten/texte/index.json`.
+- **Zaglavlja igre** (`components/Teile.tsx` › `Kopf`, `components/spiel/Teile.tsx` › `SpielKopf`): `ThemeSchalter` zamijenjen s `SprachKnopf`; 🔊 ostaje. Gumb jezika vidljiv je i na mobitelu.
+- **Fahrgast:** novi red odmah ispod naslova (`EinstellungenZeile`, `#fg-einstellungen`) – „Jezik sučelja“ (s „kao igra“) + tekstni gumb teme („🌙 Tamno: uklj./isklj.“); vrijedi i u lokalnom prototipu. Izbornik jezika sučelja maknut iz donjeg odjeljka `#fg-sprache` (tamo ostaju „Moje igre“).
+- **CSS:** `.sprach-knopf` u `app/kopf.css` (zajednički izvor s Workerom), `.fg-einstellungen` u `app/globals.css`. Bez novih tekstova (ključevi `fahrgast.ui_sprache`, `fahrgast.ui_wie_spiel`, `tipp.ui_sprache`, `schalter.dunkel_*` već postoje u de-DE i hr-HR).
+- `tsc --noEmit` čist. Kopije prije: `B_App/_tmp/sprachknopf_vorher/`.
+- **Nije dirano:** Worker (javne stranice) još ima 🌙 u zaglavlju – zaseban korak (stranice nemaju vezu s profilom, pa bi promjena jezika samo u kolačiću igra pri sljedećem učitavanju vratila na jezik iz profila); admin ima svoj izbornik jezika u zaglavlju.
+
+**Kresimir pokreće:** build + deploy igre (zajedno s 45-03). Proba: zaglavlje „🇩🇪 DE ▾“ → hrvatski → igra se učita na hrvatskom i ostaje nakon osvježavanja; Fahrgast – red Jezik / Tema na vrhu; mobitel – gumb jezika vidljiv.
+
+### 45-03c Promjena jezika u cijeloj aplikaciji (javne stranice Workera) – 1. 12. 2026
+
+**Nalog Kresimira 1. 12.:** promjena jezika neka vrijedi u cijeloj aplikaciji.
+
+- **Worker (`worker/src/seiten.ts`):** u zaglavlju 🌙 zamijenjen istim gumbom jezika („🇭🇷 HR ▾“, klasa `.sprach-knopf` iz `kopf.css`); popis jezika i trenutni jezik iz `worker/src/texte.ts` (`sprachenListe`, `uiJetzt`, `sprachName` – novo). Izbor: `localStorage wieweit:ui_sprache`, kolačić `wieweit_ui`, oznaka `wieweit:ui_neu = 1`, ponovno učitavanje. Skripta teme (`themaJs`) maknuta; spremljena tema se i dalje primjenjuje (skripta u `<head>`). Cache Workera već ima jezik u ključu (`&ui=`) – bez izmjene.
+- **Igra:** `web/lib/texte.ts` – `uiNeu()` / `uiNeuMerken()`; `Spiel.tsx` › `useProfilSprachen`: ako je oznaka postavljena, izbor iz preglednika ide U profil (`sprachen_einstellen`, igre nepromijenjene) umjesto da ga profil pregazi; oznaka se briše nakon uspjeha. `SprachKnopf.tsx` › `spracheWaehlen`: ako spremanje u profil ne uspije (npr. bez mreže), postavi oznaku – isti put.
+- **Admin:** zaseban račun i vlastiti izbor jezika u zaglavlju (`admin_ui_sprache_setzen`) – bez izmjene.
+- `tsc --noEmit` čist u `web/` i `worker/`. Kopije prije: `B_App/_tmp/sprache_app_vorher/`.
+
+**Kresimir pokreće:** build + deploy igre, deploy Workera (zajedno s 45-03 / 45-03b). Proba: javna stranica (npr. `/de/reisen/`) → „🇩🇪 DE ▾“ → hrvatski → stranica na hrvatskom → klik na Heute → igra na hrvatskom i ostaje nakon osvježavanja; drugi uređaj s istim računom → hrvatski.
+
+### 45-03d Engleski: en-GB, en-US, en-CA, en-AU – 1. 12. 2026
+
+**Nalog Kresimira 1. 12.:** tri engleska – britanski, američki i australski, kanadski ako se razlikuje od američkog, ali Kanada svakako kao zemlja u izborniku.
+
+- **`web/texte/en-GB.json`** – potpuna osnova (2.113 ključeva, bez 7 ključeva KI-prompta), 8 agenata (Opus) s rječnikom (trip, passenger, ticket, subscription, friends league, level, rail points, achievements, daily triangle, square, streak, W · D · L, speed camera …); provjera skriptom (ključevi, zamjene, množina one/other); ručno: „Andenken“ = souvenir, postotak bez razmaka („{n}%“), `duell.dran_in` = „ – duels waiting: {n}“.
+- **Varijante (samo razlike, `"_basis": "en-GB"`):** `en-US.json` 72 ključa (pravopis color / favorite / kilometers / traveled / canceled / -ize, rječnik schedule / ZIP code / one-time, teme duela Soccer / movies / vacations, datum {m}/{t}/{j}); `en-CA.json` 19 ključeva (-ize, schedule, postal code; colour / kilometres / travelled ostaju britanski, datum kao en-GB); `en-AU.json` bez razlika – samo osnova, ali je u izborniku sa svojom zastavom.
+- Izbornik: 🇩🇪 Deutsch · 🇦🇺 Australian English · 🇨🇦 Canadian English · 🇬🇧 British English · 🇺🇸 American English · 🇭🇷 hrvatski (nazivi iz preglednika); u zaglavlju kratica „EN“ uz zastavu. Kod se ne mijenja (`_basis` podržavaju igra, admin-app, stari admin i Worker).
+- Namjerno nije mijenjano za en-US: „table“, „draw“ (W · D · L), „queue“ (admin), „Mobile“. Mjera ostaje km.
+
+**Kresimir pokreće:** isto kao 45-03 (`npm run data`, `texte:admin`, `texte:pruefen`, admin ponovno, build/deploy igre i Workera); proba: izbornik pokazuje 6 jezika; en-US datum u Fahrtenbuchu mjesec/dan.
+
+### 45-03e Austrija, Švicarska, Srbija, Bosna i Hercegovina – 1. 12. 2026
+
+**Nalog Kresimira 1. 12.:** Austrija, Švicarska, Srbija i BiH. **Odluke:** srpski latinicom (sr-RS); za BiH bosanski (bs-BA).
+
+- **`de-AT.json`** – `"_basis": "de-DE"`, bez razlika (agent nije našao prirodnih razlika u tekstovima; „Jänner“ u datumima daje preglednik za de-AT). U izborniku 🇦🇹 Deutsch (Österreich).
+- **`de-CH.json`** – 56 razlika prema de-DE: „ß“ → „ss“ posvuda, „…“ → «…» u tekstovima za igrače, „Velo“, „Reisen & Ferien“.
+- **`sr-RS.json`** – potpun srpski (2.113 ključeva, latinica, ekavica), 8 agenata (Opus) iz njemačkog izvornika uz hrvatski prijevod kao pomoć; rečnik: voz, stanica, nedelja, hiljada, tačno, nivo, dostignuća, dnevni trougao, saigrači, Mapa, karta, nalog, podešavanja, sačuvaj. Provjera: ključevi, zamjene, množina one/few/other, bez ćirilice.
+- **`bs-BA.json`** – 350 razlika prema hr-HR (`"_basis": "hr-HR"`): voz, stanica, sedmica, hiljada, tačno, nivo, trougao, saigrači, sačuvaj, greška, ko/šta, historija, muzika, fudbal, sistem, računar, tabela, spisak, link, period, nazad, u toku, poređenje …; 8 agenata + jedan prolaz ujednačavanja.
+- **Kod (latinica za srpski):** preglednik za „sr-RS“ piše nazive mjeseci i dana te naziv jezika ćirilicom. Novo `intlCode()` / `intlSprache()` u `web/lib/texte.ts` i `worker/src/texte.ts` (sr-RS → sr-Latn-RS samo za Intl); koristi se u `fmtDatum`, `fmtZahl`, množini, `sprachName`, `web/lib/liga.ts` (dan u tjednu), `admin-app/components/Zahlen.tsx` (mjesec) i `worker/src/seiten.ts` (tri formata datuma). Oznaka jezika u profilu, datotekama i kolačiću ostaje „sr-RS“ (`sprachen_einstellen` prima samo `xx-YY`). `tsc --noEmit` čist u web, worker i admin-app. Kopije prije: `B_App/_tmp/sr_latn_vorher/`.
+- Izbornik sada: Deutsch (DE, AT, CH), English (AU, CA, GB, US), bosanski, hrvatski, srpski – 11 jezika.
+
+**Kresimir pokreće:** isto kao 45-03 (data, texte:admin, texte:pruefen, admin ponovno, build/deploy igre i Workera). Proba: srpski – datum u Fahrtenbuchu / na javnim stranicama latinicom („1. decembar 2026.“), naziv u izborniku „srpski (Srbija)“; de-CH – „Strasse“, «…».
+
+### 45-03f Španjolski, portugalski, francuski + grupiran izbornik – 1. 12. 2026
+
+**Nalog i odluke Kresimira 1. 12.:** španjolski (Španjolska, Meksiko, Argentina), portugalski (Portugal, Brazil), francuski (Francuska, Kanada, Belgija). Ostale latinoameričke zemlje: **glavne zemlje sa zastavom** (Kolumbija, Čile, Peru, Venezuela – bez razlika prema es-MX); Argentina **s „vos“**; izbornik **grupiran po jeziku**; sve tri skupine odjednom.
+
+- **Potpune (2.113 ključeva, bez 7 ključeva KI-prompta):** `es-ES.json` („tú“), `fr-FR.json` („tu“, nerazdvojni razmak prije : ; ? ! i u « »), `pt-PT.json` („tu“, comboio, telemóvel, ecrã), `pt-BR.json` („você“, trem, celular, tela) – po 8 agenata (Opus) iz njemačkog uz en-GB kao pomoć, zajednički rječnik u četiri stupca; provjera skriptom (ključevi, zamjene, množina) i na miješanje pt-PT / pt-BR oblika (0).
+- **Varijante:** `es-MX.json` ← es-ES, 209 razlika (boleto, celular, computadora, ustedes, captado por el radar, navodnici "…", preterit umjesto perfekta – „Ganaste“, „No se pudo“, en promedio, ingresar, centavos); `es-AR.json` ← es-MX, 173 razlike (voseo: vos, tenés, podés, jugá, elegí, para vos); `es-CO`, `es-CL`, `es-PE`, `es-VE` ← es-MX bez razlika; `fr-CA.json` ← fr-FR, 92 razlike (courriel, pourriel, cellulaire; bez razmaka prije ; ? !); `fr-BE.json` ← fr-FR bez razlika.
+- **Izbornik grupiran po jeziku:** `sprachGruppen()` u `web/lib/texte.ts` i `worker/src/texte.ts` – naslov skupine je naziv jezika na samom jeziku (Deutsch, English, Español, Français, Português, Bosanski, Hrvatski, Srpski), `<optgroup>` u zaglavlju igre (`SprachKnopf.tsx`), Fahrgastu (`EinstellungenZeile`), adminu (`Shell.tsx`) i na javnim stranicama (`worker/src/seiten.ts`). Bez novih tekstova. `tsc --noEmit` čist u web, worker i admin-app. Kopije prije: `B_App/_tmp/sprachgruppen_vorher/`.
+- **Ukupno 22 jezika** u `web/texte/`: de-DE/AT/CH, en-GB/US/CA/AU, es-ES/MX/AR/CO/CL/PE/VE, fr-FR/CA/BE, pt-PT/BR, bs-BA, hr-HR, sr-RS.
+
+**Kresimir pokreće:** isto kao 45-03 (`npm run data`, `texte:admin`, `texte:pruefen`, admin ponovno, build/deploy igre i Workera). Proba: izbornik grupiran (Español sa 7 zemalja); es-AR „vos“; fr-FR razmaci prije „?“; pt-BR „você“.
+
+### 45-03g Talijanski, poljski, turski – 1. 12. 2026
+
+**Nalog Kresimira 1. 12.:** turski, talijanski i poljski („i onda razgovaramo“).
+
+- **`it-IT.json`** („tu“, navodnici «…»), **`pl-PL.json`** („ty“, množina **one / few / many / other**, navodnici „…”), **`tr-TR.json`** („sen“, postotak „%{n}“, rečenice preslagane da turski nastavci ne padaju na zamjene {…}) – po 2.113 ključeva (bez 7 ključeva KI-prompta), po 8 agenata (Opus) iz njemačkog uz en-GB kao pomoć, zajednički rječnik u tri stupca; provjera skriptom (ključevi, zamjene, množina).
+- Kod se ne mijenja (`tn()` bira oblik preko `Intl.PluralRules`, poljski `many` je u datoteci).
+- **Ukupno 25 jezika** u `web/texte/`: de-DE/AT/CH, en-GB/US/CA/AU, es-ES/MX/AR/CO/CL/PE/VE, fr-FR/CA/BE, it-IT, pl-PL, pt-PT/BR, tr-TR, bs-BA, hr-HR, sr-RS.
+
+**Kresimir pokreće:** isto kao 45-03. Proba: poljski broj uz 5 (npr. „5 przejazdów“), turski postotak „%…“.
+
+### 45-03h Rumunjski, nizozemski, češki, švedski, grčki, mađarski, albanski – 1. 12. 2026
+
+**Nalog Kresimira 1. 12.:** rumunjski, nizozemski, češki, švedski, grčki, mađarski; zatim albanski za Albaniju i Kosovo („pokrili smo skoro sve strance koji žive u Njemačkoj“). **Ukrajinski i ruski se ne dodaju** (ukrajinski zbog rata osjetljiva tema – zasad ne; Rusija – nema prodaje).
+
+- **Potpune (2.113 ključeva, bez 7 ključeva KI-prompta), po 8 agenata (Opus) iz njemačkog uz en-GB, zajednički rječnik:** `ro-RO.json` („tu“, množina one / few / other), `nl-NL.json` („je“), `cs-CZ.json` („ty“, množina one / few / many / other), `sv-SE.json` („du“, datum {j}-{m}-{t}), `el-GR.json` (grčko pismo, „εσύ“, grčki upitnik „;“), `hu-HU.json` („te“, nastavci se ne lijepe na zamjene {…}), `sq-AL.json` (standardni albanski, „ti“).
+- **`sq-XK.json`** (Kosovo, 🇽🇰) ← sq-AL bez razlika – isti standardni albanski, svoja zastava u izborniku.
+- Provjera skriptom (ključevi, zamjene, množina po jeziku); kod se ne mijenja.
+- **Ukupno 33 jezika** u `web/texte/`: bs-BA, cs-CZ, de-DE/AT/CH, el-GR, en-GB/US/CA/AU, es-ES/MX/AR/CO/CL/PE/VE, fr-FR/CA/BE, hr-HR, hu-HU, it-IT, nl-NL, pl-PL, pt-PT/BR, ro-RO, sq-AL/XK, sr-RS, sv-SE, tr-TR.
+
+**Kresimir pokreće:** isto kao 45-03. Proba: grčki u izborniku „Ελληνικά“; češki „5 jízd“; mađarski i turski tekstovi s imenima bez krivih nastavaka.
+
+### 45-03i Ostatak Europe: 14 jezika + crnogorski – 1. 12. 2026
+
+**Nalog Kresimira 1. 12.:** slovenski, makedonski, Crna Gora, slovački, bugarski, danski, norveški, finski, tri baltičke zemlje, islandski; zatim **ukrajinski (da) – ruski ne**; zatim irski i malteški („cijela EU i Europa bez Rusije“). **Crna Gora:** odluka – crnogorski s tehničkom oznakom sr-ME (bez SQL-a).
+
+- **Potpune (2.113 ključeva, bez 7 ključeva KI-prompta), po 8 agenata (Opus) iz njemačkog uz en-GB, zajednički rječnik (`UPUTE_11.md`):** `uk-UA` (ćirilica, one/few/many/other), `sl-SI` (one/two/few/other), `mk-MK` (ćirilica), `sk-SK` (one/few/many/other), `bg-BG` (ćirilica), `da-DK`, `nb-NO` (bokmål), `fi-FI`, `et-EE`, `lv-LV` (zero/one/other), `lt-LT` (one/few/many/other), `is-IS`, `ga-IE` (one/two/few/many/other, mutacije), `mt-MT` (one/two/few/many/other). U jezicima s padežima zamjene {…} nemaju nastavke (rečenice preslagane).
+- **`sr-ME.json`** ← sr-RS, 374 razlike (ekavica → ijekavica: vrijeme, mjesto, nedjelja, poslije …), 4 agenta. **Kod:** u `web/lib/texte.ts` i `worker/src/texte.ts` `NAZIV` („crnogorski (Crna Gora)“), `SKUPINA` (vlastita skupina „Crnogorski“ u izborniku, ne pod „Srpski“), `KRATICA` („CNR“ u zaglavlju, nova `sprachKurz()` u `SprachKnopf.tsx` i `seiten.ts`), Intl `sr-Latn-ME`. `tsc --noEmit` čist (web, worker, admin-app). Kopije prije: `B_App/_tmp/sr_me_vorher/`.
+- Skripta spajanja (`spoji_gen.py`) zna pravila množine po jeziku; za množinu uspoređuje skup zamjena svih oblika (oblik one smije imati {n} i kad njemački ima „1“, jer u tim jezicima one vrijedi i za 21 / 101).
+- **Ukupno 48 jezika** u `web/texte/`: bg, bs, cs, da, de (DE/AT/CH), el, en (GB/US/CA/AU), es (ES/MX/AR/CO/CL/PE/VE), et, fi, fr (FR/CA/BE), ga, hr, hu, is, it, lt, lv, mk, mt, nb, nl, pl, pt (PT/BR), ro, sk, sl, sq (AL/XK), sr (RS/ME), sv, tr, uk. Ruski ne.
+
+**Kresimir pokreće:** isto kao 45-03 (data, texte:admin, texte:pruefen, admin ponovno, build/deploy igre i Workera). Proba: izbornik – „Crnogorski“ zasebno, ukrajinski/makedonski/bugarski ćirilicom; slovenski „2 vožnji“ (dvojina).
+
+### 45-03j Admin odvojen od igre: tekstovi admina samo de / en / hr – 1. 12. 2026
+
+**Odluka Kresimira 1. 12.:** „admin za sada na ta tri jezika, tehničku osnovu imamo – novi jezik je sitnica za dodati“; jezici admina i igre odvojeni.
+
+- **`web/texte-admin/`** (novo): `de-DE.json` (779 ključeva `admin.*`, uklj. 7 ključeva KI-prompta), `en-GB.json`, `hr-HR.json` (po 772).
+  Iz svih 48 datoteka `web/texte/` uklonjeni ključevi `admin.*` (igra: 1.341 ključ u de-DE); provjereno skriptom – ostatak nepromijenjen.
+  Razlike varijanti za admin (de-CH, en-US, es-MX …) otpale – admin je samo na tri jezika. Kopije prije: `B_App/_tmp/admin_texte_vorher/`.
+- **`web/lib/texte.ts`:** `TextKey` = ključevi igre + admina (samo tip – igra ne ugrađuje tekstove admina); nova `adminTexte(de)` – registrira
+  de-DE admina i uključuje dodatni paket: `spracheLaden()` uz `/daten/texte/<jezik>.json` učitava i `/daten/texte-admin/<jezik>.json`.
+- **admin-app:** `AdminApp.tsx` uvozi `@web/texte-admin/de-DE.json` i zove `adminTexte()`; izbor jezika u zaglavlju (`Shell.tsx`) čita
+  `/daten/texte-admin/index.json` (de-DE, en-GB, hr-HR); `scripts/vorbereiten.mjs` kopira `texte-admin` i piše njegov `index.json`.
+- **Stari admin:** `texte-admin.mjs` spaja `texte/` + `texte-admin/`, samo jezici iz `texte-admin/` (de 850 / en 843 / hr 843 ključa, ~147 KB).
+- **`texte-pruefen.mjs`:** de-DE = igra + admin; javlja `admin.*` u datoteci igre, ne-admin ključ u `texte-admin/` i višak ključeva u `texte-admin/<jezik>`.
+- Worker: `daten.json` gubi tekstove admina svih jezika (~45 % manje) – bez izmjene koda.
+- `tsc --noEmit` čist (web, worker, admin-app); `texte:pruefen` javlja samo zastarjeli `admin/texte.js` (→ `npm run texte:admin`).
+
+**Kresimir pokreće:** u `web/`: `npm run data`, `npm run texte:admin`, `npm run texte:pruefen` (očekivano „Sve u redu.“); admin-app ponovno
+(`npm run dev` – `vorbereiten.mjs` kopira `texte-admin`); build/deploy igre i Workera. Proba: admin – izbornik jezika samo Deutsch / English / Hrvatski,
+sve kartice na hr i en; igra na npr. fr-FR radi kao prije; KI-prompt u adminu i dalje na jeziku igre.
+
+### 45-03k Latinski (la-VA) – 1. 12. 2026
+
+**Odluka Kresimira 1. 12.:** sučelje igre i na latinskom („više fora nego baskijski“; jezik koji se može učiti – veza sa Sprintom 52). Klasični latinski,
+za suvremene pojmove vatikanske kovanice (Lexicon Recentis Latinitatis). Oznaka **la-VA** (Vatikan – jedina država s latinskim kao službenim; oblik jezik-ZEMLJA
+bez SQL-a, kao sr-ME), u izborniku **„Latina“** s vlastitom skupinom, znak **🏛️** (antički hram) umjesto zastave.
+
+- **`web/texte/la-VA.json`** – 1.341 ključ igre (bez admina – admin ostaje de/en/hr), 6 agenata (Opus) iz njemačkog uz en-GB, zajednički rječnik
+  (iter, vector, hamaxostichus, statio ferriviaria, tessera, subnotatio, foedus, certamen singulare, res gestae; navigacija Hodie · Itinera · Tabula · Plura).
+  Provjera skriptom: ključevi, zamjene, množina one/other – 0 grešaka.
+- **Kod:** `NAZIV` / `SKUPINA` za la-VA u `web/lib/texte.ts` i `worker/src/texte.ts`; `ZNAK` (🏛️) u `flagge()` u `web/lib/liga.ts` i `worker/src/seiten.ts`.
+  tsc čist (web, worker, admin-app). Kopije prije: `B_App/_tmp/latein_vorher/`.
+- **Datumi:** preglednici nemaju latinske podatke – datumi i brojevi idu po jeziku preglednika (npr. njemački). Latinski nazivi mjeseci po potrebi kasnije.
+- **Ukupno 49 jezika sučelja.**
+
+**Kresimir pokreće:** isto kao 45-03 (data, texte:admin, texte:pruefen, build/deploy igre i Workera). Proba: izbornik – „🏛️ Latina“, zaglavlje „🏛️ LA“, navigacija Hodie / Itinera / Tabula / Plura.
+
+### 45-04 Objava admina na admin.wieweit.com – 1. 12. 2026
+
+**Kresimir 1. 12.:** build i deploy jezika (45-03 … 03k) prošao, radi u igri → „idemo podignuti admina na web“.
+
+- **Pripremljeno (Claude):** `admin-app/public/_headers` – sigurnosna zaglavlja kao u starom adminu (CSP, `X-Frame-Options: DENY`, `noindex`); razlika:
+  `script-src` / `style-src` s `'unsafe-inline'` (Next.js statični export ugrađuje skripte u HTML), `connect-src 'self'` (jezici i Bestand iz `/daten/`), `font-src 'self'`.
+  `admin-app/public/robots.txt` (Disallow: /) – kopija iz starog admina.
+- **Kresimir 1. 12.: admin još nikad nije bio na webu – ovo je prva objava** (stari admin radio samo lokalno). Zato Access PRIJE javne adrese, a adresa
+  `*.workers.dev` (koju Access za admin.wieweit.com ne štiti) se isključuje.
+- **IZVEDENO 1. 12. 2026 (Kresimir + Claude) – admin je na https://admin.wieweit.com:**
+  1. Zero Trust (Cloudflare One) aktiviran: plan **Zero Trust Free** ($0, bez kartice), team `fancy-darkness-5cb1` (prijava `fancy-darkness-5cb1.cloudflareaccess.com`).
+     Integrations → Identity providers: dodan **One-time PIN** (uz automatski „Cloudflare").
+  2. Access → Applications → Self-hosted „admin": odredište `admin.wieweit.com`; policy **„Kresimir"** (Allow, Include Emails = Kresimirova adresa);
+     samo One-time PIN, instant authentication uključen, sesija 24 h, bez MFA (iza PIN-a je još lozinka + TOTP + provjera admina u bazi).
+  3. `npm run build` u `admin-app/` – `out/`: `_headers` i `robots.txt` identični izvoru, bez tajni (pogoci „PADDLE_API_KEY" / „sb_secret_" su tekst poruke i kod biblioteke).
+  4. **Novo: `admin-app/wrangler.jsonc`** (`workers_dev: false`, `preview_urls: false`, `routes` → custom domain `admin.wieweit.com`, assets `./out`).
+     Razlog: bez `workers_dev: false` svaki `wrangler deploy` ponovno uključi `*.workers.dev`, a Access ga ne štiti. Deploy: **`npx wrangler@4 deploy`**
+     (wrangler 4.170.0) → „admin.wieweit.com (custom domain)", bez workers.dev; DNS zapis nastao sam.
+  5. Ručni korak u dashboardu otpao. Provjera izvana: `admin.wieweit.com/*` bez prijave → 302 na Access; `wieweit-admin.nova-rjesenja.workers.dev`
+     i preview `*-wieweit-admin…` → error 1042 (isključeno).
+  6. Proba Kresimir: PIN → prijava → kartice, podaci uživo, jezik hr/en – **sve radi**.
+- **Sljedeći deploy admina:** `npm run build` pa `npx wrangler@4 deploy` u `B_App/admin-app` (ništa u dashboardu).
+- **Hitno gašenje:** Workers & Pages → `wieweit-admin` → Domains & Routes → ukloniti `admin.wieweit.com` (ili Access policy staviti na Block).
+- **Za Sprint 51 (igra):** Worker `wieweit` ima `wieweit.nova-rjesenja.workers.dev` i Preview **uključene** – nije sigurnosni problem (igra je javna),
+  ali prije lansiranja u `worker/wrangler.jsonc` dodati `"workers_dev": false` i `"preview_urls": false` (duplikat stranice za Google).
+- **Stari admin premješten 1. 12. 2026 (Kresimirov znak):** `B_App/admin/` → `B_App/_tmp/admin_stari_45-04/` (ništa obrisano). `npm run texte:admin`
+  sad samo javi da ga nema i preskoči (zaštita u `web/scripts/texte-admin.mjs`); `texte:pruefen` prolazi, ali javlja **62 nekorištena ključa `admin.*`**
+  (koristio ih je samo stari admin) – kandidati za čišćenje kasnije, ništa obrisano. Kopije prije: `B_App/_tmp/45-04_vorher/`.
+

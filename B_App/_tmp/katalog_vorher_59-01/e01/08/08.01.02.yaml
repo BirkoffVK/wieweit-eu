@@ -1,0 +1,70 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 08.01.02
+edition: "01"
+gruppe: "08"
+untergruppe: "08.01"
+frage: Nenne ein kleines Elektrogerät zur Kaffee- oder Teezubereitung.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 08 Küche, Haushalt & Garten - prosirena verzija.xlsx#08.01
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne ein kleines Elektrogerät zur Kaffee- oder Teezubereitung.
+antworten:
+  - { code: 08.01.02_014, name: Mokkamaschine, aliase: [], artikel: Espressokanne, pv_monat: 4665, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 08.01.02_010, name: Samowar, aliase: [], pv_monat: 2520, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 08.01.02_012, name: Kaffeebereiter, aliase: [], artikel: Pressstempelkanne, pv_monat: 1650, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.02_004, name: Espressomaschine, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.02_008, name: Siebträgermaschine, aliase: [ Siebtragermaschine ], artikel: Espressomaschine, pv_monat: 1095, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.02_001, name: Kaffeemaschine, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.02_007, name: Filterkaffeemaschine, aliase: [], artikel: Kaffeemaschine, pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.02_002, name: Wasserkocher, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.02_044, name: Tauchsieder, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.02_003, name: Kaffeevollautomat, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.02_042, name: Kaffeemühle, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.02_005, name: Kapselmaschine, aliase: [], artikel: Portionskaffeemaschine, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.02_024, name: Kaffeeröster, aliase: [ Kaffeeroster ], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.02_009, name: Teekocher, aliase: [], artikel: Teemaschine, pv_monat: 105, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.02_028, name: Teeautomat, aliase: [], artikel: Teemaschine, pv_monat: 105, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.02_029, name: Teemaschine, aliase: [], pv_monat: 105, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.02_011, name: Milchaufschäumer, aliase: [ Milchaufschaumer ], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.02_021, name: Kaffeewärmer, aliase: [ Kaffeewarmer ], artikel: Teewärmer, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.02_006, name: Padmaschine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.02_013, name: Elektrischer Teebereiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.02_015, name: Elektrische Kaffeemühle, aliase: [ Elektrische Kaffeemuhle ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.02_016, name: French-Press-Kaffeebereiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 08.01.02_017, name: Heißwasserspender, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.02_018, name: Temperatur-Wasserkocher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.02_019, name: Reisewasserkocher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.02_020, name: Tassenwärmer, aliase: [ Tassenwarmer ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.02_022, name: Elektrischer Espressokocher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.02_023, name: Elektrische Mokkakanne, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.02_025, name: Cold-Brew-Maker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.02_026, name: Eiskaffeemaschine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.02_027, name: Eisteebereiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.02_030, name: Matcha-Aufschäumer, aliase: [ Matcha-Aufschaumer ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.02_031, name: Induktions-Milchaufschäumer, aliase: [ Induktions-Milchaufschaumer ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.02_032, name: Kaffeemahlwerk, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.02_033, name: Scheibenmahlwerk, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.02_034, name: Kegelmahlwerk, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.02_035, name: Single-Serve-Kaffeemaschine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.02_036, name: Thermokaffeemaschine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.02_037, name: Schwallbrühmaschine, aliase: [ Schwallbruhmaschine ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.02_038, name: Kaffee-Thermos-Maschine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.02_039, name: Barista-Waage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.02_040, name: Elektrischer Milchkocher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.02_041, name: Schokoladenbereiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.02_043, name: Cappuccinomaschine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

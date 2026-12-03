@@ -1,0 +1,99 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 09.01.10
+edition: "01"
+gruppe: "09"
+untergruppe: "09.01"
+frage: Nenne ein typisches Weihnachtsgebäck.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 09 Essen, Trinken & Supermarkt - prosirena verzija.xlsx#09.01
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne ein typisches Weihnachtsgebäck.
+antworten:
+  - { code: 09.01.10_065, name: Stutenkerl, aliase: [], pv_monat: 11625, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.10_002, name: Spekulatius, aliase: [], pv_monat: 8640, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.10_001, name: Lebkuchen, aliase: [], pv_monat: 8175, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.10_021, name: Elisenlebkuchen, aliase: [], artikel: Lebkuchen, pv_monat: 8175, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.10_037, name: Pfefferkuchen, aliase: [], artikel: Lebkuchen, pv_monat: 8175, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.10_070, name: Lebkuchenmann, aliase: [], artikel: Lebkuchen, pv_monat: 8175, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.10_071, name: Lebkuchenhaus, aliase: [], artikel: Lebkuchen, pv_monat: 8175, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.10_072, name: Lebkuchenherz, aliase: [], artikel: Lebkuchen, pv_monat: 8175, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.10_063, name: Panettone, aliase: [], pv_monat: 7065, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.10_007, name: Christstollen, aliase: [], artikel: Stollen (Gebäck), pv_monat: 5490, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.10_029, name: Dresdner Stollen, aliase: [], artikel: Stollen (Gebäck), pv_monat: 5490, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.10_030, name: Marzipanstollen, aliase: [], artikel: Stollen (Gebäck), pv_monat: 5490, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.10_031, name: Quarkstollen, aliase: [], artikel: Stollen (Gebäck), pv_monat: 5490, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.10_032, name: Mohnstollen, aliase: [], artikel: Stollen (Gebäck), pv_monat: 5490, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.10_011, name: Printen, aliase: [], artikel: Aachener Printen, pv_monat: 4395, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.10_040, name: Aachener Printen, aliase: [], pv_monat: 4395, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.10_039, name: Nürnberger Lebkuchen, aliase: [ Nurnberger Lebkuchen ], pv_monat: 2340, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.10_014, name: Bethmännchen, aliase: [ Bethmannchen ], pv_monat: 2175, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 09.01.10_064, name: Pandoro, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.10_036, name: Springerle, aliase: [], pv_monat: 1605, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.10_068, name: Kekse, aliase: [], artikel: Keks, pv_monat: 1380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.10_055, name: Kipferl, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.10_041, name: Basler Läckerli, aliase: [ Basler Lackerli ], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.10_033, name: Klaben, aliase: [], artikel: Bremer Klaben, pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.10_026, name: Früchtebrot, aliase: [ Fruchtebrot ], pv_monat: 1005, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.10_034, name: Kletzenbrot, aliase: [], artikel: Früchtebrot, pv_monat: 1005, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.10_035, name: Hutzelbrot, aliase: [], artikel: Früchtebrot, pv_monat: 1005, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.10_066, name: Plätzchen, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.10_003, name: Vanillekipferl, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.10_022, name: Mandelhörnchen, aliase: [ Mandelhornchen ], artikel: Makronen, pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.10_069, name: Makronen, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.10_067, name: Weihnachtsplätzchen, aliase: [], artikel: Weihnachtsgebäck, pv_monat: 915, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.10_016, name: Linzer Augen, aliase: [], artikel: Linzer Auge, pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.10_038, name: Honigkuchen, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.10_023, name: Spitzbuben, aliase: [], artikel: Spitzbube, pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.10_009, name: Kokosmakronen, aliase: [], artikel: Kokosmakrone, pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.10_015, name: Nussecken, aliase: [], artikel: Nussecke, pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.10_006, name: Spritzgebäck, aliase: [ Spritzgeback ], pv_monat: 465, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.10_004, name: Zimtsterne, aliase: [], artikel: Zimtstern, pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.10_019, name: Heidesand, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.10_005, name: Butterplätzchen, aliase: [ Butterplatzchen ], artikel: Mailänderli, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.10_017, name: Ausstechplätzchen, aliase: [ Ausstechplatzchen ], artikel: Mailänderli, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.10_042, name: Mailänderli, aliase: [ Mailanderli ], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.10_020, name: Schwarz-Weiß-Gebäck, aliase: [ Schwarz-Weiss-Geback ], pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.10_018, name: Anisplätzchen, aliase: [ Anisplatzchen ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.10_008, name: Pfeffernüsse, aliase: [ Pfeffernusse ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.10_010, name: Marzipankartoffeln, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.10_012, name: Dominosteine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.10_013, name: Florentiner, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.01.10_024, name: Engelsaugen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.10_025, name: Husarenkrapfen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 09.01.10_027, name: Basler Brunsli, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.10_028, name: Stollen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.01.10_043, name: Zimtwaffeln, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.10_044, name: Bärentatzen, aliase: [ Barentatzen ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.01.10_045, name: Terrassenplätzchen, aliase: [ Terrassenplatzchen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.10_046, name: Ochsenaugen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.10_047, name: Nussmakronen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.10_048, name: Mandelmakronen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.10_049, name: Haselnussmakronen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.10_050, name: Schneeflöckchen, aliase: [ Schneeflockchen ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.01.10_051, name: Schokocrossies, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.10_052, name: Rumkugeln, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.10_053, name: Mandelplätzchen, aliase: [ Mandelplatzchen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.10_054, name: Nougatstangen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.10_056, name: Nusskipferl, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.10_057, name: Zitronenplätzchen, aliase: [ Zitronenplatzchen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.10_058, name: Orangentaler, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.10_059, name: Haferkekse, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.10_060, name: Buttergebäck, aliase: [ Buttergeback ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.10_061, name: Mürbeteigplätzchen, aliase: [ Murbeteigplatzchen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.10_062, name: Schoko-Nuss-Plätzchen, aliase: [ Schoko-Nuss-Platzchen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.10_073, name: Kokosplätzchen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

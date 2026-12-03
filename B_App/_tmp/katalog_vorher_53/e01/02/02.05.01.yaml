@@ -1,0 +1,114 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 02.05.01
+edition: "01"
+gruppe: "02"
+untergruppe: "02.05"
+frage: Nenne einen großen Fluss in Europa.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 02 DACH-Nachbarn & Europa - prosirena verzija.xlsx#02.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 9
+frage_quelle: Nenne einen großen Fluss in Europa.
+antworten:
+  - { code: 02.05.01_001, name: Donau, aliase: [], pv_monat: 30030, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.01_002, name: Rhein, aliase: [], pv_monat: 29325, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.01_005, name: Elbe, aliase: [], pv_monat: 13920, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.01_021, name: Mosel, aliase: [], pv_monat: 13050, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.01_022, name: Main, aliase: [], pv_monat: 8370, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.01_003, name: Wolga, aliase: [], pv_monat: 7995, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.01_024, name: Weser, aliase: [], pv_monat: 7365, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.01_010, name: Rhône, aliase: [], artikel: Rhone, pv_monat: 6675, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.01_026, name: Inn, aliase: [], pv_monat: 6675, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.01_020, name: Maas, aliase: [], pv_monat: 6630, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.01_023, name: Neckar, aliase: [], pv_monat: 6600, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.01_036, name: Ural, aliase: [], pv_monat: 5760, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.01_006, name: Oder, aliase: [], pv_monat: 5745, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.01_007, name: Weichsel, aliase: [], pv_monat: 5745, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.01_025, name: Ems, aliase: [], pv_monat: 4845, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.01_009, name: Loire, aliase: [], pv_monat: 4755, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.01_031, name: Drau, aliase: [ Drava ], pv_monat: 4665, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.01_004, name: Dnepr, aliase: [], pv_monat: 4590, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.01_008, name: Seine, aliase: [], pv_monat: 4260, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.01_016, name: Duero, aliase: [], pv_monat: 3660, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.01_013, name: Themse, aliase: [], pv_monat: 3240, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.05.01_030, name: Save, aliase: [ Sava ], pv_monat: 2970, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.01_015, name: Tajo, aliase: [], pv_monat: 2745, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.01_012, name: Tiber, aliase: [], pv_monat: 2670, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.05.01_027, name: Salzach, aliase: [], pv_monat: 2445, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.01_014, name: Ebro, aliase: [], pv_monat: 2415, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.01_032, name: Theiß, aliase: [ Tisza ], pv_monat: 1830, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.01_017, name: Guadalquivir, aliase: [], pv_monat: 1740, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.01_018, name: Garonne, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.01_019, name: Dordogne, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.01_041, name: Daugava, aliase: [ Düna, Duna ], artikel: Düna, pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.01_034, name: Dnister, aliase: [], pv_monat: 1245, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.01_042, name: Newa, aliase: [], pv_monat: 945, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.01_038, name: Oka, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.01_033, name: Pruth, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.01_040, name: Neman, aliase: [ Memel ], pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.01_043, name: Narew, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.01_045, name: Torne älv, aliase: [ Torne alv ], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.01_039, name: Petschora, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.01_011, name: Po, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.05.01_028, name: Moldau, aliase: [ Vltava ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.05.01_029, name: March, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.05.01_035, name: Don, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.05.01_037, name: Kama, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.05.01_044, name: Bug, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.05.01_046, name: Guadiana, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_047, name: Miño, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_048, name: Saône, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_049, name: Marne, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_050, name: Somme, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_051, name: Schelde, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_052, name: Aare, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_053, name: Reuss, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_054, name: Limmat, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_055, name: Isar, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_056, name: Lech, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_057, name: Altmühl, aliase: [ Altmuhl ], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_058, name: Saale, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_059, name: Spree, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_060, name: Havel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_061, name: Warthe, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_062, name: Etsch, aliase: [ Adige ], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_063, name: Arno, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_064, name: Mur, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_065, name: Enns, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_066, name: Waag, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_067, name: Drina, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_068, name: Neretva, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_069, name: Morava, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_070, name: Vardar, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_071, name: Mariza, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_072, name: Struma, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_073, name: Olt, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_074, name: Siret, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_075, name: Mureș, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_076, name: Severn, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_077, name: Trent, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_078, name: Shannon, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_079, name: Glomma, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_080, name: Klarälven, aliase: [ Klaralven ], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_081, name: Göta älv, aliase: [ Gota alv ], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_082, name: Dalälven, aliase: [ Dalalven ], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_083, name: Kemijoki, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_084, name: Nördliche Dwina, aliase: [ Nordliche Dwina ], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_085, name: Desna, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_086, name: Donez, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_087, name: Pripjat, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.01_088, name: Kuban, aliase: [], pv_monat: null, status: Aktivno }

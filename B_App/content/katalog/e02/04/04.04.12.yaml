@@ -1,0 +1,121 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 04.04.12
+edition: "02"
+gruppe: "04"
+untergruppe: "04.04"
+frage: Nenne einen berühmten Fernwanderweg.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: pruefen
+freigabe: false
+status_katalog: Spremno
+quelle: 04 Seen, Berge & Natur - prosirena verzija.xlsx#04.04
+stand: 2026-12-03
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 3
+frage_quelle: Nenne einen berühmten Fernwanderweg.
+entstanden:
+  aus: 04.04.09
+  prolaz: s54
+  edition_aus: "01"
+antworten:
+  - { code: 04.04.12_001, name: Jakobsweg, aliase: [], pv_monat: 17775, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_002, name: Rennsteig, aliase: [], pv_monat: 3840, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_003, name: Malerweg, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_004, name: Rothaarsteig, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_005, name: Schluchtensteig, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_006, name: Westweg, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_007, name: Rheinsteig, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_008, name: Heidschnuckenweg, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 04.04.12_009, name: Hermannsweg, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.04.12_010, name: Harzer-Hexen-Stieg, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_011, name: Moselsteig, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_012, name: Eifelsteig, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_013, name: Goldsteig, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_014, name: Maximiliansweg, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_015, name: Nibelungensteig, aliase: [], pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_016, name: 66-Seen-Wanderweg, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 04.04.12_017, name: Saar-Hunsrück-Steig, aliase: [ Saar-Hunsruck-Steig ], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_018, name: Hochrhöner, aliase: [ Hochrhoner ], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_019, name: Pfälzer Weinsteig, aliase: [ Pfalzer Weinsteig ], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_020, name: Jurasteig, aliase: [], pv_monat: 105, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_021, name: Altmühltal-Panoramaweg, aliase: [ Altmuhltal-Panoramaweg ], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_022, name: Kammweg Erzgebirge-Vogtland, aliase: [], artikel: Kammweg Erzgebirge–Vogtland, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_023, name: Lahnwanderweg, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_024, name: Neckarsteig, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_025, name: Bodensee-Rundwanderweg, aliase: [], artikel: Bodensee-Rundweg, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_026, name: Frankenweg, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_027, name: Ostweg, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_028, name: Urwaldsteig Edersee, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_029, name: Forststeig Elbsandstein, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_030, name: Bergischer Weg, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_031, name: Pfälzer Waldpfad, aliase: [ Pfalzer Waldpfad ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_032, name: Westerwaldsteig, aliase: [], artikel: Westerwald-Steig, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_033, name: Zweitälersteig, aliase: [ Zweitalersteig ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_034, name: Querweg Freiburg–Bodensee, aliase: [], artikel: Schwarzwald-Querweg Freiburg–Bodensee, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_035, name: Alemannenweg, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_036, name: Kellerwaldsteig, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_037, name: König-Ludwig-Weg, aliase: [ Konig-Ludwig-Weg ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_038, name: Fränkischer Gebirgsweg, aliase: [ Frankischer Gebirgsweg ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_039, name: Main-Wanderweg, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_040, name: Neanderlandsteig, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_041, name: Weserbergland-Weg, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_042, name: Bergischer Panoramasteig, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_043, name: Hermannshöhen, aliase: [ Hermannshohen ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_044, name: Donauberglandweg, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_045, name: Soonwaldsteig, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_046, name: Pfälzer Höhenweg, aliase: [ Pfalzer Hohenweg ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_047, name: Habichtswaldsteig, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_048, name: Werra-Burgen-Steig, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_049, name: Pandurensteig, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_050, name: Baierweg, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_051, name: Oberlausitzer Bergweg, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_052, name: Sauerland-Höhenflug, aliase: [ Sauerland-Hohenflug ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_053, name: Sauerland-Waldroute, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_054, name: Limeswanderweg, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.04.12_055, name: Ederhöhenweg, aliase: [ Ederhohenweg ], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_056, name: Lutherweg, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.12_057, name: Albsteig, aliase: [], pv_monat: 150, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.04.12_058, name: Donau-Zollernalb-Weg, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 04.04.12_059, name: Mittelweg, aliase: [], pv_monat: 150, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.04.12_060, name: Odenwald-Vogesen-Weg, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 04.04.12_061, name: RheinBurgenWeg, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 04.04.12_062, name: AhrSteig, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 04.04.12_063, name: GrimmSteig, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 04.04.12_064, name: SaaleHorizontale, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 04.04.12_065, name: München–Venedig, aliase: [ Munchen–Venedig ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 04.04.12_066, name: SalzAlpenSteig, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 04.04.12_067, name: X1, aliase: [], pv_monat: 150, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.04.12_068, name: E1, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.04.12_069, name: E3, aliase: [], pv_monat: 150, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.04.12_070, name: E6, aliase: [], pv_monat: 150, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.04.12_071, name: E8, aliase: [], pv_monat: 150, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.04.12_072, name: E10, aliase: [], pv_monat: 150, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.04.12_073, name: E11, aliase: [], pv_monat: 150, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.04.12_074, name: Appalachian Trail, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.04.12_075, name: Pacific Crest Trail, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.04.12_076, name: West Highland Way, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.04.12_077, name: Kungsleden, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.04.12_078, name: GR 20, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.04.12_079, name: Tour du Mont Blanc, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.04.12_080, name: Via Alpina, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.04.12_081, name: Europäischer Fernwanderweg E5, aliase: [ E5, Europaischer Fernwanderweg E5 ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.04.12_082, name: Lykischer Weg, aliase: [ Lycian Way ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.04.12_083, name: Via Dinarica, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.04.12_084, name: Pennine Way, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.04.12_085, name: Te Araroa, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.04.12_086, name: Inka-Pfad, aliase: [ Inka Trail, Inca Trail ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.04.12_087, name: Kumano Kodo, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.04.12_088, name: Haute Route, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.04.12_089, name: Camino del Norte, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.04.12_090, name: Olavsweg, aliase: [ St. Olavsweg, Pilegrimsleden ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.04.12_091, name: Alta Via 1, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }

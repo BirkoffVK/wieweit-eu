@@ -1,0 +1,124 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 08.01.12
+edition: "01"
+gruppe: "08"
+untergruppe: "08.01"
+frage: Nenne ein Gerät zum Backen, Braten oder Grillen.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+status_katalog: Spremno
+quelle: 08 Küche, Haushalt & Garten - prosirena verzija.xlsx#08.01
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne ein Gerät zum Backen, Braten oder Grillen.
+entstanden:
+  aus: 08.01.03
+  prolaz: p1
+antworten:
+  - { code: 08.01.12_079, name: Pizzastein, aliase: [], artikel: Pizza, pv_monat: 11160, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.12_005, name: Induktionsherd, aliase: [], artikel: Induktionskochfeld, pv_monat: 2385, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.12_029, name: Induktionskochfeld, aliase: [], pv_monat: 2385, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.12_032, name: Induktionskochplatte, aliase: [], artikel: Induktionskochfeld, pv_monat: 2385, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.12_006, name: Heißluftfritteuse, aliase: [ Airfryer, Air Fryer ], artikel: Fritteuse, pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.12_023, name: Fritteuse, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.12_071, name: Römertopf, aliase: [], pv_monat: 1365, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.12_022, name: Slow Cooker, aliase: [], artikel: Schongarer, pv_monat: 1275, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.12_019, name: Toaster, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.12_002, name: Herd, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.12_082, name: Fonduetopf, aliase: [], artikel: Caquelon, pv_monat: 705, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.12_067, name: Wok, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.12_055, name: Ofen, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.12_095, name: Grillrost, aliase: [], artikel: Grillen, pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.12_065, name: Grillpfanne, aliase: [], artikel: Pfanne, pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.12_066, name: Pfanne, aliase: [ Bratpfanne ], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.12_001, name: Backofen, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.12_025, name: Heißluftofen, aliase: [], artikel: Backofen, pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.12_026, name: Umluftbackofen, aliase: [], artikel: Backofen, pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.12_091, name: Nudelholz, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.12_069, name: Dutch Oven, aliase: [ Feuertopf ], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.12_070, name: Bräter, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.12_052, name: Reiskocher, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.12_004, name: Gasherd, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.12_013, name: Dampfgarer, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.12_056, name: Herdplatte, aliase: [], artikel: Kochfeld, pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.12_014, name: Kombidämpfer, aliase: [ Kombidampfer ], artikel: Heißluftdämpfer, pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.12_093, name: Schneebesen, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.12_003, name: Elektroherd, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.12_017, name: Waffeleisen, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.12_072, name: Backblech, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.12_090, name: Grillplatte, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.12_024, name: Brotbackautomat, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.12_073, name: Springform, aliase: [], artikel: Backform, pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.12_074, name: Kuchenform, aliase: [ Backform ], artikel: Backform, pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.12_077, name: Kastenform, aliase: [], artikel: Backform, pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.12_086, name: Drehspieß, aliase: [ Rotisserie ], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.12_081, name: Pfannenwender, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.12_087, name: Schwenkgrill, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.12_018, name: Sandwichmaker, aliase: [], artikel: Sandwichtoaster, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.12_027, name: Dampfbackofen, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.12_057, name: Sandwichtoaster, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.12_008, name: Elektrogrill, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.12_046, name: Popcornmaschine, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.12_059, name: Gasgrill, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.12_060, name: Holzkohlegrill, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.12_061, name: Kugelgrill, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.12_080, name: Grillzange, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.12_092, name: Backpinsel, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.12_007, name: Kontaktgrill, aliase: [], artikel: Gargerät, pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.12_085, name: Tandoor, aliase: [], artikel: Tandur, pv_monat: 0, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.12_009, name: Tischgrill, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.12_010, name: Mikrowelle, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.01.12_011, name: Minibackofen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.12_012, name: Pizzaofen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.12_015, name: Multikocher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.12_016, name: Raclette-Grill, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 08.01.12_020, name: Crêpes-Maker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.12_021, name: Fonduegerät, aliase: [ Fonduegerat ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 08.01.12_028, name: Einbaubackofen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.12_030, name: Cerankochfeld, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.12_031, name: Elektrokochplatte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.12_033, name: Teppanyaki-Grill, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.12_034, name: Plancha-Grill, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.12_035, name: Panini-Grill, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.12_036, name: OptiGrill, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.12_037, name: Hörnchenautomat, aliase: [ Hornchenautomat ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.12_038, name: Donut-Maker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.12_039, name: Cake-Pop-Maker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.12_040, name: Cupcake-Maker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.12_041, name: Muffin-Maker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.12_042, name: Pancake-Maker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.12_043, name: Poffertjes-Maker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.12_044, name: Brezeln-Maker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.12_045, name: Hotdog-Maker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.12_047, name: Elektrische Bratpfanne, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.12_048, name: Partypfanne, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.12_049, name: Elektrowok, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.12_050, name: Sous-vide-Garer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.12_051, name: Schnellkochtopf elektrisch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.12_053, name: Dörrautomat, aliase: [ Dorrautomat ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.12_054, name: Rauchfreier Tischgrill, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.12_058, name: Grill, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 08.01.12_062, name: Smoker, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 08.01.12_063, name: Keramikgrill, aliase: [ Kamado ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 08.01.12_064, name: Pelletgrill, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 08.01.12_068, name: Gusseisenpfanne, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 08.01.12_075, name: Muffinform, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 08.01.12_076, name: Gugelhupfform, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 08.01.12_078, name: Auflaufform, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 08.01.12_083, name: Steinofen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 08.01.12_084, name: Holzbackofen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 08.01.12_088, name: Einweggrill, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 08.01.12_089, name: Campinggrill, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 08.01.12_094, name: Flambierbrenner, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

@@ -20,11 +20,15 @@ freigabe: true
 status_katalog: Spremno
 quelle: 05 Urlaub & Reisen - prosirena verzija.xlsx#05.05
 stand: 2026-11-27
-pv_zeitraum: 60 dana do 2026-11-19
+pv_zeitraum: 60 dana do 2026-12-02
 leichtigkeit: 9
 frage_quelle: Was sieht oder findet man an einem Sandstrand?
 antworten:
+  - { code: 05.05.02_074, name: Sonne, aliase: [], pv_monat: 13965, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.02_072, name: Wasser, aliase: [], pv_monat: 10155, pv_quelle: wiki, status: Aktivno, neu: p1 }
   - { code: 05.05.02_028, name: Bernstein, aliase: [], pv_monat: 8655, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.05.02_052, name: Hunde, aliase: [], pv_monat: 6270, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.02_075, name: Vögel, aliase: [], pv_monat: 6135, pv_quelle: wiki, status: Aktivno, neu: p1 }
   - { code: 05.05.02_022, name: Quallen, aliase: [], artikel: Qualle, pv_monat: 5145, pv_quelle: wiki, status: Aktivno }
   - { code: 05.05.02_029, name: Plastikmüll, aliase: [ Plastikmull ], artikel: Kunststoff, pv_monat: 4185, pv_quelle: wiki, status: Aktivno }
   - { code: 05.05.02_019, name: Möwen, aliase: [ Mowen ], pv_monat: 3705, pv_quelle: wiki, status: Aktivno }
@@ -32,66 +36,83 @@ antworten:
   - { code: 05.05.02_002, name: Muscheln, aliase: [], pv_monat: 3375, pv_quelle: wiki, status: Aktivno }
   - { code: 05.05.02_021, name: Krabben, aliase: [], pv_monat: 3345, pv_quelle: wiki, status: Aktivno }
   - { code: 05.05.02_023, name: Seesterne, aliase: [], pv_monat: 2880, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.02_085, name: Holz, aliase: [], pv_monat: 2640, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.02_046, name: Leuchtturm, aliase: [], pv_monat: 2535, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.02_067, name: Palmen, aliase: [], artikel: Palmengewächse, pv_monat: 2190, pv_quelle: wiki, status: Aktivno }
   - { code: 05.05.02_001, name: Sand, aliase: [], pv_monat: 2010, pv_quelle: wiki, status: Neaktivno }
+  - { code: 05.05.02_073, name: Meer, aliase: [], pv_monat: 1890, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.02_044, name: Buhne, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno }
   - { code: 05.05.02_006, name: Algen, aliase: [], artikel: Alge, pv_monat: 1740, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.02_081, name: Touristen, aliase: [], artikel: Tourismus, pv_monat: 1740, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.02_057, name: Sonnenuntergang, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.02_091, name: Kitesurfer, aliase: [], artikel: Kitesurfen, pv_monat: 1455, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.02_065, name: Kronkorken, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.02_035, name: Kiosk, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.02_089, name: Drachen, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno, neu: p1 }
   - { code: 05.05.02_005, name: Seetang, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.02_049, name: Surfer, aliase: [], artikel: Wellenreiten, pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
   - { code: 05.05.02_010, name: Düne, aliase: [ Dune ], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
   - { code: 05.05.02_024, name: Meerwasser, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.02_058, name: Horizont, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.02_045, name: Mole, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.02_082, name: Urlauber, aliase: [], artikel: Urlaub, pv_monat: 945, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.02_071, name: Priel, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
   - { code: 05.05.02_011, name: Strandkorb, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.05.02_048, name: Segelboot, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.02_060, name: Gischt, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno }
   - { code: 05.05.02_018, name: Strandpromenade, aliase: [], artikel: Promenade, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.02_043, name: Seebrücke, aliase: [ Seebrucke ], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.02_034, name: Strandbar, aliase: [], artikel: Bar (Lokal), pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.02_056, name: Schaufel, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno }
   - { code: 05.05.02_027, name: Seegras, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.02_068, name: Felsen, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
   - { code: 05.05.02_026, name: Schaum, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.02_066, name: Flaschenpost, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
   - { code: 05.05.02_014, name: Badetuch, aliase: [], artikel: Handtuch, pv_monat: 285, pv_quelle: wiki, status: Aktivno }
   - { code: 05.05.02_015, name: Handtuch, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.02_033, name: Strandhafer, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.02_059, name: Brandung, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.02_055, name: Eimer, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno }
   - { code: 05.05.02_008, name: Strandgut, aliase: [ Treibgut ], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
   - { code: 05.05.02_012, name: Sonnenschirm, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
   - { code: 05.05.02_030, name: Treibgut, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Neaktivno }
+  - { code: 05.05.02_037, name: Rettungsschwimmer, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.02_064, name: Zigarettenstummel, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
   - { code: 05.05.02_007, name: Treibholz, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
   - { code: 05.05.02_032, name: Rettungsturm, aliase: [], artikel: Rettungsrakete, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.02_053, name: Strandball, aliase: [], artikel: Wasserball (Spielzeug), pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.02_088, name: Fischerboot, aliase: [], artikel: Fischereifahrzeug, pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
   - { code: 05.05.02_003, name: Steine, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
   - { code: 05.05.02_009, name: Sandburg, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
   - { code: 05.05.02_013, name: Liegestuhl, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
-  - { code: 05.05.02_004, name: Kieselsteine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 05.05.02_016, name: Strandmuschel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 05.05.02_017, name: Fußspuren, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 05.05.02_025, name: Wellen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
-  - { code: 05.05.02_031, name: Beachvolleyballnetz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 05.05.02_033, name: Strandhafer, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.05.02_034, name: Strandbar, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.05.02_035, name: Kiosk, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.05.02_036, name: Eisverkäufer, aliase: [ Eisverkaufer ], pv_monat: null, status: Aktivno }
-  - { code: 05.05.02_037, name: Rettungsschwimmer, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.05.02_038, name: Warnflagge, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.05.02_039, name: Badeverbotsschild, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.05.02_040, name: Stranddusche, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.05.02_041, name: Umkleidekabine, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.05.02_042, name: Holzsteg, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.05.02_043, name: Seebrücke, aliase: [ Seebrucke ], pv_monat: null, status: Aktivno }
-  - { code: 05.05.02_044, name: Buhne, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.05.02_045, name: Mole, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.05.02_046, name: Leuchtturm, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.05.02_047, name: Boje, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.05.02_048, name: Segelboot, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.05.02_049, name: Surfer, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.05.02_050, name: Badegäste, aliase: [ Badegaste ], pv_monat: null, status: Aktivno }
-  - { code: 05.05.02_051, name: Kinder, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.05.02_052, name: Hunde, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.05.02_053, name: Strandball, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.05.02_054, name: Luftmatratze, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.05.02_055, name: Eimer, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.05.02_056, name: Schaufel, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.05.02_057, name: Sonnenuntergang, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.05.02_058, name: Horizont, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.05.02_059, name: Brandung, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.05.02_060, name: Gischt, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.05.02_061, name: Schneckenhäuser, aliase: [ Schneckenhauser ], pv_monat: null, status: Aktivno }
-  - { code: 05.05.02_062, name: Fischgräten, aliase: [ Fischgraten ], pv_monat: null, status: Aktivno }
-  - { code: 05.05.02_063, name: Vogelfedern, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.05.02_064, name: Zigarettenstummel, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.05.02_065, name: Kronkorken, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.05.02_066, name: Flaschenpost, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.05.02_067, name: Palmen, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.05.02_068, name: Felsen, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.05.02_069, name: Klippen, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.05.02_070, name: Watt, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.05.02_071, name: Priel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.05.02_038, name: Warnflagge, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.02_041, name: Umkleidekabine, aliase: [], artikel: Umkleideraum, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.02_054, name: Luftmatratze, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.02_084, name: Sonnenliege, aliase: [], artikel: Liegestuhl, pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.02_004, name: Kieselsteine, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.02_016, name: Strandmuschel, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.02_017, name: Fußspuren, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.02_025, name: Wellen, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.05.02_031, name: Beachvolleyballnetz, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.02_036, name: Eisverkäufer, aliase: [ Eisverkaufer ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.02_039, name: Badeverbotsschild, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.02_040, name: Stranddusche, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.02_042, name: Holzsteg, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.02_047, name: Boje, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.05.02_050, name: Badegäste, aliase: [ Badegaste ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.02_051, name: Kinder, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.05.02_061, name: Schneckenhäuser, aliase: [ Schneckenhauser ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.02_062, name: Fischgräten, aliase: [ Fischgraten ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.02_063, name: Vogelfedern, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.02_069, name: Klippen, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.05.02_070, name: Watt, aliase: [], pv_monat: 6000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.05.02_076, name: Müll, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.05.02_077, name: Plastik, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.05.02_078, name: Flaschen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.05.02_079, name: Boote, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.05.02_080, name: Menschen, aliase: [], pv_monat: 1200, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.05.02_083, name: Strandbesucher, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.05.02_086, name: Wolken, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.05.02_087, name: Himmel, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.05.02_090, name: Sandkörner, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.05.02_092, name: Schwimmer, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

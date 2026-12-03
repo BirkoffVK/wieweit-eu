@@ -1,0 +1,92 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 07.06.08
+edition: "01"
+gruppe: "07"
+untergruppe: "07.06"
+frage: Nenne einen modernen Online- oder Digitalberuf.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 07 Berufe & Arbeitswelt - prosirena verzija.xlsx#07.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne einen modernen Online- oder Digitalberuf.
+antworten:
+  - { code: 07.06.08_001, name: Influencer, aliase: [], pv_monat: 4560, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.06.08_024, name: E-Sportler, aliase: [], artikel: E-Sport, pv_monat: 1635, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.06.08_025, name: Pro-Gamer, aliase: [], artikel: E-Sport, pv_monat: 1635, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.06.08_003, name: YouTuber, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.06.08_023, name: Vlogger, aliase: [], artikel: Vlog, pv_monat: 1215, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.06.08_060, name: Programmierer, aliase: [], artikel: Softwareentwickler, pv_monat: 1050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.06.08_061, name: Softwareentwickler, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.06.08_066, name: Grafikdesigner, aliase: [], artikel: Grafikdesign, pv_monat: 750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.06.08_032, name: Dropshipper, aliase: [], artikel: Streckengeschäft, pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.06.08_014, name: UX-Designer, aliase: [], artikel: User Experience, pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.06.08_005, name: Blogger, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.06.08_006, name: Podcaster, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.06.08_058, name: IT-Berater, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.06.08_047, name: Copywriter, aliase: [], artikel: Werbetexter, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.06.08_026, name: Webentwickler, aliase: [], artikel: Webentwicklung, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.06.08_049, name: Videoeditor, aliase: [], artikel: Videoschnittsoftware, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.06.08_064, name: Webmaster, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.06.08_013, name: Webdesigner, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.06.08_008, name: Social-Media-Manager, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.06.08_017, name: Online-Redakteur, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.06.08_011, name: E-Commerce-Manager, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.06.08_002, name: Content-Creator, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.08_004, name: Streamer, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.06.08_007, name: SEO-Manager, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.08_009, name: Community-Manager, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.08_010, name: Affiliate-Marketer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.08_012, name: Online-Marketing-Manager, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.08_015, name: Virtueller Assistent, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 07.06.08_016, name: App-Entwickler, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.08_018, name: Growth-Manager, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.08_019, name: Performance-Marketing-Manager, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.08_020, name: Newsletter-Manager, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.08_021, name: TikToker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 07.06.08_022, name: Instagrammer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.08_027, name: Frontend-Entwickler, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.08_028, name: Backend-Entwickler, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.08_029, name: UI-Designer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.08_030, name: Digital-Product-Manager, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.08_031, name: Online-Shop-Manager, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.08_033, name: Amazon-FBA-Händler, aliase: [ Amazon-FBA-Handler ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.08_034, name: SEA-Manager, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.08_035, name: Digital-Analyst, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.08_036, name: Webanalyst, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.08_037, name: Data-Scientist, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.08_038, name: Prompt-Engineer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.08_039, name: KI-Trainer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.08_040, name: Cloud-Engineer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.08_041, name: Cybersecurity-Experte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.08_042, name: Online-Coach, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.08_043, name: Online-Trainer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.08_044, name: Online-Lehrer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.08_045, name: E-Learning-Designer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.08_046, name: Digital-Nomad, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.08_048, name: Online-Texter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.08_050, name: Motion-Designer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.08_051, name: 3D-Artist, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.08_052, name: Audio-Editor, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.08_053, name: Podcast-Produzent, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.08_054, name: CRM-Manager, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.08_055, name: Conversion-Optimierer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.08_056, name: Scrum-Master, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.08_057, name: Product-Owner, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.08_059, name: Digitalisierungsberater, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.08_062, name: Online-Händler, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 07.06.08_063, name: Content-Manager, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 07.06.08_065, name: SEO-Experte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

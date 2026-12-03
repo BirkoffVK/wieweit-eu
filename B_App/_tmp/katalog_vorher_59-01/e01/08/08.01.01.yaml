@@ -1,0 +1,89 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 08.01.01
+edition: "01"
+gruppe: "08"
+untergruppe: "08.01"
+frage: Nenne ein elektrisches Gerät, das in fast jeder Küche steht.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 08 Küche, Haushalt & Garten - prosirena verzija.xlsx#08.01
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne ein elektrisches Gerät, das in fast jeder Küche steht.
+antworten:
+  - { code: 08.01.01_001, name: Kühlschrank, aliase: [ Eisschrank, Kuhlschrank ], pv_monat: 2625, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_010, name: Gefrierschrank, aliase: [], artikel: Kühlschrank, pv_monat: 2625, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_026, name: Tiefkühltruhe, aliase: [ Tiefkuhltruhe ], artikel: Kühlschrank, pv_monat: 2625, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_013, name: Induktionskochfeld, aliase: [], pv_monat: 2385, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_019, name: Heißluftfritteuse, aliase: [ Airfryer, Air Fryer ], artikel: Fritteuse, pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_045, name: Fritteuse, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_055, name: Slow Cooker, aliase: [], artikel: Schongarer, pv_monat: 1275, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_004, name: Geschirrspüler, aliase: [ Spülmaschine, Spulmaschine, Geschirrspuler ], artikel: Geschirrspülmaschine, pv_monat: 1215, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_023, name: Espressomaschine, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_034, name: Siebträgermaschine, aliase: [ Siebtragermaschine ], artikel: Espressomaschine, pv_monat: 1095, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_007, name: Kaffeemaschine, aliase: [ Filterkaffeemaschine ], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_056, name: Fleischwolf, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_008, name: Toaster, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_002, name: Herd, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_030, name: Ceranfeld, aliase: [], artikel: Ceran, pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_006, name: Wasserkocher, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_061, name: Ofen, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.01_003, name: Backofen, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_017, name: Kaffeevollautomat, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_024, name: Reiskocher, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 08.01.01_031, name: Kochfeld, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_046, name: Dampfgarer, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_062, name: Herdplatte, aliase: [], artikel: Kochfeld, pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.01_027, name: Handmixer, aliase: [], artikel: Handrührgerät, pv_monat: 345, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_028, name: Handrührgerät, aliase: [ Handruhrgerat ], pv_monat: 345, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_011, name: Küchenmaschine, aliase: [ Kuchenmaschine ], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_014, name: Elektroherd, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_040, name: Entsafter, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_015, name: Standmixer, aliase: [ Blender ], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_018, name: Eierkocher, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 08.01.01_021, name: Waffeleisen, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_036, name: Kaffeemühle, aliase: [ Kaffeemuhle ], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_047, name: Brotbackautomat, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_016, name: Stabmixer, aliase: [ Pürierstab, Purierstab ], artikel: Pürierstab, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_022, name: Sandwichmaker, aliase: [], artikel: Sandwichtoaster, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_032, name: Kapselmaschine, aliase: [], artikel: Portionskaffeemaschine, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_048, name: Vakuumierer, aliase: [], artikel: Vakuumiergerät, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_035, name: Milchaufschäumer, aliase: [ Milchaufschaumer ], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_041, name: Zitruspresse, aliase: [], artikel: Zitronenpresse, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_052, name: Eismaschine, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_039, name: Küchenwaage, aliase: [ Kuchenwaage ], pv_monat: 75, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_038, name: Brotschneidemaschine, aliase: [], artikel: Schneidemaschine, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_020, name: Elektrogrill, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_053, name: Joghurtbereiter, aliase: [], artikel: Joghurtgerät, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_058, name: Küchenradio, aliase: [ Kuchenradio ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_009, name: Dunstabzugshaube, aliase: [ Abzugshaube ], artikel: Dunstabzug, pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_044, name: Kontaktgrill, aliase: [], artikel: Gargerät, pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.01_005, name: Mikrowelle, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.01.01_012, name: Mixer, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.01.01_025, name: Multikocher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.01_029, name: Kühl-Gefrier-Kombination, aliase: [ Kuhl-Gefrier-Kombination ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.01_033, name: Padmaschine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.01_037, name: Allesschneider, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.01_042, name: Smoothie-Maker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.01_043, name: Multizerkleinerer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.01_049, name: Raclette-Grill, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.01_050, name: Fonduegerät, aliase: [ Fonduegerat ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.01_051, name: Crêpes-Maker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.01_054, name: Dörrautomat, aliase: [ Dorrautomat ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.01_057, name: Weinkühlschrank, aliase: [ Weinkuhlschrank ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.01_059, name: Unterbauleuchte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.01_060, name: Kochendwasserhahn, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.01_063, name: Kochplatte, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

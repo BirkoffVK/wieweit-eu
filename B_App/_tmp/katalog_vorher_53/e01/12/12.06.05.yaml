@@ -1,0 +1,86 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 12.06.05
+edition: "01"
+gruppe: "12"
+untergruppe: "12.06"
+frage: Was tragen Ärzte, Köche oder Pflegekräfte im Beruf?
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2027-01-09
+    spiel: de
+    tag: 55
+status_katalog: Spremno
+quelle: 12 Kleidung, Schuhe & Mode - prosirena verzija.xlsx#12.06
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Was tragen Ärzte, Köche oder Pflegekräfte im Beruf?
+antworten:
+  - { code: 12.06.05_001, name: Arztkittel, aliase: [ Kittel ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_002, name: Kasack, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_003, name: OP-Kittel, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_004, name: OP-Hose, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_005, name: OP-Haube, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_006, name: Mund-Nasen-Schutz, aliase: [ Maske, OP-Maske ], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_007, name: Schutzkittel, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_008, name: Pflegekittel, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_009, name: Pflegerkasack, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 12.06.05_010, name: Arbeitshose, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_011, name: Kochjacke, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_012, name: Kochhose, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_013, name: Kochschürze, aliase: [ Kochschurze ], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_014, name: Kochmütze, aliase: [ Kochmutze ], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_015, name: Kochhaube, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_016, name: Schürze, aliase: [ Schurze ], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_017, name: Dienstkleidung, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_018, name: Uniform, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_019, name: Hygienekittel, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_020, name: Einmalschürze, aliase: [ Einmalschurze ], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_021, name: OP-Bereichskleidung, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_022, name: OP-Schuhe, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_023, name: Clogs, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 12.06.05_024, name: Laborkittel, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_025, name: Doktorkittel, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_026, name: Schwesternkittel, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_027, name: Schwesternkleid, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_028, name: Schwesternhaube, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_029, name: Krankenhauskleidung, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_030, name: Bereichskleidung, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_031, name: Schlupfkasack, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_032, name: Schlupfhose, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_033, name: Poloshirt, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_034, name: T-Shirt, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_035, name: Einmalhandschuhe, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_036, name: OP-Handschuhe, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_037, name: Sterile Handschuhe, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_038, name: Schutzbrille, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_039, name: Gesichtsvisier, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_040, name: FFP2-Maske, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_041, name: Haarnetz, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_042, name: Schiffchen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_043, name: Bandana Koch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_044, name: Halstuch Koch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_045, name: Bistroschürze, aliase: [ Bistroschurze ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_046, name: Vorbindeschürze, aliase: [ Vorbindeschurze ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_047, name: Latzschürze, aliase: [ Latzschurze ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_048, name: Küchenschuhe, aliase: [ Kuchenschuhe ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_049, name: Rutschfeste Schuhe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_050, name: Arbeitsschuhe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_051, name: Sicherheitsschuhe Küche, aliase: [ Sicherheitsschuhe Kuche ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_052, name: Namensschild, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_053, name: Stethoskop, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_054, name: Überschuhe, aliase: [ Uberschuhe ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_055, name: Röntgenschürze, aliase: [ Rontgenschurze ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.05_056, name: Bleischürze, aliase: [ Bleischurze ], pv_monat: 10, status: Aktivno, pv_quelle: rang }

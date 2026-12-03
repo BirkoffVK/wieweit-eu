@@ -1,0 +1,101 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 14.02.09
+edition: "01"
+gruppe: "14"
+untergruppe: "14.02"
+frage: Nenne ein technisches Gerät auf einer Konzertbühne oder im Tonstudio.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 14 Musik & Konzerte - prosirena verzija.xlsx#14.02
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 8
+frage_quelle: Nenne ein technisches Gerät auf einer Konzertbühne oder im Tonstudio.
+antworten:
+  - { code: 14.02.09_001, name: Mikrofon, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_002, name: Mikrofonständer, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_003, name: Lautsprecher, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_004, name: Monitorlautsprecher, aliase: [ Bühnenmonitor, Monitor ], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_005, name: Bühnenmonitor, aliase: [], pv_monat: 13564, status: Neaktivno, pv_quelle: rang }
+  - { code: 14.02.09_006, name: Mischpult, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_007, name: Audiointerface, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_008, name: Verstärker, aliase: [ Amp ], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_009, name: Endstufe, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_010, name: Equalizer, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_011, name: Kompressor, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_012, name: DI-Box, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_013, name: Funkmikrofon, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_014, name: In-Ear-Monitoring, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_015, name: Kopfhörer, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_016, name: Studiomonitor, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_017, name: Vorverstärker, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_018, name: Popfilter, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_019, name: Mikrofonspinne, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 14.02.09_020, name: Aufnahmegerät, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_021, name: Digitalrekorder, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_022, name: Laptop, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_023, name: Computer, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_024, name: Audio-Workstation, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_025, name: Synthesizer, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_026, name: MIDI-Controller, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_027, name: Drumcomputer, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_028, name: Sampler, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_029, name: Stagebox, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_030, name: Multicore-Kabel, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_031, name: XLR-Kabel, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_032, name: Klinkenkabel, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_033, name: Effektgerät, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_034, name: Hallgerät, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_035, name: Lichtpult, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_036, name: Scheinwerfer, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_037, name: Nebelmaschine, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 14.02.09_038, name: Moving Head, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_039, name: MIDI-Keyboard, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_040, name: Patchbay, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_041, name: Metronom, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_042, name: Stimmgerät, aliase: [ Tuner ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_043, name: Talkback-Mikrofon, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_044, name: Subwoofer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_045, name: PA-Anlage, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_046, name: Line-Array, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_047, name: Kondensatormikrofon, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_048, name: Dynamisches Mikrofon, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_049, name: Headset, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_050, name: Funkstrecke, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_051, name: Limiter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_052, name: Noise Gate, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_053, name: Delay, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_054, name: Pedalboard, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_055, name: Looper, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_056, name: Sequenzer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_057, name: DJ-Pult, aliase: [ DJ-Controller ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_058, name: Plattenspieler, aliase: [ Turntable ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_059, name: CDJ, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_060, name: Stroboskop, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_061, name: Laser, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_062, name: Verfolger, aliase: [ Verfolgerspot ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_063, name: LED-Wand, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_064, name: Beamer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_065, name: Hazer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_066, name: Windmaschine, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_067, name: Konfettikanone, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_068, name: Pyrotechnik, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_069, name: Stromverteiler, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_070, name: Kabeltrommel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_071, name: Bandmaschine, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_072, name: Kopfhörerverstärker, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_073, name: Absorber, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_074, name: Diffusor, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.09_075, name: Gesangskabine, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

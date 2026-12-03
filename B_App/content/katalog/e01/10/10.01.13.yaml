@@ -1,0 +1,146 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 10.01.13
+edition: "01"
+gruppe: "10"
+untergruppe: "10.01"
+frage: Nenne einen Gegenstand, den viele Autofahrer im Auto haben.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 10 Auto, Technik & Elektronik - prosirena verzija.xlsx#10.01
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne einen Gegenstand, den viele Autofahrer im Auto haben.
+entstanden:
+  aus: 10.01.04
+  prolaz: p1
+antworten:
+  - { code: 10.01.13_011, name: USB-Kabel, aliase: [], artikel: Universal Serial Bus, pv_monat: 10980, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.13_050, name: Traubenzucker, aliase: [], artikel: Glucose, pv_monat: 9690, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.13_001, name: Fahrzeugschein, aliase: [ Zulassungsbescheinigung Teil I ], pv_monat: 6465, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.13_080, name: Handy, aliase: [], artikel: Mobiltelefon, pv_monat: 4110, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_042, name: Brille, aliase: [], pv_monat: 2865, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.13_012, name: Kaugummi, aliase: [], pv_monat: 2250, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.13_016, name: Taschenlampe, aliase: [], pv_monat: 2250, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.13_008, name: Kugelschreiber, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.13_002, name: Zulassungsbescheinigung Teil I, aliase: [], artikel: Zulassungsbescheinigung, pv_monat: 1650, pv_quelle: wiki, status: Neaktivno }
+  - { code: 10.01.13_071, name: Fahrzeugpapiere, aliase: [ Papiere ], artikel: Zulassungsbescheinigung, pv_monat: 1650, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_039, name: Einkaufschip, aliase: [], artikel: Einkaufswagen, pv_monat: 1575, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.13_093, name: Kekse, aliase: [], artikel: Keks, pv_monat: 1380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_105, name: Führerschein, aliase: [], pv_monat: 1305, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_099, name: Motoröl, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_029, name: Chipkarte, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.13_018, name: Landkarte, aliase: [], artikel: Karte (Kartografie), pv_monat: 1155, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.13_062, name: USB-Stick, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.13_013, name: Schlüssel, aliase: [ Schlussel ], pv_monat: 1065, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.13_082, name: Feuerlöscher, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_109, name: Kopfhörer, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_113, name: FFP2-Maske, aliase: [ Maske ], artikel: Atemschutzmaske, pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_024, name: Desinfektionsmittel, aliase: [], artikel: Desinfektion, pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.13_023, name: Regenschirm, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.13_059, name: Powerbank, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.13_091, name: Spielzeug, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_003, name: Betriebsanleitung, aliase: [], artikel: Gebrauchsanleitung, pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.13_005, name: Parkscheibe, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.13_072, name: Bedienungsanleitung, aliase: [], artikel: Gebrauchsanleitung, pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_063, name: Taschenmesser, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.13_107, name: Jacke, aliase: [ Regenjacke ], pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_101, name: Dashcam, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_103, name: Vignette, aliase: [ Autobahnvignette ], pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_009, name: Sonnenbrille, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.13_015, name: Handschuhe, aliase: [], artikel: Handschuh, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.13_026, name: Getränkeflasche, aliase: [ Getrankeflasche ], artikel: Flasche, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.13_052, name: Wasserflasche, aliase: [], artikel: Flasche, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.13_027, name: Kassenbon, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.13_068, name: Duftbaum, aliase: [], artikel: Wunder-Baum, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.13_075, name: Brillenetui, aliase: [], artikel: Etui, pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_096, name: Schneebesen, aliase: [ Schneebürste ], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_116, name: Ladegerät, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_088, name: Kissen, aliase: [ Nackenkissen ], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_089, name: Kindersitz, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_090, name: Babyschale, aliase: [], artikel: Kindersitz, pv_monat: 315, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_077, name: Verbandskasten, aliase: [ Erste-Hilfe-Kasten, Verbandkasten ], artikel: Verbandkasten, pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_078, name: Starthilfekabel, aliase: [ Überbrückungskabel ], artikel: Starthilfe, pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_083, name: Schneeketten, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_098, name: Wischwasser, aliase: [ Scheibenwaschwasser ], artikel: Scheibenwaschwasser, pv_monat: 300, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_079, name: Wagenheber, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_053, name: Handcreme, aliase: [], artikel: Hautcreme, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.13_074, name: Plastiktüte, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_106, name: Fahrtenbuch, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_045, name: Mikrofasertuch, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.13_064, name: Rettungshammer, aliase: [], artikel: Nothammer, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.13_094, name: Einkaufstasche, aliase: [ Einkaufsbeutel, Jutebeutel ], artikel: Tasche, pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_108, name: Sporttasche, aliase: [], artikel: Tasche, pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_019, name: Stadtplan, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.13_076, name: Warndreieck, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_110, name: Haargummi, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_084, name: Reserverad, aliase: [ Ersatzrad ], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_021, name: Warnweste, aliase: [], pv_monat: 135, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.13_025, name: Feuchttücher, aliase: [ Feuchttucher ], artikel: Feuchttuch, pv_monat: 135, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.13_051, name: Müsliriegel, aliase: [ Musliriegel ], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.13_065, name: Gurtschneider, aliase: [], artikel: Gurtmesser, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.13_086, name: Abschleppseil, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_111, name: Haarbürste, aliase: [ Kamm ], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_054, name: Lippenbalsam, aliase: [], artikel: Lippenpflegestift, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.13_102, name: Sonnenschutz, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_006, name: Parkticket, aliase: [], artikel: Parkschein, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.13_040, name: Kleingeld, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.13_069, name: Müllbeutel, aliase: [ Mullbeutel ], artikel: Müllsack, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.13_117, name: Kühlbox, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_034, name: Grüne Karte, aliase: [ Grune Karte ], pv_monat: 45, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.13_085, name: Reifenpannenset, aliase: [ Pannenset ], artikel: Pannenset, pv_monat: 45, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_017, name: Notizblock, aliase: [], artikel: Notizzettel, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.13_020, name: Münzen, aliase: [ Munzen ], artikel: Munshausen, pv_monat: 30, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 10.01.13_022, name: Eiskratzer, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 10.01.13_036, name: Tankkarte, aliase: [], artikel: Flottenkarte, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.13_044, name: Brillenputztuch, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.13_095, name: Einkaufskorb, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_104, name: Rettungskarte, aliase: [], artikel: Rettungsleitfaden, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_004, name: Serviceheft, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.13_007, name: Taschentücher, aliase: [ Taschentucher ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.13_010, name: Ladekabel, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.13_014, name: Ersatzschlüssel, aliase: [ Ersatzschlussel ], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.01.13_028, name: Mautticket, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 10.01.13_030, name: Parkkarte, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.13_031, name: Unfallbericht, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.13_032, name: Europäischer Unfallbericht, aliase: [ Europaischer Unfallbericht ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.13_033, name: Versicherungskarte, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.13_035, name: ADAC-Karte, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.13_037, name: Ladekarte, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.13_038, name: Waschkarte, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.13_041, name: Parkmünzen, aliase: [ Parkmunzen ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.13_043, name: Ersatzbrille, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.13_046, name: Schwamm, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.01.13_047, name: Antibeschlagtuch, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.13_048, name: Bonbons, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.13_049, name: Pfefferminzbonbons, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.13_055, name: Schmerztabletten, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.13_056, name: Pflaster, aliase: [], pv_monat: 1200, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.01.13_057, name: Kfz-Adapter, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.13_058, name: Zigarettenanzünder-Adapter, aliase: [ Zigarettenanzunder-Adapter ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.13_060, name: AUX-Kabel, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.13_061, name: CDs, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.13_066, name: Sicherungen, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.01.13_067, name: Ersatzlampen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.13_070, name: Atemalkoholtester, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.13_073, name: Stift, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_081, name: Navi, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_087, name: Decke, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_092, name: Snacks, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_097, name: Enteiserspray, aliase: [ Scheibenenteiser ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_100, name: Handyhalterung, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_112, name: Deo, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_114, name: Kaffeebecher, aliase: [ Thermobecher ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 10.01.13_115, name: Pfandflaschen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

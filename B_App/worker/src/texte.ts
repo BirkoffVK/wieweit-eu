@@ -39,8 +39,47 @@ export function uiAusAnfrage(req: Request): string {
 export const mitUiSprache = <R>(ui: string, f: () => R): R => UI.run(ui, f);
 
 const textSprache = () => UI.getStore() || SPRACHE;
+/** 45-03c: jezici sučelja (de-DE + daten.texte) i jezik ovog zahtjeva – za izbor jezika u zaglavlju. */
+export const sprachenListe = () => Object.keys(SPRACHEN);
+export const uiJetzt = () => textSprache();
+/** 45-03f (odluka Kresimira 1. 12. 2026): izbornik jezika grupiran po jeziku – naslov = naziv jezika na samom tom jeziku
+ *  („Deutsch“, „English“, „Español“ …), skupine abecedno po naslovu, unutar skupine redoslijed popisa. */
+export function sprachGruppen(liste: string[]): { titel: string; sprachen: string[] }[] {
+  const m = new Map<string, string[]>();
+  for (const s of liste) {
+    const j = SKUPINA[s]?.[0] ?? s.split("-")[0];
+    m.set(j, [...(m.get(j) ?? []), s]);
+  }
+  const titel = (j: string, s: string) => {
+    if (SKUPINA[s]) return SKUPINA[s][1];
+    let n = j;
+    try {
+      n = new Intl.DisplayNames([intlCode(s)], { type: "language" }).of(j) ?? j;
+    } catch {}
+    return n.charAt(0).toLocaleUpperCase(intlCode(s)) + n.slice(1);
+  };
+  return [...m.entries()].map(([j, sprachen]) => ({ titel: titel(j, sprachen[0]), sprachen })).sort((a, b) => a.titel.localeCompare(b.titel));
+}
+/** Naziv jezika na samom tom jeziku (isto kao web/lib/texte.ts sprachName). */
+export function sprachName(code: string): string {
+  try {
+    return NAZIV[code] ?? new Intl.DisplayNames([intlCode(code)], { type: "language" }).of(code) ?? code;
+  } catch {
+    return code;
+  }
+}
 /** Jezik formata (brojevi, datumi, množina, sortiranje): xx → jezik igre. */
 export const aktuelleSprache = () => (textSprache() === PSEUDO ? SPRACHE : textSprache());
+// 45-03e: srpski latinicom – za Intl „sr-Latn-RS“ (preglednik i Worker za „sr-RS“ pišu ćirilicom); oznaka jezika ostaje „sr-RS“.
+const INTL: Record<string, string> = { "sr-RS": "sr-Latn-RS", "sr-ME": "sr-Latn-ME" };
+// 45-03i (odluka Kresimira 1. 12. 2026): crnogorski s tehničkom oznakom sr-ME (sustav prima samo xx-YY) – vlastiti naziv, skupina i kratica
+const NAZIV: Record<string, string> = { "sr-ME": "crnogorski (Crna Gora)", "la-VA": "Latina" };
+const SKUPINA: Record<string, [string, string]> = { "sr-ME": ["cnr", "Crnogorski"], "la-VA": ["la", "Latina"] };
+const KRATICA: Record<string, string> = { "sr-ME": "CNR" };
+/** Kratica jezika za gumb u zaglavlju (de-DE → DE, sr-ME → CNR). */
+export const sprachKurz = (s: string) => KRATICA[s] ?? s.split("-")[0].toUpperCase();
+export const intlCode = (s: string) => INTL[s] ?? s;
+export const intlSprache = () => intlCode(aktuelleSprache());
 export const aktuelleZone = () => ZONE;
 
 function wert(key: string): Wert | undefined {

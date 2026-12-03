@@ -1,0 +1,95 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 18.03.01
+edition: "01"
+gruppe: "18"
+untergruppe: "18.03"
+frage: Nenne eine Stadt mit einem großen Fußballstadion in Deutschland.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2027-01-05
+    spiel: de
+    tag: 51
+status_katalog: Spremno
+quelle: 18 Fußball – Vereine, Stadien & Legenden - prosirena verzija.xlsx#18.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne eine Stadt mit einem großen Fußballstadion in Deutschland.
+antworten:
+  - { code: 18.03.01_003, name: Berlin, aliase: [], pv_monat: 85395, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_004, name: Hamburg, aliase: [], pv_monat: 50355, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_002, name: München, aliase: [], pv_monat: 47925, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_006, name: Frankfurt am Main, aliase: [], pv_monat: 39015, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_008, name: Köln, aliase: [], pv_monat: 34410, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_015, name: Nürnberg, aliase: [], pv_monat: 33075, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_009, name: Leipzig, aliase: [], pv_monat: 32340, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_016, name: Freiburg im Breisgau, aliase: [], pv_monat: 31470, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_014, name: Hannover, aliase: [], pv_monat: 28410, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_021, name: Dresden, aliase: [], pv_monat: 28200, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_007, name: Stuttgart, aliase: [], pv_monat: 27615, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_010, name: Düsseldorf, aliase: [], pv_monat: 25725, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_037, name: Münster, aliase: [], pv_monat: 25080, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_031, name: Aachen, aliase: [], pv_monat: 24345, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_044, name: Mannheim, aliase: [], pv_monat: 24315, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_011, name: Bremen, aliase: [], pv_monat: 23955, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_048, name: Halle (Saale), aliase: [ Halle ], pv_monat: 23235, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_032, name: Magdeburg, aliase: [], pv_monat: 23220, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_040, name: Regensburg, aliase: [], pv_monat: 22845, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_023, name: Augsburg, aliase: [], pv_monat: 22245, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_055, name: Lübeck, aliase: [], pv_monat: 21465, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_051, name: Chemnitz, aliase: [], pv_monat: 20640, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_062, name: Trier, aliase: [], pv_monat: 20505, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_020, name: Karlsruhe, aliase: [], pv_monat: 20295, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_018, name: Mainz, aliase: [], pv_monat: 19845, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_058, name: Würzburg, aliase: [], pv_monat: 18450, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_049, name: Erfurt, aliase: [], pv_monat: 18405, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_038, name: Osnabrück, aliase: [], pv_monat: 18045, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_026, name: Essen, aliase: [], pv_monat: 17970, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_001, name: Dortmund, aliase: [], pv_monat: 17820, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_041, name: Ulm, aliase: [], pv_monat: 17640, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_054, name: Wuppertal, aliase: [], pv_monat: 16875, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_033, name: Braunschweig, aliase: [], pv_monat: 16485, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_039, name: Wiesbaden, aliase: [], pv_monat: 16305, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_027, name: Bielefeld, aliase: [], pv_monat: 15960, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_061, name: Koblenz, aliase: [], pv_monat: 15615, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_022, name: Rostock, aliase: [], pv_monat: 15525, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_012, name: Mönchengladbach, aliase: [], pv_monat: 15450, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_030, name: Kiel, aliase: [], pv_monat: 14940, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_025, name: Duisburg, aliase: [], pv_monat: 14850, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_050, name: Jena, aliase: [], pv_monat: 14820, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_035, name: Paderborn, aliase: [], pv_monat: 14205, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_046, name: Cottbus, aliase: [], pv_monat: 13980, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_034, name: Darmstadt, aliase: [], pv_monat: 13860, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_005, name: Gelsenkirchen, aliase: [], pv_monat: 12630, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_043, name: Saarbrücken, aliase: [], pv_monat: 12630, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_042, name: Ingolstadt, aliase: [], pv_monat: 12480, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_024, name: Bochum, aliase: [], pv_monat: 11910, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_019, name: Kaiserslautern, aliase: [], pv_monat: 11745, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_017, name: Wolfsburg, aliase: [], pv_monat: 11370, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_029, name: Fürth, aliase: [], pv_monat: 10410, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 18.03.01_053, name: Oberhausen, aliase: [], pv_monat: 9450, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_052, name: Zwickau, aliase: [], pv_monat: 9030, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_063, name: Reutlingen, aliase: [], pv_monat: 9000, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_036, name: Heidenheim an der Brenz, aliase: [ Heidenheim ], pv_monat: 8985, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_064, name: Aalen, aliase: [], pv_monat: 8970, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_013, name: Leverkusen, aliase: [], pv_monat: 8685, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_045, name: Offenbach am Main, aliase: [ Offenbach ], pv_monat: 7710, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_028, name: Sinsheim, aliase: [], pv_monat: 7260, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 18.03.01_056, name: Meppen, aliase: [], pv_monat: 5985, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_065, name: Homburg, aliase: [], pv_monat: 3780, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_060, name: Unterhaching, aliase: [], pv_monat: 2310, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_047, name: Aue-Bad Schlema, aliase: [ Aue ], pv_monat: 2130, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_059, name: Sandhausen, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.01_057, name: Oldenburg, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }

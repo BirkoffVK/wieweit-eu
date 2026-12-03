@@ -1,0 +1,201 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 11.06.12
+edition: "01"
+gruppe: "11"
+untergruppe: "11.06"
+frage: Nenne eine bekannte Kosmetikmarke.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 11 Gesundheit, Medizin & Körperpflege - prosirena verzija.xlsx#11.06
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne eine bekannte Kosmetikmarke.
+entstanden:
+  aus: 11.06.08
+  prolaz: p1
+antworten:
+  - { code: 11.06.12_106, name: Yves Saint Laurent, aliase: [ YSL ], pv_monat: 7755, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_125, name: Artdeco, aliase: [], artikel: Art déco, pv_monat: 7590, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_100, name: Manhattan, aliase: [], pv_monat: 6015, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_055, name: Rexona, aliase: [], artikel: Unilever, pv_monat: 5910, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.12_049, name: Vaseline, aliase: [], pv_monat: 5235, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.12_056, name: Old Spice, aliase: [], artikel: Procter & Gamble, pv_monat: 4770, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.12_137, name: Pantene, aliase: [], artikel: Procter & Gamble, pv_monat: 4770, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_147, name: Oral-B, aliase: [], artikel: Procter & Gamble, pv_monat: 4770, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_018, name: CD, aliase: [], artikel: Compact Disc, pv_monat: 3765, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.12_169, name: "4711", aliase: [], pv_monat: 3510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_001, name: Nivea, aliase: [], pv_monat: 3195, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.12_011, name: L'Oréal Paris, aliase: [ L'Oreal, Loreal ], artikel: L’Oréal, pv_monat: 3165, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 11.06.12_078, name: Logona, aliase: [], artikel: L’Oréal, pv_monat: 3165, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.12_154, name: Kérastase, aliase: [], artikel: L’Oréal, pv_monat: 3165, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_102, name: Chanel, aliase: [], pv_monat: 2565, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_008, name: Vichy, aliase: [], pv_monat: 2475, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.12_027, name: Bepanthen, aliase: [], artikel: Dexpanthenol, pv_monat: 2475, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.12_069, name: Estée Lauder, aliase: [], pv_monat: 2430, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.12_172, name: Piz Buin, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_110, name: Helena Rubinstein, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_134, name: Wella, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_039, name: Palmolive, aliase: [], artikel: Colgate-Palmolive, pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.12_081, name: Tetesept, aliase: [], artikel: Merz Pharma, pv_monat: 1035, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.12_150, name: Odol, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_025, name: The Ordinary, aliase: [], artikel: Estée Lauder Companies, pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.12_112, name: MAC, aliase: [ MAC Cosmetics ], artikel: Estée Lauder Companies, pv_monat: 870, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_028, name: Penaten, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.12_073, name: Elizabeth Arden, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.12_153, name: Mustela, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_101, name: Revlon, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_146, name: Elmex, aliase: [], artikel: GABA-Gruppe, pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_104, name: Max Factor, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_148, name: Signal, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_006, name: Eucerin, aliase: [], pv_monat: 525, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.12_107, name: Guerlain, aliase: [], pv_monat: 525, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_131, name: The Body Shop, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_015, name: Sebamed, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.12_040, name: Labello, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.12_042, name: Florena, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.12_149, name: Blend-a-med, aliase: [], artikel: Blendax, pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_161, name: Mary Kay, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_048, name: Shiseido, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.12_067, name: Babor, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.12_051, name: Dr. Hauschka, aliase: [], artikel: Wala Heilmittel, pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.12_151, name: Sensodyne, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_079, name: Martina Gebhardt, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.12_095, name: Maybelline, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_007, name: La Roche-Posay, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.12_070, name: Kiehl's, aliase: [], artikel: Kiehl’s, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.12_121, name: Kylie Cosmetics, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_047, name: Lancôme, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.12_117, name: Fenty Beauty, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_138, name: Head & Shoulders, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_019, name: Schauma, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.12_058, name: 8x4, aliase: [], artikel: 8×4, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.12_082, name: Fenjal, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.12_016, name: Duschdas, aliase: [], artikel: Dusch das, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.12_068, name: Clarins, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.12_152, name: Meridol, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_059, name: Bebe, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.12_029, name: Bübchen, aliase: [ Bubchen ], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.12_053, name: Cien, aliase: [], artikel: Cadillac Cien, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.12_092, name: Louis Widmer, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.12_155, name: Redken, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_010, name: Garnier, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.12_044, name: Avène, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.12_065, name: Burt's Bees, aliase: [], artikel: Burt’s Bees, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.12_123, name: Rimmel, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_122, name: Nars, aliase: [], artikel: Naz VD, pv_monat: 0, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_002, name: Balea, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.06.12_003, name: ISANA, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.12_004, name: Dove, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.06.12_005, name: Neutrogena, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.12_009, name: CeraVe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.12_012, name: L'Oréal Men Expert, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.12_013, name: Weleda, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.06.12_014, name: Kneipp, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.06.12_017, name: Fa, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.06.12_020, name: Nivea Men, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.12_021, name: Alverde, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.06.12_022, name: Alterra, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.06.12_023, name: Biotherm, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.12_024, name: Clinique, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.12_026, name: Olay, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.06.12_030, name: Johnson's Baby, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.12_031, name: Mixa, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.06.12_032, name: Aveeno, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.12_033, name: Cetaphil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.12_034, name: Linola, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.06.12_035, name: Lavera, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.12_036, name: Speick, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.06.12_037, name: Sante, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.06.12_038, name: Rituals, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.06.12_041, name: Atrix, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.06.12_043, name: Avene, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 11.06.12_045, name: Bioderma, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.12_046, name: Nuxe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.12_050, name: Dresdner Essenz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 11.06.12_052, name: Jean & Len, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 11.06.12_054, name: Axe, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.06.12_057, name: Hidrofugal, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.12_060, name: Bebe Young Care, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.12_061, name: Nivea Soft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.12_062, name: Kaufmanns, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.12_063, name: Blistex, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.12_064, name: Carmex, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.12_066, name: Eos, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.06.12_071, name: Origins, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.06.12_072, name: L'Occitane, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.06.12_074, name: Paula's Choice, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.12_075, name: No Cosmetics, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.12_076, name: colibri skincare, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.12_077, name: Annemarie Börlind, aliase: [ Annemarie Borlind ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.12_080, name: Santaverde, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.12_083, name: Litamin, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.12_084, name: Badedas, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.12_085, name: Le Petit Marseillais, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.12_086, name: Sanex, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.12_087, name: Lactacyd, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.12_088, name: Physiogel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.12_089, name: Frei Öl, aliase: [ Frei Ol ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.12_090, name: Bi-Oil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.12_091, name: Dermasence, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.12_093, name: Hipp Babysanft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.12_094, name: Kamill, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_096, name: Essence, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_097, name: Catrice, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_098, name: Astor, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_099, name: Rival de Loop, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_103, name: Dior, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_105, name: Lancaster, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_108, name: Sisley, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_109, name: La Prairie, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_111, name: Bobbi Brown, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_113, name: NYX, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_114, name: Benefit, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_115, name: Urban Decay, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_116, name: Too Faced, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_118, name: Rare Beauty, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_119, name: Huda Beauty, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_120, name: Charlotte Tilbury, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_124, name: Bourjois, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_126, name: Misslyn, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_127, name: L.O.V, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_128, name: P2, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_129, name: Kiko Milano, aliase: [ Kiko ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_130, name: Yves Rocher, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_132, name: Lush, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_133, name: Schwarzkopf, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_135, name: Syoss, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_136, name: Gliss Kur, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_139, name: Elvital, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_140, name: Guhl, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_141, name: Herbal Essences, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_142, name: Taft, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_143, name: Gillette, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_144, name: Wilkinson, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_145, name: Colgate, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_156, name: Paul Mitchell, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_157, name: Glossier, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_158, name: Givenchy, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_159, name: SK-II, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_160, name: Avon, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_162, name: Oriflame, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_163, name: Ringana, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_164, name: Juvena, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_165, name: Essie, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_166, name: OPI, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_167, name: Zoeva, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_168, name: Marbert, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_170, name: Sundance, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.06.12_171, name: Ladival, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

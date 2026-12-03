@@ -1,0 +1,80 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 20.04.09
+edition: "01"
+gruppe: "20"
+untergruppe: "20.04"
+frage: Nenne eine bekannte Stadt in Deutschland mit einem berühmten Zoo oder Tierpark.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 20 Tiere & Tierwelt - prosirena verzija.xlsx#20.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne eine bekannte Stadt in Deutschland mit einem berühmten Zoo oder Tierpark.
+antworten:
+  - { code: 20.04.09_001, name: Berlin, aliase: [], pv_monat: 85395, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_003, name: Hamburg, aliase: [], pv_monat: 50355, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_004, name: München, aliase: [], pv_monat: 47925, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_008, name: Frankfurt am Main, aliase: [ Frankfurt ], pv_monat: 39015, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_005, name: Köln, aliase: [], pv_monat: 34410, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_010, name: Nürnberg, aliase: [], pv_monat: 33075, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_002, name: Leipzig, aliase: [], pv_monat: 32340, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_006, name: Hannover, aliase: [], pv_monat: 28410, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_009, name: Dresden, aliase: [], pv_monat: 28200, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_007, name: Stuttgart, aliase: [], pv_monat: 27615, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_019, name: Münster, aliase: [], pv_monat: 25080, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_028, name: Aachen, aliase: [], pv_monat: 24345, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_025, name: Mannheim, aliase: [], pv_monat: 24315, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_015, name: Bremen, aliase: [], pv_monat: 23955, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_027, name: Halle (Saale), aliase: [ Halle ], pv_monat: 23235, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_022, name: Magdeburg, aliase: [], pv_monat: 23220, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_018, name: Heidelberg, aliase: [], pv_monat: 22275, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_017, name: Augsburg, aliase: [], pv_monat: 22245, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_026, name: Kassel, aliase: [], pv_monat: 21480, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_033, name: Chemnitz, aliase: [], pv_monat: 20640, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_016, name: Karlsruhe, aliase: [], pv_monat: 20295, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_023, name: Erfurt, aliase: [], pv_monat: 18405, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_020, name: Osnabrück, aliase: [], pv_monat: 18045, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_013, name: Dortmund, aliase: [], pv_monat: 17820, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_047, name: Ulm, aliase: [], pv_monat: 17640, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_014, name: Wuppertal, aliase: [], pv_monat: 16875, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_041, name: Braunschweig, aliase: [], pv_monat: 16485, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_029, name: Wiesbaden, aliase: [], pv_monat: 16305, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 20.04.09_050, name: Bielefeld, aliase: [], pv_monat: 15960, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_032, name: Schwerin, aliase: [], pv_monat: 15885, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_021, name: Rostock, aliase: [], pv_monat: 15525, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_011, name: Duisburg, aliase: [], pv_monat: 14850, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_034, name: Görlitz, aliase: [], pv_monat: 14295, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_035, name: Cottbus, aliase: [], pv_monat: 13980, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_039, name: Darmstadt, aliase: [], pv_monat: 13860, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_031, name: Bremerhaven, aliase: [], pv_monat: 12675, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_012, name: Gelsenkirchen, aliase: [], pv_monat: 12630, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_036, name: Saarbrücken, aliase: [], pv_monat: 12630, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_046, name: Stralsund, aliase: [], pv_monat: 12555, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_024, name: Krefeld, aliase: [], pv_monat: 12150, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 20.04.09_030, name: Bochum, aliase: [], pv_monat: 11910, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_051, name: Hamm, aliase: [], pv_monat: 9840, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_044, name: Neuwied, aliase: [], pv_monat: 7470, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_038, name: Landau in der Pfalz, aliase: [ Landau ], pv_monat: 7380, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_048, name: Straubing, aliase: [], pv_monat: 6615, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_043, name: Rheine, aliase: [], pv_monat: 6555, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_052, name: Eberswalde, aliase: [], pv_monat: 6060, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_042, name: Nordhorn, aliase: [], pv_monat: 5955, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_045, name: Hoyerswerda, aliase: [], pv_monat: 5415, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_040, name: Kronberg im Taunus, aliase: [ Kronberg ], pv_monat: 3570, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_053, name: Walsrode, aliase: [], pv_monat: 3165, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_054, name: Hodenhagen, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.09_037, name: Neunkirchen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.04.09_049, name: Hof, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }

@@ -1,0 +1,99 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 08.04.08
+edition: "01"
+gruppe: "08"
+untergruppe: "08.04"
+frage: Nenne einen Gegenstand im Badezimmer.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 08 Küche, Haushalt & Garten - prosirena verzija.xlsx#08.04
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Nenne einen Gegenstand im Badezimmer.
+antworten:
+  - { code: 08.04.08_001, name: Waschbecken, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_002, name: Toilette, aliase: [ WC, Klo ], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_003, name: WC, aliase: [], pv_monat: 20172, status: Neaktivno, pv_quelle: rang }
+  - { code: 08.04.08_004, name: Dusche, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_005, name: Badewanne, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_006, name: Spiegel, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_007, name: Handtuch, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_008, name: Zahnbürste, aliase: [ Zahnburste ], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_009, name: Zahnpasta, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_010, name: Seife, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_011, name: Shampoo, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_012, name: Duschgel, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_013, name: Toilettenpapier, aliase: [ Klopapier, WC-Papier ], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_014, name: Badvorleger, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_015, name: Duschvorhang, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_016, name: Handtuchhalter, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_017, name: Föhn, aliase: [ Fohn ], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_018, name: Kamm, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_019, name: Bürste, aliase: [ Burste ], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_020, name: Wäschekorb, aliase: [ Waschekorb ], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_021, name: Mülleimer, aliase: [ Abfalleimer, Papierkorb, Mulleimer ], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_022, name: Badezimmerschrank, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_023, name: Zahnputzbecher, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_024, name: Seifenspender, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_025, name: Waschlappen, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_026, name: Rasierer, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_027, name: Klopapierhalter, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_028, name: Bademantel, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 08.04.08_029, name: Regal, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_030, name: Duschkopf, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_031, name: Wasserhahn, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_032, name: Kosmetikspiegel, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_033, name: Badeschwamm, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 08.04.08_034, name: Spiegelschrank, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_035, name: Waschtisch, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_036, name: Waschtischunterschrank, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_037, name: Bidet, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_038, name: Urinal, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_039, name: Klobürste, aliase: [ Kloburste ], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_040, name: Toilettenbürste, aliase: [ Toilettenburste ], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_041, name: WC-Sitz, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_042, name: Spülkasten, aliase: [ Spulkasten ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_043, name: Duschkabine, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_044, name: Duschwand, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_045, name: Duschabzieher, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_046, name: Duschmatte, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_047, name: Badematte, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_048, name: Badetuch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_049, name: Duschtuch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_050, name: Gästehandtuch, aliase: [ Gastehandtuch ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_051, name: Handtuchheizkörper, aliase: [ Handtuchheizkorper ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_052, name: Waage, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_053, name: Personenwaage, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_054, name: Waschmaschine, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_055, name: Wäschetrockner, aliase: [ Waschetrockner ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_056, name: Wäschesammler, aliase: [ Waschesammler ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_057, name: Pömpel, aliase: [ Pompel ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_058, name: Saugglocke, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_059, name: Zahnseide, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_060, name: Mundspülung, aliase: [ Mundspulung ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_061, name: Deo, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_062, name: Parfüm, aliase: [ Parfum ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_063, name: Creme, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_064, name: Gesichtscreme, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_065, name: Bodylotion, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_066, name: Rasierschaum, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_067, name: Pinzette, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_068, name: Nagelschere, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_069, name: Nagelfeile, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_070, name: Wattestäbchen, aliase: [ Wattestabchen ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_071, name: Wattepads, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_072, name: Taschentücher, aliase: [ Taschentucher ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.08_073, name: Raumspray, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

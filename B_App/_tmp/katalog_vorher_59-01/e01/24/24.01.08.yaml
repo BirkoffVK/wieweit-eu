@@ -1,0 +1,86 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 24.01.08
+edition: "01"
+gruppe: "24"
+untergruppe: "24.01"
+frage: Nenne ein berühmtes deutsches Theaterstück oder Drama.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2027-01-01
+    spiel: de
+    tag: 47
+status_katalog: Spremno
+quelle: 24 Sprache, Literatur & Redewendungen - prosirena verzija.xlsx#24.01
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 7
+frage_quelle: Nenne ein berühmtes deutsches Theaterstück oder Drama.
+antworten:
+  - { code: 24.01.08_004, name: Maria Stuart, aliase: [], pv_monat: 21225, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_022, name: Andorra, aliase: [], pv_monat: 18645, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_017, name: Der zerbrochne Krug, aliase: [], pv_monat: 13065, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_025, name: Die Dreigroschenoper, aliase: [], pv_monat: 10275, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_005, name: Wilhelm Tell, aliase: [], pv_monat: 9300, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_019, name: Der Besuch der alten Dame, aliase: [], pv_monat: 9180, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_006, name: Wallenstein, aliase: [], artikel: Albrecht von Wallenstein, pv_monat: 9030, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_020, name: Die Physiker, aliase: [], pv_monat: 8985, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_014, name: Woyzeck, aliase: [], pv_monat: 8640, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_008, name: Götz von Berlichingen, aliase: [], pv_monat: 7875, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_011, name: Nathan der Weise, aliase: [], pv_monat: 7800, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_002, name: Die Räuber, aliase: [], pv_monat: 5925, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_012, name: Emilia Galotti, aliase: [], pv_monat: 5790, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_021, name: Biedermann und die Brandstifter, aliase: [], pv_monat: 5295, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_003, name: Kabale und Liebe, aliase: [], pv_monat: 5250, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_009, name: Iphigenie auf Tauris, aliase: [], pv_monat: 4980, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_023, name: Mutter Courage und ihre Kinder, aliase: [], pv_monat: 4680, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_031, name: Jedermann, aliase: [], pv_monat: 4455, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_040, name: Draußen vor der Tür, aliase: [], pv_monat: 3570, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_024, name: Der gute Mensch von Sezuan, aliase: [], pv_monat: 3525, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_056, name: Der aufhaltsame Aufstieg des Arturo Ui, aliase: [], pv_monat: 3165, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.01.08_032, name: Frühlings Erwachen, aliase: [], pv_monat: 2490, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_007, name: Don Karlos, aliase: [], artikel: Don Karlos (Schiller), pv_monat: 2010, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_027, name: Der kaukasische Kreidekreis, aliase: [], pv_monat: 2010, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_046, name: Der eingebildete Kranke, aliase: [], pv_monat: 1935, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_015, name: Dantons Tod, aliase: [], pv_monat: 1860, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_052, name: Die Nashörner, aliase: [], pv_monat: 1680, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_043, name: Das Käthchen von Heilbronn, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_028, name: Die Weber, aliase: [], pv_monat: 1530, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_018, name: Prinz Friedrich von Homburg, aliase: [], artikel: Prinz Friedrich von Homburg oder die Schlacht bei Fehrbellin, pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_016, name: Leonce und Lena, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_026, name: Leben des Galilei, aliase: [], pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_013, name: Minna von Barnhelm, aliase: [], pv_monat: 1245, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_048, name: Heldenplatz, aliase: [], pv_monat: 1245, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_034, name: Geschichten aus dem Wiener Wald, aliase: [], pv_monat: 1215, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_042, name: Penthesilea, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_044, name: Torquato Tasso, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_035, name: Kasimir und Karoline, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 24.01.08_049, name: Terror, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_038, name: Die Ermittlung, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_030, name: Vor Sonnenaufgang, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_050, name: Die Ratten, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_047, name: Publikumsbeschimpfung, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_036, name: Der Stellvertreter, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_055, name: Herr Puntila und sein Knecht Matti, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.01.08_029, name: Der Biberpelz, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_053, name: Der Hofmeister, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.08_054, name: Wallensteins Lager, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.01.08_001, name: Faust, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.01.08_010, name: Egmont, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.01.08_033, name: Der Hauptmann von Köpenick, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.01.08_037, name: Die Verfolgung und Ermordung Jean Paul Marats, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 24.01.08_039, name: Der Reigen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.01.08_041, name: Des Teufels General, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.01.08_045, name: Die Jungfrau von Orleans, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.01.08_051, name: Lulu, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }

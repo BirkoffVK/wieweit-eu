@@ -1,0 +1,170 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 15.01.13
+edition: "01"
+gruppe: "15"
+untergruppe: "15.01"
+frage: Nenne einen Gegenstand im Klassenzimmer.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 15 Schule, Spiele & Kindheit - prosirena verzija.xlsx#15.01
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne einen Gegenstand im Klassenzimmer.
+entstanden:
+  aus: 15.01.05
+  prolaz: p1
+antworten:
+  - { code: 15.01.13_039, name: Periodensystem, aliase: [], pv_monat: 109170, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_025, name: Weltkarte, aliase: [], pv_monat: 9720, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_020, name: Computer, aliase: [], pv_monat: 5685, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_027, name: Taschenrechner, aliase: [], pv_monat: 3975, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_061, name: Bleistift, aliase: [], pv_monat: 2820, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_088, name: Seife, aliase: [], pv_monat: 2715, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_012, name: Geodreieck, aliase: [], pv_monat: 2550, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_062, name: Kugelschreiber, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_090, name: Pflanze, aliase: [ Topfpflanze ], pv_monat: 2145, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_093, name: Kalender, aliase: [], pv_monat: 1950, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_033, name: Tafelmagnet, aliase: [ Magnet ], artikel: Magnet, pv_monat: 1740, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 15.01.13_022, name: Tablet, aliase: [], artikel: Tabletcomputer, pv_monat: 1665, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_118, name: Tesafilm, aliase: [], artikel: Tesa, pv_monat: 1515, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_052, name: Lupe, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_078, name: Fenster, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_103, name: Mikrofon, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_021, name: Laptop, aliase: [], artikel: Notebook, pv_monat: 1365, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_026, name: Globus, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_051, name: Mikroskop, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_104, name: Steckdose, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_037, name: Landkarte, aliase: [ Wandkarte ], artikel: Karte (Kartografie), pv_monat: 1155, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_106, name: Kreuz, aliase: [ Kruzifix ], artikel: Kruzifix, pv_monat: 1140, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_055, name: Fernseher, aliase: [], artikel: Fernsehgerät, pv_monat: 1125, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_024, name: Lautsprecher, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_101, name: Feuerlöscher, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_137, name: Kabel, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_005, name: Overheadprojektor, aliase: [ OHP, Polylux, Tageslichtprojektor ], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_134, name: Monitor, aliase: [ Bildschirm ], artikel: Bildschirm, pv_monat: 915, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_135, name: Kopfhörer, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_058, name: Tacker, aliase: [ Heftgerät ], artikel: Heftklammer, pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_083, name: Jalousie, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_113, name: Aquarium, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_079, name: Tür, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_117, name: Klebeband, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_123, name: Knete, aliase: [], artikel: Knetmasse, pv_monat: 825, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_059, name: Schere, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_102, name: Rauchmelder, aliase: [], artikel: Brandmelder, pv_monat: 735, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_011, name: Lineal, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_042, name: Sanduhr, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_096, name: Rucksack, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_019, name: Radiergummi, aliase: [ Radierer ], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_114, name: Teppich, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_028, name: Flipchart, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_013, name: Zirkel, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_068, name: Kopierer, aliase: [], artikel: Fotokopie, pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_081, name: Lampe, aliase: [ Deckenlampe ], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_048, name: Wörterbuch, aliase: [ Duden ], pv_monat: 525, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_057, name: Locher, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_069, name: Tisch, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_044, name: Klangschale, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_092, name: Plakat, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_076, name: Papierkorb, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_004, name: Beamer, aliase: [], artikel: Videoprojektor, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_054, name: CD-Player, aliase: [], artikel: CD-Spieler, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_094, name: Schulranzen, aliase: [ Ranzen ], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_095, name: Schultasche, aliase: [], artikel: Schulranzen, pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_136, name: Fernbedienung, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_064, name: Textmarker, aliase: [], artikel: Filzstift, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_109, name: Besen, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_007, name: Leinwand, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_074, name: Schrank, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_080, name: Heizung, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_087, name: Waschbecken, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_105, name: Lichtschalter, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_116, name: Sitzkissen, aliase: [], artikel: Kissen, pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_043, name: Stoppuhr, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_063, name: Buntstift, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_122, name: Pinsel, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_132, name: Zahlenstrahl, aliase: [], artikel: Zahlengerade, pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_141, name: Erste-Hilfe-Kasten, aliase: [], artikel: Verbandkasten, pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_120, name: Tonpapier, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_077, name: Bücherregal, aliase: [], artikel: Regal (Möbelstück), pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_097, name: Federmäppchen, aliase: [ Mäppchen ], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_006, name: Smartboard, aliase: [], artikel: Interaktives Whiteboard, pv_monat: 255, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_107, name: Klingel, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_045, name: Klassenbuch, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_108, name: Eimer, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_130, name: Anlauttabelle, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_067, name: Folie, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_071, name: Pult, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_075, name: Mülleimer, aliase: [], artikel: Abfalleimer, pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_046, name: Stundenplan, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_060, name: Klebestift, aliase: [ Kleber ], pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_112, name: Wandzeitung, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_127, name: Collegeblock, aliase: [], artikel: Heft (Papier), pv_monat: 165, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_053, name: Experimentierkasten, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_126, name: Schnellhefter, aliase: [], pv_monat: 135, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_030, name: Pinnwand, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_050, name: Formelsammlung, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_091, name: Poster, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_014, name: Schulbuch, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_072, name: Schulbank, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_099, name: Mappe, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_110, name: Kehrblech, aliase: [], artikel: Kehrschaufel, pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_128, name: Lesebuch, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_015, name: Arbeitsblatt, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_041, name: Wanduhr, aliase: [ Uhr ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_031, name: Zeigestock, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 15.01.13_086, name: Kleiderhaken, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_035, name: Tafelzirkel, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.13_121, name: Malkasten, aliase: [ Wasserfarben ], pv_monat: 0, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_138, name: Arbeitsheft, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_001, name: Tafel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.01.13_002, name: Kreide, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.01.13_003, name: Whiteboard, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.01.13_008, name: Tafelschwamm, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.01.13_009, name: Tafellappen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.01.13_010, name: Tafelwischer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.01.13_016, name: Heft, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.01.13_017, name: Stift, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.01.13_018, name: Füller, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.01.13_023, name: Dokumentenkamera, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 15.01.13_029, name: Moderationskarten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.01.13_032, name: Whiteboardmarker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.01.13_034, name: Tafellineal, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.01.13_036, name: Tafelgeodreieck, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.01.13_038, name: Kartenständer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.01.13_040, name: Rechenrahmen, aliase: [ Abakus ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.01.13_047, name: Sitzplan, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.01.13_049, name: Atlas, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.01.13_056, name: Drucker, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.01.13_065, name: Spitzer, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.01.13_066, name: Interaktive Tafel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_070, name: Stuhl, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_073, name: Lehrertisch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_082, name: Vorhang, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_084, name: Rollo, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_085, name: Garderobe, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_089, name: Papierhandtücher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_098, name: Ordner, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_100, name: Block, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_111, name: Reißzwecken, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_115, name: Leseecke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_119, name: Bastelpapier, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_124, name: Wachsmalstifte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_125, name: Filzstifte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_129, name: Fibel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_131, name: Hundertertafel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_133, name: Wendeplättchen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_139, name: Kopien, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 15.01.13_140, name: Pflaster, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

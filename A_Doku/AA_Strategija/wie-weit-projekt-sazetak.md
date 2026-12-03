@@ -1,6 +1,6 @@
 # „Wie weit?“ – sažetak projekta
 
-*Stanje: 25. 11. 2026 · Gewerbe: dabrory.games · Domene: wieweit.com (glavna), wieweit.eu, wieweit.at, wieweit.ch*
+*Stanje: 25. 11. 2026 (odjeljak 6 – sadržaj: 1. 12. 2026) · Gewerbe: dabrory.games · Domene: wieweit.com (glavna), wieweit.eu, wieweit.at, wieweit.ch*
 
 Dnevna web-igra za njemačko govorno područje po uzoru na hrvatsku igru **Dokle?** (dokle.eu). Svaki dan tri kolodvora i osam pitanja;
 točan odgovor koji je dalo manje igrača vozi dalje po karti željezničke mreže. Uz dnevnu vožnju igra ima Regio lige,
@@ -92,7 +92,19 @@ Zlatna pravila UI/UX u cijelosti: `../AC_Sprint/KORIJEN-Sprint-21/21_Sprint_VAZN
 
 ## 6. Sadržaj i moderacija
 
-- **Katalog:** izdanje e01, 24 grupe i 1440 pitanja; pitanje se ne ponavlja; nova izdanja otprilike svaka tri mjeseca. Rezerva ≈ 150 dana.
+- **Katalog:** izdanje e01, 24 grupe i **1.642 pitanja (~122.000 odgovora)** nakon Sprinta 53 (1. 12. 2026: dopuna očitih svakodnevnih
+  odgovora + 202 šira sestrinska pitanja; ništa se ne briše, samo dodaje); pitanje se ne ponavlja; nova izdanja otprilike svaka tri mjeseca.
+- **Njemački master („Master 0“, odluka Kresimira 2. 12. 2026):** sav sadržaj nastaje prvo na njemačkom (tekstovi, rečenice, opisi, izbor
+  distraktora kao šifre); hrvatski, engleski i ostali jezici su **prijevodi njemačkog** (među sobom paralelno, nikad paralelno s njemačkim) –
+  isto značenje, po mogućnosti isti gradivni elementi rečenice, **ništa dodano, izmišljeno ni izostavljeno**; povezuje ih šifra.
+- **Prostorna pripadnost pitanja (Sprint 54, 1. 12. 2026):** svako pitanje vrijedi na jednoj razini – **svijet** · **kontinent** (EU, NA, SA, OZ;
+  Amerika = dva kontinenta) · **regija** = kulturna skupina zemalja, ne jezik (DACH, Benelux, Norden, Britansko otočje, Iberija, Baltik,
+  Balkan, Sjeverna Amerika, Latinska Amerika) · **zemlja**. Uz to: odgovori `universal` (jezgra se prevodi) ili `lokal` (svaka zemlja svoj popis)
+  i predložak za lokalni ekvivalent („Bundesland“ → upravna jedinica vlastite zemlje). Prvi rezultat: ~70 % kataloga je opće znanje.
+- **Pripadnost odgovora:** i „univerzalno“ pitanje nema svugdje isti popis – **jezgra** (vrijedi svugdje, prevodi se) + **dodaci** po regiji/zemlji
+  (Fluss: Dunav svi, Sava u HR, Paraná u BR); popis za zemlju = jezgra + njezini dodaci; **rijetkost po zemlji**. Odgovori se označavaju pri prijevodu po zemlji.
+- **Nalazi u zasebnim datotekama po šifri** (klasifikacija, prijevodi …), spajanje kasnije. **Kad se sadržaj očisti, sva pitanja idu u bazu**
+  (Katalog, Duell, Weiche, Lernen) – datoteke su bile dobre za nastanak, za masovan rad su prenezgrapne.
 - **Popisi odgovora:** početna rijetkost iz posjećenosti Wikipedije; čišćenje prije uvoza – u bazu idu samo čisti podaci.
 - **Novi točni odgovori** vrijede taj dan; u stalni popis ulaze uz Kresimirovo odobrenje. Tipfeleri i sinonimi su trajni aliasi.
 - **Duel-pitanja:** dva prolaza – Gemini prvi popis, ChatGPT kontrola.
@@ -121,6 +133,22 @@ Zlatna pravila UI/UX u cijelosti: `../AC_Sprint/KORIJEN-Sprint-21/21_Sprint_VAZN
 Sprintovi 25–32 ispravljaju 83 nalaza procjene UI/UX od 23. 11. Sprintovi 01–32 su završeni i istestirani (`../AC_Sprint/Done/`,
 stanje 25. 11.). Tržište: prvo Njemačka; ostali jezici i države poslije – vidi odjeljak 7a.
 
+## 6a. Mod učenja jezika (Sprint 52, koncept 1. 12. 2026 – nije započet)
+
+- **Mala podrška učenju, ne tečaj:** učimo **čitati i prepoznati kako se riječ piše**. Pošteno obećanje: „kroz igru uvježbaš riječi i kako se pišu“.
+- **Abo-pogodnost**, poseban ulaz na naslovnici, napredak vezan uz račun (razmaknuto ponavljanje). Bilo koja kombinacija jezika: materinji = sučelje, ciljni = sadržaj.
+- **Samo ABCD** (bez upisa, zvuka i gramatike kao predmeta): **vokabular** (opis → riječ), **cloze** (rečenica s prazninom), **pravopis** (4 zapisa, 1 točan).
+- Dvostruka vrijednost: prodajni alat za Abo i **laka pitanja** (glagoli, pridjevi, brojevi) kojih glavnoj igri nedostaje.
+- **Temelj – zajednički rječnik po šiframa** (`B_App/content/lernen/`): **5.814 šifri** `W-PP-NNNN` (šifra = jedno značenje, prevodi se);
+  `wortliste_hr.tsv` i `wortliste_de.tsv` (riječ po šifri, rod/vid, razina, čestoća, napomena za prevoditelje na jeziku liste);
+  `begriffe.tsv` s hrvatskim objašnjenjem (`znacenje`) i **engleskim opisom za prevoditelje (`meaning`)** – kao `description` u Flutteru.
+- Brojevi (računi, zapis riječima po pravilima CLDR) i boje (pločica u boji) dolaze posebno. Latinski – Kresimirov prijedlog kao prvi dodatni jezik.
+- **Prije prijevoda na ostale jezike:** 88 šifri „provjeriti“ (hr/de/en se ne slažu) i pravilo za sinonime (324 para „isto kao“); hrvatski provjerava
+  Kresimir, njemački njegova djeca. Prijevod po šifri iz `meaning` + hr/de/en. Grokovi prijevodi (`SPRINT-52-01-Grok/`) odbačeni – neupotrebljivi.
+- Detalji: `../AC_Sprint/52_Sprint_Mod_Ucenja_Jezika.md`.
+
+---
+
 ## 7a. Jezici i države (odluka Kresimira 25. 11. 2026)
 
 - Cilj: više država i više izvornih govornika – **ista mehanika i isto sučelje, drugi jezik sučelja i pitanja**.
@@ -131,6 +159,16 @@ stanje 25. 11.). Tržište: prvo Njemačka; ostali jezici i države poslije – 
 - **Freundesliga je unutar jednog jezika**; jedan igrač smije igrati više jezika/država.
 - PWA: igra se instalira s iste stranice, sa sučeljem na jeziku korisnika.
 - Prvi korak: **Sprint 37 – izvlačenje teksta iz koda**, izvršava se prije svega ostalog (`../AC_Sprint/37_Sprint_Izvlacenje_teksta.md`).
+- **Tri jezika igrača i karta (odluke Kresimira 2. 12. 2026):**
+  - **materinji jezik** (s kojeg uči – Lernen; uvijek promjenjiv u profilu) · **jezik sučelja** (gumbi, tekstovi) · **jezik pitanja** (bira igrač);
+    sva tri se zadano postavljaju na jezik uređaja; ako se sučelje i pitanja razlikuju, igra pita **na kojoj karti** igrač želi voziti
+    (pri prvom otvaranju, kasnije u Fahrgastu).
+  - **Pitanja dana zajednička po jezičnoj varijanti** (jezik-ZEMLJA: es-MX ≠ es-AR, de-DE ≠ de-AT); **rijetkost** po toj varijanti preko svih karata.
+  - **Ljestvice zajedničke po paru karta + jezik pitanja.** Karta određuje trasu, kolodvore i lokalna pitanja s rute (moraju postojati na jeziku
+    pitanja, inače pitanje iz kataloga). Jezik pitanja smije biti drukčiji od zemlje karte.
+  - **Svaka zemlja: standardizirana karta** – ~81 veliki kolodvor + regije s ~50 kolodvora; kolodvori sa šiframa, linije = popisi šifri kolodvora.
+  - **Učitava se samo što treba:** jezik uređaja; promjena jezika učita novi i obriše stari s uređaja. Sadržaj (i Lernen) je u bazi za sve jezike,
+    uređaj drži samo svoje jezike. Plan dana po jezičnoj varijanti (danas po igri) – promjena za sprint novih zemalja.
 
 ---
 

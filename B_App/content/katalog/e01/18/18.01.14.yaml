@@ -1,0 +1,102 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 18.01.14
+edition: "01"
+gruppe: "18"
+untergruppe: "18.01"
+frage: Nenne ein berühmtes Fußball-Derby.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+status_katalog: Spremno
+quelle: 18 Fußball – Vereine, Stadien & Legenden - prosirena verzija.xlsx#18.01
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 7
+frage_quelle: Nenne ein berühmtes Fußball-Derby.
+entstanden:
+  aus: 18.01.07
+  prolaz: p1
+antworten:
+  - { code: 18.01.14_001, name: Revierderby, aliase: [ Ruhrderby, Ruhrpottderby ], pv_monat: 1215, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.01.14_013, name: Ruhrderby, aliase: [], artikel: Revierderby, pv_monat: 1215, pv_quelle: wiki, status: Neaktivno }
+  - { code: 18.01.14_044, name: El Clásico, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.01.14_047, name: Old Firm, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.01.14_003, name: Nordderby, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.01.14_008, name: Niedersachsenderby, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.01.14_063, name: Wiener Derby, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.01.14_046, name: Mailänder Derby, aliase: [ Derby della Madonnina ], artikel: Derby della Madonnina, pv_monat: 420, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 18.01.14_059, name: Superclásico, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.01.14_010, name: Münchner Stadtderby, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.01.14_033, name: Leipziger Stadtderby, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.01.14_062, name: Belgrader Derby, aliase: [ Ewiges Derby ], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.01.14_006, name: Frankenderby, aliase: [ Nürnberg-Fürth-Derby ], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.01.14_061, name: Istanbul-Derby, aliase: [ Interkontinentales Derby ], artikel: Interkontinentales Derby, pv_monat: 270, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 18.01.14_072, name: Grazer Derby, aliase: [ Steirisches Derby ], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.01.14_004, name: Hamburger Stadtderby, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.01.14_050, name: Derby della Capitale, aliase: [ Römer Derby, Derby von Rom ], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.01.14_009, name: Baden-Württemberg-Derby, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.01.14_017, name: Bayernderby, aliase: [], artikel: Fränkisch-Bayerisches Derby, pv_monat: 180, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 18.01.14_025, name: Stuttgarter Stadtderby, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.01.14_051, name: Turiner Derby, aliase: [ Derby della Mole ], artikel: Derby della Mole, pv_monat: 120, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 18.01.14_055, name: Sevilla-Derby, aliase: [ Derbi sevillano ], artikel: Derbi sevillano, pv_monat: 120, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 18.01.14_057, name: Le Classique, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.01.14_011, name: Ostderby, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.01.14_020, name: Ostwestfalenderby, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.01.14_031, name: Thüringenderby, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.01.14_052, name: Derby d'Italia, aliase: [], artikel: Derby d’Italia, pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.01.14_053, name: Madrider Derby, aliase: [ Derbi madrileño ], artikel: Derbi madrileño, pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.01.14_060, name: Fla-Flu, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.01.14_058, name: De Klassieker, aliase: [ Klassieker ], pv_monat: 75, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.01.14_043, name: Südderby, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.01.14_054, name: Barcelona-Derby, aliase: [ Derbi barceloní ], artikel: Derbi barceloní, pv_monat: 60, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 18.01.14_065, name: Lissabonner Derby, aliase: [ Derby de Lisboa ], artikel: Derby de Lisboa, pv_monat: 60, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 18.01.14_071, name: Kairoer Derby, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.01.14_002, name: Der Klassiker, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 18.01.14_005, name: Berliner Stadtderby, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.01.14_007, name: Rheinderby, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.01.14_012, name: Südwestderby, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.01.14_014, name: Rhein-Main-Derby, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.01.14_015, name: Nürnberg-Fürth-Derby, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Neaktivno, jackpot: true }
+  - { code: 18.01.14_016, name: Kölner Derby, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.01.14_018, name: Kleines Revierderby, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.01.14_019, name: Westfalenderby, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.01.14_021, name: Niederrheinderby, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.01.14_022, name: Bergisches Derby, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.01.14_023, name: Badisches Derby, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.01.14_024, name: Schwabenderby, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.01.14_026, name: Hessenderby, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.01.14_027, name: Rhein-Neckar-Derby, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.01.14_028, name: Saar-Pfalz-Derby, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.01.14_029, name: Rheinland-Pfalz-Derby, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.01.14_030, name: Sachsenderby, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.01.14_032, name: Sachsen-Anhalt-Derby, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.01.14_034, name: Ostseederby, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.01.14_035, name: Elbderby, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.01.14_036, name: Nord-Süd-Derby, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.01.14_037, name: Oberbayernderby, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.01.14_038, name: Essener Stadtderby, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.01.14_039, name: Main-Derby, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.01.14_040, name: Emsland-Derby, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.01.14_041, name: Schleswig-Holstein-Derby, aliase: [], pv_monat: 150, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 18.01.14_042, name: Mitteldeutsches Derby, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.01.14_045, name: Merseyside-Derby, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 18.01.14_048, name: Nordlondon-Derby, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 18.01.14_049, name: Manchester-Derby, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 18.01.14_056, name: Baskisches Derby, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 18.01.14_064, name: Zürcher Derby, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 18.01.14_066, name: O Clássico, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 18.01.14_067, name: Tyne-Wear-Derby, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 18.01.14_068, name: North-West-Derby, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 18.01.14_069, name: Londoner Derby, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 18.01.14_070, name: Athener Derby, aliase: [ Derby der ewigen Feinde ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 18.01.14_073, name: Edinburgh-Derby, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

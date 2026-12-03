@@ -1,0 +1,124 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 10.02.04
+edition: "01"
+gruppe: "10"
+untergruppe: "10.02"
+frage: Nenne ein bekanntes Automodell von Mercedes-Benz, BMW oder Audi.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-14
+    spiel: de
+    tag: 29
+status_katalog: Spremno
+quelle: 10 Auto, Technik & Elektronik - prosirena verzija.xlsx#10.02
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Nenne ein bekanntes Automodell von Mercedes-Benz, BMW oder Audi.
+antworten:
+  - { code: 10.02.04_001, name: Mercedes-Benz C-Klasse, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_002, name: Mercedes-Benz E-Klasse, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_003, name: Mercedes-Benz S-Klasse, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_004, name: Mercedes-Benz A-Klasse, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_005, name: Mercedes-Benz B-Klasse, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_006, name: Mercedes-Benz G-Klasse, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 10.02.04_007, name: Mercedes-Benz CLA, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_008, name: Mercedes-Benz CLS, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_009, name: Mercedes-Benz GLC, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_010, name: Mercedes-Benz GLE, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_011, name: Mercedes-Benz GLS, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_012, name: Mercedes-Benz SL, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_013, name: Mercedes-Benz AMG GT, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_014, name: Mercedes-Benz V-Klasse, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_015, name: Mercedes-Benz EQS, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_016, name: Mercedes-Benz EQE, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_017, name: Mercedes-Benz Sprinter, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_018, name: BMW 1er, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_019, name: BMW 2er, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_020, name: BMW 3er, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_021, name: BMW 4er, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_022, name: BMW 5er, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_023, name: BMW 7er, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_024, name: BMW X1, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_025, name: BMW X3, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_026, name: BMW X5, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_027, name: BMW X6, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_028, name: BMW Z4, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_029, name: BMW i3, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_030, name: BMW i4, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_031, name: BMW iX, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_032, name: BMW M3, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_033, name: BMW M5, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_034, name: Audi A1, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_035, name: Audi A3, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_036, name: Audi A4, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_037, name: Audi A5, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_038, name: Audi A6, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_039, name: Audi A7, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_040, name: Audi A8, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_041, name: Audi Q2, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_042, name: Audi Q3, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_043, name: Audi Q5, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_044, name: Audi Q7, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_045, name: Audi Q8, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_046, name: Audi TT, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_047, name: Audi R8, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 10.02.04_048, name: Audi e-tron GT, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_049, name: Mercedes-Benz GLA, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_050, name: Mercedes-Benz GLB, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_051, name: Mercedes-Benz EQA, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_052, name: Mercedes-Benz EQB, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_053, name: Mercedes-Benz EQC, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_054, name: Mercedes-Benz EQV, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_055, name: Mercedes-Benz CLE, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_056, name: Mercedes-Benz SLK, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_057, name: Mercedes-Benz SLC, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_058, name: Mercedes-Benz ML, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_059, name: Mercedes-Benz GLK, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_060, name: Mercedes-Benz Vito, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_061, name: Mercedes-Benz Citan, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_062, name: Mercedes-Benz T-Klasse, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_063, name: Mercedes-Benz R-Klasse, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_064, name: Mercedes-Benz 190, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_065, name: BMW 6er, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_066, name: BMW 8er, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_067, name: BMW X2, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_068, name: BMW X4, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_069, name: BMW X7, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_070, name: BMW XM, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_071, name: BMW Z3, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_072, name: BMW Z8, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_073, name: BMW i5, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_074, name: BMW i7, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_075, name: BMW i8, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_076, name: BMW iX1, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_077, name: BMW iX3, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_078, name: BMW M2, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_079, name: BMW M4, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_080, name: BMW M8, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_081, name: Audi A2, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_082, name: Audi Q4 e-tron, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_083, name: Audi Q6 e-tron, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_084, name: Audi Q8 e-tron, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_085, name: Audi S3, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_086, name: Audi S4, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_087, name: Audi RS3, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_088, name: Audi RS4, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_089, name: Audi RS6, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_090, name: Audi RS Q8, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_091, name: Audi 80, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_092, name: Audi 100, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_093, name: Audi 200, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.04_094, name: Audi Quattro, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

@@ -1,0 +1,98 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 16.02.07
+edition: "01"
+gruppe: "16"
+untergruppe: "16.02"
+frage: Nenne eine bekannte Online-Plattform zum Kaufen und Verkaufen.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 16 Digitales, Internet & Gaming - prosirena verzija.xlsx#16.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne eine bekannte Online-Plattform zum Kaufen und Verkaufen.
+antworten:
+  - { code: 16.02.07_002, name: Amazon, aliase: [], pv_monat: 29520, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.07_005, name: Vinted, aliase: [], pv_monat: 10650, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.07_067, name: Kleiderkreisel, aliase: [], artikel: Vinted, pv_monat: 10650, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.02.07_036, name: MediaMarkt, aliase: [], artikel: MediaMarktSaturn, pv_monat: 9450, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.07_003, name: Kleinanzeigen, aliase: [ eBay Classifieds, eBay Kleinanzeigen ], pv_monat: 9240, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.07_038, name: IKEA, aliase: [], pv_monat: 9000, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.07_001, name: eBay, aliase: [], artikel: EBay, pv_monat: 7530, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.07_004, name: Etsy, aliase: [], pv_monat: 6435, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.07_013, name: Zalando, aliase: [], pv_monat: 5385, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.07_031, name: Idealo, aliase: [], pv_monat: 5355, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.07_056, name: Check24, aliase: [], pv_monat: 4155, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.07_027, name: Mobile.de, aliase: [], pv_monat: 4110, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.07_058, name: Discogs, aliase: [], pv_monat: 3945, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.07_015, name: About You, aliase: [], pv_monat: 3390, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.07_010, name: Galaxus, aliase: [], artikel: Digitec Galaxus, pv_monat: 2790, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.07_053, name: Digitec, aliase: [], artikel: Digitec Galaxus, pv_monat: 2790, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.07_011, name: AliExpress, aliase: [], pv_monat: 2685, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.07_030, name: ImmoScout24, aliase: [], pv_monat: 2190, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.07_048, name: Wirkaufendeinauto.de, aliase: [], artikel: Auto1 Group, pv_monat: 2085, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.07_018, name: Momox, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.07_042, name: Medimops, aliase: [], artikel: Momox, pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.07_028, name: AutoScout24, aliase: [], pv_monat: 1845, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.07_007, name: willhaben, aliase: [], artikel: Willhaben, pv_monat: 1785, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.07_065, name: Bonprix, aliase: [], pv_monat: 1770, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.07_034, name: Shein, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.07_062, name: Rakuten, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.07_019, name: rebuy, aliase: [], artikel: Rebuy, pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.07_064, name: ASOS, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.07_050, name: Markt.de, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.07_066, name: Craigslist, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.02.07_043, name: Booklooker, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.07_049, name: Quoka, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.07_057, name: MyDealz, aliase: [], artikel: Mydealz, pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.07_045, name: Sellpy, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.07_029, name: Immowelt, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.07_044, name: ZVAB, aliase: [], artikel: Zentrales Verzeichnis Antiquarischer Bücher, pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.07_009, name: Tutti.ch, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.07_054, name: Brack.ch, aliase: [], artikel: Brack Alltron, pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.07_033, name: Reverb, aliase: [], artikel: Nachhall, pv_monat: 270, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 16.02.07_017, name: Shpock, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.07_052, name: Anibis.ch, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.07_069, name: Marketplace, aliase: [], artikel: Virtueller Marktplatz, pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.02.07_072, name: Conrad, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.02.07_051, name: Kalaydo, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.07_046, name: Refurbed, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.07_006, name: Facebook Marketplace, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.07_008, name: Ricardo, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.02.07_012, name: Temu, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.02.07_014, name: Otto, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.02.07_016, name: Kaufland.de, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.07_020, name: Back Market, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.07_021, name: Chrono24, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 16.02.07_022, name: StockX, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.07_023, name: Vestiaire Collective, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.07_024, name: Depop, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.07_025, name: Catawiki, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.07_026, name: eBay Motors, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.07_032, name: eBay Classifieds, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 16.02.07_035, name: Wish, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.02.07_037, name: Saturn, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.02.07_039, name: Lidl Online-Shop, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.07_040, name: Aldi Onlineshop, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.07_041, name: Thalia, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.02.07_047, name: Asgoodasnew, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.07_055, name: Geizhals, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.02.07_059, name: Cardmarket, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.07_060, name: Grailed, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.07_061, name: Poshmark, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.07_063, name: Alibaba, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.02.07_068, name: Mädchenflohmarkt, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.02.07_070, name: Amazon Marketplace, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.02.07_071, name: Notebooksbilliger, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

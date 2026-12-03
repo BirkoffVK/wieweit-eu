@@ -153,7 +153,7 @@ export function AboTeil({ anonym, mitTitel }: { anonym: boolean; mitTitel?: bool
   const eigenes = aboAktiv && abo?.quelle === "abo";
   const plan = abo?.quelle === "abo" ? (abo.plan === "jahr" ? t("abo.plan_jahr", { preis: ABO_PREISE.jahr }) : abo.plan === "monat" ? t("abo.plan_monat", { preis: ABO_PREISE.monat }) : "") : t("abo.plan_test");
   return (
-    <div className="konto-box abo" id="fg-abo">
+    <div className="kasten konto-box abo" id="fg-abo">
       {mitTitel ? null : null}
       <p className="abo-status">
         {aboAktiv && abo ? (

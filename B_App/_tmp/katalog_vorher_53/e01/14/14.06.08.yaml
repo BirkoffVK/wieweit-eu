@@ -1,0 +1,108 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 14.06.08
+edition: "01"
+gruppe: "14"
+untergruppe: "14.06"
+frage: Nenne einen berühmten Jazz- oder Soul-Künstler.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-30
+    spiel: de
+    tag: 45
+status_katalog: Spremno
+quelle: 14 Musik & Konzerte - prosirena verzija.xlsx#14.06
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 8
+frage_quelle: Nenne einen berühmten Jazz- oder Soul-Künstler.
+antworten:
+  - { code: 14.06.08_001, name: Louis Armstrong, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_002, name: Duke Ellington, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_003, name: Miles Davis, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_004, name: John Coltrane, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_005, name: Ella Fitzgerald, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_006, name: Billie Holiday, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_007, name: Nina Simone, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_008, name: Sarah Vaughan, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_009, name: Chet Baker, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_010, name: Charlie Parker, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_011, name: Thelonious Monk, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_012, name: Dizzy Gillespie, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_013, name: Nat King Cole, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_014, name: Frank Sinatra, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 14.06.08_015, name: Tony Bennett, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_016, name: Herbie Hancock, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_017, name: Dave Brubeck, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_018, name: Oscar Peterson, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_019, name: Stan Getz, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_020, name: Django Reinhardt, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 14.06.08_021, name: Benny Goodman, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_022, name: Count Basie, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_023, name: Art Blakey, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_024, name: Keith Jarrett, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_025, name: Chick Corea, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_026, name: Ray Charles, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_027, name: Aretha Franklin, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_028, name: Otis Redding, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_029, name: Marvin Gaye, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_030, name: Stevie Wonder, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_031, name: Al Green, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_032, name: James Brown, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_033, name: Sam Cooke, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_034, name: Etta James, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_035, name: Diana Ross, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_036, name: Gladys Knight, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_037, name: Lionel Richie, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_038, name: Luther Vandross, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_039, name: Alicia Keys, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_040, name: Amy Winehouse, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_041, name: John Legend, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_042, name: D’Angelo, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_043, name: Lauryn Hill, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_044, name: Jill Scott, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_045, name: Erykah Badu, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_046, name: Joss Stone, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_047, name: Bill Evans, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_048, name: Charles Mingus, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_049, name: Sonny Rollins, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_050, name: Wayne Shorter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_051, name: Pat Metheny, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_052, name: Wynton Marsalis, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_053, name: Glenn Miller, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_054, name: Till Brönner, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_055, name: Klaus Doldinger, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_056, name: Gregory Porter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_057, name: Norah Jones, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_058, name: Diana Krall, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_059, name: Jamie Cullum, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_060, name: Michael Bublé, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_061, name: Curtis Mayfield, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_062, name: Isaac Hayes, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_063, name: Barry White, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_064, name: Bill Withers, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_065, name: Smokey Robinson, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_066, name: Wilson Pickett, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_067, name: Tina Turner, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_068, name: Chaka Khan, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_069, name: Roberta Flack, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_070, name: Sade, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_071, name: Mary J. Blige, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_072, name: Adele, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_073, name: Leon Bridges, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_074, name: Bruno Mars, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_075, name: Anderson .Paak, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_076, name: Frank Ocean, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_077, name: SZA, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.08_078, name: Sampha, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

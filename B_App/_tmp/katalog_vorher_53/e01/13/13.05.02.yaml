@@ -1,0 +1,115 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 13.05.02
+edition: "01"
+gruppe: "13"
+untergruppe: "13.05"
+frage: Nenne einen weltberühmten Hollywood-Schauspieler.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 13 Fernsehen, Film & Serien - prosirena verzija.xlsx#13.05
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Nenne einen weltberühmten Hollywood-Schauspieler.
+antworten:
+  - { code: 13.05.02_001, name: Leonardo DiCaprio, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_002, name: Brad Pitt, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_003, name: Tom Cruise, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_004, name: Johnny Depp, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_005, name: Robert De Niro, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_006, name: Al Pacino, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_007, name: Denzel Washington, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_008, name: Morgan Freeman, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_009, name: Samuel L. Jackson, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_010, name: Will Smith, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_011, name: Keanu Reeves, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_012, name: Matt Damon, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_013, name: Ben Affleck, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_014, name: George Clooney, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_015, name: Christian Bale, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_016, name: Hugh Jackman, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_017, name: Ryan Gosling, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_018, name: Ryan Reynolds, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_019, name: Robert Downey Jr., aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_020, name: Chris Hemsworth, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_021, name: Chris Evans, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_022, name: Harrison Ford, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_023, name: Tom Hanks, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_024, name: Jack Nicholson, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_025, name: Nicolas Cage, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 13.05.02_026, name: Michael Douglas, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_027, name: Sylvester Stallone, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_028, name: Arnold Schwarzenegger, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 13.05.02_029, name: Jim Carrey, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_030, name: Bruce Willis, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_031, name: Clint Eastwood, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_032, name: Anthony Hopkins, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_033, name: Dustin Hoffman, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_034, name: Kevin Costner, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_035, name: Mel Gibson, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_036, name: Sean Connery, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_037, name: Marlon Brando, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_038, name: Humphrey Bogart, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_039, name: James Dean, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_040, name: Paul Newman, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_041, name: Robert Redford, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_042, name: Robin Williams, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_043, name: Eddie Murphy, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_044, name: Adam Sandler, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_045, name: Ben Stiller, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_046, name: Owen Wilson, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_047, name: Dwayne Johnson, aliase: [ The Rock ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_048, name: Vin Diesel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_049, name: Jason Statham, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_050, name: Liam Neeson, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_051, name: Russell Crowe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_052, name: Joaquin Phoenix, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_053, name: Jake Gyllenhaal, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_054, name: Bradley Cooper, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_055, name: Matthew McConaughey, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_056, name: Mark Wahlberg, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_057, name: Edward Norton, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_058, name: Gary Oldman, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_059, name: Daniel Day-Lewis, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_060, name: Cillian Murphy, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_061, name: Tom Hardy, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_062, name: Benedict Cumberbatch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_063, name: Tom Holland, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_064, name: Timothée Chalamet, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_065, name: Austin Butler, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_066, name: Pedro Pascal, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_067, name: Chris Pratt, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_068, name: Mark Ruffalo, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_069, name: Jeremy Renner, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_070, name: Paul Rudd, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_071, name: Jamie Foxx, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_072, name: Idris Elba, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_073, name: Michael B. Jordan, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_074, name: Viggo Mortensen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_075, name: Orlando Bloom, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_076, name: Daniel Craig, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_077, name: Pierce Brosnan, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_078, name: Ewan McGregor, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_079, name: Jude Law, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_080, name: Colin Farrell, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_081, name: Ethan Hawke, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_082, name: Willem Dafoe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_083, name: Steve Carell, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_084, name: Jack Black, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_085, name: Bill Murray, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_086, name: John Travolta, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_087, name: Richard Gere, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_088, name: Sean Penn, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.05.02_089, name: Javier Bardem, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

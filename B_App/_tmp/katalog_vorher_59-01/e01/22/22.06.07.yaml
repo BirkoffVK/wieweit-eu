@@ -1,0 +1,95 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 22.06.07
+edition: "01"
+gruppe: "22"
+untergruppe: "22.06"
+frage: Nenne ein mathematisches Symbol oder Rechenzeichen.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 22 Wissenschaft, Forschung & Entdeckungen - prosirena verzija.xlsx#22.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne ein mathematisches Symbol oder Rechenzeichen.
+antworten:
+  - { code: 22.06.07_007, name: Größer-als-Zeichen, aliase: [], artikel: Vergleichszeichen, pv_monat: 6090, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.07_008, name: Kleiner-als-Zeichen, aliase: [], artikel: Vergleichszeichen, pv_monat: 6090, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.07_038, name: Größer-gleich-Zeichen, aliase: [], artikel: Vergleichszeichen, pv_monat: 6090, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.07_032, name: Delta, aliase: [], pv_monat: 4170, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.07_021, name: Und-Zeichen, aliase: [], artikel: Et-Zeichen, pv_monat: 2730, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.07_048, name: Phi, aliase: [], pv_monat: 2655, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.07_044, name: Alpha, aliase: [], pv_monat: 2595, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.07_016, name: Unendlichzeichen, aliase: [], pv_monat: 2580, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.07_034, name: Sigma, aliase: [], pv_monat: 2550, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.07_033, name: Lambda, aliase: [], pv_monat: 2460, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.07_036, name: Plusminuszeichen, aliase: [], pv_monat: 2355, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.07_003, name: Mal, aliase: [ Multiplikationspunkt, Malzeichen ], artikel: Malzeichen, pv_monat: 2325, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 22.06.07_037, name: Multiplikationspunkt, aliase: [], artikel: Malzeichen, pv_monat: 2325, pv_quelle: wiki, status: Neaktivno }
+  - { code: 22.06.07_047, name: Omega, aliase: [], pv_monat: 2325, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.07_059, name: Malpunkt, aliase: [], artikel: Malzeichen, pv_monat: 2325, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.06.07_012, name: Summenzeichen, aliase: [], artikel: Summe, pv_monat: 2085, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.07_005, name: Gleichheitszeichen, aliase: [], pv_monat: 1770, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.07_063, name: Rho, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.06.07_010, name: Promillezeichen, aliase: [], artikel: Promille, pv_monat: 1710, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 22.06.07_055, name: Minuszeichen, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.06.07_053, name: Dezimalzeichen, aliase: [ Komma ], artikel: Komma, pv_monat: 1470, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 22.06.07_046, name: Gamma, aliase: [], pv_monat: 1455, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.07_051, name: Gradzeichen, aliase: [], pv_monat: 1335, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.07_054, name: Pluszeichen, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.06.07_049, name: Theta, aliase: [], pv_monat: 1275, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.07_058, name: Doppelpunkt, aliase: [], pv_monat: 1215, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.06.07_041, name: Allquantor, aliase: [], artikel: Quantor, pv_monat: 1185, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.07_042, name: Existenzquantor, aliase: [], artikel: Quantor, pv_monat: 1185, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.07_045, name: Beta, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.07_062, name: Prozent, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.06.07_067, name: Eta, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.06.07_050, name: Epsilon, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.07_013, name: Produktzeichen, aliase: [], artikel: Produkt (Mathematik), pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.07_068, name: Zeta, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.06.07_009, name: Prozentzeichen, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.07_011, name: Wurzelzeichen, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.07_061, name: Unendlich, aliase: [], artikel: Unendlichkeit, pv_monat: 840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.06.07_028, name: Dezimalpunkt, aliase: [], artikel: Dezimaltrennzeichen, pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.07_040, name: Leere Menge, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.07_017, name: Elementzeichen, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.07_069, name: Kappa, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.06.07_027, name: Bruchstrich, aliase: [], artikel: Geteiltzeichen, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.07_057, name: Divisionszeichen, aliase: [], artikel: Geteiltzeichen, pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.06.07_043, name: Nabla, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.07_014, name: Integralzeichen, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.07_001, name: Plus, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.07_002, name: Minus, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.07_004, name: Geteilt, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 22.06.07_006, name: Ungleichheitszeichen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.07_015, name: Pi, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.07_018, name: Teilmengenzeichen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 22.06.07_019, name: Vereinigungszeichen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 22.06.07_020, name: Schnittmengenzeichen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 22.06.07_022, name: Oder-Zeichen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 22.06.07_023, name: Nicht-Zeichen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 22.06.07_024, name: Pfeil, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.07_025, name: Doppelpfeil, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.07_026, name: Potenzzeichen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 22.06.07_029, name: Klammer, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.07_030, name: Betragsstrich, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 22.06.07_031, name: Fakultätszeichen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 22.06.07_035, name: Näherungszeichen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 22.06.07_039, name: Kleiner-gleich-Zeichen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 22.06.07_052, name: Winkelzeichen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.07_056, name: Gleichzeichen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 22.06.07_060, name: Wurzel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 22.06.07_064, name: Tau, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 22.06.07_065, name: Mu, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 22.06.07_066, name: Psi, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

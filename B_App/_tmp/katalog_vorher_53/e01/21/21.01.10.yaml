@@ -1,0 +1,84 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 21.01.10
+edition: "01"
+gruppe: "21"
+untergruppe: "21.01"
+frage: Nenne ein großes Waldgebiet in Europa oder der Welt.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-29
+    spiel: de
+    tag: 44
+status_katalog: Spremno
+quelle: 21 Pflanzen, Blumen & Pilze - prosirena verzija.xlsx#21.01
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne ein großes Waldgebiet in Europa oder der Welt.
+antworten:
+  - { code: 21.01.10_001, name: Schwarzwald, aliase: [ Black Forest ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_002, name: Bayerischer Wald, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_003, name: Thüringer Wald, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_004, name: Pfälzerwald, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_005, name: Odenwald, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_006, name: Spessart, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_007, name: Harz, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_008, name: Teutoburger Wald, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_009, name: Steigerwald, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_010, name: Sauerland, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_011, name: Hunsrück, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_012, name: Eifel, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_013, name: Amazonas-Regenwald, aliase: [ Amazonas ], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_014, name: Kongobecken, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_015, name: Taiga, aliase: [ Borealer Nadelwald ], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_016, name: Borealer Nadelwald, aliase: [], pv_monat: 1529, status: Neaktivno, pv_quelle: rang }
+  - { code: 21.01.10_017, name: Białowieża-Urwald, aliase: [ Bialowieza-Urwald, Bialowieza ], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_018, name: Böhmerwald, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_019, name: Wienerwald, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_020, name: Fontainebleau, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_021, name: Sherwood Forest, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_022, name: New Forest, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_023, name: Sundarbans, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_024, name: Daintree-Regenwald, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_025, name: Tongass National Forest, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_026, name: Black Forest, aliase: [], pv_monat: 210, status: Neaktivno, pv_quelle: rang }
+  - { code: 21.01.10_027, name: Valdivianischer Regenwald, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_028, name: Yakushima-Wald, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 21.01.10_029, name: Sinharaja-Regenwald, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 21.01.10_030, name: Olympic National Forest, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_031, name: Frankenwald, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_032, name: Oberpfälzer Wald, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_033, name: Westerwald, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_034, name: Taunus, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_035, name: Solling, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_036, name: Reinhardswald, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_037, name: Kellerwald, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_038, name: Hainich, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_039, name: Darßwald, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_040, name: Schorfheide, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_041, name: Grunewald, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_042, name: Spreewald, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_043, name: Schwäbisch-Fränkischer Wald, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_044, name: Schönbuch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_045, name: Ardennen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_046, name: Vogesen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_047, name: Karpaten-Urwälder, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_048, name: Bregenzerwald, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_049, name: Waldviertel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_050, name: Borneo-Regenwald, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_051, name: Sumatra-Regenwald, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_052, name: Redwood National Park, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_053, name: Sequoia National Forest, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.10_054, name: Aokigahara, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

@@ -1,0 +1,113 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 06.06.09
+edition: "01"
+gruppe: "06"
+untergruppe: "06.06"
+frage: Nenne eine Leiste oder ein Profil beim Bodenverlegen.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 06 Handwerk, Bau & Renovierung - prosirena verzija.xlsx#06.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 4
+frage_quelle: Nenne eine Leiste oder ein Profil beim Bodenverlegen.
+antworten:
+  - { code: 06.06.09_024, name: T-Profil, aliase: [], artikel: Profilstahl, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.09_025, name: U-Profil, aliase: [], artikel: Profilstahl, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.09_026, name: L-Profil, aliase: [], artikel: Profilstahl, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.09_029, name: Aluminiumprofil, aliase: [], artikel: Konstruktionsprofil, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.09_050, name: Bodenprofil, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.09_001, name: Sockelleiste, aliase: [ Scheuerleiste ], artikel: Leiste (Bauteil), pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.09_002, name: Fußleiste, aliase: [], artikel: Leiste (Bauteil), pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.09_014, name: Bewegungsprofil, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.09_070, name: Fliesenschiene, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.09_003, name: Wandleiste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_004, name: Viertelstableiste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 06.06.09_005, name: Hohlkehlleiste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_006, name: Abdeckleiste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_007, name: Übergangsprofil, aliase: [ Ubergangsprofil ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_008, name: Übergangsschiene, aliase: [ Ubergangsschiene ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_009, name: Anpassungsprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_010, name: Ausgleichsprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_011, name: Abschlussprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_012, name: Abschlussleiste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_013, name: Dehnungsprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_015, name: Dehnfugenprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_016, name: Kantenschutzprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_017, name: Kantenprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_018, name: Eckprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_019, name: Treppenprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_020, name: Treppenkantenprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_021, name: Treppenschiene, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_022, name: Stufenprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_023, name: Treppenstufenprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_027, name: Winkelprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_028, name: Flachprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_030, name: Messingprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_031, name: Edelstahlprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_032, name: PVC-Profil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_033, name: Kunststoffprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_034, name: Holzprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_035, name: Teppichschiene, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 06.06.09_036, name: Teppichabschlussprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_037, name: Parkettprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_038, name: Laminatprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_039, name: Vinylprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_040, name: Bodenabschlussprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_041, name: Türschwellenprofil, aliase: [ Turschwellenprofil ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_042, name: Schwellenprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_043, name: Laibungsprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_044, name: Dilatationsprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_045, name: Zierleiste, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.06.09_046, name: Dekorleiste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_047, name: Verbindungsprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_048, name: Trennprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_049, name: Randprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_051, name: Kabelleiste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_052, name: Kabelkanalleiste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_053, name: Hamburger Profil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_054, name: Berliner Profil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_055, name: Altbauleiste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_056, name: Weichsockelleiste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_057, name: MDF-Leiste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_058, name: Massivholzleiste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_059, name: Viertelstab, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_060, name: Dreikantleiste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_061, name: Flachleiste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_062, name: Deckleiste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_063, name: Fugenprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_064, name: Einfassprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_065, name: Rampenprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_066, name: Höhenausgleichsprofil, aliase: [ Hohenausgleichsprofil ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_067, name: Nivellierprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_068, name: Endprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_069, name: Startprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_071, name: Viertelkreisprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_072, name: Jolly-Profil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_073, name: Balkonabschlussprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_074, name: Klickprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_075, name: Schraubprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_076, name: Selbstklebeprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_077, name: Randdämmstreifen, aliase: [ Randdammstreifen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.09_078, name: Leiste, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.06.09_079, name: Profil, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.06.09_080, name: Schiene, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.06.09_081, name: Übergangsleiste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 06.06.09_082, name: Winkelleiste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 06.06.09_083, name: Eckleiste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 06.06.09_084, name: Bodenleiste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 06.06.09_085, name: Teppichleiste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 06.06.09_086, name: Abschlussschiene, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 06.06.09_087, name: Bodenschiene, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

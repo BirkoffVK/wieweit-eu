@@ -1,0 +1,111 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 02.06.04
+edition: "01"
+gruppe: "02"
+untergruppe: "02.06"
+frage: Nenne eine bekannte Stadt in Polen.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-23
+    spiel: de
+    tag: 38
+status_katalog: Spremno
+quelle: 02 DACH-Nachbarn & Europa - prosirena verzija.xlsx#02.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 6
+frage_quelle: Nenne eine bekannte Stadt in Polen.
+antworten:
+  - { code: 02.06.04_004, name: Breslau, aliase: [ Wrocław, Wroclaw ], pv_monat: 27195, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.04_002, name: Krakau, aliase: [ Kraków ], pv_monat: 17640, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.04_006, name: Danzig, aliase: [ Gdańsk ], pv_monat: 15975, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.04_001, name: Warschau, aliase: [ Warszawa ], pv_monat: 14310, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.04_007, name: Stettin, aliase: [ Szczecin ], pv_monat: 13485, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.04_005, name: Posen, aliase: [ Poznań ], pv_monat: 10365, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.04_010, name: Kattowitz, aliase: [ Katowice ], artikel: Katowice, pv_monat: 7530, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.04_003, name: Łódź, aliase: [ Lodz ], pv_monat: 7440, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.04_028, name: Swinemünde, aliase: [ Swinemunde, Świnoujście ], artikel: Świnoujście, pv_monat: 6405, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.06.04_015, name: Toruń, aliase: [ Thorn ], pv_monat: 5850, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.04_008, name: Bydgoszcz, aliase: [ Bromberg ], pv_monat: 5580, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.04_021, name: Oppeln, aliase: [ Opole ], artikel: Opole, pv_monat: 4710, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.04_019, name: Zabrze, aliase: [], pv_monat: 4650, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.04_012, name: Gdynia, aliase: [], pv_monat: 4440, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.04_018, name: Gliwice, aliase: [], pv_monat: 4335, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.04_020, name: Olsztyn, aliase: [ Allenstein ], pv_monat: 4320, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.04_032, name: Jelenia Góra, aliase: [ Hirschberg ], pv_monat: 4170, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.04_023, name: Zielona Góra, aliase: [], pv_monat: 4005, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.04_022, name: Gorzów Wielkopolski, aliase: [], pv_monat: 3705, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.04_030, name: Legnica, aliase: [ Liegnitz ], pv_monat: 3375, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.04_009, name: Lublin, aliase: [], pv_monat: 3345, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.04_011, name: Białystok, aliase: [ Bialystok ], pv_monat: 3285, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.04_026, name: Sopot, aliase: [], pv_monat: 3030, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.04_027, name: Zakopane, aliase: [], pv_monat: 3030, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.06.04_034, name: Elbląg, aliase: [ Elbing ], pv_monat: 2955, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.04_031, name: Wałbrzych, aliase: [ Walbrzych, Waldenburg ], pv_monat: 2730, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.04_024, name: Koszalin, aliase: [], pv_monat: 2625, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.04_013, name: Częstochowa, aliase: [], pv_monat: 2325, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.04_033, name: Przemyśl, aliase: [], pv_monat: 2280, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.04_025, name: Słupsk, aliase: [ Slupsk ], pv_monat: 2130, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.04_017, name: Rzeszów, aliase: [], pv_monat: 2010, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.04_016, name: Kielce, aliase: [], pv_monat: 1530, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.04_029, name: Gnesen, aliase: [ Gniezno ], artikel: Gniezno, pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.04_014, name: Radom, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.04_035, name: Bielsko-Biała, aliase: [ Bielsko-Biala ], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_036, name: Bytom, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_037, name: Chorzów, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_038, name: Sosnowiec, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_039, name: Tychy, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_040, name: Rybnik, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_041, name: Dąbrowa Górnicza, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_042, name: Ruda Śląska, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_043, name: Jaworzno, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_044, name: Głogów, aliase: [ Glogow ], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_045, name: Lubin, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_046, name: Świdnica, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_047, name: Kłodzko, aliase: [ Klodzko ], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_048, name: Karpacz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_049, name: Szklarska Poręba, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_050, name: Zgorzelec, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_051, name: Słubice, aliase: [ Slubice ], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_052, name: Kostrzyn nad Odrą, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_053, name: Kołobrzeg, aliase: [ Kolobrzeg ], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_054, name: Międzyzdroje, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_055, name: Ustka, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_056, name: Łeba, aliase: [ Leba ], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_057, name: Hel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_058, name: Malbork, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_059, name: Tczew, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_060, name: Grudziądz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_061, name: Włocławek, aliase: [ Wloclawek ], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_062, name: Płock, aliase: [ Plock ], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_063, name: Siedlce, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_064, name: Łomża, aliase: [ Lomza ], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_065, name: Suwałki, aliase: [ Suwalki ], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_066, name: Ełk, aliase: [ Elk ], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_067, name: Giżycko, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_068, name: Mikołajki, aliase: [ Mikolajki ], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_069, name: Zamość, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_070, name: Chełm, aliase: [ Chelm ], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_071, name: Tarnów, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_072, name: Nowy Sącz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_073, name: Oświęcim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_074, name: Wieliczka, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_075, name: Krosno, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_076, name: Sanok, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_077, name: Sandomierz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_078, name: Kalisz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_079, name: Konin, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_080, name: Leszno, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.04_081, name: Piła, aliase: [ Pila ], pv_monat: null, status: Aktivno }

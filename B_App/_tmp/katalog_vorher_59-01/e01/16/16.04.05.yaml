@@ -1,0 +1,118 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 16.04.05
+edition: "01"
+gruppe: "16"
+untergruppe: "16.04"
+frage: Nenne ein bekanntes Büroprogramm oder Software-Tool.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 16 Digitales, Internet & Gaming - prosirena verzija.xlsx#16.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne ein bekanntes Büroprogramm oder Software-Tool.
+antworten:
+  - { code: 16.04.05_040, name: SAP, aliase: [], pv_monat: 14430, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_017, name: Obsidian, aliase: [], pv_monat: 8460, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_078, name: LibreOffice, aliase: [], pv_monat: 6855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.05_025, name: Canva, aliase: [], pv_monat: 5595, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_071, name: DeepL, aliase: [], pv_monat: 5295, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_067, name: VLC media player, aliase: [ VLC ], pv_monat: 5010, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_041, name: DATEV, aliase: [], pv_monat: 4470, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 16.04.05_001, name: Microsoft Word, aliase: [ Word ], pv_monat: 4035, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_089, name: Taschenrechner, aliase: [], pv_monat: 3975, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.05_029, name: Dropbox, aliase: [], pv_monat: 3195, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_085, name: Skype, aliase: [], pv_monat: 3150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.05_086, name: Inkscape, aliase: [], pv_monat: 3060, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.05_038, name: OnlyOffice, aliase: [], pv_monat: 2820, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_079, name: Microsoft Office, aliase: [], pv_monat: 2790, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.05_080, name: Office 365, aliase: [], artikel: Microsoft 365, pv_monat: 2790, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.05_033, name: Visual Studio Code, aliase: [ VS Code, VSCode ], pv_monat: 2595, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_092, name: Audacity, aliase: [], pv_monat: 2505, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.05_031, name: 7-Zip, aliase: [], pv_monat: 2280, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 16.04.05_068, name: PDF24, aliase: [], artikel: PDF24 Creator, pv_monat: 2265, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_061, name: Salesforce, aliase: [], pv_monat: 2145, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_002, name: Microsoft Excel, aliase: [ Excel ], pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_060, name: SharePoint, aliase: [], pv_monat: 1860, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_004, name: Microsoft Outlook, aliase: [ Outlook ], pv_monat: 1845, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_021, name: Microsoft Teams, aliase: [ Teams ], pv_monat: 1845, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_047, name: Figma, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_065, name: TeamViewer, aliase: [], artikel: Teamviewer, pv_monat: 1725, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_051, name: GIMP, aliase: [], pv_monat: 1605, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_024, name: Adobe Photoshop, aliase: [ Photoshop ], pv_monat: 1530, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_028, name: OneDrive, aliase: [], artikel: Microsoft OneDrive, pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_030, name: WinRAR, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_053, name: AutoCAD, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_006, name: Microsoft Access, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_014, name: Google Drive, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_083, name: Keynote, aliase: [], pv_monat: 1245, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.05_042, name: Lexware, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_003, name: Microsoft PowerPoint, aliase: [ PowerPoint ], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_091, name: OBS Studio, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.05_032, name: Notepad++, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_087, name: Visual Studio, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.05_019, name: Asana, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_066, name: AnyDesk, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_075, name: Adobe Reader, aliase: [], artikel: Adobe Acrobat Reader DC, pv_monat: 915, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.05_076, name: Acrobat Reader, aliase: [], artikel: Adobe Acrobat Reader DC, pv_monat: 915, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.05_039, name: WPS Office, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_062, name: HubSpot, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_005, name: Microsoft OneNote, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_059, name: Microsoft Publisher, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_049, name: Adobe InDesign, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_088, name: Windows Explorer, aliase: [], artikel: Windows-Explorer, pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.05_018, name: Trello, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_027, name: PDF-XChange Editor, aliase: [], artikel: PDF-XChange, pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_057, name: Microsoft Project, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_058, name: Microsoft Visio, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_011, name: Google Docs, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_084, name: Google Workspace, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.05_023, name: Adobe Acrobat, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_090, name: Lightroom, aliase: [], artikel: Adobe Photoshop Lightroom, pv_monat: 465, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.05_016, name: Evernote, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_048, name: Adobe Illustrator, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_073, name: Notepad, aliase: [], artikel: Editor (Windows), pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.05_026, name: Foxit PDF Reader, aliase: [], artikel: Foxit Reader, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_069, name: SoftMaker Office, aliase: [], artikel: Softmaker, pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_046, name: Airtable, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_007, name: LibreOffice Writer, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_012, name: Google Sheets, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_050, name: Adobe Premiere Pro, aliase: [], artikel: Adobe Premiere, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_008, name: LibreOffice Calc, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_015, name: Notion, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_013, name: Google Slides, aliase: [], artikel: Google Präsentationen, pv_monat: 75, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.05_009, name: LibreOffice Impress, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.04.05_010, name: OpenOffice Writer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.04.05_020, name: Slack, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.04.05_022, name: Zoom, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.04.05_034, name: Thunderbird, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.04.05_035, name: Apple Pages, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.04.05_036, name: Apple Numbers, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.04.05_037, name: Apple Keynote, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.04.05_043, name: Jira, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.04.05_044, name: Confluence, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.04.05_045, name: Miro, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.04.05_052, name: Blender, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.04.05_054, name: monday.com, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.04.05_055, name: ClickUp, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.04.05_056, name: Basecamp, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.04.05_063, name: sevDesk, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.04.05_064, name: lexoffice, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.04.05_070, name: Todoist, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.04.05_072, name: Paint, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 16.04.05_074, name: Editor, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 16.04.05_077, name: OpenOffice, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 16.04.05_081, name: Pages, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 16.04.05_082, name: Numbers, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

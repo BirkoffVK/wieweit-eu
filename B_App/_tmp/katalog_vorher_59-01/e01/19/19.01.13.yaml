@@ -1,0 +1,114 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 19.01.13
+edition: "01"
+gruppe: "19"
+untergruppe: "19.01"
+frage: Nenne eine Trendsportart.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+status_katalog: Spremno
+quelle: 19 Sportarten, Olympia & Wettkämpfe - prosirena verzija.xlsx#19.01
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 6
+frage_quelle: Nenne eine Trendsportart.
+entstanden:
+  aus: 19.01.09
+  prolaz: p1
+antworten:
+  - { code: 19.01.13_048, name: Padel, aliase: [], pv_monat: 22530, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_058, name: Calisthenics, aliase: [], pv_monat: 15705, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_049, name: Pickleball, aliase: [], pv_monat: 10170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_067, name: Quidditch, aliase: [], artikel: Begriffe der Harry-Potter-Romane, pv_monat: 6825, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_012, name: Lacrosse, aliase: [], pv_monat: 5955, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.13_022, name: Taekwondo, aliase: [], pv_monat: 5790, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.13_013, name: Cricket, aliase: [], pv_monat: 5130, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 19.01.13_019, name: Triathlon, aliase: [], pv_monat: 4515, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.13_008, name: Baseball, aliase: [], pv_monat: 4290, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.13_014, name: Karate, aliase: [], pv_monat: 4020, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.13_045, name: Bouldern, aliase: [], pv_monat: 3975, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_077, name: Apnoetauchen, aliase: [ Freitauchen ], pv_monat: 3435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_044, name: Crossfit, aliase: [], artikel: CrossFit, pv_monat: 3180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_070, name: Cornhole, aliase: [], pv_monat: 2565, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_011, name: Squash, aliase: [], pv_monat: 2475, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.13_030, name: Curling, aliase: [], pv_monat: 2205, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_010, name: Flag Football, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.13_068, name: Jugger, aliase: [], pv_monat: 1965, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_084, name: Zumba, aliase: [], pv_monat: 1920, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_039, name: Parkour, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_040, name: Freerunning, aliase: [], artikel: Parkour, pv_monat: 1650, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_057, name: E-Sport, aliase: [], pv_monat: 1635, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_080, name: Base-Jumping, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_007, name: Kitesurfen, aliase: [], pv_monat: 1455, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.13_004, name: Breaking, aliase: [ Breakdance ], artikel: Breakdance, pv_monat: 1410, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 19.01.13_066, name: Roller Derby, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_002, name: Surfen, aliase: [], artikel: Wellenreiten, pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.13_009, name: Softball, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.13_028, name: Wellenreiten, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_056, name: Ultimate Frisbee, aliase: [], artikel: Ultimate, pv_monat: 1200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_078, name: Gleitschirmfliegen, aliase: [ Paragliding ], pv_monat: 1140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_018, name: Mountainbike, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.13_059, name: Trailrunning, aliase: [], artikel: Traillauf, pv_monat: 1020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_055, name: Discgolf, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_026, name: Klettern, aliase: [], pv_monat: 945, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_027, name: Skateboard, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_074, name: Nordic Walking, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_041, name: Slacklinen, aliase: [], artikel: Slackline, pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_061, name: Wingfoilen, aliase: [], artikel: Wingsurfen, pv_monat: 780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_020, name: Beachvolleyball, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.13_023, name: Snowboard, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.13_079, name: Bungee-Jumping, aliase: [], artikel: Bungeespringen, pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_051, name: Teqball, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_069, name: Kin-Ball, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_050, name: Spikeball, aliase: [ Roundnet ], artikel: Roundnet, pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_003, name: Sportklettern, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.13_083, name: Downhill, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_006, name: 3x3-Basketball, aliase: [], artikel: 3×3-Basketball, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.13_024, name: Freestyle-Skiing, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.13_031, name: Shorttrack, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_046, name: Wakeboarden, aliase: [], artikel: Wakeboard, pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_015, name: Skibergsteigen, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.13_065, name: Stuntscooter, aliase: [ Scootern ], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_047, name: Stand-up-Paddling, aliase: [ SUP ], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_038, name: Freiwasserschwimmen, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_036, name: Halfpipe, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_016, name: Rugby Sevens, aliase: [], artikel: Siebener-Rugby, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.13_052, name: Headis, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_001, name: Skateboarding, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.13_043, name: Inlineskaten, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_075, name: Crossminton, aliase: [ Speedminton ], pv_monat: 255, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_021, name: Trampolinturnen, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.13_076, name: Bossaball, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_034, name: Slopestyle, aliase: [], pv_monat: 195, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_032, name: Skicross, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_053, name: Bubble Soccer, aliase: [], artikel: Bubble-Fußball, pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_017, name: BMX-Racing, aliase: [], artikel: BMX-Rennsport, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.13_005, name: BMX-Freestyle, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.13_033, name: Snowboardcross, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_035, name: Big Air, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_062, name: Wakesurfen, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_063, name: Snowkiten, aliase: [], artikel: Snowkiting, pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_037, name: Monobob, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_054, name: Footgolf, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_025, name: Kajak-Cross, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.01.13_029, name: Golf, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_042, name: Longboarden, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_060, name: Gravelbiken, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_064, name: Freeride, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_071, name: Highlinen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_072, name: Bodyboarden, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_073, name: Flyboarden, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_081, name: Wingsuit-Fliegen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_082, name: Mountainboarden, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 19.01.13_085, name: Jumping Fitness, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

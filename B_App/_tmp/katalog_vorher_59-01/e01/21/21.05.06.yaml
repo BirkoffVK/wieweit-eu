@@ -1,0 +1,78 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 21.05.06
+edition: "01"
+gruppe: "21"
+untergruppe: "21.05"
+frage: Nenne eine Ölpflanze zur Gewinnung von Speiseöl.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-21
+    spiel: de
+    tag: 36
+status_katalog: Spremno
+quelle: 21 Pflanzen, Blumen & Pilze - prosirena verzija.xlsx#21.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne eine Ölpflanze zur Gewinnung von Speiseöl.
+antworten:
+  - { code: 21.05.06_021, name: Avocado, aliase: [], pv_monat: 11010, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.06_035, name: Hagebutte, aliase: [], pv_monat: 10575, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.06_014, name: Kürbis, aliase: [], artikel: Kürbisse, pv_monat: 10395, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.06_008, name: Erdnuss, aliase: [], pv_monat: 9570, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.06_030, name: Pistazie, aliase: [], pv_monat: 8460, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.06_034, name: Sanddorn, aliase: [], pv_monat: 7890, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.06_012, name: Haselnuss, aliase: [], artikel: Gemeine Hasel, pv_monat: 7095, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.06_019, name: Mais, aliase: [], pv_monat: 6510, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.06_029, name: Macadamianuss, aliase: [], artikel: Macadamia, pv_monat: 5895, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.06_047, name: Olivenbaum, aliase: [], pv_monat: 5700, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.05.06_031, name: Pekannuss, aliase: [], pv_monat: 5520, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.06_013, name: Mandel, aliase: [], artikel: Mandelbaum, pv_monat: 5475, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.06_042, name: Erdmandel, aliase: [], pv_monat: 5235, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.06_017, name: Hanf, aliase: [], pv_monat: 4995, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.06_025, name: Senf, aliase: [], pv_monat: 4920, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.06_024, name: Baumwolle, aliase: [], pv_monat: 4665, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 21.05.06_004, name: Sojabohne, aliase: [], pv_monat: 4605, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.06_045, name: Soja, aliase: [], artikel: Sojabohne, pv_monat: 4605, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.05.06_037, name: Borretsch, aliase: [], pv_monat: 4485, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.06_033, name: Weizenkeim, aliase: [], artikel: Weizen, pv_monat: 4470, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.06_002, name: Raps, aliase: [], pv_monat: 4440, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.06_007, name: Sesam, aliase: [], pv_monat: 4350, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.06_001, name: Sonnenblume, aliase: [], pv_monat: 3180, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.06_044, name: Perilla, aliase: [], pv_monat: 3120, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.06_006, name: Leinsamen, aliase: [], pv_monat: 3060, pv_quelle: wiki, status: Neaktivno }
+  - { code: 21.05.06_009, name: Kokospalme, aliase: [], pv_monat: 2850, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.06_018, name: Mohn, aliase: [], pv_monat: 2850, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.06_046, name: Kokosnuss, aliase: [], artikel: Kokospalme, pv_monat: 2850, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.05.06_032, name: Pinienkern, aliase: [], pv_monat: 2460, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.06_028, name: Schwarzkümmel, aliase: [], pv_monat: 2430, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.06_015, name: Distel, aliase: [ Saflor, Färberdistel ], artikel: Färberdistel, pv_monat: 2280, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 21.05.06_036, name: Nachtkerze, aliase: [], artikel: Nachtkerzen, pv_monat: 2085, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.06_010, name: Ölpalme, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.06_027, name: Leindotter, aliase: [ Camelina ], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.06_022, name: Arganbaum, aliase: [], pv_monat: 915, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.06_005, name: Lein, aliase: [ Leinsamen ], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.06_020, name: Traubenkern, aliase: [], artikel: Traubenkernöl, pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.06_039, name: Aprikosenkern, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.06_026, name: Camelina, aliase: [], artikel: Leindotter (Gattung), pv_monat: 0, pv_quelle: wiki, status: Neaktivno, jackpot: true }
+  - { code: 21.05.06_003, name: Olive, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 21.05.06_011, name: Walnuss, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 21.05.06_016, name: Saflor, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 21.05.06_023, name: Reiskeim, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.05.06_038, name: Chia, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 21.05.06_040, name: Pflaumenkern, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.05.06_041, name: Granatapfelkern, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.05.06_043, name: Sacha Inchi, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.05.06_048, name: Kürbiskern, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

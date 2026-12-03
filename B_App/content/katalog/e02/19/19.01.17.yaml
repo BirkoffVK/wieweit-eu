@@ -1,0 +1,167 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 19.01.17
+edition: "02"
+gruppe: "19"
+untergruppe: "19.01"
+frage: Nenne einen berühmten Olympiasieger.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: pruefen
+freigabe: false
+status_katalog: Spremno
+quelle: 19 Sportarten, Olympia & Wettkämpfe - prosirena verzija.xlsx#19.01
+stand: 2026-12-03
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 7
+frage_quelle: Nenne einen berühmten Olympiasieger.
+entstanden:
+  aus: 19.01.10
+  prolaz: s54
+  edition_aus: "01"
+antworten:
+  - { code: 19.01.17_001, name: Alexander Zverev, aliase: [], pv_monat: 74055, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_002, name: Steffi Graf, aliase: [], pv_monat: 32430, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_003, name: Boris Becker, aliase: [], pv_monat: 24420, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_004, name: Matthias Steiner, aliase: [], pv_monat: 18135, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 19.01.17_005, name: Katarina Witt, aliase: [], pv_monat: 11310, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_006, name: Laura Dahlmeier, aliase: [], pv_monat: 11145, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_007, name: Henry Maske, aliase: [], pv_monat: 8700, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_008, name: Jan Ullrich, aliase: [], pv_monat: 6015, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_009, name: Rosi Mittermaier, aliase: [], pv_monat: 5970, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_010, name: Sven Hannawald, aliase: [], pv_monat: 4530, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.17_011, name: Maria Höfl-Riesch, aliase: [], pv_monat: 3900, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_012, name: Magdalena Neuner, aliase: [], pv_monat: 3690, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_013, name: Jens Weißflog, aliase: [], pv_monat: 3405, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_014, name: Isabell Werth, aliase: [], pv_monat: 3030, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_015, name: Heike Drechsler, aliase: [], pv_monat: 2955, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_016, name: Kristina Vogel, aliase: [], pv_monat: 2955, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_017, name: Fabian Hambüchen, aliase: [], pv_monat: 2805, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_018, name: Darja Varfolomeev, aliase: [], pv_monat: 2790, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_019, name: Katja Seizinger, aliase: [], pv_monat: 2070, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_020, name: Kristin Otto, aliase: [], pv_monat: 2055, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_021, name: Jan Frodeno, aliase: [], pv_monat: 1905, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.17_022, name: Jessica von Bredow-Werndl, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_023, name: Michael Groß, aliase: [], pv_monat: 1785, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_024, name: Martin Schmitt, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.17_025, name: Ulrike Meyfarth, aliase: [], artikel: Ulrike Nasse-Meyfarth, pv_monat: 1470, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_026, name: Markus Wasmeier, aliase: [], pv_monat: 1455, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_027, name: Claudia Pechstein, aliase: [], pv_monat: 1455, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_028, name: Georg Hackl, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_029, name: Malaika Mihambo, aliase: [], pv_monat: 1395, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_030, name: Armin Hary, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_031, name: Ludger Beerbaum, aliase: [], pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_032, name: Waldemar Cierpinski, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_033, name: Dieter Baumann, aliase: [], pv_monat: 1275, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_034, name: Kornelia Ender, aliase: [], pv_monat: 1245, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.17_035, name: Britta Steffen, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_036, name: Roland Matthes, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.17_037, name: Kati Wilhelm, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_038, name: Marita Koch, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_039, name: Anni Friesinger, aliase: [], artikel: Anni Friesinger-Postma, pv_monat: 1035, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_040, name: Oliver Zeidler, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_041, name: Hans Günter Winkler, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_042, name: Thomas Bach, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.17_043, name: Gunda Niemann-Stirnemann, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_044, name: Heike Henkel, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.17_045, name: Lars Riedel, aliase: [], pv_monat: 915, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_046, name: Florian Wellbrock, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_047, name: Andreas Wellinger, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_048, name: Uschi Disl, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_049, name: Nicole Uphoff, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.17_050, name: Francesco Friedrich, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_051, name: Denise Herrmann-Wick, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_052, name: Laura Ludwig, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_053, name: Viktoria Rebensburg, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_054, name: Sven Fischer, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_055, name: Lukas Märtens, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_056, name: Yemisi Ogunleye, aliase: [], artikel: Yemisi Mabry, pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_057, name: Kira Walkenhorst, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_058, name: Felix Loch, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_059, name: Eric Frenzel, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_060, name: Robert Harting, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_061, name: Anja Fichtel, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.17_062, name: Reiner Klimke, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_063, name: Arnd Peiffer, aliase: [], pv_monat: 525, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_064, name: Ingrid Klimke, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_065, name: Britta Heidemann, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_066, name: Dagmar Hase, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.17_067, name: Natalie Geisenberger, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_068, name: Nils Schumann, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_069, name: Vinzenz Geiger, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_070, name: Ricco Groß, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_071, name: Miriam Welte, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_072, name: Michael Greis, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_073, name: Christoph Harting, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_074, name: Ole Bischof, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_075, name: André Lange, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_076, name: Tobias Wendl, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_077, name: Tobias Arlt, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_078, name: Carina Vogt, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.17_079, name: Aline Rotter-Focken, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_080, name: Thomas Röhler, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_081, name: Lena Schöneborn, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.17_082, name: Sebastian Brendel, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.17_083, name: Birgit Fischer, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.01.17_084, name: Max Hoff, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.01.17_085, name: Michael Jung, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.01.17_086, name: Usain Bolt, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_087, name: Michael Phelps, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_088, name: Carl Lewis, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_089, name: Jesse Owens, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_090, name: Mark Spitz, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_091, name: Nadia Comăneci, aliase: [], pv_monat: null, status: Aktivno, neu: s54, jackpot: true }
+  - { code: 19.01.17_092, name: Larissa Latynina, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_093, name: Simone Biles, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_094, name: Paavo Nurmi, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_095, name: Emil Zátopek, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_096, name: Eliud Kipchoge, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_097, name: Haile Gebrselassie, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_098, name: Ian Thorpe, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_099, name: Björn Dæhlie, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_100, name: Marit Bjørgen, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_101, name: Ole Einar Bjørndalen, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_102, name: Martin Fourcade, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_103, name: Shaun White, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_104, name: Mikaela Shiffrin, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_105, name: Marcel Hirscher, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_106, name: Hermann Maier, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_107, name: Kjetil André Aamodt, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_108, name: Sonja Henie, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_109, name: Eric Heiden, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_110, name: Michael Johnson, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_111, name: Sebastian Coe, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_112, name: Mo Farah, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_113, name: Steve Redgrave, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_114, name: Chris Hoy, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_115, name: Teddy Riner, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_116, name: Katie Ledecky, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_117, name: Florence Griffith-Joyner, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_118, name: Cathy Freeman, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_119, name: Janica Kostelić, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_120, name: Ireen Wüst, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_121, name: Abebe Bikila, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_122, name: Bob Beamon, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_123, name: Sergej Bubka, aliase: [ Sergey Bubka, Bubka ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_124, name: Jelena Issinbajewa, aliase: [ Yelena Isinbayeva, Isinbajewa ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_125, name: Allyson Felix, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_126, name: Shelly-Ann Fraser-Pryce, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_127, name: Armand Duplantis, aliase: [ Mondo Duplantis ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_128, name: Johannes Thingnes Bø, aliase: [ Johannes Bø ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_129, name: Therese Johaug, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_130, name: Lindsey Vonn, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_131, name: Alberto Tomba, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_132, name: Franz Klammer, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_133, name: Toni Sailer, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_134, name: Jean-Claude Killy, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_135, name: Yuzuru Hanyū, aliase: [ Yuzuru Hanyu ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_136, name: Jewgeni Pluschtschenko, aliase: [ Evgeni Plushenko ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 19.01.17_137, name: Wayde van Niekerk, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }

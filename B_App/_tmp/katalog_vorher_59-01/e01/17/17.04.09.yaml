@@ -1,0 +1,101 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 17.04.09
+edition: "01"
+gruppe: "17"
+untergruppe: "17.04"
+frage: Nenne einen Begriff rund um Urlaub, Brückentage und Ferienzeit.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 17 Traditionen, Feste & Jahreszeiten - prosirena verzija.xlsx#17.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne einen Begriff rund um Urlaub, Brückentage und Ferienzeit.
+antworten:
+  - { code: 17.04.09_062, name: Strand, aliase: [], pv_monat: 6795, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.04.09_037, name: Sabbatical, aliase: [], pv_monat: 2400, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.09_055, name: Hotel, aliase: [], pv_monat: 1335, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.09_070, name: Reisepass, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.04.09_006, name: Sommerferien, aliase: [], artikel: Schulferien, pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.09_007, name: Winterferien, aliase: [], artikel: Schulferien, pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.09_008, name: Herbstferien, aliase: [], artikel: Schulferien, pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.09_009, name: Osterferien, aliase: [], artikel: Schulferien, pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.09_010, name: Pfingstferien, aliase: [], artikel: Schulferien, pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.09_011, name: Weihnachtsferien, aliase: [], artikel: Schulferien, pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.09_012, name: Schulferien, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.09_027, name: Ferienkalender, aliase: [], artikel: Schulferien, pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.09_066, name: Kreuzfahrt, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.04.09_036, name: Bildungsurlaub, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.09_002, name: Urlaub, aliase: [], pv_monat: 945, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.09_067, name: Wohnmobil, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.04.09_013, name: Feiertag, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.09_014, name: Gesetzlicher Feiertag, aliase: [], artikel: Feiertag, pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.09_023, name: Wochenende, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.09_024, name: Langes Wochenende, aliase: [], artikel: Wochenende, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.09_074, name: Wellness, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.04.09_072, name: Halbpension, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.04.09_060, name: Reise, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.04.09_075, name: Rundreise, aliase: [], artikel: Reise, pv_monat: 465, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.04.09_016, name: Freizeit, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.09_068, name: Souvenir, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.04.09_069, name: Sonnencreme, aliase: [], artikel: Sonnenschutzmittel, pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.04.09_028, name: Reisekoffer, aliase: [], artikel: Koffer, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.09_048, name: Pauschalreise, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.09_032, name: Urlaubsgeld, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.09_063, name: Erholung, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.04.09_001, name: Brückentag, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.09_004, name: Ferien, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.09_040, name: Fenstertag, aliase: [], artikel: Brückentag, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.09_041, name: Zwickeltag, aliase: [], artikel: Brückentag, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.09_071, name: All inclusive, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.04.09_017, name: Erholungsurlaub, aliase: [], pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.09_033, name: Urlaubsanspruch, aliase: [], artikel: Erholungsurlaub, pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.09_053, name: Ferienwohnung, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.09_035, name: Sonderurlaub, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.09_054, name: Ferienhaus, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.09_064, name: Reisebüro, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.04.09_073, name: Vollpension, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.04.09_018, name: Betriebsferien, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.09_056, name: Abwesenheitsnotiz, aliase: [], artikel: Autoreply, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.09_061, name: Koffer packen, aliase: [], artikel: Kofferpacken, pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.04.09_059, name: Last Minute, aliase: [], artikel: Last minute, pv_monat: 45, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.09_022, name: Reisezeit, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.09_042, name: Hauptsaison, aliase: [], artikel: Hochsaison, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.09_043, name: Nebensaison, aliase: [], artikel: Hochsaison, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.09_049, name: Städtereise, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.09_058, name: Frühbucherrabatt, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.09_003, name: Urlaubstag, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.04.09_005, name: Ferienzeit, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.04.09_015, name: Freier Tag, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.04.09_019, name: Urlaubsplanung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.04.09_020, name: Urlaubsantrag, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.04.09_021, name: Resturlaub, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 17.04.09_025, name: Feiertagswochenende, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.04.09_026, name: Urlaubsvertretung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 17.04.09_029, name: Abreise, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.04.09_030, name: Heimreise, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.04.09_031, name: Kurzurlaub, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.04.09_034, name: Urlaubssperre, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.04.09_038, name: Überstundenabbau, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.04.09_039, name: Gleitzeittag, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.04.09_044, name: Ferienbeginn, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.04.09_045, name: Ferienende, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.04.09_046, name: Reisewelle, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.04.09_047, name: Ferienstau, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.04.09_050, name: Strandurlaub, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.04.09_051, name: Skiurlaub, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.04.09_052, name: Campingurlaub, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.04.09_057, name: Reisebuchung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.04.09_065, name: Stau, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

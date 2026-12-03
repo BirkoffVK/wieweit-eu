@@ -1,0 +1,100 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 11.05.07
+edition: "01"
+gruppe: "11"
+untergruppe: "11.05"
+frage: Nenne einen Grund für einen Besuch beim Zahnarzt.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 11 Gesundheit, Medizin & Körperpflege - prosirena verzija.xlsx#11.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne einen Grund für einen Besuch beim Zahnarzt.
+antworten:
+  - { code: 11.05.07_055, name: Röntgenaufnahme, aliase: [ Rontgenaufnahme ], artikel: Röntgen, pv_monat: 3330, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.07_062, name: Aphthen, aliase: [], artikel: Aphthe, pv_monat: 3270, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.07_071, name: Brücke, aliase: [], pv_monat: 2625, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.07_015, name: Weisheitszahn, aliase: [], pv_monat: 2610, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.07_006, name: Zahnstein, aliase: [], pv_monat: 2445, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.07_067, name: Zahnsteinentfernung, aliase: [], artikel: Zahnstein, pv_monat: 2445, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.07_005, name: Parodontitis, aliase: [], pv_monat: 2325, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.07_028, name: Zähneknirschen, aliase: [ Zahneknirschen ], artikel: Bruxismus, pv_monat: 1755, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 11.05.07_002, name: Karies, aliase: [], artikel: Zahnkaries, pv_monat: 1740, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.07_022, name: Wurzelbehandlung, aliase: [], artikel: Wurzelkanalbehandlung, pv_monat: 1320, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.07_070, name: Krone, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.07_009, name: Professionelle Zahnreinigung, aliase: [ PZR ], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.07_004, name: Zahnfleischentzündung, aliase: [ Zahnfleischentzundung ], artikel: Gingivitis, pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.07_046, name: Aufbissschiene, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.07_047, name: Knirschschiene, aliase: [], artikel: Aufbissschiene, pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.07_020, name: Zahnimplantat, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.07_018, name: Zahnkrone, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.07_054, name: Fluoridierung, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.07_031, name: Zahnspange, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.07_017, name: Zahnersatz, aliase: [], pv_monat: 525, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.07_043, name: Zahnprothese, aliase: [], artikel: Zahnersatz, pv_monat: 525, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.07_032, name: Mundgeruch, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 11.05.07_037, name: Zahn ziehen, aliase: [], artikel: Extraktion (Zahnmedizin), pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.07_038, name: Zahnextraktion, aliase: [], artikel: Extraktion (Zahnmedizin), pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.07_065, name: Zahnfehlstellung, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.07_072, name: Implantat, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.07_066, name: Überbiss, aliase: [ Uberbiss ], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.07_021, name: Zahnfüllung, aliase: [ Plombe, Füllung, Fullung, Zahnfullung ], artikel: Füllungstherapie, pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.07_068, name: Kontrolle, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.07_052, name: Zahnversiegelung, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.07_053, name: Fissurenversiegelung, aliase: [], artikel: Zahnversiegelung, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.07_034, name: Zahnaufhellung, aliase: [ Bleaching ], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.07_019, name: Zahnbrücke, aliase: [ Zahnbrucke ], artikel: Brücke (Zahntechnik), pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.07_001, name: Zahnschmerzen, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.07_057, name: Zahnfleischrückgang, aliase: [ Zahnfleischruckgang ], artikel: Gingivarezession, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.07_073, name: Zahnweh, aliase: [], artikel: Zahnschmerzen, pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.07_008, name: Vorsorgeuntersuchung, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.07_013, name: Zahnverlust, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.07_003, name: Zahnfleischbluten, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.07_051, name: Onlay, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.07_007, name: Zahnkontrolle, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.07_010, name: Zahnreinigung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.05.07_011, name: Abgebrochener Zahn, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.07_012, name: Zahnunfall, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.07_014, name: Lockerer Zahn, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.07_016, name: Weisheitszahnschmerzen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.07_023, name: Wurzelentzündung, aliase: [ Wurzelentzundung ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.07_024, name: Zahnabszess, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.07_025, name: Zahnempfindlichkeit, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.07_026, name: Kälteempfindliche Zähne, aliase: [ Kalteempfindliche Zahne ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.07_027, name: Kiefergelenkschmerzen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.07_029, name: Schiefe Zähne, aliase: [ Schiefe Zahne ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.07_030, name: Kieferorthopädische Kontrolle, aliase: [ Kieferorthopadische Kontrolle ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.07_033, name: Verfärbte Zähne, aliase: [ Verfarbte Zahne ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.07_035, name: Bleaching, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 11.05.07_036, name: Loch im Zahn, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.07_039, name: Weisheitszahn ziehen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.07_040, name: Herausgefallene Füllung, aliase: [ Herausgefallene Fullung ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.07_041, name: Herausgefallene Krone, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.07_042, name: Lockere Krone, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.07_044, name: Gebiss anpassen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.07_045, name: Druckstelle durch Prothese, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.07_048, name: Zahnschiene, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.05.07_049, name: Veneers, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.07_050, name: Inlay, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.05.07_056, name: Bonusheft abstempeln, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.07_058, name: Freiliegende Zahnhälse, aliase: [ Freiliegende Zahnhalse ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.07_059, name: Dicke Backe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.07_060, name: Geschwollene Wange, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.07_061, name: Kieferschmerzen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.07_063, name: Wackelzahn, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.07_064, name: Milchzahn ziehen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.07_069, name: Vorsorge, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.05.07_074, name: Zahnfleischprobleme, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

@@ -1,0 +1,105 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 24.02.06
+edition: "01"
+gruppe: "24"
+untergruppe: "24.02"
+frage: Nenne ein typisches Wort aus dem Bairischen oder Schwäbischen.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-18
+    spiel: de
+    tag: 33
+status_katalog: Spremno
+quelle: 24 Sprache, Literatur & Redewendungen - prosirena verzija.xlsx#24.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne ein typisches Wort aus dem Bairischen oder Schwäbischen.
+antworten:
+  - { code: 24.02.06_031, name: Käpsele, aliase: [], artikel: Liste deutscher Redewendungen, pv_monat: 15210, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.06_049, name: Grumbeere, aliase: [], artikel: Kartoffel, pv_monat: 12240, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.06_017, name: Leberkäs, aliase: [], artikel: Fleischkäse, pv_monat: 9975, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.06_069, name: Dahoam, aliase: [], artikel: Dahoam is Dahoam, pv_monat: 9930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.02.06_057, name: Obatzda, aliase: [], artikel: Obatzter, pv_monat: 8580, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.02.06_016, name: Brezn, aliase: [], artikel: Brezel, pv_monat: 6570, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.06_028, name: Brezel, aliase: [ Pretzel ], pv_monat: 6570, pv_quelle: wiki, status: Neaktivno }
+  - { code: 24.02.06_056, name: Weißwurst, aliase: [], pv_monat: 6345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.02.06_035, name: Spätzle, aliase: [], pv_monat: 3945, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.06_073, name: Seele, aliase: [], pv_monat: 3315, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.02.06_040, name: Brotzeit, aliase: [], artikel: Zwischenmahlzeit, pv_monat: 2970, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.06_064, name: Spezl, aliase: [], artikel: Vetternwirtschaft, pv_monat: 2940, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.02.06_027, name: Weckle, aliase: [], artikel: Brötchen, pv_monat: 2895, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.06_002, name: Servus, aliase: [], pv_monat: 2205, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.06_036, name: Gsälz, aliase: [], artikel: Marmelade, pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.06_046, name: Radler, aliase: [], pv_monat: 1815, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.06_013, name: Dirndl, aliase: [], pv_monat: 1695, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.06_004, name: Pfiat di, aliase: [], artikel: Tschüs, pv_monat: 1515, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.06_001, name: Grüß Gott, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.06_019, name: Obacht, aliase: [], artikel: Aufmerksamkeit, pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.06_005, name: Gschmarri, aliase: [], artikel: Schmarrn, pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.06_006, name: Schmarrn, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.06_052, name: Schlotzer, aliase: [], artikel: Dauerlutscher, pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.06_063, name: Hallodri, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.02.06_022, name: Kehrwoche, aliase: [], artikel: Schwäbische Kehrwoche, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.06_024, name: Muggaseggele, aliase: [], artikel: Muggeseggele, pv_monat: 555, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 24.02.06_062, name: Grantler, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.02.06_067, name: Schmankerl, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.02.06_038, name: Gscheidle, aliase: [], artikel: Kurt Gscheidle, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.06_068, name: Ratschen, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.02.06_070, name: Sodele, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.02.06_025, name: Schaffe, aliase: [], artikel: Schaff, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.06_066, name: Zefix, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.02.06_042, name: Wiesn, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.06_075, name: Sakra, aliase: [], artikel: Shakra (Gottheit), pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.02.06_003, name: Griaß di, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.02.06_007, name: Gell, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.02.06_008, name: No, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.02.06_009, name: Basst scho, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.02.06_010, name: Gaudi, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.02.06_011, name: Hockn, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.02.06_012, name: Bua, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.02.06_014, name: Madl, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.02.06_015, name: Spezi, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.02.06_018, name: Hendl, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.02.06_020, name: Gscheid, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.02.06_021, name: Gschwind, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.02.06_023, name: Vesper, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.02.06_026, name: Gugga, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.02.06_029, name: Schduagert, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.02.06_030, name: Häusle, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.02.06_032, name: Lälle, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 24.02.06_033, name: Maultäschle, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.02.06_034, name: Lumpeseggel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.02.06_037, name: Schwätzle, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.02.06_039, name: Kruscht, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.02.06_041, name: Maß, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.02.06_043, name: Bussi, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.02.06_044, name: Schatzi, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.02.06_045, name: Hoibe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.02.06_047, name: Semmel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.02.06_048, name: Kraut, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.02.06_050, name: Breschtling, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.02.06_051, name: Grombiera, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.02.06_053, name: Bubele, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.02.06_054, name: Net, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.02.06_055, name: fei, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.02.06_058, name: Radi, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 24.02.06_059, name: Mei, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 24.02.06_060, name: Jo mei, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 24.02.06_061, name: Mia san mia, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 24.02.06_065, name: Haferl, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 24.02.06_071, name: Dubbel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 24.02.06_072, name: Ha noi, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 24.02.06_074, name: Ned, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

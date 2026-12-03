@@ -1,0 +1,77 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 17.04.07
+edition: "01"
+gruppe: "17"
+untergruppe: "17.04"
+frage: Nenne einen christlichen oder kirchlichen Feiertag im Jahreskreis.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-09
+    spiel: de
+    tag: 24
+status_katalog: Spremno
+quelle: 17 Traditionen, Feste & Jahreszeiten - prosirena verzija.xlsx#17.04
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne einen christlichen oder kirchlichen Feiertag im Jahreskreis.
+antworten:
+  - { code: 17.04.07_001, name: Weihnachten, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_002, name: Heiligabend, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_003, name: Ostern, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_004, name: Karfreitag, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_005, name: Ostersonntag, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_006, name: Ostermontag, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_007, name: Pfingsten, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_008, name: Pfingstsonntag, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_009, name: Pfingstmontag, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_010, name: Christi Himmelfahrt, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_011, name: Fronleichnam, aliase: [ Fronleichnamsfest ], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_012, name: Allerheiligen, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_013, name: Allerseelen, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_014, name: Reformationstag, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_015, name: Buß- und Bettag, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_016, name: Heilige Drei Könige, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_017, name: Mariä Himmelfahrt, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_018, name: Palmsonntag, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_019, name: Gründonnerstag, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_020, name: Aschermittwoch, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_021, name: Erntedankfest, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_022, name: Advent, aliase: [], pv_monat: 465, status: Neaktivno, pv_quelle: rang }
+  - { code: 17.04.07_023, name: Nikolaustag, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_024, name: Mariä Lichtmess, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 17.04.07_025, name: Christkönigssonntag, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 17.04.07_026, name: Fronleichnamsfest, aliase: [], pv_monat: 210, status: Neaktivno, pv_quelle: rang }
+  - { code: 17.04.07_027, name: Dreifaltigkeitssonntag, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_028, name: Karsamstag, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_029, name: Weißer Sonntag, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_030, name: Totensonntag, aliase: [ Ewigkeitssonntag ], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_031, name: Martinstag, aliase: [ Sankt Martin ], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_032, name: Johannistag, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_033, name: Peter und Paul, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_034, name: Mariä Empfängnis, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_035, name: Mariä Verkündigung, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_036, name: Mariä Geburt, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_037, name: Herz-Jesu-Fest, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_038, name: Stephanstag, aliase: [ Zweiter Weihnachtstag ], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_039, name: Erster Weihnachtstag, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_040, name: Epiphanias, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_041, name: Taufe des Herrn, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_042, name: Josefstag, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_043, name: Michaelistag, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_044, name: Barbaratag, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_045, name: Luciatag, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_046, name: Silvester, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.07_047, name: Neujahr, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

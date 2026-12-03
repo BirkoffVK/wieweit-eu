@@ -1,0 +1,76 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 21.03.06
+edition: "01"
+gruppe: "21"
+untergruppe: "21.03"
+frage: Nenne ein Gericht, das typischerweise mit Pilzen zubereitet wird.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 21 Pflanzen, Blumen & Pilze - prosirena verzija.xlsx#21.03
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne ein Gericht, das typischerweise mit Pilzen zubereitet wird.
+antworten:
+  - { code: 21.03.06_001, name: Pilzrisotto, aliase: [ Pilzrisotto mit Parmesan ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_002, name: Pilzsuppe, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_003, name: Champignoncremesuppe, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_004, name: Pilzrahmsoße, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_005, name: Jägerschnitzel, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_006, name: Rahmchampignons, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_007, name: Pilzpfanne, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_008, name: Pilzragout, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_009, name: Pilzgulasch, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_010, name: Pilzomelett, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_011, name: Pilzquiche, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_012, name: Pilzpizza, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_013, name: Pilzpasta, aliase: [ Nudeln mit Pilzen ], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_014, name: Nudeln mit Pilzen, aliase: [], pv_monat: 2274, status: Neaktivno, pv_quelle: rang }
+  - { code: 21.03.06_015, name: Steinpilzrisotto, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_016, name: Pfifferlingrahm, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_017, name: Pilzknödel, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_018, name: Pilzstrudel, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_019, name: Gefüllte Champignons, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_020, name: Pilzlasagne, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_021, name: Pilzgratin, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_022, name: Pilztoast, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_023, name: Pilzsalat, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_024, name: Pilzburger, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_025, name: Pilztarte, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_026, name: Pilzrisotto mit Parmesan, aliase: [], pv_monat: 210, status: Neaktivno, pv_quelle: rang }
+  - { code: 21.03.06_027, name: Pilzpolenta, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_028, name: Pilzfrikadellen, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 21.03.06_029, name: Pilzauflauf, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_030, name: Pilzbruschetta, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 21.03.06_031, name: Zürcher Geschnetzeltes, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_032, name: Boeuf Stroganoff, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_033, name: Filet Wellington, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_034, name: Schwammerlgulasch, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_035, name: Semmelknödel mit Pilzrahmsoße, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_036, name: Spätzle mit Pilzen, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_037, name: Rührei mit Pfifferlingen, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_038, name: Pizza Funghi, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_039, name: Trüffelpasta, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_040, name: Steinpilzravioli, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_041, name: Champignonpfanne, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_042, name: Gebratene Pfifferlinge, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_043, name: Panierte Parasolschnitzel, aliase: [ Parasolschnitzel ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_044, name: Misosuppe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_045, name: Ramen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_046, name: Tom Kha Gai, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_047, name: Flammkuchen mit Pilzen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_048, name: Pilz-Carpaccio, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_049, name: Pilz-Pesto, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.03.06_050, name: Eingelegte Pilze, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

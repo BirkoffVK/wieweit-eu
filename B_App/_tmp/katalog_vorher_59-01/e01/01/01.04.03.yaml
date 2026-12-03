@@ -1,0 +1,81 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 01.04.03
+edition: "01"
+gruppe: "01"
+untergruppe: "01.04"
+frage: Nenne eine Stadt im Ruhrgebiet.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 01 Geografie Deutschlands - prosirena verzija.xlsx#01.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne eine Stadt im Ruhrgebiet.
+antworten:
+  - { code: 01.04.03_002, name: Essen, aliase: [], pv_monat: 19620, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_001, name: Dortmund, aliase: [], pv_monat: 18360, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_003, name: Duisburg, aliase: [], pv_monat: 15795, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_007, name: Hagen, aliase: [], pv_monat: 13755, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_053, name: Alpen, aliase: [], pv_monat: 13380, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_005, name: Gelsenkirchen, aliase: [], pv_monat: 12645, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_004, name: Bochum, aliase: [], pv_monat: 12135, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_009, name: Hamm, aliase: [], pv_monat: 10800, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_006, name: Oberhausen, aliase: [], pv_monat: 9915, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_008, name: Mülheim an der Ruhr, aliase: [ Mülheim ], pv_monat: 9390, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_012, name: Recklinghausen, aliase: [], pv_monat: 8580, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_026, name: Xanten, aliase: [], pv_monat: 8205, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_010, name: Herne, aliase: [], pv_monat: 7395, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_020, name: Wesel, aliase: [], pv_monat: 7245, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_013, name: Witten, aliase: [], pv_monat: 6420, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_022, name: Unna, aliase: [], pv_monat: 6225, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_015, name: Lünen, aliase: [], pv_monat: 6195, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_024, name: Hattingen, aliase: [], pv_monat: 6180, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_014, name: Moers, aliase: [], pv_monat: 6030, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_018, name: Castrop-Rauxel, aliase: [], pv_monat: 6000, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.04.03_021, name: Dorsten, aliase: [], pv_monat: 5760, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_011, name: Bottrop, aliase: [], pv_monat: 5325, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.04.03_016, name: Marl, aliase: [], pv_monat: 5055, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_017, name: Velbert, aliase: [], pv_monat: 4845, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_028, name: Haltern am See, aliase: [ Haltern ], pv_monat: 4710, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_025, name: Dinslaken, aliase: [], pv_monat: 4695, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_041, name: Datteln, aliase: [], pv_monat: 4350, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_048, name: Rheinberg, aliase: [], pv_monat: 4260, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_019, name: Gladbeck, aliase: [], pv_monat: 3990, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_033, name: Schwelm, aliase: [], pv_monat: 3360, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_030, name: Schwerte, aliase: [], pv_monat: 3270, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_037, name: Herdecke, aliase: [], pv_monat: 3225, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_031, name: Hemer, aliase: [], pv_monat: 3120, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_023, name: Herten, aliase: [], pv_monat: 3060, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_032, name: Kamp-Lintfort, aliase: [], pv_monat: 2955, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_036, name: Oer-Erkenschwick, aliase: [], pv_monat: 2895, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_034, name: Waltrop, aliase: [], pv_monat: 2625, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_042, name: Werne, aliase: [], pv_monat: 2475, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_035, name: Wetter (Ruhr), aliase: [ Wetter ], pv_monat: 2460, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_049, name: Neukirchen-Vluyn, aliase: [], pv_monat: 2220, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_038, name: Ennepetal, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_029, name: Bergkamen, aliase: [], pv_monat: 2145, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_039, name: Gevelsberg, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_027, name: Kamen, aliase: [], pv_monat: 2115, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_040, name: Sprockhövel, aliase: [], pv_monat: 2085, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_043, name: Selm, aliase: [], pv_monat: 2085, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_050, name: Hamminkeln, aliase: [], pv_monat: 1920, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_047, name: Voerde (Niederrhein), aliase: [ Voerde ], pv_monat: 1635, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_052, name: Schermbeck, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_055, name: Breckerfeld, aliase: [], pv_monat: 1395, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_044, name: Fröndenberg/Ruhr, aliase: [ Fröndenberg ], pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_045, name: Holzwickede, aliase: [], pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_051, name: Hünxe, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_046, name: Bönen, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.03_054, name: Sonsbeck, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }

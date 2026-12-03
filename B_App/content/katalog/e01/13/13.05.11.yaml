@@ -1,0 +1,269 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 13.05.11
+edition: "01"
+gruppe: "13"
+untergruppe: "13.05"
+frage: Nenne einen berühmten Filmregisseur.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 13 Fernsehen, Film & Serien - prosirena verzija.xlsx#13.05
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne einen berühmten Filmregisseur.
+entstanden:
+  aus: 13.05.01
+  prolaz: p1
+antworten:
+  - { code: 13.05.11_017, name: Clint Eastwood, aliase: [], pv_monat: 34500, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_004, name: Quentin Tarantino, aliase: [], pv_monat: 34335, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_116, name: Til Schweiger, aliase: [], pv_monat: 26895, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_057, name: Guy Ritchie, aliase: [], pv_monat: 25530, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_003, name: Christopher Nolan, aliase: [], pv_monat: 24165, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_233, name: Matthias Schweighöfer, aliase: [], pv_monat: 22485, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_105, name: Volker Schlöndorff, aliase: [], pv_monat: 21930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_001, name: Steven Spielberg, aliase: [], pv_monat: 21240, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_030, name: Charlie Chaplin, aliase: [], pv_monat: 20925, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_036, name: Roman Polański, aliase: [], pv_monat: 20520, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_026, name: Werner Herzog, aliase: [], pv_monat: 20280, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 13.05.11_086, name: Mel Gibson, aliase: [], pv_monat: 20040, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_006, name: Stanley Kubrick, aliase: [], pv_monat: 18345, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_093, name: Kenneth Branagh, aliase: [], pv_monat: 17835, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_007, name: Alfred Hitchcock, aliase: [], pv_monat: 17100, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_012, name: Tim Burton, aliase: [], pv_monat: 16245, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_106, name: Leni Riefenstahl, aliase: [], pv_monat: 15615, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_014, name: David Lynch, aliase: [], pv_monat: 15030, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_009, name: Ridley Scott, aliase: [], pv_monat: 13515, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_108, name: Michael Bully Herbig, aliase: [], artikel: Michael Herbig, pv_monat: 13170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_082, name: Woody Allen, aliase: [], pv_monat: 12735, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_002, name: Martin Scorsese, aliase: [], pv_monat: 12525, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_021, name: Denis Villeneuve, aliase: [], pv_monat: 11790, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_040, name: Rainer Werner Fassbinder, aliase: [], pv_monat: 11205, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_013, name: David Fincher, aliase: [], pv_monat: 11055, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_220, name: Detlev Buck, aliase: [], pv_monat: 10770, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_211, name: Martin McDonagh, aliase: [], pv_monat: 10320, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_078, name: Luc Besson, aliase: [], pv_monat: 10290, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_027, name: Wim Wenders, aliase: [], pv_monat: 10020, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_083, name: John Carpenter, aliase: [], pv_monat: 9870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_089, name: Mel Brooks, aliase: [], pv_monat: 9870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_043, name: Fatih Akin, aliase: [], pv_monat: 9690, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_010, name: Peter Jackson, aliase: [], pv_monat: 9570, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_008, name: Francis Ford Coppola, aliase: [], pv_monat: 9105, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_044, name: Tom Tykwer, aliase: [], pv_monat: 8550, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_005, name: James Cameron, aliase: [], pv_monat: 8280, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_015, name: Wes Anderson, aliase: [], pv_monat: 7980, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_029, name: Orson Welles, aliase: [], pv_monat: 7905, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_079, name: Lars von Trier, aliase: [], pv_monat: 7785, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_091, name: Rob Reiner, aliase: [], pv_monat: 7515, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_077, name: M. Night Shyamalan, aliase: [], pv_monat: 7470, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_016, name: Guillermo del Toro, aliase: [], pv_monat: 7275, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_039, name: Fritz Lang, aliase: [], pv_monat: 7155, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_028, name: Billy Wilder, aliase: [], pv_monat: 7095, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_011, name: George Lucas, aliase: [], pv_monat: 7035, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_042, name: Roland Emmerich, aliase: [], pv_monat: 6900, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_102, name: Doris Dörrie, aliase: [], pv_monat: 6900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_138, name: Costa-Gavras, aliase: [], pv_monat: 6825, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_055, name: Joel Coen, aliase: [], artikel: Ethan und Joel Coen, pv_monat: 6690, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_056, name: Ethan Coen, aliase: [], artikel: Ethan und Joel Coen, pv_monat: 6690, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_061, name: Taika Waititi, aliase: [], pv_monat: 6585, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_199, name: Harold Ramis, aliase: [], pv_monat: 6585, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_019, name: Sofia Coppola, aliase: [], pv_monat: 6555, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_218, name: Andreas Dresen, aliase: [], pv_monat: 6555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_024, name: Hayao Miyazaki, aliase: [], pv_monat: 6540, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 13.05.11_041, name: Wolfgang Petersen, aliase: [], pv_monat: 6450, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_097, name: Jon Favreau, aliase: [], pv_monat: 6405, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_222, name: Bora Dagtekin, aliase: [], pv_monat: 5970, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_066, name: Alejandro González Iñárritu, aliase: [], pv_monat: 5670, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_175, name: Buster Keaton, aliase: [], pv_monat: 5625, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_212, name: Matthew Vaughn, aliase: [], pv_monat: 5610, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_076, name: Darren Aronofsky, aliase: [], pv_monat: 5595, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_206, name: Robert Eggers, aliase: [], pv_monat: 5595, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_049, name: Ron Howard, aliase: [], pv_monat: 5535, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_122, name: Pier Paolo Pasolini, aliase: [], pv_monat: 5445, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_227, name: Helmut Dietl, aliase: [], pv_monat: 5355, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_033, name: Ingmar Bergman, aliase: [], pv_monat: 5235, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_177, name: Georg Wilhelm Pabst, aliase: [ G. W. Pabst ], pv_monat: 4875, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_054, name: Paul Thomas Anderson, aliase: [], pv_monat: 4830, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_099, name: Terry Gilliam, aliase: [], pv_monat: 4800, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_075, name: J. J. Abrams, aliase: [], pv_monat: 4770, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_085, name: Sam Raimi, aliase: [], pv_monat: 4725, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_045, name: Michael Haneke, aliase: [], pv_monat: 4620, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_050, name: Brian De Palma, aliase: [], pv_monat: 4605, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_084, name: Wes Craven, aliase: [], pv_monat: 4590, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_048, name: Robert Zemeckis, aliase: [], pv_monat: 4365, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_187, name: David Cronenberg, aliase: [], pv_monat: 4290, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_032, name: Sergio Leone, aliase: [], pv_monat: 4125, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_193, name: Robert Rodriguez, aliase: [], pv_monat: 4110, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_107, name: Sönke Wortmann, aliase: [], pv_monat: 4050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_068, name: Jordan Peele, aliase: [], pv_monat: 3975, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_229, name: Alexander Kluge, aliase: [], pv_monat: 3930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_090, name: Tony Scott, aliase: [], pv_monat: 3915, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_176, name: Friedrich Wilhelm Murnau, aliase: [ F. W. Murnau ], pv_monat: 3855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_073, name: Michael Bay, aliase: [], pv_monat: 3810, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_053, name: Steven Soderbergh, aliase: [], pv_monat: 3795, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_136, name: Jean Cocteau, aliase: [], pv_monat: 3795, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_070, name: Yorgos Lanthimos, aliase: [], pv_monat: 3765, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_088, name: James Gunn, aliase: [], pv_monat: 3720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_046, name: Florian Henckel von Donnersmarck, aliase: [], pv_monat: 3705, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_069, name: Ari Aster, aliase: [], pv_monat: 3690, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_104, name: Margarethe von Trotta, aliase: [], pv_monat: 3690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_018, name: Greta Gerwig, aliase: [], pv_monat: 3660, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_020, name: Kathryn Bigelow, aliase: [], pv_monat: 3660, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_168, name: Elia Kazan, aliase: [], pv_monat: 3645, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_143, name: Mathieu Kassovitz, aliase: [], pv_monat: 3630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_025, name: Pedro Almodóvar, aliase: [], pv_monat: 3600, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_022, name: Bong Joon-ho, aliase: [], pv_monat: 3570, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_188, name: Jim Jarmusch, aliase: [], pv_monat: 3570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_239, name: Marc Forster, aliase: [], pv_monat: 3510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_059, name: Sam Mendes, aliase: [], pv_monat: 3480, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_074, name: Zack Snyder, aliase: [], pv_monat: 3480, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_023, name: Akira Kurosawa, aliase: [], pv_monat: 3360, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_031, name: Federico Fellini, aliase: [], pv_monat: 3285, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_038, name: Andrei Tarkowski, aliase: [], artikel: Andrei Arsenjewitsch Tarkowski, pv_monat: 3270, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_051, name: Oliver Stone, aliase: [], pv_monat: 3270, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_125, name: Roberto Benigni, aliase: [], pv_monat: 3270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_192, name: Kevin Smith, aliase: [], pv_monat: 3225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_234, name: Joseph Vilsmaier, aliase: [], pv_monat: 3165, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_221, name: Leander Haußmann, aliase: [], pv_monat: 3135, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_118, name: Luchino Visconti, aliase: [], pv_monat: 3030, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_052, name: Spike Lee, aliase: [], pv_monat: 3000, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_058, name: Danny Boyle, aliase: [], pv_monat: 2970, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_101, name: John Landis, aliase: [], pv_monat: 2940, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_035, name: Jean-Luc Godard, aliase: [], pv_monat: 2880, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_195, name: John Huston, aliase: [], pv_monat: 2850, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_182, name: Sydney Pollack, aliase: [], pv_monat: 2775, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_162, name: Nicolas Winding Refn, aliase: [], pv_monat: 2760, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_065, name: Alfonso Cuarón, aliase: [], pv_monat: 2520, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_219, name: Dominik Graf, aliase: [], pv_monat: 2520, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_171, name: Otto Preminger, aliase: [], pv_monat: 2490, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_167, name: Ernst Lubitsch, aliase: [], pv_monat: 2400, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_034, name: François Truffaut, aliase: [], pv_monat: 2325, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_037, name: Miloš Forman, aliase: [], pv_monat: 2265, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_060, name: Edgar Wright, aliase: [], pv_monat: 2190, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_098, name: Joss Whedon, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_158, name: Aki Kaurismäki, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_047, name: Edward Berger, aliase: [], pv_monat: 2100, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_112, name: John Ford, aliase: [], pv_monat: 2100, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_198, name: Ivan Reitman, aliase: [], pv_monat: 2085, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_135, name: Jacques Tati, aliase: [], pv_monat: 2055, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_153, name: John Woo, aliase: [], pv_monat: 2040, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_235, name: Ulrich Seidl, aliase: [], pv_monat: 2025, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_186, name: Terrence Malick, aliase: [], pv_monat: 2010, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_064, name: Ang Lee, aliase: [], pv_monat: 1995, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_096, name: Matt Reeves, aliase: [], pv_monat: 1965, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_071, name: Park Chan-wook, aliase: [], pv_monat: 1950, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_225, name: Oliver Hirschbiegel, aliase: [], pv_monat: 1950, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_151, name: Takeshi Kitano, aliase: [], pv_monat: 1920, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_103, name: Caroline Link, aliase: [], pv_monat: 1905, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_120, name: Roberto Rossellini, aliase: [], pv_monat: 1890, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_072, name: Wong Kar-wai, aliase: [], artikel: Wong Kar-Wai, pv_monat: 1845, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_180, name: Robert Altman, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_129, name: Luis Buñuel, aliase: [], pv_monat: 1785, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_205, name: Ryan Coogler, aliase: [], pv_monat: 1785, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_197, name: Blake Edwards, aliase: [], pv_monat: 1770, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_238, name: Marie Kreutzer, aliase: [], pv_monat: 1770, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_092, name: Peter Weir, aliase: [], pv_monat: 1755, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_148, name: Emir Kusturica, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_094, name: Gore Verbinski, aliase: [], pv_monat: 1695, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_191, name: Richard Linklater, aliase: [], pv_monat: 1695, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_170, name: Fred Zinnemann, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_144, name: Sergei Eisenstein, aliase: [], artikel: Sergei Michailowitsch Eisenstein, pv_monat: 1650, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_179, name: Sidney Lumet, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_190, name: Spike Jonze, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_121, name: Bernardo Bertolucci, aliase: [], pv_monat: 1620, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_132, name: Claude Chabrol, aliase: [], pv_monat: 1620, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_194, name: Sam Peckinpah, aliase: [], pv_monat: 1620, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_228, name: Edgar Reitz, aliase: [], pv_monat: 1620, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_128, name: Luca Guadagnino, aliase: [], pv_monat: 1605, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_226, name: Uli Edel, aliase: [], pv_monat: 1605, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_200, name: Nora Ephron, aliase: [], pv_monat: 1530, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_117, name: David Lean, aliase: [], pv_monat: 1485, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_124, name: Paolo Sorrentino, aliase: [], pv_monat: 1455, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_131, name: Louis Malle, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_062, name: Baz Luhrmann, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_181, name: Mike Nichols, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_224, name: Dennis Gansel, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_067, name: Damien Chazelle, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_189, name: Noah Baumbach, aliase: [], pv_monat: 1365, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_166, name: Howard Hawks, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_123, name: Michelangelo Antonioni, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_169, name: William Wyler, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_146, name: Krzysztof Kieślowski, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_161, name: Lasse Hallström, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_145, name: Andrzej Wajda, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_165, name: Frank Capra, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_081, name: Chloé Zhao, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_213, name: Joe Wright, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_095, name: Rian Johnson, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_110, name: Ken Loach, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_114, name: Todd Phillips, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_185, name: James Mangold, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_230, name: Maren Ade, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_232, name: İlker Çatak, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_113, name: Richard Donner, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_115, name: Jean-Pierre Jeunet, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_134, name: Agnès Varda, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_172, name: Michael Curtiz, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_209, name: John Lasseter, aliase: [], pv_monat: 1035, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_215, name: Peter Greenaway, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_119, name: Vittorio De Sica, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_216, name: Xavier Dolan, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_159, name: Ruben Östlund, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_183, name: Alan Parker, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_203, name: Christopher McQuarrie, aliase: [], pv_monat: 945, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_133, name: Éric Rohmer, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_178, name: Douglas Sirk, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_157, name: Thomas Vinterberg, aliase: [], pv_monat: 915, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_080, name: Jane Campion, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.11_130, name: Jean Renoir, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_210, name: Paul Greengrass, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_223, name: Marc Rothemund, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_231, name: Nora Fingscheidt, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_207, name: Brad Bird, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_236, name: Stefan Ruzowitzky, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_174, name: D. W. Griffith, aliase: [], artikel: David Wark Griffith, pv_monat: 765, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_147, name: Agnieszka Holland, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_154, name: Hirokazu Kore-eda, aliase: [], artikel: Hirokazu Koreeda, pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_150, name: Yasujirō Ozu, aliase: [], artikel: Ozu Yasujirō, pv_monat: 660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_160, name: Susanne Bier, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_152, name: Zhang Yimou, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_111, name: Stephen Frears, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_142, name: Justine Triet, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_196, name: George Cukor, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_155, name: Asghar Farhadi, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_164, name: Alejandro Amenábar, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_173, name: Victor Fleming, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_214, name: Mike Leigh, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_126, name: Giuseppe Tornatore, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_127, name: Nanni Moretti, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_141, name: Céline Sciamma, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_237, name: Jessica Hausner, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_139, name: Jacques Audiard, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_156, name: Carl Theodor Dreyer, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_208, name: Pete Docter, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_201, name: Barry Jenkins, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_137, name: Marcel Carné, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_140, name: Michel Hazanavicius, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_204, name: Patty Jenkins, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_240, name: Xavier Koller, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_149, name: Satyajit Ray, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_063, name: George Miller, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.05.11_087, name: Chris Columbus, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_100, name: John Hughes, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_109, name: Wolfgang Becker, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_163, name: Paul Verhoeven, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_184, name: Michael Mann, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_202, name: Steve McQueen, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 13.05.11_217, name: Christian Petzold, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

@@ -1,0 +1,83 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 12.03.07
+edition: "01"
+gruppe: "12"
+untergruppe: "12.03"
+frage: Nenne ein Zubehör für die Schuhpflege oder das Anziehen von Schuhen.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-31
+    spiel: de
+    tag: 46
+status_katalog: Spremno
+quelle: 12 Kleidung, Schuhe & Mode - prosirena verzija.xlsx#12.03
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne ein Zubehör für die Schuhpflege oder das Anziehen von Schuhen.
+antworten:
+  - { code: 12.03.07_001, name: Schuhcreme, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_002, name: Schuhputzbürste, aliase: [ Schuhbürste, Schuhburste, Schuhputzburste ], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_003, name: Schuhanzieher, aliase: [ Schuhlöffel, Schuhloffel, Schuhanziehhilfe ], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_004, name: Schuhlöffel, aliase: [ Schuhloffel ], pv_monat: 16541, status: Neaktivno, pv_quelle: rang }
+  - { code: 12.03.07_005, name: Imprägnierspray, aliase: [ Impragnierspray ], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_006, name: Schuhwachs, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_007, name: Schuhpolitur, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_008, name: Schuhspanner, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_009, name: Schuhdeo, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 12.03.07_010, name: Einlegesohle, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_011, name: Ersatzschnürsenkel, aliase: [ Ersatzschnursenkel ], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_012, name: Schuhschwamm, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_013, name: Wildlederbürste, aliase: [ Wildlederburste ], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_014, name: Raulederradierer, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 12.03.07_015, name: Schuhreiniger, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_016, name: Lederfett, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_017, name: Lederpflege, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_018, name: Schuhputztuch, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_019, name: Schuhbürste, aliase: [ Schuhburste ], pv_monat: 843, status: Neaktivno, pv_quelle: rang }
+  - { code: 12.03.07_020, name: Schuhstrecker, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_021, name: Schuhanziehhilfe, aliase: [], pv_monat: 567, status: Neaktivno, pv_quelle: rang }
+  - { code: 12.03.07_022, name: Sohlenkleber, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_023, name: Glanzbürste, aliase: [ Glanzburste ], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_024, name: Auftragsbürste, aliase: [ Auftragsburste ], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_025, name: Polierbürste, aliase: [ Polierburste ], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_026, name: Schmutzbürste, aliase: [ Schmutzburste ], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_027, name: Kreppbürste, aliase: [ Kreppburste ], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_028, name: Messingbürste, aliase: [ Messingburste ], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_029, name: Schuhputzkasten, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_030, name: Schuhputzmaschine, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_031, name: Glanzschwamm, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_032, name: Reinigungsschaum, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_033, name: Sneaker-Reiniger, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_034, name: Sneaker-Wipes, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_035, name: Schuhweiß, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_036, name: Farbauffrischer, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_037, name: Lederöl, aliase: [ Lederol ], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_038, name: Bienenwachs, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_039, name: Schuhdehne-Spray, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_040, name: Stiefelspanner, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_041, name: Stiefelknecht, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_042, name: Stiefelauszieher, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_043, name: Fersenkissen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_044, name: Gel-Einlage, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_045, name: Thermosohle, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_046, name: Zimtsohle, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_047, name: Geruchsabsorber, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_048, name: Schuhtrockner, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_049, name: Schuhbeutel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_050, name: Schuhkarton, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_051, name: Schuhregal, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_052, name: Überschuhe, aliase: [ Uberschuhe ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.07_053, name: Spikes zum Überziehen, aliase: [ Spikes zum Uberziehen ], pv_monat: 10, status: Aktivno, pv_quelle: rang }

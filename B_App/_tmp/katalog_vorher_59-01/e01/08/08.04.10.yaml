@@ -1,0 +1,112 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 08.04.10
+edition: "01"
+gruppe: "08"
+untergruppe: "08.04"
+frage: Nenne einen Gegenstand aus dem Kinderzimmer.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 08 Küche, Haushalt & Garten - prosirena verzija.xlsx#08.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne einen Gegenstand aus dem Kinderzimmer.
+antworten:
+  - { code: 08.04.10_017, name: Lego, aliase: [], pv_monat: 9750, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_061, name: Toniebox, aliase: [], artikel: Tonies, pv_monat: 6135, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_034, name: Playmobil, aliase: [], pv_monat: 6015, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_072, name: Wecker, aliase: [], pv_monat: 3300, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_036, name: Eisenbahn, aliase: [], pv_monat: 3045, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_047, name: Puzzle, aliase: [], pv_monat: 2655, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_038, name: Carrera-Bahn, aliase: [], artikel: Carrera (Autorennbahn), pv_monat: 2355, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_084, name: Teddybär, aliase: [], pv_monat: 1620, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.04.10_049, name: Kartenspiel, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_056, name: Globus, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_048, name: Brettspiel, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_043, name: Bobbycar, aliase: [], artikel: Bobby-Car, pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_050, name: Knete, aliase: [], artikel: Knetmasse, pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_064, name: Tipi, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_001, name: Kinderbett, aliase: [], artikel: Bett, pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_030, name: Etagenbett, aliase: [], artikel: Bett, pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_074, name: Bett, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.04.10_002, name: Spielzeug, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_082, name: Matratze, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.04.10_012, name: Teppich, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_045, name: Ball, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_080, name: Lampe, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.04.10_013, name: Puppe, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_078, name: Tisch, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.04.10_060, name: Spieluhr, aliase: [], artikel: Spieldose, pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_068, name: Bettwäsche, aliase: [ Bettwasche ], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_015, name: Plüschtier, aliase: [ Pluschtier ], artikel: Kuscheltier, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_026, name: Schultasche, aliase: [], artikel: Schulranzen, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_054, name: Schulranzen, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_062, name: CD-Player, aliase: [], artikel: CD-Spieler, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_075, name: Kuscheltier, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.04.10_023, name: Bilderbuch, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_028, name: Kommode, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_076, name: Schrank, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.04.10_067, name: Kissen, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_022, name: Buntstifte, aliase: [], artikel: Buntstift, pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_009, name: Bücherregal, aliase: [ Bucherregal ], artikel: Regal (Möbelstück), pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_019, name: Puppenhaus, aliase: [], artikel: Puppenstube, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_055, name: Federmäppchen, aliase: [ Federmappchen ], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_035, name: Holzeisenbahn, aliase: [], artikel: Spielzeugeisenbahn, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_086, name: Schaukel, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.04.10_070, name: Mülleimer, aliase: [ Mulleimer ], artikel: Abfalleimer, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_071, name: Spardose, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_006, name: Schreibtischstuhl, aliase: [], artikel: Bürostuhl, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_046, name: Kugelbahn, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_016, name: Baukasten, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_004, name: Schreibtisch, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_042, name: Schaukelpferd, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_057, name: Poster, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_073, name: Babyphone, aliase: [], artikel: Babyfon, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_018, name: Spielzeugauto, aliase: [], artikel: Spielauto, pv_monat: 105, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_029, name: Hochbett, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_040, name: Kaufmannsladen, aliase: [], artikel: Kaufladen, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_041, name: Werkbank, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_063, name: Sitzsack, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_069, name: Wäschekorb, aliase: [ Waschekorb ], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_011, name: Nachtlicht, aliase: [], artikel: Nachtorientierungslicht, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_053, name: Malbuch, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_066, name: Kuscheldecke, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_031, name: Wickelkommode, aliase: [], artikel: Wickeltisch, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_039, name: Puppenwagen, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_085, name: Bilder, aliase: [], artikel: Richard B. Bilder, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.04.10_007, name: Kinderstuhl, aliase: [], artikel: Hochstuhl (Sitzmöbel), pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_021, name: Malkasten, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.10_003, name: Spielzeugkiste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.04.10_005, name: Kinderschreibtisch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.04.10_008, name: Kleiderschrank, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.04.10_010, name: Kinderregal, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.04.10_014, name: Teddy, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.04.10_020, name: Bausteine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.04.10_024, name: Bücher, aliase: [ Bucher ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.04.10_025, name: Spielteppich, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.04.10_027, name: Tafel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 08.04.10_032, name: Kinderlampe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.04.10_033, name: Spielküche, aliase: [ Spielkuche ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 08.04.10_037, name: Rennbahn, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.04.10_044, name: Laufrad, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.04.10_051, name: Filzstifte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.04.10_052, name: Wachsmalstifte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.04.10_058, name: Lichterkette, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.04.10_059, name: Mobile, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.04.10_065, name: Spielzelt, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.04.10_077, name: Regal, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 08.04.10_079, name: Stuhl, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 08.04.10_081, name: Duplo, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 08.04.10_083, name: Stifte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

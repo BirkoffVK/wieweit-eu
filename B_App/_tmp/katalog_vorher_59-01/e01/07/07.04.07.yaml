@@ -1,0 +1,108 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 07.04.07
+edition: "01"
+gruppe: "07"
+untergruppe: "07.04"
+frage: Nenne einen Dienstgrad bei der Bundeswehr oder Polizei.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 07 Berufe & Arbeitswelt - prosirena verzija.xlsx#07.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 5
+frage_quelle: Nenne einen Dienstgrad bei der Bundeswehr oder Polizei.
+antworten:
+  - { code: 07.04.07_039, name: Kriminalrat, aliase: [], artikel: Amtsbezeichnungen der deutschen Polizei, pv_monat: 15075, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_040, name: Kriminaloberrat, aliase: [], artikel: Amtsbezeichnungen der deutschen Polizei, pv_monat: 15075, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_041, name: Kriminaldirektor, aliase: [], artikel: Amtsbezeichnungen der deutschen Polizei, pv_monat: 15075, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_042, name: Leitender Kriminaldirektor, aliase: [], artikel: Amtsbezeichnungen der deutschen Polizei, pv_monat: 15075, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_029, name: Oberstleutnant, aliase: [], pv_monat: 12570, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_030, name: Oberst, aliase: [], pv_monat: 10215, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_033, name: Generalleutnant, aliase: [], pv_monat: 9825, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_032, name: Generalmajor, aliase: [], pv_monat: 8835, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_034, name: General, aliase: [], pv_monat: 7890, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_028, name: Major, aliase: [], pv_monat: 7590, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_031, name: Brigadegeneral, aliase: [], pv_monat: 6360, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_076, name: Admiral, aliase: [], pv_monat: 5010, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_025, name: Leutnant, aliase: [], pv_monat: 4875, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_072, name: Kapitän zur See, aliase: [ Kapitan zur See ], pv_monat: 4680, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_071, name: Fregattenkapitän, aliase: [ Fregattenkapitan ], pv_monat: 4620, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_069, name: Kapitänleutnant, aliase: [ Kapitanleutnant ], pv_monat: 4560, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_070, name: Korvettenkapitän, aliase: [ Korvettenkapitan ], pv_monat: 4515, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_074, name: Konteradmiral, aliase: [], pv_monat: 4455, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_026, name: Oberleutnant, aliase: [], pv_monat: 4185, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_016, name: Korporal, aliase: [], pv_monat: 3990, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 07.04.07_057, name: Fahnenjunker, aliase: [], pv_monat: 3900, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_020, name: Feldwebel, aliase: [], pv_monat: 3420, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_046, name: Polizeikommissaranwärter, aliase: [ Polizeikommissaranwarter ], artikel: Gehobener Dienst, pv_monat: 3300, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_024, name: Oberstabsfeldwebel, aliase: [], pv_monat: 3240, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 07.04.07_018, name: Unteroffizier, aliase: [], pv_monat: 3195, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_022, name: Hauptfeldwebel, aliase: [], pv_monat: 3090, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_058, name: Fähnrich, aliase: [ Fahnrich ], pv_monat: 2805, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_012, name: Gefreiter, aliase: [], pv_monat: 2490, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_073, name: Flottillenadmiral, aliase: [], pv_monat: 2475, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_075, name: Vizeadmiral, aliase: [], pv_monat: 2460, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_006, name: Polizeihauptkommissar, aliase: [], pv_monat: 2400, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_037, name: Kriminalhauptkommissar, aliase: [], artikel: Polizeihauptkommissar, pv_monat: 2400, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_023, name: Stabsfeldwebel, aliase: [], pv_monat: 2340, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_056, name: Oberstabsgefreiter, aliase: [], pv_monat: 2205, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_021, name: Oberfeldwebel, aliase: [], pv_monat: 2085, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_017, name: Stabskorporal, aliase: [], pv_monat: 2010, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_013, name: Obergefreiter, aliase: [], pv_monat: 1845, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_019, name: Stabsunteroffizier, aliase: [], pv_monat: 1845, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_007, name: Erster Polizeihauptkommissar, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_014, name: Hauptgefreiter, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_015, name: Stabsgefreiter, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_038, name: Erster Kriminalhauptkommissar, aliase: [], artikel: Erster Polizeihauptkommissar, pv_monat: 1515, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_003, name: Polizeihauptmeister, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_078, name: Oberstabsarzt, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_059, name: Oberfähnrich, aliase: [ Oberfahnrich ], pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_048, name: Grenadier, aliase: [], artikel: Grenadiere, pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_005, name: Polizeioberkommissar, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_036, name: Kriminaloberkommissar, aliase: [], artikel: Polizeioberkommissar, pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_011, name: Polizeipräsident, aliase: [ Polizeiprasident ], pv_monat: 1125, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_068, name: Oberleutnant zur See, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_077, name: Stabsarzt, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_008, name: Polizeirat, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_004, name: Polizeikommissar, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_035, name: Kriminalkommissar, aliase: [], artikel: Polizeikommissar, pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_062, name: Bootsmann, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_049, name: Jäger, aliase: [ Jager ], pv_monat: 945, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_079, name: Generalstabsarzt, aliase: [], pv_monat: 945, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_010, name: Polizeidirektor, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_080, name: Kommissar, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.04.07_043, name: Leitender Polizeidirektor, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_053, name: Panzerjäger, aliase: [ Panzerjager ], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_009, name: Polizeioberrat, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_002, name: Polizeiobermeister, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_067, name: Leutnant zur See, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_001, name: Polizeimeister, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_061, name: Obermaat, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_055, name: Matrose, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_063, name: Oberbootsmann, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_066, name: Oberstabsbootsmann, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_064, name: Hauptbootsmann, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_051, name: Funker, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_065, name: Stabsbootsmann, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_052, name: Kanonier, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_045, name: Polizeianwärter, aliase: [ Polizeianwarter ], artikel: Polizeimeisteranwärter, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.07_027, name: Hauptmann, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.04.07_044, name: Polizeivizepräsident, aliase: [ Polizeivizeprasident ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.04.07_047, name: Schütze, aliase: [ Schutze ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.04.07_050, name: Pionier, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.04.07_054, name: Flieger, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.04.07_060, name: Maat, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.04.07_081, name: Oberkommissar, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 07.04.07_082, name: Hauptkommissar, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

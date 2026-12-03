@@ -1,0 +1,124 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 04.02.08
+edition: "01"
+gruppe: "04"
+untergruppe: "04.02"
+frage: Nenne ein bekanntes Alpental.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 04 Seen, Berge & Natur - prosirena verzija.xlsx#04.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 6
+frage_quelle: Nenne ein bekanntes Alpental.
+antworten:
+  - { code: 04.02.08_011, name: Kleinwalsertal, aliase: [], pv_monat: 7215, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.08_014, name: Engadin, aliase: [], pv_monat: 3975, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.08_030, name: Vinschgau, aliase: [], pv_monat: 3960, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.08_028, name: Pustertal, aliase: [], pv_monat: 2895, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.08_010, name: Montafon, aliase: [], pv_monat: 2580, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.08_001, name: Zillertal, aliase: [], pv_monat: 2490, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.08_006, name: Stubaital, aliase: [], pv_monat: 2310, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.08_013, name: Bregenzerwald, aliase: [], pv_monat: 1845, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.08_002, name: Ötztal, aliase: [ Otztal ], pv_monat: 1710, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.08_007, name: Pitztal, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.08_027, name: Grödnertal, aliase: [ Grodnertal, Val Gardena ], artikel: Gröden, pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.08_033, name: Val Gardena, aliase: [], artikel: Gröden, pv_monat: 1260, pv_quelle: wiki, status: Neaktivno }
+  - { code: 04.02.08_029, name: Eisacktal, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.08_016, name: Lauterbrunnental, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 04.02.08_032, name: Val di Fiemme, aliase: [], artikel: Fleimstal, pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.08_012, name: Lechtal, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.08_026, name: Val di Fassa, aliase: [], artikel: Fassatal, pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.08_003, name: Inntal, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.08_008, name: Kaunertal, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.08_035, name: Gasteinertal, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.08_015, name: Val Müstair, aliase: [ Val Mustair ], artikel: Münstertal (Alpental), pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.08_031, name: Val di Sole, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.08_034, name: Cadore, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.08_005, name: Ahrntal, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.08_009, name: Paznaun, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 04.02.08_020, name: Val d'Anniviers, aliase: [], artikel: Val d’Anniviers, pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.08_021, name: Mattertal, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.08_017, name: Haslital, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.08_025, name: Val d'Hérens, aliase: [], artikel: Val d’Hérens, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.08_024, name: Val de Bagnes, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.08_019, name: Gadmental, aliase: [], artikel: Gadmertal, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.08_004, name: Rheintal, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.02.08_018, name: Grindelwaldtal, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 04.02.08_022, name: Saas-Fee-Tal, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 04.02.08_023, name: Goms, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.02.08_036, name: Salzachtal, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.02.08_037, name: Brixental, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_038, name: Alpbachtal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_039, name: Wildschönau, aliase: [ Wildschonau ], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_040, name: Wipptal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_041, name: Tannheimer Tal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_042, name: Achental, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_043, name: Defereggental, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_044, name: Virgental, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_045, name: Drautal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_046, name: Gailtal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_047, name: Mölltal, aliase: [ Molltal ], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_048, name: Liesertal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_049, name: Lavanttal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_050, name: Rosental, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_051, name: Ennstal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_052, name: Murtal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_053, name: Mürztal, aliase: [ Murztal ], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_054, name: Pinzgau, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_055, name: Pongau, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_056, name: Lungau, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_057, name: Großarltal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_058, name: Raurisertal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_059, name: Kleinarltal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_060, name: Lammertal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_061, name: Walgau, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_062, name: Klostertal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_063, name: Großes Walsertal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_064, name: Brandnertal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_065, name: Simmental, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_066, name: Kandertal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_067, name: Diemtigtal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_068, name: Lötschental, aliase: [ Lotschental ], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_069, name: Saastal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_070, name: Turtmanntal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_071, name: Val d'Entremont, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_072, name: Val Ferret, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_073, name: Surselva, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_074, name: Prättigau, aliase: [ Prattigau ], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_075, name: Schanfigg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_076, name: Domleschg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_077, name: Bergell, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_078, name: Puschlav, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_079, name: Misox, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_080, name: Verzascatal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_081, name: Maggiatal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_082, name: Leventina, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_083, name: Bleniotal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_084, name: Aostatal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_085, name: Veltlin, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_086, name: Etschtal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_087, name: Passeiertal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_088, name: Ultental, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_089, name: Sarntal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_090, name: Gadertal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_091, name: Villnößtal, aliase: [ Villnosstal ], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_092, name: Antholzertal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_093, name: Gsieser Tal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_094, name: Martelltal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_095, name: Schnalstal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_096, name: Chamonix-Tal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_097, name: Isèretal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.08_098, name: Sočatal, aliase: [], pv_monat: null, status: Aktivno }

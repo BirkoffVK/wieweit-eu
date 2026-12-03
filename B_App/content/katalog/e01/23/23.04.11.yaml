@@ -1,0 +1,208 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 23.04.11
+edition: "01"
+gruppe: "23"
+untergruppe: "23.04"
+frage: Nenne eine bekannte Persönlichkeit aus der deutschen Geschichte.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+status_katalog: Spremno
+quelle: 23 Politik & Geschichte - prosirena verzija.xlsx#23.04
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+entfernt:
+  - code: 23.04.07_041
+    name: Adolf Hitler
+  - code: 23.04.07_042
+    name: Joseph Goebbels
+  - code: 23.04.07_043
+    name: Heinrich Himmler
+frage_quelle: Nenne eine bekannte Persönlichkeit aus der deutschen Geschichte.
+entstanden:
+  aus: 23.04.07
+  prolaz: p1
+antworten:
+  - { code: 23.04.11_114, name: Friedrich Merz, aliase: [], pv_monat: 84675, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_068, name: Adolf Hitler, aliase: [], pv_monat: 81525, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_133, name: Wolf Biermann, aliase: [], pv_monat: 74970, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_069, name: Hermann Göring, aliase: [], pv_monat: 57615, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_043, name: Thomas Mann, aliase: [], pv_monat: 53085, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_015, name: Albert Einstein, aliase: [], pv_monat: 50580, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_101, name: Angela Merkel, aliase: [], pv_monat: 44070, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_117, name: Frank-Walter Steinmeier, aliase: [], pv_monat: 43305, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_040, name: Konrad Adenauer, aliase: [], pv_monat: 43275, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_070, name: Joseph Goebbels, aliase: [], pv_monat: 40875, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_001, name: Otto von Bismarck, aliase: [], pv_monat: 40185, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_002, name: Johann Wolfgang von Goethe, aliase: [], pv_monat: 39885, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_119, name: Franz Josef Strauß, aliase: [], pv_monat: 38850, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_004, name: Martin Luther, aliase: [], pv_monat: 38220, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_103, name: Willy Brandt, aliase: [], pv_monat: 37725, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_030, name: Karl der Große, aliase: [], pv_monat: 37395, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_071, name: Heinrich Himmler, aliase: [], pv_monat: 35310, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_104, name: Helmut Schmidt, aliase: [], pv_monat: 34395, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_152, name: Rudolf Heß, aliase: [], pv_monat: 33600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_037, name: Paul von Hindenburg, aliase: [], pv_monat: 30945, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_158, name: Hannah Arendt, aliase: [], pv_monat: 30660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_011, name: Karl Marx, aliase: [], pv_monat: 30525, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_154, name: Adolf Eichmann, aliase: [], pv_monat: 29460, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_155, name: Reinhard Heydrich, aliase: [], pv_monat: 29355, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_106, name: Erich Honecker, aliase: [], pv_monat: 29220, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_008, name: Ludwig van Beethoven, aliase: [], pv_monat: 29070, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_010, name: Friedrich Nietzsche, aliase: [], pv_monat: 28005, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_029, name: Friedrich der Große, aliase: [], artikel: Friedrich II. (Preußen), pv_monat: 27990, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_046, name: Bertolt Brecht, aliase: [], pv_monat: 27120, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_007, name: Johann Sebastian Bach, aliase: [], pv_monat: 25980, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_151, name: Erwin Rommel, aliase: [], pv_monat: 24900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_039, name: Gustav Stresemann, aliase: [], pv_monat: 24345, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_105, name: Gerhard Schröder, aliase: [], pv_monat: 24300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_013, name: Immanuel Kant, aliase: [], pv_monat: 24165, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_035, name: Rosa Luxemburg, aliase: [], pv_monat: 24150, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_102, name: Helmut Kohl, aliase: [], pv_monat: 22980, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_156, name: Anne Frank, aliase: [], pv_monat: 22485, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_054, name: Hermann Hesse, aliase: [], pv_monat: 21840, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_153, name: Albert Speer, aliase: [], pv_monat: 21765, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_003, name: Friedrich Schiller, aliase: [], pv_monat: 21360, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_045, name: Erich Kästner, aliase: [], pv_monat: 20355, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_034, name: Claus Schenk Graf von Stauffenberg, aliase: [], pv_monat: 20250, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_079, name: Rainer Maria Rilke, aliase: [], pv_monat: 20040, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_116, name: Joachim Gauck, aliase: [], pv_monat: 19725, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_137, name: Otto der Große, aliase: [], artikel: Otto I. (HRR), pv_monat: 19605, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_047, name: Marlene Dietrich, aliase: [], pv_monat: 19590, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_063, name: Oskar Schindler, aliase: [], pv_monat: 19485, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_062, name: Dietrich Bonhoeffer, aliase: [], pv_monat: 19095, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_009, name: Richard Wagner, aliase: [], pv_monat: 19080, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_073, name: Ernst Thälmann, aliase: [], pv_monat: 19005, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_031, name: Friedrich Barbarossa, aliase: [], artikel: Friedrich I. (HRR), pv_monat: 18285, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_074, name: Franz von Papen, aliase: [], pv_monat: 18270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_053, name: Heinrich Heine, aliase: [], pv_monat: 17565, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_172, name: Franz Beckenbauer, aliase: [], pv_monat: 17475, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_006, name: Albrecht Dürer, aliase: [], pv_monat: 16710, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_081, name: Georg Friedrich Händel, aliase: [], pv_monat: 16620, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_051, name: Hildegard von Bingen, aliase: [], pv_monat: 15840, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_157, name: Leni Riefenstahl, aliase: [], pv_monat: 15615, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_032, name: Sophie Scholl, aliase: [], pv_monat: 15540, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_061, name: Werner Heisenberg, aliase: [], pv_monat: 15540, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_113, name: Olaf Scholz, aliase: [], pv_monat: 15285, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_052, name: Brüder Grimm, aliase: [], pv_monat: 15090, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_115, name: Theodor Heuss, aliase: [], pv_monat: 15060, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_110, name: Wernher von Braun, aliase: [], pv_monat: 14805, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_111, name: Ludwig Erhard, aliase: [], pv_monat: 14790, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_021, name: Carl Friedrich Gauß, aliase: [], pv_monat: 14610, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_108, name: Richard von Weizsäcker, aliase: [], pv_monat: 14610, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_019, name: Alexander von Humboldt, aliase: [], pv_monat: 14310, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_107, name: Walter Ulbricht, aliase: [], pv_monat: 14220, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_125, name: Erich Mielke, aliase: [], pv_monat: 13785, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_134, name: Günter Grass, aliase: [], pv_monat: 13155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_112, name: Kurt Georg Kiesinger, aliase: [], pv_monat: 13125, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_017, name: Robert Koch, aliase: [], pv_monat: 13110, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_058, name: Caspar David Friedrich, aliase: [], pv_monat: 12900, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_080, name: Felix Mendelssohn Bartholdy, aliase: [], pv_monat: 12645, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_123, name: Wolfgang Schäuble, aliase: [], pv_monat: 12555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_124, name: Egon Krenz, aliase: [], pv_monat: 12480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_005, name: Johannes Gutenberg, aliase: [], pv_monat: 12405, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_127, name: Ulrike Meinhof, aliase: [], pv_monat: 12360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_038, name: Friedrich Ebert, aliase: [], pv_monat: 12165, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_120, name: Joschka Fischer, aliase: [], pv_monat: 12135, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_087, name: Karl May, aliase: [], pv_monat: 12120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_050, name: Gottfried Wilhelm Leibniz, aliase: [], pv_monat: 12105, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_077, name: Theodor Fontane, aliase: [], pv_monat: 12090, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_042, name: Kurt Tucholsky, aliase: [], pv_monat: 11880, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 23.04.11_166, name: Albert Schweitzer, aliase: [], pv_monat: 11805, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_055, name: Johannes Brahms, aliase: [], pv_monat: 11715, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_014, name: Georg Wilhelm Friedrich Hegel, aliase: [], pv_monat: 11685, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_126, name: Rudi Dutschke, aliase: [], pv_monat: 11565, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_064, name: Georg Elser, aliase: [], pv_monat: 11310, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_170, name: Max Schmeling, aliase: [], pv_monat: 11055, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_135, name: Heinrich Böll, aliase: [], pv_monat: 10815, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_056, name: Robert Schumann, aliase: [], pv_monat: 10710, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_138, name: Arminius, aliase: [ Hermann der Cherusker ], pv_monat: 10395, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_109, name: Konrad Zuse, aliase: [], pv_monat: 10080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_085, name: Emil von Behring, aliase: [], pv_monat: 9975, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_118, name: Hans-Dietrich Genscher, aliase: [], pv_monat: 9840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_059, name: Käthe Kollwitz, aliase: [], pv_monat: 9750, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_044, name: Heinrich Mann, aliase: [], pv_monat: 9705, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_128, name: Andreas Baader, aliase: [], pv_monat: 9555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_129, name: Petra Kelly, aliase: [], pv_monat: 9555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_083, name: Richard Strauss, aliase: [], pv_monat: 9240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_012, name: Friedrich Engels, aliase: [], pv_monat: 9210, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_049, name: Johannes Kepler, aliase: [], pv_monat: 9045, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_145, name: Gebhard Leberecht von Blücher, aliase: [ Blücher ], pv_monat: 8955, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_093, name: Max Weber, aliase: [], pv_monat: 8940, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_089, name: Gotthold Ephraim Lessing, aliase: [], pv_monat: 8805, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_078, name: Gerhart Hauptmann, aliase: [], pv_monat: 8760, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_136, name: Heinrich der Löwe, aliase: [], pv_monat: 8550, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_041, name: Walther Rathenau, aliase: [], pv_monat: 8400, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 23.04.11_146, name: Carl von Clausewitz, aliase: [], pv_monat: 8400, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_075, name: Georg Büchner, aliase: [], pv_monat: 8310, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_088, name: Wilhelm Busch, aliase: [], pv_monat: 7950, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_016, name: Max Planck, aliase: [], pv_monat: 7845, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_036, name: Karl Liebknecht, aliase: [], pv_monat: 7785, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_076, name: Joseph von Eichendorff, aliase: [], pv_monat: 7695, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_168, name: Clara Zetkin, aliase: [], pv_monat: 7485, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_048, name: Wilhelm Conrad Röntgen, aliase: [], pv_monat: 7395, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_169, name: Beate Uhse, aliase: [], pv_monat: 7350, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_057, name: Clara Schumann, aliase: [], pv_monat: 7185, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_027, name: Ferdinand Porsche, aliase: [], pv_monat: 6990, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_141, name: Walther von der Vogelweide, aliase: [], pv_monat: 6675, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_060, name: Otto Hahn, aliase: [], pv_monat: 6450, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_018, name: Paul Ehrlich, aliase: [], pv_monat: 6405, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_024, name: Carl Benz, aliase: [], pv_monat: 6405, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_121, name: Herbert Wehner, aliase: [], pv_monat: 6375, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_140, name: Meister Eckhart, aliase: [], pv_monat: 6195, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_130, name: Kurt Schumacher, aliase: [], pv_monat: 6075, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_167, name: Martin Niemöller, aliase: [], pv_monat: 6045, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_086, name: Otto Lilienthal, aliase: [], pv_monat: 5925, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_149, name: Friedrich Ludwig Jahn, aliase: [ Turnvater Jahn ], pv_monat: 5685, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_097, name: Novalis, aliase: [], pv_monat: 5640, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_098, name: August Bebel, aliase: [], pv_monat: 5580, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_160, name: Heinrich Schliemann, aliase: [], pv_monat: 5550, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_020, name: Wilhelm von Humboldt, aliase: [], pv_monat: 5490, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_090, name: Johann Gottfried Herder, aliase: [], pv_monat: 5370, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_122, name: Egon Bahr, aliase: [], pv_monat: 5325, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_132, name: Lothar de Maizière, aliase: [], pv_monat: 5250, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_161, name: Levi Strauss, aliase: [], pv_monat: 5010, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_091, name: Philipp Melanchthon, aliase: [], pv_monat: 4980, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_162, name: Adolf Dassler, aliase: [ Adi Dassler ], pv_monat: 4950, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_023, name: Werner von Siemens, aliase: [], pv_monat: 4845, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_026, name: Rudolf Diesel, aliase: [], pv_monat: 4740, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_171, name: Fritz Walter, aliase: [], pv_monat: 4725, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_072, name: Philipp Scheidemann, aliase: [], pv_monat: 4575, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_092, name: Thomas Müntzer, aliase: [], pv_monat: 4545, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_148, name: Ferdinand Lassalle, aliase: [], pv_monat: 4245, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_147, name: Gerhard von Scharnhorst, aliase: [], pv_monat: 3900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_082, name: Carl Maria von Weber, aliase: [], pv_monat: 3870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_094, name: Robert Bosch, aliase: [], pv_monat: 3795, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_131, name: Ernst Reuter, aliase: [], pv_monat: 3780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_159, name: Emmy Noether, aliase: [], pv_monat: 3765, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_033, name: Hans Scholl, aliase: [], pv_monat: 3720, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_139, name: Albertus Magnus, aliase: [], pv_monat: 3540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_067, name: Ferdinand von Zeppelin, aliase: [], pv_monat: 3285, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_025, name: Gottlieb Daimler, aliase: [], pv_monat: 3255, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_150, name: Robert Blum, aliase: [], pv_monat: 3240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_022, name: Heinrich Hertz, aliase: [], pv_monat: 2985, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.11_095, name: Alfred Krupp, aliase: [], pv_monat: 2835, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_165, name: Hugo Junkers, aliase: [], pv_monat: 2280, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_163, name: Nicolaus Otto, aliase: [], pv_monat: 1950, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_164, name: Wilhelm Maybach, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_084, name: Robert Bunsen, aliase: [], artikel: Robert Wilhelm Bunsen, pv_monat: 1230, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_028, name: Wilhelm II., aliase: [], pv_monat: 15000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.04.11_065, name: Wilhelm I., aliase: [], pv_monat: 9000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.04.11_066, name: Ludwig II., aliase: [], pv_monat: 9000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.04.11_096, name: Carl Zeiss, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_099, name: Karl V., aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_100, name: Maximilian I., aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_142, name: Friedrich Wilhelm I., aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_143, name: Königin Luise, aliase: [ Luise von Preußen ], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.04.11_144, name: Freiherr vom Stein, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

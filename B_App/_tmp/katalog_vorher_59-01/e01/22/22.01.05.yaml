@@ -1,0 +1,48 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 22.01.05
+edition: "01"
+gruppe: "22"
+untergruppe: "22.01"
+frage: Nenne ein chemisches Element, das nach einem Land, Kontinent oder Planeten benannt ist.
+grenzen: null
+bereich: null
+typ: null
+komplett: true
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2027-01-01
+    spiel: de
+    tag: 47
+status_katalog: Spremno
+quelle: 22 Wissenschaft, Forschung & Entdeckungen - prosirena verzija.xlsx#22.01
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 5
+frage_quelle: Nenne ein chemisches Element, das nach einem Land, Kontinent oder Planeten benannt ist.
+antworten:
+  - { code: 22.01.05_017, name: Kupfer, aliase: [], pv_monat: 8910, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.05_012, name: Uran, aliase: [], pv_monat: 7365, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.05_014, name: Helium, aliase: [], pv_monat: 6900, pv_quelle: wiki, status: Neaktivno }
+  - { code: 22.01.05_011, name: Plutonium, aliase: [], pv_monat: 5115, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.05_015, name: Selen, aliase: [], pv_monat: 3660, pv_quelle: wiki, status: Neaktivno }
+  - { code: 22.01.05_002, name: Polonium, aliase: [], pv_monat: 3450, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.05_016, name: Gallium, aliase: [], pv_monat: 3030, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.05_001, name: Germanium, aliase: [], pv_monat: 2415, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.05_018, name: Cer, aliase: [ Cerium ], pv_monat: 2370, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.01.05_013, name: Tellur, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 22.01.05_004, name: Ruthenium, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.05_007, name: Americium, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.05_003, name: Francium, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.05_005, name: Scandium, aliase: [], pv_monat: 945, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.05_010, name: Neptunium, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.05_006, name: Europium, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.05_008, name: Nihonium, aliase: [], pv_monat: 525, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 22.01.05_009, name: Copernicium, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Neaktivno }

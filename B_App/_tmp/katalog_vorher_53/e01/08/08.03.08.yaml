@@ -1,0 +1,88 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 08.03.08
+edition: "01"
+gruppe: "08"
+untergruppe: "08.03"
+frage: Nenne ein Zubehör zum Grillen im Garten.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 08 Küche, Haushalt & Garten - prosirena verzija.xlsx#08.03
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne ein Zubehör zum Grillen im Garten.
+antworten:
+  - { code: 08.03.08_001, name: Grillzange, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_002, name: Grillbesteck, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_003, name: Grillbürste, aliase: [ Grillburste ], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_004, name: Grillrost, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_005, name: Grillkohle, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_006, name: Holzkohle, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_007, name: Grillanzünder, aliase: [ Grillanzunder ], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_008, name: Anzündkamin, aliase: [ Anzundkamin ], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_009, name: Grillhandschuh, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_010, name: Fleischthermometer, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_011, name: Grillschale, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_012, name: Grillpfanne, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_013, name: Grillspieß, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_014, name: Grillgabel, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_015, name: Grillwender, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_016, name: Grillmatte, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_017, name: Grillabdeckung, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_018, name: Marinierpinsel, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_019, name: Räucherchips, aliase: [ Raucherchips ], pv_monat: 843, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 08.03.08_020, name: Grillkorb, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_021, name: Grillplatte, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_022, name: Grilllicht, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 08.03.08_023, name: Grillthermometer, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_024, name: Kohlezange, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_025, name: Fettauffangschale, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_026, name: Grillbriketts, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_027, name: Gasflasche, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_028, name: Druckminderer, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_029, name: Gasschlauch, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_030, name: Feuerzeug, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_031, name: Stabfeuerzeug, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_032, name: Streichhölzer, aliase: [ Streichholzer ], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_033, name: Blasebalg, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_034, name: Grillschürze, aliase: [ Grillschurze ], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_035, name: Alufolie, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_036, name: Aluschale, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_037, name: Pizzastein, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_038, name: Plancha, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_039, name: Gusseisenplatte, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_040, name: Dutch Oven, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_041, name: Drehspieß, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_042, name: Rotisserie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_043, name: Hähnchenhalter, aliase: [ Hahnchenhalter ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_044, name: Spareribs-Halter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_045, name: Burgerpresse, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_046, name: Gemüsekorb, aliase: [ Gemusekorb ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_047, name: Fischhalter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_048, name: Fischzange, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_049, name: Räucherbox, aliase: [ Raucherbox ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_050, name: Räucherbrett, aliase: [ Raucherbrett ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_051, name: Zedernholzbrett, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_052, name: Smoker-Box, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_053, name: Grillmesser, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_054, name: Schneidebrett, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_055, name: Fleischkrallen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_056, name: Pulled-Pork-Krallen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_057, name: Grillreiniger, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_058, name: Aschesauger, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_059, name: Ascheeimer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_060, name: Kohleschaufel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_061, name: Warmhalterost, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.03.08_062, name: Windschutz, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

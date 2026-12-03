@@ -1,0 +1,333 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 10.02.11
+edition: "01"
+gruppe: "10"
+untergruppe: "10.02"
+frage: Nenne ein bekanntes Automodell.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+status_katalog: Spremno
+quelle: 10 Auto, Technik & Elektronik - prosirena verzija.xlsx#10.02
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne ein bekanntes Automodell.
+entstanden:
+  aus: 10.02.04
+  prolaz: p1
+antworten:
+  - { code: 10.02.11_020, name: BMW 3er, aliase: [], pv_monat: 26535, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_022, name: BMW 5er, aliase: [], pv_monat: 21825, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_002, name: Mercedes-Benz E-Klasse, aliase: [], pv_monat: 21090, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_096, name: E-Klasse, aliase: [ Mercedes E-Klasse ], artikel: Mercedes-Benz E-Klasse, pv_monat: 21090, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_001, name: Mercedes-Benz C-Klasse, aliase: [], pv_monat: 20700, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_095, name: C-Klasse, aliase: [ Mercedes C-Klasse ], artikel: Mercedes-Benz C-Klasse, pv_monat: 20700, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_018, name: BMW 1er, aliase: [], pv_monat: 16530, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_038, name: Audi A6, aliase: [], pv_monat: 15780, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_112, name: Porsche 911, aliase: [ "911" ], pv_monat: 15240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_302, name: VW Polo GTI, aliase: [], artikel: VW Polo, pv_monat: 14790, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_006, name: Mercedes-Benz G-Klasse, aliase: [], pv_monat: 14370, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 10.02.11_099, name: G-Klasse, aliase: [ Mercedes G-Klasse ], artikel: Mercedes-Benz G-Klasse, pv_monat: 14370, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_130, name: ID.3, aliase: [ VW ID.3 ], artikel: VW ID.3, pv_monat: 14220, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_117, name: Ford Focus, aliase: [], pv_monat: 13935, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_301, name: VW Golf GTI, aliase: [ Golf GTI ], artikel: VW Golf, pv_monat: 13770, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_220, name: Renault Twingo, aliase: [ Twingo ], pv_monat: 13515, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_025, name: BMW X3, aliase: [], pv_monat: 12750, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_035, name: Audi A3, aliase: [], pv_monat: 12585, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_023, name: BMW 7er, aliase: [], pv_monat: 12540, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_026, name: BMW X5, aliase: [], pv_monat: 12405, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_003, name: Mercedes-Benz S-Klasse, aliase: [], pv_monat: 12375, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_097, name: S-Klasse, aliase: [ Mercedes S-Klasse ], artikel: Mercedes-Benz S-Klasse, pv_monat: 12375, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_119, name: Tesla Model 3, aliase: [], pv_monat: 12150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_073, name: BMW i5, aliase: [], artikel: BMW G60, pv_monat: 11685, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_120, name: Toyota Corolla, aliase: [], pv_monat: 11430, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_124, name: Skoda Octavia, aliase: [], artikel: Škoda Octavia, pv_monat: 11355, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_004, name: Mercedes-Benz A-Klasse, aliase: [], pv_monat: 11070, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_098, name: A-Klasse, aliase: [ Mercedes A-Klasse ], artikel: Mercedes-Benz A-Klasse, pv_monat: 11070, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_125, name: Ford Mustang, aliase: [ Mustang ], pv_monat: 11040, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_268, name: Tesla Model Y, aliase: [ Model Y ], pv_monat: 10920, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_211, name: Skoda Enyaq, aliase: [ Enyaq ], artikel: Škoda Enyaq, pv_monat: 10470, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_126, name: Tiguan, aliase: [ VW Tiguan ], artikel: VW Tiguan, pv_monat: 10215, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_024, name: BMW X1, aliase: [], pv_monat: 9990, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_009, name: Mercedes-Benz GLC, aliase: [], pv_monat: 9870, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_029, name: BMW i3, aliase: [], pv_monat: 9675, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_285, name: DeLorean DMC-12, aliase: [ DeLorean ], pv_monat: 9555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_037, name: Audi A5, aliase: [], pv_monat: 9285, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_036, name: Audi A4, aliase: [], artikel: Audi 80/A4, pv_monat: 9255, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_091, name: Audi 80, aliase: [], artikel: Audi 80/A4, pv_monat: 9255, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_131, name: ID.4, aliase: [ VW ID.4 ], artikel: VW ID.4, pv_monat: 9105, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_122, name: Smart Fortwo, aliase: [], pv_monat: 9075, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_054, name: Mercedes-Benz EQV, aliase: [], artikel: Mercedes-Benz Baureihe 447, pv_monat: 9030, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_118, name: Ford Fiesta, aliase: [], pv_monat: 8985, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_017, name: Mercedes-Benz Sprinter, aliase: [], pv_monat: 8970, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_194, name: Mazda MX-5, aliase: [ MX-5 ], pv_monat: 8955, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_166, name: Porsche Cayenne, aliase: [ Cayenne ], pv_monat: 8940, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_168, name: Porsche Panamera, aliase: [ Panamera ], pv_monat: 8850, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_007, name: Mercedes-Benz CLA, aliase: [], pv_monat: 8760, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_235, name: Citroën 2CV, aliase: [ Ente ], pv_monat: 8715, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_177, name: Toyota RAV4, aliase: [ RAV4 ], pv_monat: 8400, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_076, name: BMW iX1, aliase: [], artikel: BMW U11, pv_monat: 8325, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_030, name: BMW i4, aliase: [], artikel: BMW G22, pv_monat: 8145, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_128, name: Touareg, aliase: [ VW Touareg ], artikel: VW Touareg, pv_monat: 8100, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_264, name: Volvo V70, aliase: [], pv_monat: 8040, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_153, name: Ford Mondeo, aliase: [ Mondeo ], pv_monat: 8010, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_178, name: Toyota Land Cruiser, aliase: [ Land Cruiser ], pv_monat: 7965, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_244, name: Fiat Panda, aliase: [ Panda ], pv_monat: 7920, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_082, name: Audi Q4 e-tron, aliase: [], pv_monat: 7890, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_040, name: Audi A8, aliase: [], pv_monat: 7740, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_202, name: Hyundai Ioniq 5, aliase: [], pv_monat: 7740, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_133, name: VW up!, aliase: [], artikel: VW Up, pv_monat: 7620, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_271, name: Range Rover, aliase: [], pv_monat: 7605, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_116, name: Opel Corsa, aliase: [], pv_monat: 7440, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_282, name: Trabant, aliase: [ Trabi, Trabant 601 ], artikel: Trabant (Pkw), pv_monat: 7395, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_266, name: Tesla Model S, aliase: [ Model S ], pv_monat: 7335, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_140, name: Caddy, aliase: [ VW Caddy ], artikel: VW Caddy, pv_monat: 7305, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_184, name: Honda Civic, aliase: [ Civic ], pv_monat: 7290, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_046, name: Audi TT, aliase: [], pv_monat: 7245, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_169, name: Porsche Taycan, aliase: [ Taycan ], pv_monat: 7185, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_208, name: Skoda Fabia, aliase: [ Fabia ], artikel: Škoda Fabia, pv_monat: 7140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_005, name: Mercedes-Benz B-Klasse, aliase: [], pv_monat: 7125, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_170, name: Porsche Boxster, aliase: [ Boxster ], pv_monat: 7050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_115, name: Opel Astra, aliase: [], artikel: Opel Kadett/Astra, pv_monat: 7020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_142, name: Opel Kadett, aliase: [ Kadett ], artikel: Opel Kadett/Astra, pv_monat: 7020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_219, name: Cupra Born, aliase: [], pv_monat: 7020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_043, name: Audi Q5, aliase: [], pv_monat: 6990, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_033, name: BMW M5, aliase: [], pv_monat: 6750, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_089, name: Audi RS6, aliase: [], pv_monat: 6735, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_012, name: Mercedes-Benz SL, aliase: [], artikel: Mercedes-Benz SL-Klasse, pv_monat: 6720, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_074, name: BMW i7, aliase: [], artikel: BMW G70, pv_monat: 6600, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_287, name: Bugatti Chiron, aliase: [ Chiron ], pv_monat: 6600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_129, name: T-Roc, aliase: [ VW T-Roc ], artikel: VW T-Roc, pv_monat: 6555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_154, name: Ford Kuga, aliase: [ Kuga ], pv_monat: 6555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_209, name: Skoda Superb, aliase: [ Superb ], artikel: Škoda Superb, pv_monat: 6540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_010, name: Mercedes-Benz GLE, aliase: [], pv_monat: 6480, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_236, name: Citroën DS, aliase: [ DS ], pv_monat: 6450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_214, name: Seat Ibiza, aliase: [ Ibiza ], pv_monat: 6405, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_175, name: Toyota Yaris, aliase: [ Yaris ], pv_monat: 6375, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_249, name: Fiat Ducato, aliase: [ Ducato ], pv_monat: 6285, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_172, name: Porsche 944, aliase: [], pv_monat: 6240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_254, name: Ferrari Testarossa, aliase: [ Testarossa ], pv_monat: 6240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_253, name: Ferrari F40, aliase: [], pv_monat: 6165, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_044, name: Audi Q7, aliase: [], pv_monat: 6150, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_243, name: Dacia Spring, aliase: [], pv_monat: 6150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_021, name: BMW 4er, aliase: [], pv_monat: 6090, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_263, name: Volvo XC60, aliase: [], pv_monat: 6075, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_160, name: Ford Transit, aliase: [ Transit ], pv_monat: 6045, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_019, name: BMW 2er, aliase: [], pv_monat: 6015, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_008, name: Mercedes-Benz CLS, aliase: [], pv_monat: 5940, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_127, name: Touran, aliase: [ VW Touran ], artikel: VW Touran, pv_monat: 5790, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_240, name: Dacia Duster, aliase: [ Duster ], pv_monat: 5745, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_200, name: Hyundai Tucson, aliase: [], pv_monat: 5730, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_293, name: Suzuki Swift, aliase: [], pv_monat: 5700, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_179, name: Toyota Supra, aliase: [ Supra ], pv_monat: 5685, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_270, name: Land Rover Defender, aliase: [ Defender ], pv_monat: 5595, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_143, name: Opel Manta, aliase: [ Manta ], pv_monat: 5580, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_256, name: Lamborghini Countach, aliase: [ Countach ], pv_monat: 5580, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_195, name: Mazda CX-5, aliase: [], pv_monat: 5505, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_032, name: BMW M3, aliase: [], pv_monat: 5460, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_183, name: Toyota Hilux, aliase: [ Hilux ], pv_monat: 5460, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_139, name: Arteon, aliase: [ VW Arteon ], artikel: VW Arteon, pv_monat: 5445, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_055, name: Mercedes-Benz CLE, aliase: [], artikel: Mercedes-Benz Baureihe 236, pv_monat: 5430, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_078, name: BMW M2, aliase: [], pv_monat: 5415, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_215, name: Seat Leon, aliase: [ Leon ], pv_monat: 5370, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_075, name: BMW i8, aliase: [], pv_monat: 5355, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_121, name: Renault Clio, aliase: [], pv_monat: 5325, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_241, name: Dacia Sandero, aliase: [ Sandero ], pv_monat: 5280, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_212, name: Skoda Karoq, aliase: [ Karoq ], artikel: Škoda Karoq, pv_monat: 5265, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_262, name: Volvo XC90, aliase: [], pv_monat: 5265, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_132, name: ID. Buzz, aliase: [ VW ID. Buzz ], artikel: VW ID. Buzz, pv_monat: 5250, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_157, name: Ford Escort, aliase: [ Escort ], pv_monat: 5250, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_269, name: Tesla Cybertruck, aliase: [ Cybertruck ], pv_monat: 5235, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_028, name: BMW Z4, aliase: [], pv_monat: 5220, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_237, name: Citroën C3, aliase: [], pv_monat: 5205, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_274, name: Jeep Grand Cherokee, aliase: [ Grand Cherokee ], pv_monat: 5145, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_077, name: BMW iX3, aliase: [], pv_monat: 5115, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_049, name: Mercedes-Benz GLA, aliase: [], pv_monat: 5100, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_047, name: Audi R8, aliase: [], pv_monat: 4980, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 10.02.11_162, name: Ford Ranger, aliase: [], pv_monat: 4980, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_087, name: Audi RS3, aliase: [], pv_monat: 4935, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_146, name: Opel Zafira, aliase: [ Zafira ], pv_monat: 4920, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_294, name: Suzuki Jimny, aliase: [ Jimny ], pv_monat: 4890, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_303, name: VW T-Cross, aliase: [], pv_monat: 4890, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_222, name: Renault Zoe, aliase: [ Zoe ], pv_monat: 4875, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_042, name: Audi Q3, aliase: [], pv_monat: 4830, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_189, name: Nissan Micra, aliase: [ Micra ], pv_monat: 4740, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_065, name: BMW 6er, aliase: [], pv_monat: 4725, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_304, name: VW Taigo, aliase: [], pv_monat: 4725, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_217, name: Seat Ateca, aliase: [], pv_monat: 4695, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_034, name: Audi A1, aliase: [], pv_monat: 4680, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_198, name: Hyundai i20, aliase: [], pv_monat: 4665, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_226, name: Renault 4, aliase: [ R4 ], pv_monat: 4635, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_186, name: Honda Jazz, aliase: [], pv_monat: 4560, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_201, name: Hyundai Kona, aliase: [], pv_monat: 4560, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_190, name: Nissan Qashqai, aliase: [ Qashqai ], pv_monat: 4530, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_083, name: Audi Q6 e-tron, aliase: [], pv_monat: 4500, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_048, name: Audi e-tron GT, aliase: [], pv_monat: 4485, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_163, name: Ford F-150, aliase: [], artikel: Ford F-Serie, pv_monat: 4470, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_156, name: Ford Capri, aliase: [ Capri ], pv_monat: 4455, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_173, name: Porsche 356, aliase: [], pv_monat: 4425, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_167, name: Porsche Macan, aliase: [ Macan ], pv_monat: 4380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_071, name: BMW Z3, aliase: [], pv_monat: 4350, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_084, name: Audi Q8 e-tron, aliase: [], pv_monat: 4350, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_135, name: VW Bus, aliase: [ Bulli ], artikel: VW-Bus, pv_monat: 4350, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_290, name: Mercedes-Benz 300 SL, aliase: [ Flügeltürer ], artikel: Mercedes-Benz W 198, pv_monat: 4350, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_045, name: Audi Q8, aliase: [], pv_monat: 4335, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_090, name: Audi RS Q8, aliase: [], artikel: Audi Q8, pv_monat: 4335, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_210, name: Skoda Kodiaq, aliase: [ Kodiaq ], artikel: Škoda Kodiaq, pv_monat: 4335, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_080, name: BMW M8, aliase: [], artikel: BMW G15, pv_monat: 4320, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_102, name: BMW M1, aliase: [], pv_monat: 4305, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_174, name: BMW Isetta, aliase: [ Isetta ], pv_monat: 4275, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_260, name: Lamborghini Urus, aliase: [ Urus ], pv_monat: 4170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_286, name: Bugatti Veyron, aliase: [ Veyron ], artikel: Bugatti Veyron 16.4, pv_monat: 4170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_296, name: Mitsubishi Pajero, aliase: [ Pajero ], pv_monat: 4140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_141, name: Lupo, aliase: [ VW Lupo ], artikel: VW Lupo, pv_monat: 4125, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_181, name: Toyota Aygo, aliase: [ Aygo ], pv_monat: 4125, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_300, name: Mini Countryman, aliase: [], pv_monat: 4125, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_056, name: Mercedes-Benz SLK, aliase: [], pv_monat: 4110, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_088, name: Audi RS4, aliase: [], pv_monat: 4110, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_105, name: Audi RS5, aliase: [], pv_monat: 4095, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_247, name: Fiat Multipla, aliase: [ Multipla ], pv_monat: 4095, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_086, name: Audi S4, aliase: [], pv_monat: 4080, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_259, name: Lamborghini Aventador, aliase: [ Aventador ], pv_monat: 4080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_223, name: Renault Kangoo, aliase: [ Kangoo ], pv_monat: 4065, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_031, name: BMW iX, aliase: [], pv_monat: 4050, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_298, name: Subaru Impreza, aliase: [ Impreza ], pv_monat: 4050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_191, name: Nissan GT-R, aliase: [], pv_monat: 4020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_258, name: Lamborghini Huracán, aliase: [ Huracan ], pv_monat: 4020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_094, name: Audi Quattro, aliase: [], artikel: Audi quattro, pv_monat: 4005, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_159, name: Ford Granada, aliase: [], pv_monat: 3960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_176, name: Toyota Prius, aliase: [ Prius ], pv_monat: 3960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_279, name: Dodge Challenger, aliase: [], pv_monat: 3960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_060, name: Mercedes-Benz Vito, aliase: [], pv_monat: 3945, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_164, name: Ford Model T, aliase: [ Tin Lizzie ], artikel: Ford Modell T, pv_monat: 3945, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_199, name: Hyundai i30, aliase: [], pv_monat: 3945, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_041, name: Audi Q2, aliase: [], pv_monat: 3915, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_277, name: Chevrolet Camaro, aliase: [ Camaro ], pv_monat: 3915, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_205, name: Kia Sportage, aliase: [], pv_monat: 3900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_278, name: Chevrolet Impala, aliase: [ Impala ], pv_monat: 3900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_144, name: Opel Insignia, aliase: [ Insignia ], pv_monat: 3885, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_059, name: Mercedes-Benz GLK, aliase: [], artikel: Mercedes-Benz X 204, pv_monat: 3855, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_187, name: Honda CR-V, aliase: [], pv_monat: 3810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_280, name: Dodge Charger, aliase: [], pv_monat: 3795, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_299, name: Subaru Forester, aliase: [], pv_monat: 3750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_113, name: Fiat 500, aliase: [], pv_monat: 3720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_050, name: Mercedes-Benz GLB, aliase: [], pv_monat: 3690, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_180, name: Toyota Camry, aliase: [], pv_monat: 3675, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_014, name: Mercedes-Benz V-Klasse, aliase: [], pv_monat: 3660, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_147, name: Opel Mokka, aliase: [ Mokka ], pv_monat: 3660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_066, name: BMW 8er, aliase: [], pv_monat: 3630, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_276, name: Chevrolet Corvette, aliase: [ Corvette ], pv_monat: 3630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_197, name: Hyundai i10, aliase: [], pv_monat: 3600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_104, name: Audi S5, aliase: [], pv_monat: 3570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_188, name: Honda NSX, aliase: [], pv_monat: 3510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_281, name: Dodge Viper, aliase: [ Viper ], pv_monat: 3450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_039, name: Audi A7, aliase: [], pv_monat: 3420, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_106, name: Audi RS7, aliase: [], artikel: Audi A7, pv_monat: 3420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_100, name: Mercedes-Benz SLS AMG, aliase: [ SLS AMG ], pv_monat: 3390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_231, name: Peugeot 3008, aliase: [], pv_monat: 3390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_092, name: Audi 100, aliase: [], pv_monat: 3375, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_207, name: Kia EV6, aliase: [], pv_monat: 3375, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_228, name: Peugeot 206, aliase: [], pv_monat: 3375, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_085, name: Audi S3, aliase: [], pv_monat: 3360, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_283, name: Wartburg 353, aliase: [], pv_monat: 3360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_261, name: Lamborghini Murciélago, aliase: [ Murcielago ], pv_monat: 3345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_273, name: Jeep Wrangler, aliase: [ Wrangler ], pv_monat: 3315, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_284, name: Lada Niva, aliase: [ Niva ], artikel: WAS-2121 Niwa, pv_monat: 3285, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_239, name: Citroën Berlingo, aliase: [ Berlingo ], pv_monat: 3270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_265, name: Volvo 240, aliase: [], pv_monat: 3255, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_057, name: Mercedes-Benz SLC, aliase: [], artikel: Mercedes-Benz R 172, pv_monat: 3225, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_229, name: Peugeot 205, aliase: [], pv_monat: 3210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_289, name: Jaguar E-Type, aliase: [ E-Type ], pv_monat: 3195, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_216, name: Seat Arona, aliase: [], pv_monat: 3180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_149, name: Opel Calibra, aliase: [ Calibra ], pv_monat: 3090, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_185, name: Honda Accord, aliase: [], pv_monat: 3090, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_224, name: Renault Scénic, aliase: [ Scenic ], pv_monat: 3075, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_069, name: BMW X7, aliase: [], pv_monat: 3060, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_297, name: Mitsubishi Lancer Evolution, aliase: [ Lancer Evo ], artikel: Mitsubishi Lancer, pv_monat: 3060, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_137, name: Jetta, aliase: [ VW Jetta ], artikel: VW Jetta, pv_monat: 3030, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_171, name: Porsche Cayman, aliase: [ Cayman ], pv_monat: 3030, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_192, name: Nissan Leaf, aliase: [], pv_monat: 3015, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_221, name: Renault Mégane, aliase: [ Megane ], pv_monat: 3000, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_257, name: Lamborghini Diablo, aliase: [ Diablo ], pv_monat: 3000, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_238, name: Citroën C4, aliase: [], pv_monat: 2955, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_070, name: BMW XM, aliase: [], pv_monat: 2925, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_272, name: Land Rover Discovery, aliase: [], pv_monat: 2895, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_067, name: BMW X2, aliase: [], pv_monat: 2880, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_150, name: Opel GT, aliase: [], pv_monat: 2880, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_267, name: Tesla Model X, aliase: [ Model X ], pv_monat: 2850, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_027, name: BMW X6, aliase: [], pv_monat: 2820, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_288, name: Aston Martin DB5, aliase: [], pv_monat: 2745, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_072, name: BMW Z8, aliase: [], pv_monat: 2730, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_161, name: Ford Galaxy, aliase: [], pv_monat: 2715, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_111, name: Käfer, aliase: [], pv_monat: 2655, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_295, name: Suzuki Vitara, aliase: [], pv_monat: 2565, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_182, name: Toyota C-HR, aliase: [], pv_monat: 2520, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_255, name: Ferrari Enzo, aliase: [], artikel: Ferrari Enzo Ferrari, pv_monat: 2520, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_227, name: Renault Espace, aliase: [ Espace ], pv_monat: 2415, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_152, name: Ford Ka, aliase: [], pv_monat: 2370, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_242, name: Dacia Logan, aliase: [ Logan ], pv_monat: 2370, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_068, name: BMW X4, aliase: [], pv_monat: 2355, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_204, name: Kia Ceed, aliase: [], artikel: Kia cee’d, pv_monat: 2295, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_245, name: Fiat Punto, aliase: [ Punto ], pv_monat: 2250, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_051, name: Mercedes-Benz EQA, aliase: [], artikel: Mercedes-Benz H 243, pv_monat: 2190, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_015, name: Mercedes-Benz EQS, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_063, name: Mercedes-Benz R-Klasse, aliase: [], artikel: Mercedes-Benz Baureihe 251, pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_165, name: Ford Bronco, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_196, name: Mazda RX-7, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_151, name: Opel Rekord, aliase: [ Rekord ], pv_monat: 2130, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_145, name: Opel Vectra, aliase: [ Vectra ], pv_monat: 2115, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_252, name: Alfa Romeo Stelvio, aliase: [], pv_monat: 2115, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_275, name: Jeep Renegade, aliase: [], pv_monat: 2100, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_158, name: Ford Taunus, aliase: [ Taunus ], pv_monat: 2085, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_148, name: Opel Omega, aliase: [ Omega ], pv_monat: 2070, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_093, name: Audi 200, aliase: [], pv_monat: 2055, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_016, name: Mercedes-Benz EQE, aliase: [], pv_monat: 2040, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_011, name: Mercedes-Benz GLS, aliase: [], pv_monat: 2010, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_052, name: Mercedes-Benz EQB, aliase: [], artikel: Mercedes-Benz X 243, pv_monat: 1995, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_233, name: Peugeot 106, aliase: [], pv_monat: 1905, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_053, name: Mercedes-Benz EQC, aliase: [], artikel: Mercedes-Benz N 293, pv_monat: 1875, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_203, name: Kia Picanto, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_206, name: Kia Rio, aliase: [], pv_monat: 1755, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_062, name: Mercedes-Benz T-Klasse, aliase: [], artikel: Mercedes-Benz W 420, pv_monat: 1650, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_225, name: Renault Captur, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_101, name: BMW M6, aliase: [], pv_monat: 1620, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_136, name: Sharan, aliase: [ VW Sharan ], artikel: VW Sharan/Seat Alhambra, pv_monat: 1500, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_193, name: Nissan Juke, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_213, name: Skoda Felicia, aliase: [ Felicia ], artikel: Škoda Felicia, pv_monat: 1500, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_218, name: Seat Alhambra, aliase: [], artikel: VW Sharan/Seat Alhambra, pv_monat: 1500, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_103, name: BMW Z1, aliase: [], pv_monat: 1485, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_061, name: Mercedes-Benz Citan, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_291, name: Rolls-Royce Phantom, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_134, name: Scirocco, aliase: [ VW Scirocco ], pv_monat: 1215, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_234, name: Peugeot 107, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_079, name: BMW M4, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.11_138, name: Corrado, aliase: [ VW Corrado ], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_013, name: Mercedes-Benz AMG GT, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.02.11_058, name: Mercedes-Benz ML, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.02.11_064, name: Mercedes-Benz 190, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.11_081, name: Audi A2, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.11_107, name: Audi e-tron, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_108, name: Golf, aliase: [], pv_monat: 6000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_109, name: Polo, aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_110, name: Passat, aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_114, name: Mini Cooper, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_123, name: Peugeot 208, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_155, name: Ford Puma, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_230, name: Peugeot 308, aliase: [], pv_monat: 1200, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_232, name: Peugeot 2008, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_246, name: Fiat Uno, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_248, name: Fiat Tipo, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_250, name: Alfa Romeo Giulia, aliase: [ Giulia ], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_251, name: Alfa Romeo Giulietta, aliase: [ Giulietta ], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.02.11_292, name: Bentley Continental, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

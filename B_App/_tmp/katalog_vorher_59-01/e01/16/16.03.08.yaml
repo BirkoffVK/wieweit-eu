@@ -1,0 +1,113 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 16.03.08
+edition: "01"
+gruppe: "16"
+untergruppe: "16.03"
+frage: Nenne ein bekanntes Rennspiel oder Sportspiel.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 16 Digitales, Internet & Gaming - prosirena verzija.xlsx#16.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne ein bekanntes Rennspiel oder Sportspiel.
+antworten:
+  - { code: 16.03.08_079, name: Formel 1, aliase: [], pv_monat: 21060, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.03.08_005, name: Need for Speed, aliase: [], pv_monat: 6465, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_060, name: MotoGP, aliase: [], pv_monat: 5535, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_008, name: FIFA, aliase: [], pv_monat: 4380, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_057, name: BeamNG.drive, aliase: [], pv_monat: 2535, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_015, name: Rocket League, aliase: [], pv_monat: 1845, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_001, name: Mario Kart, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_002, name: Gran Turismo, aliase: [], pv_monat: 1785, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_086, name: Need for Speed Most Wanted, aliase: [], artikel: "Need for Speed: Most Wanted", pv_monat: 1710, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.03.08_010, name: Pro Evolution Soccer, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Neaktivno }
+  - { code: 16.03.08_021, name: Assetto Corsa, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_003, name: Forza Horizon, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_070, name: Fußball Manager, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_078, name: Tony Hawk's, aliase: [], artikel: Tony Hawk’s, pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.03.08_041, name: Nintendo Switch Sports, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_040, name: Wii Sports, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_016, name: Trackmania, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_084, name: Wii Sports Resort, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.03.08_009, name: eFootball, aliase: [ Pro Evolution Soccer, PES, eFootball PES ], artikel: EFootball, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_013, name: Madden NFL, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_080, name: Colin McRae Rally, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.03.08_052, name: Wipeout, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_069, name: Anstoss, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_051, name: F-Zero, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_075, name: Super Mario Kart, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.03.08_018, name: Burnout Paradise, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_029, name: Real Racing 3, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_022, name: iRacing, aliase: [], artikel: IRacing, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_030, name: Ridge Racer, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_032, name: Micro Machines, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 16.03.08_035, name: Tony Hawk’s Pro Skater, aliase: [], artikel: Tony Hawk’s Skateboarding, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_056, name: Wreckfest, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_039, name: SSX, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_054, name: Test Drive Unlimited, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_011, name: NBA 2K, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_083, name: Diddy Kong Racing, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.03.08_031, name: OutRun, aliase: [], artikel: Out Run, pv_monat: 225, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_067, name: Ring Fit Adventure, aliase: [], pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_012, name: WWE 2K, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_023, name: Project CARS, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_037, name: Riders Republic, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_019, name: DiRT Rally, aliase: [], artikel: Dirt Rally, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_026, name: Asphalt 9, aliase: [], artikel: Asphalt Legends Unite, pv_monat: 150, pv_quelle: wiki, status: Neaktivno }
+  - { code: 16.03.08_027, name: Asphalt Legends Unite, aliase: [ Asphalt 9 ], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_074, name: Sensible Soccer, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_055, name: FlatOut, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_071, name: Summer Games, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_072, name: Winter Games, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_073, name: California Games, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_076, name: NBA Live, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.03.08_077, name: NBA Jam, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.03.08_047, name: Mario Tennis, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_065, name: Fight Night, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_082, name: Sega Rally, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.03.08_034, name: Sonic & All-Stars Racing Transformed, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_043, name: Virtua Tennis, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_058, name: rFactor, aliase: [], artikel: RFactor, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_081, name: Daytona USA, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.03.08_048, name: Mario Golf, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_063, name: MLB The Show, aliase: [], artikel: "MLB: The Show", pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_064, name: EA Sports UFC, aliase: [ UFC ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_028, name: CSR Racing, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.08_004, name: Forza Motorsport, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.03.08_006, name: F1, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.03.08_007, name: EA SPORTS FC, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.03.08_014, name: NHL, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.03.08_017, name: The Crew, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.03.08_020, name: WRC, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.03.08_024, name: GRID, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.03.08_025, name: CarX Drift Racing, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.03.08_033, name: Crash Team Racing, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.03.08_036, name: Skate, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.03.08_038, name: Steep, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.03.08_042, name: Top Spin, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.03.08_044, name: PGA Tour 2K, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.03.08_045, name: Football Manager, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.03.08_046, name: Tennis World Tour, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.03.08_049, name: Golf With Your Friends, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 16.03.08_050, name: eFootball PES, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 16.03.08_053, name: Midnight Club, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.03.08_059, name: Automobilista, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.03.08_061, name: Ride, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.03.08_062, name: MXGP, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.03.08_066, name: Undisputed, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.03.08_068, name: Mario Strikers, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.03.08_085, name: Madden, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 16.03.08_087, name: Need for Speed Underground, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

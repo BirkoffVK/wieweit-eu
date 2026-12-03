@@ -1,0 +1,93 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 04.03.09
+edition: "01"
+gruppe: "04"
+untergruppe: "04.03"
+frage: Nenne einen Begriff rund um Watt, Ebbe und Flut.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-19
+    spiel: de
+    tag: 34
+status_katalog: Spremno
+quelle: 04 Seen, Berge & Natur - prosirena verzija.xlsx#04.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 8
+frage_quelle: Nenne einen Begriff rund um Watt, Ebbe und Flut.
+antworten:
+  - { code: 04.03.09_020, name: Hallig, aliase: [], pv_monat: 5730, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.09_005, name: Gezeiten, aliase: [], pv_monat: 5145, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.09_006, name: Tide, aliase: [], artikel: Gezeiten, pv_monat: 5145, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.09_030, name: Marschland, aliase: [], pv_monat: 3105, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.09_021, name: Warft, aliase: [], pv_monat: 2235, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 04.03.09_018, name: Deich, aliase: [], pv_monat: 1995, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.09_028, name: Siel, aliase: [], pv_monat: 1635, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.09_019, name: Sturmflut, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.09_026, name: Wattwurm, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 04.03.09_008, name: Springtide, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.09_017, name: Salzwiese, aliase: [], pv_monat: 1035, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.09_012, name: Priel, aliase: [ Priele ], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.09_007, name: Tidenhub, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.09_011, name: Hochwasser, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.09_002, name: Wattenmeer, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.09_015, name: Sandwatt, aliase: [], artikel: Watt (Küste), pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.09_016, name: Mischwatt, aliase: [], artikel: Watt (Küste), pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.09_027, name: Schlickwatt, aliase: [], artikel: Watt (Küste), pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.09_031, name: Gezeitenzone, aliase: [], artikel: Litoral, pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.09_003, name: Ebbe, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Neaktivno }
+  - { code: 04.03.09_010, name: Niedrigwasser, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.09_014, name: Schlick, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.09_013, name: Wattwanderung, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.09_004, name: Flut, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Neaktivno }
+  - { code: 04.03.09_009, name: Nipptide, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.09_023, name: Gezeitenstrom, aliase: [], artikel: Gezeitenströmung, pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.09_025, name: Tidenstrom, aliase: [], artikel: Gezeitenströmung, pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.09_029, name: Küstenlinie, aliase: [ Kustenlinie ], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.09_024, name: Gezeitenkalender, aliase: [], artikel: Tidenkalender, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.09_001, name: Watt, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 04.03.09_022, name: Priele, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 04.03.09_032, name: Springflut, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.09_033, name: Nippflut, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.09_034, name: Landunter, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.09_035, name: Sandbank, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.09_036, name: Muschelbank, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.09_037, name: Miesmuschel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.09_038, name: Herzmuschel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.09_039, name: Strandkrabbe, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.09_040, name: Seehund, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.09_041, name: Kegelrobbe, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.09_042, name: Zugvögel, aliase: [ Zugvogel ], pv_monat: null, status: Aktivno }
+  - { code: 04.03.09_043, name: Austernfischer, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.09_044, name: Silbermöwe, aliase: [ Silbermowe ], pv_monat: null, status: Aktivno }
+  - { code: 04.03.09_045, name: Wattführer, aliase: [ Wattfuhrer ], pv_monat: null, status: Aktivno }
+  - { code: 04.03.09_046, name: Gummistiefel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.09_047, name: Barfuß, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.09_048, name: Schlickloch, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.09_049, name: Buhne, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.09_050, name: Lahnungen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.09_051, name: Sperrwerk, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.09_052, name: Schöpfwerk, aliase: [ Schopfwerk ], pv_monat: null, status: Aktivno }
+  - { code: 04.03.09_053, name: Koog, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.09_054, name: Polder, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.09_055, name: Deichgraf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.09_056, name: Deichschaf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.09_057, name: Nationalpark Wattenmeer, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.09_058, name: UNESCO-Weltnaturerbe, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.09_059, name: Mondanziehungskraft, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.09_060, name: Gezeitenkraftwerk, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.09_061, name: Auflaufendes Wasser, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.09_062, name: Ablaufendes Wasser, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.09_063, name: Kenterpunkt, aliase: [], pv_monat: null, status: Aktivno }

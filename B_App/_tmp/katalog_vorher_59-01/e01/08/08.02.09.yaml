@@ -1,0 +1,95 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 08.02.09
+edition: "01"
+gruppe: "08"
+untergruppe: "08.02"
+frage: Nenne ein Hilfsmittel beim Abwaschen an der Küchenspüle.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-02
+    spiel: de
+    tag: 17
+status_katalog: Spremno
+quelle: 08 Küche, Haushalt & Garten - prosirena verzija.xlsx#08.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne ein Hilfsmittel beim Abwaschen an der Küchenspüle.
+antworten:
+  - { code: 08.02.09_063, name: Wasser, aliase: [], pv_monat: 10155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.02.09_036, name: Kernseife, aliase: [], pv_monat: 3135, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.09_040, name: Essig, aliase: [], pv_monat: 2730, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.09_062, name: Seife, aliase: [], pv_monat: 2715, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.02.09_024, name: Schmutzradierer, aliase: [], artikel: Melamin, pv_monat: 2430, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 08.02.09_033, name: Luffaschwamm, aliase: [], artikel: Schwammkürbis, pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.09_054, name: Wasserhahn, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.09_032, name: Naturschwamm, aliase: [], artikel: Badeschwamm, pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.09_061, name: Handschuhe, aliase: [], artikel: Handschuh, pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.02.09_059, name: Tuch, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.02.09_003, name: Spülmittel, aliase: [ Spüli, Spuli, Spulmittel ], artikel: Geschirrspülmittel, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.09_038, name: Scheuermilch, aliase: [], artikel: Scheuermittel, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.09_018, name: Küchenrolle, aliase: [ Zewa, Küchenpapier, Kuchenpapier, Kuchenrolle ], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.09_026, name: Stahlwolle, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.09_053, name: Schürze, aliase: [ Schurze ], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.09_049, name: Handtuchhalter, aliase: [], artikel: Handtuch, pv_monat: 255, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.09_023, name: Putzeimer, aliase: [], artikel: Eimer, pv_monat: 225, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.09_016, name: Mikrofasertuch, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.09_002, name: Spülbürste, aliase: [ Spulburste ], artikel: Bürste, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.09_060, name: Bürste, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.02.09_027, name: Topfkratzer, aliase: [], artikel: Topfschwamm, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.09_017, name: Schrubber, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.09_064, name: Spülmaschine, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.02.09_039, name: Fettlöser, aliase: [ Fettloser ], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.09_004, name: Geschirrtuch, aliase: [ Geschirrhandtuch, Abtrockentuch ], pv_monat: 75, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.09_035, name: Seifenspender, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.09_025, name: Seifenhalter, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.09_001, name: Spülschwamm, aliase: [ Spulschwamm ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.09_005, name: Abwaschlappen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.09_006, name: Topfreiniger, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.09_007, name: Stahlschwamm, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.09_008, name: Spültuch, aliase: [ Spultuch ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.09_009, name: Spülhandschuhe, aliase: [ Spulhandschuhe ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.09_010, name: Abtropfgestell, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.09_011, name: Abtropfmatte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.09_012, name: Geschirrabtropfer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.09_013, name: Spülbeckenstöpsel, aliase: [ Spulbeckenstopsel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 08.02.09_014, name: Spülschüssel, aliase: [ Spulschussel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.09_015, name: Gummihandschuhe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.09_019, name: Flaschenbürste, aliase: [ Flaschenburste ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.09_020, name: Geschirrhandtuch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 08.02.09_021, name: Abzieher, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.02.09_022, name: Spülsieb, aliase: [ Spulsieb ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.09_028, name: Scheuerschwamm, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.09_029, name: Scheuerpad, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.09_030, name: Kupfertuch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.09_031, name: Silikonschwamm, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.09_034, name: Spülmittelspender, aliase: [ Spulmittelspender ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.09_037, name: Spülseife, aliase: [ Spulseife ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.09_041, name: Natron, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.02.09_042, name: Gläserbürste, aliase: [ Glaserburste ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.09_043, name: Strohhalmbürste, aliase: [ Strohhalmburste ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.09_044, name: Spülbeckenmatte, aliase: [ Spulbeckenmatte ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.09_045, name: Spülbeckeneinlage, aliase: [ Spulbeckeneinlage ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.09_046, name: Abflusssieb, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.09_047, name: Spülbecken-Organizer, aliase: [ Spulbecken-Organizer ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.09_048, name: Schwammhalter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.09_050, name: Trockentuch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.09_051, name: Poliertuch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.09_052, name: Gläsertuch, aliase: [ Glasertuch ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.09_055, name: Brausekopf, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.09_056, name: Warmes Wasser, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.09_057, name: Schwamm, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 08.02.09_058, name: Lappen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 08.02.09_065, name: Topfbürste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

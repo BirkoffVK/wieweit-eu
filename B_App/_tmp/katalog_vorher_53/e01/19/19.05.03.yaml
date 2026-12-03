@@ -1,0 +1,62 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 19.05.03
+edition: "01"
+gruppe: "19"
+untergruppe: "19.05"
+frage: Nenne eine bekannte US-amerikanische Sportliga.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-11
+    spiel: de
+    tag: 26
+status_katalog: Spremno
+quelle: 19 Sportarten, Olympia & Wettkämpfe - prosirena verzija.xlsx#19.05
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 8
+frage_quelle: Nenne eine bekannte US-amerikanische Sportliga.
+antworten:
+  - { code: 19.05.03_001, name: NBA, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.03_002, name: NFL, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.03_003, name: NHL, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.03_004, name: MLB, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.03_005, name: MLS, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.03_006, name: WNBA, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.03_007, name: NWSL, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.03_008, name: NCAA, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.03_009, name: PGA Tour, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.03_010, name: LPGA Tour, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.03_011, name: IndyCar Series, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.03_012, name: NASCAR Cup Series, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.03_013, name: Major League Rugby, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 19.05.03_014, name: USL Championship, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.03_015, name: American Hockey League, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 19.05.03_016, name: Minor League Baseball, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.03_017, name: UFC, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.03_018, name: WWE, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.03_019, name: NBA G League, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.03_020, name: UFL, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.03_021, name: XFL, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.03_022, name: ECHL, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.03_023, name: PWHL, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.03_024, name: Premier Lacrosse League, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.03_025, name: National Lacrosse League, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.03_026, name: Major League Cricket, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.03_027, name: LIV Golf, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.03_028, name: IMSA, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.03_029, name: NHRA, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.03_030, name: PBA Tour, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.03_031, name: Bellator MMA, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.03_032, name: PFL, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }

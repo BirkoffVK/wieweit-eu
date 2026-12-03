@@ -1,0 +1,74 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 15.04.04
+edition: "01"
+gruppe: "15"
+untergruppe: "15.04"
+frage: Nenne ein Kinderfahrzeug.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 15 Schule, Spiele & Kindheit - prosirena verzija.xlsx#15.04
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Nenne ein Kinderfahrzeug.
+antworten:
+  - { code: 15.04.04_001, name: Dreirad, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_002, name: Laufrad, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_003, name: Bobbycar, aliase: [ Bobby-Car ], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_004, name: Kinderfahrrad, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_005, name: Roller, aliase: [ Tretroller, Scooter ], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_006, name: Tretroller, aliase: [], pv_monat: 11122, status: Neaktivno, pv_quelle: rang }
+  - { code: 15.04.04_007, name: Kindertraktor, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_008, name: Kettcar, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_009, name: Go-Kart, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 15.04.04_010, name: Rutschauto, aliase: [ Rutschfahrzeug ], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_011, name: Rutschfahrzeug, aliase: [], pv_monat: 4123, status: Neaktivno, pv_quelle: rang }
+  - { code: 15.04.04_012, name: Tretfahrzeug, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_013, name: Rollschuhe, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_014, name: Inlineskates, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_015, name: Skateboard, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_016, name: Longboard, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_017, name: Kinder-Elektroauto, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_018, name: Tretbagger, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_019, name: Einrad, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 15.04.04_020, name: Kleinkindrad, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_021, name: Kinderquad, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_022, name: Rutschmotorrad, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_023, name: Pedalauto, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_024, name: Klapprad, aliase: [], pv_monat: 312, status: Neaktivno, pv_quelle: rang }
+  - { code: 15.04.04_025, name: Schiebeauto, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_026, name: BMX-Rad, aliase: [ BMX ], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_027, name: Jugendfahrrad, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_028, name: Kindermountainbike, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_029, name: Stunt-Scooter, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_030, name: Cityroller, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_031, name: Dreiradroller, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_032, name: Waveboard, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_033, name: Pennyboard, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_034, name: Hoverboard, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_035, name: E-Scooter, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_036, name: Trettraktor, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_037, name: Bollerwagen, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_038, name: Handwagen, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_039, name: Puppenwagen, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_040, name: Schlitten, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_041, name: Bob, aliase: [ Lenkschlitten ], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_042, name: Porutscher, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_043, name: Pedalo, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_044, name: Lauflernwagen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_045, name: Kindermotorrad, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_046, name: Balance-Bike, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_047, name: Wutsch, aliase: [ Puky Wutsch ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.04.04_048, name: Rutschtier, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

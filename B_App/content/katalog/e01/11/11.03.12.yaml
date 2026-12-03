@@ -1,0 +1,185 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 11.03.12
+edition: "01"
+gruppe: "11"
+untergruppe: "11.03"
+frage: Wogegen können Menschen allergisch sein?
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 11 Gesundheit, Medizin & Körperpflege - prosirena verzija.xlsx#11.03
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Wogegen können Menschen allergisch sein?
+entstanden:
+  aus: 11.03.09
+  prolaz: p1
+antworten:
+  - { code: 11.03.12_140, name: Katzen, aliase: [], pv_monat: 10590, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_139, name: Cashewnüsse, aliase: [], artikel: Cashewbaum, pv_monat: 10410, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_042, name: Glutenallergie, aliase: [], artikel: Zöliakie, pv_monat: 9765, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.12_133, name: Beifuß, aliase: [], pv_monat: 8625, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_123, name: Lupinen, aliase: [], pv_monat: 8145, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_106, name: Penicillin, aliase: [], artikel: Penicilline, pv_monat: 7650, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_143, name: Meerschweinchen, aliase: [], pv_monat: 6465, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_141, name: Hunde, aliase: [], pv_monat: 6270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_096, name: Erdbeeren, aliase: [], pv_monat: 5370, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_124, name: Senf, aliase: [], pv_monat: 4920, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_098, name: Äpfel, aliase: [], pv_monat: 4770, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_142, name: Pferde, aliase: [], pv_monat: 4740, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_107, name: Antibiotika, aliase: [], artikel: Antibiotikum, pv_monat: 4710, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_014, name: Sojaallergie, aliase: [], artikel: Sojabohne, pv_monat: 4605, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.12_100, name: Soja, aliase: [], artikel: Sojabohne, pv_monat: 4605, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_101, name: Weizen, aliase: [], pv_monat: 4470, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_131, name: Kobalt, aliase: [], artikel: Cobalt, pv_monat: 4455, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_105, name: Garnelen, aliase: [], artikel: Garnele, pv_monat: 4380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_102, name: Sesam, aliase: [], pv_monat: 4350, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_083, name: Gluten, aliase: [], pv_monat: 4320, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_136, name: Roggen, aliase: [], pv_monat: 4020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_021, name: Nickelallergie, aliase: [], artikel: Nickel, pv_monat: 3675, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 11.03.12_086, name: Nickel, aliase: [], pv_monat: 3675, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_144, name: Kaninchen, aliase: [], pv_monat: 3600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_052, name: Kälteallergie, aliase: [ Kalteallergie ], artikel: Nesselsucht, pv_monat: 3585, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.12_053, name: Kälteurtikaria, aliase: [ Kalteurtikaria ], artikel: Nesselsucht, pv_monat: 3585, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.12_088, name: Milch, aliase: [], pv_monat: 3510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_125, name: Kuhmilch, aliase: [], artikel: Milch, pv_monat: 3510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_130, name: Chrom, aliase: [], pv_monat: 3480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_104, name: Muscheln, aliase: [], pv_monat: 3240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_066, name: Mückenstichallergie, aliase: [ Muckenstichallergie ], artikel: Stechmücken, pv_monat: 3225, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.12_145, name: Mehl, aliase: [], pv_monat: 3030, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_127, name: Zitrusfrüchte, aliase: [], artikel: Zitruspflanzen, pv_monat: 2850, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_093, name: Hausstaubmilben, aliase: [ Milben ], pv_monat: 2040, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_129, name: Pfirsiche, aliase: [], artikel: Pfirsich, pv_monat: 1845, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_116, name: Sonnenlicht, aliase: [ Sonne ], artikel: Sonnenstrahlung, pv_monat: 1740, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_126, name: Hühnerei, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_089, name: Eier, aliase: [], artikel: Ei, pv_monat: 1440, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_099, name: Sellerie, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_146, name: Wolle, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_005, name: Tierhaarallergie, aliase: [], artikel: Allergie, pv_monat: 1335, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.12_007, name: Hundeallergie, aliase: [], artikel: Allergie, pv_monat: 1335, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.12_055, name: Wasserallergie, aliase: [], artikel: Allergie, pv_monat: 1335, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.12_103, name: Meeresfrüchte, aliase: [ Schalentiere, Krebstiere ], pv_monat: 1335, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_108, name: Medikamente, aliase: [], artikel: Arzneimittel, pv_monat: 1260, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_132, name: Ambrosia, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_137, name: Kontrastmittel, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_091, name: Gräser, aliase: [], artikel: Gras, pv_monat: 885, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_084, name: Bienengift, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_077, name: Pollen, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_120, name: Waschmittel, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_119, name: Kosmetik, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_078, name: Hausstaub, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_001, name: Heuschnupfen, aliase: [], artikel: Allergische Rhinitis, pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.12_002, name: Pollenallergie, aliase: [], artikel: Allergische Rhinitis, pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.12_095, name: Haselnüsse, aliase: [], artikel: Haseln, pv_monat: 555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_025, name: Arzneimittelallergie, aliase: [], artikel: Arzneimittelexanthem, pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.12_081, name: Erdnüsse, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_009, name: Erdnussallergie, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.12_030, name: Kreuzallergie, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.12_022, name: Kontaktallergie, aliase: [], artikel: Allergisches Kontaktekzem, pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.12_122, name: Konservierungsstoffe, aliase: [], artikel: Konservierungsmittel, pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_003, name: Hausstauballergie, aliase: [ Hausstaubmilbenallergie, Milbenallergie ], pv_monat: 345, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.12_004, name: Hausstaubmilbenallergie, aliase: [], artikel: Hausstauballergie, pv_monat: 345, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.03.12_121, name: Haarfärbemittel, aliase: [], artikel: Haarfärbung, pv_monat: 315, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_006, name: Katzenallergie, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.12_043, name: Kuhmilchallergie, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.12_118, name: Duftstoffe, aliase: [ Parfüm ], artikel: Duftstoff, pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_031, name: Lebensmittelallergie, aliase: [], artikel: Nahrungsmittelallergie, pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.12_032, name: Nahrungsmittelallergie, aliase: [], pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.12_085, name: Wespengift, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_036, name: Apfelallergie, aliase: [], artikel: Mal d 1, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.12_015, name: Weizenallergie, aliase: [], artikel: Weizenunverträglichkeit, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.12_020, name: Latexallergie, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.12_017, name: Insektengiftallergie, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.12_019, name: Wespengiftallergie, aliase: [], artikel: Insektengiftallergie, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.12_040, name: Senfallergie, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.12_008, name: Nussallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.12_010, name: Milchallergie, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.03.12_011, name: Hühnereiallergie, aliase: [ Huhnereiallergie ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.12_012, name: Fischallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.12_013, name: Schalentierallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.12_016, name: Sesamallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.12_018, name: Bienengiftallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.12_023, name: Schimmelpilzallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.12_024, name: Penicillinallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.12_026, name: Duftstoffallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 11.03.12_027, name: Gräserallergie, aliase: [ Graserallergie ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.12_028, name: Birkenpollenallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.12_029, name: Beifußpollenallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.12_033, name: Haselnussallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.12_034, name: Walnussallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.12_035, name: Mandelallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.12_037, name: Erdbeerallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.12_038, name: Kiwiallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.12_039, name: Sellerieallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.12_041, name: Lupinenallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.12_044, name: Pferdehaarallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.12_045, name: Meerschweinchenallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.12_046, name: Vogelfederallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.12_047, name: Haselpollenallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.12_048, name: Erlenpollenallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.12_049, name: Ambrosiaallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.12_050, name: Roggenpollenallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.12_051, name: Sonnenallergie, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.03.12_054, name: Wärmeallergie, aliase: [ Warmeallergie ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.12_056, name: Pflasterallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.12_057, name: Chromallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.12_058, name: Kobaltallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.12_059, name: Haarfärbemittelallergie, aliase: [ Haarfarbemittelallergie ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.12_060, name: Kosmetikallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.12_061, name: Waschmittelallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.12_062, name: Schmerzmittelallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.12_063, name: Antibiotikaallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.12_064, name: Kontrastmittelallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.12_065, name: Hornissengiftallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.12_067, name: Eierallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_068, name: Obstallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_069, name: Metallallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_070, name: Bienenstichallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_071, name: Wespenstichallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_072, name: Insektenstichallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_073, name: Schimmelallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_074, name: Medikamentenallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_075, name: Baumpollenallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_076, name: Tierallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_079, name: Tierhaare, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_080, name: Katzenhaare, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_082, name: Nüsse, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_087, name: Latex, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_090, name: Fisch, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_092, name: Schimmel, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_094, name: Birkenpollen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_097, name: Kiwi, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_109, name: Insektenstiche, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_110, name: Bienenstiche, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_111, name: Wespenstiche, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_112, name: Mückenstiche, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_113, name: Hundehaare, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_114, name: Pferdehaare, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_115, name: Federn, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_117, name: Kälte, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_128, name: Tomaten, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_134, name: Haselpollen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_135, name: Erlenpollen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_138, name: Pflaster, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_147, name: Meeresfrüchteallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_148, name: Kaninchenallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_149, name: Federallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_150, name: Mehlallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_151, name: Zitrusallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_152, name: Tomatenallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_153, name: Pfirsichallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_154, name: Wollallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_155, name: Konservierungsstoffallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.03.12_156, name: Cashewallergie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

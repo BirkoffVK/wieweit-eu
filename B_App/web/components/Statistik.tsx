@@ -7,6 +7,7 @@ import { ANSICHT_EVENT, fahrgastOeffnen } from "./Konto";
 import { Fuss, Kopf } from "./Teile";
 import { PfadZeile } from "./Pfad";
 import { Tipp } from "./Tipp";
+import { Kachel } from "./ui/Kachel";
 import { ChipLeiste, StatistikTab, useDuellProfil } from "./DuellProfil";
 import { BEREICH, bereichText } from "./Duell";
 import { FahrzeugBild } from "./FahrzeugBild";
@@ -165,7 +166,7 @@ function StatistikTeil() {
 
       {/* A – pregled: pločice su skokovi na odjeljke */}
       <section id="st-uebersicht" className="st-abschnitt">
-        <div className="stat-kacheln st-kacheln">
+        <div className="kacheln breit st-kacheln">
           <Kachel wert={zahl(u.fahrten)} text={t("stat.offizielle_fahrten")} onClick={() => springe("fahrten")} />
           {/* 37-12: ukupno km (vidi i Konto) */}
           <Kachel wert={t("einheit.km", { n: zahl(u.gesamt_km) })} text={t("stat2.gesamt_km_kachel")} onClick={() => springe("fahrten")} />
@@ -203,7 +204,7 @@ function StatistikTeil() {
               {t("stat2.bereiche")} <Tipp text={t("tipp.stat_vom_max")} label={t("tipp.was_ist", { name: t("stat2.vom_max_kurz") })} />
             </h3>
             {/* 37-12b: mjera – % od najviše mogućih km ili % točnih odgovora */}
-            <div className="st-mass" role="group">
+            <div className="chips st-mass" role="group">
               {(["max", "richtig"] as const).map((m) => (
                 <button key={m} type="button" className={mass === m ? "an" : ""} aria-pressed={mass === m} onClick={() => setMass(m)}>
                   {t(m === "max" ? "stat2.mass_max" : "stat2.mass_richtig")}
@@ -292,7 +293,7 @@ function StatistikTeil() {
       <Abschnitt id="antworten" voll={voll} probe={s.probe_moeglich} neu={laden} auf={!!auf.antworten} umschalten={() => klapp("antworten")}>
         {voll && s.antworten && s.antworten.gesamt > 0 && (
           <>
-            <div className="stat-kacheln st-mini">
+            <div className="kacheln st-mini">
               {/* Kresimir 27. 11. 2026 (12:54 / 12:58): Raketen kao pločica uz ostale (roza); pločica koja se može dodirnuti nešto i radi */}
               {s.raketen && s.raketen.n > 0 && (
                 <KachelKlick
@@ -675,7 +676,7 @@ function KachelKlick({
     </>
   );
   return (
-    <div className={`st-kachel${onClick ? " klick" : ""}${offen ? " offen" : ""}${className ? ` ${className}` : ""}`}>
+    <div className={`kachel st-kachel${onClick ? " klick" : ""}${offen ? " offen" : ""}${className ? ` ${className}` : ""}`}>
       {onClick ? (
         <button type="button" className="st-k-knopf" aria-expanded={offen ?? undefined} onClick={onClick}>
           {inhalt}
@@ -718,16 +719,6 @@ function KlappTitel({ titel, auf, umschalten, tipp, id, h2 = false }: { titel: s
       {knopf}
       {tipp}
     </h3>
-  );
-}
-
-function Kachel({ wert, text, unter, onClick }: { wert: React.ReactNode; text: string; unter?: string; onClick: () => void }) {
-  return (
-    <button type="button" className="st-kachel" onClick={onClick}>
-      <b>{wert}</b>
-      <span>{text}</span>
-      {unter && <small className="st-unter-text">{unter}</small>}
-    </button>
   );
 }
 

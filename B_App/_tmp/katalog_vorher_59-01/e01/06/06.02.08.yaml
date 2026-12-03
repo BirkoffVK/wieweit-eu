@@ -1,0 +1,114 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 06.02.08
+edition: "01"
+gruppe: "06"
+untergruppe: "06.02"
+frage: Nenne ein elektrisches Gerät zur Metallbearbeitung.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 06 Handwerk, Bau & Renovierung - prosirena verzija.xlsx#06.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 5
+frage_quelle: Nenne ein elektrisches Gerät zur Metallbearbeitung.
+antworten:
+  - { code: 06.02.08_002, name: Elektroschweißgerät, aliase: [ Elektroschweissgerat ], artikel: Schweißen, pv_monat: 2505, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_022, name: Drehmaschine, aliase: [], pv_monat: 1755, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_005, name: WIG-Schweißgerät, aliase: [ WIG-Schweissgerat ], artikel: Wolfram-Inertgas-Schweißen, pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_003, name: MIG-Schweißgerät, aliase: [ MIG-Schweissgerat ], artikel: Schutzgasschweißen, pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_004, name: MAG-Schweißgerät, aliase: [ MAG-Schweissgerat ], artikel: Schutzgasschweißen, pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_073, name: Honmaschine, aliase: [], artikel: Honen, pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_010, name: Winkelschleifer, aliase: [ Flex ], artikel: Trennschleifer, pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_011, name: Trennschleifer, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_012, name: Geradschleifer, aliase: [], artikel: Trennschleifer, pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_047, name: Drahterodiermaschine, aliase: [], artikel: Drahterodieren, pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_087, name: Schweißroboter, aliase: [], artikel: Industrieroboter, pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.02.08_027, name: Bohrmaschine, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_029, name: Magnetbohrmaschine, aliase: [], artikel: Bohrmaschine, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_031, name: Gewindeschneidmaschine, aliase: [], artikel: Gewindebohrer, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_025, name: Fräsmaschine, aliase: [ Frasmaschine ], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_055, name: Tischbohrmaschine, aliase: [], artikel: Bohrmaschine, pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_008, name: Plasmaschneider, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 06.02.08_009, name: Plasmaschneidgerät, aliase: [ Plasmaschneidgerat ], artikel: Plasmaschneider, pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_078, name: Lötkolben, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.02.08_057, name: Säbelsäge, aliase: [ Sabelsage ], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_058, name: Stichsäge, aliase: [ Stichsage ], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_082, name: Stanze, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.02.08_083, name: Drehbank, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.02.08_001, name: Schweißgerät, aliase: [ Schweissgerat ], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_076, name: Stoßmaschine, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_042, name: Hydraulikpresse, aliase: [], artikel: Hydraulische Presse, pv_monat: 255, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_046, name: Wasserstrahlschneidanlage, aliase: [], artikel: Wasserstrahlschneidemaschine, pv_monat: 225, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_077, name: Bandsäge, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.02.08_052, name: Fülldrahtschweißgerät, aliase: [ Fulldrahtschweissgerat ], artikel: Fülldraht, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_020, name: Blechknabber, aliase: [], artikel: Nibbeln, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_021, name: Nibbelmaschine, aliase: [], artikel: Nibbeln, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_028, name: Ständerbohrmaschine, aliase: [ Standerbohrmaschine ], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_024, name: CNC-Drehmaschine, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_018, name: Blechschere, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_032, name: Gewindeschneider, aliase: [], artikel: Schneideisen, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_036, name: Rundschleifmaschine, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_041, name: Pressmaschine, aliase: [], artikel: Presse (Fertigungsmaschine), pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_086, name: Standbohrmaschine, aliase: [], artikel: Ständerbohrmaschine, pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.02.08_053, name: Säulenbohrmaschine, aliase: [ Saulenbohrmaschine ], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_085, name: Schleifmaschine, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.02.08_040, name: Abkantpresse, aliase: [], artikel: Gesenkbiegepresse, pv_monat: 105, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_048, name: Funkenerodiermaschine, aliase: [], pv_monat: 105, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_061, name: Satiniermaschine, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_063, name: Tafelschere, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_064, name: Schlagschere, aliase: [], artikel: Tafelschere, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_079, name: Lötstation, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.02.08_014, name: Bandschleifer, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_065, name: Stanzmaschine, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_069, name: Sickenmaschine, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_070, name: Bördelmaschine, aliase: [ Bordelmaschine ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_075, name: Räummaschine, aliase: [ Raummaschine ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_084, name: Schleifer, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.02.08_035, name: Poliermaschine, aliase: [], pv_monat: 45, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_007, name: Punktschweißgerät, aliase: [ Punktschweissgerat ], artikel: Schweißgeräte für das Widerstandsschweißen, pv_monat: 30, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 06.02.08_043, name: Nietmaschine, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_054, name: Radialbohrmaschine, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_062, name: Schleifbock, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.08_006, name: Inverter-Schweißgerät, aliase: [ Inverter-Schweissgerat ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.08_013, name: Stabschleifer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.08_015, name: Metallbandsäge, aliase: [ Metallbandsage ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.08_016, name: Metallkreissäge, aliase: [ Metallkreissage ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.08_017, name: Kaltkreissäge, aliase: [ Kaltkreissage ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.08_019, name: Elektro-Blechschere, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.08_023, name: Metalldrehbank, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.08_026, name: CNC-Fräsmaschine, aliase: [ CNC-Frasmaschine ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.08_030, name: Kernbohrmaschine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.08_033, name: Tischschleifmaschine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.08_034, name: Doppelschleifer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.08_037, name: Flachschleifmaschine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.08_038, name: Rohrbiegemaschine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.08_039, name: Profilbiegemaschine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.08_044, name: Entgratmaschine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.08_045, name: Laserschneidmaschine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.08_049, name: Bolzenschweißgerät, aliase: [ Bolzenschweissgerat ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.08_050, name: Laserschweißgerät, aliase: [ Laserschweissgerat ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.08_051, name: Schutzgasschweißgerät, aliase: [ Schutzgasschweissgerat ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.08_056, name: Bügelsägemaschine, aliase: [ Bugelsagemaschine ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.08_059, name: Rohrbandschleifer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.08_060, name: Kehlnahtschleifer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.08_066, name: Lochstanze, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.08_067, name: Rundbiegemaschine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.08_068, name: Walzenbiegemaschine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.08_071, name: Induktionsheizgerät, aliase: [ Induktionsheizgerat ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.08_072, name: Sandstrahlkabine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.08_074, name: Läppmaschine, aliase: [ Lappmaschine ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.08_080, name: Fräse, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.02.08_081, name: Presse, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.02.08_088, name: Blechbiegemaschine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

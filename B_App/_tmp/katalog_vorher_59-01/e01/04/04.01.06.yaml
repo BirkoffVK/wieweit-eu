@@ -1,0 +1,107 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 04.01.06
+edition: "01"
+gruppe: "04"
+untergruppe: "04.01"
+frage: Nenne einen Stausee oder eine Talsperre in Deutschland.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 04 Seen, Berge & Natur - prosirena verzija.xlsx#04.01
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 4
+frage_quelle: Nenne einen Stausee oder eine Talsperre in Deutschland.
+antworten:
+  - { code: 04.01.06_001, name: Edersee, aliase: [], pv_monat: 6435, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_079, name: Walchensee, aliase: [], pv_monat: 4275, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_009, name: Forggensee, aliase: [], pv_monat: 3720, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_008, name: Titisee, aliase: [], pv_monat: 2805, pv_quelle: wiki, status: Neaktivno }
+  - { code: 04.01.06_020, name: Rappbodetalsperre, aliase: [], pv_monat: 2670, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 04.01.06_007, name: Schluchsee, aliase: [], pv_monat: 1845, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_005, name: Bleilochstausee, aliase: [], artikel: Bleilochtalsperre, pv_monat: 1830, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_021, name: Okertalsperre, aliase: [], pv_monat: 1755, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_004, name: Rursee, aliase: [], artikel: Rurtalsperre, pv_monat: 1725, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_066, name: Bostalsee, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_030, name: Sylvensteinspeicher, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_002, name: Biggesee, aliase: [], artikel: Biggetalsperre, pv_monat: 1425, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_080, name: Baldeneysee, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.01.06_068, name: Schwarzenbachtalsperre, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_006, name: Hohenwartestausee, aliase: [], artikel: Hohenwarte-Stausee, pv_monat: 1065, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_013, name: Sorpesee, aliase: [], artikel: Sorpetalsperre, pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_011, name: Altmühlsee, aliase: [ Altmuhlsee ], pv_monat: 945, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_042, name: Dhünntalsperre, aliase: [ Dhunntalsperre ], artikel: Große Dhünntalsperre, pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_010, name: Brombachsee, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_012, name: Diemelsee, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_041, name: Wiehltalsperre, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_081, name: Kemnader See, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.01.06_014, name: Hennesee, aliase: [], artikel: Hennetalsperre, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_044, name: Urftsee, aliase: [], artikel: Urfttalsperre, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_023, name: Eckertalsperre, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_033, name: Wiesensee, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_015, name: Aggertalsperre, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_054, name: Odertalsperre, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_056, name: Talsperre Kelbra, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_061, name: Talsperre Eibenstock, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_073, name: Rottachsee, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_074, name: Rothsee, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_026, name: Talsperre Pöhl, aliase: [ Talsperre Pohl ], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_027, name: Talsperre Kriebstein, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_049, name: Twistesee, aliase: [], artikel: Twistetalsperre, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_053, name: Innerstetalsperre, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_072, name: Grüntensee, aliase: [ Gruntensee ], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_016, name: Wuppertalsperre, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_024, name: Sösetalsperre, aliase: [ Sosetalsperre ], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_031, name: Kinzigtalsperre, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_032, name: Wahnbachtalsperre, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_017, name: Bevertalsperre, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_019, name: Oleftalsperre, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_028, name: Talsperre Bautzen, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_060, name: Talsperre Zeulenroda, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_071, name: Breitenauer See, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_038, name: Glörtalsperre, aliase: [ Glortalsperre ], pv_monat: 225, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_036, name: Ennepetalsperre, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_048, name: Aartalsee, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_064, name: Talsperre Malter, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_069, name: Nagoldtalsperre, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_029, name: Talsperre Quitzdorf, aliase: [], pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_045, name: Wehebachtalsperre, aliase: [], pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_058, name: Ohra-Talsperre, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_065, name: Talsperre Spremberg, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_018, name: Lingesetalsperre, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_037, name: Haspertalsperre, aliase: [], artikel: Hasper Talsperre, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_051, name: Marbach-Stausee, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_046, name: Dreilägerbachtalsperre, aliase: [ Dreilagerbachtalsperre ], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_050, name: Niddastausee, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_075, name: Förmitzspeicher, aliase: [ Formitzspeicher ], artikel: Förmitztalsperre, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_062, name: Talsperre Saidenbach, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_063, name: Talsperre Lehnmühle, aliase: [ Talsperre Lehnmuhle ], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_067, name: Losheimer Stausee, aliase: [], artikel: Stausee Losheim, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_043, name: Kerspetalsperre, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_052, name: Antrifttalsperre, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_055, name: Wippertalsperre, aliase: [], artikel: Talsperre Wippra, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_057, name: Talsperre Neustadt, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_070, name: Kleine Kinzig, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_077, name: Eixendorfer See, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_076, name: Liebensteinspeicher, aliase: [], artikel: Hochwasserspeicher Liebenstein, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.06_003, name: Möhnesee, aliase: [ Mohnesee ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 04.01.06_022, name: Granestausee, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 04.01.06_025, name: Pirk-Talsperre, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 04.01.06_034, name: Listersee, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 04.01.06_035, name: Verse-Talsperre, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 04.01.06_039, name: Breitenbachtalsperre, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.01.06_040, name: Obernaustausee, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 04.01.06_047, name: Kallstausee, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 04.01.06_059, name: Leibis-Lichte-Talsperre, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 04.01.06_078, name: Drachensee, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }

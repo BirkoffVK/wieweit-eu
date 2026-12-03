@@ -1,0 +1,69 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 18.01.12
+edition: "01"
+gruppe: "18"
+untergruppe: "18.01"
+frage: Nenne einen Fußballverein aus Bayern oder Baden-Württemberg.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 18 Fußball – Vereine, Stadien & Legenden - prosirena verzija.xlsx#18.01
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne einen Fußballverein aus Bayern oder Baden-Württemberg.
+entstanden:
+  aus: 18.01.04
+  prolaz: p1
+antworten:
+  - { code: 18.01.12_001, name: FC Bayern München, aliase: [ Bayern München, Bayern, FCB ], pv_monat: 39555, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.01.12_002, name: TSV 1860 München, aliase: [ 1860 München, Sechzig ], pv_monat: 13515, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.01.12_008, name: VfB Stuttgart, aliase: [ Stuttgart, VfB ], pv_monat: 12135, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.01.12_009, name: SC Freiburg, aliase: [ Freiburg ], pv_monat: 10410, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.01.12_010, name: TSG 1899 Hoffenheim, aliase: [ TSG Hoffenheim, Hoffenheim ], pv_monat: 9420, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.01.12_004, name: 1. FC Nürnberg, aliase: [ Nürnberg, Der Club ], pv_monat: 8340, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.01.12_005, name: SpVgg Greuther Fürth, aliase: [ Greuther Fürth ], pv_monat: 7935, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.01.12_031, name: SG Sonnenhof Großaspach, aliase: [], pv_monat: 7320, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.01.12_011, name: Karlsruher SC, aliase: [ KSC ], pv_monat: 4905, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.01.12_003, name: FC Augsburg, aliase: [ Augsburg, FCA ], pv_monat: 4605, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.01.12_013, name: SV Waldhof Mannheim, aliase: [], pv_monat: 3975, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.01.12_012, name: 1. FC Heidenheim, aliase: [ Heidenheim ], pv_monat: 3225, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.01.12_006, name: FC Ingolstadt 04, aliase: [ Ingolstadt 04 ], pv_monat: 3135, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.01.12_014, name: SSV Ulm 1846, aliase: [], pv_monat: 2985, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 18.01.12_015, name: Stuttgarter Kickers, aliase: [], pv_monat: 2760, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.01.12_016, name: SpVgg Unterhaching, aliase: [], pv_monat: 2655, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 18.01.12_029, name: SV Sandhausen, aliase: [], pv_monat: 2490, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.01.12_032, name: VfR Mannheim, aliase: [], pv_monat: 2415, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.01.12_007, name: SSV Jahn Regensburg, aliase: [], pv_monat: 2400, pv_quelle: wiki, status: Neaktivno }
+  - { code: 18.01.12_022, name: Türkgücü München, aliase: [], pv_monat: 2040, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.01.12_020, name: SV Wacker Burghausen, aliase: [ Wacker Burghausen ], artikel: Wacker Burghausen, pv_monat: 1680, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.01.12_028, name: VfR Aalen, aliase: [], pv_monat: 1530, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.01.12_018, name: Würzburger Kickers, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.01.12_039, name: Freiburger FC, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.01.12_030, name: SSV Reutlingen, aliase: [], artikel: SSV Reutlingen 05, pv_monat: 1245, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.01.12_019, name: 1. FC Schweinfurt 05, aliase: [ Schweinfurt 05 ], pv_monat: 1215, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.01.12_021, name: FC Memmingen, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.01.12_025, name: Viktoria Aschaffenburg, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.01.12_017, name: SpVgg Bayreuth, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.01.12_027, name: TSV Schwaben Augsburg, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.01.12_040, name: Karlsruher FV, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.01.12_038, name: SC Pfullendorf, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.01.12_026, name: SpVgg Bayern Hof, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.01.12_023, name: FV Illertissen, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.01.12_037, name: 1. CfR Pforzheim, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.01.12_033, name: FC 08 Villingen, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.01.12_035, name: Bahlinger SC, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.01.12_034, name: Offenburger FV, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.01.12_024, name: FC Eintracht Bamberg, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.01.12_036, name: TSG Balingen, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }

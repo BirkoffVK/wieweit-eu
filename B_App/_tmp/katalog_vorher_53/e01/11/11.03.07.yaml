@@ -1,0 +1,103 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 11.03.07
+edition: "01"
+gruppe: "11"
+untergruppe: "11.03"
+frage: Nenne ein Dokument vom Arzt oder der Krankenkasse.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 11 Gesundheit, Medizin & Körperpflege - prosirena verzija.xlsx#11.03
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne ein Dokument vom Arzt oder der Krankenkasse.
+antworten:
+  - { code: 11.03.07_001, name: Rezept, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_002, name: E-Rezept, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_003, name: Privatrezept, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_004, name: Überweisung, aliase: [ Überweisungsschein, Uberweisungsschein, Uberweisung ], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_005, name: Überweisungsschein, aliase: [ Uberweisungsschein ], pv_monat: 13564, status: Neaktivno, pv_quelle: rang }
+  - { code: 11.03.07_006, name: Arbeitsunfähigkeitsbescheinigung, aliase: [ Arbeitsunfahigkeitsbescheinigung ], pv_monat: 11122, status: Neaktivno, pv_quelle: rang }
+  - { code: 11.03.07_007, name: Krankschreibung, aliase: [ Arbeitsunfähigkeitsbescheinigung, Arbeitsunfahigkeitsbescheinigung, Gelber Schein, AU-Bescheinigung, AU ], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_008, name: AU-Bescheinigung, aliase: [], pv_monat: 7479, status: Neaktivno, pv_quelle: rang }
+  - { code: 11.03.07_009, name: eAU, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_010, name: Arztbrief, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_011, name: Entlassbrief, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_012, name: Entlassungsbericht, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_013, name: Befundbericht, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_014, name: Laborbefund, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_015, name: Röntgenbefund, aliase: [ Rontgenbefund ], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_016, name: Impfpass, aliase: [ Impfausweis, Impfbuch ], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_017, name: Impfausweis, aliase: [], pv_monat: 1254, status: Neaktivno, pv_quelle: rang }
+  - { code: 11.03.07_018, name: Mutterpass, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_019, name: Kinderuntersuchungsheft, aliase: [ U-Heft ], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_020, name: U-Heft, aliase: [], pv_monat: 691, status: Neaktivno, pv_quelle: rang }
+  - { code: 11.03.07_021, name: Heilmittelverordnung, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_022, name: Hilfsmittelverordnung, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_023, name: Krankenhauseinweisung, aliase: [ Einweisungsschein ], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_024, name: Einweisungsschein, aliase: [], pv_monat: 312, status: Neaktivno, pv_quelle: rang }
+  - { code: 11.03.07_025, name: Verordnung häuslicher Krankenpflege, aliase: [ Verordnung hauslicher Krankenpflege ], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_026, name: Medikationsplan, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_027, name: Bundeseinheitlicher Medikationsplan, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_028, name: Gesundheitskarte, aliase: [ Elektronische Gesundheitskarte, eGK, Versichertenkarte, Krankenkassenkarte ], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_029, name: Elektronische Gesundheitskarte, aliase: [], pv_monat: 116, status: Neaktivno, pv_quelle: rang }
+  - { code: 11.03.07_030, name: Patientenakte, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_031, name: Elektronische Patientenakte, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_032, name: Versichertenkarte, aliase: [], pv_monat: 64, status: Neaktivno, pv_quelle: rang }
+  - { code: 11.03.07_033, name: Kostenübernahmebescheinigung, aliase: [ Kostenubernahmebescheinigung ], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_034, name: Patientenquittung, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_035, name: Behandlungsplan, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_036, name: Allergiepass, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_037, name: Diabetikerausweis, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_038, name: Organspendeausweis, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 11.03.07_039, name: Notfallausweis, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_040, name: Zahnbonusheft, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 11.03.07_041, name: Befundkopie, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_042, name: Kassenrezept, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_043, name: Grünes Rezept, aliase: [ Grunes Rezept ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_044, name: Blaues Rezept, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_045, name: BtM-Rezept, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_046, name: Folgerezept, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_047, name: Attest, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_048, name: Ärztliches Attest, aliase: [ Arztliches Attest ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_049, name: Sportattest, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_050, name: Schulbefreiung, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_051, name: Gesundheitszeugnis, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_052, name: Tauglichkeitsbescheinigung, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_053, name: Fahrtauglichkeitsgutachten, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_054, name: Röntgenpass, aliase: [ Rontgenpass ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_055, name: Herzschrittmacherausweis, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_056, name: Implantatpass, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_057, name: Blutspendeausweis, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_058, name: Blutgruppenausweis, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_059, name: Marcumar-Ausweis, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_060, name: Schwerbehindertenausweis, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_061, name: Pflegegradbescheid, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_062, name: Reha-Antrag, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_063, name: Kurantrag, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_064, name: Heil- und Kostenplan, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_065, name: Arztrechnung, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_066, name: Zuzahlungsbefreiung, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_067, name: Mitgliedsbescheinigung, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_068, name: Krankengeldbescheid, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_069, name: Aufklärungsbogen, aliase: [ Aufklarungsbogen ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_070, name: Einwilligungserklärung, aliase: [ Einwilligungserklarung ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_071, name: Patientenverfügung, aliase: [ Patientenverfugung ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_072, name: Vorsorgevollmacht, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_073, name: OP-Bericht, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_074, name: Transportschein, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_075, name: Krankenbeförderungsschein, aliase: [ Krankenbeforderungsschein ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_076, name: Kind-krank-Schein, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.07_077, name: Totenschein, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

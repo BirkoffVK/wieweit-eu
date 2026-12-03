@@ -1,0 +1,106 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 06.03.10
+edition: "01"
+gruppe: "06"
+untergruppe: "06.03"
+frage: Nenne einen Klebstoff oder Dichtstoff auf dem Bau.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 06 Handwerk, Bau & Renovierung - prosirena verzija.xlsx#06.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 7
+frage_quelle: Nenne einen Klebstoff oder Dichtstoff auf dem Bau.
+antworten:
+  - { code: 06.03.10_038, name: PU-Schaum, aliase: [], artikel: Polyurethane, pv_monat: 4830, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.10_001, name: Silikon, aliase: [], artikel: Silikone, pv_monat: 3435, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.10_002, name: Acryl, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.10_012, name: Montagekleber, aliase: [], artikel: Klebstoff, pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.10_022, name: Sekundenkleber, aliase: [], artikel: Klebstoff, pv_monat: 1140, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 06.03.10_023, name: Kontaktkleber, aliase: [], artikel: Klebstoff, pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.10_046, name: Schraubensicherung, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.10_017, name: Holzleim, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.10_037, name: Bauschaum, aliase: [], artikel: Montageschaum, pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.10_039, name: Montageschaum, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.10_027, name: Tapetenkleister, aliase: [ Kleister ], artikel: Kleister, pv_monat: 690, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 06.03.10_047, name: Heißkleber, aliase: [], artikel: Schmelzklebstoff, pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.10_021, name: Zweikomponentenkleber, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.10_044, name: Dichtpaste, aliase: [], artikel: Dichtstoff, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.10_015, name: Fliesenkleber, aliase: [], artikel: Mörtel und Klebstoffe für Fliesen und Platten, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.10_007, name: Fugendichtstoff, aliase: [], artikel: Fugenabdichtung, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.10_003, name: Acryl-Dichtstoff, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.10_004, name: Bausilikon, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.10_005, name: Sanitärsilikon, aliase: [ Sanitarsilikon ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.10_006, name: Natursteinsilikon, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.10_008, name: PU-Dichtstoff, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.10_009, name: Polyurethan-Dichtstoff, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.10_010, name: MS-Polymer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.10_011, name: Hybrid-Dichtstoff, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.10_013, name: Konstruktionskleber, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.10_014, name: Baukleber, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.10_016, name: Flexkleber, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.10_018, name: Weißleim, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.03.10_019, name: PU-Leim, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.10_020, name: Epoxidharzkleber, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.10_024, name: Sprühkleber, aliase: [ Spruhkleber ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.10_025, name: Kraftkleber, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.10_026, name: Universalkleber, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.10_028, name: Fugenkleber, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.10_029, name: PVC-Kleber, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.10_030, name: Rohrkleber, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.10_031, name: Dichtungskleber, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.10_032, name: Bitumenkleber, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.10_033, name: Bitumendichtmasse, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.10_034, name: Dachabdichtungsmasse, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.10_035, name: Dichtungsschlämme, aliase: [ Dichtungsschlamme ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.10_036, name: Flüssigkunststoff, aliase: [ Flussigkunststoff ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.10_040, name: Brunnenschaum, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.10_041, name: Brandschutzschaum, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.10_042, name: Gewindedichtmittel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.10_043, name: Gewindedichtfaden, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.10_045, name: Anaerober Klebstoff, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.10_048, name: Kaltkleber, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.10_049, name: Hochtemperatursilikon, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.10_050, name: Ofensilikon, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.10_051, name: Aquariensilikon, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.10_052, name: Glaskleber, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.10_053, name: Spiegelkleber, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.10_054, name: Parkettkleber, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.10_055, name: Teppichkleber, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.10_056, name: Vinylkleber, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.10_057, name: Bodenbelagskleber, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.10_058, name: Korkkleber, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.10_059, name: Styroporkleber, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.10_060, name: Dämmstoffkleber, aliase: [ Dammstoffkleber ], pv_monat: null, status: Aktivno }
+  - { code: 06.03.10_061, name: Steinkleber, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.10_062, name: Natursteinkleber, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.10_063, name: Betonkleber, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.10_064, name: Metallkleber, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.10_065, name: Kunststoffkleber, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.10_066, name: Kaltverschweißmittel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.10_067, name: Pattex, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.10_068, name: Uhu, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.10_069, name: Ponal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.10_070, name: Sika, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.10_071, name: Injektionsmörtel, aliase: [ Injektionsmortel ], pv_monat: null, status: Aktivno }
+  - { code: 06.03.10_072, name: Verbundmörtel, aliase: [ Verbundmortel ], pv_monat: null, status: Aktivno }
+  - { code: 06.03.10_073, name: Dichtkitt, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.10_074, name: Fensterkitt, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.10_075, name: Leinölkitt, aliase: [ Leinolkitt ], pv_monat: null, status: Aktivno }
+  - { code: 06.03.10_076, name: Butyl-Dichtmasse, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.10_077, name: Kautschuk-Dichtstoff, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.10_078, name: Brandschutzsilikon, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.10_079, name: Zargenschaum, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.10_080, name: Pistolen-Montageschaum, aliase: [], pv_monat: null, status: Aktivno }

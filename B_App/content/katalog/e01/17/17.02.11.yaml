@@ -1,0 +1,161 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 17.02.11
+edition: "01"
+gruppe: "17"
+untergruppe: "17.02"
+frage: Nenne ein bekanntes Fest oder Festival in Deutschland.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 17 Traditionen, Feste & Jahreszeiten - prosirena verzija.xlsx#17.02
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne ein bekanntes Fest oder Festival in Deutschland.
+entstanden:
+  aus: 17.02.01
+  prolaz: p1
+antworten:
+  - { code: 17.02.11_132, name: Sankt Martin, aliase: [ Martinsfest ], artikel: Martinstag, pv_monat: 14685, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_129, name: Weihnachten, aliase: [], pv_monat: 9060, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_120, name: Erntedankfest, aliase: [ Erntedank ], pv_monat: 6750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_001, name: Oktoberfest, aliase: [ Wiesn ], pv_monat: 5805, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.11_128, name: Karneval, aliase: [ Fasching, Fastnacht ], artikel: "Karneval, Fastnacht und Fasching", pv_monat: 5535, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_131, name: Pfingsten, aliase: [], pv_monat: 3990, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_119, name: Kirchweih, aliase: [ Kerwa, Kärwa ], pv_monat: 3720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_074, name: Wacken Open Air, aliase: [], pv_monat: 3255, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_130, name: Ostern, aliase: [], pv_monat: 3225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_080, name: Love Parade, aliase: [], artikel: Loveparade, pv_monat: 2925, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_115, name: Weihnachtsmarkt, aliase: [], pv_monat: 2895, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_072, name: Rock am Ring, aliase: [], pv_monat: 2235, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_067, name: Stadtfest, aliase: [], artikel: Volksfest, pv_monat: 2205, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_116, name: Volksfest, aliase: [], pv_monat: 2205, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_125, name: Dorffest, aliase: [], artikel: Volksfest, pv_monat: 2205, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_127, name: Straßenfest, aliase: [], artikel: Volksfest, pv_monat: 2205, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_106, name: Christopher Street Day, aliase: [ CSD ], pv_monat: 2070, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_049, name: Landshuter Hochzeit, aliase: [], pv_monat: 2010, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.11_099, name: Bayreuther Festspiele, aliase: [], pv_monat: 1905, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_004, name: Bremer Freimarkt, aliase: [], pv_monat: 1785, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.11_113, name: Dresdner Striezelmarkt, aliase: [ Striezelmarkt ], pv_monat: 1575, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_079, name: Nürnberger Christkindlesmarkt, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_114, name: Oberammergauer Passionsspiele, aliase: [ Passionsspiele ], pv_monat: 1440, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_003, name: Hamburger DOM, aliase: [], artikel: Hamburger Dom (Volksfest), pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.11_002, name: Cannstatter Volksfest, aliase: [ Wasen, Cannstatter Wasen ], pv_monat: 1275, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.11_085, name: Parookaville, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_084, name: Lollapalooza Berlin, aliase: [ Lollapalooza ], artikel: Lollapalooza, pv_monat: 1155, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_098, name: Berlinale, aliase: [], artikel: Internationale Filmfestspiele Berlin, pv_monat: 1155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_122, name: Bierfest, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_105, name: Wave-Gotik-Treffen, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_073, name: Rock im Park, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_081, name: Fusion Festival, aliase: [ Fusion ], pv_monat: 1005, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_077, name: Kölner Karneval, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_065, name: Schützenfest, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_094, name: Nature One, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_086, name: Summer Breeze, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_007, name: Kieler Woche, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.11_123, name: Mittelaltermarkt, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_005, name: Cranger Kirmes, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.11_088, name: Deichbrand, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_006, name: Dürkheimer Wurstmarkt, aliase: [ Wurstmarkt ], pv_monat: 540, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 17.02.11_078, name: Mainzer Fastnacht, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_087, name: Highfield Festival, aliase: [ Highfield ], artikel: Highfield-Festival, pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_091, name: Taubertal-Festival, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_048, name: Auer Dult, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.11_112, name: Kaltenberger Ritterturnier, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_111, name: Further Drachenstich, aliase: [ Drachenstich ], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_019, name: Schützenfest Hannover, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.11_090, name: Open Flair, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_107, name: Fête de la Musique, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_108, name: Festival of Lights, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_101, name: Schleswig-Holstein Musik Festival, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_092, name: Haldern Pop, aliase: [], artikel: Haldern Pop Festival, pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_046, name: Gillamoos, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.11_064, name: Ulmer Schwörmontag, aliase: [ Schwörmontag ], artikel: Schwörmontag, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.11_082, name: Melt Festival, aliase: [ Melt ], artikel: Melt, pv_monat: 270, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_102, name: Ruhrfestspiele, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_031, name: Hamburger Hafengeburtstag, aliase: [ Hafengeburtstag ], artikel: Hafengeburtstag, pv_monat: 255, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.11_038, name: Frankfurter Dippemess, aliase: [ Dippemess ], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.11_055, name: Karneval der Kulturen, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.11_100, name: Rheingau Musik Festival, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_117, name: Frühlingsfest, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_027, name: Rosenheimer Herbstfest, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.11_009, name: Pützchens Markt, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.11_032, name: Hanse Sail Rostock, aliase: [ Hanse Sail ], artikel: Hanse Sail, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.11_035, name: Stoppelmarkt Vechta, aliase: [ Stoppelmarkt ], artikel: Stoppelmarkt, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.11_040, name: Wäldchestag, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.11_057, name: Rhein in Flammen, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.11_063, name: Mannheimer Maimarkt, aliase: [], artikel: Maimarkt, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.11_093, name: Reeperbahn Festival, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_096, name: World Club Dome, aliase: [], artikel: BigCityBeats World Club Dome, pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_008, name: Rheinkirmes, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.11_052, name: Weimarer Zwiebelmarkt, aliase: [ Zwiebelmarkt ], pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.11_010, name: Nürnberger Volksfest, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.11_014, name: Stuttgarter Frühlingsfest, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.11_045, name: Barthelmarkt, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.11_050, name: Rutenfest Ravensburg, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.11_060, name: Bochum Total, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.11_097, name: MS Dockville, aliase: [ Dockville ], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_012, name: Augsburger Plärrer, aliase: [], artikel: Plärrer (Augsburg), pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.11_015, name: Münchner Frühlingsfest, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.11_034, name: Maschseefest, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.11_066, name: Weinfest, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_121, name: Winzerfest, aliase: [], artikel: Weinfest, pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_037, name: Aachener Öcher Bend, aliase: [ Öcher Bend ], artikel: Öcher Bend, pv_monat: 90, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 17.02.11_047, name: Karpfhamer Fest, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.11_058, name: Leipziger Kleinmesse, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.11_089, name: Juicy Beats, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_011, name: Regensburger Dult, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.11_024, name: Dresdner Stadtfest, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.11_056, name: Kölner Lichter, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.11_103, name: Bachfest Leipzig, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_109, name: Schlossgrabenfest, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_124, name: Maifest, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_029, name: Bietigheimer Pferdemarkt, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.11_033, name: Travemünder Woche, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.11_126, name: Sommerfest, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_013, name: Straubinger Gäubodenvolksfest, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.02.11_016, name: Karlsruher Herbstmess, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.02.11_017, name: Erfurter Oktoberfest, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.02.11_018, name: Oldenburger Kramermarkt, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.02.11_020, name: Schützenfest Neuss, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.02.11_021, name: Annakirmes Düren, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.02.11_022, name: Libori Paderborn, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.02.11_023, name: Send Münster, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.02.11_025, name: Bergkirchweih Erlangen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 17.02.11_026, name: Mainzer Johannisnacht, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.02.11_028, name: Weidener Volksfest, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.02.11_030, name: Allerheiligenkirmes Soest, aliase: [ Soester Allerheiligenkirmes ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.02.11_036, name: Gallimarkt Leer, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.02.11_039, name: Museumsuferfest Frankfurt, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.02.11_041, name: Heinerfest Darmstadt, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.02.11_042, name: Kilianifest Würzburg, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.02.11_043, name: Michaeliskirchweih Fürth, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.02.11_044, name: Sandkerwa Bamberg, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.02.11_051, name: Kinderzeche Dinkelsbühl, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.02.11_053, name: Krämerbrückenfest Erfurt, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.02.11_054, name: Baumblütenfest Werder, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.02.11_059, name: Vogelwiese Dresden, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.02.11_061, name: Nürnberger Altstadtfest, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.02.11_062, name: Freiburger Mess, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.02.11_068, name: Kirmes, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_069, name: Altstadtfest, aliase: [], pv_monat: 150, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_070, name: Schlossfest, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_071, name: Hafenfest, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_075, name: Southside, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_076, name: Hurricane, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_083, name: Splash! Festival, aliase: [ Splash ], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_095, name: Mayday, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_104, name: Händel-Festspiele, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_110, name: Seenachtfest Konstanz, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 17.02.11_118, name: Herbstfest, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

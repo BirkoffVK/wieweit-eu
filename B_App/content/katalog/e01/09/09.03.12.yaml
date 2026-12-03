@@ -1,0 +1,155 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 09.03.12
+edition: "01"
+gruppe: "09"
+untergruppe: "09.03"
+frage: Nenne eine bekannte Supermarktkette oder einen Discounter.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 09 Essen, Trinken & Supermarkt - prosirena verzija.xlsx#09.03
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne eine bekannte Supermarktkette oder einen Discounter.
+entstanden:
+  aus: 09.03.10
+  prolaz: p1
+antworten:
+  - { code: 09.03.12_001, name: Edeka, aliase: [], pv_monat: 20640, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.12_025, name: E-Center, aliase: [], artikel: Edeka, pv_monat: 20640, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.12_038, name: nah & gut, aliase: [], artikel: Edeka, pv_monat: 20640, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.12_004, name: Aldi Nord, aliase: [ Aldi ], artikel: Aldi, pv_monat: 14355, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.12_005, name: Aldi Süd, aliase: [ Aldi Sud ], artikel: Aldi, pv_monat: 14355, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.12_003, name: Lidl, aliase: [], pv_monat: 12540, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.12_007, name: Netto Marken-Discount, aliase: [ Netto ], pv_monat: 10380, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.12_017, name: Nahkauf, aliase: [], artikel: Rewe Group, pv_monat: 9600, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.12_002, name: Rewe, aliase: [], pv_monat: 8340, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.12_035, name: Spar, aliase: [], pv_monat: 7800, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.12_036, name: Eurospar, aliase: [], artikel: Spar, pv_monat: 7800, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.12_037, name: Interspar, aliase: [], artikel: Spar, pv_monat: 7800, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.12_006, name: Kaufland, aliase: [], pv_monat: 7680, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.12_010, name: tegut, aliase: [], artikel: Tegut, pv_monat: 7680, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.12_126, name: 7-Eleven, aliase: [], pv_monat: 6555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_075, name: Walmart, aliase: [], pv_monat: 5070, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_071, name: Migros, aliase: [], pv_monat: 3915, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_123, name: Trader Joe's, aliase: [], artikel: Trader Joe’s, pv_monat: 3630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_020, name: Alnatura, aliase: [], pv_monat: 2985, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.12_068, name: Billa, aliase: [], pv_monat: 2895, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_033, name: Kaiser's, aliase: [], artikel: Kaiser’s Tengelmann, pv_monat: 2520, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.12_015, name: famila, aliase: [], artikel: Famila, pv_monat: 2250, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.12_054, name: Mix Markt, aliase: [], pv_monat: 1890, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.12_011, name: Marktkauf, aliase: [], artikel: Marktkauf Holding, pv_monat: 1845, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.12_019, name: denn’s Biomarkt, aliase: [], artikel: Denns Biomarkt, pv_monat: 1815, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.12_119, name: Costco, aliase: [], artikel: Costco Wholesale, pv_monat: 1770, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_074, name: Tesco, aliase: [], pv_monat: 1455, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_012, name: Globus, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.12_016, name: Wasgau, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.12_087, name: Auchan, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_083, name: Albert Heijn, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_061, name: Selgros, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.12_063, name: Konsum, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.12_072, name: Denner, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_078, name: MPreis, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_047, name: K+K, aliase: [], artikel: K+K Klaas & Kock, pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.12_048, name: Klaas & Kock, aliase: [], artikel: K+K Klaas & Kock, pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.12_088, name: E.Leclerc, aliase: [ Leclerc ], pv_monat: 795, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_106, name: Biedronka, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_081, name: Volg, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_110, name: Rema 1000, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_076, name: Mercadona, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_029, name: toom Markt, aliase: [], artikel: Toom Markt, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.12_118, name: Albert, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_026, name: Diska, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 09.03.12_039, name: NP-Markt, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.12_021, name: Bio Company, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.12_109, name: Bilka, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_064, name: Konsum Leipzig, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.12_098, name: Conad, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_093, name: Super U, aliase: [ Système U ], artikel: Coopérative U, pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_079, name: Unimarkt, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_046, name: Jibi, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.12_065, name: Akzenta, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.12_089, name: Intermarché, aliase: [], artikel: Les Mousquetaires, pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_095, name: Eroski, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_099, name: Pingo Doce, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_101, name: Sainsbury's, aliase: [], artikel: J Sainsbury, pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_125, name: Safeway, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_086, name: Colruyt, aliase: [], artikel: Colruyt Group, pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_091, name: Monoprix, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_116, name: Konzum, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_124, name: Publix, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_057, name: SuperBioMarkt, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.12_103, name: Morrisons, aliase: [], artikel: Wm Morrison Supermarkets, pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_108, name: Føtex, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_067, name: Neukauf, aliase: [], artikel: Karl Neukauf, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_018, name: Müller, aliase: [ Muller ], artikel: Muller, pv_monat: 0, pv_quelle: wiki, pv_hinweis: alias, status: Neaktivno }
+  - { code: 09.03.12_052, name: Zurheide, aliase: [], artikel: Burkhard Zurheide, pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.12_008, name: Penny, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.03.12_009, name: Norma, aliase: [], pv_monat: 1200, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.03.12_013, name: HIT, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.03.12_014, name: Combi, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 09.03.12_022, name: V-Markt, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.03.12_023, name: Bünting, aliase: [ Bunting ], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.03.12_024, name: CAP-Markt, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.12_027, name: Netto (Schwarzer Netto), aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.12_028, name: Real, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.03.12_030, name: Extra, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.03.12_031, name: Plus, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.03.12_032, name: Tengelmann, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.03.12_034, name: Minimal, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.03.12_040, name: Rewe Center, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.12_041, name: Rewe City, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.12_042, name: Rewe To Go, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.12_043, name: Edeka Center, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.12_044, name: Edeka Express, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.12_045, name: Markant, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.03.12_049, name: Feneberg, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.03.12_050, name: Simmel, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.03.12_051, name: Scheck-In Center, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.12_053, name: Hieber, aliase: [], pv_monat: 150, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.03.12_055, name: Go Asia, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.12_056, name: Basic, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.03.12_058, name: VollCorner, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.12_059, name: LPG Biomarkt, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.12_060, name: Metro, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.03.12_062, name: Handelshof, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.03.12_066, name: Dornseifer, aliase: [], pv_monat: 150, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.03.12_069, name: Hofer, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_070, name: Coop, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_073, name: Carrefour, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_077, name: Merkur, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_080, name: ADEG, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_082, name: Manor, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_084, name: Jumbo, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_085, name: Delhaize, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_090, name: Casino, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_092, name: Franprix, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_094, name: Dia, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_096, name: Alcampo, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_097, name: Esselunga, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_100, name: Continente, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_102, name: Asda, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_104, name: Waitrose, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_105, name: Iceland, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_107, name: Żabka, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_111, name: Kiwi, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_112, name: ICA, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_113, name: Willys, aliase: [], pv_monat: 150, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_114, name: Hemköp, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_115, name: Prisma, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_117, name: Mercator, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_120, name: Target, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_121, name: Kroger, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 09.03.12_122, name: Whole Foods, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

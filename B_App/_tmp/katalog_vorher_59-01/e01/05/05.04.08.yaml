@@ -1,0 +1,108 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 05.04.08
+edition: "01"
+gruppe: "05"
+untergruppe: "05.04"
+frage: Nenne einen bekannten Turm oder Aussichtspunkt in Europa.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 05 Urlaub & Reisen - prosirena verzija.xlsx#05.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 7
+frage_quelle: Nenne einen bekannten Turm oder Aussichtspunkt in Europa.
+antworten:
+  - { code: 05.04.08_001, name: Eiffelturm, aliase: [], pv_monat: 28260, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.08_074, name: Zugspitze, aliase: [], pv_monat: 18150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.08_079, name: Mont Blanc, aliase: [], pv_monat: 15150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.08_005, name: Berliner Fernsehturm, aliase: [], pv_monat: 13290, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.08_004, name: Schiefer Turm von Pisa, aliase: [ Turm von Pisa ], pv_monat: 11925, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.08_071, name: Reichstagskuppel, aliase: [], artikel: Reichstagsgebäude, pv_monat: 11280, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.08_081, name: Brocken, aliase: [], pv_monat: 10815, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.08_080, name: Großglockner, aliase: [], pv_monat: 10620, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.08_002, name: Big Ben, aliase: [ Elizabeth Tower ], pv_monat: 10290, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.08_003, name: Elizabeth Tower, aliase: [], artikel: Big Ben, pv_monat: 10290, pv_quelle: wiki, status: Neaktivno }
+  - { code: 05.04.08_016, name: Arc de Triomphe, aliase: [], artikel: Arc de Triomphe de l’Étoile, pv_monat: 6510, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.08_017, name: London Eye, aliase: [], pv_monat: 5895, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.08_009, name: Atomium, aliase: [], pv_monat: 5865, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.04.08_018, name: The Shard, aliase: [], pv_monat: 4890, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.08_010, name: Turm von Belém, aliase: [], artikel: Torre de Belém, pv_monat: 3675, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.08_006, name: Fernsehturm Stuttgart, aliase: [], artikel: Stuttgarter Fernsehturm, pv_monat: 3120, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.08_055, name: Preikestolen, aliase: [], pv_monat: 2730, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.08_039, name: Funkturm Berlin, aliase: [], artikel: Berliner Funkturm, pv_monat: 2505, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.08_076, name: Rigi, aliase: [], pv_monat: 2280, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.08_046, name: Jungfraujoch, aliase: [], pv_monat: 2265, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.08_072, name: Messeturm Frankfurt, aliase: [], artikel: Messeturm (Frankfurt am Main), pv_monat: 2130, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.08_066, name: Cabo da Roca, aliase: [], pv_monat: 2085, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.08_050, name: Galataturm, aliase: [], pv_monat: 1845, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.08_035, name: Heinrich-Hertz-Turm, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.08_049, name: Aiguille du Midi, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.08_012, name: Torre Agbar, aliase: [], artikel: Torre Glòries, pv_monat: 1620, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.08_057, name: Ostankino-Turm, aliase: [], artikel: Fernsehturm Ostankino, pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.08_034, name: Colonius, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.08_044, name: Kahlenberg, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.08_015, name: Montparnasse-Turm, aliase: [], artikel: Tour Montparnasse, pv_monat: 1275, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.08_047, name: Schilthorn, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.08_011, name: Torre de Hércules, aliase: [], artikel: Herkulesturm, pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.08_078, name: Titlis, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.08_045, name: Uetliberg, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.08_051, name: Turning Torso, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.08_054, name: Holmenkollen, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.08_070, name: Fernsehturm, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.08_020, name: Aussichtsturm Petrin, aliase: [], artikel: Aussichtsturm Petřín, pv_monat: 915, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.08_021, name: Prager Fernsehturm, aliase: [ Fernsehturm Žižkov ], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.08_029, name: Fernsehturm Žižkov, aliase: [], artikel: Prager Fernsehturm, pv_monat: 870, pv_quelle: wiki, status: Neaktivno }
+  - { code: 05.04.08_077, name: Gornergrat, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.08_064, name: Torre del Oro, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.08_053, name: Rundetårn, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.08_061, name: Torre degli Asinelli, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.08_060, name: Blackpool Tower, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.08_059, name: BT Tower, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.08_069, name: Baumwipfelpfad, aliase: [], artikel: Baumkronenpfad, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.08_040, name: Siegessäule, aliase: [ Siegessaule ], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.08_043, name: Pyramidenkogel, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.08_058, name: Spinnaker Tower, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.08_052, name: Kaknästurm, aliase: [ Kaknasturm ], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.08_023, name: Turm von London, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.08_007, name: Olympiaturm München, aliase: [ Olympiaturm Munchen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.08_008, name: Euromast Rotterdam, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 05.04.08_013, name: Montjuïc-Fernsehturm, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.08_014, name: Columbus-Denkmal Barcelona, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.08_019, name: Sky Garden London, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.08_022, name: Pulverturm Prag, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.08_024, name: Campanile von Venedig, aliase: [ Glockenturm des Markusdoms ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.08_025, name: Glockenturm des Markusdoms, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 05.04.08_026, name: Rathausturm München, aliase: [ Rathausturm Munchen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.08_027, name: Danube Tower, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 05.04.08_028, name: Donauturm Wien, aliase: [ Danube Tower ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.08_030, name: Rhein-Main-Tower, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 05.04.08_031, name: Main Tower Frankfurt, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.08_032, name: Kölner Dom Aussichtsplattform, aliase: [ Kolner Dom Aussichtsplattform ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.08_033, name: Rheinturm Düsseldorf, aliase: [ Rheinturm Dusseldorf ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.08_036, name: Europaturm Frankfurt, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.08_037, name: Florianturm Dortmund, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.08_038, name: Telemax Hannover, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.08_041, name: Ulmer Münster Turm, aliase: [ Ulmer Munster Turm ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.08_042, name: TK Elevator Testturm, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.08_048, name: Matterhorn Glacier Paradise, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.08_056, name: Kulturpalast Warschau, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.08_062, name: Torre del Mangia, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.08_063, name: Giralda Sevilla, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.08_065, name: Cristo Rei Lissabon, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.08_067, name: Bastei, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.04.08_068, name: Königsstuhl Rügen, aliase: [ Konigsstuhl Rugen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.08_073, name: Riesenrad Wien, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.08_075, name: Pilatus, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.08_082, name: Kuppel des Petersdoms, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

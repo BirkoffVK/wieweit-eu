@@ -1,0 +1,125 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 20.05.11
+edition: "01"
+gruppe: "20"
+untergruppe: "20.05"
+frage: Nenne ein Insekt.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 20 Tiere & Tierwelt - prosirena verzija.xlsx#20.05
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne ein Insekt.
+entstanden:
+  aus: 20.05.01
+  prolaz: p1
+antworten:
+  - { code: 20.05.11_072, name: Bettwanze, aliase: [], pv_monat: 18735, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.05.11_054, name: Taubenschwänzchen, aliase: [], pv_monat: 17865, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_064, name: Silberfischchen, aliase: [], pv_monat: 17850, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.05.11_063, name: Kakerlake, aliase: [ Küchenschabe, Schabe ], artikel: Küchenschabe, pv_monat: 9975, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.05.11_006, name: Hornisse, aliase: [], pv_monat: 6915, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_089, name: Trauermücke, aliase: [], artikel: Trauermücken, pv_monat: 5340, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.05.11_050, name: Admiral, aliase: [], pv_monat: 5010, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_012, name: Marienkäfer, aliase: [], pv_monat: 4695, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_058, name: Schlupfwespe, aliase: [], artikel: Schlupfwespen, pv_monat: 4590, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_084, name: Eichenprozessionsspinner, aliase: [], artikel: Eichen-Prozessionsspinner, pv_monat: 4170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.05.11_001, name: Ameise, aliase: [], artikel: Ameisen, pv_monat: 4110, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_008, name: Stubenfliege, aliase: [], pv_monat: 3990, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_004, name: Hummel, aliase: [], artikel: Hummeln, pv_monat: 3885, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_002, name: Biene, aliase: [], artikel: Bienen, pv_monat: 3780, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_005, name: Wespe, aliase: [], artikel: Echte Wespen, pv_monat: 3525, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_065, name: Termite, aliase: [], artikel: Termiten, pv_monat: 3510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.05.11_085, name: Borkenkäfer, aliase: [], pv_monat: 3420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.05.11_040, name: Zikade, aliase: [], artikel: Zikaden, pv_monat: 3375, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_034, name: Schnake, aliase: [], artikel: Schnaken, pv_monat: 3285, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_075, name: Totenkopfschwärmer, aliase: [], pv_monat: 3255, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.05.11_021, name: Stechmücke, aliase: [], artikel: Stechmücken, pv_monat: 3225, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_046, name: Hirschkäfer, aliase: [], pv_monat: 3090, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_088, name: Kleidermotte, aliase: [], pv_monat: 3090, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.05.11_073, name: Skarabäus, aliase: [], pv_monat: 3030, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.05.11_062, name: Laus, aliase: [ Kopflaus ], artikel: Kopflaus, pv_monat: 2880, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 20.05.11_033, name: Glühwürmchen, aliase: [], artikel: Leuchtkäfer, pv_monat: 2760, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_059, name: Käfer, aliase: [], pv_monat: 2655, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.05.11_081, name: Seidenspinner, aliase: [], pv_monat: 2400, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.05.11_080, name: Monarchfalter, aliase: [], pv_monat: 2370, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.05.11_068, name: Tsetsefliege, aliase: [], artikel: Tsetsefliegen, pv_monat: 2310, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.05.11_037, name: Holzbiene, aliase: [], artikel: Holzbienen, pv_monat: 2205, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_013, name: Maikäfer, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_003, name: Honigbiene, aliase: [], artikel: Westliche Honigbiene, pv_monat: 2085, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_027, name: Feuerwanze, aliase: [], artikel: Feuerwanzen, pv_monat: 2085, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_047, name: Kartoffelkäfer, aliase: [], pv_monat: 2040, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_031, name: Nachtfalter, aliase: [], pv_monat: 2025, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_066, name: Stabschrecke, aliase: [], artikel: Gespenstschrecken, pv_monat: 1950, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.05.11_038, name: Schmeißfliege, aliase: [], artikel: Schmeißfliegen, pv_monat: 1920, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_055, name: Grünes Heupferd, aliase: [ Heupferd ], pv_monat: 1890, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_010, name: Tagpfauenauge, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_048, name: Bockkäfer, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_045, name: Rosenkäfer, aliase: [], pv_monat: 1635, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_014, name: Mistkäfer, aliase: [], pv_monat: 1560, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_091, name: Malariamücke, aliase: [ Anopheles ], artikel: Anopheles, pv_monat: 1560, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.05.11_093, name: Sandmücke, aliase: [], artikel: Sandmücken, pv_monat: 1545, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.05.11_082, name: Atlasspinner, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.05.11_083, name: Buchsbaumzünsler, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.05.11_023, name: Blattlaus, aliase: [], artikel: Blattläuse, pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_016, name: Grashüpfer, aliase: [], pv_monat: 1365, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_056, name: Feldgrille, aliase: [], pv_monat: 1365, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_049, name: Rüsselkäfer, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_011, name: Zitronenfalter, aliase: [], pv_monat: 1215, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_028, name: Schwebfliege, aliase: [], artikel: Schwebfliegen, pv_monat: 1215, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_029, name: Köcherfliege, aliase: [], artikel: Köcherfliegen, pv_monat: 1170, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 20.05.11_092, name: Zuckmücke, aliase: [], artikel: Zuckmücken, pv_monat: 1155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.05.11_024, name: Florfliege, aliase: [], artikel: Florfliegen, pv_monat: 1005, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_035, name: Wildbiene, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_095, name: Wandelndes Blatt, aliase: [], artikel: Wandelnde Blätter, pv_monat: 960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.05.11_076, name: Distelfalter, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.05.11_067, name: Wanderheuschrecke, aliase: [], artikel: Wanderheuschrecken, pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.05.11_071, name: Blattschneiderameise, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.05.11_051, name: Kleiner Fuchs, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_015, name: Laufkäfer, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_077, name: Bläuling, aliase: [], artikel: Bläulinge, pv_monat: 840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.05.11_069, name: Rote Waldameise, aliase: [ Waldameise ], pv_monat: 825, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.05.11_042, name: Wasserläufer, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_074, name: Gelbrandkäfer, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.05.11_070, name: Feuerameise, aliase: [], artikel: Feuerameisen, pv_monat: 645, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.05.11_094, name: Rückenschwimmer, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.05.11_025, name: Ohrwurm, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 20.05.11_078, name: Aurorafalter, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.05.11_079, name: Trauermantel, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.05.11_022, name: Bremse, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_041, name: Schaumzikade, aliase: [], artikel: Schaumzikaden, pv_monat: 255, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_036, name: Mauerbiene, aliase: [], artikel: Mauerbienen, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_030, name: Eintagsfliege, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.11_007, name: Fliege, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.05.11_009, name: Schmetterling, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.05.11_017, name: Heuschrecke, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.05.11_018, name: Grille, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.05.11_019, name: Libelle, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.05.11_020, name: Mücke, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.05.11_026, name: Wanze, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.05.11_032, name: Motte, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.05.11_039, name: Fruchtfliege, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.05.11_043, name: Gottesanbeterin, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.05.11_044, name: Junikäfer, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.05.11_052, name: Kohlweißling, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.05.11_053, name: Schwalbenschwanz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.05.11_057, name: Stinkwanze, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.05.11_060, name: Falter, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.05.11_061, name: Floh, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.05.11_086, name: Nashornkäfer, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.05.11_087, name: Totengräber, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.05.11_090, name: Tigermücke, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.05.11_096, name: Maulwurfsgrille, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

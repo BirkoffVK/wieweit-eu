@@ -1,6 +1,6 @@
 "use client";
 // Dijelovi stranice koje dijele igra i ostali prikazi (Karte, Statistik, Mehr …).
-import ThemeSchalter from "./ThemeSchalter";
+import SprachKnopf from "./SprachKnopf";
 import KlangSchalter from "./KlangSchalter";
 import { ANSICHT_EVENT, HilfeKnopf, KontoKnopf } from "./Konto";
 import { D } from "@/lib/spieldaten";
@@ -62,7 +62,7 @@ function SpielFlaggen() {
   );
 }
 
-// zaglavlje: marka, navigacija (na računalu ovdje, na mobitelu traka dolje), dodatak desno, tema (izbor lige je na Heute – 26. 11.)
+// zaglavlje: marka, navigacija (na računalu ovdje, na mobitelu traka dolje), dodatak desno, jezik (45-03: umjesto teme) (izbor lige je na Heute – 26. 11.)
 export function Kopf({ nav, rechts }: { nav?: React.ReactNode; rechts?: React.ReactNode }) {
   return (
     <header className="kopf">
@@ -74,7 +74,7 @@ export function Kopf({ nav, rechts }: { nav?: React.ReactNode; rechts?: React.Re
         <HilfeKnopf />
         <KontoKnopf />
         <KlangSchalter />
-        <ThemeSchalter />
+        <SprachKnopf />
       </div>
     </header>
   );

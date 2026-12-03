@@ -1,0 +1,91 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 12.05.02
+edition: "01"
+gruppe: "12"
+untergruppe: "12.05"
+frage: Nenne ein Schmuckstück.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2027-01-11
+    spiel: de
+    tag: 57
+status_katalog: Spremno
+quelle: 12 Kleidung, Schuhe & Mode - prosirena verzija.xlsx#12.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne ein Schmuckstück.
+antworten:
+  - { code: 12.05.02_014, name: Piercing, aliase: [], pv_monat: 4200, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.02_053, name: Tiara, aliase: [], pv_monat: 2730, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.02_048, name: Armbanduhr, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.02_058, name: Tunnel, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.02_022, name: Krone, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 12.05.02_021, name: Diadem, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 12.05.02_015, name: Siegelring, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.02_061, name: Talisman, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.02_049, name: Taschenuhr, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.02_002, name: Ehering, aliase: [], artikel: Ring (Schmuck), pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.02_041, name: Trauring, aliase: [], artikel: Ring (Schmuck), pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.02_056, name: Lippenpiercing, aliase: [], artikel: Labret-Piercing, pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.02_060, name: Amulett, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.02_026, name: Bauchnabelpiercing, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.02_035, name: Choker, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.02_003, name: Verlobungsring, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.02_010, name: Anhänger, aliase: [ Anhanger ], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.02_007, name: Ohrring, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.02_008, name: Ohrstecker, aliase: [], artikel: Ohrring, pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.02_028, name: Ohrclip, aliase: [], artikel: Ohrring, pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.02_025, name: Nasenring, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.02_011, name: Brosche, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.02_055, name: Zungenpiercing, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.02_037, name: Bettelarmband, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.02_024, name: Manschettenknöpfe, aliase: [ Manschettenknopfe ], artikel: Manschettenknopf, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.02_030, name: Kette, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.02_023, name: Anstecknadel, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.02_034, name: Königskette, aliase: [ Konigskette ], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.02_050, name: Krawattennadel, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.02_051, name: Haarnadel, aliase: [], pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.02_038, name: Freundschaftsarmband, aliase: [], artikel: Freundschaftsband, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.02_042, name: Solitärring, aliase: [ Solitarring ], artikel: Solitär-Ring, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.02_004, name: Halskette, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.02_005, name: Armband, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.02_006, name: Armreif, aliase: [], artikel: Armband, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.02_057, name: Augenbrauenpiercing, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.02_047, name: Zehenring, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.02_033, name: Panzerkette, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.02_013, name: Fußkettchen, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.02_031, name: Goldkette, aliase: [], artikel: Jean Goldkette, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.02_045, name: Bandring, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.02_001, name: Ring, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.05.02_009, name: Ohrhänger, aliase: [ Ohrhanger ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.05.02_012, name: Collier, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.05.02_016, name: Perlenkette, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.05.02_017, name: Kreuzanhänger, aliase: [ Kreuzanhanger ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.05.02_018, name: Charms, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.05.02_019, name: Medaillon, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.05.02_020, name: Tennisarmband, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.05.02_027, name: Creolen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.05.02_029, name: Ear Cuff, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.05.02_032, name: Silberkette, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.05.02_036, name: Kropfkette, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.05.02_039, name: Lederarmband, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.05.02_040, name: Perlenarmband, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.05.02_043, name: Vorsteckring, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.05.02_044, name: Cocktailring, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.05.02_046, name: Daumenring, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.05.02_052, name: Haarkamm, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.05.02_054, name: Körperkette, aliase: [ Korperkette ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.05.02_059, name: Plug, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }

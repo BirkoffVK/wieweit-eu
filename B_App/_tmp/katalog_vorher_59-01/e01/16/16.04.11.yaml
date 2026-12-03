@@ -1,0 +1,174 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 16.04.11
+edition: "01"
+gruppe: "16"
+untergruppe: "16.04"
+frage: Nenne einen großen Tech-Konzern.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 16 Digitales, Internet & Gaming - prosirena verzija.xlsx#16.04
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne einen großen Tech-Konzern.
+entstanden:
+  aus: 16.04.08
+  prolaz: p1
+antworten:
+  - { code: 16.04.11_003, name: Google, aliase: [ Alphabet ], pv_monat: 53700, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_061, name: Anthropic, aliase: [], pv_monat: 31365, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_007, name: Nvidia, aliase: [], pv_monat: 29610, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_005, name: Amazon, aliase: [], pv_monat: 29520, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_092, name: Facebook, aliase: [], pv_monat: 28875, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_102, name: ASML, aliase: [], pv_monat: 14880, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_098, name: SAP, aliase: [], pv_monat: 14430, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_027, name: OpenAI, aliase: [], pv_monat: 13005, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_099, name: Siemens, aliase: [], pv_monat: 12885, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_001, name: Apple, aliase: [], pv_monat: 12660, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_024, name: PayPal, aliase: [], pv_monat: 11685, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_126, name: Roblox, aliase: [], pv_monat: 11595, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_021, name: Netflix, aliase: [], pv_monat: 10905, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_076, name: Reddit, aliase: [], pv_monat: 9915, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_031, name: SpaceX, aliase: [], pv_monat: 9075, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_137, name: LinkedIn, aliase: [], pv_monat: 8895, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_100, name: Nokia, aliase: [], pv_monat: 8745, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_002, name: Microsoft, aliase: [], pv_monat: 8475, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_112, name: Deutsche Telekom, aliase: [ Telekom ], pv_monat: 8235, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_093, name: Twitter, aliase: [], artikel: X (soziales Netzwerk), pv_monat: 7980, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_104, name: Spotify, aliase: [], pv_monat: 7875, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_034, name: Nintendo, aliase: [], pv_monat: 7620, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_025, name: eBay, aliase: [], artikel: EBay, pv_monat: 7530, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_103, name: Philips, aliase: [], pv_monat: 7050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_135, name: Klarna, aliase: [], pv_monat: 6870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_010, name: IBM, aliase: [], pv_monat: 6720, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_032, name: Samsung, aliase: [], pv_monat: 6315, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_044, name: TSMC, aliase: [], pv_monat: 6225, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_041, name: Lenovo, aliase: [], pv_monat: 6015, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_004, name: Alphabet, aliase: [], pv_monat: 5670, pv_quelle: wiki, status: Neaktivno }
+  - { code: 16.04.11_105, name: Infineon, aliase: [], artikel: Infineon Technologies, pv_monat: 5580, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_009, name: AMD, aliase: [], pv_monat: 5565, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_113, name: Zalando, aliase: [], pv_monat: 5385, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_075, name: Pinterest, aliase: [], pv_monat: 5310, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_033, name: Sony, aliase: [], pv_monat: 5040, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_131, name: Accenture, aliase: [], pv_monat: 4815, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_124, name: Valve, aliase: [], pv_monat: 4635, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_040, name: Xiaomi, aliase: [], pv_monat: 4590, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_011, name: Oracle, aliase: [], pv_monat: 4365, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_127, name: Garmin, aliase: [], pv_monat: 4080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_029, name: Cloudflare, aliase: [], pv_monat: 3840, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_046, name: LG Electronics, aliase: [], pv_monat: 3810, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_095, name: Motorola, aliase: [], artikel: "Motorola, Inc.", pv_monat: 3765, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_052, name: JD.com, aliase: [], pv_monat: 3720, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_125, name: Epic Games, aliase: [], pv_monat: 3480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_121, name: Electronic Arts, aliase: [ EA ], pv_monat: 3450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_008, name: Intel, aliase: [], pv_monat: 3420, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_045, name: Foxconn, aliase: [], pv_monat: 3270, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_023, name: Airbnb, aliase: [], pv_monat: 3255, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_074, name: Dropbox, aliase: [], pv_monat: 3195, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_139, name: Kodak, aliase: [], pv_monat: 3045, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_035, name: Tencent, aliase: [], pv_monat: 2910, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_039, name: Huawei, aliase: [], pv_monat: 2865, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_051, name: Kakao, aliase: [], pv_monat: 2820, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_096, name: Hewlett-Packard, aliase: [], artikel: HP Inc., pv_monat: 2790, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_057, name: SK Hynix, aliase: [], pv_monat: 2700, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 16.04.11_064, name: Micron Technology, aliase: [], pv_monat: 2685, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_047, name: Panasonic, aliase: [], artikel: Panasonic Corporation, pv_monat: 2550, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_116, name: Logitech, aliase: [], pv_monat: 2460, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_017, name: Dell, aliase: [], artikel: Dell Technologies, pv_monat: 2415, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_123, name: Ubisoft, aliase: [], pv_monat: 2385, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_014, name: Cisco, aliase: [], artikel: Cisco Systems, pv_monat: 2370, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_030, name: ServiceNow, aliase: [], pv_monat: 2370, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_107, name: Capgemini, aliase: [], pv_monat: 2355, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_119, name: Shopify, aliase: [], pv_monat: 2295, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_084, name: Casio, aliase: [], pv_monat: 2220, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_042, name: ASUS, aliase: [], artikel: Asus, pv_monat: 2205, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_015, name: Qualcomm, aliase: [], pv_monat: 2190, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_063, name: Texas Instruments, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_012, name: Salesforce, aliase: [], pv_monat: 2145, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_077, name: Stripe, aliase: [], pv_monat: 2100, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_054, name: OPPO, aliase: [], artikel: Oppo Electronics, pv_monat: 2085, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_058, name: Canon, aliase: [], pv_monat: 2025, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_120, name: Atlassian, aliase: [], pv_monat: 2010, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_049, name: SoftBank, aliase: [], artikel: Softbank, pv_monat: 1860, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_097, name: Sun Microsystems, aliase: [], pv_monat: 1845, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_138, name: Xerox, aliase: [], pv_monat: 1770, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_115, name: TeamViewer, aliase: [], artikel: Teamviewer, pv_monat: 1725, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_141, name: OnePlus, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_043, name: Acer, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_048, name: Rakuten, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_110, name: STMicroelectronics, aliase: [], pv_monat: 1545, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_038, name: ByteDance, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_081, name: Sharp, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_037, name: Baidu, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_101, name: Ericsson, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_082, name: Nikon, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_079, name: Toshiba, aliase: [], pv_monat: 1245, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_128, name: GoPro, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_136, name: Adyen, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_114, name: Delivery Hero, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_109, name: Dassault Systèmes, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_070, name: CrowdStrike, aliase: [], artikel: Crowdstrike, pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_122, name: Activision Blizzard, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_059, name: Fujitsu, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_071, name: Palo Alto Networks, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_019, name: Hewlett Packard Enterprise, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_083, name: Epson, aliase: [], pv_monat: 945, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_129, name: Western Digital, aliase: [], pv_monat: 915, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_143, name: Kyocera, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_091, name: Tata Consultancy Services, aliase: [ TCS ], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_072, name: Fortinet, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_065, name: Applied Materials, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_056, name: ZTE, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_085, name: MediaTek, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_144, name: Ricoh, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_118, name: Expedia, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_130, name: Seagate, aliase: [], artikel: Seagate Technology, pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_134, name: DoorDash, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_145, name: Grab, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_090, name: Infosys, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_016, name: Broadcom, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_111, name: Arm, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_066, name: Workday, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_117, name: Booking Holdings, aliase: [ Booking.com ], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_142, name: Realme, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_069, name: Datadog, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_132, name: Wipro, aliase: [], artikel: Wipro Technologies, pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_133, name: Lyft, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_067, name: Intuit, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_053, name: Meituan, aliase: [], pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_050, name: Naver, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_062, name: xAI, aliase: [], artikel: SpaceX Super Intelligence, pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.11_006, name: Meta, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.04.11_013, name: Adobe, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.04.11_018, name: HP, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.04.11_020, name: Tesla, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.04.11_022, name: Uber, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.04.11_026, name: Snap, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.04.11_028, name: Palantir, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.04.11_036, name: Alibaba, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.04.11_055, name: Vivo, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.04.11_060, name: NEC, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 16.04.11_068, name: Snowflake, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.04.11_073, name: Zoom, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.04.11_078, name: Block, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.04.11_080, name: Hitachi, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.04.11_086, name: MSI, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.04.11_087, name: Gigabyte, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.04.11_088, name: DJI, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.04.11_089, name: PDD Holdings, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.04.11_094, name: Yahoo, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_106, name: Bosch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_108, name: Atos, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 16.04.11_140, name: Honor, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

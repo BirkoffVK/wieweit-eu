@@ -1,0 +1,97 @@
+/* ---------- 37-11c (odluka Kresimira 27. 11. 2026): zaglavlje, navigacija, red liga (od 37-11d i vozilo + oznaka partnera) –
+   JEDAN izvor za igru i Worker ----------
+   Igra uvozi ovu datoteku (app/layout.tsx, prije globals.css); Worker je pri deployu kopira u /de/reisen/stil.css
+   (worker/scripts/vorbereiten.mjs → daten.kopfCss → src/stil.ts). Mijenja se SAMO ovdje – nikad ručno u Workeru.
+   Veličine i boje su varijable iz globals.css (:root), Worker ih preuzima istim putem. Razmještaj stranice (stupac) je u globals.css
+   (.seite) i worker/src/stil.ts (.kopf, .inhalt) – oba koriste var(--stupac). */
+
+/* traka za pomicanje ne smije pomicati stupac (stranica s trakom i bez nje – isto) */
+html { scrollbar-gutter: stable; }
+
+.kopf { display: flex; justify-content: space-between; align-items: center; padding: 4px 0 10px; }
+/* naziv se nikad ne prelama: na uskom zaslonu se smanjuje (18. 11. 2026) */
+.marke { font: inherit; font-weight: 700; font-size: clamp(1.05rem, 5vw, 1.35rem); letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; white-space: nowrap; flex: none; background: none; border: 0; padding: 0; color: inherit; cursor: pointer; text-decoration: none; }
+/* 44-01: „WieWeit? – Quiz“ – dodatak „– Quiz“ tanji; na mobitelu (< 600 px) i kad je navigacija gore a mjesta malo (900–1150 px) samo „WieWeit?“ */
+.marke-quiz { font-weight: 500; }
+@media (max-width: 599px), (min-width: 900px) and (max-width: 1150px) { .marke-quiz { display: none; } }
+/* 44-05: zastavice igara igrača (prikaz tek kad ih je više od jedne) – dodir 44 px, odabrana igra s rubom */
+.flaggen { display: flex; gap: 2px; }
+.flagge { min-width: 44px; min-height: 44px; font-size: 1.25rem; line-height: 1; background: none; border: 1px solid transparent; border-radius: 10px; cursor: pointer; padding: 0; }
+.flagge.an { border-color: var(--linie); cursor: default; }
+.marke-logo { height: 1.75em; width: auto; flex: none; margin: -0.2em 0; } /* 26. 11.: znak malo veći od najvećeg teksta, ne dominira; negativna margina da zaglavlje ne raste */
+.kopf-info { display: flex; gap: 12px; color: var(--leise); font-size: var(--fs-s); align-items: center; white-space: nowrap; flex: none; }
+/* okrugli gumbi zaglavlja – isti za <button> (igra) i <a> (Worker) */
+.thema { display: inline-flex; align-items: center; justify-content: center; padding: 0; background: var(--flaeche); border: 1px solid var(--linie); border-radius: 999px; width: 34px; height: 34px; cursor: pointer; font: inherit; font-size: var(--fs-m); color: var(--tinte); text-decoration: none; }
+.hilfe-knopf { font-weight: 700; color: var(--leise); }
+.konto-knopf { position: relative; display: inline-flex; align-items: center; justify-content: center; padding: 0; flex: none; }
+.konto-knopf.an { border-color: #3FAD6A; }
+.konto-figur svg { display: block; color: var(--tinte); }
+.konto-haken { position: absolute; right: -4px; bottom: -4px; width: 16px; height: 16px; border-radius: 50%; background: #3FAD6A; color: #fff; font-size: 10px; line-height: 16px; font-weight: 700; text-align: center; }
+/* Sprint 15 (A3): gost – pilula „Anmelden“; na uskom zaslonu samo ikona */
+.konto-knopf.gast { width: auto; gap: 6px; padding: 0 12px 0 9px; }
+.konto-knopf.gast .konto-figur { opacity: 0.8; }
+.konto-text { font-size: var(--fs-s); font-weight: 600; color: var(--tinte); }
+@media (max-width: 420px) { .kopf-info { gap: 8px; } }
+/* Sprint 15 (G2): dodirne površine ≥ 44×44 px; okrugle ikone ostaju 34 px, dodirna površina se širi oko njih */
+@media (pointer: coarse) {
+  .thema { position: relative; }
+  .thema::after { content: ""; position: absolute; inset: -5px; }
+}
+
+/* navigacija (mobitel: traka dolje, računalo: u zaglavlju) */
+.navi { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; justify-content: space-around; background: var(--flaeche); border-top: 1px solid var(--linie); padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); box-shadow: 0 -2px 12px rgba(20, 25, 27, 0.06); }
+.navi button, .navi a { flex: 1; background: none; border: 0; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 2px; color: var(--leise); font-size: var(--fs-xs); font-weight: 600; cursor: pointer; border-radius: 10px; text-decoration: none; }
+.navi-emoji { font-size: var(--fs-xl); line-height: 1.1; }
+.navi button.an, .navi a.an { color: var(--tinte); background: var(--flaeche-2); }
+.navi.versteckt { display: none; }
+/* NAV-01 / G6: vlastite dvobojne ikone; aktivna stavka u boji radnje */
+.navi-icon { width: 24px; height: 24px; display: block; color: var(--leise); }
+.navi button.an .navi-icon, .navi a.an .navi-icon { color: var(--radnja); }
+
+/* mobitel: tema je u Fahrgastu; 🔊 ostaje uvijek (Sprint 25, D3) */
+@media (max-width: 480px) {
+  .kopf-info > .thema:not(.hilfe-knopf):not(.konto-knopf):not(.klang) { display: none; }
+}
+/* natpis „Anmelden“ samo gdje stane (Sprint 15, A3); inače ikona s aria-label. 37-11c: gumb teme na računalu uvijek vidljiv
+   (prije skriven na 900–1099 px zbog izbornika liga u zaglavlju – izbornik je od 26. 11. na Heute) */
+@media (max-width: 599px), (min-width: 900px) and (max-width: 1099px) {
+  .konto-knopf.gast { width: 34px; padding: 0; }
+  .konto-text { display: none; }
+}
+@media (max-width: 399px) {
+  /* zaglavlje: samo ikona marke; ton i tema su u Fahrgastu */
+  .kopf .marke-name { display: none; }
+  .kopf-info > .thema:not(.hilfe-knopf):not(.konto-knopf) { display: none; }
+}
+@media (min-width: 900px) {
+  .kopf { position: sticky; top: 0; z-index: 20; background: var(--bg); gap: 16px; }
+  .navi { position: static; z-index: auto; flex: 1; justify-content: center; gap: 4px; background: none; border: 0; box-shadow: none; padding: 0; }
+  .navi button, .navi a { flex: 0 0 auto; flex-direction: row; gap: 8px; font-size: var(--fs-m); padding: 8px 14px; } /* 26. 11.: natpis 16 px kao tekst stranice, ikona 24 px */
+  .navi-emoji { font-size: var(--fs-m); }
+  .navi.versteckt { display: flex; visibility: hidden; }
+}
+/* široki ekran, ali malo mjesta u zaglavlju (navigacija gore): sve se malo smanji umjesto prelamanja */
+@media (min-width: 900px) and (max-width: 1150px) {
+  .kopf { gap: 10px; }
+  .marke { font-size: var(--fs-l); }
+  .navi button, .navi a { padding: 6px 8px; font-size: var(--fs-s); gap: 4px; }
+  .kopf-info { gap: 8px; }
+}
+
+/* red liga i ostali čipovi (igra: <button>, Worker: <a>) – aktivna stavka tirkizna */
+.dp-chips-rahmen { position: relative; margin: 0 0 8px; }
+.dp-chips { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 6px; scrollbar-width: thin; scroll-snap-type: x proximity; }
+.dp-chips > button, .dp-chips > a { scroll-snap-align: start; }
+.dp-chips-pfeil { position: absolute; top: 2px; z-index: 1; width: 36px; height: 36px; border: 1px solid var(--linie); border-radius: 50%; background: var(--flaeche);
+  color: var(--tinte); font-size: var(--fs-xl); line-height: 1; cursor: pointer; box-shadow: var(--schatten); }
+.dp-chips-pfeil.links { left: 0; } .dp-chips-pfeil.rechts { right: 0; }
+.dp-chips button, .dp-chips a { flex: none; display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 12px; border: 1px solid var(--linie); border-radius: var(--r-pill); background: var(--flaeche); color: inherit; font: inherit; font-size: var(--fs-s); cursor: pointer; text-decoration: none; white-space: nowrap; }
+.dp-chips button.an, .dp-chips a.an { border-color: var(--radnja); background: var(--radnja); color: #fff; }
+
+/* 37-11d: vozilo kao slika iz Blendera (igra: FahrzeugBild, Worker: klient.ts), prodano vozilo = logo partnera u krugu; oznaka „Anzeige“ */
+.fz-bild { display: inline-block; vertical-align: middle; object-fit: contain; flex: none; }
+.fz-logo { display: inline-grid; place-items: center; flex: none; vertical-align: middle; border-radius: 50%; overflow: hidden; background: #fff; border: 1px solid var(--linie); box-sizing: border-box; }
+.fz-logo img { width: 78%; height: 78%; object-fit: contain; }
+.sponsor { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-xs); line-height: 1.2; color: var(--leise); text-decoration: none; vertical-align: middle; }
+a.sponsor:hover .sp-name, a.sponsor:focus-visible .sp-name { text-decoration: underline; }
+.sp-anzeige { font-size: var(--fs-xs); letter-spacing: 0.04em; text-transform: uppercase; border: 1px solid var(--linie); border-radius: 4px; padding: 0 4px; }

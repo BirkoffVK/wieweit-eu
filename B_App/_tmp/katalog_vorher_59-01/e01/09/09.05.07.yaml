@@ -1,0 +1,106 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 09.05.07
+edition: "01"
+gruppe: "09"
+untergruppe: "09.05"
+frage: Nenne einen bekannten Cocktail oder Longdrink.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 09 Essen, Trinken & Supermarkt - prosirena verzija.xlsx#09.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne einen bekannten Cocktail oder Longdrink.
+antworten:
+  - { code: 09.05.07_021, name: Espresso Martini, aliase: [], pv_monat: 6795, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_031, name: Manhattan, aliase: [], pv_monat: 6015, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_022, name: Campari Orange, aliase: [], artikel: Campari, pv_monat: 5205, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_038, name: Rossini, aliase: [], artikel: Gioachino Rossini, pv_monat: 4395, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_013, name: Long Island Iced Tea, aliase: [], pv_monat: 4305, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_032, name: Pisco Sour, aliase: [], pv_monat: 3675, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_020, name: Old Fashioned, aliase: [], pv_monat: 3615, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_003, name: Margarita, aliase: [], pv_monat: 3315, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_004, name: Piña Colada, aliase: [], pv_monat: 2865, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_010, name: Bloody Mary, aliase: [], pv_monat: 2790, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_030, name: Zombie, aliase: [], pv_monat: 2415, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 09.05.07_002, name: Caipirinha, aliase: [], pv_monat: 2400, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_073, name: Caipi, aliase: [], artikel: Caipirinha, pv_monat: 2400, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.05.07_074, name: Caipiroska, aliase: [], artikel: Caipirinha, pv_monat: 2400, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.05.07_014, name: Mai Tai, aliase: [], pv_monat: 2385, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_001, name: Mojito, aliase: [], pv_monat: 2205, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_066, name: Pornstar Martini, aliase: [], artikel: Passionsfrucht Martini, pv_monat: 2025, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_009, name: Moscow Mule, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_007, name: Aperol Spritz, aliase: [], artikel: Spritz, pv_monat: 1725, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_075, name: Singapore Sling, aliase: [], pv_monat: 1695, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.05.07_016, name: Daiquiri, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_006, name: Gin Tonic, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_026, name: White Russian, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_060, name: Black Russian, aliase: [], artikel: White Russian, pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_019, name: Whiskey Sour, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_005, name: Cuba Libre, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_024, name: Rum Cola, aliase: [], artikel: Cuba Libre, pv_monat: 1185, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_011, name: Sex on the Beach, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_071, name: Ipanema, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_061, name: Swimming Pool, aliase: [], artikel: Schwimmbecken, pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_036, name: French 75, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_046, name: Sazerac, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_058, name: Wodka-O, aliase: [], artikel: Screwdriver, pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_059, name: Screwdriver, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_012, name: Tequila Sunrise, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_029, name: Planter’s Punch, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_052, name: Basil Smash, aliase: [], artikel: Gin Basil Smash, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_053, name: Gin Basil Smash, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_033, name: Amaretto Sour, aliase: [], artikel: Sour, pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_050, name: Gimlet, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_047, name: Mint Julep, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_065, name: Blue Lagoon, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_069, name: Whisky Cola, aliase: [], artikel: Whiskey Cola, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_057, name: Vodka Bull, aliase: [], artikel: Wodka Energy, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_023, name: Vodka Lemon, aliase: [], artikel: Wodka Lemon, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.07_008, name: Hugo, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.05.07_015, name: Negroni, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.05.07_017, name: Cosmopolitan, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.05.07_018, name: Martini, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.05.07_025, name: Dark ’n’ Stormy, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 09.05.07_027, name: Bellini, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.05.07_028, name: Kir Royal, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.05.07_034, name: Gin Fizz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.05.07_035, name: Tom Collins, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.05.07_037, name: Mimosa, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.05.07_039, name: Lillet Wild Berry, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.07_040, name: Campari Spritz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.07_041, name: Limoncello Spritz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.07_042, name: Sarti Spritz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.07_043, name: Veneziano, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.05.07_044, name: Americano, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.05.07_045, name: Boulevardier, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.05.07_048, name: Sidecar, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.05.07_049, name: Aviation, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.05.07_051, name: Bramble, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.05.07_054, name: London Mule, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.07_055, name: Munich Mule, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.07_056, name: Vodka Energy, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.07_062, name: Touchdown, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.05.07_063, name: Bahama Mama, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.05.07_064, name: Hurricane, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.05.07_067, name: Paloma, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.05.07_068, name: Fernet Cola, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.07_070, name: Jacky Cola, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.07_072, name: Virgin Mojito, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.07_076, name: Blue Hawaii, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 09.05.07_077, name: Strawberry Daiquiri, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.05.07_078, name: Vodka Tonic, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.05.07_079, name: Vodka Orange, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.05.07_080, name: Bacardi Cola, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

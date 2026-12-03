@@ -1,0 +1,117 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 11.04.04
+edition: "01"
+gruppe: "11"
+untergruppe: "11.04"
+frage: Nenne eine Anwendung in einem Kurbad oder Wellnesshotel.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 11 Gesundheit, Medizin & Körperpflege - prosirena verzija.xlsx#11.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne eine Anwendung in einem Kurbad oder Wellnesshotel.
+antworten:
+  - { code: 11.04.04_079, name: Pilates, aliase: [], pv_monat: 14985, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_035, name: Yoga, aliase: [], pv_monat: 8715, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_080, name: Qigong, aliase: [], pv_monat: 4920, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_034, name: Meditation, aliase: [], pv_monat: 4680, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_049, name: Gradierwerk, aliase: [], pv_monat: 4185, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_005, name: Hamam, aliase: [], pv_monat: 3570, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_001, name: Sauna, aliase: [], pv_monat: 3345, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_002, name: Finnische Sauna, aliase: [], artikel: Sauna, pv_monat: 3345, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_004, name: Dampfbad, aliase: [], artikel: Sauna, pv_monat: 3345, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_013, name: Thai-Massage, aliase: [], pv_monat: 3015, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_088, name: Akupunktur, aliase: [], pv_monat: 2595, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.04_087, name: Physiotherapie, aliase: [], pv_monat: 2565, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.04_061, name: Shiatsu, aliase: [], pv_monat: 2010, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_006, name: Massage, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_007, name: Klassische Massage, aliase: [], artikel: Massage, pv_monat: 1800, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_063, name: Lymphdrainage, aliase: [], artikel: Manuelle Lymphdrainage, pv_monat: 1425, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_019, name: Thermalbad, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_051, name: Kältekammer, aliase: [ Kaltekammer ], artikel: Kryotherapie, pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_052, name: Kryotherapie, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_024, name: Fangopackung, aliase: [], artikel: Fango, pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_081, name: Fango, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.04_074, name: Heilfasten, aliase: [], artikel: Fasten, pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_082, name: Schwimmen, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.04_039, name: Floating, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 11.04.04_010, name: Fußreflexzonenmassage, aliase: [], artikel: Reflexzonenmassage, pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_084, name: Fußmassage, aliase: [], artikel: Reflexzonenmassage, pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.04_089, name: Reflexzonenmassage, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.04_083, name: Kosmetik, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.04_075, name: Gesichtsmaske, aliase: [], artikel: Maske, pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_040, name: Heilbad, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_030, name: Whirlpool, aliase: [ Jacuzzi ], artikel: Jacuzzi, pv_monat: 630, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 11.04.04_031, name: Jacuzzi, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.04.04_032, name: Infrarotkabine, aliase: [], artikel: Infrarotwärmekabine, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_091, name: Kräuterbad, aliase: [], artikel: Balneologie, pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.04_045, name: Tepidarium, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_029, name: Pediküre, aliase: [ Pedikure ], artikel: Fußpflege, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_055, name: Wassertreten, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_047, name: Caldarium, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_085, name: Peeling, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.04_022, name: Schlammbad, aliase: [], artikel: Moorbad, pv_monat: 360, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 11.04.04_090, name: Moorbad, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.04_062, name: Klangschalenmassage, aliase: [], artikel: Klangtherapie, pv_monat: 345, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_064, name: Bindegewebsmassage, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_021, name: Solebad, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_028, name: Maniküre, aliase: [ Manikure ], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_050, name: Inhalation, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_071, name: Kohlensäurebad, aliase: [ Kohlensaurebad ], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_048, name: Salzgrotte, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_038, name: Aqua-Fitness, aliase: [], artikel: Aquafitness, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_018, name: Fußbad, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_046, name: Laconium, aliase: [], artikel: Sudatorium, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_017, name: Wechselbad, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_069, name: Rasul, aliase: [], artikel: Rasūl, pv_monat: 75, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_037, name: Wassergymnastik, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_044, name: Salzsauna, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_073, name: Trinkkur, aliase: [], artikel: Brunnenkur, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_033, name: Ruheraum, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.04.04_026, name: Körperpeeling, aliase: [ Korperpeeling ], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.04_003, name: Bio-Sauna, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.04_008, name: Rückenmassage, aliase: [ Ruckenmassage ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.04_009, name: Ganzkörpermassage, aliase: [ Ganzkorpermassage ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.04_011, name: Hot-Stone-Massage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.04_012, name: Aromamassage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.04_014, name: Ayurveda-Massage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.04_015, name: Kneipp-Anwendung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.04_016, name: Kneipp-Guss, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.04_020, name: Mineralbad, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.04_023, name: Moorpackung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.04_025, name: Algenpackung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.04_027, name: Gesichtsbehandlung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.04_036, name: Atemübung, aliase: [ Atemubung ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.04_041, name: Wärmeanwendung, aliase: [ Warmeanwendung ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.04_042, name: Saunaaufguss, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.04_043, name: Kräutersauna, aliase: [ Krautersauna ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.04_053, name: Eisbad, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.04.04_054, name: Tauchbecken, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.04_056, name: Armbad, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.04_057, name: Kopfmassage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.04_058, name: Nackenmassage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.04_059, name: Gesichtsmassage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.04_060, name: Lomi-Lomi-Massage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.04_065, name: Paarmassage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.04_066, name: Kräuterstempelmassage, aliase: [ Krauterstempelmassage ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.04_067, name: Honigmassage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.04_068, name: Schokoladenmassage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.04_070, name: Heubad, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.04_072, name: Schwefelbad, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.04_076, name: Ganzkörperpackung, aliase: [ Ganzkorperpackung ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.04_077, name: Salzpeeling, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.04_078, name: Zuckerpeeling, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.04_086, name: Packung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

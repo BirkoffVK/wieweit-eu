@@ -1,0 +1,95 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 08.01.10
+edition: "01"
+gruppe: "08"
+untergruppe: "08.01"
+frage: Nenne ein Teil oder Zubehör einer Spülmaschine.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 08 Küche, Haushalt & Garten - prosirena verzija.xlsx#08.01
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne ein Teil oder Zubehör einer Spülmaschine.
+antworten:
+  - { code: 08.01.10_022, name: Heizpumpe, aliase: [], artikel: Umwälzpumpe (Heiztechnik), pv_monat: 1965, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.10_023, name: Umwälzpumpe, aliase: [ Umwalzpumpe ], artikel: Umwälzpumpe (Heiztechnik), pv_monat: 1965, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.10_036, name: Wärmetauscher, aliase: [ Warmetauscher ], pv_monat: 1620, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.10_024, name: Türscharnier, aliase: [ Turscharnier ], artikel: Scharnier, pv_monat: 1455, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.10_035, name: Durchlauferhitzer, aliase: [], pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.10_038, name: Ionentauscher, aliase: [], artikel: Ionenaustauscher, pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.10_037, name: Enthärtungsanlage, aliase: [ Enthartungsanlage ], artikel: Wasserenthärtung, pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.10_051, name: Türgriff, aliase: [ Turgriff ], artikel: Tür, pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.10_061, name: Tür, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.10_064, name: Pumpe, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.10_040, name: Regeneriersalz, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.10_041, name: Spülmaschinensalz, aliase: [ Spulmaschinensalz ], artikel: Regeneriersalz, pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.10_042, name: Klarspüler, aliase: [ Klarspuler ], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.10_065, name: Knopf, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.10_009, name: Sieb, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.10_027, name: Geschirrspültab, aliase: [ Geschirrspultab ], artikel: Maschinengeschirrspülmittel, pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.10_063, name: Schlauch, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.10_034, name: Heizstab, aliase: [], artikel: Heizelement, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.10_058, name: Schwimmerschalter, aliase: [], pv_monat: 105, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.10_046, name: Führungsschiene, aliase: [ Fuhrungsschiene ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.10_056, name: Innenbeleuchtung, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.10_004, name: Oberkorb, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.10_005, name: Unterkorb, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.10_033, name: Abwasserpumpe, aliase: [], artikel: Schmutzwasserpumpe, pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.10_001, name: Besteckkorb, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.10_002, name: Besteckschublade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.10_003, name: Geschirrkorb, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.10_006, name: Sprüharme, aliase: [ Spruharme ], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 08.01.10_007, name: Sprüharm, aliase: [ Sprüharme, Spruharme, Spruharm ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.10_008, name: Filter, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.01.10_010, name: Salzbehälter, aliase: [ Salzbehalter ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 08.01.10_011, name: Klarspülerfach, aliase: [ Klarspulerfach ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.10_012, name: Spülmittelkammer, aliase: [ Spulmittelkammer ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.10_013, name: Dosierklappe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.10_014, name: Türdichtung, aliase: [ Turdichtung ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.10_015, name: Geschirrhalter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.10_016, name: Gläserhalter, aliase: [ Glaserhalter ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.10_017, name: Tassenablage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.10_018, name: Besteckhalter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.10_019, name: Aquastop-Schlauch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 08.01.10_020, name: Zulaufschlauch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.10_021, name: Ablaufschlauch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.10_025, name: Bedienblende, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.10_026, name: Korbrollen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.10_028, name: Reinigungssieb, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.10_029, name: Feinsieb, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.10_030, name: Grobsieb, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.10_031, name: Mikrosieb, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.10_032, name: Laugenpumpe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.10_039, name: Salztrichter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.10_043, name: Maschinenpfleger, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.10_044, name: Spülmaschinendeo, aliase: [ Spulmaschinendeo ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.10_045, name: Korbauszug, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.10_047, name: Klappstachel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.10_048, name: Flaschenhalter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.10_049, name: Backblechsprühkopf, aliase: [ Backblechspruhkopf ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.10_050, name: Kleinteilehalter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.10_052, name: Türverriegelung, aliase: [ Turverriegelung ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.10_053, name: Türfeder, aliase: [ Turfeder ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.10_054, name: Display, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.01.10_055, name: Programmwahlschalter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.10_057, name: Bodenwanne, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.10_059, name: Dampfschutzblech, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.10_060, name: Möbelfront, aliase: [ Mobelfront ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.10_062, name: Korb, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 08.01.10_066, name: Bedienfeld, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 08.01.10_067, name: Griff, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 08.01.10_068, name: Tellerhalter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 08.01.10_069, name: Tassenhalter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

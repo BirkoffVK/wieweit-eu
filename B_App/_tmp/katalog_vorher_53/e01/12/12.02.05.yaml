@@ -1,0 +1,79 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 12.02.05
+edition: "01"
+gruppe: "12"
+untergruppe: "12.02"
+frage: Was zieht man am Strand oder im Schwimmbad an?
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 12 Kleidung, Schuhe & Mode - prosirena verzija.xlsx#12.02
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Was zieht man am Strand oder im Schwimmbad an?
+antworten:
+  - { code: 12.02.05_001, name: Badeanzug, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_002, name: Bikini, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_003, name: Badehose, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_004, name: Badeshorts, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_005, name: Schwimmshorts, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_006, name: Tankini, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_007, name: Burkini, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 12.02.05_008, name: Monokini, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_009, name: Badeoverall, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_010, name: Schwimmanzug, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_011, name: Surfanzug, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_012, name: Rashguard, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_013, name: Schwimmshirt, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_014, name: UV-Shirt, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_015, name: Badeshirt, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_016, name: Strandkleid, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_017, name: Pareo, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_018, name: Strandtunika, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_019, name: Bademantel, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_020, name: Badeponcho, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_021, name: Schwimmwindel, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 12.02.05_022, name: Badeslip, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_023, name: Schwimmslip, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_024, name: Boardshorts, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_025, name: Jammer, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_026, name: Neoprenanzug, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_027, name: Shorty, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_028, name: Trockenanzug, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_029, name: Bandeau-Bikini, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_030, name: Triangel-Bikini, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_031, name: Push-up-Bikini, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_032, name: High-Waist-Bikini, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_033, name: Bikini-Oberteil, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_034, name: Bikini-Hose, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_035, name: Badekappe, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_036, name: Schwimmkappe, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_037, name: Schwimmbrille, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_038, name: Taucherbrille, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_039, name: Flip-Flops, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_040, name: Badeschlappen, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_041, name: Badepantoletten, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_042, name: Badeschuhe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_043, name: Aquaschuhe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_044, name: Strandschuhe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_045, name: Sonnenhut, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_046, name: Strohhut, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_047, name: Sonnenbrille, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_048, name: Kaftan, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_049, name: Sarong, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_050, name: Strandtuch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_051, name: Strandhose, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_052, name: Strandrock, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.05_053, name: UV-Anzug, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

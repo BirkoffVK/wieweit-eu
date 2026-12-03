@@ -1,0 +1,133 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 12.01.11
+edition: "01"
+gruppe: "12"
+untergruppe: "12.01"
+frage: Nenne eine Jacken- oder Mantelart.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 12 Kleidung, Schuhe & Mode - prosirena verzija.xlsx#12.01
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne eine Jacken- oder Mantelart.
+entstanden:
+  aus: 12.01.02
+  prolaz: p1
+antworten:
+  - { code: 12.01.11_061, name: Jeansjacke, aliase: [], artikel: Jeans, pv_monat: 3060, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_014, name: Anorak, aliase: [], pv_monat: 2520, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.11_083, name: Frack, aliase: [], pv_monat: 2070, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_016, name: Trenchcoat, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.11_064, name: Bomberjacke, aliase: [], pv_monat: 1740, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_002, name: Parka, aliase: [], pv_monat: 1545, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.11_015, name: Dufflecoat, aliase: [], pv_monat: 1545, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 12.01.11_067, name: Sakko, aliase: [ Jackett ], pv_monat: 1485, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_101, name: Harrington-Jacke, aliase: [], artikel: Harringtonjacke, pv_monat: 1425, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_084, name: Gehrock, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_026, name: Lodenmantel, aliase: [], artikel: Mantel, pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.11_042, name: Raglanmantel, aliase: [], artikel: Mantel, pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.11_068, name: Mantel, aliase: [], pv_monat: 1305, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_096, name: Ledermantel, aliase: [], artikel: Mantel, pv_monat: 1305, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_063, name: Strickjacke, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_088, name: Friesennerz, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_022, name: Kapuzenjacke, aliase: [], artikel: Kapuzenpullover, pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.11_080, name: Trachtenjacke, aliase: [], artikel: Janker, pv_monat: 675, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_081, name: Janker, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_099, name: Pelerine, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_044, name: Poncho, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.11_050, name: Fliegerjacke, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.11_095, name: Blouson, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_104, name: Staubmantel, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_098, name: Kutte, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_069, name: Collegejacke, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_085, name: Morgenmantel, aliase: [], artikel: Bademantel, pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_086, name: Bademantel, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_005, name: Steppjacke, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.11_089, name: Feldjacke, aliase: [ Fieldjacket ], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_060, name: Lederjacke, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_059, name: Windjacke, aliase: [], artikel: Regenjacke, pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_062, name: Regenjacke, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_071, name: Trainingsjacke, aliase: [], artikel: Sportanzug, pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_100, name: Umhang, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_001, name: Daunenjacke, aliase: [], artikel: Daunenkleidung, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.11_019, name: Daunenmantel, aliase: [], artikel: Daunenkleidung, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.11_020, name: Pelzmantel, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 12.01.11_072, name: Sweatjacke, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_003, name: Wintermantel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.01.11_004, name: Wollmantel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_006, name: Fleecejacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_007, name: Skijacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_008, name: Softshelljacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_009, name: Hardshelljacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_010, name: Lammfelljacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_011, name: Lederjacke mit Futter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_012, name: Daunenparka, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_013, name: Funktionsjacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_017, name: Übergangsjacke, aliase: [ Ubergangsjacke ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_018, name: Wattierte Jacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_021, name: Kurzmantel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_023, name: Thermojacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_024, name: Winterjacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_025, name: Steppmantel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_027, name: Lammfellmantel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_028, name: Shearling-Jacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_029, name: Teddyjacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_030, name: Teddymantel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_031, name: Plüschjacke, aliase: [ Pluschjacke ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_032, name: Pufferjacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_033, name: Puffer Coat, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_034, name: Snowboardjacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_035, name: Winterparka, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_036, name: Fishtail-Parka, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_037, name: Caban-Jacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_038, name: Peacoat, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_039, name: Seemannsjacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_040, name: Ulster, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.01.11_041, name: Chesterfield-Mantel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_043, name: Cape, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.01.11_045, name: Doppeljacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_046, name: 3-in-1-Jacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_047, name: Outdoorjacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_048, name: Expeditionsjacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_049, name: Polarjacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_051, name: Bomberjacke gefüttert, aliase: [ Bomberjacke gefuttert ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_052, name: Cordjacke gefüttert, aliase: [ Cordjacke gefuttert ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_053, name: Jeansjacke mit Fellkragen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_054, name: Wachsmantel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_055, name: Barbour-Jacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_056, name: Regenparka gefüttert, aliase: [ Regenparka gefuttert ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_057, name: Strickmantel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_058, name: Kaschmirmantel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.11_065, name: Sommerjacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_066, name: Blazer, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_070, name: Baseballjacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_073, name: Sportjacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_074, name: Laufjacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_075, name: Wanderjacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_076, name: Bikerjacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_077, name: Motorradjacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_078, name: Fahrradjacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_079, name: Bolero, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_082, name: Lodenjacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_087, name: Regenmantel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_090, name: Safarijacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_091, name: Hemdjacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_092, name: Wildlederjacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_093, name: Kunstlederjacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_094, name: Wendejacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_097, name: Kamelhaarmantel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_102, name: Pelzjacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 12.01.11_103, name: Sommermantel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

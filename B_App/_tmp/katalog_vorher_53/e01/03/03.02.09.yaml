@@ -1,0 +1,80 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 03.02.09
+edition: "01"
+gruppe: "03"
+untergruppe: "03.02"
+frage: Nenne einen großen Rangier- oder Güterbahnhof in Deutschland.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 03 Verkehr, Bahn & Autobahn - prosirena verzija.xlsx#03.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 2
+frage_quelle: Nenne einen großen Rangier- oder Güterbahnhof in Deutschland.
+antworten:
+  - { code: 03.02.09_016, name: Hamburg-Waltershof, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.09_017, name: Hamburg-Billwerder, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.09_001, name: Maschen, aliase: [ Maschen Rbf, Rangierbahnhof Maschen ], pv_monat: 540, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 03.02.09_006, name: Nürnberg Rbf, aliase: [ Nurnberg Rbf ], artikel: Nürnberg Rangierbahnhof, pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.09_012, name: Hagen-Vorhalle, aliase: [], artikel: Vorhalle (Hagen), pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.09_002, name: Mannheim Rbf, aliase: [], artikel: Mannheim Rangierbahnhof, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.09_010, name: Duisburg-Wedau, aliase: [], artikel: Wedau (Duisburg), pv_monat: 345, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 03.02.09_007, name: München Nord Rbf, aliase: [ Munchen Nord Rbf ], artikel: München Nord Rangierbahnhof, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.09_023, name: Kornwestheim Rbf, aliase: [], artikel: Kornwestheim Rangierbahnhof, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.09_003, name: Seelze Rbf, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.02.09_004, name: Gremberg, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.02.09_005, name: Köln-Eifeltor, aliase: [ Koln-Eifeltor ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.02.09_008, name: Halle (Saale) Rbf, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.02.09_009, name: Seddin, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.02.09_011, name: Duisburg-Hochfeld Süd, aliase: [ Duisburg-Hochfeld Sud ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.02.09_013, name: Dresden-Friedrichstadt, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.02.09_014, name: Leipzig-Engelsdorf, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.02.09_015, name: Bremen Rbf, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.02.09_018, name: München-Riem, aliase: [ Munchen-Riem ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.02.09_019, name: Regensburg Ost, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.02.09_020, name: Kassel Rbf, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.02.09_021, name: Oberhausen-Osterfeld Süd, aliase: [ Oberhausen-Osterfeld Sud ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.02.09_022, name: Saarbrücken Rbf, aliase: [ Saarbrucken Rbf ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.02.09_024, name: Offenburg Rbf, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.02.09_025, name: Würzburg Rbf, aliase: [ Wurzburg Rbf ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.02.09_026, name: Bebra Rbf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.09_027, name: Braunschweig Rbf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.09_028, name: Bremerhaven-Speckenbüttel, aliase: [ Bremerhaven-Speckenbuttel ], pv_monat: null, status: Aktivno }
+  - { code: 03.02.09_029, name: Cottbus Rbf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.09_030, name: Dortmund Rbf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.09_031, name: Ehrang, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.09_032, name: Einsiedlerhof, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.09_033, name: Elsterwerda, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.09_034, name: Falkenberg (Elster), aliase: [ Falkenberg ], pv_monat: null, status: Aktivno }
+  - { code: 03.02.09_035, name: Frankfurt (Oder) Rbf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.09_036, name: Gießen Gbf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.09_037, name: Hamm Rbf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.09_038, name: Ingolstadt Nord, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.09_039, name: Karlsruhe Rbf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.09_040, name: Lehrte, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.09_041, name: Mainz-Bischofsheim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.09_042, name: Osnabrück Rbf, aliase: [ Osnabruck Rbf ], pv_monat: null, status: Aktivno }
+  - { code: 03.02.09_043, name: Passau Gbf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.09_044, name: Rostock Seehafen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.09_045, name: Senftenberg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.09_046, name: Singen (Hohentwiel), aliase: [ Singen ], pv_monat: null, status: Aktivno }
+  - { code: 03.02.09_047, name: Ulm Rbf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.09_048, name: Wustermark Rbf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.09_049, name: Zwickau Gbf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.09_050, name: Aachen West, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.09_051, name: Basel Bad Rbf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.09_052, name: Bischofsheim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.09_053, name: Magdeburg-Rothensee, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.09_054, name: Stendal, aliase: [], pv_monat: null, status: Aktivno }

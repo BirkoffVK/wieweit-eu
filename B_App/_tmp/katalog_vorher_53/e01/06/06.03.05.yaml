@@ -1,0 +1,99 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 06.03.05
+edition: "01"
+gruppe: "06"
+untergruppe: "06.03"
+frage: Nenne eine Art von Stein oder Ziegel zum Mauern.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 06 Handwerk, Bau & Renovierung - prosirena verzija.xlsx#06.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 6
+frage_quelle: Nenne eine Art von Stein oder Ziegel zum Mauern.
+antworten:
+  - { code: 06.03.05_026, name: Basaltstein, aliase: [], artikel: Basalt, pv_monat: 4275, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.05_025, name: Kalkstein, aliase: [], pv_monat: 3960, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.05_002, name: Mauerziegel, aliase: [], pv_monat: 2910, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.05_003, name: Backstein, aliase: [], artikel: Mauerziegel, pv_monat: 2910, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.05_039, name: Vormauerziegel, aliase: [], artikel: Mauerziegel, pv_monat: 2910, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.05_031, name: Bimsstein, aliase: [], artikel: Bims, pv_monat: 2520, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.05_036, name: Schamottstein, aliase: [], artikel: Schamotte, pv_monat: 2445, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.05_029, name: Tuffstein, aliase: [], artikel: Tuff, pv_monat: 2280, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.05_024, name: Sandstein, aliase: [], pv_monat: 2100, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.05_004, name: Klinker, aliase: [], pv_monat: 1890, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.05_028, name: Grauwacke, aliase: [], pv_monat: 1815, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.05_034, name: Lehmziegel, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.05_010, name: Kalksandstein, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.05_042, name: Pflasterklinker, aliase: [], artikel: Pflaster (Bodenbelag), pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.05_005, name: Hochlochziegel, aliase: [], artikel: Lochziegel, pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.05_007, name: Lochziegel, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.05_017, name: Hohlblockstein, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.05_043, name: Glasbaustein, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 06.03.05_021, name: Naturstein, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.05_015, name: Leichtbetonstein, aliase: [], artikel: Leichtbeton, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.05_022, name: Bruchstein, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.05_016, name: Betonstein, aliase: [], artikel: Betonwerkstein, pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.05_008, name: Planziegel, aliase: [], artikel: Plansteinmauerwerk, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.05_019, name: Schalungsstein, aliase: [], artikel: Schalstein (Bau), pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.05_038, name: Verblender, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.05_027, name: Schieferstein, aliase: [], pv_monat: 75, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.05_006, name: Vollziegel, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.05_001, name: Ziegel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.03.05_009, name: Porotonziegel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.05_011, name: Kalksandstein-Planstein, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.05_012, name: Porenbetonstein, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.05_013, name: Ytong-Stein, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 06.03.05_014, name: Gasbetonstein, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.05_018, name: Vollblockstein, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.05_020, name: Mauerblock, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.05_023, name: Granitstein, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.05_030, name: Feldstein, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.03.05_032, name: Bimsblock, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.05_033, name: Blähtonstein, aliase: [ Blahtonstein ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.05_035, name: Adobe-Ziegel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.05_037, name: Feuerfeststein, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.05_040, name: Reichsformatziegel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.05_041, name: Normalformatziegel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.05_044, name: Langlochziegel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.05_045, name: Wärmedämmziegel, aliase: [ Warmedammziegel ], pv_monat: null, status: Aktivno }
+  - { code: 06.03.05_046, name: Perlitgefüllter Ziegel, aliase: [ Perlitgefullter Ziegel ], pv_monat: null, status: Aktivno }
+  - { code: 06.03.05_047, name: Mineralwollgefüllter Ziegel, aliase: [ Mineralwollgefullter Ziegel ], pv_monat: null, status: Aktivno }
+  - { code: 06.03.05_048, name: Schallschutzziegel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.05_049, name: Akustikziegel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.05_050, name: Hintermauerziegel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.05_051, name: Handformziegel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.05_052, name: Ringofenziegel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.05_053, name: Torfbrandklinker, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.05_054, name: Riemchen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.05_055, name: Klinkerriemchen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.05_056, name: Gipsbauplatte, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.05_057, name: Gipswandbauplatte, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.05_058, name: Zementstein, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.05_059, name: Betonhohlblock, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.05_060, name: Liaporstein, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.05_061, name: Bisotherm, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.05_062, name: Travertin, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.05_063, name: Porphyr, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.05_064, name: Muschelkalk, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.05_065, name: Dolomit, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.05_066, name: Gneis, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.05_067, name: Quarzit, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.05_068, name: Findling, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.05_069, name: Lesestein, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.05_070, name: Quaderstein, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.05_071, name: Werkstein, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.05_072, name: Bossenstein, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.05_073, name: Trockenmauerstein, aliase: [], pv_monat: null, status: Aktivno }

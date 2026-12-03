@@ -1,0 +1,100 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 17.03.11
+edition: "01"
+gruppe: "17"
+untergruppe: "17.03"
+frage: Nenne einen Brauch oder Begriff rund um den 1. Mai oder die Walpurgisnacht.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 17 Traditionen, Feste & Jahreszeiten - prosirena verzija.xlsx#17.03
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne einen Brauch oder Begriff rund um den 1. Mai oder die Walpurgisnacht.
+entstanden:
+  aus: 17.03.04
+  prolaz: p1
+antworten:
+  - { code: 17.03.11_059, name: Brocken, aliase: [], pv_monat: 10815, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.03.11_003, name: Tanz in den Mai, aliase: [], artikel: Walpurgisnacht, pv_monat: 7095, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.11_006, name: Maifeuer, aliase: [], artikel: Walpurgisnacht, pv_monat: 7095, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.11_057, name: Walpurgisnacht, aliase: [], pv_monat: 7095, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.03.11_066, name: Rote Nelke, aliase: [], artikel: Nelkenrevolution, pv_monat: 4200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.03.11_068, name: Maiglöckchen, aliase: [], pv_monat: 2295, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.03.11_064, name: Gewerkschaften, aliase: [ DGB ], artikel: Gewerkschaft, pv_monat: 2220, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.03.11_069, name: Heilige Walburga, aliase: [ Walburga ], artikel: Walburga, pv_monat: 1350, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.03.11_055, name: Kundgebung, aliase: [], artikel: Demonstration, pv_monat: 1185, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.03.11_021, name: Beltane, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 17.03.11_049, name: Wandern, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.03.11_065, name: Arbeiterbewegung, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.03.11_038, name: Schuhplattler, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.11_001, name: Maibaum, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.11_011, name: Maibaumstehlen, aliase: [], artikel: Maibaum, pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.11_022, name: Maibaumfest, aliase: [], artikel: Maibaum, pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.11_043, name: Lärmen, aliase: [ Böllerschießen ], artikel: Böllerschießen, pv_monat: 600, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 17.03.11_039, name: Blasmusik, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.11_056, name: Besen, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.03.11_062, name: Bollerwagen, aliase: [], artikel: Handwagen, pv_monat: 345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.03.11_031, name: Hexentanzplatz, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.11_028, name: Freinacht, aliase: [ Streiche spielen ], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.11_058, name: Hexennacht, aliase: [], artikel: Freinacht, pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.03.11_009, name: Maibowle, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.11_033, name: Waldmeisterbowle, aliase: [], artikel: Maibowle, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.11_048, name: Maiwein, aliase: [], artikel: Maibowle, pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.03.11_032, name: Maibock anstechen, aliase: [ Maibock ], artikel: Maibock, pv_monat: 150, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 17.03.11_063, name: Myfest, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.03.11_004, name: Walpurgisfeuer, aliase: [ Hexenfeuer ], artikel: Hexenbrennen, pv_monat: 120, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 17.03.11_005, name: Hexenfeuer, aliase: [], artikel: Hexenbrennen, pv_monat: 120, pv_quelle: wiki, status: Neaktivno }
+  - { code: 17.03.11_050, name: Ausflug, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.03.11_026, name: Maiherz, aliase: [ Liebesmaien ], artikel: Maibrauchtum (Rheinland), pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.11_008, name: Maifest, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.11_014, name: Maikönigin, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.11_015, name: Maikönig, aliase: [], artikel: Maikönigin, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.11_061, name: Maiandacht, aliase: [], artikel: Marienbrauchtum im Mai, pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.03.11_070, name: Mailehen, aliase: [], artikel: Maimädchen, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.03.11_016, name: Maisingen, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.11_037, name: Maikranz, aliase: [], artikel: Johannes Maikranz, pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.11_002, name: Maibaumaufstellen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.03.11_007, name: Maikundgebung, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.03.11_010, name: Maiwanderung, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.03.11_012, name: Maibaumklettern, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.03.11_013, name: Maibaumschmücken, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.03.11_017, name: Maigang, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.03.11_018, name: Maibrauch, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 17.03.11_019, name: Hexentanz, aliase: [], pv_monat: 150, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.03.11_020, name: Walpurgisnachtfeier, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.03.11_023, name: Bändeltanz, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 17.03.11_024, name: Maiansingen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.03.11_025, name: Maibaumwache, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.03.11_027, name: Birke aufstellen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.03.11_029, name: Hexenverkleidung, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.03.11_030, name: Brockenfahrt, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.03.11_034, name: Demonstrationen, aliase: [ Demo ], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.03.11_035, name: Radtour am 1. Mai, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.03.11_036, name: Grillen am 1. Mai, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.03.11_040, name: Maipaar, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.03.11_041, name: Maiversteigerung, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.03.11_042, name: Feuersprung, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.03.11_044, name: Kranztanz, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.03.11_045, name: Besenflug, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.03.11_046, name: Maibaum auslösen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.03.11_047, name: Maitanz, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 17.03.11_051, name: Fackeln, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 17.03.11_052, name: Hexen, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 17.03.11_053, name: Hexenfest, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 17.03.11_054, name: Tag der Arbeit, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 17.03.11_060, name: Harz, aliase: [], pv_monat: 15000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 17.03.11_067, name: Maistrauß, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 17.03.11_071, name: Tanz um den Maibaum, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

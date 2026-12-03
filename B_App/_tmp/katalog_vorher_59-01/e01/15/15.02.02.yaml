@@ -1,0 +1,97 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 15.02.02
+edition: "01"
+gruppe: "15"
+untergruppe: "15.02"
+frage: Was packt ein Schüler morgens in den Schulranzen oder Rucksack?
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 15 Schule, Spiele & Kindheit - prosirena verzija.xlsx#15.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Was packt ein Schüler morgens in den Schulranzen oder Rucksack?
+antworten:
+  - { code: 15.02.02_058, name: Handy, aliase: [ Smartphone ], artikel: Mobiltelefon, pv_monat: 4110, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_014, name: Taschenrechner, aliase: [], pv_monat: 3975, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_010, name: Bleistift, aliase: [], pv_monat: 2820, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_015, name: Geodreieck, aliase: [], pv_monat: 2550, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_050, name: Blockflöte, aliase: [], pv_monat: 2550, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_031, name: Kugelschreiber, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_023, name: Tablet, aliase: [], artikel: Tabletcomputer, pv_monat: 1665, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_022, name: Laptop, aliase: [], artikel: Notebook, pv_monat: 1365, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_019, name: Schlüssel, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_059, name: Kopfhörer, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_025, name: Regenschirm, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 15.02.02_060, name: Powerbank, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_030, name: Schere, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_013, name: Lineal, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_057, name: Geldbeutel, aliase: [ Portemonnaie ], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_012, name: Radiergummi, aliase: [ Radierer ], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_036, name: Zirkel, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_045, name: Wörterbuch, aliase: [ Duden ], pv_monat: 525, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_006, name: Trinkflasche, aliase: [], artikel: Flasche, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_066, name: Elternbrief, aliase: [ Entschuldigung ], artikel: Entschuldigung, pv_monat: 465, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 15.02.02_034, name: Textmarker, aliase: [], artikel: Filzstift, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_069, name: Hausaufgaben, aliase: [], artikel: Hausaufgabe, pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.02.02_032, name: Buntstifte, aliase: [], artikel: Buntstift, pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_041, name: Pinsel, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_001, name: Federmäppchen, aliase: [ Mäppchen, Federmappe, Etui ], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_024, name: Mäppchen, aliase: [], artikel: Federmäppchen, pv_monat: 270, pv_quelle: wiki, status: Neaktivno }
+  - { code: 15.02.02_065, name: Handtuch, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_053, name: Pausenbrot, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_027, name: Stundenplan, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_047, name: Lektüre, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_063, name: Hausschuhe, aliase: [], artikel: Hausschuh, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_003, name: Schulheft, aliase: [], artikel: Heft (Papier), pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_029, name: Klebestift, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_037, name: Collegeblock, aliase: [], artikel: Heft (Papier), pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_052, name: Klarsichthülle, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_062, name: Regenjacke, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_018, name: Schnellhefter, aliase: [], pv_monat: 135, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_021, name: Schülerausweis, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 15.02.02_046, name: Formelsammlung, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_056, name: Müsliriegel, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_002, name: Schulbuch, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_005, name: Brotdose, aliase: [], artikel: Brotbüchse, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_068, name: Lesebuch, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.02.02_004, name: Hausaufgabenheft, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_039, name: Zeichenblock, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_040, name: Malkasten, aliase: [ Wasserfarben ], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_051, name: Sammelmappe, aliase: [ Kunstmappe ], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.02.02_007, name: Sportbeutel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.02.02_008, name: Turnschuhe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.02.02_009, name: Sportsachen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.02.02_011, name: Füller, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.02.02_016, name: Arbeitsblätter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.02.02_017, name: Ordner, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.02.02_020, name: Busfahrkarte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.02.02_026, name: Taschentücher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.02.02_028, name: Vokabelheft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.02.02_033, name: Filzstifte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.02.02_035, name: Spitzer, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.02.02_038, name: Schreibblock, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.02.02_042, name: Malbecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.02.02_043, name: Malkittel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.02.02_044, name: Atlas, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.02.02_048, name: Rechenheft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.02.02_049, name: Musikheft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.02.02_054, name: Apfel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.02.02_055, name: Banane, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.02.02_061, name: Ladekabel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.02.02_064, name: Schwimmsachen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.02.02_067, name: Mathebuch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 15.02.02_070, name: Pausengeld, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 15.02.02_071, name: Schulplaner, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

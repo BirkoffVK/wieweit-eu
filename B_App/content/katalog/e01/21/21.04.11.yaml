@@ -1,0 +1,115 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 21.04.11
+edition: "01"
+gruppe: "21"
+untergruppe: "21.04"
+frage: Nenne eine Balkonpflanze.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+status_katalog: Spremno
+quelle: 21 Pflanzen, Blumen & Pilze - prosirena verzija.xlsx#21.04
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne eine Balkonpflanze.
+entstanden:
+  aus: 21.04.02
+  prolaz: p1
+antworten:
+  - { code: 21.04.11_059, name: Tomate, aliase: [], pv_monat: 7845, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.04.11_068, name: Olivenbaum, aliase: [], pv_monat: 5700, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.04.11_062, name: Paprika, aliase: [], pv_monat: 5685, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.04.11_070, name: Bougainvillea, aliase: [], pv_monat: 5625, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.04.11_060, name: Erdbeere, aliase: [], artikel: Erdbeeren, pv_monat: 5370, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.04.11_046, name: Efeu, aliase: [], artikel: Gemeiner Efeu, pv_monat: 4470, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.11_040, name: Oleander, aliase: [], pv_monat: 4395, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.11_071, name: Hibiskus, aliase: [], pv_monat: 4395, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.04.11_013, name: Verbene, aliase: [ Eisenkraut ], artikel: Echtes Eisenkraut, pv_monat: 4335, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 21.04.11_014, name: Eisenkraut, aliase: [], artikel: Echtes Eisenkraut, pv_monat: 4335, pv_quelle: wiki, status: Neaktivno }
+  - { code: 21.04.11_067, name: Salbei, aliase: [], pv_monat: 4320, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.04.11_027, name: Tagetes, aliase: [ Studentenblume ], pv_monat: 4005, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.11_028, name: Studentenblume, aliase: [], artikel: Tagetes, pv_monat: 4005, pv_quelle: wiki, status: Neaktivno }
+  - { code: 21.04.11_079, name: Ringelblume, aliase: [], pv_monat: 3735, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.04.11_069, name: Zitronenbaum, aliase: [], artikel: Zitrone, pv_monat: 3660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.04.11_054, name: Rosmarin, aliase: [], pv_monat: 3540, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.11_072, name: Engelstrompete, aliase: [], artikel: Engelstrompeten, pv_monat: 3480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.04.11_065, name: Petersilie, aliase: [], pv_monat: 3300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.04.11_049, name: Sonnenblume, aliase: [], pv_monat: 3180, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.11_042, name: Dahlie, aliase: [], artikel: Dahlien, pv_monat: 3090, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.11_055, name: Basilikum, aliase: [], pv_monat: 2730, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.11_041, name: Hortensie, aliase: [], artikel: Hortensien, pv_monat: 2685, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.11_038, name: Dipladenia, aliase: [ Mandevilla ], artikel: Mandevilla, pv_monat: 2490, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.11_064, name: Thymian, aliase: [], artikel: Thymiane, pv_monat: 2370, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.04.11_075, name: Bambus, aliase: [], pv_monat: 2370, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.04.11_036, name: Kapuzinerkresse, aliase: [], artikel: Kapuzinerkressen, pv_monat: 2325, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.11_084, name: Fetthenne, aliase: [], artikel: Sedum, pv_monat: 2250, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.04.11_002, name: Pelargonie, aliase: [], artikel: Pelargonien, pv_monat: 2130, pv_quelle: wiki, status: Neaktivno }
+  - { code: 21.04.11_081, name: Kaktus, aliase: [], artikel: Kakteengewächse, pv_monat: 2115, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.04.11_001, name: Geranie, aliase: [ Pelargonie ], artikel: Storchschnäbel, pv_monat: 2085, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.11_066, name: Schnittlauch, aliase: [], pv_monat: 1770, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.04.11_058, name: Tulpe, aliase: [], artikel: Tulpen, pv_monat: 1575, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.04.11_076, name: Buchsbaum, aliase: [], artikel: Gewöhnlicher Buchsbaum, pv_monat: 1575, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.04.11_077, name: Clematis, aliase: [], artikel: Waldreben, pv_monat: 1425, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.04.11_050, name: Löwenmäulchen, aliase: [], artikel: Löwenmäuler, pv_monat: 1395, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.11_031, name: Buntnessel, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.11_039, name: Wandelröschen, aliase: [], pv_monat: 1365, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.11_008, name: Fuchsie, aliase: [], artikel: Fuchsien, pv_monat: 1215, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.11_083, name: Gerbera, aliase: [], pv_monat: 1215, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.04.11_073, name: Ziergras, aliase: [], artikel: Zierpflanze, pv_monat: 1170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.04.11_086, name: Purpurglöckchen, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.04.11_033, name: Stiefmütterchen, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.11_063, name: Minze, aliase: [], artikel: Minzen, pv_monat: 1140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.04.11_006, name: Begonie, aliase: [], artikel: Begonien, pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.11_078, name: Glockenblume, aliase: [], artikel: Glockenblumen, pv_monat: 960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.04.11_025, name: Fleißiges Lieschen, aliase: [ Impatiens ], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.11_034, name: Hornveilchen, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.11_074, name: Lampenputzergras, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.04.11_052, name: Portulakröschen, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.11_051, name: Vanilleblume, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.11_035, name: Primel, aliase: [], artikel: Primeln, pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.11_037, name: Schwarzäugige Susanne, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.11_019, name: Margerite, aliase: [], artikel: Magerwiesen-Margerite, pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.11_024, name: Impatiens, aliase: [], artikel: Springkräuter, pv_monat: 660, pv_quelle: wiki, status: Neaktivno }
+  - { code: 21.04.11_003, name: Petunie, aliase: [], artikel: Petunien, pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.11_009, name: Lobelie, aliase: [ Männertreu ], artikel: Lobelien, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.11_010, name: Männertreu, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Neaktivno, jackpot: true }
+  - { code: 21.04.11_023, name: Husarenknöpfchen, aliase: [], artikel: Husarenknopf, pv_monat: 510, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 21.04.11_007, name: Eisbegonie, aliase: [], artikel: Semperflorens-Begonien, pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.11_016, name: Schneeflockenblume, aliase: [ Bacopa ], artikel: Herzblättrige Schneeflockenblume, pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.11_017, name: Bidens, aliase: [ Zweizahn ], artikel: Zweizähne, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.11_018, name: Zweizahn, aliase: [], artikel: Zweizähne, pv_monat: 300, pv_quelle: wiki, status: Neaktivno }
+  - { code: 21.04.11_048, name: Zinnie, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.11_011, name: Zauberglöckchen, aliase: [ Calibrachoa ], artikel: Calibrachoa, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.11_012, name: Calibrachoa, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Neaktivno }
+  - { code: 21.04.11_029, name: Elfenspiegel, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.11_022, name: Fächerblume, aliase: [], artikel: Blaue Fächerblume, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.11_015, name: Bacopa, aliase: [], artikel: Fettblätter, pv_monat: 120, pv_quelle: wiki, status: Neaktivno }
+  - { code: 21.04.11_004, name: Hängepetunie, aliase: [ Surfinie ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.04.11_005, name: Surfinie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 21.04.11_020, name: Kapmargerite, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.04.11_021, name: Gazanie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.04.11_026, name: Edellieschen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.04.11_030, name: Duftsteinrich, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.04.11_032, name: Balkonlavendel, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.04.11_043, name: Chrysantheme, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 21.04.11_044, name: Heidekraut, aliase: [ Erika ], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 21.04.11_045, name: Weihrauchpflanze, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.04.11_047, name: Süßkartoffel-Zierpflanze, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.04.11_053, name: Mittagsblume, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 21.04.11_056, name: Hängegeranie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 21.04.11_057, name: Lavendel, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 21.04.11_061, name: Chili, aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 21.04.11_080, name: Nelke, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 21.04.11_082, name: Rose, aliase: [], pv_monat: 6000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 21.04.11_085, name: Hauswurz, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

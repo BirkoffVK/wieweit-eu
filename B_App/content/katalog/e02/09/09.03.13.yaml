@@ -1,0 +1,157 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 09.03.13
+edition: "02"
+gruppe: "09"
+untergruppe: "09.03"
+frage: Nenne ein typisches Nationalgericht eines europäischen Landes.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: pruefen
+freigabe: false
+status_katalog: Spremno
+quelle: 09 Essen, Trinken & Supermarkt - prosirena verzija.xlsx#09.03
+stand: 2026-12-03
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne ein typisches Nationalgericht eines europäischen Landes.
+entstanden:
+  aus: 09.03.01
+  prolaz: s54
+  edition_aus: "01"
+antworten:
+  - { code: 09.03.13_001, name: Schäufele, aliase: [ Schaufele ], pv_monat: 10815, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_002, name: Grünkohl, aliase: [], pv_monat: 10410, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.13_003, name: Leberkäse, aliase: [], artikel: Fleischkäse, pv_monat: 9975, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.13_004, name: Labskaus, aliase: [], pv_monat: 8805, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_005, name: Obazda, aliase: [], artikel: Obatzter, pv_monat: 8580, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_006, name: Königsberger Klopse, aliase: [ Konigsberger Klopse ], pv_monat: 8415, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_007, name: Soljanka, aliase: [], pv_monat: 8385, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_008, name: Grünkohl mit Pinkel, aliase: [ Grunkohl mit Pinkel ], artikel: Pinkel, pv_monat: 8325, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_009, name: Kohl und Pinkel, aliase: [], artikel: Pinkel, pv_monat: 8325, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_010, name: Himmel und Erde, aliase: [], pv_monat: 7725, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 09.03.13_011, name: Kasseler, aliase: [], pv_monat: 6615, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.13_012, name: Gulasch, aliase: [], pv_monat: 6585, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_013, name: Schupfnudeln, aliase: [], artikel: Schupfnudel, pv_monat: 5970, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_014, name: Flammkuchen, aliase: [], pv_monat: 5655, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_015, name: Sauerbraten, aliase: [], pv_monat: 5205, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_016, name: Rheinischer Sauerbraten, aliase: [], artikel: Sauerbraten, pv_monat: 5205, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_017, name: Currywurst, aliase: [], pv_monat: 5025, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_018, name: Maultaschen, aliase: [], artikel: Maultasche, pv_monat: 4920, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_019, name: Halver Hahn, aliase: [], artikel: Halve Hahn, pv_monat: 4920, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_020, name: Schweinshaxe, aliase: [], artikel: Eisbein, pv_monat: 4710, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_021, name: Eisbein, aliase: [], pv_monat: 4710, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_022, name: Dampfnudeln, aliase: [], artikel: Dampfnudel, pv_monat: 4485, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_023, name: Leipziger Allerlei, aliase: [], pv_monat: 4095, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_024, name: Frankfurter Grüne Soße, aliase: [ Frankfurter Grune Sosse ], pv_monat: 4020, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_025, name: Frikadellen, aliase: [ Buletten, Fleischpflanzerl, Fleischküchle, Fleischkuchle ], artikel: Frikadelle, pv_monat: 3240, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 09.03.13_026, name: Hühnerfrikassee, aliase: [ Huhnerfrikassee ], artikel: Frikassee, pv_monat: 3090, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_027, name: Schnitzel, aliase: [], pv_monat: 3045, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_028, name: Thüringer Rostbratwurst, aliase: [ Thuringer Rostbratwurst ], artikel: Bratwurst, pv_monat: 3030, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_029, name: Thüringer Klöße, aliase: [ Thuringer Klosse ], pv_monat: 2835, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_030, name: Panhas, aliase: [], pv_monat: 2610, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_031, name: Jägerschnitzel, aliase: [ Jagerschnitzel ], pv_monat: 2610, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_032, name: Kartoffelpuffer, aliase: [ Reibekuchen, Reiberdatschi ], pv_monat: 2565, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_033, name: Käsespätzle, aliase: [ Kasespatzle ], pv_monat: 2505, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_034, name: Schlachtplatte, aliase: [], pv_monat: 2355, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.13_035, name: Pichelsteiner Eintopf, aliase: [], artikel: Pichelsteiner, pv_monat: 2310, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_036, name: Zwiebelrostbraten, aliase: [], pv_monat: 2145, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_037, name: Pfefferpotthast, aliase: [], pv_monat: 1950, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_038, name: Kohlrouladen, aliase: [], artikel: Kohlroulade, pv_monat: 1830, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_039, name: Krautwickel, aliase: [], artikel: Kohlroulade, pv_monat: 1830, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_040, name: Eintopf, aliase: [], pv_monat: 1770, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.13_041, name: Pannfisch, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_042, name: Falscher Hase, aliase: [], artikel: Hackbraten, pv_monat: 1470, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_043, name: Hackbraten, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_044, name: Tote Oma, aliase: [], artikel: Topfwurst, pv_monat: 1425, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_045, name: Döppekooche, aliase: [ Doppekooche ], artikel: Potthucke, pv_monat: 1350, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 09.03.13_046, name: Dibbelabbes, aliase: [], artikel: Potthucke, pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_047, name: Schales, aliase: [], artikel: Potthucke, pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_048, name: "Birnen, Bohnen und Speck", aliase: [], pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_049, name: Steckrübeneintopf, aliase: [ Steckrubeneintopf ], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_050, name: Schweinebraten, aliase: [], artikel: Schweinsbraten, pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_051, name: Krustenbraten, aliase: [], artikel: Schweinsbraten, pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_052, name: Erbsensuppe, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_053, name: Kartoffelsuppe, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_054, name: Linsen mit Spätzle, aliase: [ Linsen mit Spatzle ], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_055, name: Finkenwerder Scholle, aliase: [], artikel: Scholle Finkenwerder Art, pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_056, name: Brathähnchen, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.13_057, name: Rouladen, aliase: [ Rinderrouladen, Rinderroulade ], artikel: Roulade, pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_058, name: Senfeier, aliase: [], artikel: Eier mit Senfsauce, pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_059, name: Linseneintopf, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_060, name: Gänsebraten, aliase: [ Gansebraten ], artikel: Weihnachtsgans, pv_monat: 525, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_061, name: Hamburger Aalsuppe, aliase: [], artikel: Aalsuppe, pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_062, name: Westfälisches Blindhuhn, aliase: [ Westfalisches Blindhuhn ], artikel: Blindhuhn, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_063, name: Rinderbraten, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.13_064, name: Bratwurst mit Sauerkraut, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.13_065, name: Kasseler mit Sauerkraut, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.13_066, name: Saumagen, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.03.13_067, name: Weißwurst mit Brezel, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.13_068, name: Leberkäse mit Kartoffelsalat, aliase: [ Leberkase mit Kartoffelsalat ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.13_069, name: Handkäse mit Musik, aliase: [ Handkase mit Musik ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.13_070, name: Matjes nach Hausfrauenart, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.13_071, name: Bremer Knipp, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.13_072, name: Sächsischer Sauerbraten, aliase: [ Sachsischer Sauerbraten ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.13_073, name: Wirsingeintopf, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.13_074, name: Pfälzer Leberknödel, aliase: [ Pfalzer Leberknodel ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.13_075, name: Entenbraten, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.13_076, name: Wildgulasch, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.13_077, name: Spargel mit Schinken, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.03.13_078, name: Pellkartoffeln mit Quark, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.03.13_079, name: Rippchen mit Kraut, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.03.13_080, name: Kartoffelsalat mit Würstchen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.03.13_081, name: Paella, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_082, name: Pizza, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_083, name: Moussaka, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_084, name: Pierogi, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_085, name: Fish and Chips, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_086, name: Ratatouille, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_087, name: Bouillabaisse, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_088, name: Coq au Vin, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_089, name: Köttbullar, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_090, name: Smørrebrød, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_091, name: Ćevapi, aliase: [ Cevapcici ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_092, name: Sarma, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_093, name: Bigos, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_094, name: Tortilla de patatas, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_095, name: Bacalhau, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_096, name: Risotto, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_097, name: Lasagne, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_098, name: Souvlaki, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_099, name: Irish Stew, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_100, name: Haggis, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_101, name: Svíčková, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_102, name: Pljeskavica, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_103, name: Burek, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_104, name: Fondue, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_105, name: Stamppot, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_106, name: Moules frites, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_107, name: Borschtsch, aliase: [ Borscht ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_108, name: Fårikål, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_109, name: Karjalanpiirakka, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_110, name: Wiener Schnitzel, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_111, name: Raclette, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_112, name: Rösti, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_113, name: Spaghetti Carbonara, aliase: [ Carbonara ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_114, name: Spaghetti Bolognese, aliase: [ Bolognese ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_115, name: "Shepherd's Pie", aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_116, name: Full English Breakfast, aliase: [ English Breakfast ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_117, name: Paprikasch, aliase: [ Paprikahuhn, Paprikás ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_118, name: Gyros, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_119, name: Pastitsio, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_120, name: Gazpacho, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_121, name: Crêpes, aliase: [ Crepes, Crêpe ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_122, name: Quiche Lorraine, aliase: [ Quiche ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_123, name: Cassoulet, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_124, name: Pelmeni, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_125, name: Polenta, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_126, name: Fiskesuppe, aliase: [ Fischsuppe ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 09.03.13_127, name: Kaiserschmarrn, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }

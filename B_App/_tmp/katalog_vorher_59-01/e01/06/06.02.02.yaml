@@ -1,0 +1,112 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 06.02.02
+edition: "01"
+gruppe: "06"
+untergruppe: "06.02"
+frage: Nenne eine große Baumaschine auf einer Baustelle.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 06 Handwerk, Bau & Renovierung - prosirena verzija.xlsx#06.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne eine große Baumaschine auf einer Baustelle.
+antworten:
+  - { code: 06.02.02_051, name: Schaufelradbagger, aliase: [], pv_monat: 2115, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_001, name: Bagger, aliase: [], pv_monat: 1605, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_002, name: Kettenbagger, aliase: [], artikel: Bagger, pv_monat: 1605, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_081, name: Löffelbagger, aliase: [], artikel: Bagger, pv_monat: 1560, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.02.02_083, name: Radbagger, aliase: [], artikel: Bagger, pv_monat: 1560, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.02.02_084, name: Raupenbagger, aliase: [], artikel: Bagger, pv_monat: 1560, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.02.02_005, name: Radlader, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_082, name: Schaufellader, aliase: [], artikel: Radlader, pv_monat: 1350, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.02.02_021, name: Muldenkipper, aliase: [], pv_monat: 1275, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_086, name: Kipplaster, aliase: [], artikel: Muldenkipper, pv_monat: 1230, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.02.02_020, name: Gabelstapler, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_007, name: Planierraupe, aliase: [ Raupe ], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_045, name: Tunnelbohrmaschine, aliase: [], artikel: Tunnelvortriebsmaschine, pv_monat: 1020, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 06.02.02_049, name: Schreitbagger, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_009, name: Grader, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_025, name: Fahrmischer, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_013, name: Baukran, aliase: [], artikel: Turmkran, pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_014, name: Turmdrehkran, aliase: [ Kran ], artikel: Turmkran, pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_035, name: Saugbagger, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_010, name: Straßenwalze, aliase: [], artikel: Walze (Baumaschine), pv_monat: 570, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 06.02.02_011, name: Walzenzug, aliase: [], artikel: Walze (Baumaschine), pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_015, name: Mobilkran, aliase: [], artikel: Kranfahrzeug, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_016, name: Autokran, aliase: [], artikel: Kranfahrzeug, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_017, name: Raupenkran, aliase: [], artikel: Kranfahrzeug, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_018, name: Teleskopkran, aliase: [], artikel: Kranfahrzeug, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_033, name: Asphaltfertiger, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_060, name: Tandemwalze, aliase: [], artikel: Walze (Baumaschine), pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_061, name: Gummiradwalze, aliase: [], artikel: Walze (Baumaschine), pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_062, name: Grabenwalze, aliase: [], artikel: Walze (Baumaschine), pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_077, name: Teermaschine, aliase: [], artikel: Asphaltfertiger, pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_040, name: Hubsteiger, aliase: [], artikel: Hubarbeitsbühne, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_046, name: Schildvortriebsmaschine, aliase: [], artikel: Schildvortrieb, pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_019, name: Teleskoplader, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_072, name: Stromaggregat, aliase: [], artikel: Stromerzeugungsaggregat, pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_024, name: Betonmischer, aliase: [ Mischer ], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_048, name: Baggerlader, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_066, name: Portalkran, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_043, name: Rüttelplatte, aliase: [ Vibrationsplatte, Ruttelplatte ], pv_monat: 345, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_006, name: Kompaktlader, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_050, name: Seilbagger, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_059, name: Schürfzug, aliase: [ Schurfzug ], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_068, name: Schrägaufzug, aliase: [ Schragaufzug ], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_085, name: Dampfwalze, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.02.02_026, name: Betonpumpe, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_039, name: Containerstapler, aliase: [], artikel: Reachstacker, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_041, name: Hebebühne, aliase: [ Hebebuhne ], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_057, name: Knicklenker, aliase: [], artikel: Knicklenkung, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_027, name: Autobetonpumpe, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_063, name: Vibrationsstampfer, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_004, name: Minibagger, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_034, name: Grabenfräse, aliase: [ Grabenfrase ], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_054, name: Raupenlader, aliase: [], artikel: Laderaupe, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_055, name: Hoflader, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_065, name: Ladekran, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_038, name: Betonschere, aliase: [], artikel: Abbruchzange, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_042, name: Scherenarbeitsbühne, aliase: [ Scherenarbeitsbuhne ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_078, name: Betonfertiger, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_079, name: Schalwagen, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_056, name: Schwenklader, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_067, name: Bauaufzug, aliase: [], artikel: Möbelaufzug, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.02_003, name: Mobilbagger, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.02_008, name: Bulldozer, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.02.02_012, name: Vibrationswalze, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.02_022, name: Dumper, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.02.02_023, name: Kipper, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.02.02_028, name: Rammgerät, aliase: [ Rammgerat ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.02_029, name: Bohrgerät, aliase: [ Bohrgerat ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.02.02_030, name: Pfahlbohrgerät, aliase: [ Pfahlbohrgerat ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.02_031, name: Fräse, aliase: [ Frase ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.02.02_032, name: Straßenfräse, aliase: [ Strassenfrase ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.02_036, name: Abbruchbagger, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.02_037, name: Betonbrecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.02_044, name: Großdrehbohrgerät, aliase: [ Grossdrehbohrgerat ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.02_047, name: Großbohrgerät, aliase: [ Grossbohrgerat ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.02_052, name: Longfrontbagger, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.02_053, name: Umschlagbagger, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.02_058, name: Scraper, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.02.02_064, name: Kranwagen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.02.02_069, name: Estrichpumpe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.02_070, name: Putzmaschine, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.02.02_071, name: Mörtelpumpe, aliase: [ Mortelpumpe ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.02_073, name: Baukompressor, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.02_074, name: Mobile Brechanlage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.02_075, name: Siebanlage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.02_076, name: Fugenschneider, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.02_080, name: Walze, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

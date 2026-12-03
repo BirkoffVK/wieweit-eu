@@ -1,0 +1,124 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 11.03.10
+edition: "01"
+gruppe: "11"
+untergruppe: "11.03"
+frage: Nenne einen Wert, der bei einem Blutbild gemessen wird.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 11 Gesundheit, Medizin & Körperpflege - prosirena verzija.xlsx#11.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne einen Wert, der bei einem Blutbild gemessen wird.
+antworten:
+  - { code: 11.03.10_019, name: Glukose, aliase: [], artikel: Glucose, pv_monat: 9690, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.03.10_083, name: Kupfer, aliase: [], pv_monat: 8910, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_086, name: pH-Wert, aliase: [], artikel: PH-Wert, pv_monat: 8700, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_021, name: Eisen, aliase: [], pv_monat: 7815, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_013, name: Cholesterin, aliase: [ Gesamtcholesterin ], pv_monat: 7665, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_041, name: Vitamin D, aliase: [], pv_monat: 7350, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_024, name: Kalium, aliase: [], pv_monat: 7245, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_081, name: Zink, aliase: [], pv_monat: 6735, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_043, name: Folsäure, aliase: [ Folsaure ], pv_monat: 6630, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_029, name: Harnstoff, aliase: [], pv_monat: 6495, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_025, name: Natrium, aliase: [], pv_monat: 5610, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_075, name: Cortisol, aliase: [], pv_monat: 5310, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_027, name: Magnesium, aliase: [], pv_monat: 5280, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_001, name: Hämoglobin, aliase: [ Hamoglobin ], pv_monat: 4440, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_096, name: Eisenwert, aliase: [], artikel: Hämoglobin, pv_monat: 4440, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.10_076, name: Testosteron, aliase: [], pv_monat: 4395, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_042, name: Vitamin B12, aliase: [], artikel: Cobalamine, pv_monat: 3795, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_026, name: Kalzium, aliase: [], artikel: Calcium, pv_monat: 3675, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_082, name: Selen, aliase: [], pv_monat: 3660, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_080, name: Insulin, aliase: [], pv_monat: 3360, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_017, name: Triglyzeride, aliase: [], artikel: Triglyceride, pv_monat: 2760, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_020, name: HbA1c, aliase: [], pv_monat: 2580, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_028, name: Kreatinin, aliase: [], pv_monat: 2415, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_084, name: Phosphat, aliase: [], artikel: Phosphate, pv_monat: 2370, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_003, name: Erythrozyten, aliase: [], artikel: Erythrozyt, pv_monat: 2325, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_052, name: Rote Blutkörperchen, aliase: [ Rote Blutkorperchen ], artikel: Erythrozyt, pv_monat: 2325, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_018, name: Blutzucker, aliase: [ Glukose, Glucose ], pv_monat: 2190, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_004, name: Leukozyten, aliase: [], artikel: Leukozyt, pv_monat: 2175, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_053, name: Weiße Blutkörperchen, aliase: [ Weisse Blutkorperchen ], artikel: Leukozyt, pv_monat: 2175, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_078, name: Progesteron, aliase: [], pv_monat: 2175, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_005, name: Thrombozyten, aliase: [], artikel: Thrombozyt, pv_monat: 1905, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_054, name: Blutplättchen, aliase: [ Blutplattchen ], artikel: Thrombozyt, pv_monat: 1905, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_022, name: Ferritin, aliase: [], pv_monat: 1860, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_030, name: Harnsäure, aliase: [ Harnsaure ], pv_monat: 1845, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 11.03.10_002, name: Hämatokrit, aliase: [ Hamatokrit ], pv_monat: 1695, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_037, name: Bilirubin, aliase: [], pv_monat: 1680, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_077, name: Östrogen, aliase: [ Ostrogen ], artikel: Estrogene, pv_monat: 1545, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_092, name: Antikörper, aliase: [ Antikorper ], pv_monat: 1545, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_009, name: CRP, aliase: [ C-reaktives Protein ], artikel: C-reaktives Protein, pv_monat: 1200, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 11.03.10_010, name: C-reaktives Protein, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.03.10_079, name: Prolaktin, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_015, name: LDL-Cholesterin, aliase: [], artikel: Low Density Lipoprotein, pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_055, name: Lymphozyten, aliase: [], artikel: Lymphozyt, pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_067, name: Amylase, aliase: [], artikel: Amylasen, pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_087, name: Laktat, aliase: [], artikel: Lactate, pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_088, name: Sauerstoffsättigung, aliase: [ Sauerstoffsattigung ], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_058, name: Neutrophile, aliase: [], artikel: Neutrophiler Granulozyt, pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_048, name: Albumin, aliase: [], artikel: Albumine, pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_069, name: Kreatinkinase, aliase: [], artikel: Creatin-Kinase, pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_056, name: Monozyten, aliase: [], artikel: Monozyt, pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_065, name: Alkalische Phosphatase, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_085, name: Chlorid, aliase: [], artikel: Chloride, pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_011, name: Blutsenkungsgeschwindigkeit, aliase: [ BSG ], artikel: Blutsenkungsreaktion, pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_066, name: Lipase, aliase: [], artikel: Lipasen, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_016, name: HDL-Cholesterin, aliase: [], artikel: High Density Lipoprotein, pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_057, name: Granulozyten, aliase: [], artikel: Granulozyt, pv_monat: 465, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_047, name: Quick-Wert, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_059, name: Eosinophile, aliase: [], artikel: Eosinophiler Granulozyt, pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_023, name: Transferrin, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_035, name: Gamma-GT, aliase: [ GGT ], artikel: Γ-Glutamyltransferasen, pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_050, name: Leberwerte, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_090, name: Fibrinogen, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_044, name: Troponin, aliase: [], artikel: Troponine, pv_monat: 270, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 11.03.10_071, name: Procalcitonin, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_061, name: Retikulozyten, aliase: [], artikel: Erythropoese, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_091, name: Rheumafaktor, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_060, name: Basophile, aliase: [], artikel: Basophiler Granulozyt, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_008, name: MCHC, aliase: [], artikel: Mittlere Korpuskuläre Hämoglobinkonzentration, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_089, name: aPTT, aliase: [], artikel: Partielle Thromboplastinzeit, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.10_095, name: Zuckerwert, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.10_006, name: MCV, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.03.10_007, name: MCH, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.03.10_012, name: BSG, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 11.03.10_014, name: Gesamtcholesterin, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 11.03.10_031, name: GOT, aliase: [ AST ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.03.10_032, name: AST, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 11.03.10_033, name: GPT, aliase: [ ALT ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.03.10_034, name: ALT, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 11.03.10_036, name: GGT, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 11.03.10_038, name: TSH, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.03.10_039, name: T3, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.03.10_040, name: T4, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.03.10_045, name: D-Dimere, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.10_046, name: INR, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.03.10_049, name: Gesamteiweiß, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.10_051, name: Nierenwerte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.10_062, name: RDW, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.03.10_063, name: GFR, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.03.10_064, name: eGFR, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.03.10_068, name: CK, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.03.10_070, name: LDH, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.03.10_072, name: PSA, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.03.10_073, name: BNP, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.03.10_074, name: NT-proBNP, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.10_093, name: Blutfette, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.03.10_094, name: Entzündungswerte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.03.10_097, name: Cholesterinwert, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.03.10_098, name: Schilddrüsenwerte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

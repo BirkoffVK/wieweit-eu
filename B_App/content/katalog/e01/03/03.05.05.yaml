@@ -20,67 +20,80 @@ freigabe: true
 status_katalog: Spremno
 quelle: 03 Verkehr, Bahn & Autobahn - prosirena verzija.xlsx#03.05
 stand: 2026-11-27
-pv_zeitraum: 60 dana do 2026-11-19
+pv_zeitraum: 60 dana do 2026-12-02
 leichtigkeit: 8
 frage_quelle: Nenne eine Fahrkartenart im öffentlichen Nahverkehr.
 antworten:
   - { code: 03.05.05_009, name: Deutschlandticket, aliase: [ 49-Euro-Ticket, 58-Euro-Ticket, D-Ticket ], pv_monat: 8790, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.05.05_049, name: Chipkarte, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
   - { code: 03.05.05_021, name: Seniorenticket, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
   - { code: 03.05.05_026, name: City-Ticket, aliase: [], artikel: Preissystem der Deutschen Bahn, pv_monat: 630, pv_quelle: wiki, status: Aktivno }
   - { code: 03.05.05_010, name: Semesterticket, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.05.05_034, name: Quer-durchs-Land-Ticket, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.05.05_068, name: Studententicket, aliase: [], artikel: Semesterticket, pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.05.05_031, name: Wochenendticket, aliase: [], artikel: Schönes-Wochenende-Ticket, pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.05.05_033, name: Bayern-Ticket, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.05.05_062, name: Fahrschein, aliase: [], artikel: Fahrkarte, pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.05.05_069, name: Fahrkarte, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
   - { code: 03.05.05_022, name: Sozialticket, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
   - { code: 03.05.05_012, name: Jobticket, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.05.05_059, name: Firmenticket, aliase: [], artikel: Jobticket, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.05.05_050, name: eTicket, aliase: [], artikel: E-Ticket, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
   - { code: 03.05.05_007, name: Monatskarte, aliase: [], artikel: Zeitkarte, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.05.05_032, name: Länderticket, aliase: [ Landerticket ], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
   - { code: 03.05.05_027, name: Handyticket, aliase: [ Onlineticket, Digitales Ticket ], artikel: Mobile Ticketing, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.05.05_063, name: Zeitkarte, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.05.05_071, name: Wochenticket, aliase: [], artikel: Zeitkarte, pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.05.05_072, name: Monatsticket, aliase: [], artikel: Zeitkarte, pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.05.05_073, name: Jahresticket, aliase: [], artikel: Zeitkarte, pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
   - { code: 03.05.05_001, name: Einzelfahrschein, aliase: [ Einzelticket, Einzelfahrt ], artikel: Einzelfahrkarte, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
   - { code: 03.05.05_002, name: Einzelticket, aliase: [], artikel: Einzelfahrkarte, pv_monat: 60, pv_quelle: wiki, status: Neaktivno }
   - { code: 03.05.05_028, name: Onlineticket, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Neaktivno }
+  - { code: 03.05.05_047, name: Streifenkarte, aliase: [], artikel: Einzelfahrkarte, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.05.05_054, name: Rückfahrkarte, aliase: [ Ruckfahrkarte ], artikel: Einzelfahrkarte, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.05.05_061, name: Einzelfahrkarte, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
   - { code: 03.05.05_024, name: Fahrradkarte, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
   - { code: 03.05.05_025, name: Zusatzticket, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.05.05_035, name: Azubiticket, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.05.05_041, name: Kombiticket, aliase: [], pv_monat: 15, pv_quelle: wiki, status: Aktivno }
   - { code: 03.05.05_011, name: Schülerticket, aliase: [ Schulerticket ], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
-  - { code: 03.05.05_003, name: Tagesticket, aliase: [ Tageskarte ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 03.05.05_004, name: Tageskarte, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
-  - { code: 03.05.05_005, name: 24-Stunden-Ticket, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 03.05.05_006, name: Wochenkarte, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
-  - { code: 03.05.05_008, name: Jahreskarte, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
-  - { code: 03.05.05_013, name: Gruppenticket, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 03.05.05_014, name: Familienticket, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 03.05.05_015, name: Kurzstreckenticket, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 03.05.05_016, name: Anschlussfahrschein, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 03.05.05_017, name: Mehrfahrtenkarte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 03.05.05_018, name: Viererkarte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
-  - { code: 03.05.05_019, name: Zehnerkarte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 03.05.05_020, name: Streifenticket, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 03.05.05_023, name: Kinderticket, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 03.05.05_029, name: Abo-Ticket, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 03.05.05_030, name: 9-Uhr-Ticket, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
-  - { code: 03.05.05_031, name: Wochenendticket, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 03.05.05_032, name: Länderticket, aliase: [ Landerticket ], pv_monat: null, status: Aktivno }
-  - { code: 03.05.05_033, name: Bayern-Ticket, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 03.05.05_034, name: Quer-durchs-Land-Ticket, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 03.05.05_035, name: Azubiticket, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 03.05.05_036, name: Jugendticket, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 03.05.05_037, name: Ferienticket, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 03.05.05_038, name: Urlaubsticket, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 03.05.05_039, name: Touristenticket, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 03.05.05_040, name: WelcomeCard, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 03.05.05_041, name: Kombiticket, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 03.05.05_042, name: Veranstaltungsticket, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 03.05.05_043, name: Nachtzuschlag, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 03.05.05_044, name: Erste-Klasse-Zuschlag, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 03.05.05_045, name: Hundeticket, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 03.05.05_046, name: Mitfahrkarte, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 03.05.05_047, name: Streifenkarte, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 03.05.05_048, name: Stempelkarte, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 03.05.05_049, name: Chipkarte, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 03.05.05_050, name: eTicket, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 03.05.05_051, name: Luftlinientarif, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 03.05.05_052, name: Wabenkarte, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 03.05.05_053, name: Zonenticket, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 03.05.05_054, name: Rückfahrkarte, aliase: [ Ruckfahrkarte ], pv_monat: null, status: Aktivno }
-  - { code: 03.05.05_055, name: 3-Tage-Ticket, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 03.05.05_056, name: 7-Tage-Ticket, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 03.05.05_057, name: 48-Stunden-Ticket, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 03.05.05_058, name: 72-Stunden-Ticket, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 03.05.05_059, name: Firmenticket, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 03.05.05_060, name: Sammelkarte, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.05.05_051, name: Luftlinientarif, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.05.05_003, name: Tagesticket, aliase: [ Tageskarte ], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.05.05_004, name: Tageskarte, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 03.05.05_005, name: 24-Stunden-Ticket, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.05_006, name: Wochenkarte, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.05.05_008, name: Jahreskarte, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.05.05_013, name: Gruppenticket, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.05_014, name: Familienticket, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.05_015, name: Kurzstreckenticket, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.05_016, name: Anschlussfahrschein, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.05_017, name: Mehrfahrtenkarte, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.05_018, name: Viererkarte, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 03.05.05_019, name: Zehnerkarte, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.05_020, name: Streifenticket, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.05_023, name: Kinderticket, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.05_029, name: Abo-Ticket, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.05_030, name: 9-Uhr-Ticket, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 03.05.05_036, name: Jugendticket, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.05_037, name: Ferienticket, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.05_038, name: Urlaubsticket, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.05_039, name: Touristenticket, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.05_040, name: WelcomeCard, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.05_042, name: Veranstaltungsticket, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.05_043, name: Nachtzuschlag, aliase: [], pv_monat: 150, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.05.05_044, name: Erste-Klasse-Zuschlag, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.05_045, name: Hundeticket, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.05_046, name: Mitfahrkarte, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.05_048, name: Stempelkarte, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.05.05_052, name: Wabenkarte, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.05_053, name: Zonenticket, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.05_055, name: 3-Tage-Ticket, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.05_056, name: 7-Tage-Ticket, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.05_057, name: 48-Stunden-Ticket, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.05_058, name: 72-Stunden-Ticket, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.05_060, name: Sammelkarte, aliase: [], pv_monat: 150, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.05.05_064, name: Abo, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 03.05.05_065, name: Umweltkarte, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 03.05.05_066, name: Netzkarte, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 03.05.05_067, name: Kurzstrecke, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 03.05.05_070, name: Ticket, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

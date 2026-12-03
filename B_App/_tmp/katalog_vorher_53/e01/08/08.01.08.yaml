@@ -1,0 +1,74 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 08.01.08
+edition: "01"
+gruppe: "08"
+untergruppe: "08.01"
+frage: Nenne ein Gerät zum Kühlen oder Gefrieren von Lebensmitteln.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 08 Küche, Haushalt & Garten - prosirena verzija.xlsx#08.01
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne ein Gerät zum Kühlen oder Gefrieren von Lebensmitteln.
+antworten:
+  - { code: 08.01.08_001, name: Kühlschrank, aliase: [ Eisschrank, Kuhlschrank ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_002, name: Gefrierschrank, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_003, name: Gefriertruhe, aliase: [ Tiefkühltruhe, Tiefkuhltruhe ], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_004, name: Kühl-Gefrier-Kombination, aliase: [ Kuhl-Gefrier-Kombination ], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_005, name: Mini-Kühlschrank, aliase: [ Mini-Kuhlschrank ], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_006, name: Einbaukühlschrank, aliase: [ Einbaukuhlschrank ], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_007, name: Side-by-Side-Kühlschrank, aliase: [ Side-by-Side-Kuhlschrank ], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_008, name: Weinkühlschrank, aliase: [ Weinkuhlschrank ], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_009, name: Getränkekühlschrank, aliase: [ Getrankekuhlschrank ], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_010, name: Tischkühlschrank, aliase: [ Tischkuhlschrank ], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_011, name: Standgefrierschrank, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_012, name: Gefrierbox, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_013, name: Campingkühlschrank, aliase: [ Campingkuhlschrank ], pv_monat: 2773, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 08.01.08_014, name: Kompressorkühlbox, aliase: [ Kompressorkuhlbox ], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_015, name: Kühlvitrine, aliase: [ Kuhlvitrine ], pv_monat: 1864, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 08.01.08_016, name: Tiefkühltruhe, aliase: [ Tiefkuhltruhe ], pv_monat: 1529, status: Neaktivno, pv_quelle: rang }
+  - { code: 08.01.08_017, name: Flaschenkühlschrank, aliase: [ Flaschenkuhlschrank ], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_018, name: Unterbaukühlschrank, aliase: [ Unterbaukuhlschrank ], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_019, name: Kühlschublade, aliase: [ Kuhlschublade ], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_020, name: French-Door-Kühlschrank, aliase: [ French-Door-Kuhlschrank ], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_021, name: Retro-Kühlschrank, aliase: [ Retro-Kuhlschrank ], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_022, name: Vollraumkühlschrank, aliase: [ Vollraumkuhlschrank ], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_023, name: Einbaugefrierschrank, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_024, name: Unterbaugefrierschrank, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_025, name: Mini-Gefrierschrank, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_026, name: Kühlbox, aliase: [ Kuhlbox ], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_027, name: Elektrische Kühlbox, aliase: [ Elektrische Kuhlbox ], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_028, name: Thermoelektrische Kühlbox, aliase: [ Thermoelektrische Kuhlbox ], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_029, name: Absorberkühlbox, aliase: [ Absorberkuhlbox ], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_030, name: Kühltasche, aliase: [ Kuhltasche ], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_031, name: Weinklimaschrank, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_032, name: Weintemperierschrank, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_033, name: Bierkühlschrank, aliase: [ Bierkuhlschrank ], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_034, name: Fassbierkühler, aliase: [ Fassbierkuhler ], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_035, name: Kühltheke, aliase: [ Kuhltheke ], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_036, name: Kühltisch, aliase: [ Kuhltisch ], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_037, name: Kühlzelle, aliase: [ Kuhlzelle ], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_038, name: Kühlhaus, aliase: [ Kuhlhaus ], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_039, name: Schockfroster, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_040, name: Schnellkühler, aliase: [ Schnellkuhler ], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_041, name: Eiswürfelmaschine, aliase: [ Eiswurfelmaschine ], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_042, name: Eiswürfelbereiter, aliase: [ Eiswurfelbereiter ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_043, name: Eismaschine, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_044, name: Crushed-Ice-Maker, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_045, name: Dry-Ager, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_046, name: Reifeschrank, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_047, name: Minibar, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.01.08_048, name: Autokühlbox, aliase: [ Autokuhlbox ], pv_monat: 10, status: Aktivno, pv_quelle: rang }

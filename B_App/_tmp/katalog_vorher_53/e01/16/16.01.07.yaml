@@ -1,0 +1,84 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 16.01.07
+edition: "01"
+gruppe: "16"
+untergruppe: "16.01"
+frage: Nenne ein Symbol oder eine Taste auf der Smartphone-Tastatur.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 16 Digitales, Internet & Gaming - prosirena verzija.xlsx#16.01
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne ein Symbol oder eine Taste auf der Smartphone-Tastatur.
+antworten:
+  - { code: 16.01.07_001, name: Leertaste, aliase: [ Space ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_002, name: Enter, aliase: [ Return, Eingabetaste ], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_003, name: Return, aliase: [], pv_monat: 20172, status: Neaktivno, pv_quelle: rang }
+  - { code: 16.01.07_004, name: Umschalttaste, aliase: [], pv_monat: 16541, status: Neaktivno, pv_quelle: rang }
+  - { code: 16.01.07_005, name: Shift, aliase: [ Umschalttaste ], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_006, name: Backspace, aliase: [ Löschen, Rücktaste ], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_007, name: Löschen, aliase: [], pv_monat: 9120, status: Neaktivno, pv_quelle: rang }
+  - { code: 16.01.07_008, name: Punkt, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_009, name: Komma, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_010, name: Fragezeichen, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_011, name: Ausrufezeichen, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_012, name: At-Zeichen, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_013, name: Hashtag, aliase: [ Raute, Rautenzeichen ], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_014, name: Raute, aliase: [], pv_monat: 2274, status: Neaktivno, pv_quelle: rang }
+  - { code: 16.01.07_015, name: Sternchen, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_016, name: Pluszeichen, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_017, name: Minuszeichen, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_018, name: Gleichheitszeichen, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_019, name: Schrägstrich, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_020, name: Doppelpunkt, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_021, name: Semikolon, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_022, name: Klammer, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_023, name: Anführungszeichen, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_024, name: Eurozeichen, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_025, name: Dollarzeichen, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_026, name: Prozentzeichen, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_027, name: Und-Zeichen, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 16.01.07_028, name: Unterstrich, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_029, name: Emoji-Taste, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_030, name: Zifferntaste, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_031, name: Mikrofon-Taste, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_032, name: Globus-Taste, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 16.01.07_033, name: Tabulator, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_034, name: Senden-Taste, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_035, name: Zwischenablage, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_036, name: Pfeiltaste, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_037, name: Bindestrich, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_038, name: Gedankenstrich, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_039, name: Apostroph, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_040, name: Backslash, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_041, name: Tilde, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_042, name: Paragraph, aliase: [ Paragrafenzeichen ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_043, name: Pfundzeichen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_044, name: Yenzeichen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_045, name: Gradzeichen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_046, name: Eckige Klammer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_047, name: Geschweifte Klammer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_048, name: Kleiner-als-Zeichen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_049, name: Größer-als-Zeichen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_050, name: Zirkumflex, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_051, name: Senkrechter Strich, aliase: [ Pipe ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_052, name: GIF-Taste, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_053, name: Sticker-Taste, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_054, name: Einstellungen-Taste, aliase: [ Zahnrad ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_055, name: Such-Taste, aliase: [ Lupe ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_056, name: Feststelltaste, aliase: [ Caps Lock ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_057, name: Umlaut, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.07_058, name: Sonderzeichentaste, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

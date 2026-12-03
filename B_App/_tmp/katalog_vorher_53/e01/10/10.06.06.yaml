@@ -1,0 +1,91 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 10.06.06
+edition: "01"
+gruppe: "10"
+untergruppe: "10.06"
+frage: Nenne ein Gerät zum Hören von Musik (früher oder heute).
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 10 Auto, Technik & Elektronik - prosirena verzija.xlsx#10.06
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Nenne ein Gerät zum Hören von Musik (früher oder heute).
+antworten:
+  - { code: 10.06.06_001, name: Radio, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_002, name: DAB-Radio, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_003, name: Internetradio, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_004, name: UKW-Radio, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_005, name: Kassettenrekorder, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_006, name: Kassettenspieler, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_007, name: Walkman, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_008, name: Discman, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_009, name: CD-Player, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_010, name: MP3-Player, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_011, name: iPod, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_012, name: Smartphone, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_013, name: Tablet, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_014, name: Laptop, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_015, name: Computer, aliase: [ PC, Rechner ], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_016, name: Plattenspieler, aliase: [ Schallplattenspieler ], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_017, name: Schallplattenspieler, aliase: [], pv_monat: 1254, status: Neaktivno, pv_quelle: rang }
+  - { code: 10.06.06_018, name: Tonbandgerät, aliase: [ Tonbandgerat ], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_019, name: Stereoanlage, aliase: [ Hi-Fi-Anlage, HiFi-Anlage ], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_020, name: Hi-Fi-Anlage, aliase: [], pv_monat: 691, status: Neaktivno, pv_quelle: rang }
+  - { code: 10.06.06_021, name: Bluetooth-Lautsprecher, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_022, name: Smart-Lautsprecher, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_023, name: Soundbar, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_024, name: Kopfhörer, aliase: [ Kopfhorer ], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_025, name: In-Ear-Kopfhörer, aliase: [ In-Ear-Kopfhorer ], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_026, name: Over-Ear-Kopfhörer, aliase: [ Over-Ear-Kopfhorer ], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_027, name: Diktiergerät, aliase: [ Diktiergerat ], pv_monat: 172, status: Neaktivno, pv_quelle: rang }
+  - { code: 10.06.06_028, name: Musikbox, aliase: [ Jukebox ], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_029, name: Jukebox, aliase: [], pv_monat: 116, status: Neaktivno, pv_quelle: rang, jackpot: true }
+  - { code: 10.06.06_030, name: Heimkinoanlage, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_031, name: Autoradio, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_032, name: Transistorradio, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_033, name: Ghettoblaster, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_034, name: Grammophon, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_035, name: Phonograph, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_036, name: Volksempfänger, aliase: [ Volksempfanger ], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_037, name: Röhrenradio, aliase: [ Rohrenradio ], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_038, name: Kofferradio, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_039, name: Taschenradio, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_040, name: Weltempfänger, aliase: [ Weltempfanger ], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_041, name: Radiowecker, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_042, name: Küchenradio, aliase: [ Kuchenradio ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_043, name: Baustellenradio, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_044, name: Duschradio, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_045, name: MiniDisc-Player, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_046, name: DAT-Rekorder, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_047, name: Boombox, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_048, name: Kompaktanlage, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_049, name: Microanlage, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_050, name: AV-Receiver, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_051, name: Netzwerkplayer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_052, name: Fernseher, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_053, name: Smart-TV, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_054, name: Spielekonsole, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_055, name: Smartwatch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_056, name: Toniebox, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_057, name: Hörspielwürfel, aliase: [ Horspielwurfel ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_058, name: Spieluhr, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_059, name: Drehorgel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_060, name: Leierkasten, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_061, name: Klavierautomat, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_062, name: On-Ear-Kopfhörer, aliase: [ On-Ear-Kopfhorer ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_063, name: AirPods, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_064, name: Earbuds, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.06_065, name: PA-Anlage, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

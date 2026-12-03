@@ -1,0 +1,88 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 21.05.05
+edition: "01"
+gruppe: "21"
+untergruppe: "21.05"
+frage: Nenne ein Produkt, das aus Getreide hergestellt wird.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2027-01-08
+    spiel: de
+    tag: 54
+status_katalog: Spremno
+quelle: 21 Pflanzen, Blumen & Pilze - prosirena verzija.xlsx#21.05
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Nenne ein Produkt, das aus Getreide hergestellt wird.
+antworten:
+  - { code: 21.05.05_001, name: Mehl, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_002, name: Weizenmehl, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_003, name: Roggenmehl, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_004, name: Vollkornmehl, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_005, name: Grieß, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_006, name: Hartweizengrieß, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_007, name: Brot, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_008, name: Brötchen, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_009, name: Toastbrot, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_010, name: Nudeln, aliase: [ Pasta ], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_011, name: Pasta, aliase: [], pv_monat: 4123, status: Neaktivno, pv_quelle: rang }
+  - { code: 21.05.05_012, name: Spaghetti, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_013, name: Müsli, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_014, name: Haferflocken, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_015, name: Cornflakes, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_016, name: Frühstücksflocken, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_017, name: Couscous, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_018, name: Bulgur, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_019, name: Polenta, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_020, name: Popcorn, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_021, name: Bier, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_022, name: Whisky, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 21.05.05_023, name: Malz, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_024, name: Malzkaffee, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 21.05.05_025, name: Kekse, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_026, name: Cracker, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_027, name: Knäckebrot, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_028, name: Zwieback, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_029, name: Porridge, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_030, name: Grütze, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_031, name: Reisnudeln, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_032, name: Reisflocken, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_033, name: Stärke, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_034, name: Paniermehl, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_035, name: Kuchen, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_036, name: Torte, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_037, name: Brezel, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_038, name: Croissant, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_039, name: Baguette, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_040, name: Pizzateig, aliase: [ Pizza ], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_041, name: Pfannkuchen, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_042, name: Waffeln, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_043, name: Spätzle, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_044, name: Hafermilch, aliase: [ Haferdrink ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_045, name: Reismilch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_046, name: Korn, aliase: [ Kornbrand ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_047, name: Wodka, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_048, name: Gin, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_049, name: Sake, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_050, name: Kleie, aliase: [ Weizenkleie ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_051, name: Schrot, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_052, name: Graupen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_053, name: Seitan, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_054, name: Reiswaffeln, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_055, name: Tortilla, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_056, name: Nachos, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_057, name: Salzstangen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.05_058, name: Lebkuchen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

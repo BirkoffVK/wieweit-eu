@@ -1,0 +1,119 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 03.01.08
+edition: "01"
+gruppe: "03"
+untergruppe: "03.01"
+frage: Nenne ein bekanntes Autobahnkreuz oder Autobahndreieck in Deutschland.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 03 Verkehr, Bahn & Autobahn - prosirena verzija.xlsx#03.01
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 3
+frage_quelle: Nenne ein bekanntes Autobahnkreuz oder Autobahndreieck in Deutschland.
+antworten:
+  - { code: 03.01.08_002, name: Kamener Kreuz, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.08_001, name: Frankfurter Kreuz, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.08_015, name: Kreuz Breitscheid, aliase: [], artikel: Autobahnkreuz Breitscheid, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.08_021, name: Dreieck Werder, aliase: [], artikel: Autobahndreieck Werder, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.08_007, name: Kreuz Biebelried, aliase: [], artikel: Autobahnkreuz Biebelried, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.08_025, name: Kreuz Aachen, aliase: [], artikel: Autobahnkreuz Aachen, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.08_008, name: Kreuz Nürnberg, aliase: [ Kreuz Nurnberg ], artikel: Autobahnkreuz Nürnberg, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.08_011, name: Kreuz Stuttgart, aliase: [], artikel: Autobahnkreuz Stuttgart, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.08_012, name: Kreuz Walldorf, aliase: [], artikel: Autobahnkreuz Walldorf, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.08_023, name: Dreieck Inntal, aliase: [], artikel: Autobahndreieck Inntal, pv_monat: 150, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 03.01.08_005, name: Kreuz Oberhausen, aliase: [], artikel: Autobahnkreuz Oberhausen, pv_monat: 135, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.08_003, name: Kreuz Köln-West, aliase: [ Kreuz Koln-West ], artikel: Autobahnkreuz Köln-West, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.08_019, name: Dreieck Potsdam, aliase: [], artikel: Autobahndreieck Potsdam, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.08_009, name: Kreuz München-Nord, aliase: [ Kreuz Munchen-Nord ], artikel: Autobahnkreuz München-Nord, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.08_018, name: Dreieck Spreeau, aliase: [], artikel: Autobahndreieck Spreeau, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.08_022, name: Dreieck Holledau, aliase: [], artikel: Autobahndreieck Holledau, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.08_026, name: Kreuz Münster-Süd, aliase: [ Kreuz Munster-Sud ], artikel: Autobahnkreuz Münster-Süd, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.08_027, name: Kreuz Kassel-Mitte, aliase: [], artikel: Autobahnkreuz Kassel-Mitte, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.08_020, name: Dreieck Havelland, aliase: [], artikel: Autobahndreieck Havelland, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.08_024, name: Dreieck Nonnweiler, aliase: [], artikel: Autobahndreieck Nonnweiler, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.08_004, name: Kreuz Leverkusen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 03.01.08_006, name: Kreuz Dortmund-Unna, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.01.08_010, name: Kreuz München-Süd, aliase: [ Kreuz Munchen-Sud ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.01.08_013, name: Kreuz Heidelberg, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.01.08_014, name: Kreuz Hilden, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.01.08_016, name: Kreuz Duisburg-Kaiserberg, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.01.08_017, name: Kreuz Bonn/Siegburg, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.01.08_028, name: Maschener Kreuz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_029, name: Horster Dreieck, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_030, name: Walsroder Dreieck, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_031, name: Kreuz Hannover-Ost, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_032, name: Kreuz Hannover/Kirchhorst, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_033, name: Kreuz Braunschweig-Nord, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_034, name: Kreuz Magdeburg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_035, name: Schkeuditzer Kreuz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_036, name: Hermsdorfer Kreuz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_037, name: Kirchheimer Dreieck, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_038, name: Hattenbacher Dreieck, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_039, name: Gambacher Kreuz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_040, name: Bad Homburger Kreuz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_041, name: Offenbacher Kreuz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_042, name: Darmstädter Kreuz, aliase: [ Darmstadter Kreuz ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_043, name: Viernheimer Dreieck, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_044, name: Kreuz Mannheim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_045, name: Kreuz Weinsberg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_046, name: Kreuz Feuchtwangen/Crailsheim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_047, name: Kreuz Ulm/Elchingen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_048, name: Kreuz Memmingen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_049, name: Kreuz Allgäu, aliase: [ Kreuz Allgau ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_050, name: Dreieck Leonberg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_051, name: Kreuz Karlsruhe, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_052, name: Dreieck Karlsruhe, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_053, name: Dreieck Weil am Rhein, aliase: [ Dreieck Weil ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_054, name: Kreuz Neufahrn, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_055, name: Kreuz München-Ost, aliase: [ Kreuz Munchen-Ost ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_056, name: Kreuz München-West, aliase: [ Kreuz Munchen-West ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_057, name: Dreieck Starnberg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_058, name: Kreuz Regensburg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_059, name: Kreuz Deggendorf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_060, name: Kreuz Fürth/Erlangen, aliase: [ Kreuz Furth/Erlangen ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_061, name: Kreuz Bamberg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_062, name: Kreuz Schweinfurt/Werneck, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_063, name: Dreieck Bayerisches Vogtland, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_064, name: Kreuz Rippachtal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_065, name: Dreieck Nossen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_066, name: Dreieck Dresden-West, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_067, name: Dreieck Barnim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_068, name: Dreieck Nuthetal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_069, name: Dreieck Funkturm, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_070, name: Kreuz Schönefeld, aliase: [ Kreuz Schonefeld ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_071, name: Kreuz Oranienburg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_072, name: Kreuz Wittstock/Dosse, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_073, name: Kreuz Rostock, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_074, name: Kreuz Lübeck, aliase: [ Kreuz Lubeck ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_075, name: Dreieck Bordesholm, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_076, name: Kreuz Rendsburg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_077, name: Bremer Kreuz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_078, name: Dreieck Ahlhorner Heide, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_079, name: Kreuz Lotte/Osnabrück, aliase: [ Kreuz Lotte/Osnabruck ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_080, name: Kreuz Recklinghausen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_081, name: Kreuz Herne, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_082, name: Kreuz Bochum, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_083, name: Kreuz Dortmund-West, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_084, name: Kreuz Wuppertal-Nord, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_085, name: Kreuz Kerpen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_086, name: Kreuz Bliesheim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_087, name: Dreieck Heumar, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_088, name: Kreuz Köln-Ost, aliase: [ Kreuz Koln-Ost ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_089, name: Kreuz Köln-Nord, aliase: [ Kreuz Koln-Nord ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_090, name: Kreuz Koblenz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_091, name: Dreieck Moseltal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_092, name: Kreuz Saarbrücken, aliase: [ Kreuz Saarbrucken ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.08_093, name: Kreuz Neunkirchen, aliase: [], pv_monat: null, status: Aktivno }

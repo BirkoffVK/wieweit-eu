@@ -8,7 +8,7 @@ import { rpc, useAdmin } from "@/lib/admin";
 import { zeit } from "@/lib/antworten";
 import { Gruppe } from "./Gruppe";
 import { Tipp } from "./Tipp";
-import { aktuelleSprache, aktuelleZone, fmtDatum, fmtZahl, t, type TextKey } from "@web/lib/texte";
+import { aktuelleZone, fmtDatum, fmtZahl, intlSprache, t, type TextKey } from "@web/lib/texte";
 
 type Zeile = Record<string, number | string | null> & { periode: string };
 type Daten = {
@@ -50,7 +50,7 @@ const mittag = (d: string) => new Date(`${d}T12:00:00Z`);
 const tagText = (d: string) => fmtDatum(mittag(d), { day: "2-digit", month: "2-digit", year: "numeric" });
 function periodeText(z: Zeile, gruppe: Daten["gruppe"]) {
   if (gruppe === "tag") return tagText(z.periode);
-  if (gruppe === "monat") return mittag(z.periode).toLocaleDateString(aktuelleSprache(), { month: "long", year: "numeric", timeZone: "UTC" });
+  if (gruppe === "monat") return mittag(z.periode).toLocaleDateString(intlSprache(), { month: "long", year: "numeric", timeZone: "UTC" });
   return t("admin.st_kw_ab", { datum: tagText(z.periode) });
 }
 

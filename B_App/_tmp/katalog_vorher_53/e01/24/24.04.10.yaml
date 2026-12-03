@@ -1,0 +1,91 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 24.04.10
+edition: "01"
+gruppe: "24"
+untergruppe: "24.04"
+frage: Nenne ein bekanntes deutsches Wort, das in andere Sprachen übernommen wurde (z. B. Kindergarten, Wanderlust).
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 24 Sprache, Literatur & Redewendungen - prosirena verzija.xlsx#24.04
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 8
+entfernt:
+  - code: 24.04.10_011
+    name: Blitzkrieg
+  - code: 24.04.10_040
+    name: Lebensraum
+frage_quelle: Nenne ein bekanntes deutsches Wort, das in andere Sprachen übernommen wurde (z. B. Kindergarten, Wanderlust).
+antworten:
+  - { code: 24.04.10_001, name: Kindergarten, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_002, name: Wanderlust, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_003, name: Schadenfreude, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_004, name: Zeitgeist, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_005, name: Weltschmerz, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_006, name: Doppelgänger, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_007, name: Angst, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_008, name: Rucksack, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_009, name: Bratwurst, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_010, name: Sauerkraut, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_012, name: Leitmotiv, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_013, name: Gestalt, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_014, name: Kitsch, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_015, name: Poltergeist, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_016, name: Fest, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_017, name: Kaputt, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_018, name: Schnitzel, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_019, name: Brezel, aliase: [ Pretzel ], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_020, name: Strudel, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_021, name: Autobahn, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_022, name: Hausfrau, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_023, name: Schlager, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_024, name: Bauhaus, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_025, name: Wunderkind, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_026, name: Realpolitik, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_027, name: Mittelstand, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_028, name: Übermensch, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_029, name: Ersatz, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_030, name: Hinterland, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_031, name: Waldsterben, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 24.04.10_032, name: Oktoberfest, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_033, name: Lager, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_034, name: Dachshund, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_035, name: Dirndl, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_036, name: Dummkopf, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_037, name: Fahrvergnügen, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 24.04.10_038, name: Freizeit, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_039, name: Kaffeeklatsch, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_041, name: Rottweiler, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_042, name: Wurst, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_043, name: Muesli, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_044, name: Gesundheit, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_045, name: Delikatessen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_046, name: Pumpernickel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_047, name: Schnaps, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_048, name: Biergarten, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_049, name: Lederhosen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_050, name: Dobermann, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_051, name: Hamster, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_052, name: Edelweiss, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_053, name: Glockenspiel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_054, name: Fingerspitzengefühl, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_055, name: Fernweh, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_056, name: Gemütlichkeit, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_057, name: Ohrwurm, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_058, name: Kugelblitz, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_059, name: Gedankenexperiment, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_060, name: Bildungsroman, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_061, name: Abseilen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 24.04.10_062, name: Putsch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

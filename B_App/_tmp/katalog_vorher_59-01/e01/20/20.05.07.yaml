@@ -1,0 +1,89 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 20.05.07
+edition: "01"
+gruppe: "20"
+untergruppe: "20.05"
+frage: Nenne einen Begriff rund um Bienen und Imkerei.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 20 Tiere & Tierwelt - prosirena verzija.xlsx#20.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne einen Begriff rund um Bienen und Imkerei.
+antworten:
+  - { code: 20.05.07_012, name: Propolis, aliase: [], pv_monat: 6555, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.07_063, name: Biene Maja, aliase: [], pv_monat: 5085, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.05.07_008, name: Honig, aliase: [], pv_monat: 4035, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.07_048, name: Honigtautracht, aliase: [ Waldhonig ], artikel: Honig, pv_monat: 4035, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 20.05.07_049, name: Blütenhonig, aliase: [], artikel: Honig, pv_monat: 4035, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.07_050, name: Rapshonig, aliase: [], artikel: Honig, pv_monat: 4035, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.07_051, name: Akazienhonig, aliase: [], artikel: Honig, pv_monat: 4035, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.07_061, name: Lindenhonig, aliase: [], artikel: Honig, pv_monat: 4035, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.05.07_062, name: Heidehonig, aliase: [], artikel: Honig, pv_monat: 4035, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.05.07_001, name: Biene, aliase: [], artikel: Bienen, pv_monat: 3780, pv_quelle: wiki, status: Neaktivno }
+  - { code: 20.05.07_023, name: Bienenstich, aliase: [], pv_monat: 2820, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.07_013, name: Gelée royale, aliase: [], pv_monat: 2565, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.07_002, name: Honigbiene, aliase: [], artikel: Westliche Honigbiene, pv_monat: 2085, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.07_015, name: Wachs, aliase: [], pv_monat: 1680, pv_quelle: wiki, status: Neaktivno }
+  - { code: 20.05.07_046, name: Varroamilbe, aliase: [], pv_monat: 1485, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.07_021, name: Bienenkönigin, aliase: [ Königin ], pv_monat: 1425, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.07_014, name: Bienenwachs, aliase: [ Wachs ], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.07_058, name: Honigtau, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.05.07_044, name: Zarge, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.07_056, name: Wildbiene, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.07_003, name: Bienenstock, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.07_004, name: Bienenvolk, aliase: [], artikel: Bienenstock, pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.07_019, name: Imker, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.07_020, name: Imkerei, aliase: [], artikel: Imker, pv_monat: 870, pv_quelle: wiki, status: Neaktivno }
+  - { code: 20.05.07_006, name: Bienenwabe, aliase: [ Wabe ], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.07_060, name: Bienengift, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.05.07_010, name: Pollen, aliase: [ Blütenstaub ], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.07_029, name: Rähmchen, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.07_035, name: Bestäubung, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.07_034, name: Bienentanz, aliase: [], artikel: Tanzsprache, pv_monat: 420, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 20.05.07_039, name: Schwänzeltanz, aliase: [], artikel: Tanzsprache, pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.07_053, name: Bienenbesen, aliase: [], artikel: Besen, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.07_057, name: Bienenhotel, aliase: [], artikel: Insektenhotel, pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.07_005, name: Bienenkorb, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.07_055, name: Bienensterben, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.07_007, name: Wabe, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Neaktivno }
+  - { code: 20.05.07_030, name: Brut, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.07_033, name: Königinnenzelle, aliase: [], artikel: Weiselzelle, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.07_040, name: Rundtanz, aliase: [], artikel: Kreistanz, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.07_027, name: Honigschleuder, aliase: [ Schleuder ], pv_monat: 75, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.07_042, name: Mittelwand, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.07_031, name: Brutraum, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.07_032, name: Honigraum, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.07_037, name: Stockmeißel, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.07_038, name: Entdeckelungsgabel, aliase: [], artikel: Entdeckelungsmesser, pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.07_009, name: Nektar, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.05.07_011, name: Blütenstaub, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 20.05.07_016, name: Königin, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 20.05.07_017, name: Arbeiterin, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.05.07_018, name: Drohne, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.05.07_022, name: Schwarm, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.05.07_024, name: Rauchgerät, aliase: [ Smoker ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 20.05.07_025, name: Smoker, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 20.05.07_026, name: Schleuder, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 20.05.07_028, name: Beute, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.05.07_036, name: Bienenschleier, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 20.05.07_041, name: Flugloch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 20.05.07_043, name: Absperrgitter, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.05.07_045, name: Ableger, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.05.07_047, name: Tracht, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.05.07_052, name: Imkeranzug, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 20.05.07_054, name: Honigglas, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 20.05.07_059, name: Stachel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

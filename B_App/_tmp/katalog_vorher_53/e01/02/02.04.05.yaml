@@ -1,0 +1,90 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 02.04.05
+edition: "01"
+gruppe: "02"
+untergruppe: "02.04"
+frage: Nenne eine kroatische Insel in der Adria.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 02 DACH-Nachbarn & Europa - prosirena verzija.xlsx#02.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 5
+frage_quelle: Nenne eine kroatische Insel in der Adria.
+antworten:
+  - { code: 02.04.05_001, name: Krk, aliase: [], pv_monat: 2445, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.05_034, name: Brijuni, aliase: [ Brioni ], pv_monat: 1470, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.05_002, name: Cres, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.05_008, name: Korčula, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.05_006, name: Brač, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.05_007, name: Hvar, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.05_004, name: Rab, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.05_009, name: Vis, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.04.05_005, name: Pag, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.05_003, name: Lošinj, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.05_012, name: Dugi otok, aliase: [], artikel: Dugi Otok, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.05_010, name: Mljet, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.04.05_015, name: Murter, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.05_011, name: Lastovo, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.05_016, name: Šolta, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.05_013, name: Ugljan, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.05_017, name: Čiovo, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.05_014, name: Pašman, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.05_023, name: Premuda, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.05_019, name: Silba, aliase: [], pv_monat: 135, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.05_029, name: Lopud, aliase: [], pv_monat: 135, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.05_032, name: Unije, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.05_020, name: Olib, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.05_022, name: Iž, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.05_024, name: Molat, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.05_025, name: Zlarin, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.05_030, name: Šipan, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.05_033, name: Biševo, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.05_028, name: Koločep, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.05_018, name: Vir, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.04.05_021, name: Ist, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.04.05_026, name: Prvić, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.04.05_027, name: Kornat, aliase: [ Kornaten ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.04.05_031, name: Susak, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.04.05_035, name: Ilovik, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.05_036, name: Sveti Grgur, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.05_037, name: Goli otok, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.05_038, name: Košljun, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.05_039, name: Plavnik, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.05_040, name: Prvić (Krk), aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.05_041, name: Vele Srakane, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.05_042, name: Male Srakane, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.05_043, name: Sestrunj, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.05_044, name: Rivanj, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.05_045, name: Rava, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.05_046, name: Zverinac, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.05_047, name: Vrgada, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.05_048, name: Žut, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.05_049, name: Kaprije, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.05_050, name: Žirje, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.05_051, name: Krapanj, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.05_052, name: Drvenik Veli, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.05_053, name: Drvenik Mali, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.05_054, name: Šćedro, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.05_055, name: Svetac, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.05_056, name: Palagruža, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.05_057, name: Badija, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.05_058, name: Lokrum, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.05_059, name: Jakljan, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.05_060, name: Daksa, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.05_061, name: Galešnjak, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.05_062, name: Ošljak, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.05_063, name: Sušac, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.05_064, name: Sveti Klement, aliase: [], pv_monat: null, status: Aktivno }

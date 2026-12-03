@@ -1,0 +1,109 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 17.05.05
+edition: "01"
+gruppe: "17"
+untergruppe: "17.05"
+frage: Was darf auf einer Geburtstagsparty nicht fehlen?
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 17 Traditionen, Feste & Jahreszeiten - prosirena verzija.xlsx#17.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Was darf auf einer Geburtstagsparty nicht fehlen?
+antworten:
+  - { code: 17.05.05_065, name: Essen, aliase: [], pv_monat: 17970, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.05.05_038, name: Kaffee, aliase: [], pv_monat: 12315, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.05_026, name: Pizza, aliase: [], pv_monat: 11160, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.05_070, name: Wasser, aliase: [], pv_monat: 10155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.05.05_014, name: Musik, aliase: [], pv_monat: 7095, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.05_039, name: Bier, aliase: [], pv_monat: 5490, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.05_027, name: Bratwurst, aliase: [], pv_monat: 3030, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.05_072, name: Prosecco, aliase: [], pv_monat: 2940, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.05.05_071, name: Wein, aliase: [], pv_monat: 2880, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.05.05_012, name: Familie, aliase: [], pv_monat: 2715, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.05_068, name: Cola, aliase: [], pv_monat: 2610, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.05.05_056, name: Piñata, aliase: [], pv_monat: 2385, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.05_054, name: DJ, aliase: [], pv_monat: 2265, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.05_015, name: Tanz, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.05_003, name: Kerzen, aliase: [], artikel: Kerze, pv_monat: 1845, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.05_025, name: Sekt, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.05_083, name: Gummibärchen, aliase: [], artikel: Gummibär, pv_monat: 1680, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.05.05_080, name: Popcorn, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.05.05_036, name: Happy Birthday, aliase: [], artikel: Happy Birthday to You, pv_monat: 1455, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.05_079, name: Kekse, aliase: [], artikel: Keks, pv_monat: 1380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.05.05_067, name: Limonade, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.05.05_062, name: Torte, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.05.05_064, name: Lied, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.05.05_055, name: Karaoke, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.05_031, name: Süßigkeiten, aliase: [], artikel: Süßware, pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.05_046, name: Muffins, aliase: [], artikel: Muffin, pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.05_035, name: Wunderkerzen, aliase: [], artikel: Wunderkerze, pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.05_045, name: Salzstangen, aliase: [], artikel: Salzstange, pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.05_030, name: Anstoßen, aliase: [], artikel: Trinkkultur in Europa, pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.05_028, name: Grillen, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.05_058, name: Lachen, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.05_008, name: Geburtstagslied, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.05_060, name: Rede, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.05_041, name: Bowle, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.05_066, name: Trinken, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.05.05_007, name: Konfetti, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.05_010, name: Gäste, aliase: [], artikel: Gast, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.05_059, name: Umarmung, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.05_006, name: Girlande, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.05_043, name: Fingerfood, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.05_033, name: Fotobox, aliase: [], artikel: Fotoautomat, pv_monat: 210, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 17.05.05_061, name: Fotos, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.05_001, name: Geburtstagstorte, aliase: [], artikel: Geburtstagskuchen, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.05_002, name: Geburtstagskuchen, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.05_075, name: Gratulation, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.05.05_053, name: Playlist, aliase: [], artikel: Wiedergabeliste, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.05_009, name: Geburtstagskarte, aliase: [], artikel: Glückwunschkarte, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.05_051, name: Tischdecke, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.05_076, name: Ständchen, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.05.05_049, name: Pappteller, aliase: [], artikel: Einweggeschirr, pv_monat: 75, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.05_077, name: Tanzfläche, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.05.05_013, name: Partyspiele, aliase: [], artikel: Partyspiel, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.05_063, name: Ballons, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.05.05_004, name: Geschenke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.05_005, name: Luftballons, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.05_011, name: Freunde, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.05.05_016, name: Snacks, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.05_017, name: Kuchenbuffet, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.05_018, name: Geburtstagstisch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.05_019, name: Blumen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.05.05_020, name: Dekoration, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.05.05_021, name: Geburtstagskrone, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 17.05.05_022, name: Geburtstagsüberraschung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.05_023, name: Einladung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.05.05_024, name: Getränke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.05_029, name: Glückwünsche, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.05_032, name: Partyhut, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.05_034, name: Luftschlangen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.05_037, name: Geburtstagskind, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.05_040, name: Cocktails, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.05_042, name: Buffet, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.05.05_044, name: Chips, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.05.05_047, name: Cupcakes, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.05_048, name: Servietten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.05_050, name: Strohhalme, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.05_052, name: Lichterkette, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.05.05_057, name: Gute Laune, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.05.05_069, name: Saft, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 17.05.05_073, name: Kerzen ausblasen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 17.05.05_074, name: Wünsche, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 17.05.05_078, name: Stimmung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 17.05.05_081, name: Salate, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 17.05.05_082, name: Würstchen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

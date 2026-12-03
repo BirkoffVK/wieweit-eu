@@ -1,0 +1,115 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 08.06.02
+edition: "01"
+gruppe: "08"
+untergruppe: "08.06"
+frage: Nenne ein Grundnahrungsmittel aus dem Vorratsschrank.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-14
+    spiel: de
+    tag: 29
+status_katalog: Spremno
+quelle: 08 Küche, Haushalt & Garten - prosirena verzija.xlsx#08.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne ein Grundnahrungsmittel aus dem Vorratsschrank.
+antworten:
+  - { code: 08.06.02_013, name: Quinoa, aliase: [], pv_monat: 16380, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_011, name: Couscous, aliase: [], pv_monat: 12720, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_029, name: Kaffee, aliase: [], pv_monat: 12315, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_038, name: Kartoffeln, aliase: [], artikel: Kartoffel, pv_monat: 12240, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_048, name: Buchweizen, aliase: [], pv_monat: 9660, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_051, name: Dinkel, aliase: [], pv_monat: 7275, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_030, name: Tee, aliase: [], pv_monat: 7080, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_012, name: Bulgur, aliase: [], pv_monat: 6825, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_079, name: Mais, aliase: [], pv_monat: 6510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.06.02_050, name: Graupen, aliase: [], pv_monat: 6330, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_003, name: Reis, aliase: [], pv_monat: 6135, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_047, name: Hirse, aliase: [], pv_monat: 5895, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_067, name: Thunfisch, aliase: [], artikel: Thunfische, pv_monat: 5760, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_015, name: Polenta, aliase: [ Maisgrieß ], pv_monat: 5310, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_004, name: Zucker, aliase: [], pv_monat: 5265, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_041, name: Brot, aliase: [], pv_monat: 4980, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_070, name: Senf, aliase: [], pv_monat: 4920, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_055, name: Schokolade, aliase: [], pv_monat: 4695, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_010, name: Grieß, aliase: [], pv_monat: 4350, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_014, name: Maisgrieß, aliase: [], artikel: Grieß, pv_monat: 4350, pv_quelle: wiki, status: Neaktivno }
+  - { code: 08.06.02_040, name: Knoblauch, aliase: [], pv_monat: 4200, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_016, name: Backpulver, aliase: [], pv_monat: 4035, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_020, name: Honig, aliase: [], pv_monat: 4035, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_039, name: Zwiebeln, aliase: [], artikel: Zwiebel, pv_monat: 3990, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_006, name: Haferflocken, aliase: [], pv_monat: 3615, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_072, name: Rosinen, aliase: [], artikel: Rosine, pv_monat: 3525, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_035, name: Trockenhefe, aliase: [], artikel: Backhefe, pv_monat: 3360, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_017, name: Speisestärke, aliase: [ Speisestarke ], artikel: Stärke, pv_monat: 3315, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_083, name: Olivenöl, aliase: [], pv_monat: 3195, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.06.02_074, name: Sonnenblumenkerne, aliase: [], artikel: Sonnenblume, pv_monat: 3180, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_063, name: Hafermilch, aliase: [], pv_monat: 3150, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_076, name: Leinsamen, aliase: [], pv_monat: 3060, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_034, name: Zwieback, aliase: [], pv_monat: 3045, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 08.06.02_001, name: Mehl, aliase: [], pv_monat: 3030, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_044, name: Dinkelmehl, aliase: [], artikel: Mehl, pv_monat: 3030, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_045, name: Roggenmehl, aliase: [], artikel: Mehl, pv_monat: 3030, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_046, name: Weizenmehl, aliase: [], artikel: Mehl, pv_monat: 3030, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_060, name: Kokosmilch, aliase: [], artikel: Kokospalme, pv_monat: 2850, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_031, name: Kakao, aliase: [], pv_monat: 2820, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_019, name: Essig, aliase: [], pv_monat: 2730, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_021, name: Müsli, aliase: [ Musli ], pv_monat: 2580, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_077, name: Chiasamen, aliase: [], artikel: Mexikanische Chia, pv_monat: 2565, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_068, name: Pesto, aliase: [], pv_monat: 2535, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_069, name: Ketchup, aliase: [], pv_monat: 2475, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_071, name: Sojasauce, aliase: [], pv_monat: 2400, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_056, name: Marmelade, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_052, name: Grünkern, aliase: [ Grunkern ], pv_monat: 2130, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_033, name: Knäckebrot, aliase: [ Knackebrot ], pv_monat: 1740, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_064, name: Mineralwasser, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_059, name: Erdnussbutter, aliase: [], pv_monat: 1620, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_081, name: Gemüsebrühe, aliase: [], artikel: Brühe, pv_monat: 1470, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.06.02_054, name: Cornflakes, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_084, name: Kekse, aliase: [], artikel: Keks, pv_monat: 1380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.06.02_042, name: Toastbrot, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_085, name: Sonnenblumenöl, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.06.02_007, name: Linsen, aliase: [], pv_monat: 1215, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_043, name: Vollkornmehl, aliase: [], artikel: Vollkorn, pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_025, name: Semmelbrösel, aliase: [ Paniermehl, Semmelbrosel ], artikel: Paniermehl, pv_monat: 855, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_037, name: Kartoffelstärke, aliase: [ Kartoffelstarke ], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_061, name: H-Milch, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_023, name: Tomatenmark, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_057, name: Konfitüre, aliase: [ Konfiture ], pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_009, name: Kichererbsen, aliase: [], artikel: Kichererbsen (Gattung), pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_065, name: Apfelmus, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_082, name: Brühwürfel, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.06.02_028, name: Trockenfrüchte, aliase: [ Trockenfruchte ], artikel: Trockenobst, pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_058, name: Nuss-Nougat-Creme, aliase: [], artikel: Nougatcreme, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.02_080, name: Tütensuppe, aliase: [], artikel: Instantsuppe, pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.06.02_026, name: Nüsse, aliase: [ Nusse ], artikel: Nusse, pv_monat: 180, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 08.06.02_002, name: Nudeln, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.06.02_005, name: Salz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.06.02_008, name: Bohnen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.06.02_018, name: Öl, aliase: [ Ol ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.06.02_022, name: Konserven, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.02_024, name: Passierte Tomaten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.02_027, name: Mandeln, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.06.02_032, name: Hefe, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.06.02_036, name: Brühepulver, aliase: [ Bruhepulver ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 08.06.02_049, name: Amaranth, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.06.02_053, name: Erbsen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.06.02_062, name: Pflanzenmilch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.06.02_066, name: Dosentomaten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.02_073, name: Samen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.06.02_075, name: Kürbiskerne, aliase: [ Kurbiskerne ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.02_078, name: Puddingpulver, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }

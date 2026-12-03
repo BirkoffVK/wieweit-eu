@@ -1,0 +1,113 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 10.01.01
+edition: "01"
+gruppe: "10"
+untergruppe: "10.01"
+frage: Nenne ein Teil oder einen Gegenstand, den man im Innenraum eines Autos findet.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 10 Auto, Technik & Elektronik - prosirena verzija.xlsx#10.01
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne ein Teil oder einen Gegenstand, den man im Innenraum eines Autos findet.
+antworten:
+  - { code: 10.01.01_081, name: Spiegel, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.01_023, name: Radio, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_085, name: Klimaanlage, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.01_009, name: Sicherheitsgurt, aliase: [ Gurt, Anschnallgurt ], pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_080, name: Fenster, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.01_058, name: Mikrofon, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_042, name: Airbag, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_026, name: Touchscreen, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_082, name: Schlüssel, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.01_056, name: Lautsprecher, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_057, name: Hochtöner, aliase: [ Hochtoner ], artikel: Lautsprecher, pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_019, name: Türgriff, aliase: [ Turgriff ], artikel: Tür, pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_079, name: Tür, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.01_024, name: Navigationsgerät, aliase: [ Navi, Navigationssystem, Navigationsgerat ], artikel: Navigationssystem, pv_monat: 795, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 10.01.01_067, name: Parkscheibe, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_071, name: Dashcam, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_047, name: Schaltknauf, aliase: [], artikel: Wählhebel, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_016, name: Bremspedal, aliase: [], artikel: Bremse (Kraftfahrzeug), pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_083, name: Lüftung, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.01_005, name: Armaturenbrett, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_069, name: Duftbaum, aliase: [], artikel: Wunder-Baum, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_041, name: Hupe, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_084, name: Heizung, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.01_011, name: Rückspiegel, aliase: [ Innenspiegel, Ruckspiegel ], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_012, name: Innenspiegel, aliase: [], artikel: Rückspiegel, pv_monat: 330, pv_quelle: wiki, status: Neaktivno }
+  - { code: 10.01.01_063, name: Kindersitz, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_015, name: Gaspedal, aliase: [], artikel: Fahrpedal, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_038, name: Verbandskasten, aliase: [ Verbandkasten, Erste-Hilfe-Kasten ], artikel: Verbandkasten, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_008, name: Handschuhfach, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_031, name: Zigarettenanzünder, aliase: [ Zigarettenanzunder ], pv_monat: 270, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 10.01.01_086, name: Gangschaltung, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.01_001, name: Lenkrad, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_018, name: Kopfstütze, aliase: [ Kopfstutze ], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_030, name: Ablagefach, aliase: [], artikel: Milchkasten, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_037, name: Warndreieck, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_040, name: Drehzahlmesser, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_014, name: Pedal, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_043, name: Zündschloss, aliase: [ Zundschloss ], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_053, name: Aschenbecher, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_066, name: Warnweste, aliase: [], pv_monat: 135, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_021, name: Handbremse, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_048, name: Gurtschloss, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_078, name: Rücksitz, aliase: [ Rückbank ], artikel: Autositz, pv_monat: 105, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.01_020, name: Fensterheber, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_013, name: Fußmatte, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_033, name: Türverkleidung, aliase: [ Turverkleidung ], artikel: Türinnenverkleidung, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_061, name: Hutablage, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_006, name: Mittelkonsole, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_029, name: Innenraumbeleuchtung, aliase: [], artikel: Innenbeleuchtung, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_036, name: Bordcomputer, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_045, name: Blinkerhebel, aliase: [], artikel: Lenkstockschalter, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_051, name: Kleiderhaken, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_068, name: Eiskratzer, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_087, name: Fußraum, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.01_035, name: Armlehne, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.01_002, name: Fahrersitz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.01_003, name: Beifahrersitz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.01_004, name: Rücksitzbank, aliase: [ Rucksitzbank ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.01_007, name: Schalthebel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.01.01_010, name: Sonnenblende, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.01.01_017, name: Kupplungspedal, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.01_022, name: Getränkehalter, aliase: [ Getrankehalter ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.01_025, name: Display, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.01.01_027, name: Lüftungsdüse, aliase: [ Luftungsduse ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.01_028, name: Klimabedienteil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.01_032, name: USB-Anschluss, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.01_034, name: Dachhimmel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 10.01.01_039, name: Tacho, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.01.01_044, name: Startknopf, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.01_046, name: Scheibenwischerhebel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.01_049, name: Haltegriff, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.01.01_050, name: Angstgriff, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.01_052, name: Brillenfach, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.01_054, name: 12-Volt-Steckdose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.01_055, name: Induktionsladeschale, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.01_059, name: Leseleuchte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.01_060, name: Schminkspiegel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.01_062, name: Kofferraumabdeckung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.01_064, name: Sitzerhöhung, aliase: [ Sitzerhohung ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.01_065, name: ISOFIX-Ösen, aliase: [ ISOFIX-Osen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.01_070, name: Handyhalterung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.01_072, name: Sitzbezug, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.01_073, name: Lenkradbezug, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.01_074, name: Mittelarmlehne, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.01_075, name: Durchladeklappe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.01_076, name: Skisack, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.01_077, name: Sitz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

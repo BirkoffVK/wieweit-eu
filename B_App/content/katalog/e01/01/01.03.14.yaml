@@ -1,0 +1,139 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 01.03.14
+edition: "01"
+gruppe: "01"
+untergruppe: "01.03"
+frage: Nenne eine Stadt, die auf „-berg“ endet.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+status_katalog: Spremno
+quelle: 01 Geografie Deutschlands - prosirena verzija.xlsx#01.03
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 7
+frage_quelle: Nenne eine Stadt, die auf „-berg“ endet.
+entstanden:
+  aus: 01.03.06
+  prolaz: p1
+antworten:
+  - { code: 01.03.14_001, name: Nürnberg, aliase: [], pv_monat: 34800, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_002, name: Heidelberg, aliase: [], pv_monat: 23865, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_003, name: Bamberg, aliase: [], pv_monat: 20370, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_016, name: Lutherstadt Wittenberg, aliase: [ Wittenberg ], pv_monat: 11175, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_074, name: Lemberg, aliase: [ Lviv ], artikel: Lwiw, pv_monat: 9165, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_004, name: Freiberg, aliase: [], pv_monat: 8130, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_017, name: Amberg, aliase: [], pv_monat: 7830, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_035, name: Landsberg am Lech, aliase: [ Landsberg ], pv_monat: 7095, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_058, name: Miltenberg, aliase: [], pv_monat: 6300, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_027, name: Annaberg-Buchholz, aliase: [], pv_monat: 5745, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_005, name: Friedberg (Hessen), aliase: [], pv_monat: 4755, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_006, name: Strausberg, aliase: [], pv_monat: 4710, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_007, name: Starnberg, aliase: [], pv_monat: 4380, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.03.14_049, name: Rheinberg, aliase: [], pv_monat: 4260, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_019, name: Stolberg (Rheinland), aliase: [ Stolberg ], pv_monat: 4170, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_024, name: Bad Segeberg, aliase: [], pv_monat: 3945, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_083, name: Leonberg, aliase: [], pv_monat: 3945, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_105, name: Bad Bergzabern, aliase: [], pv_monat: 3840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_106, name: Spiesen-Elversberg, aliase: [ Elversberg ], pv_monat: 3810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_018, name: Winterberg, aliase: [], pv_monat: 3750, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_032, name: Sonneberg, aliase: [], pv_monat: 3720, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_008, name: Perleberg, aliase: [], pv_monat: 3690, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_044, name: Kronberg im Taunus, aliase: [ Kronberg ], pv_monat: 3570, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_026, name: Havelberg, aliase: [], pv_monat: 3405, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_050, name: Heinsberg, aliase: [], pv_monat: 3345, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_009, name: Herrenberg, aliase: [], pv_monat: 3330, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_101, name: Senftenberg, aliase: [], pv_monat: 3330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_022, name: Plettenberg, aliase: [], pv_monat: 3135, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_086, name: Abensberg, aliase: [], pv_monat: 3060, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_075, name: Rheinsberg, aliase: [], pv_monat: 2970, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_020, name: Schmallenberg, aliase: [], pv_monat: 2940, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_076, name: Bad Lauterberg im Harz, aliase: [ Bad Lauterberg ], pv_monat: 2895, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_096, name: Sankt Andreasberg, aliase: [], pv_monat: 2775, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_025, name: Spremberg, aliase: [], pv_monat: 2730, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_064, name: Ebersberg, aliase: [], pv_monat: 2730, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_010, name: Schramberg, aliase: [], pv_monat: 2715, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_039, name: Penzberg, aliase: [], pv_monat: 2655, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_061, name: Sulzbach-Rosenberg, aliase: [], pv_monat: 2580, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_028, name: Marienberg, aliase: [], pv_monat: 2565, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_029, name: Schwarzenberg/Erzgeb., aliase: [ Schwarzenberg ], pv_monat: 2550, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_042, name: Homberg (Efze), aliase: [ Homberg ], pv_monat: 2490, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_036, name: Friedberg (Bayern), aliase: [ Friedberg ], pv_monat: 2460, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_037, name: Lindenberg im Allgäu, aliase: [ Lindenberg ], pv_monat: 2340, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_033, name: Eisenberg (Thüringen), aliase: [ Eisenberg ], pv_monat: 2220, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_060, name: Freudenberg (Siegerland), aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_031, name: Altenberg (Erzgebirge), aliase: [ Altenberg ], pv_monat: 2130, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_023, name: Gevelsberg, aliase: [], pv_monat: 2070, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_054, name: Dannenberg (Elbe), aliase: [ Dannenberg ], pv_monat: 2070, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_108, name: Deutschlandsberg, aliase: [], pv_monat: 2040, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_046, name: Stolberg (Harz), aliase: [], artikel: Stadt Stolberg (Harz), pv_monat: 1950, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_047, name: Herzberg am Harz, aliase: [ Herzberg ], pv_monat: 1920, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_021, name: Marsberg, aliase: [], pv_monat: 1905, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_063, name: Fürstenberg/Havel, aliase: [ Fürstenberg ], pv_monat: 1830, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_011, name: Radeberg, aliase: [], pv_monat: 1785, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.03.14_043, name: Battenberg (Eder), aliase: [ Battenberg ], pv_monat: 1770, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_055, name: Münchberg, aliase: [], pv_monat: 1740, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_040, name: Trostberg, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_109, name: Hartberg, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_051, name: Wegberg, aliase: [], pv_monat: 1620, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_085, name: Triberg im Schwarzwald, aliase: [ Triberg ], pv_monat: 1575, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_065, name: Weinsberg, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_012, name: Landsberg (Saalekreis), aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_053, name: Medebach, aliase: [], pv_monat: 1455, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_048, name: Herzberg (Elster), aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_078, name: Blumberg, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_098, name: Bad Schmiedeberg, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_038, name: Hornberg, aliase: [], pv_monat: 1395, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_057, name: Klingenberg am Main, aliase: [ Klingenberg ], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_066, name: Königsberg in Bayern, aliase: [ Königsberg ], pv_monat: 1290, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_062, name: Müncheberg, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_087, name: Parsberg, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_082, name: Forchtenberg, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_077, name: Bad Marienberg, aliase: [], artikel: Bad Marienberg (Westerwald), pv_monat: 1140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_013, name: Altlandsberg, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_052, name: Hallenberg, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_104, name: Sternberg, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_034, name: Eisenberg (Pfalz), aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_069, name: Schönberg (Mecklenburg), aliase: [ Schönberg ], pv_monat: 960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_090, name: Gudensberg, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_071, name: Falkenberg/Elster, aliase: [ Falkenberg ], pv_monat: 915, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_089, name: Kipfenberg, aliase: [], pv_monat: 915, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_091, name: Breuberg, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_100, name: Steinbach-Hallenberg, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_070, name: Hirschberg an der Bergstraße, aliase: [ Hirschberg ], pv_monat: 750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_056, name: Spangenberg, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_097, name: Elsterberg, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_059, name: Freudenberg (Baden), aliase: [ Freudenberg ], pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_014, name: Lemberg (Pfalz), aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.14_102, name: Oderberg, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_080, name: Weißenberg, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_079, name: Scheibenberg, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_094, name: Rauschenberg, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_099, name: Rastenberg, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_015, name: Goldberg (Mecklenburg), aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 01.03.14_030, name: Schneeberg, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 01.03.14_041, name: Grünberg, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 01.03.14_045, name: Kirchberg, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 01.03.14_067, name: Lichtenberg, aliase: [], pv_monat: 6000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_068, name: Heiligenberg, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_072, name: Langenberg, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_073, name: Schömberg, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_081, name: Boxberg, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_084, name: Wildberg, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_088, name: Arzberg, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_092, name: Zwingenberg, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_093, name: Staufenberg, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_095, name: Stromberg, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_103, name: Wesenberg, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_107, name: Wolfsberg, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.03.14_110, name: Rattenberg, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

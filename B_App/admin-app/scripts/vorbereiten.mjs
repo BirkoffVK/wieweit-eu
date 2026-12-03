@@ -22,7 +22,13 @@ const sprachen = fs.readdirSync(path.join(WEB, "texte")).filter((f) => f.endsWit
 for (const f of sprachen) kopiraj(path.join(WEB, "texte", f), path.join(PUB, "daten", "texte", f));
 fs.mkdirSync(path.join(PUB, "daten", "texte"), { recursive: true });
 fs.writeFileSync(path.join(PUB, "daten", "texte", "index.json"), JSON.stringify(["de-DE", ...sprachen.map((f) => f.slice(0, -5))]));
-console.log(`admin-app: public/ pripremljen (font, logo, ${sprachen.length + 1} jezik/a sučelja)`);
+// 45-03j: tekstovi admina (admin.*) odvojeni od igre – web/texte-admin/<jezik>.json; izbor jezika u zaglavlju = samo ovi jezici
+const ADMIN_TEXTE = path.join(WEB, "texte-admin");
+const adminSprachen = fs.readdirSync(ADMIN_TEXTE).filter((f) => f.endsWith(".json") && f !== "de-DE.json");
+for (const f of adminSprachen) kopiraj(path.join(ADMIN_TEXTE, f), path.join(PUB, "daten", "texte-admin", f));
+fs.mkdirSync(path.join(PUB, "daten", "texte-admin"), { recursive: true });
+fs.writeFileSync(path.join(PUB, "daten", "texte-admin", "index.json"), JSON.stringify(["de-DE", ...adminSprachen.map((f) => f.slice(0, -5))]));
+console.log(`admin-app: public/ pripremljen (font, logo, ${sprachen.length + 1} jezik/a igre, ${adminSprachen.length + 1} jezik/a admina)`);
 
 // 45-02d: rezerva Kataloga za Inhalte › Bestand. Pitanja žive u content/katalog (YAML), ne u bazi → sažetak se slaže ovdje, pri pokretanju
 // i buildu admina (isti modul kao plan i build igre: web/scripts/katalog.mjs). Greška ovdje ne smije zaustaviti admin – zapisuje se u datoteku.

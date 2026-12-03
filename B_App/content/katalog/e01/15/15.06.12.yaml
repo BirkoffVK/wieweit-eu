@@ -1,0 +1,138 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 15.06.12
+edition: "01"
+gruppe: "15"
+untergruppe: "15.06"
+frage: Nenne ein technisches Gerät aus dem Jugendzimmer.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 15 Schule, Spiele & Kindheit - prosirena verzija.xlsx#15.06
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne ein technisches Gerät aus dem Jugendzimmer.
+entstanden:
+  aus: 15.06.05
+  prolaz: p1
+antworten:
+  - { code: 15.06.12_067, name: Nintendo Switch, aliase: [ Switch ], pv_monat: 8895, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_003, name: Game Boy, aliase: [], pv_monat: 7395, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_032, name: Game Boy Color, aliase: [], artikel: Game Boy, pv_monat: 7395, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_015, name: PlayStation, aliase: [], pv_monat: 7065, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_074, name: iPod, aliase: [], artikel: IPod, pv_monat: 6600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_063, name: Smartphone, aliase: [], pv_monat: 5805, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_062, name: Computer, aliase: [], pv_monat: 5685, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_066, name: Xbox, aliase: [], pv_monat: 5430, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_068, name: Nintendo Wii, aliase: [ Wii ], artikel: Wii, pv_monat: 5415, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_016, name: Commodore 64, aliase: [ C64 ], pv_monat: 5190, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_012, name: Nintendo 64, aliase: [ N64 ], pv_monat: 4695, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_070, name: PlayStation Portable, aliase: [ PSP ], pv_monat: 4560, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_069, name: Nintendo DS, aliase: [], pv_monat: 4530, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_035, name: Tamagotchi, aliase: [], pv_monat: 4455, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_013, name: Super Nintendo, aliase: [ SNES ], artikel: Super Nintendo Entertainment System, pv_monat: 4125, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_049, name: Handy, aliase: [], artikel: Mobiltelefon, pv_monat: 4110, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_055, name: Taschenrechner, aliase: [], pv_monat: 3975, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_034, name: Nintendo Entertainment System, aliase: [ NES ], pv_monat: 3840, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_072, name: Nintendo GameCube, aliase: [ GameCube ], pv_monat: 3405, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_036, name: Radiowecker, aliase: [], artikel: Wecker, pv_monat: 3300, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_090, name: Wecker, aliase: [], pv_monat: 3300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_102, name: E-Gitarre, aliase: [], pv_monat: 2685, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_071, name: Game Boy Advance, aliase: [], pv_monat: 2580, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_014, name: Sega Mega Drive, aliase: [], pv_monat: 2415, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_082, name: Router, aliase: [ WLAN-Router ], pv_monat: 2370, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_073, name: Sega Dreamcast, aliase: [ Dreamcast ], artikel: Dreamcast, pv_monat: 2310, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_056, name: Schreibmaschine, aliase: [], pv_monat: 2235, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_001, name: Walkman, aliase: [], pv_monat: 2220, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_052, name: Lavalampe, aliase: [], pv_monat: 2220, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_097, name: Föhn, aliase: [ Haartrockner ], pv_monat: 2220, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_101, name: Keyboard, aliase: [], pv_monat: 1920, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_085, name: Tastatur, aliase: [], pv_monat: 1845, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_050, name: Nokia 3210, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_017, name: Amiga 500, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_020, name: Festnetztelefon, aliase: [], artikel: Telefon, pv_monat: 1785, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_060, name: Telefon, aliase: [], pv_monat: 1785, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_044, name: Modem, aliase: [ 56k-Modem ], pv_monat: 1695, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_030, name: Radio, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_065, name: Tablet, aliase: [], artikel: Tabletcomputer, pv_monat: 1665, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_086, name: Computermaus, aliase: [ Maus ], pv_monat: 1515, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_081, name: Mikrofon, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_064, name: Laptop, aliase: [], artikel: Notebook, pv_monat: 1365, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_009, name: Röhrenfernseher, aliase: [], artikel: Kathodenstrahlröhrenbildschirm, pv_monat: 1320, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_019, name: Röhrenmonitor, aliase: [], artikel: Kathodenstrahlröhrenbildschirm, pv_monat: 1320, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_059, name: Fernseher, aliase: [], artikel: Fernsehgerät, pv_monat: 1125, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_104, name: USB-Stick, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_040, name: Lautsprecher, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_088, name: Digitalkamera, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_075, name: MP3-Player, aliase: [], pv_monat: 915, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_029, name: Kopfhörer, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_037, name: Plattenspieler, aliase: [], artikel: Schallplattenspieler, pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_078, name: Smartwatch, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_033, name: Sega Game Gear, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_058, name: Ventilator, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_106, name: Powerbank, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_004, name: Kassettenrekorder, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_038, name: Kassettendeck, aliase: [], artikel: Kassettenrekorder, pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_093, name: VR-Brille, aliase: [], artikel: Virtual-Reality-Headset, pv_monat: 660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_031, name: Wählscheibentelefon, aliase: [], artikel: Nummernschalter, pv_monat: 630, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 15.06.12_080, name: Webcam, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_045, name: Tintenstrahldrucker, aliase: [ Drucker ], pv_monat: 585, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_051, name: Walkie-Talkie, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_008, name: Stereoanlage, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_027, name: Diktiergerät, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_002, name: Discman, aliase: [], artikel: CD-Spieler, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_007, name: CD-Player, aliase: [], artikel: CD-Spieler, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_076, name: Beamer, aliase: [], artikel: Videoprojektor, pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_094, name: Fernbedienung, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_089, name: Sofortbildkamera, aliase: [ Polaroidkamera ], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_042, name: Joystick, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_096, name: Camcorder, aliase: [ Videokamera ], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_105, name: Ladegerät, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_006, name: Radiorekorder, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_026, name: Ghettoblaster, aliase: [], artikel: Radiorekorder, pv_monat: 345, pv_quelle: wiki, status: Neaktivno }
+  - { code: 15.06.12_022, name: Anrufbeantworter, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_043, name: Gamepad, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_100, name: Discokugel, aliase: [], artikel: Spiegelkugel, pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_108, name: Heizlüfter, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_109, name: Nachttischlampe, aliase: [], artikel: Leuchte, pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_010, name: Videorekorder, aliase: [ VHS-Rekorder, VHS-Player ], pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_011, name: VHS-Rekorder, aliase: [], artikel: Videorekorder, pv_monat: 315, pv_quelle: wiki, status: Neaktivno }
+  - { code: 15.06.12_047, name: Diskettenlaufwerk, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_048, name: CD-Brenner, aliase: [], artikel: Brenner (Hardware), pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_087, name: Headset, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_021, name: Schnurlostelefon, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_095, name: Smart Speaker, aliase: [ Alexa ], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_103, name: Externe Festplatte, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_053, name: Lichtorgel, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_028, name: Tragbarer Fernseher, aliase: [], artikel: Taschenfernseher, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_041, name: CD-Wechsler, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_025, name: Boombox, aliase: [ Ghettoblaster ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_054, name: Schreibtischlampe, aliase: [], artikel: Schreibtischleuchte, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.12_005, name: Kassettenradio, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.06.12_018, name: PC, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.06.12_023, name: Pager, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 15.06.12_024, name: Minidisc-Player, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.06.12_039, name: Verstärker, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.06.12_046, name: Scanner, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.06.12_057, name: Elektronisches Tagebuch, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.06.12_061, name: Konsole, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_077, name: Bluetooth-Lautsprecher, aliase: [ Bluetooth-Box ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_079, name: E-Reader, aliase: [ Kindle ], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_083, name: Monitor, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_084, name: Gaming-PC, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_091, name: LED-Streifen, aliase: [ LED-Leiste ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_092, name: Ringlicht, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_098, name: Glätteisen, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_099, name: Lichterkette, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.06.12_107, name: Mini-Kühlschrank, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

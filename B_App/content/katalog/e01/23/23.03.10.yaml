@@ -20,13 +20,13 @@ freigabe: true
 status_katalog: Spremno
 quelle: 23 Politik & Geschichte - prosirena verzija.xlsx#23.03
 stand: 2026-11-27
-pv_zeitraum: null
+pv_zeitraum: 60 dana do 2026-12-02
 leichtigkeit: 6
 frage_quelle: Nenne eine Sozialversicherung in Deutschland.
 kurzliste: true
 antworten:
-  - { code: 23.03.10_001, name: Gesetzliche Krankenversicherung, aliase: [ Krankenversicherung, GKV ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
-  - { code: 23.03.10_002, name: Gesetzliche Rentenversicherung, aliase: [ Rentenversicherung, GRV ], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
-  - { code: 23.03.10_003, name: Gesetzliche Unfallversicherung, aliase: [ Unfallversicherung, GUV ], pv_monat: 20172, status: Aktivno, pv_quelle: rang, jackpot: true }
-  - { code: 23.03.10_004, name: Gesetzliche Pflegeversicherung, aliase: [ Pflegeversicherung ], pv_monat: 16541, status: Aktivno, pv_quelle: rang, jackpot: true }
-  - { code: 23.03.10_005, name: Arbeitslosenversicherung, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 23.03.10_001, name: Gesetzliche Krankenversicherung, aliase: [ Krankenversicherung, GKV ], pv_monat: 2850, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.10_005, name: Arbeitslosenversicherung, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.10_003, name: Gesetzliche Unfallversicherung, aliase: [ Unfallversicherung, GUV ], artikel: Unfallversicherung, pv_monat: 540, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, jackpot: true }
+  - { code: 23.03.10_002, name: Gesetzliche Rentenversicherung, aliase: [ Rentenversicherung, GRV ], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.10_004, name: Gesetzliche Pflegeversicherung, aliase: [ Pflegeversicherung ], artikel: Pflegeversicherung, pv_monat: 195, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, jackpot: true }

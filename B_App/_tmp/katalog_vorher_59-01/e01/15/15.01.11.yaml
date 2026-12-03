@@ -1,0 +1,133 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 15.01.11
+edition: "01"
+gruppe: "15"
+untergruppe: "15.01"
+frage: Nenne ein Schulfach.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 15 Schule, Spiele & Kindheit - prosirena verzija.xlsx#15.01
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne ein Schulfach.
+entstanden:
+  aus: 15.01.01
+  prolaz: p1
+antworten:
+  - { code: 15.01.11_003, name: Englisch, aliase: [], artikel: Englische Sprache, pv_monat: 19230, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_016, name: Latein, aliase: [], pv_monat: 15525, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_103, name: Gesang, aliase: [], pv_monat: 10920, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_015, name: Französisch, aliase: [], artikel: Französische Sprache, pv_monat: 10515, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_025, name: Philosophie, aliase: [], pv_monat: 9315, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_032, name: Altgriechisch, aliase: [], artikel: Altgriechische Sprache, pv_monat: 9300, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_014, name: Musik, aliase: [], pv_monat: 7095, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_002, name: Mathematik, aliase: [ Mathe ], pv_monat: 6690, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_031, name: Russisch, aliase: [], artikel: Russische Sprache, pv_monat: 6675, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_017, name: Spanisch, aliase: [], artikel: Spanische Sprache, pv_monat: 6360, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_030, name: Italienisch, aliase: [], artikel: Italienische Sprache, pv_monat: 5625, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_099, name: Stenografie, aliase: [ Steno ], pv_monat: 4965, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_007, name: Physik, aliase: [], pv_monat: 4935, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_011, name: Religion, aliase: [ Reli ], pv_monat: 4890, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_012, name: Ethik, aliase: [], pv_monat: 4200, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_067, name: Portugiesisch, aliase: [], artikel: Portugiesische Sprache, pv_monat: 4200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_035, name: Psychologie, aliase: [], pv_monat: 4140, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_018, name: Informatik, aliase: [], pv_monat: 3960, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_065, name: Türkisch, aliase: [], artikel: Türkische Sprache, pv_monat: 3900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_013, name: Kunst, aliase: [], pv_monat: 3840, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_066, name: Polnisch, aliase: [], artikel: Polnische Sprache, pv_monat: 3435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_005, name: Biologie, aliase: [ Bio ], pv_monat: 3420, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_026, name: Naturwissenschaften, aliase: [], artikel: Naturwissenschaft, pv_monat: 3360, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_006, name: Chemie, aliase: [], pv_monat: 3330, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_019, name: Politik, aliase: [], pv_monat: 3285, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_041, name: Astronomie, aliase: [], pv_monat: 3120, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_009, name: Geografie, aliase: [ Erdkunde, Geographie ], artikel: Geographie, pv_monat: 2940, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_076, name: Bildende Kunst, aliase: [], pv_monat: 2790, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_008, name: Geschichte, aliase: [ Geschi ], pv_monat: 2730, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_004, name: Sport, aliase: [], pv_monat: 2580, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_053, name: Betriebswirtschaftslehre, aliase: [ BWL ], pv_monat: 2415, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_092, name: Literatur, aliase: [], pv_monat: 2325, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_054, name: Volkswirtschaftslehre, aliase: [ VWL ], pv_monat: 2190, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_034, name: Pädagogik, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_093, name: Erziehungswissenschaft, aliase: [], artikel: Pädagogik, pv_monat: 2160, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_043, name: Sozialwissenschaften, aliase: [ Sowi ], pv_monat: 2055, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_096, name: Gesellschaftswissenschaften, aliase: [], artikel: Sozialwissenschaften, pv_monat: 2055, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_022, name: Technik, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_021, name: Wirtschaft, aliase: [], pv_monat: 1755, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_060, name: Turnen, aliase: [], pv_monat: 1560, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_101, name: Buchführung, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_052, name: Kunstgeschichte, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_036, name: Recht, aliase: [], pv_monat: 1335, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_042, name: Geologie, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_055, name: Rechnungswesen, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_097, name: Wirtschaftsinformatik, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_050, name: Schwimmen, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_100, name: Maschinenschreiben, aliase: [], artikel: Zehnfingersystem, pv_monat: 915, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_098, name: Technisches Zeichnen, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_023, name: Hauswirtschaft, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 15.01.11_029, name: Deutsch als Zweitsprache, aliase: [ DaZ ], artikel: Deutsch als Fremdsprache, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_063, name: Rechnen, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_062, name: Naturkunde, aliase: [], artikel: Naturgeschichte, pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_072, name: Politische Bildung, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_020, name: Sozialkunde, aliase: [], artikel: Gemeinschaftskunde, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_027, name: Sachunterricht, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_028, name: Gemeinschaftskunde, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_102, name: Schönschreiben, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_024, name: Werken, aliase: [], artikel: Werkunterricht, pv_monat: 150, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 15.01.11_046, name: Werte und Normen, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_077, name: Textiles Werken, aliase: [], artikel: Werkunterricht, pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_078, name: Technisches Werken, aliase: [], artikel: Werkunterricht, pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_044, name: Gesellschaftslehre, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_038, name: Arbeitslehre, aliase: [], pv_monat: 105, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_073, name: Arbeit-Wirtschaft-Technik, aliase: [], artikel: Arbeitslehre, pv_monat: 105, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_074, name: Wirtschaft-Arbeit-Technik, aliase: [], artikel: Arbeitslehre, pv_monat: 105, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_033, name: Darstellendes Spiel, aliase: [ Theater ], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_059, name: Schulgarten, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_071, name: Naturwissenschaft und Technik, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_075, name: LER, aliase: [ Lebensgestaltung-Ethik-Religionskunde ], artikel: Lebensgestaltung-Ethik-Religionskunde, pv_monat: 60, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_080, name: Geographie und Wirtschaftskunde, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_037, name: Wirtschaftskunde, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_051, name: Medienkunde, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_069, name: Wirtschaft und Recht, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_070, name: Natur und Technik, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_081, name: Geschichte und Sozialkunde, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_084, name: "Räume, Zeiten, Gesellschaften", aliase: [ RZG ], artikel: Max Planck Computing and Data Facility, pv_monat: 30, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_094, name: Seminarfach, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_039, name: Textilgestaltung, aliase: [ Handarbeit ], artikel: Textile Gestaltung, pv_monat: 15, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.11_082, name: Digitale Grundbildung, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_001, name: Deutsch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.01.11_010, name: Erdkunde, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 15.01.11_040, name: Ernährungslehre, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.01.11_045, name: Politik und Wirtschaft, aliase: [ PoWi ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.01.11_047, name: Praktische Philosophie, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.01.11_048, name: Lebenskunde, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.01.11_049, name: Heimat- und Sachkunde, aliase: [ Heimatkunde ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.01.11_056, name: Evangelische Religion, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.01.11_057, name: Katholische Religion, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.01.11_058, name: Islamischer Religionsunterricht, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.01.11_061, name: Zeichnen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_064, name: Chinesisch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_068, name: Griechisch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_079, name: Bewegung und Sport, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_083, name: "Natur, Mensch, Gesellschaft", aliase: [ NMG ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_085, name: Medien und Informatik, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_086, name: "Wirtschaft, Arbeit, Haushalt", aliase: [ WAH ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_087, name: Textiles und Technisches Gestalten, aliase: [ TTG ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_088, name: Bildnerisches Gestalten, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_089, name: Japanisch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_090, name: Niederländisch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_091, name: Hebräisch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_095, name: Darstellen und Gestalten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 15.01.11_104, name: Leibesübungen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

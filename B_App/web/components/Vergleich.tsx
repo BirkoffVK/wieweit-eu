@@ -142,12 +142,12 @@ export default function Vergleich({ datum, hin, rueck }: { datum: string; hin: E
   }
 
   return (
-    <section className="vergleich">
+    <section className="kasten vergleich">
       {/* Test 24. 11. 2026 (Kresimir): bez naslova „Im Vergleich“ – rečenica „Weiter als …“ sama kaže što je */}
       <h3 className="sr">{t("vergleich.im_vergleich")}</h3>
       <div className="vergleich-kopf">
         {rueck ? (
-          <div className="vergleich-tabs">
+          <div className="chips vergleich-tabs">
             <button className={tab === "hin" ? "an" : ""} onClick={() => setTab("hin")}>
               {t("vergleich.tab_hin")}
             </button>

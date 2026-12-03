@@ -1,0 +1,85 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 17.05.10
+edition: "01"
+gruppe: "17"
+untergruppe: "17.05"
+frage: Nenne einen Brauch beim Polterabend oder Junggesellenabschied.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-15
+    spiel: de
+    tag: 30
+status_katalog: Spremno
+quelle: 17 Traditionen, Feste & Jahreszeiten - prosirena verzija.xlsx#17.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne einen Brauch beim Polterabend oder Junggesellenabschied.
+antworten:
+  - { code: 17.05.10_044, name: Stripper, aliase: [], artikel: Striptease, pv_monat: 4710, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.10_039, name: Paintball, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.10_048, name: Grillen, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.10_006, name: Brautentführung, aliase: [], artikel: Hochzeitsbrauch, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.10_049, name: Scherben, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.05.10_007, name: Bauchladen, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 17.05.10_012, name: Kneipentour, aliase: [], artikel: Pub crawl, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.10_043, name: Weinprobe, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.10_055, name: Kletterpark, aliase: [], artikel: Seilgarten, pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.05.10_001, name: Geschirr zerschlagen, aliase: [ Porzellan zerschlagen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.10_002, name: Porzellan zerschlagen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 17.05.10_003, name: Scherben zusammenkehren, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.10_004, name: Polterabend feiern, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 17.05.10_005, name: Gemeinsam aufräumen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.10_008, name: Verkleidung, aliase: [ Kostüm tragen ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.05.10_009, name: Kostüm tragen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 17.05.10_010, name: Aufgaben lösen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.10_011, name: Spiele machen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.10_013, name: Städtetrip, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.10_014, name: Freundeskreis einladen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.10_015, name: Überraschungsparty, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.10_016, name: JGA-T-Shirt tragen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.10_017, name: Fototour, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.10_018, name: Hochzeitsquiz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.10_019, name: Hochzeitsspiel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.10_020, name: Geld sammeln, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.10_021, name: Gruppe durch die Stadt führen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.10_022, name: Gemeinsames Abendessen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.10_023, name: Polterabendfegen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 17.05.10_024, name: Polterabend-Scherben, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.10_025, name: Schuhe annageln, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.10_026, name: Hose verbrennen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.10_027, name: Kein Glas zerbrechen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.10_028, name: Kloschüssel zerschlagen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.10_029, name: Blumentöpfe zerschlagen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.10_030, name: Steingut werfen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.10_031, name: Schnaps verkaufen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.10_032, name: Küsse verkaufen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.10_033, name: Schärpe tragen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.10_034, name: Blumenkranz binden, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.10_035, name: Limousine mieten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.10_036, name: Partybus mieten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.10_037, name: Wellnesswochenende, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.10_038, name: Escape Room, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.05.10_040, name: Kartfahren, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.10_041, name: Cocktailkurs, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.10_042, name: Brauereiführung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.10_045, name: Karaoke singen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.10_046, name: Trinkspiele, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.10_047, name: Mallorca-Trip, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.10_050, name: Geschirr, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 17.05.10_051, name: Teller zerschlagen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 17.05.10_052, name: Fegen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 17.05.10_053, name: T-Shirts bedrucken, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 17.05.10_054, name: Mutproben, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

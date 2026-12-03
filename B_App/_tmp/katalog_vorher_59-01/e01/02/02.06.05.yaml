@@ -1,0 +1,107 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 02.06.05
+edition: "01"
+gruppe: "02"
+untergruppe: "02.06"
+frage: Nenne eine bekannte Stadt in Tschechien.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 02 DACH-Nachbarn & Europa - prosirena verzija.xlsx#02.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 6
+frage_quelle: Nenne eine bekannte Stadt in Tschechien.
+antworten:
+  - { code: 02.06.05_001, name: Prag, aliase: [ Praha ], pv_monat: 21420, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_002, name: Brünn, aliase: [ Brunn, Brno ], pv_monat: 10305, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_017, name: Karlsbad, aliase: [ Karlovy Vary ], pv_monat: 10125, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_006, name: Liberec, aliase: [ Reichenberg ], pv_monat: 6330, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_027, name: Cheb, aliase: [ Eger ], pv_monat: 5910, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_004, name: Pilsen, aliase: [ Plzeň ], pv_monat: 5895, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.06.05_025, name: Český Krumlov, aliase: [ Krumau, Böhmisch Krumau, Bohmisch Krumau ], pv_monat: 5730, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_008, name: Ústí nad Labem, aliase: [ Aussig ], pv_monat: 5085, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_033, name: Mariánské Lázně, aliase: [ Marienbad ], artikel: Marienbad, pv_monat: 4425, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_003, name: Ostrau, aliase: [ Ostrava ], artikel: Ostrava, pv_monat: 4245, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 02.06.05_007, name: Budweis, aliase: [ České Budějovice ], pv_monat: 3885, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.06.05_009, name: Hradec Králové, aliase: [], pv_monat: 3855, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_032, name: Kutná Hora, aliase: [], pv_monat: 3675, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_020, name: Děčín, aliase: [], pv_monat: 3540, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_005, name: Olmütz, aliase: [ Olmutz, Olomouc ], pv_monat: 3330, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_034, name: Franzensbad, aliase: [ Františkovy Lázně ], artikel: Františkovy Lázně, pv_monat: 3000, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_019, name: Teplice, aliase: [], pv_monat: 2805, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_028, name: Znojmo, aliase: [ Znaim ], pv_monat: 2430, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_035, name: Mladá Boleslav, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_022, name: Jablonec nad Nisou, aliase: [], pv_monat: 2070, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_081, name: Theresienstadt, aliase: [ Terezín ], artikel: Terezín, pv_monat: 2055, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 02.06.05_018, name: Jihlava, aliase: [], pv_monat: 2010, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_010, name: Pardubice, aliase: [], pv_monat: 1920, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_021, name: Chomutov, aliase: [], pv_monat: 1890, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_065, name: Špindlerův Mlýn, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_072, name: Břeclav, aliase: [], pv_monat: 1680, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_040, name: Litoměřice, aliase: [], pv_monat: 1635, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_045, name: Aš, aliase: [], pv_monat: 1605, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_015, name: Opava, aliase: [], pv_monat: 1575, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_073, name: Mikulov, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_011, name: Zlín, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_026, name: Tábor, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_071, name: Mělník, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_080, name: Telč, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_062, name: Trutnov, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_047, name: Domažlice, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_031, name: Kolín, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_043, name: Žatec, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_060, name: Svitavy, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_044, name: Sokolov, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_064, name: Jičín, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_039, name: Česká Lípa, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_046, name: Klatovy, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_053, name: Jindřichův Hradec, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_013, name: Kladno, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_029, name: Kroměříž, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_077, name: Šumperk, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_054, name: Třeboň, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_052, name: Prachatice, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_079, name: Nový Jičín, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_048, name: Tachov, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_061, name: Litomyšl, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_050, name: Písek, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_056, name: Třebíč, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_066, name: Harrachov, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_023, name: Prostějov, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_036, name: Příbram, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_037, name: Karviná, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_078, name: Jeseník, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_067, name: Turnov, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_063, name: Náchod, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_075, name: Uherské Hradiště, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_041, name: Litvínov, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_058, name: Havlíčkův Brod, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_024, name: Přerov, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_068, name: Poděbrady, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_070, name: Beroun, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_074, name: Hodonín, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_016, name: Frýdek-Místek, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_030, name: Třinec, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_069, name: Benešov, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_051, name: Strakonice, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_012, name: Havířov, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_042, name: Louny, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_057, name: Žďár nad Sázavou, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_059, name: Chrudim, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_049, name: Rokycany, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_076, name: Vsetín, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_055, name: Pelhřimov, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_038, name: Orlová, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.05_014, name: Most, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }

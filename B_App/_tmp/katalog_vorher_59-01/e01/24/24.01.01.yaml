@@ -1,0 +1,112 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 24.01.01
+edition: "01"
+gruppe: "24"
+untergruppe: "24.01"
+frage: Nenne einen berühmten deutschsprachigen Schriftsteller oder Dichter.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 24 Sprache, Literatur & Redewendungen - prosirena verzija.xlsx#24.01
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne einen berühmten deutschsprachigen Schriftsteller oder Dichter.
+antworten:
+  - { code: 24.01.01_003, name: Thomas Mann, aliase: [], pv_monat: 53085, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_060, name: Juli Zeh, aliase: [], pv_monat: 49770, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_001, name: Johann Wolfgang von Goethe, aliase: [], pv_monat: 39885, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_007, name: Franz Kafka, aliase: [], pv_monat: 36570, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_034, name: Friedrich Nietzsche, aliase: [], pv_monat: 28005, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 24.01.01_006, name: Bertolt Brecht, aliase: [], pv_monat: 27120, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_057, name: Ferdinand von Schirach, aliase: [], pv_monat: 24405, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_056, name: Sebastian Fitzek, aliase: [], pv_monat: 23070, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_005, name: Hermann Hesse, aliase: [], pv_monat: 21840, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_012, name: Stefan Zweig, aliase: [], pv_monat: 21525, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_002, name: Friedrich Schiller, aliase: [], pv_monat: 21360, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_051, name: Klaus Mann, aliase: [], pv_monat: 21150, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_010, name: Erich Kästner, aliase: [], pv_monat: 20355, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_011, name: Rainer Maria Rilke, aliase: [], pv_monat: 20040, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_004, name: Heinrich Heine, aliase: [], pv_monat: 17565, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_083, name: Brüder Grimm, aliase: [], pv_monat: 15090, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.01.01_031, name: Michael Ende, aliase: [], pv_monat: 14985, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_022, name: Ingeborg Bachmann, aliase: [], pv_monat: 14685, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_074, name: Ernst Jünger, aliase: [], pv_monat: 14085, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.01.01_008, name: Günter Grass, aliase: [], pv_monat: 13155, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_023, name: Heinrich von Kleist, aliase: [], pv_monat: 13095, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_047, name: Karl May, aliase: [], pv_monat: 12120, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_016, name: Theodor Fontane, aliase: [], pv_monat: 12090, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_029, name: Elfriede Jelinek, aliase: [], pv_monat: 12075, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_015, name: E. T. A. Hoffmann, aliase: [], pv_monat: 12015, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_049, name: Kurt Tucholsky, aliase: [], pv_monat: 11880, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_013, name: Friedrich Dürrenmatt, aliase: [], pv_monat: 10830, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_009, name: Heinrich Böll, aliase: [], pv_monat: 10815, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_048, name: Erich Maria Remarque, aliase: [], pv_monat: 10650, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_055, name: Daniel Kehlmann, aliase: [], pv_monat: 10485, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_050, name: Heinrich Mann, aliase: [], pv_monat: 9705, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_014, name: Max Frisch, aliase: [], pv_monat: 9165, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_039, name: Walter Benjamin, aliase: [], pv_monat: 9030, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 24.01.01_017, name: Gotthold Ephraim Lessing, aliase: [], pv_monat: 8805, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_052, name: Gerhart Hauptmann, aliase: [], pv_monat: 8760, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_032, name: Cornelia Funke, aliase: [], pv_monat: 8460, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_019, name: Georg Büchner, aliase: [], pv_monat: 8310, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_033, name: Wolfgang Borchert, aliase: [], pv_monat: 8130, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_046, name: Wilhelm Busch, aliase: [], pv_monat: 7950, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_020, name: Annette von Droste-Hülshoff, aliase: [], pv_monat: 7845, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_041, name: Theodor Storm, aliase: [], pv_monat: 7830, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_042, name: Joseph von Eichendorff, aliase: [], pv_monat: 7695, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_066, name: Joachim Ringelnatz, aliase: [], pv_monat: 7620, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.01.01_018, name: Friedrich Hölderlin, aliase: [], pv_monat: 7395, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_054, name: Thomas Bernhard, aliase: [], pv_monat: 7260, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_028, name: Peter Handke, aliase: [], pv_monat: 7200, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_071, name: Hans Fallada, aliase: [], pv_monat: 7185, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.01.01_027, name: Arthur Schnitzler, aliase: [], pv_monat: 6780, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_061, name: Paul Celan, aliase: [], pv_monat: 6570, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_062, name: Gottfried Benn, aliase: [], pv_monat: 6480, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_072, name: Lion Feuchtwanger, aliase: [], pv_monat: 6435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.01.01_075, name: August Heinrich Hoffmann von Fallersleben, aliase: [ Hoffmann von Fallersleben ], pv_monat: 6300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.01.01_021, name: Christa Wolf, aliase: [], pv_monat: 5850, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_026, name: Joseph Roth, aliase: [], pv_monat: 5835, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_038, name: Ödön von Horváth, aliase: [], pv_monat: 5805, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_030, name: Patrick Süskind, aliase: [], pv_monat: 5730, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_043, name: Novalis, aliase: [], pv_monat: 5640, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_059, name: Martin Walser, aliase: [], pv_monat: 5385, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_025, name: Robert Musil, aliase: [], pv_monat: 5160, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_070, name: Hugo von Hofmannsthal, aliase: [], pv_monat: 5160, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.01.01_067, name: Christian Morgenstern, aliase: [], pv_monat: 5100, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.01.01_063, name: Jean Paul, aliase: [], pv_monat: 4965, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.01.01_082, name: Franz Werfel, aliase: [], pv_monat: 4755, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.01.01_036, name: Siegfried Lenz, aliase: [], pv_monat: 4725, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_081, name: Adalbert Stifter, aliase: [], pv_monat: 4290, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.01.01_058, name: Bernhard Schlink, aliase: [], pv_monat: 4275, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_078, name: Hans Magnus Enzensberger, aliase: [], pv_monat: 4125, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.01.01_053, name: Gottfried Keller, aliase: [], pv_monat: 3975, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_069, name: Wilhelm Hauff, aliase: [], pv_monat: 3810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.01.01_040, name: Elias Canetti, aliase: [], pv_monat: 3600, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_084, name: Jacob Grimm, aliase: [], pv_monat: 3570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.01.01_035, name: Herta Müller, aliase: [], pv_monat: 3510, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_044, name: Clemens Brentano, aliase: [], pv_monat: 3420, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_064, name: Christoph Martin Wieland, aliase: [], pv_monat: 3330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.01.01_068, name: Ludwig Thoma, aliase: [], pv_monat: 3150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.01.01_024, name: Alfred Döblin, aliase: [], pv_monat: 3135, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_045, name: Eduard Mörike, aliase: [], pv_monat: 3105, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_086, name: Marie von Ebner-Eschenbach, aliase: [], pv_monat: 3015, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.01.01_037, name: Uwe Johnson, aliase: [], pv_monat: 2910, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.01.01_080, name: Erich Fried, aliase: [], pv_monat: 2760, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.01.01_085, name: Wilhelm Grimm, aliase: [], pv_monat: 2670, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.01.01_079, name: Ernst Jandl, aliase: [], pv_monat: 2325, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.01.01_073, name: Peter Weiss, aliase: [], pv_monat: 2250, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.01.01_065, name: Friedrich Gottlieb Klopstock, aliase: [], pv_monat: 2220, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.01.01_077, name: Ludwig Uhland, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.01.01_076, name: Ludwig Tieck, aliase: [], pv_monat: 1860, pv_quelle: wiki, status: Aktivno, neu: p1 }

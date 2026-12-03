@@ -1,0 +1,219 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 05.04.14
+edition: "01"
+gruppe: "05"
+untergruppe: "05.04"
+frage: Nenne einen berühmten Platz oder eine Einkaufsstraße.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 05 Urlaub & Reisen - prosirena verzija.xlsx#05.04
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 7
+frage_quelle: Nenne einen berühmten Platz oder eine Einkaufsstraße.
+entstanden:
+  aus: 05.04.06
+  prolaz: p1
+antworten:
+  - { code: 05.04.14_001, name: Alexanderplatz, aliase: [], pv_monat: 4905, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_041, name: Reeperbahn, aliase: [], pv_monat: 4530, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_002, name: Potsdamer Platz, aliase: [], pv_monat: 3525, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_003, name: Champs-Élysées, aliase: [], artikel: Avenue des Champs Élysées, pv_monat: 3510, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_004, name: Place de la Concorde, aliase: [], pv_monat: 3045, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_005, name: Kurfürstendamm, aliase: [ Kurfurstendamm ], pv_monat: 2985, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_095, name: Platz des Himmlischen Friedens, aliase: [], artikel: Tian’anmen-Platz, pv_monat: 2985, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_006, name: Piazza Navona, aliase: [], pv_monat: 2955, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_038, name: Unter den Linden, aliase: [], pv_monat: 2925, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_007, name: Trafalgar Square, aliase: [], pv_monat: 2655, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_092, name: Times Square, aliase: [], pv_monat: 2550, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_008, name: Piccadilly Circus, aliase: [], pv_monat: 2355, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_162, name: Breitscheidplatz, aliase: [], pv_monat: 2325, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_035, name: Gendarmenmarkt, aliase: [], pv_monat: 2190, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_083, name: Stachus, aliase: [], pv_monat: 1995, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_009, name: Piazza San Marco, aliase: [ Markusplatz ], artikel: Markusplatz, pv_monat: 1875, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_010, name: Piazza del Popolo, aliase: [], pv_monat: 1845, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_011, name: Königsallee Düsseldorf, aliase: [ Konigsallee Dusseldorf ], artikel: Königsallee (Düsseldorf), pv_monat: 1830, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.04.14_065, name: Petersplatz, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_063, name: Galleria Vittorio Emanuele II, aliase: [], pv_monat: 1755, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_078, name: Roter Platz, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_144, name: Viktualienmarkt, aliase: [], pv_monat: 1560, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_054, name: Covent Garden, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_143, name: Odeonsplatz, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_012, name: Wenzelsplatz, aliase: [], pv_monat: 1395, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_109, name: Djemaa el Fna, aliase: [ Jemaa el-Fna ], pv_monat: 1365, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_107, name: Las Vegas Strip, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_037, name: Friedrichstraße, aliase: [], pv_monat: 1275, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_050, name: Mariahilfer Straße, aliase: [], pv_monat: 1275, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_093, name: Fifth Avenue, aliase: [], pv_monat: 1275, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_036, name: Bebelplatz, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_013, name: Piazza del Campo, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_014, name: Altstädter Ring, aliase: [ Altstadter Ring ], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_034, name: Pariser Platz, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_057, name: Place de la Bastille, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_039, name: Jungfernstieg, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_064, name: Campo de' Fiori, aliase: [], artikel: Campo de’ Fiori, pv_monat: 945, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_015, name: Place Vendôme, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_016, name: Piazza della Signoria, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_146, name: Augustusplatz, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_080, name: Taksim-Platz, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_017, name: Puerta del Sol, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_048, name: Neumarkt Dresden, aliase: [], artikel: Neumarkt (Dresden), pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_082, name: Tauentzienstraße, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_142, name: Schlossplatz Stuttgart, aliase: [], artikel: Schlossplatz (Stuttgart), pv_monat: 780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_110, name: Großer Basar Istanbul, aliase: [ Großer Basar ], artikel: Kapalı Çarşı, pv_monat: 750, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_018, name: Kärntner Straße, aliase: [ Karntner Strasse ], pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_059, name: Place des Vosges, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_019, name: Oxford Street, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_155, name: Leopoldstraße, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_163, name: Hackescher Markt, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_069, name: Praça do Comércio, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_056, name: Camden Market, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_066, name: Piazza Venezia, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_133, name: Portobello Road, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_072, name: Nyhavn, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_091, name: Newski-Prospekt, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_096, name: Ginza, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_165, name: Michaelerplatz, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_053, name: Carnaby Street, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_040, name: Mönckebergstraße, aliase: [ Monckebergstrasse ], pv_monat: 465, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_169, name: Getreidegasse, aliase: [], artikel: Getreidegasse (Salzburg), pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_166, name: Maria-Theresien-Platz, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_055, name: Leicester Square, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_079, name: Syntagma-Platz, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_108, name: Plaza de Mayo, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_020, name: Plaça de Catalunya, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_068, name: Passeig de Gràcia, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_116, name: Piazza Maggiore, aliase: [], artikel: Piazza Maggiore (Bologna), pv_monat: 405, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_085, name: Piazza dei Miracoli, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_111, name: Tahrir-Platz, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_127, name: Promenade des Anglais, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_130, name: Place du Trocadéro, aliase: [ Trocadéro ], artikel: Place du Trocadéro et du 11 Novembre, pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_044, name: Kaufingerstraße, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_125, name: Place Stanislas, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_021, name: Regent Street, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_081, name: İstiklal Caddesi, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_094, name: Rodeo Drive, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_120, name: Plaça Reial, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_156, name: Neuhauser Straße, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_175, name: Paradeplatz Zürich, aliase: [], artikel: Paradeplatz (Zürich), pv_monat: 345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_070, name: Rossio, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_058, name: Place du Tertre, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_106, name: Hollywood Boulevard, aliase: [ Walk of Fame ], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_129, name: Boulevard Haussmann, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_150, name: Domplatz Erfurt, aliase: [], artikel: Domplatz (Erfurt), pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_178, name: Andrássy út, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_022, name: Piazza di Spagna, aliase: [ Spanische Treppe ], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_136, name: Royal Mile, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_060, name: Rue de Rivoli, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_157, name: Sendlinger Straße, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_183, name: Kongens Nytorv, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_076, name: Váci utca, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_137, name: Grafton Street, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_112, name: Maidan Kiew, aliase: [ Unabhängigkeitsplatz Kiew, Maidan ], artikel: Majdan, pv_monat: 165, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_074, name: Karl Johans gate, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_132, name: King's Road, aliase: [], artikel: King’s Road, pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_087, name: Leidseplein, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_089, name: Rue Saint-Honoré, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_101, name: Orchard Road, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_138, name: O'Connell Street, aliase: [], artikel: O’Connell Street, pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_154, name: Spitalerstraße, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_181, name: Schlossplatz Warschau, aliase: [], artikel: Schlossplatz (Warschau), pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_182, name: Langer Markt Danzig, aliase: [], artikel: Langer Markt (Danzig), pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_098, name: Zócalo, aliase: [], pv_monat: 105, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_073, name: Drottninggatan, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.14_086, name: Damrak, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_100, name: Magnificent Mile, aliase: [ Michigan Avenue ], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_126, name: Place Bellecour, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_131, name: Parliament Square, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_121, name: Rua Augusta, aliase: [], pv_monat: 75, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_179, name: Na Příkopě, aliase: [], artikel: Na příkopě, pv_monat: 75, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_102, name: Nathan Road, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_114, name: Plaza de la Revolución, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_135, name: Princes Street, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_185, name: Sergels torg, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_188, name: Esplanadi, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_128, name: La Croisette, aliase: [ Croisette ], artikel: Croisette, pv_monat: 0, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_023, name: Place de la République, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.04.14_024, name: Piazza del Duomo Mailand, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.14_025, name: Marienplatz, aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.04.14_026, name: Zeil Frankfurt, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 05.04.14_027, name: Stephansplatz Wien, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.14_028, name: Graben Wien, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.14_029, name: Plaza Mayor Madrid, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.14_030, name: La Rambla, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.04.14_031, name: Dam Amsterdam, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.14_032, name: Grand-Place Brüssel, aliase: [ Grand-Place Brussel ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.14_033, name: Rynek Główny Krakau, aliase: [ Rynek Glowny Krakau ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.14_042, name: Schildergasse Köln, aliase: [ Schildergasse Koln ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.14_043, name: Hohe Straße Köln, aliase: [ Hohe Strasse Koln ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.14_045, name: Maximilianstraße, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.04.14_046, name: Königstraße Stuttgart, aliase: [ Konigstrasse Stuttgart ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.14_047, name: Römerberg Frankfurt, aliase: [ Romerberg Frankfurt ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.14_049, name: Bahnhofstrasse Zürich, aliase: [ Bahnhofstrasse Zurich ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.14_051, name: Heldenplatz Wien, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.14_052, name: Bond Street, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.04.14_061, name: Via Condotti, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.14_062, name: Via Montenapoleone, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.14_067, name: Gran Vía Madrid, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.14_071, name: Strøget Kopenhagen, aliase: [ Stroget Kopenhagen ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.14_075, name: Kalverstraat, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.14_077, name: Heldenplatz Budapest, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.14_084, name: Plaza de España Madrid, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_088, name: Neuer Wall Hamburg, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_090, name: Avenue Montaigne, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_097, name: Shibuya-Kreuzung, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_099, name: Broadway, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_103, name: Omotesando, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_104, name: Takeshita-Straße, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_105, name: Union Square, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_113, name: Chreschtschatyk, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_115, name: Piazza Unità d'Italia, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_117, name: Piazza Bra, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_118, name: Plaza de España Sevilla, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_119, name: Plaza Mayor Salamanca, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_122, name: Avenida da Liberdade, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_123, name: Grote Markt Antwerpen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_124, name: Markt Brügge, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_134, name: Knightsbridge, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_139, name: Arbat, aliase: [ Arbat-Straße ], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_140, name: Marktplatz Bremen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_141, name: Hauptmarkt Nürnberg, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_145, name: Königsplatz München, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_147, name: Theaterplatz Dresden, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_148, name: Prager Straße Dresden, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_149, name: Altmarkt Dresden, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_151, name: Hauptwache, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_152, name: Goethestraße Frankfurt, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_153, name: Rathausmarkt Hamburg, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_158, name: Westenhellweg, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_159, name: Georgstraße Hannover, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_160, name: Schadowstraße, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_161, name: Planken Mannheim, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_164, name: Rathausplatz Wien, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_167, name: Karlsplatz Wien, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_168, name: Kohlmarkt, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_170, name: Residenzplatz Salzburg, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_171, name: Maria-Theresien-Straße Innsbruck, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_172, name: Hauptplatz Graz, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_173, name: Bundesplatz Bern, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_174, name: Kramgasse Bern, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_176, name: Freie Strasse Basel, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_177, name: Rue du Rhône Genf, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_180, name: Pariser Straße Prag, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_184, name: Rathausplatz Kopenhagen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_186, name: Stortorget, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_187, name: Senatsplatz Helsinki, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_189, name: Monastiraki-Platz, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.14_190, name: Ermou-Straße, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

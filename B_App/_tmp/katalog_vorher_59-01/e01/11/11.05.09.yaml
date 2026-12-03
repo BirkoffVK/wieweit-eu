@@ -1,0 +1,90 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 11.05.09
+edition: "01"
+gruppe: "11"
+untergruppe: "11.05"
+frage: Nenne eine Schlafstörung oder ein Problem rund um den Schlaf.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 11 Gesundheit, Medizin & Körperpflege - prosirena verzija.xlsx#11.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne eine Schlafstörung oder ein Problem rund um den Schlaf.
+antworten:
+  - { code: 11.05.09_011, name: Narkolepsie, aliase: [], pv_monat: 4170, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.09_009, name: Restless-Legs-Syndrom, aliase: [ RLS, Unruhige Beine ], pv_monat: 3900, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.09_019, name: Schlafparalyse, aliase: [], pv_monat: 3450, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 11.05.09_006, name: Schlafapnoe, aliase: [], artikel: Schlafapnoe-Syndrom, pv_monat: 3120, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.09_007, name: Obstruktive Schlafapnoe, aliase: [], artikel: Schlafapnoe-Syndrom, pv_monat: 3120, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.09_035, name: Zentrale Schlafapnoe, aliase: [], artikel: Schlafapnoe-Syndrom, pv_monat: 3120, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.09_024, name: Schlafmangel, aliase: [], artikel: Schlaf, pv_monat: 2940, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.09_012, name: Schlafwandeln, aliase: [ Somnambulismus ], artikel: Somnambulismus, pv_monat: 2475, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.09_013, name: Somnambulismus, aliase: [], pv_monat: 2475, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.05.09_001, name: Schlaflosigkeit, aliase: [ Insomnie ], artikel: Schlafstörung, pv_monat: 1815, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.09_002, name: Insomnie, aliase: [], artikel: Schlafstörung, pv_monat: 1815, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.05.09_003, name: Einschlafstörung, aliase: [ Einschlafstorung ], artikel: Schlafstörung, pv_monat: 1815, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.09_004, name: Durchschlafstörung, aliase: [ Durchschlafstorung ], artikel: Schlafstörung, pv_monat: 1815, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.09_041, name: Schlafstörung, aliase: [ Schlafstorung ], pv_monat: 1815, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.09_017, name: Zähneknirschen, aliase: [ Bruxismus, Zahneknirschen ], artikel: Bruxismus, pv_monat: 1755, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.09_018, name: Bruxismus, aliase: [], pv_monat: 1755, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.05.09_015, name: Nachtschreck, aliase: [ Pavor nocturnus ], artikel: Pavor nocturnus, pv_monat: 1695, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.09_016, name: Pavor nocturnus, aliase: [], pv_monat: 1695, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.05.09_020, name: Jetlag, aliase: [], pv_monat: 1560, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 11.05.09_032, name: Bettnässen, aliase: [ Bettnassen ], artikel: Enuresis, pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.09_023, name: Hypersomnie, aliase: [], artikel: Schlafsucht, pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.09_061, name: Schlafsucht, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.09_046, name: Nykturie, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.09_008, name: Schnarchen, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.09_030, name: REM-Schlaf-Verhaltensstörung, aliase: [ REM-Schlaf-Verhaltensstorung ], pv_monat: 525, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.09_057, name: Tagesmüdigkeit, aliase: [ Tagesmudigkeit ], artikel: Müdigkeit, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.09_059, name: Schlafdefizit, aliase: [], artikel: Müdigkeit, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.09_036, name: Sekundenschlaf, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.09_043, name: Einschlafzuckungen, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.09_053, name: Kleine-Levin-Syndrom, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.09_037, name: Schlaftrunkenheit, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.09_039, name: Sprechen im Schlaf, aliase: [], artikel: Somniloquie, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.09_040, name: Somniloquie, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.09_022, name: Tagesschläfrigkeit, aliase: [ Tagesschlafrigkeit ], pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.09_005, name: Frühes Erwachen, aliase: [ Fruhes Erwachen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.09_010, name: RLS, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 11.05.09_014, name: Albträume, aliase: [ Albtraume ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.05.09_021, name: Schichtarbeiterschlafstörung, aliase: [ Schichtarbeiterschlafstorung ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.09_025, name: Unruhiger Schlaf, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.09_026, name: Nächtliches Erwachen, aliase: [ Nachtliches Erwachen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.09_027, name: Schlafrhythmusstörung, aliase: [ Schlafrhythmusstorung ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.09_028, name: Verzögerte Schlafphase, aliase: [ Verzogerte Schlafphase ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.09_029, name: Vorverlagerte Schlafphase, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.09_031, name: Periodische Beinbewegungen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.09_033, name: Nächtliches Schwitzen, aliase: [ Nachtliches Schwitzen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.09_034, name: Atemaussetzer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.09_038, name: Schlafreden, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.09_042, name: Chronische Schlafstörung, aliase: [ Chronische Schlafstorung ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.09_044, name: Nächtliche Wadenkrämpfe, aliase: [ Nachtliche Wadenkrampfe ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.09_045, name: Nächtlicher Harndrang, aliase: [ Nachtlicher Harndrang ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.09_047, name: Grübeln im Bett, aliase: [ Grubeln im Bett ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.09_048, name: Gedankenkreisen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.09_049, name: Herzrasen nachts, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.09_050, name: Nächtliche Panikattacken, aliase: [ Nachtliche Panikattacken ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.09_051, name: Sodbrennen im Liegen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.09_052, name: Schlafbezogene Essstörung, aliase: [ Schlafbezogene Essstorung ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.09_054, name: Exploding-Head-Syndrom, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.09_055, name: Schlafangst, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.09_056, name: Frühmorgendliches Erwachen, aliase: [ Fruhmorgendliches Erwachen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.09_058, name: Erschöpfung am Morgen, aliase: [ Erschopfung am Morgen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.09_060, name: Biorhythmusstörung, aliase: [ Biorhythmusstorung ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.09_062, name: Einschlafprobleme, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.05.09_063, name: Durchschlafprobleme, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.05.09_064, name: Wachliegen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

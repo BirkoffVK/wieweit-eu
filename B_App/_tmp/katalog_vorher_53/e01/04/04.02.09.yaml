@@ -1,0 +1,130 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 04.02.09
+edition: "01"
+gruppe: "04"
+untergruppe: "04.02"
+frage: Nenne einen Begriff aus dem Bergsteigen und Alpinismus.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-14
+    spiel: de
+    tag: 29
+status_katalog: Spremno
+quelle: 04 Seen, Berge & Natur - prosirena verzija.xlsx#04.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 8
+frage_quelle: Nenne einen Begriff aus dem Bergsteigen und Alpinismus.
+antworten:
+  - { code: 04.02.09_043, name: Bouldern, aliase: [], pv_monat: 4065, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.09_034, name: Biwak, aliase: [], pv_monat: 2940, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.09_032, name: Höhenkrankheit, aliase: [ Hohenkrankheit ], pv_monat: 2535, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.09_007, name: Karabiner, aliase: [], pv_monat: 2355, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.09_005, name: Klettersteig, aliase: [], pv_monat: 1890, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.09_002, name: Bergsteigen, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Neaktivno }
+  - { code: 04.02.09_003, name: Alpinismus, aliase: [], artikel: Bergsteigen, pv_monat: 1350, pv_quelle: wiki, status: Neaktivno }
+  - { code: 04.02.09_029, name: Lawine, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.09_001, name: Klettern, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.09_044, name: Felsklettern, aliase: [], artikel: Klettern, pv_monat: 1095, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.09_027, name: Firn, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.09_047, name: Kamin, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.09_036, name: Gipfelkreuz, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 04.02.09_028, name: Gletscherspalte, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.09_011, name: Eispickel, aliase: [ Pickel ], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.09_010, name: Steigeisen, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.09_006, name: Seilschaft, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.09_038, name: Höhenmeter, aliase: [ Hohenmeter ], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.09_004, name: Hochtour, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.09_033, name: Akklimatisation, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.09_041, name: UIAA, aliase: [], artikel: Union Internationale des Associations d’Alpinisme, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.09_042, name: Toprope, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.09_013, name: Kletterseil, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.09_017, name: Vorstieg, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.09_016, name: Abseilen, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.09_030, name: Lawinenpiepser, aliase: [], artikel: Lawinenverschüttetensuchgerät, pv_monat: 240, pv_quelle: wiki, status: Neaktivno }
+  - { code: 04.02.09_031, name: LVS-Gerät, aliase: [ LVS-Gerat, Lawinenpiepser, Piepser ], artikel: Lawinenverschüttetensuchgerät, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.09_023, name: Bandschlinge, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.09_022, name: Expressschlinge, aliase: [], artikel: Expressset, pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.09_008, name: Klettergurt, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.09_045, name: Eisklettern, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.09_009, name: Sicherungsgerät, aliase: [ Sicherungsgerat ], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.09_048, name: Quergang, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.09_026, name: Eisschraube, aliase: [], pv_monat: 135, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.09_037, name: Gipfelbuch, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 04.02.09_018, name: Nachstieg, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.09_019, name: Standplatz, aliase: [], artikel: Stand (Klettern), pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.09_020, name: Standplatzbau, aliase: [], artikel: Stand (Klettern), pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.09_021, name: Zwischensicherung, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.09_025, name: Spaltenbergung, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.02.09_012, name: Pickel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 04.02.09_014, name: Knoten, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.02.09_015, name: Achterknoten, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.02.09_024, name: Gletscherseil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 04.02.09_035, name: Hüttentour, aliase: [ Huttentour ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 04.02.09_039, name: Exposition, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.02.09_040, name: Schwierigkeitsgrad, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.02.09_046, name: Grat, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.02.09_049, name: Tritt, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.02.09_050, name: Griff, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.02.09_051, name: Steinschlag, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_052, name: Bergwacht, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_053, name: Bergrettung, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_054, name: Alpenverein, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_055, name: DAV, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_056, name: Schutzhütte, aliase: [ Schutzhutte ], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_057, name: Alpenhütte, aliase: [ Alpenhutte ], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_058, name: Biwakschachtel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_059, name: Notbiwak, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_060, name: Gipfelsturm, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_061, name: Gipfelgrat, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_062, name: Nordwand, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_063, name: Steilwand, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_064, name: Überhang, aliase: [ Uberhang ], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_065, name: Riss, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_066, name: Kante, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_067, name: Platte, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_068, name: Schneefeld, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_069, name: Gletscherbruch, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_070, name: Eisbruch, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_071, name: Wechte, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_072, name: Lawinenschaufel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_073, name: Lawinensonde, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_074, name: Lawinenairbag, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_075, name: Lawinenlagebericht, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_076, name: Kletterhelm, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_077, name: Bergschuhe, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_078, name: Kletterschuhe, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_079, name: Chalkbag, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_080, name: Magnesia, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_081, name: Klemmkeil, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_082, name: Friend, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_083, name: Bohrhaken, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_084, name: Normalhaken, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_085, name: Reepschnur, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_086, name: Prusikknoten, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_087, name: Mastwurf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_088, name: Halbmastwurf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_089, name: Sackstich, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_090, name: Flaschenzug, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_091, name: Seilkommando, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_092, name: Klettersteigset, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_093, name: Stirnlampe, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_094, name: Rettungsdecke, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_095, name: Wetterumschwung, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_096, name: Höhenlager, aliase: [ Hohenlager ], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_097, name: Basislager, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_098, name: Sherpa, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_099, name: Free Solo, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.02.09_100, name: Erstbesteigung, aliase: [], pv_monat: null, status: Aktivno }

@@ -1,0 +1,269 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 04.05.12
+edition: "01"
+gruppe: "04"
+untergruppe: "04.05"
+frage: Nenne einen Nationalpark in Europa oder der Welt.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 04 Seen, Berge & Natur - prosirena verzija.xlsx#04.05
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne einen Nationalpark in Europa oder der Welt.
+entstanden:
+  aus: 04.05.04
+  prolaz: p1
+antworten:
+  - { code: 04.05.12_122, name: Nationalpark Riesengebirge, aliase: [ Riesengebirge ], artikel: Riesengebirge, pv_monat: 7635, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_001, name: Yellowstone-Nationalpark, aliase: [ Yellowstone ], pv_monat: 6570, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_143, name: Nationalpark Olymp, aliase: [ Olymp ], artikel: Olymp, pv_monat: 5505, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_096, name: Nationalpark Hohe Tatra, aliase: [ Hohe Tatra ], artikel: Hohe Tatra, pv_monat: 5250, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 04.05.12_002, name: Grand-Canyon-Nationalpark, aliase: [ Grand-Canyon ], artikel: Grand Canyon, pv_monat: 4290, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_159, name: Nationalpark Kurische Nehrung, aliase: [ Kurische Nehrung ], artikel: Kurische Nehrung, pv_monat: 3780, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_003, name: Yosemite-Nationalpark, aliase: [ Yosemite ], pv_monat: 3540, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_004, name: Kruger-Nationalpark, aliase: [ Kruger ], pv_monat: 3510, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_037, name: Everglades-Nationalpark, aliase: [ Everglades ], pv_monat: 3195, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_005, name: Serengeti-Nationalpark, aliase: [ Serengeti ], artikel: Serengeti, pv_monat: 3000, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_034, name: Death-Valley-Nationalpark, aliase: [ Death-Valley ], pv_monat: 2970, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_032, name: Bryce-Canyon-Nationalpark, aliase: [ Bryce-Canyon ], pv_monat: 2055, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_238, name: Cotopaxi-Nationalpark, aliase: [ Cotopaxi ], artikel: Cotopaxi, pv_monat: 1905, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_149, name: Dartmoor-Nationalpark, aliase: [ Dartmoor ], artikel: Dartmoor, pv_monat: 1425, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_229, name: Lençóis-Maranhenses-Nationalpark, aliase: [ Lençóis Maranhenses ], artikel: Nationalpark Lençóis Maranhenses, pv_monat: 1395, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_072, name: Tikal-Nationalpark, aliase: [ Tikal ], artikel: Tikal, pv_monat: 1380, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 04.05.12_071, name: Zhangjiajie-Nationalpark, aliase: [ Zhangjiajie ], artikel: Zhangjiajie, pv_monat: 1230, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 04.05.12_006, name: Banff-Nationalpark, aliase: [ Banff ], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_035, name: Joshua-Tree-Nationalpark, aliase: [ Joshua-Tree ], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_007, name: Etosha-Nationalpark, aliase: [ Etosha ], pv_monat: 1125, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_097, name: Nationalpark Bayerischer Wald, aliase: [ Bayerischer Wald ], pv_monat: 1110, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_040, name: Denali-Nationalpark, aliase: [ Denali ], pv_monat: 1065, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_008, name: Nationalpark Krka, aliase: [ Krka ], pv_monat: 1005, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_144, name: Nationalpark Samaria, aliase: [ Samaria-Schlucht, Samaria ], artikel: Samaria-Schlucht, pv_monat: 1005, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_028, name: Thingvellir-Nationalpark, aliase: [ Thingvellir ], artikel: Þingvellir, pv_monat: 990, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 04.05.12_173, name: White-Sands-Nationalpark, aliase: [ White Sands ], pv_monat: 990, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_009, name: Nationalpark Timanfaya, aliase: [ Timanfaya ], pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_031, name: Zion-Nationalpark, aliase: [ Zion ], pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_121, name: Białowieża-Nationalpark, aliase: [ Białowieża, Bialowieza ], pv_monat: 960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_081, name: Nationalpark Hardangervidda, aliase: [ Hardangervidda ], artikel: Hardangervidda, pv_monat: 930, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 04.05.12_148, name: Nationalpark Brijuni, aliase: [ Brijuni ], artikel: Brijuni, pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_165, name: Redwood-Nationalpark, aliase: [ Redwood ], pv_monat: 915, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_164, name: Mesa-Verde-Nationalpark, aliase: [ Mesa Verde ], pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_100, name: Nationalpark Harz, aliase: [ Harz ], pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_010, name: Nationalpark Hohe Tauern, aliase: [ Hohe Tauern ], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_201, name: Khao-Sok-Nationalpark, aliase: [ Khao Sok ], artikel: Nationalpark Khao Sok, pv_monat: 810, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_039, name: Grand-Teton-Nationalpark, aliase: [ Grand-Teton ], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_139, name: Nationalpark Cilento, aliase: [ Cilento ], artikel: Cilento, pv_monat: 780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_011, name: Kakadu-Nationalpark, aliase: [ Kakadu ], pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_106, name: Nationalpark Kellerwald-Edersee, aliase: [ Kellerwald-Edersee ], pv_monat: 735, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_012, name: Jasper-Nationalpark, aliase: [ Jasper ], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_101, name: Nationalpark Eifel, aliase: [ Eifel ], pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_045, name: Badlands-Nationalpark, aliase: [ Badlands ], pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_036, name: Sequoia-Nationalpark, aliase: [ Sequoia ], artikel: Sequoia-Nationalpark und Kings-Canyon-Nationalpark, pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_166, name: Kings-Canyon-Nationalpark, aliase: [ Kings Canyon ], artikel: Sequoia-Nationalpark und Kings-Canyon-Nationalpark, pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_030, name: Nationalpark Jotunheimen, aliase: [ Jotunheimen ], artikel: Jotunheimen, pv_monat: 660, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 04.05.12_099, name: Nationalpark Schwarzwald, aliase: [ Schwarzwald ], pv_monat: 660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_102, name: Nationalpark Hainich, aliase: [ Hainich ], pv_monat: 660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_240, name: Arenal-Nationalpark, aliase: [ Arenal ], artikel: Arenal, pv_monat: 660, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_042, name: Great-Smoky-Mountains-Nationalpark, aliase: [ Great-Smoky-Mountains ], pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_013, name: Nationalpark Sarek, aliase: [ Sarek ], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_168, name: Mammoth-Cave-Nationalpark, aliase: [ Mammoth Cave ], pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_206, name: Kinabalu-Nationalpark, aliase: [ Kinabalu ], artikel: Kinabalu, pv_monat: 630, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_033, name: Arches-Nationalpark, aliase: [ Arches ], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_043, name: Acadia-Nationalpark, aliase: [ Acadia ], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_178, name: Big-Bend-Nationalpark, aliase: [ Big Bend ], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_077, name: Snowdonia-Nationalpark, aliase: [ Snowdonia ], artikel: Eryri-Nationalpark, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_104, name: Nationalpark Sächsische Schweiz, aliase: [ Sächsische Schweiz ], pv_monat: 555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_103, name: Nationalpark Jasmund, aliase: [ Jasmund ], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_014, name: Nationalpark Triglav, aliase: [ Triglav ], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_098, name: Nationalpark Berchtesgaden, aliase: [ Berchtesgaden ], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_108, name: Nationalpark Schleswig-Holsteinisches Wattenmeer, aliase: [ Schleswig-Holsteinisches Wattenmeer ], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_131, name: Nationalpark De Hoge Veluwe, aliase: [ De Hoge Veluwe, Hoge Veluwe ], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_171, name: Mount-Rainier-Nationalpark, aliase: [ Mount Rainier ], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_113, name: Nationalpark Donau-Auen, aliase: [ Donau-Auen ], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_118, name: Schweizerischer Nationalpark, aliase: [ Schweizer Nationalpark ], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_123, name: Nationalpark Bieszczady, aliase: [ Bieszczady ], artikel: Bieszczady, pv_monat: 480, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_054, name: Tarangire-Nationalpark, aliase: [ Tarangire ], pv_monat: 465, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_015, name: Chobe-Nationalpark, aliase: [ Chobe ], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_068, name: Chitwan-Nationalpark, aliase: [ Chitwan ], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_085, name: Nationalpark Doñana, aliase: [ Doñana ], artikel: Nationalpark Coto de Doñana, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_105, name: Nationalpark Müritz, aliase: [ Müritz ], artikel: Müritz-Nationalpark, pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_107, name: Nationalpark Hunsrück-Hochwald, aliase: [ Hunsrück-Hochwald ], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_111, name: Nationalpark Vorpommersche Boddenlandschaft, aliase: [ Vorpommersche Boddenlandschaft ], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_114, name: Nationalpark Kalkalpen, aliase: [ Kalkalpen ], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_041, name: Rocky-Mountain-Nationalpark, aliase: [ Rocky-Mountain ], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_167, name: Carlsbad-Caverns-Nationalpark, aliase: [ Carlsbad Caverns ], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_044, name: Olympic-Nationalpark, aliase: [ Olympic ], pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_052, name: Amboseli-Nationalpark, aliase: [ Amboseli ], pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_059, name: Tongariro-Nationalpark, aliase: [ Tongariro ], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_169, name: Shenandoah-Nationalpark, aliase: [ Shenandoah ], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_109, name: Nationalpark Niedersächsisches Wattenmeer, aliase: [ Niedersächsisches Wattenmeer ], pv_monat: 345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_127, name: Nationalpark Hortobágy, aliase: [ Hortobágy ], pv_monat: 345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_079, name: Peak-District-Nationalpark, aliase: [ Peak-District ], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_115, name: Nationalpark Gesäuse, aliase: [ Gesäuse ], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_141, name: Nationalpark Caldera de Taburiente, aliase: [ Caldera de Taburiente ], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_142, name: Nationalpark Peneda-Gerês, aliase: [ Peneda-Gerês ], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_177, name: Petrified-Forest-Nationalpark, aliase: [ Petrified Forest ], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_235, name: Nahuel-Huapi-Nationalpark, aliase: [ Nahuel Huapi ], artikel: Nahuel Huapi, pv_monat: 330, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_094, name: Nationalpark Durmitor, aliase: [ Durmitor ], artikel: Durmitor, pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_016, name: Uluru-Kata-Tjuta-Nationalpark, aliase: [ Uluru-Kata-Tjuta ], artikel: Uluṟu-Kata-Tjuṯa-Nationalpark, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_017, name: Nationalpark Gran Paradiso, aliase: [ Gran Paradiso ], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_025, name: Iguazú-Nationalpark, aliase: [ Iguazú ], artikel: Rio Iguaçu, pv_monat: 300, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 04.05.12_078, name: Cairngorms-Nationalpark, aliase: [ Cairngorms ], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_090, name: Nationalpark Mercantour, aliase: [ Mercantour ], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_091, name: Nationalpark Paklenica, aliase: [ Paklenica ], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_182, name: Wood-Buffalo-Nationalpark, aliase: [ Wood Buffalo ], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_018, name: Komodo-Nationalpark, aliase: [ Komodo ], artikel: Nationalpark Komodo, pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_019, name: Fiordland-Nationalpark, aliase: [ Fiordland ], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_116, name: Nationalpark Thayatal, aliase: [ Thayatal ], pv_monat: 285, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_202, name: Khao-Yai-Nationalpark, aliase: [ Khao Yai ], artikel: Nationalpark Khao Yai, pv_monat: 285, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_073, name: Manuel-Antonio-Nationalpark, aliase: [ Manuel-Antonio ], artikel: Nationalpark Manuel Antonio, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_112, name: Nationalpark Unteres Odertal, aliase: [ Unteres Odertal ], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_120, name: Nationalpark Šumava, aliase: [ Šumava, Sumava ], artikel: Biosphärenreservat Šumava, pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_140, name: Nationalpark Garajonay, aliase: [ Garajonay ], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_194, name: Virunga-Nationalpark, aliase: [ Virunga ], artikel: Nationalpark Virunga, pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_230, name: Chapada-Diamantina-Nationalpark, aliase: [ Chapada Diamantina ], artikel: Chapada Diamantina, pv_monat: 270, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_020, name: Nationalpark Cinque Terre, aliase: [ Cinque Terre ], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_046, name: Canyonlands-Nationalpark, aliase: [ Canyonlands ], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_069, name: Sagarmatha-Nationalpark, aliase: [ Sagarmatha ], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_083, name: Nationalpark Picos de Europa, aliase: [ Picos de Europa ], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_084, name: Nationalpark Ordesa y Monte Perdido, aliase: [ Ordesa y Monte Perdido ], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_117, name: Nationalpark Neusiedler See-Seewinkel, aliase: [ Neusiedler See-Seewinkel ], artikel: Kulturlandschaft Fertő/Neusiedler See, pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_150, name: Exmoor-Nationalpark, aliase: [ Exmoor ], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_192, name: Kgalagadi-Transfrontier-Nationalpark, aliase: [ Kgalagadi ], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_205, name: Taman Negara, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_207, name: Phong-Nha-Ke-Bang-Nationalpark, aliase: [ Phong Nha-Ke Bang ], artikel: Phong Nha-Kẻ Bàng, pv_monat: 240, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_212, name: Gir-Nationalpark, aliase: [ Gir ], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_214, name: Yala-Nationalpark, aliase: [ Yala ], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_067, name: Kaziranga-Nationalpark, aliase: [ Kaziranga ], pv_monat: 225, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_137, name: Nationalpark Gargano, aliase: [ Gargano ], pv_monat: 225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_152, name: Brecon-Beacons-Nationalpark, aliase: [ Brecon Beacons ], artikel: Bannau-Brycheiniog-Nationalpark, pv_monat: 225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_193, name: Pilanesberg-Nationalpark, aliase: [ Pilanesberg ], pv_monat: 225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_070, name: Fuji-Hakone-Izu-Nationalpark, aliase: [ Fuji-Hakone-Izu ], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_080, name: Nationalpark Abisko, aliase: [ Abisko ], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_110, name: Nationalpark Hamburgisches Wattenmeer, aliase: [ Hamburgisches Wattenmeer ], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_124, name: Słowiński-Nationalpark, aliase: [ Slowinski-Nationalpark ], artikel: Slowinzischer Nationalpark, pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_135, name: Nationalpark Cevennen, aliase: [ Cevennen ], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_172, name: Saguaro-Nationalpark, aliase: [ Saguaro ], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_174, name: Glacier-Bay-Nationalpark, aliase: [ Glacier Bay ], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_228, name: Canaima-Nationalpark, aliase: [ Canaima ], artikel: Nationalpark Canaima, pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_233, name: Manú-Nationalpark, aliase: [ Manú, Manu ], artikel: Nationalpark Manú, pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_236, name: Tayrona-Nationalpark, aliase: [ Tayrona ], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_074, name: Corcovado-Nationalpark, aliase: [ Corcovado ], artikel: Nationalpark Corcovado, pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_089, name: Nationalpark Calanques, aliase: [ Calanques ], pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_021, name: Nationalpark Vatnajökull, aliase: [ Nationalpark Vatnajokull, Vatnajökull, Vatnajokull ], artikel: Vatnajökull-Nationalpark, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_047, name: Capitol-Reef-Nationalpark, aliase: [ Capitol-Reef ], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_049, name: Yoho-Nationalpark, aliase: [ Yoho ], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_063, name: Daintree-Nationalpark, aliase: [ Daintree ], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_065, name: Corbett-Nationalpark, aliase: [ Corbett ], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_082, name: Nationalpark Rondane, aliase: [ Rondane ], artikel: Rondane-Nationalpark, pv_monat: 180, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 04.05.12_145, name: Nationalpark Biogradska Gora, aliase: [ Biogradska Gora ], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_151, name: New-Forest-Nationalpark, aliase: [ New Forest ], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_156, name: Connemara-Nationalpark, aliase: [ Connemara ], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_170, name: Crater-Lake-Nationalpark, aliase: [ Crater Lake ], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_176, name: Katmai-Nationalpark, aliase: [ Katmai ], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_203, name: Gunung-Leuser-Nationalpark, aliase: [ Gunung Leuser ], artikel: Nationalpark Gunung Leuser, pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_220, name: Grampians-Nationalpark, aliase: [ Grampians ], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_231, name: Tijuca-Nationalpark, aliase: [ Tijuca ], artikel: Nationalpark Tijuca, pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_239, name: Tortuguero-Nationalpark, aliase: [ Tortuguero ], artikel: Nationalpark Tortuguero, pv_monat: 180, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_133, name: Nationalpark Écrins, aliase: [ Écrins, Ecrins ], pv_monat: 165, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_136, name: Nationalpark Abruzzen, aliase: [ Abruzzen ], artikel: "Nationalpark Abruzzen, Latium und Molise", pv_monat: 165, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_155, name: Killarney-Nationalpark, aliase: [ Killarney ], pv_monat: 165, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_048, name: Hawaii-Volcanoes-Nationalpark, aliase: [ Hawaii-Volcanoes ], artikel: Hawaiʻi-Volcanoes-Nationalpark, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_058, name: Namib-Naukluft-Nationalpark, aliase: [ Namib-Naukluft ], artikel: Namib-Naukluft-Park, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_062, name: Blue-Mountains-Nationalpark, aliase: [ Blue-Mountains ], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_092, name: Nationalpark Kornaten, aliase: [ Kornaten ], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_134, name: Nationalpark Vanoise, aliase: [ Vanoise ], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_158, name: Nationalpark Gauja, aliase: [ Gauja ], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_181, name: Kluane-Nationalpark, aliase: [ Kluane ], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_189, name: Murchison-Falls-Nationalpark, aliase: [ Murchison Falls ], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_119, name: Nationalpark Böhmische Schweiz, aliase: [ Böhmische Schweiz ], pv_monat: 135, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_180, name: Gros-Morne-Nationalpark, aliase: [ Gros Morne ], pv_monat: 135, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_196, name: Ruaha-Nationalpark, aliase: [ Ruaha ], pv_monat: 135, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_022, name: Kilimandscharo-Nationalpark, aliase: [ Kilimandscharo ], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_055, name: Hwange-Nationalpark, aliase: [ Hwange ], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_060, name: Abel-Tasman-Nationalpark, aliase: [ Abel-Tasman ], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_153, name: Pembrokeshire-Coast-Nationalpark, aliase: [ Pembrokeshire Coast ], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_157, name: Nationalpark Lahemaa, aliase: [ Lahemaa ], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_160, name: Nationalpark Göreme, aliase: [ Göreme ], artikel: Historischer Nationalpark Göreme, pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_179, name: Pacific-Rim-Nationalpark, aliase: [ Pacific Rim ], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_195, name: Simien-Nationalpark, aliase: [ Simien ], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_197, name: Lake-Manyara-Nationalpark, aliase: [ Lake Manyara ], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_050, name: Waterton-Lakes-Nationalpark, aliase: [ Waterton-Lakes ], pv_monat: 105, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_057, name: Tafelberg-Nationalpark, aliase: [ Tafelberg ], pv_monat: 105, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_147, name: Nationalpark Risnjak, aliase: [ Risnjak ], pv_monat: 105, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_086, name: Nationalpark Sierra Nevada, aliase: [ Sierra Nevada ], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_130, name: Nationalpark Thy, aliase: [ Thy ], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_162, name: Nationalpark Oulanka, aliase: [ Oulanka ], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_183, name: Kootenay-Nationalpark, aliase: [ Kootenay ], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_187, name: Lake-Nakuru-Nationalpark, aliase: [ Lake Nakuru ], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_188, name: Queen-Elizabeth-Nationalpark, aliase: [ Queen Elizabeth ], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_191, name: Mana-Pools-Nationalpark, aliase: [ Mana Pools ], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_199, name: Gorongosa-Nationalpark, aliase: [ Gorongosa ], artikel: Nationalpark Gorongosa, pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_200, name: Kafue-Nationalpark, aliase: [ Kafue ], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_204, name: Ujung-Kulon-Nationalpark, aliase: [ Ujung Kulon ], artikel: Ujung Kulon, pv_monat: 90, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_209, name: Nikkō-Nationalpark, aliase: [ Nikko ], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_213, name: Sundarbans-Nationalpark, aliase: [ Sundarbans ], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_221, name: Wilsons-Promontory-Nationalpark, aliase: [ Wilsons Promontory ], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_224, name: Karijini-Nationalpark, aliase: [ Karijini ], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_237, name: Yasuní-Nationalpark, aliase: [ Yasuní ], artikel: Nationalpark Yasuní, pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_088, name: Nationalpark Dolomiti Bellunesi, aliase: [ Dolomiti Bellunesi ], artikel: Nationalpark Belluneser Dolomiten, pv_monat: 60, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 04.05.12_093, name: Nationalpark Mljet, aliase: [ Mljet ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_095, name: Nationalpark Pirin, aliase: [ Pirin ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.05.12_125, name: Nationalpark Slowakisches Paradies, aliase: [ Slowakisches Paradies ], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_128, name: Nationalpark Retezat, aliase: [ Retezat ], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_132, name: Nationalpark Port-Cros, aliase: [ Port-Cros ], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_138, name: Nationalpark Vesuv, aliase: [ Vesuv ], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_146, name: Nationalpark Lovćen, aliase: [ Lovćen, Lovcen ], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_161, name: Nationalpark Urho Kekkonen, aliase: [ Urho Kekkonen ], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_163, name: Nationalpark Nuuksio, aliase: [ Nuuksio ], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_175, name: Kenai-Fjords-Nationalpark, aliase: [ Kenai Fjords ], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_186, name: Volcanoes-Nationalpark, aliase: [ Vulkan-Nationalpark ], artikel: Vulkan-Nationalpark, pv_monat: 60, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_208, name: Shiretoko-Nationalpark, aliase: [ Shiretoko ], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_210, name: Bandhavgarh-Nationalpark, aliase: [ Bandhavgarh ], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_211, name: Kanha-Nationalpark, aliase: [ Kanha ], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_215, name: Purnululu-Nationalpark, aliase: [ Purnululu ], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_219, name: Kosciuszko-Nationalpark, aliase: [ Kosciuszko ], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_222, name: Nitmiluk-Nationalpark, aliase: [ Nitmiluk ], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_223, name: Litchfield-Nationalpark, aliase: [ Litchfield ], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_225, name: Royal-Nationalpark, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_232, name: Huascarán-Nationalpark, aliase: [ Huascarán ], artikel: Nationalpark Huascarán, pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_234, name: Lauca-Nationalpark, aliase: [ Lauca ], artikel: Nationalpark Lauca, pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_129, name: Nationalpark Rila, aliase: [ Rila ], pv_monat: 45, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_216, name: Lamington-Nationalpark, aliase: [ Lamington ], pv_monat: 45, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_038, name: Glacier-Nationalpark, aliase: [ Glacier ], artikel: Glacier, pv_monat: 30, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 04.05.12_126, name: Nationalpark Aggtelek, aliase: [ Aggtelek ], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_184, name: Fundy-Nationalpark, aliase: [ Fundy ], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_198, name: Mount-Kenya-Nationalpark, aliase: [ Mount Kenya ], artikel: Nationalpark Mount Kenya, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_217, name: Freycinet-Nationalpark, aliase: [ Freycinet ], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_218, name: Cradle-Mountain-Lake-St-Clair-Nationalpark, aliase: [ Cradle Mountain ], artikel: Cradle-Mountain-Lake-St.-Clair-Nationalpark, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_227, name: Arthur's-Pass-Nationalpark, aliase: [ Arthur's Pass ], artikel: Arthur’s-Pass-Nationalpark, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_023, name: Torres-del-Paine-Nationalpark, aliase: [ Torres-del-Paine ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 04.05.12_024, name: Los-Glaciares-Nationalpark, aliase: [ Los-Glaciares ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 04.05.12_026, name: Galápagos-Nationalpark, aliase: [ Galápagos ], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 04.05.12_027, name: Plitvicer-Seen-Nationalpark, aliase: [ Plitvicer-Seen ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 04.05.12_029, name: Nationalpark Teide, aliase: [ Teide ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 04.05.12_051, name: Masai-Mara-Nationalpark, aliase: [ Masai-Mara ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 04.05.12_053, name: Tsavo-Nationalpark, aliase: [ Tsavo ], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.05.12_056, name: Addo-Elephant-Nationalpark, aliase: [ Addo-Elephant ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 04.05.12_061, name: Mount-Cook-Nationalpark, aliase: [ Mount-Cook ], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.05.12_064, name: Great-Barrier-Reef-Marine-Park, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 04.05.12_066, name: Ranthambore-Nationalpark, aliase: [ Ranthambore ], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.05.12_075, name: Tierra-del-Fuego-Nationalpark, aliase: [ Tierra-del-Fuego ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 04.05.12_076, name: Lake-District-Nationalpark, aliase: [ Lake-District ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 04.05.12_087, name: Nationalpark Stelvio, aliase: [ Stelvio ], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.05.12_154, name: Loch-Lomond-and-The-Trossachs-Nationalpark, aliase: [ Loch Lomond and The Trossachs ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_185, name: Bwindi-Nationalpark, aliase: [ Bwindi ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_190, name: South-Luangwa-Nationalpark, aliase: [ South Luangwa ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 04.05.12_226, name: Westland-Tai-Poutini-Nationalpark, aliase: [ Westland ], pv_monat: 150, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

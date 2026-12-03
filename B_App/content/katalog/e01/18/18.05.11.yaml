@@ -1,0 +1,293 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 18.05.11
+edition: "01"
+gruppe: "18"
+untergruppe: "18.05"
+frage: Nenne einen berühmten Fußballspieler.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 18 Fußball – Vereine, Stadien & Legenden - prosirena verzija.xlsx#18.05
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne einen berühmten Fußballspieler.
+entstanden:
+  aus: 18.05.04
+  prolaz: p1
+antworten:
+  - { code: 18.05.11_004, name: Cristiano Ronaldo, aliase: [], pv_monat: 58020, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_104, name: Manuel Neuer, aliase: [], pv_monat: 36855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_144, name: Joshua Kimmich, aliase: [], pv_monat: 32370, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_017, name: Harry Kane, aliase: [], pv_monat: 31080, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_003, name: Lionel Messi, aliase: [], pv_monat: 30105, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_204, name: Vincent Kompany, aliase: [], pv_monat: 29400, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_102, name: Lothar Matthäus, aliase: [], pv_monat: 26415, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_055, name: Lamine Yamal, aliase: [], pv_monat: 26295, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_005, name: Kylian Mbappé, aliase: [ Mbappe ], pv_monat: 21795, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_015, name: Erling Haaland, aliase: [], pv_monat: 21240, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_012, name: Robert Lewandowski, aliase: [], pv_monat: 19380, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_103, name: Miroslav Klose, aliase: [], pv_monat: 18435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_100, name: Franz Beckenbauer, aliase: [], pv_monat: 17475, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_105, name: Thomas Müller, aliase: [], pv_monat: 16965, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_009, name: Ronaldinho, aliase: [], pv_monat: 16935, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_118, name: Uli Hoeneß, aliase: [], pv_monat: 16695, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_145, name: Jamal Musiala, aliase: [], pv_monat: 16290, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_108, name: Bastian Schweinsteiger, aliase: [], pv_monat: 14940, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_002, name: Diego Maradona, aliase: [], pv_monat: 14775, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_138, name: Lukas Podolski, aliase: [], pv_monat: 14325, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_011, name: Zlatan Ibrahimović, aliase: [ Ibrahimovic ], pv_monat: 14160, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_057, name: Jude Bellingham, aliase: [], pv_monat: 13800, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_124, name: Michael Ballack, aliase: [], pv_monat: 13515, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_146, name: Florian Wirtz, aliase: [], pv_monat: 13425, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_109, name: Oliver Kahn, aliase: [], pv_monat: 13380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_006, name: Neymar, aliase: [], pv_monat: 12750, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_128, name: Mehmet Scholl, aliase: [], pv_monat: 12615, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_122, name: Rudi Völler, aliase: [], pv_monat: 12390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_008, name: Ronaldo Nazário, aliase: [], artikel: "Ronaldo (Fußballspieler, 1976)", pv_monat: 12345, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_135, name: Mario Götze, aliase: [], pv_monat: 12285, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_107, name: Philipp Lahm, aliase: [], pv_monat: 11850, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_175, name: Xabi Alonso, aliase: [], pv_monat: 11745, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_101, name: Gerd Müller, aliase: [], pv_monat: 11430, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_106, name: Toni Kroos, aliase: [], pv_monat: 11400, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_123, name: Matthias Sammer, aliase: [], pv_monat: 11265, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_007, name: Zinédine Zidane, aliase: [ Zidane ], pv_monat: 10815, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_140, name: Mats Hummels, aliase: [], pv_monat: 10800, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_153, name: David Alaba, aliase: [], pv_monat: 10710, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_134, name: Mesut Özil, aliase: [ Özil ], pv_monat: 10575, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_120, name: Andreas Brehme, aliase: [], pv_monat: 10560, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_113, name: Karl-Heinz Rummenigge, aliase: [], pv_monat: 10530, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_010, name: David Beckham, aliase: [], pv_monat: 10365, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_116, name: Günter Netzer, aliase: [], pv_monat: 9195, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_114, name: Sepp Maier, aliase: [], pv_monat: 9075, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_001, name: Pelé, aliase: [], pv_monat: 8790, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_141, name: Jérôme Boateng, aliase: [], pv_monat: 8640, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_121, name: Jürgen Klinsmann, aliase: [], pv_monat: 8385, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_147, name: Kai Havertz, aliase: [], pv_monat: 8175, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_115, name: Paul Breitner, aliase: [], pv_monat: 8100, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_148, name: Leroy Sané, aliase: [], pv_monat: 7965, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_150, name: Antonio Rüdiger, aliase: [], pv_monat: 7725, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_255, name: Giulia Gwinn, aliase: [], pv_monat: 7695, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_154, name: Marko Arnautović, aliase: [ Arnautovic ], pv_monat: 7680, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_129, name: Pierre Littbarski, aliase: [], pv_monat: 7665, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_184, name: Franck Ribéry, aliase: [ Ribery ], pv_monat: 7515, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_064, name: Wayne Rooney, aliase: [], pv_monat: 7260, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_014, name: Luka Modrić, aliase: [ Modric ], pv_monat: 7245, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_151, name: Marc-André ter Stegen, aliase: [], pv_monat: 7185, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_016, name: Mohamed Salah, aliase: [], pv_monat: 7155, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_127, name: Stefan Effenberg, aliase: [], pv_monat: 7005, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_018, name: Johan Cruyff, aliase: [], pv_monat: 6720, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_056, name: Vinícius Júnior, aliase: [], pv_monat: 6705, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_133, name: Jens Lehmann, aliase: [], pv_monat: 6705, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_152, name: Timo Werner, aliase: [], pv_monat: 6540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_119, name: Berti Vogts, aliase: [], pv_monat: 6495, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_137, name: Marco Reus, aliase: [], pv_monat: 6465, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_110, name: Uwe Seeler, aliase: [], pv_monat: 6420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_023, name: Thierry Henry, aliase: [], pv_monat: 6240, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_143, name: Mario Gómez, aliase: [], pv_monat: 5985, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_139, name: Per Mertesacker, aliase: [], pv_monat: 5700, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_131, name: Bernd Schuster, aliase: [], pv_monat: 5685, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_250, name: Alexandra Popp, aliase: [], pv_monat: 5655, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_142, name: Sami Khedira, aliase: [], pv_monat: 5640, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_188, name: Ousmane Dembélé, aliase: [ Dembele ], pv_monat: 5535, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_013, name: Karim Benzema, aliase: [], pv_monat: 5445, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_149, name: Serge Gnabry, aliase: [], pv_monat: 5430, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_028, name: Gianluigi Buffon, aliase: [], pv_monat: 5280, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_136, name: Ilkay Gündoğan, aliase: [], artikel: İlkay Gündoğan, pv_monat: 5175, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_126, name: Thomas Häßler, aliase: [], pv_monat: 5130, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_125, name: Andreas Möller, aliase: [], pv_monat: 4935, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_211, name: Edin Džeko, aliase: [], pv_monat: 4935, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_054, name: Rodri, aliase: [], pv_monat: 4770, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_090, name: Arjen Robben, aliase: [], pv_monat: 4770, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_111, name: Fritz Walter, aliase: [], pv_monat: 4725, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_132, name: Harald Schumacher, aliase: [ Toni Schumacher ], artikel: "Toni Schumacher (Fußballspieler, 1954)", pv_monat: 4710, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_157, name: Toni Polster, aliase: [], pv_monat: 4695, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_026, name: Sergio Ramos, aliase: [], pv_monat: 4650, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_077, name: Gerard Piqué, aliase: [], pv_monat: 4635, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_072, name: Antoine Griezmann, aliase: [], pv_monat: 4620, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_027, name: Paolo Maldini, aliase: [], pv_monat: 4605, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_058, name: Kevin De Bruyne, aliase: [], pv_monat: 4545, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_130, name: Jürgen Kohler, aliase: [], pv_monat: 4545, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_075, name: Virgil van Dijk, aliase: [], pv_monat: 4410, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_069, name: Lew Jaschin, aliase: [], artikel: Lew Iwanowitsch Jaschin, pv_monat: 4320, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_047, name: Francesco Totti, aliase: [], pv_monat: 4275, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_073, name: Paul Pogba, aliase: [], pv_monat: 4215, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_036, name: Luís Figo, aliase: [], pv_monat: 4155, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_163, name: Kevin Keegan, aliase: [], pv_monat: 4140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_082, name: Eric Cantona, aliase: [], artikel: Éric Cantona, pv_monat: 4110, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_254, name: Lena Oberdorf, aliase: [], pv_monat: 4080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_093, name: Gianluigi Donnarumma, aliase: [], pv_monat: 4050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_068, name: Gareth Bale, aliase: [], pv_monat: 4020, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_074, name: N'Golo Kanté, aliase: [], artikel: N’Golo Kanté, pv_monat: 4005, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_158, name: Granit Xhaka, aliase: [], pv_monat: 3975, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_030, name: Kaká, aliase: [], pv_monat: 3915, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_261, name: Alexia Putellas, aliase: [], pv_monat: 3810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_159, name: Xherdan Shaqiri, aliase: [], pv_monat: 3720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_112, name: Helmut Rahn, aliase: [], pv_monat: 3450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_203, name: Romelu Lukaku, aliase: [], pv_monat: 3450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_241, name: Jay-Jay Okocha, aliase: [], pv_monat: 3435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_249, name: Birgit Prinz, aliase: [], pv_monat: 3420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_076, name: Thibaut Courtois, aliase: [], pv_monat: 3405, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_029, name: Roberto Baggio, aliase: [], pv_monat: 3285, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_117, name: Wolfgang Overath, aliase: [], pv_monat: 3255, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_020, name: Ferenc Puskás, aliase: [], pv_monat: 3240, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 18.05.11_063, name: Sadio Mané, aliase: [], pv_monat: 3210, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_243, name: Achraf Hakimi, aliase: [], pv_monat: 3120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_160, name: Michael Owen, aliase: [], pv_monat: 3045, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_059, name: Eden Hazard, aliase: [], pv_monat: 3015, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_025, name: Xavi Hernández, aliase: [], artikel: Xavi, pv_monat: 2940, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_032, name: Marco van Basten, aliase: [], pv_monat: 2940, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_065, name: Steven Gerrard, aliase: [], pv_monat: 2940, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_176, name: Cesc Fàbregas, aliase: [], pv_monat: 2940, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_167, name: Paul Gascoigne, aliase: [], pv_monat: 2895, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_033, name: Ruud Gullit, aliase: [], pv_monat: 2850, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_038, name: Roberto Carlos, aliase: [], pv_monat: 2850, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_041, name: Romário, aliase: [], pv_monat: 2850, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_155, name: Hans Krankl, aliase: [], pv_monat: 2835, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_061, name: Samuel Eto'o, aliase: [], artikel: Samuel Eto’o, pv_monat: 2775, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_201, name: Ruud van Nistelrooy, aliase: [], pv_monat: 2730, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_062, name: George Weah, aliase: [], pv_monat: 2715, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_019, name: Alfredo Di Stéfano, aliase: [], pv_monat: 2685, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_022, name: George Best, aliase: [], pv_monat: 2595, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 18.05.11_070, name: Andrij Schewtschenko, aliase: [], pv_monat: 2595, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_071, name: Son Heung-min, aliase: [], pv_monat: 2595, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_173, name: Fernando Torres, aliase: [], pv_monat: 2550, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_262, name: Aitana Bonmatí, aliase: [], pv_monat: 2535, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_156, name: Herbert Prohaska, aliase: [], pv_monat: 2505, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_192, name: Didier Deschamps, aliase: [], pv_monat: 2505, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_229, name: Emiliano Martínez, aliase: [], pv_monat: 2475, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_024, name: Andrés Iniesta, aliase: [], pv_monat: 2460, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_040, name: Rivaldo, aliase: [], pv_monat: 2460, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_051, name: Iker Casillas, aliase: [], pv_monat: 2430, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_210, name: Petr Čech, aliase: [], pv_monat: 2430, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_021, name: Michel Platini, aliase: [], pv_monat: 2415, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_060, name: Didier Drogba, aliase: [], pv_monat: 2415, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_098, name: Pedri, aliase: [], pv_monat: 2415, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_048, name: Alessandro Del Piero, aliase: [], pv_monat: 2370, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_034, name: Frank Rijkaard, aliase: [], pv_monat: 2340, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_050, name: Franco Baresi, aliase: [], pv_monat: 2325, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_197, name: Clarence Seedorf, aliase: [], pv_monat: 2280, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_170, name: Marcus Rashford, aliase: [], pv_monat: 2265, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_046, name: Andrea Pirlo, aliase: [], pv_monat: 2250, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_232, name: Paulo Dybala, aliase: [], pv_monat: 2235, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_205, name: Davor Šuker, aliase: [], pv_monat: 2175, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_037, name: Eusébio, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_049, name: Fabio Cannavaro, aliase: [], pv_monat: 2115, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_161, name: Alan Shearer, aliase: [], pv_monat: 2115, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_045, name: Ángel Di María, aliase: [], pv_monat: 2070, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_066, name: Frank Lampard, aliase: [], pv_monat: 2070, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_083, name: Ryan Giggs, aliase: [], pv_monat: 2040, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_087, name: Gheorghe Hagi, aliase: [], pv_monat: 2025, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_219, name: Alisson Becker, aliase: [], artikel: Alisson, pv_monat: 2010, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_178, name: Dino Zoff, aliase: [], pv_monat: 1995, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_208, name: Mario Mandžukić, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_044, name: Gabriel Batistuta, aliase: [], pv_monat: 1965, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_186, name: Olivier Giroud, aliase: [], pv_monat: 1935, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_088, name: Peter Schmeichel, aliase: [], pv_monat: 1920, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_035, name: Dennis Bergkamp, aliase: [], pv_monat: 1890, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_092, name: Robin van Persie, aliase: [], pv_monat: 1890, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_251, name: Nadine Angerer, aliase: [], pv_monat: 1875, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_191, name: Jean-Pierre Papin, aliase: [], pv_monat: 1845, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_067, name: Bobby Charlton, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_212, name: Hakan Şükür, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_171, name: Declan Rice, aliase: [], pv_monat: 1815, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_240, name: Arturo Vidal, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_085, name: Patrick Vieira, aliase: [], pv_monat: 1785, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_209, name: Pavel Nedvěd, aliase: [], pv_monat: 1770, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_081, name: Dani Alves, aliase: [], pv_monat: 1755, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_199, name: Edwin van der Sar, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_221, name: Roberto Firmino, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_039, name: Cafu, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_202, name: Frenkie de Jong, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_236, name: James Rodríguez, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_172, name: Jack Grealish, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_227, name: Carlos Tevez, aliase: [], artikel: Carlos Tévez, pv_monat: 1635, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_053, name: Carles Puyol, aliase: [], pv_monat: 1605, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_042, name: Zico, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_180, name: Christian Vieri, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_220, name: Philippe Coutinho, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_094, name: Sergio Agüero, aliase: [], pv_monat: 1560, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_198, name: Patrick Kluivert, aliase: [], pv_monat: 1560, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_247, name: Christian Pulisic, aliase: [], pv_monat: 1560, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_091, name: Wesley Sneijder, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_181, name: Filippo Inzaghi, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_231, name: Lautaro Martínez, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_099, name: Raheem Sterling, aliase: [], pv_monat: 1485, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_162, name: Gary Lineker, aliase: [], pv_monat: 1485, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_224, name: Mario Kempes, aliase: [], pv_monat: 1455, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_182, name: Gianluca Vialli, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_253, name: Dzsenifer Marozsán, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_193, name: Lilian Thuram, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_079, name: Edinson Cavani, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_089, name: Michael Laudrup, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_043, name: Garrincha, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.11_084, name: Paul Scholes, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_174, name: David Villa, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_230, name: Julián Álvarez, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_164, name: Kenny Dalglish, aliase: [], pv_monat: 1245, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_233, name: Diego Forlán, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_206, name: Ivan Rakitić, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_078, name: Sergio Busquets, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_096, name: Bukayo Saka, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_166, name: Stanley Matthews, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_242, name: Yaya Touré, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_169, name: Rio Ferdinand, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_194, name: Marcel Desailly, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_235, name: Carlos Valderrama, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_080, name: Thiago Silva, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_097, name: Phil Foden, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_179, name: Alessandro Nesta, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_213, name: Oleg Blochin, aliase: [], artikel: Oleh Blochin, pv_monat: 1080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_226, name: Juan Román Riquelme, aliase: [ Riquelme ], pv_monat: 1080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_200, name: Johan Neeskens, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_252, name: Célia Šašić, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_257, name: Megan Rapinoe, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_196, name: David Trezeguet, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_218, name: Casemiro, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_187, name: Hugo Lloris, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_237, name: Radamel Falcao, aliase: [], artikel: Falcao (Fußballspieler), pv_monat: 960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_239, name: Alexis Sánchez, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_095, name: Bobby Moore, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_185, name: Claude Makélélé, aliase: [ Makelele ], pv_monat: 855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_195, name: Laurent Blanc, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_228, name: Javier Mascherano, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_244, name: Riyad Mahrez, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_259, name: Mia Hamm, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_168, name: John Terry, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_238, name: Hugo Sánchez, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_190, name: Raymond Kopa, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_215, name: Bebeto, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_225, name: Javier Zanetti, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_207, name: Zvonimir Boban, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_258, name: Alex Morgan, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_189, name: Just Fontaine, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_248, name: Landon Donovan, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_165, name: Gordon Banks, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_183, name: Gianfranco Zola, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_263, name: Ada Hegerberg, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_223, name: Rivelino, aliase: [], artikel: Roberto Rivelino, pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_234, name: Enzo Francescoli, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_222, name: Jairzinho, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_245, name: Hidetoshi Nakata, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_246, name: Park Ji-sung, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_260, name: Abby Wambach, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_216, name: Adriano, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_217, name: Marcelo, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_031, name: Luis Suárez, aliase: [], pv_monat: 9000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 18.05.11_052, name: Raúl, aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 18.05.11_086, name: Hristo Stoitschkow, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_177, name: Paolo Rossi, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_214, name: Sócrates, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_256, name: Marta, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 18.05.11_264, name: Sam Kerr, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

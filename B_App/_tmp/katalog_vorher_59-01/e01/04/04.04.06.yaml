@@ -1,0 +1,69 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 04.04.06
+edition: "01"
+gruppe: "04"
+untergruppe: "04.04"
+frage: Nenne ein Mittelgebirge in Mittel- oder Ostdeutschland.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 04 Seen, Berge & Natur - prosirena verzija.xlsx#04.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 5
+frage_quelle: Nenne ein Mittelgebirge in Mittel- oder Ostdeutschland.
+antworten:
+  - { code: 04.04.06_032, name: Unterharz, aliase: [], artikel: Harz (Mittelgebirge), pv_monat: 16380, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.06_001, name: Erzgebirge, aliase: [], pv_monat: 11250, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.06_006, name: Sächsische Schweiz, aliase: [ Sachsische Schweiz ], pv_monat: 9060, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.06_028, name: Rhön, aliase: [ Rhon ], pv_monat: 8475, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.06_018, name: Riesengebirge, aliase: [], pv_monat: 7785, pv_quelle: wiki, status: Neaktivno }
+  - { code: 04.04.06_005, name: Kyffhäuser, aliase: [ Kyffhauser ], pv_monat: 6840, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 04.04.06_011, name: Vogtland, aliase: [], pv_monat: 6375, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.06_012, name: Fichtelgebirge, aliase: [], pv_monat: 6210, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.06_007, name: Elbsandsteingebirge, aliase: [], pv_monat: 4530, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.06_003, name: Thüringer Wald, aliase: [ Thuringer Wald ], pv_monat: 3240, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.06_030, name: Eichsfeld, aliase: [], pv_monat: 2220, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.06_009, name: Zittauer Gebirge, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 04.04.06_013, name: Fläming, aliase: [ Flaming ], pv_monat: 1740, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.06_017, name: Hoher Meißner, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.06_029, name: Frankenwald, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.06_004, name: Thüringer Schiefergebirge, aliase: [ Thuringer Schiefergebirge ], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.06_019, name: Hainich, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.06_015, name: Südharz, aliase: [ Sudharz ], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.06_008, name: Lausitzer Bergland, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.06_037, name: Oberlausitzer Bergland, aliase: [], artikel: Lausitzer Bergland, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.06_042, name: Märkische Schweiz, aliase: [ Markische Schweiz ], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.06_034, name: Osterzgebirge, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.06_014, name: Dübener Heide, aliase: [ Dubener Heide ], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.06_035, name: Westerzgebirge, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.06_016, name: Kaufunger Wald, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.06_025, name: Schmücke, aliase: [ Schmucke ], pv_monat: 345, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.06_033, name: Oberharz, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.06_040, name: Collmberg, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.06_038, name: Königshainer Berge, aliase: [ Konigshainer Berge ], pv_monat: 225, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.06_027, name: Hohe Schrecke, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.06_023, name: Hainleite, aliase: [], pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.06_021, name: Ohmgebirge, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.06_036, name: Mittleres Erzgebirge, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.06_041, name: Muskauer Faltenbogen, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.06_039, name: Hohburger Berge, aliase: [], pv_monat: 135, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.06_020, name: Dün, aliase: [ Dun ], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.06_010, name: Erzgebirgsvorland, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.06_024, name: Windleite, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.06_022, name: Bleicheröder Berge, aliase: [ Bleicheroder Berge ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.06_002, name: Harz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.04.06_026, name: Finne, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.04.06_031, name: Mansfelder Bergland, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 04.04.06_043, name: Rüdersdorfer Kalkberge, aliase: [ Rudersdorfer Kalkberge ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }

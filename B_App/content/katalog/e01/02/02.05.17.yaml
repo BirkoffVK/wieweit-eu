@@ -1,0 +1,84 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 02.05.17
+edition: "01"
+gruppe: "02"
+untergruppe: "02.05"
+frage: Nenne ein Land in Europa.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 02 DACH-Nachbarn & Europa - prosirena verzija.xlsx#02.05
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 7
+frage_quelle: Nenne ein Land in Europa.
+entstanden:
+  aus: 02.05.10
+  prolaz: p1
+antworten:
+  - { code: 02.05.17_022, name: Deutschland, aliase: [], pv_monat: 237930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.17_001, name: Österreich, aliase: [ Osterreich ], pv_monat: 82350, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.17_002, name: Schweiz, aliase: [], pv_monat: 76080, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.17_049, name: Russland, aliase: [], pv_monat: 68490, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.17_023, name: Frankreich, aliase: [], pv_monat: 58665, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.17_003, name: Ukraine, aliase: [], pv_monat: 48555, pv_quelle: wiki, status: Neaktivno }
+  - { code: 02.05.17_024, name: Italien, aliase: [], pv_monat: 47520, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.17_027, name: Polen, aliase: [], pv_monat: 45945, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.17_004, name: Liechtenstein, aliase: [], pv_monat: 43740, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.17_025, name: Spanien, aliase: [], pv_monat: 40695, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.17_028, name: Niederlande, aliase: [ Holland ], pv_monat: 39270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.17_005, name: Kasachstan, aliase: [], pv_monat: 39195, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.17_006, name: Tschechien, aliase: [], pv_monat: 38535, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.17_050, name: Türkei, aliase: [], pv_monat: 38385, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.17_007, name: Kosovo, aliase: [], pv_monat: 37920, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.17_040, name: Rumänien, aliase: [], pv_monat: 37365, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.17_048, name: Montenegro, aliase: [], pv_monat: 36735, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.17_045, name: Malta, aliase: [], pv_monat: 36675, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.17_032, name: Norwegen, aliase: [], pv_monat: 34290, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.17_021, name: Moldawien, aliase: [ Republik Moldau, Moldova ], artikel: Republik Moldau, pv_monat: 33915, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.17_008, name: Luxemburg, aliase: [], pv_monat: 33360, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.17_052, name: Georgien, aliase: [], pv_monat: 32850, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.17_047, name: Albanien, aliase: [], pv_monat: 32250, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.17_030, name: Dänemark, aliase: [], pv_monat: 31740, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.17_029, name: Belgien, aliase: [], pv_monat: 31650, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.17_031, name: Schweden, aliase: [], pv_monat: 31575, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.17_033, name: Finnland, aliase: [], pv_monat: 30360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.17_009, name: Serbien, aliase: [], pv_monat: 29400, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.17_010, name: Nordmazedonien, aliase: [], pv_monat: 28545, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.17_026, name: Portugal, aliase: [], pv_monat: 28230, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.17_038, name: Kroatien, aliase: [], pv_monat: 28155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.17_034, name: Island, aliase: [], pv_monat: 27450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.17_037, name: Griechenland, aliase: [], pv_monat: 27450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.17_011, name: Ungarn, aliase: [], pv_monat: 27375, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.17_042, name: Litauen, aliase: [], pv_monat: 27345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.17_035, name: Irland, aliase: [], pv_monat: 27135, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.17_012, name: Bosnien und Herzegowina, aliase: [], pv_monat: 27060, pv_quelle: wiki, status: Neaktivno }
+  - { code: 02.05.17_041, name: Bulgarien, aliase: [], pv_monat: 26820, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.17_013, name: Aserbaidschan, aliase: [], pv_monat: 26730, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.17_014, name: Armenien, aliase: [], pv_monat: 25665, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.17_015, name: Slowakei, aliase: [], pv_monat: 25440, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.17_039, name: Slowenien, aliase: [], pv_monat: 25080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.17_016, name: Belarus, aliase: [], pv_monat: 25005, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.17_044, name: Estland, aliase: [], pv_monat: 23880, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.17_017, name: San Marino, aliase: [], pv_monat: 23115, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.05.17_043, name: Lettland, aliase: [], pv_monat: 23010, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.17_036, name: Großbritannien, aliase: [ England, Vereinigtes Königreich ], artikel: England, pv_monat: 21090, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 02.05.17_051, name: Monaco, aliase: [], pv_monat: 20325, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.17_018, name: Andorra, aliase: [], pv_monat: 20250, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.17_019, name: Vatikanstadt, aliase: [ Vatikan ], pv_monat: 19410, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.05.17_053, name: Schottland, aliase: [], pv_monat: 19245, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.17_054, name: Wales, aliase: [], pv_monat: 14895, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.17_046, name: Zypern, aliase: [], pv_monat: 13725, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.17_055, name: Nordirland, aliase: [], pv_monat: 9930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.17_020, name: Moldau, aliase: [ Vltava ], pv_monat: 15000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }

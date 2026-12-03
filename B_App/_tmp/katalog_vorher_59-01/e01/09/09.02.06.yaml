@@ -1,0 +1,104 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 09.02.06
+edition: "01"
+gruppe: "09"
+untergruppe: "09.02"
+frage: Nenne einen bekannten Speisefisch oder Meeresfrüchte.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 09 Essen, Trinken & Supermarkt - prosirena verzija.xlsx#09.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne einen bekannten Speisefisch oder Meeresfrüchte.
+antworten:
+  - { code: 09.02.06_075, name: Krake, aliase: [], artikel: Kraken, pv_monat: 7965, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.02.06_003, name: Kabeljau, aliase: [], artikel: Atlantischer Kabeljau, pv_monat: 7470, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_012, name: Zander, aliase: [], pv_monat: 6930, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_013, name: Hecht, aliase: [], pv_monat: 6450, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_002, name: Thunfisch, aliase: [], artikel: Thunfische, pv_monat: 5760, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_037, name: Seeteufel, aliase: [], pv_monat: 5595, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_004, name: Seelachs, aliase: [], artikel: Köhler (Fisch), pv_monat: 5535, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_038, name: Schwertfisch, aliase: [], pv_monat: 5415, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_045, name: Lachsforelle, aliase: [], pv_monat: 5340, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_028, name: Tintenfisch, aliase: [], artikel: Tintenfische, pv_monat: 5220, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_055, name: Matjes, aliase: [], pv_monat: 5100, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_014, name: Karpfen, aliase: [], pv_monat: 4875, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_035, name: Schellfisch, aliase: [], pv_monat: 4710, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_058, name: Räucherlachs, aliase: [ Raucherlachs ], artikel: Lachse, pv_monat: 4560, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_039, name: Pangasius, aliase: [], pv_monat: 4500, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_023, name: Garnelen, aliase: [], artikel: Garnele, pv_monat: 4380, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_065, name: Shrimps, aliase: [], artikel: Garnele, pv_monat: 4380, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_017, name: Heilbutt, aliase: [], pv_monat: 4275, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_007, name: Makrele, aliase: [], pv_monat: 3975, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_074, name: Kaviar, aliase: [], pv_monat: 3675, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_005, name: Forelle, aliase: [], pv_monat: 3600, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_073, name: Seeigel, aliase: [], pv_monat: 3540, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_031, name: Hummer, aliase: [], pv_monat: 3420, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_077, name: Anchovis, aliase: [], pv_monat: 3375, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.02.06_025, name: Muscheln, aliase: [], pv_monat: 3240, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_050, name: Flussbarsch, aliase: [], pv_monat: 3135, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_024, name: Krabben, aliase: [], pv_monat: 3075, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_078, name: Rochen, aliase: [], pv_monat: 3075, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.02.06_008, name: Sardine, aliase: [], pv_monat: 2970, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_036, name: Seezunge, aliase: [], pv_monat: 2895, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_015, name: Rotbarsch, aliase: [], pv_monat: 2790, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_044, name: Regenbogenforelle, aliase: [], pv_monat: 2775, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_061, name: Knurrhahn, aliase: [], artikel: Knurrhähne, pv_monat: 2730, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_042, name: Saibling, aliase: [], artikel: Saiblinge, pv_monat: 2700, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_018, name: Steinbutt, aliase: [], pv_monat: 2625, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_043, name: Bachforelle, aliase: [], pv_monat: 2400, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_021, name: Flunder, aliase: [], pv_monat: 2370, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_056, name: Bismarckhering, aliase: [], pv_monat: 2370, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_057, name: Rollmops, aliase: [], pv_monat: 2280, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_032, name: Languste, aliase: [], artikel: Langusten, pv_monat: 2235, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_046, name: Felchen, aliase: [], artikel: Coregonus, pv_monat: 2235, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_048, name: Maräne, aliase: [ Marane ], artikel: Coregonus, pv_monat: 2235, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_033, name: Austern, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_026, name: Miesmuscheln, aliase: [], pv_monat: 2010, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_052, name: Brachse, aliase: [], artikel: Brasse (Fisch), pv_monat: 1905, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_051, name: Schleie, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_063, name: Scampi, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_059, name: Graved Lachs, aliase: [], pv_monat: 1605, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_041, name: Victoriabarsch, aliase: [], artikel: Nilbarsch, pv_monat: 1590, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_068, name: Kaisergranat, aliase: [], pv_monat: 1560, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_067, name: Flusskrebse, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_011, name: Wolfsbarsch, aliase: [], artikel: Wolfsbarsche, pv_monat: 1155, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_009, name: Sardelle, aliase: [], artikel: Europäische Sardelle, pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_069, name: Vongole, aliase: [], artikel: Venusmuscheln, pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_070, name: Venusmuscheln, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_064, name: Riesengarnelen, aliase: [], artikel: Gambas (Lebensmittel), pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_062, name: Meerbarbe, aliase: [], artikel: Meerbarben, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_071, name: Herzmuscheln, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.06_001, name: Lachs, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.02.06_006, name: Hering, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.02.06_010, name: Dorade, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.02.06_016, name: Scholle, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.02.06_019, name: Aal, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 09.02.06_020, name: Wels, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 09.02.06_022, name: Seehecht, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.02.06_027, name: Jakobsmuscheln, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.06_029, name: Oktopus, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.02.06_030, name: Calamari, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.02.06_034, name: Dorsch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.02.06_040, name: Tilapia, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.02.06_047, name: Renke, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.02.06_049, name: Barsch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.02.06_053, name: Stör, aliase: [ Stor ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.02.06_054, name: Sprotte, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.02.06_060, name: Red Snapper, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.02.06_066, name: Nordseekrabben, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.06_072, name: Sepia, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.02.06_076, name: Krebs, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

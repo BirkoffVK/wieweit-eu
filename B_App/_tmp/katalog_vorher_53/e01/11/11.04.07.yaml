@@ -1,0 +1,97 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 11.04.07
+edition: "01"
+gruppe: "11"
+untergruppe: "11.04"
+frage: Nenne eine alternative Heilmethode.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 11 Gesundheit, Medizin & Körperpflege - prosirena verzija.xlsx#11.04
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne eine alternative Heilmethode.
+antworten:
+  - { code: 11.04.07_001, name: Akupunktur, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_002, name: Homöopathie, aliase: [ Homoopathie ], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_003, name: Osteopathie, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_004, name: Chiropraktik, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_005, name: Naturheilkunde, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_006, name: Traditionelle Chinesische Medizin, aliase: [ TCM ], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_007, name: TCM, aliase: [], pv_monat: 9120, status: Neaktivno, pv_quelle: rang }
+  - { code: 11.04.07_008, name: Ayurveda, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_009, name: Anthroposophische Medizin, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_010, name: Bachblütentherapie, aliase: [ Bachblutentherapie ], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_011, name: Aromatherapie, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_012, name: Reflexzonenmassage, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_013, name: Fußreflexzonenmassage, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_014, name: Schröpfen, aliase: [ Schropfen ], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_015, name: Moxibustion, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_016, name: Shiatsu, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_017, name: Reiki, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_018, name: Kinesiologie, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 11.04.07_019, name: Akupressur, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_020, name: Tuina, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_021, name: Heilfasten, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_022, name: Phytotherapie, aliase: [], pv_monat: 465, status: Neaktivno, pv_quelle: rang }
+  - { code: 11.04.07_023, name: Pflanzenheilkunde, aliase: [ Phytotherapie ], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_024, name: Atemtherapie, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_025, name: Klangtherapie, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_026, name: Klangschalenmassage, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_027, name: Feldenkrais, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_028, name: Alexander-Technik, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_029, name: Autogenes Training, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_030, name: Progressive Muskelentspannung, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_031, name: Meditation, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_032, name: Biofeedback, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_033, name: Hypnotherapie, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_034, name: Heilhypnose, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_035, name: Lichttherapie, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_036, name: Magnetfeldtherapie, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_037, name: Bioresonanz, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_038, name: Dorn-Methode, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_039, name: Breuss-Massage, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 11.04.07_040, name: Schüßler-Salze, aliase: [ Schussler-Salze ], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_041, name: Blutegeltherapie, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_042, name: Aderlass, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_043, name: Eigenbluttherapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_044, name: Neuraltherapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_045, name: Ozontherapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_046, name: Sauerstofftherapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_047, name: Kneipp-Medizin, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_048, name: Hydrotherapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_049, name: Balneotherapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_050, name: Thalassotherapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_051, name: Spagyrik, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_052, name: Gemmotherapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_053, name: Mykotherapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_054, name: Apitherapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_055, name: Farbtherapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_056, name: Edelsteintherapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_057, name: Craniosacral-Therapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_058, name: Rolfing, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_059, name: Bowen-Therapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_060, name: Qi Gong, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_061, name: Tai-Chi, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_062, name: Yoga, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_063, name: Klostermedizin, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_064, name: Hildegard-Medizin, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_065, name: Ausleitungsverfahren, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_066, name: Darmsanierung, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_067, name: Basenfasten, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_068, name: Buchinger-Fasten, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_069, name: F.-X.-Mayr-Kur, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_070, name: Irisdiagnostik, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.07_071, name: Pendeln, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

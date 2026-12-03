@@ -1,0 +1,126 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 20.04.12
+edition: "02"
+gruppe: "20"
+untergruppe: "20.04"
+frage: Nenne eine Stadt mit einem berühmten Zoo.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: pruefen
+freigabe: false
+status_katalog: Spremno
+quelle: 20 Tiere & Tierwelt - prosirena verzija.xlsx#20.04
+stand: 2026-12-03
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne eine Stadt mit einem berühmten Zoo.
+entstanden:
+  aus: 20.04.09
+  prolaz: s54
+  edition_aus: "01"
+antworten:
+  - { code: 20.04.12_001, name: Berlin, aliase: [], pv_monat: 85395, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_002, name: Hamburg, aliase: [], pv_monat: 50355, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_003, name: München, aliase: [], pv_monat: 47925, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_004, name: Frankfurt am Main, aliase: [ Frankfurt ], pv_monat: 39015, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_005, name: Köln, aliase: [], pv_monat: 34410, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_006, name: Nürnberg, aliase: [], pv_monat: 33075, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_007, name: Leipzig, aliase: [], pv_monat: 32340, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_008, name: Hannover, aliase: [], pv_monat: 28410, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_009, name: Dresden, aliase: [], pv_monat: 28200, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_010, name: Stuttgart, aliase: [], pv_monat: 27615, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_011, name: Münster, aliase: [], pv_monat: 25080, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_012, name: Aachen, aliase: [], pv_monat: 24345, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_013, name: Mannheim, aliase: [], pv_monat: 24315, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_014, name: Bremen, aliase: [], pv_monat: 23955, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_015, name: Halle (Saale), aliase: [ Halle ], pv_monat: 23235, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_016, name: Magdeburg, aliase: [], pv_monat: 23220, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_017, name: Heidelberg, aliase: [], pv_monat: 22275, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_018, name: Augsburg, aliase: [], pv_monat: 22245, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_019, name: Kassel, aliase: [], pv_monat: 21480, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_020, name: Chemnitz, aliase: [], pv_monat: 20640, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_021, name: Karlsruhe, aliase: [], pv_monat: 20295, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_022, name: Erfurt, aliase: [], pv_monat: 18405, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_023, name: Osnabrück, aliase: [], pv_monat: 18045, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_024, name: Dortmund, aliase: [], pv_monat: 17820, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_025, name: Ulm, aliase: [], pv_monat: 17640, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_026, name: Wuppertal, aliase: [], pv_monat: 16875, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_027, name: Braunschweig, aliase: [], pv_monat: 16485, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_028, name: Wiesbaden, aliase: [], pv_monat: 16305, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 20.04.12_029, name: Bielefeld, aliase: [], pv_monat: 15960, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_030, name: Schwerin, aliase: [], pv_monat: 15885, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_031, name: Rostock, aliase: [], pv_monat: 15525, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_032, name: Duisburg, aliase: [], pv_monat: 14850, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_033, name: Görlitz, aliase: [], pv_monat: 14295, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_034, name: Cottbus, aliase: [], pv_monat: 13980, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_035, name: Darmstadt, aliase: [], pv_monat: 13860, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_036, name: Bremerhaven, aliase: [], pv_monat: 12675, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_037, name: Gelsenkirchen, aliase: [], pv_monat: 12630, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_038, name: Saarbrücken, aliase: [], pv_monat: 12630, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_039, name: Stralsund, aliase: [], pv_monat: 12555, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_040, name: Krefeld, aliase: [], pv_monat: 12150, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 20.04.12_041, name: Bochum, aliase: [], pv_monat: 11910, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_042, name: Hamm, aliase: [], pv_monat: 9840, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_043, name: Neuwied, aliase: [], pv_monat: 7470, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_044, name: Landau in der Pfalz, aliase: [ Landau ], pv_monat: 7380, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_045, name: Straubing, aliase: [], pv_monat: 6615, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_046, name: Rheine, aliase: [], pv_monat: 6555, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_047, name: Eberswalde, aliase: [], pv_monat: 6060, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_048, name: Nordhorn, aliase: [], pv_monat: 5955, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_049, name: Hoyerswerda, aliase: [], pv_monat: 5415, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_050, name: Kronberg im Taunus, aliase: [ Kronberg ], pv_monat: 3570, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_051, name: Walsrode, aliase: [], pv_monat: 3165, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_052, name: Hodenhagen, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.12_053, name: Neunkirchen, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.04.12_054, name: Hof, aliase: [], pv_monat: 6000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.04.12_055, name: Wien, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_056, name: Zürich, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_057, name: Basel, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_058, name: Prag, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_059, name: London, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_060, name: Chester, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_061, name: Edinburgh, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_062, name: Antwerpen, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_063, name: Amsterdam, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_064, name: Rotterdam, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_065, name: Arnheim, aliase: [ Arnhem ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_066, name: Emmen, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_067, name: Kopenhagen, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_068, name: Paris, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_069, name: Madrid, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_070, name: Barcelona, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_071, name: Lissabon, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_072, name: Rom, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_073, name: Budapest, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_074, name: Breslau, aliase: [ Wrocław ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_075, name: Zagreb, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_076, name: Ljubljana, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_077, name: San Diego, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_078, name: New York, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_079, name: Singapur, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_080, name: Sydney, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_081, name: Melbourne, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_082, name: Toronto, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_083, name: Buenos Aires, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_084, name: Mexiko-Stadt, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_085, name: Salzburg, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_086, name: Innsbruck, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_087, name: Dublin, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_088, name: Moskau, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_089, name: Peking, aliase: [ Beijing ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_090, name: Chengdu, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_091, name: Tokio, aliase: [ Tokyo ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_092, name: Chicago, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_093, name: Los Angeles, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_094, name: Washington, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_095, name: Stockholm, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 20.04.12_096, name: Helsinki, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }

@@ -1,0 +1,71 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 14.05.05
+edition: "01"
+gruppe: "14"
+untergruppe: "14.05"
+frage: Nenne eine musikalische Epoche.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 14 Musik & Konzerte - prosirena verzija.xlsx#14.05
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 7
+frage_quelle: Nenne eine musikalische Epoche.
+antworten:
+  - { code: 14.05.05_001, name: Mittelalter, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_002, name: Renaissance, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_003, name: Barock, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_004, name: Vorklassik, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_005, name: Wiener Klassik, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_006, name: Klassik, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_007, name: Romantik, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_008, name: Frühromantik, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_009, name: Hochromantik, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_010, name: Spätromantik, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_011, name: Moderne, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_012, name: Neue Musik, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_013, name: Zeitgenössische Musik, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_014, name: Impressionismus, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_015, name: Expressionismus, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_016, name: Neoklassizismus, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_017, name: Minimal Music, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 14.05.05_018, name: Postmoderne, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_019, name: Sturm und Drang, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 14.05.05_020, name: Empfindsamer Stil, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_021, name: Galante Musik, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_022, name: Ars nova, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_023, name: Ars antiqua, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_024, name: Antike, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_025, name: Frühmittelalter, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_026, name: Hochmittelalter, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_027, name: Spätmittelalter, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_028, name: Frührenaissance, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_029, name: Hochrenaissance, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_030, name: Spätrenaissance, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_031, name: Frühbarock, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_032, name: Hochbarock, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_033, name: Spätbarock, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_034, name: Rokoko, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_035, name: Frühklassik, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_036, name: Biedermeier, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_037, name: Verismo, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_038, name: Klassische Moderne, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_039, name: Zwölftonmusik, aliase: [ Dodekaphonie ], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_040, name: Serialismus, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_041, name: Avantgarde, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_042, name: Futurismus, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_043, name: Aleatorik, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_044, name: Neoromantik, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.05.05_045, name: Spektralmusik, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

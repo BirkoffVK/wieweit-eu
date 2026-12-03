@@ -1,0 +1,86 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 19.03.04
+edition: "01"
+gruppe: "19"
+untergruppe: "19.03"
+frage: Nenne eine Schutzausrüstung für verschiedene Sportarten.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 19 Sportarten, Olympia & Wettkämpfe - prosirena verzija.xlsx#19.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne eine Schutzausrüstung für verschiedene Sportarten.
+antworten:
+  - { code: 19.03.04_025, name: Schutzweste, aliase: [], artikel: Beschusshemmende Weste, pv_monat: 1740, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.03.04_019, name: Tiefschutz, aliase: [], artikel: Suspensorium (Schutzkleidung), pv_monat: 1455, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 19.03.04_029, name: Sicherheitsgurt, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Neaktivno, jackpot: true }
+  - { code: 19.03.04_052, name: Helm, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.03.04_046, name: Gesichtsmaske, aliase: [], artikel: Maske, pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.03.04_022, name: Handschuhe, aliase: [], artikel: Handschuh, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.03.04_001, name: Fahrradhelm, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.03.04_024, name: Neoprenanzug, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.03.04_003, name: Motorradhelm, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.03.04_014, name: Schutzbrille, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.03.04_039, name: Nierengurt, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.03.04_050, name: Lawinenairbag, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.03.04_035, name: Klettergurt, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.03.04_036, name: Schwimmweste, aliase: [], artikel: Rettungsweste, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.03.04_017, name: Torwarthandschuhe, aliase: [], artikel: Torwarthandschuh, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.03.04_018, name: Boxhandschuhe, aliase: [], artikel: Boxhandschuh, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.03.04_020, name: Rückenprotektor, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.03.04_051, name: Reflektorweste, aliase: [], artikel: Warnweste, pv_monat: 135, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.03.04_007, name: Mundschutz, aliase: [ Zahnschutz ], artikel: Mundschutz (Sport), pv_monat: 120, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 19.03.04_008, name: Zahnschutz, aliase: [], artikel: Mundschutz (Sport), pv_monat: 120, pv_quelle: wiki, status: Neaktivno }
+  - { code: 19.03.04_038, name: Lederkombi, aliase: [], artikel: Schutzausrüstung (Motorradsport), pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.03.04_040, name: Bandage, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.03.04_012, name: Schienbeinschoner, aliase: [], artikel: Schienbeinschützer, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.03.04_031, name: Eishockeyhelm, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.03.04_048, name: Armschutz, aliase: [], artikel: Armschutzplatte, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.03.04_055, name: Schienbeinschutz, aliase: [], artikel: Schienbeinschützer, pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.03.04_013, name: Schulterpolster, aliase: [], pv_monat: 75, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.03.04_004, name: Reithelm, aliase: [], artikel: Sporthelm, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.03.04_015, name: Skibrille, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.03.04_016, name: Schwimmbrille, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.03.04_032, name: Footballhelm, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.03.04_028, name: Nackenschutz, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.03.04_002, name: Skihelm, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.03.04_005, name: Kletterhelm, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.03.04_006, name: Boxhelm, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.03.04_009, name: Knieschoner, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.03.04_010, name: Ellbogenschoner, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.03.04_011, name: Handgelenkschoner, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.03.04_021, name: Protektorenweste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.03.04_023, name: Rennanzug, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 19.03.04_026, name: Brustschutz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.03.04_027, name: Schutzhose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.03.04_030, name: Skatehelm, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.03.04_033, name: Fechtmaske, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.03.04_034, name: Fechtanzug, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.03.04_037, name: Prallschutzweste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.03.04_041, name: Boxbandage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.03.04_042, name: Knöchelschoner, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.03.04_043, name: Rippenprotektor, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.03.04_044, name: Steißbeinprotektor, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.03.04_045, name: Visier, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.03.04_047, name: Ohrschutz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.03.04_049, name: Fingertape, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.03.04_053, name: Protektoren, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 19.03.04_054, name: Kopfschutz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 19.03.04_056, name: Knieschützer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 19.03.04_057, name: Ellenbogenschützer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 19.03.04_058, name: Handgelenkschutz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 19.03.04_059, name: Rückenschutz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 19.03.04_060, name: Schulterschutz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

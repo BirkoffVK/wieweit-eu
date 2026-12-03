@@ -1,0 +1,119 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 10.06.12
+edition: "02"
+gruppe: "10"
+untergruppe: "10.06"
+frage: Nenne eine bekannte Elektronikmarkt-Kette.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: pruefen
+freigabe: false
+status_katalog: Spremno
+quelle: 10 Auto, Technik & Elektronik - prosirena verzija.xlsx#10.06
+stand: 2026-12-03
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne eine bekannte Elektronikmarkt-Kette.
+entstanden:
+  aus: 10.06.10
+  prolaz: s54
+  edition_aus: "01"
+antworten:
+  - { code: 10.06.12_001, name: Amazon, aliase: [], pv_monat: 29520, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.12_002, name: MediaMarkt, aliase: [ Media Markt ], artikel: MediaMarktSaturn, pv_monat: 9450, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.12_003, name: Böttcher AG, aliase: [ Bottcher AG ], pv_monat: 2910, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.12_004, name: Galaxus, aliase: [], artikel: Digitec Galaxus, pv_monat: 2790, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.12_005, name: notebooksbilliger.de, aliase: [ notebooksbilliger, NBB ], artikel: Notebooksbilliger.de, pv_monat: 2265, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.12_006, name: GameStop, aliase: [], pv_monat: 1890, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.12_007, name: Congstar, aliase: [], pv_monat: 1860, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.12_008, name: Coolblue, aliase: [], pv_monat: 1620, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.12_009, name: Reichelt Elektronik, aliase: [], pv_monat: 1560, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.12_010, name: Vobis, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 10.06.12_011, name: Mindfactory, aliase: [], pv_monat: 945, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.12_012, name: Mobilcom-Debitel, aliase: [], artikel: Freenet DLS, pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.12_013, name: Alza, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.12_014, name: ElectronicPartner, aliase: [ EP ], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.12_015, name: Redcoon, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.12_016, name: Computeruniverse, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.12_017, name: Atelco, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.12_018, name: Apple Store, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.12_019, name: Jacob Elektronik, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.12_020, name: Office Partner, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.12_021, name: Conrad, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.12_022, name: Arlt Computer, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.12_023, name: Caseking, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.12_024, name: Expert Klein, aliase: [], artikel: Klein Holding, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.12_025, name: Telekom Shop, aliase: [], artikel: Deutsche Telekom Vertrieb, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.12_026, name: Freenet Shop, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.12_027, name: Saturn, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.06.12_028, name: Expert, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.06.12_029, name: Euronics, aliase: [ EURONICS XXL ], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.06.12_030, name: Cyberport, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.06.12_031, name: MEDIMAX, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.06.12_032, name: ProMarkt, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.06.12_033, name: K&M Computer, aliase: [ K&M ], pv_monat: 150, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.06.12_034, name: Gravis, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.06.12_035, name: Vodafone Shop, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.06.12_036, name: O2 Shop, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.06.12_037, name: Alternate, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.06.12_038, name: Technikdirekt, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.06.12_039, name: Pollin Electronic, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.06.12_040, name: ELV, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 10.06.12_041, name: Hifi Klubben, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.06.12_042, name: Teufel Store, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.06.12_043, name: Euronics Berlet, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.06.12_044, name: Berlet, aliase: [], pv_monat: 150, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.06.12_045, name: Expert Bening, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.06.12_046, name: Expert TeVi, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.06.12_047, name: Expert TechnoMarkt, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.06.12_048, name: "SP:", aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.06.12_049, name: ServicePartner, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.06.12_050, name: Bora Computer, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.06.12_051, name: Snogard, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.06.12_052, name: Comtech, aliase: [], pv_monat: 150, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.06.12_053, name: csv-direct, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.06.12_054, name: Cyberport Store, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.06.12_055, name: Samsung Store, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.06.12_056, name: Xiaomi Store, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.06.12_057, name: Bose Store, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.06.12_058, name: Bang & Olufsen Store, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.06.12_059, name: Dyson Demo Store, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.06.12_060, name: 1&1 Shop, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.06.12_061, name: Otto, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.06.12_062, name: Best Buy, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 10.06.12_063, name: Currys, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 10.06.12_064, name: Fnac, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 10.06.12_065, name: Darty, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 10.06.12_066, name: Boulanger, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 10.06.12_067, name: Elkjøp, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 10.06.12_068, name: Elgiganten, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 10.06.12_069, name: Power, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 10.06.12_070, name: Gigantti, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 10.06.12_071, name: Worten, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 10.06.12_072, name: Unieuro, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 10.06.12_073, name: RTV Euro AGD, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 10.06.12_074, name: Datart, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 10.06.12_075, name: Kotsovolas, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 10.06.12_076, name: Public, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 10.06.12_077, name: JB Hi-Fi, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 10.06.12_078, name: Harvey Norman, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 10.06.12_079, name: Krëfel, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 10.06.12_080, name: Vanden Borre, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 10.06.12_081, name: Interdiscount, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 10.06.12_082, name: Fust, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 10.06.12_083, name: Teknosa, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 10.06.12_084, name: Vatan Bilgisayar, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 10.06.12_085, name: Big Bang, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 10.06.12_086, name: Gigatron, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 10.06.12_087, name: eMAG, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 10.06.12_088, name: Altex, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 10.06.12_089, name: Technopolis, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }

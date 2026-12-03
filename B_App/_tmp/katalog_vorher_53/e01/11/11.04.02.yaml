@@ -1,0 +1,89 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 11.04.02
+edition: "01"
+gruppe: "11"
+untergruppe: "11.04"
+frage: Nenne ein klassisches Hausmittel gegen Erkältung oder Halsschmerzen.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 11 Gesundheit, Medizin & Körperpflege - prosirena verzija.xlsx#11.04
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Nenne ein klassisches Hausmittel gegen Erkältung oder Halsschmerzen.
+antworten:
+  - { code: 11.04.02_001, name: Kamillentee, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_002, name: Salbeitee, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_003, name: Thymiantee, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_004, name: Ingwertee, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_005, name: Pfefferminztee, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_006, name: Lindenblütentee, aliase: [ Lindenblutentee ], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_007, name: Holunderblütentee, aliase: [ Holunderblutentee ], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_008, name: Fencheltee, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_009, name: Honig, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_010, name: Honigtee, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_011, name: Zitronentee, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_012, name: Warmer Tee, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_013, name: Warme Brühe, aliase: [ Warme Bruhe ], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_014, name: Hühnersuppe, aliase: [ Huhnersuppe ], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_015, name: Inhalation mit Wasserdampf, aliase: [ Dampfinhalation, Inhalieren ], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_016, name: Dampfinhalation, aliase: [], pv_monat: 1529, status: Neaktivno, pv_quelle: rang }
+  - { code: 11.04.02_017, name: Nasenspülung mit Kochsalzlösung, aliase: [ Nasenspulung mit Kochsalzlosung ], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_018, name: Salzwassergurgeln, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_019, name: Gurgeln, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_020, name: Warmer Halswickel, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_021, name: Halswickel, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_022, name: Wärmflasche, aliase: [ Warmflasche ], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_023, name: Ruhe, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_024, name: Schlaf, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_025, name: Ausreichend trinken, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_026, name: Luft befeuchten, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 11.04.02_027, name: Kochsalz-Nasenspray, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_028, name: Lutschpastillen, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_029, name: Zwiebelsirup, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 11.04.02_030, name: Zwiebeltee, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_031, name: Meerwasserspray, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_032, name: Heiße Zitrone, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_033, name: Heiße Milch mit Honig, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_034, name: Zwiebelsaft, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_035, name: Rettichsirup, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_036, name: Ingwer-Zitronen-Tee, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_037, name: Hagebuttentee, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_038, name: Spitzwegerichtee, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_039, name: Eibischtee, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_040, name: Wadenwickel, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_041, name: Quarkwickel, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_042, name: Kartoffelwickel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_043, name: Brustwickel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_044, name: Zwiebelsäckchen, aliase: [ Zwiebelsackchen ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_045, name: Erkältungsbad, aliase: [ Erkaltungsbad ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_046, name: Fußbad, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_047, name: Ansteigendes Fußbad, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_048, name: Hühnerbrühe, aliase: [ Huhnerbruhe ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_049, name: Knoblauch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_050, name: Meerrettich, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_051, name: Eukalyptusöl, aliase: [ Eukalyptusol ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_052, name: Pfefferminzöl, aliase: [ Pfefferminzol ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_053, name: Schal tragen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_054, name: Warm halten, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_055, name: Schwitzen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_056, name: Bonbons lutschen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_057, name: Salbeibonbons, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_058, name: Kräuterbonbons, aliase: [ Krauterbonbons ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_059, name: Apfelessig gurgeln, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_060, name: Kamillentee gurgeln, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_061, name: Salbeitee gurgeln, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_062, name: Nasenbad, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.02_063, name: Bettruhe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

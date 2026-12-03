@@ -1,0 +1,91 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 17.02.04
+edition: "01"
+gruppe: "17"
+untergruppe: "17.02"
+frage: Nenne eine bekannte Karnevalshochburg in Deutschland oder im DACH-Raum.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 17 Traditionen, Feste & Jahreszeiten - prosirena verzija.xlsx#17.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne eine bekannte Karnevalshochburg in Deutschland oder im DACH-Raum.
+antworten:
+  - { code: 17.02.04_015, name: München, aliase: [], pv_monat: 47925, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_012, name: Frankfurt am Main, aliase: [ Frankfurt ], pv_monat: 39015, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_001, name: Köln, aliase: [], pv_monat: 34410, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_014, name: Nürnberg, aliase: [], pv_monat: 33075, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_018, name: Freiburg im Breisgau, aliase: [ Freiburg ], pv_monat: 31470, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_042, name: Stuttgart, aliase: [], pv_monat: 27615, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_002, name: Düsseldorf, aliase: [], pv_monat: 25725, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_029, name: Münster, aliase: [], pv_monat: 25080, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_005, name: Aachen, aliase: [], pv_monat: 24345, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_038, name: Mannheim, aliase: [], pv_monat: 24315, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_063, name: Zürich, aliase: [], pv_monat: 21540, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_009, name: Trier, aliase: [], pv_monat: 20505, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_041, name: Karlsruhe, aliase: [], pv_monat: 20295, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_003, name: Mainz, aliase: [], pv_monat: 19845, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_004, name: Bonn, aliase: [], pv_monat: 18660, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_013, name: Würzburg, aliase: [], pv_monat: 18450, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_036, name: Fulda, aliase: [], pv_monat: 18240, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_043, name: Ulm, aliase: [], pv_monat: 17640, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_037, name: Marburg, aliase: [], pv_monat: 17070, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_028, name: Braunschweig, aliase: [], pv_monat: 16485, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_011, name: Wiesbaden, aliase: [], pv_monat: 16305, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_006, name: Koblenz, aliase: [], pv_monat: 15615, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_007, name: Mönchengladbach, aliase: [], pv_monat: 15450, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_030, name: Duisburg, aliase: [], pv_monat: 14850, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_062, name: Bern, aliase: [], pv_monat: 14610, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_019, name: Basel, aliase: [], pv_monat: 14190, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_055, name: Cottbus, aliase: [], pv_monat: 13980, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_022, name: Konstanz, aliase: [], pv_monat: 13815, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_040, name: Speyer, aliase: [], pv_monat: 13410, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_039, name: Ludwigshafen, aliase: [], artikel: Ludwigshafen am Rhein, pv_monat: 12675, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_031, name: Krefeld, aliase: [], pv_monat: 12150, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_020, name: Luzern, aliase: [], pv_monat: 10215, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_016, name: Rottweil, aliase: [], pv_monat: 9825, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_044, name: Ravensburg, aliase: [], pv_monat: 9660, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_017, name: Villingen-Schwenningen, aliase: [], pv_monat: 9540, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_050, name: Offenburg, aliase: [], pv_monat: 9225, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_033, name: Leverkusen, aliase: [], pv_monat: 8685, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_061, name: Bregenz, aliase: [], pv_monat: 8370, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_032, name: Neuss, aliase: [], pv_monat: 8325, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_024, name: Biberach an der Riß, aliase: [ Biberach ], pv_monat: 7530, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_027, name: Überlingen, aliase: [], pv_monat: 6420, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_034, name: Düren, aliase: [], pv_monat: 6285, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_059, name: Villach, aliase: [], pv_monat: 5985, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_046, name: Sigmaringen, aliase: [], pv_monat: 5820, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_025, name: Donaueschingen, aliase: [], pv_monat: 5550, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_054, name: Köthen, aliase: [], artikel: Köthen (Anhalt), pv_monat: 5400, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_051, name: Lahr, aliase: [], artikel: Lahr/Schwarzwald, pv_monat: 5205, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_010, name: Bingen am Rhein, aliase: [ Bingen ], pv_monat: 4860, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_008, name: Eschweiler, aliase: [], pv_monat: 4650, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 17.02.04_021, name: Solothurn, aliase: [], pv_monat: 4395, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_047, name: Rottenburg am Neckar, aliase: [ Rottenburg ], pv_monat: 3900, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_023, name: Radolfzell am Bodensee, aliase: [ Radolfzell ], pv_monat: 3690, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_064, name: Bellinzona, aliase: [], pv_monat: 3360, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_026, name: Bad Waldsee, aliase: [], pv_monat: 3345, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 17.02.04_058, name: Beckum, aliase: [], pv_monat: 2985, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_049, name: Oberndorf am Neckar, aliase: [ Oberndorf ], pv_monat: 2520, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_052, name: Veitshöchheim, aliase: [], pv_monat: 2085, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_060, name: Imst, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_048, name: Elzach, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_053, name: Wasungen, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.04_035, name: Stolberg, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.02.04_045, name: Weingarten, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.02.04_056, name: Marne, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.02.04_057, name: Damme, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.02.04_065, name: Schwyz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }

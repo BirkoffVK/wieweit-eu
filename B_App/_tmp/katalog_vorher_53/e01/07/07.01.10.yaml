@@ -1,0 +1,75 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 07.01.10
+edition: "01"
+gruppe: "07"
+untergruppe: "07.01"
+frage: Nenne einen Prüf- oder Gutachterberuf im Bauwesen.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 07 Berufe & Arbeitswelt - prosirena verzija.xlsx#07.01
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 3
+frage_quelle: Nenne einen Prüf- oder Gutachterberuf im Bauwesen.
+antworten:
+  - { code: 07.01.10_001, name: Bausachverständiger, aliase: [ Bausachverstandiger ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_002, name: Baugutachter, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_003, name: Prüfingenieur, aliase: [ Prufingenieur ], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_004, name: Bauprüfer, aliase: [ Bauprufer ], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_005, name: Statiker, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_006, name: Tragwerksprüfer, aliase: [ Tragwerksprufer ], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_007, name: Baukontrolleur, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_008, name: Bauwerksprüfer, aliase: [ Bauwerksprufer ], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_009, name: Sachverständiger für Bauschäden, aliase: [ Sachverstandiger fur Bauschaden ], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_010, name: Brandschutzprüfer, aliase: [ Brandschutzprufer ], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_011, name: Bodenmechaniker, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 07.01.10_012, name: Geotechniker, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_013, name: Vermessungsingenieur, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_014, name: Schadstoffgutachter, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 07.01.10_015, name: Energieberater, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_016, name: Immobiliensachverständiger, aliase: [ Immobiliensachverstandiger ], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_017, name: Sicherheits- und Gesundheitsschutzkoordinator, aliase: [ SiGeKo ], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_018, name: Bauabnehmer, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_019, name: Bauphysiker, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_020, name: Prüfstatiker, aliase: [ Prufstatiker ], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_021, name: Schimmelgutachter, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_022, name: Feuchtigkeitsgutachter, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_023, name: Wertgutachter, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_024, name: Immobiliengutachter, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_025, name: Verkehrswertgutachter, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_026, name: Brandschutzgutachter, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_027, name: Brandschutzsachverständiger, aliase: [ Brandschutzsachverstandiger ], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_028, name: Schallschutzgutachter, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_029, name: Akustikgutachter, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_030, name: Bodengutachter, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_031, name: Baugrundgutachter, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_032, name: Altlastengutachter, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_033, name: Umweltgutachter, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_034, name: Baustoffprüfer, aliase: [ Baustoffprufer ], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_035, name: Betonprüfer, aliase: [ Betonprufer ], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_036, name: Schweißfachingenieur, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_037, name: Zerstörungsfreier Werkstoffprüfer, aliase: [ Zerstorungsfreier Werkstoffprufer ], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_038, name: TÜV-Prüfer, aliase: [ TUV-Prufer ], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_039, name: DEKRA-Prüfer, aliase: [ DEKRA-Prufer ], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_040, name: Aufzugsprüfer, aliase: [ Aufzugsprufer ], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_041, name: Gerüstprüfer, aliase: [ Gerustprufer ], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_042, name: Leiterprüfer, aliase: [ Leiterprufer ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_043, name: Qualitätsauditor Bau, aliase: [ Qualitatsauditor Bau ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_044, name: Qualitätsprüfer, aliase: [ Qualitatsprufer ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_045, name: Bauinspektor, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_046, name: Brückenprüfer, aliase: [ Bruckenprufer ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_047, name: Kanalinspekteur, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_048, name: Denkmalschutzgutachter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.10_049, name: Holzschutzgutachter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

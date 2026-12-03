@@ -1,0 +1,100 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 01.02.10
+edition: "01"
+gruppe: "01"
+untergruppe: "01.02"
+frage: Nenne eine Stadt in Thüringen oder Sachsen-Anhalt.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-25
+    spiel: de
+    tag: 40
+status_katalog: Spremno
+quelle: 01 Geografie Deutschlands - prosirena verzija.xlsx#01.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 6
+frage_quelle: Nenne eine Stadt in Thüringen oder Sachsen-Anhalt.
+antworten:
+  - { code: 01.02.10_016, name: Magdeburg, aliase: [], pv_monat: 24975, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.10_017, name: Halle (Saale), aliase: [], pv_monat: 24495, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.10_027, name: Quedlinburg, aliase: [], pv_monat: 22545, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.10_001, name: Erfurt, aliase: [], pv_monat: 19905, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.10_004, name: Weimar, aliase: [], pv_monat: 16470, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.10_002, name: Jena, aliase: [], pv_monat: 16380, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.10_006, name: Eisenach, aliase: [], pv_monat: 14220, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.10_019, name: Lutherstadt Wittenberg, aliase: [], pv_monat: 12705, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.10_026, name: Wernigerode, aliase: [], pv_monat: 11340, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.02.10_008, name: Suhl, aliase: [], pv_monat: 9270, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.10_007, name: Nordhausen, aliase: [], pv_monat: 9255, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.10_003, name: Gera, aliase: [], pv_monat: 9210, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.10_025, name: Merseburg, aliase: [], pv_monat: 9105, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.10_005, name: Gotha, aliase: [], pv_monat: 9060, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.10_023, name: Naumburg (Saale), aliase: [], pv_monat: 8910, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.10_020, name: Halberstadt, aliase: [], pv_monat: 8220, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.10_021, name: Stendal, aliase: [], pv_monat: 7650, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.10_010, name: Altenburg, aliase: [], pv_monat: 6960, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.10_022, name: Weißenfels, aliase: [], pv_monat: 5880, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.10_009, name: Mühlhausen/Thüringen, aliase: [], pv_monat: 5835, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.10_018, name: Dessau-Roßlau, aliase: [], pv_monat: 5670, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.10_011, name: Ilmenau, aliase: [], pv_monat: 5430, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.10_013, name: Arnstadt, aliase: [], pv_monat: 4620, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.10_012, name: Saalfeld/Saale, aliase: [], pv_monat: 4260, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.10_014, name: Rudolstadt, aliase: [], pv_monat: 3975, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.10_015, name: Bad Langensalza, aliase: [], pv_monat: 3930, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.10_024, name: Bitterfeld-Wolfen, aliase: [], pv_monat: 2385, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.02.10_028, name: Meiningen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_029, name: Sonneberg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_030, name: Apolda, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_031, name: Sondershausen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_032, name: Greiz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_033, name: Schmalkalden, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_034, name: Bad Salzungen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_035, name: Sömmerda, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_036, name: Leinefelde-Worbis, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_037, name: Heilbad Heiligenstadt, aliase: [ Heiligenstadt ], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_038, name: Pößneck, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_039, name: Hildburghausen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_040, name: Waltershausen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_041, name: Zella-Mehlis, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_042, name: Eisenberg (Thüringen), aliase: [ Eisenberg ], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_043, name: Schmölln, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_044, name: Zeulenroda-Triebes, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_045, name: Bad Frankenhausen/Kyffhäuser, aliase: [ Bad Frankenhausen ], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_046, name: Oberhof, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_047, name: Ruhla, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_048, name: Bernburg (Saale), aliase: [ Bernburg ], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_049, name: Schönebeck (Elbe), aliase: [ Schönebeck ], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_050, name: Zeitz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_051, name: Aschersleben, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_052, name: Sangerhausen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_053, name: Köthen (Anhalt), aliase: [ Köthen ], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_054, name: Staßfurt, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_055, name: Burg (bei Magdeburg), aliase: [ Burg ], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_056, name: Salzwedel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_057, name: Lutherstadt Eisleben, aliase: [ Eisleben ], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_058, name: Gardelegen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_059, name: Zerbst/Anhalt, aliase: [ Zerbst ], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_060, name: Blankenburg (Harz), aliase: [ Blankenburg ], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_061, name: Oschersleben (Bode), aliase: [ Oschersleben ], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_062, name: Haldensleben, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_063, name: Thale, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_064, name: Tangermünde, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_065, name: Leuna, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_066, name: Bad Dürrenberg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_067, name: Havelberg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_068, name: Genthin, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_069, name: Calbe (Saale), aliase: [ Calbe ], pv_monat: null, status: Aktivno }
+  - { code: 01.02.10_070, name: Hettstedt, aliase: [], pv_monat: null, status: Aktivno }

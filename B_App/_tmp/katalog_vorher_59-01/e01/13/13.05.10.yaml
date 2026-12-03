@@ -1,0 +1,97 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 13.05.10
+edition: "01"
+gruppe: "13"
+untergruppe: "13.05"
+frage: Nenne ein berühmtes Film- oder Komikerduo.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-25
+    spiel: de
+    tag: 40
+  - datum: 2027-01-13
+    spiel: de
+    tag: 59
+status_katalog: Spremno
+quelle: 13 Fernsehen, Film & Serien - prosirena verzija.xlsx#13.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne ein berühmtes Film- oder Komikerduo.
+antworten:
+  - { code: 13.05.10_030, name: Hubert und Staller, aliase: [], artikel: Hubert ohne Staller, pv_monat: 36075, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.10_027, name: Thiel und Boerne, aliase: [], pv_monat: 20175, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.10_004, name: Asterix und Obelix, aliase: [], artikel: Asterix, pv_monat: 17370, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.10_048, name: Bonnie und Clyde, aliase: [], pv_monat: 16170, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.10_039, name: Ernie und Bert, aliase: [], artikel: Sesamstraße, pv_monat: 11775, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.10_028, name: Ballauf und Schenk, aliase: [], pv_monat: 8145, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.10_054, name: Max und Moritz, aliase: [], pv_monat: 7980, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.10_001, name: Dick und Doof, aliase: [ Laurel und Hardy, Stan und Ollie ], artikel: Laurel und Hardy, pv_monat: 7035, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.10_002, name: Laurel und Hardy, aliase: [], pv_monat: 7035, pv_quelle: wiki, status: Neaktivno }
+  - { code: 13.05.10_029, name: Batic und Leitmayr, aliase: [], pv_monat: 5220, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.10_047, name: Thelma und Louise, aliase: [], artikel: Thelma & Louise, pv_monat: 4860, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.10_026, name: Joko und Klaas, aliase: [], pv_monat: 4440, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.10_023, name: Erkan und Stefan, aliase: [], pv_monat: 4305, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.10_014, name: Wallace und Gromit, aliase: [], artikel: Wallace & Gromit, pv_monat: 4020, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 13.05.10_015, name: Tom und Jerry, aliase: [], pv_monat: 3885, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.10_025, name: Mundstuhl, aliase: [], pv_monat: 2475, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.10_061, name: Chip und Chap, aliase: [], artikel: Chip und Chap – Die Ritter des Rechts, pv_monat: 2400, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.10_018, name: Beavis und Butt-Head, aliase: [], artikel: Beavis and Butt-Head, pv_monat: 2190, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.10_006, name: Cheech und Chong, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.10_053, name: Fix und Foxi, aliase: [], pv_monat: 2145, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.10_059, name: Dumm und Dümmer, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.10_041, name: Pat und Patachon, aliase: [], artikel: Pat & Patachon, pv_monat: 1935, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.10_016, name: Bolek und Lolek, aliase: [], artikel: Lolek und Bolek, pv_monat: 1860, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 13.05.10_058, name: Butch Cassidy und Sundance Kid, aliase: [], artikel: Zwei Banditen, pv_monat: 1830, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.05.10_010, name: Jay und Silent Bob, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.10_007, name: Abbott und Costello, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.10_017, name: Pinky und Brain, aliase: [], artikel: Pinky und der Brain, pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.10_056, name: Herricht und Preil, aliase: [], artikel: Herricht & Preil, pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.10_037, name: Timon und Pumbaa, aliase: [], artikel: Abenteuer mit Timon und Pumbaa, pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.10_024, name: Badesalz, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.10_005, name: Batman und Robin, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.10_031, name: Sherlock Holmes und Dr. Watson, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.05.10_003, name: Bud Spencer und Terence Hill, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.05.10_008, name: Dean Martin und Jerry Lewis, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.05.10_009, name: Die Blues Brothers, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.05.10_011, name: Simon Pegg und Nick Frost, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.05.10_012, name: Jackie Chan und Chris Tucker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.05.10_013, name: Louis de Funès und Bourvil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.05.10_019, name: Key und Peele, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.05.10_020, name: Fry und Bender, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.05.10_021, name: Wayne und Garth, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.05.10_022, name: Loriot und Evelyn Hamann, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.05.10_032, name: Han Solo und Chewbacca, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.05.10_033, name: C-3PO und R2-D2, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.05.10_034, name: Frodo und Sam, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.05.10_035, name: Marty McFly und Doc Brown, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.05.10_036, name: Shrek und Esel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.05.10_038, name: Woody und Buzz Lightyear, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.05.10_040, name: Statler und Waldorf, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.05.10_042, name: Jack Lemmon und Walter Matthau, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.05.10_043, name: Gene Wilder und Richard Pryor, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.05.10_044, name: Will Ferrell und John C. Reilly, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.05.10_045, name: Seth Rogen und James Franco, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.05.10_046, name: Ben Stiller und Owen Wilson, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.05.10_049, name: Mulder und Scully, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.05.10_050, name: Will Smith und Tommy Lee Jones, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.05.10_051, name: Mel Gibson und Danny Glover, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.05.10_052, name: Rick und Morty, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.05.10_055, name: Karl Valentin und Liesl Karlstadt, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.05.10_057, name: Starsky und Hutch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 13.05.10_060, name: Riggs und Murtaugh, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 13.05.10_062, name: Spongebob und Patrick, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 13.05.10_063, name: Pumuckl und Meister Eder, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 13.05.10_064, name: Jim Knopf und Lukas, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

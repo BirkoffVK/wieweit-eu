@@ -1,0 +1,70 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 07.02.05
+edition: "01"
+gruppe: "07"
+untergruppe: "07.02"
+frage: Nenne einen Beruf in einer Zahnarztpraxis oder Zahntechnik.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-14
+    spiel: de
+    tag: 29
+status_katalog: Spremno
+quelle: 07 Berufe & Arbeitswelt - prosirena verzija.xlsx#07.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 6
+frage_quelle: Nenne einen Beruf in einer Zahnarztpraxis oder Zahntechnik.
+antworten:
+  - { code: 07.02.05_017, name: Parodontologe, aliase: [], artikel: Parodontitis, pv_monat: 2325, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.05_026, name: Röntgenassistent, aliase: [ Rontgenassistent ], artikel: Radiologie, pv_monat: 1125, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.05_005, name: Kieferorthopäde, aliase: [ Kieferorthopade ], artikel: Kieferorthopädie, pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.05_001, name: Zahnarzt, aliase: [ Zahnärztin, Zahnarztin ], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.05_038, name: Zahnmediziner, aliase: [], artikel: Zahnarzt, pv_monat: 750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.02.05_040, name: Sprechstundenhilfe, aliase: [], artikel: Medizinischer Fachangestellter, pv_monat: 735, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.02.05_018, name: Endodontologe, aliase: [], artikel: Endodontie, pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.05_012, name: Kieferchirurg, aliase: [], artikel: "Mund-, Kiefer- und Gesichtschirurgie", pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.05_015, name: Mund-Kiefer-Gesichtschirurg, aliase: [], artikel: "Mund-, Kiefer- und Gesichtschirurgie", pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.05_006, name: Oralchirurg, aliase: [], artikel: Oralchirurgie, pv_monat: 390, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 07.02.05_008, name: Dentalhygieniker, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 07.02.05_002, name: Zahnmedizinische Fachangestellte, aliase: [ ZFA, Zahnarzthelferin ], artikel: Zahnmedizinischer Fachangestellter, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.05_003, name: Zahntechniker, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.05_004, name: Zahntechnikermeister, aliase: [], artikel: Zahntechniker, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.05_014, name: Dentaltechniker, aliase: [], artikel: Zahntechniker, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.05_032, name: Zahnarzthelfer, aliase: [], artikel: Zahnmedizinischer Fachangestellter, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.05_007, name: Prophylaxeassistent, aliase: [ Zahnmedizinischer Prophylaxeassistent, ZMP ], artikel: Zahnmedizinischer Prophylaxeassistent, pv_monat: 135, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 07.02.05_009, name: Zahnmedizinischer Prophylaxeassistent, aliase: [], pv_monat: 135, pv_quelle: wiki, status: Neaktivno }
+  - { code: 07.02.05_028, name: Keramiker (Zahntechnik), aliase: [ Keramiker ], artikel: Keramiker, pv_monat: 120, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 07.02.05_025, name: Hygienebeauftragter, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.05_010, name: Praxismanager, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.05_013, name: Zahnmedizinischer Fachassistent, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.05_016, name: Implantologe, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.05_011, name: Zahnmedizinischer Verwaltungsassistent, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.05_019, name: Kinderzahnarzt, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.05_020, name: Assistenz-Zahnarzt, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.05_021, name: Entlastungsassistent, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.05_022, name: Rezeptionskraft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.05_023, name: Abrechnungsfachkraft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.05_024, name: Sterilisationsassistent, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.05_027, name: CAD/CAM-Zahntechniker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.05_029, name: Edelmetalltechniker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.05_030, name: Kieferorthopädietechniker, aliase: [ Kieferorthopadietechniker ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.05_031, name: Laborleiter Zahntechnik, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.05_033, name: Dentalberater, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.05_034, name: Medizinprodukteberater Dental, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.05_035, name: Servicetechniker Dental, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.05_036, name: Auszubildender ZFA, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.05_037, name: Auszubildender Zahntechnik, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.05_039, name: Zahnarztassistent, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

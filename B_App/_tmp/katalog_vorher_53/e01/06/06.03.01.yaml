@@ -1,0 +1,119 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 06.03.01
+edition: "01"
+gruppe: "06"
+untergruppe: "06.03"
+frage: Nenne ein typisches Baumaterial auf einer Baustelle.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 06 Handwerk, Bau & Renovierung - prosirena verzija.xlsx#06.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 10
+frage_quelle: Nenne ein typisches Baumaterial auf einer Baustelle.
+antworten:
+  - { code: 06.03.01_046, name: Aluminium, aliase: [], pv_monat: 9030, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_002, name: Zement, aliase: [], pv_monat: 5625, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_008, name: Granit, aliase: [], pv_monat: 5115, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_037, name: Styropor, aliase: [ EPS ], artikel: Polystyrol, pv_monat: 4815, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 06.03.01_040, name: Bitumen, aliase: [], pv_monat: 4620, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_047, name: Glas, aliase: [], pv_monat: 4575, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_009, name: Kalkstein, aliase: [], pv_monat: 3960, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_001, name: Beton, aliase: [], pv_monat: 3885, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_032, name: Estrich, aliase: [], pv_monat: 3795, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_026, name: Gips, aliase: [], pv_monat: 3720, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_050, name: Silikon, aliase: [], artikel: Silikone, pv_monat: 3435, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_056, name: Keramik, aliase: [], pv_monat: 3390, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_012, name: Backstein, aliase: [], artikel: Mauerziegel, pv_monat: 2910, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_021, name: Holz, aliase: [], pv_monat: 2715, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_034, name: Mineralwolle, aliase: [], pv_monat: 2235, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_035, name: Steinwolle, aliase: [], artikel: Mineralwolle, pv_monat: 2235, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_036, name: Glaswolle, aliase: [], artikel: Mineralwolle, pv_monat: 2235, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_010, name: Sandstein, aliase: [], pv_monat: 2100, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_014, name: Porenbeton, aliase: [], pv_monat: 2040, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_024, name: OSB-Platte, aliase: [], artikel: Grobspanplatte, pv_monat: 2040, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_004, name: Sand, aliase: [], pv_monat: 2010, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_019, name: Bewehrungsstahl, aliase: [], pv_monat: 2010, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_013, name: Klinker, aliase: [], pv_monat: 1890, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_025, name: Sperrholz, aliase: [], pv_monat: 1755, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_017, name: Stahlbeton, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_003, name: Mörtel, aliase: [ Mortel ], pv_monat: 1485, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_027, name: Gipskarton, aliase: [ Rigips ], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_028, name: Rigipsplatte, aliase: [], artikel: Gipskarton, pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_053, name: Dampfbremse, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_005, name: Kies, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_015, name: Kalksandstein, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_042, name: Dachziegel, aliase: [ Dachpfanne ], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_018, name: Baustahl, aliase: [], pv_monat: 945, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_023, name: Brettschichtholz, aliase: [], pv_monat: 915, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_030, name: Kalkputz, aliase: [], artikel: Kalkmörtel, pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_048, name: Fensterglas, aliase: [], artikel: Flachglas, pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_041, name: Dachpappe, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_049, name: Bauschaum, aliase: [ PU-Schaum, Montageschaum ], artikel: Montageschaum, pv_monat: 705, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 06.03.01_006, name: Schotter, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_055, name: Fliese, aliase: [], artikel: Keramikfliese, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_007, name: Naturstein, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_033, name: Dämmstoff, aliase: [ Dammstoff ], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_020, name: Baustahlmatte, aliase: [], artikel: Betonstahlmatte, pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_022, name: Bauholz, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_031, name: Lehmputz, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_016, name: Leichtbeton, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_051, name: Abdichtungsbahn, aliase: [], artikel: Bauwerksabdichtung, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_054, name: Pflasterstein, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_052, name: Folie, aliase: [], pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_044, name: Kupferblech, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.01_011, name: Ziegel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.03.01_029, name: Putz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.03.01_038, name: EPS, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 06.03.01_039, name: XPS, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.03.01_043, name: Dachstein, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.03.01_045, name: Zinkblech, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.01_057, name: Asphalt, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.01_058, name: Splitt, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.01_059, name: Kalk, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.01_060, name: Lehm, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.01_061, name: Ton, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.01_062, name: Schiefer, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.01_063, name: Marmor, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.01_064, name: Basalt, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.01_065, name: Quarz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.01_066, name: Bimsstein, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.01_067, name: Blähton, aliase: [ Blahton ], pv_monat: null, status: Aktivno }
+  - { code: 06.03.01_068, name: Fliesenkleber, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.01_069, name: Spachtelmasse, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.01_070, name: Fugenmörtel, aliase: [ Fugenmortel ], pv_monat: null, status: Aktivno }
+  - { code: 06.03.01_071, name: Grundierung, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.01_072, name: Acryl, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.01_073, name: Holzleim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.01_074, name: Farbe, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.01_075, name: Lack, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.01_076, name: Spanplatte, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.01_077, name: MDF-Platte, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.01_078, name: Kantholz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.01_079, name: Dachlatte, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.01_080, name: Schalungsbrett, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.01_081, name: Stahlträger, aliase: [ Stahltrager ], pv_monat: null, status: Aktivno }
+  - { code: 06.03.01_082, name: Doppel-T-Träger, aliase: [ Doppel-T-Trager ], pv_monat: null, status: Aktivno }
+  - { code: 06.03.01_083, name: Kupferrohr, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.01_084, name: Kunststoffrohr, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.01_085, name: KG-Rohr, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.01_086, name: HT-Rohr, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.01_087, name: Unterspannbahn, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.01_088, name: Dampfsperre, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.01_089, name: Noppenbahn, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.01_090, name: Armierungsgewebe, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.01_091, name: Geotextil, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.01_092, name: Bordstein, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.03.01_093, name: L-Stein, aliase: [], pv_monat: null, status: Aktivno }

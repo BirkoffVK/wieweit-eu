@@ -1,0 +1,143 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 23.02.03
+edition: "01"
+gruppe: "23"
+untergruppe: "23.02"
+frage: Nenne einen Begriff rund um das Mittelalter, Ritter und Burgen.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 23 Politik & Geschichte - prosirena verzija.xlsx#23.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne einen Begriff rund um das Mittelalter, Ritter und Burgen.
+antworten:
+  - { code: 23.02.03_079, name: Pest, aliase: [], pv_monat: 17610, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_046, name: Kreuzzug, aliase: [], pv_monat: 11790, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_059, name: Kreuzritter, aliase: [], artikel: Kreuzzug, pv_monat: 11790, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_082, name: Hanse, aliase: [], pv_monat: 11025, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_101, name: König Artus, aliase: [], artikel: Artus, pv_monat: 10200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.03_081, name: Hexenverfolgung, aliase: [], pv_monat: 10140, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_028, name: Adel, aliase: [], pv_monat: 6315, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_084, name: Edelmann, aliase: [], artikel: Adel, pv_monat: 6315, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.03_105, name: Folter, aliase: [], pv_monat: 5295, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.03_106, name: Folterkammer, aliase: [], artikel: Folter, pv_monat: 5295, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.03_056, name: Henker, aliase: [], artikel: Scharfrichter, pv_monat: 5085, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_002, name: Burg, aliase: [], pv_monat: 4905, pv_quelle: wiki, status: Neaktivno }
+  - { code: 23.02.03_102, name: Heiliger Gral, aliase: [], pv_monat: 4860, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.03_030, name: Feudalismus, aliase: [], pv_monat: 4845, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_023, name: Kaiser, aliase: [], pv_monat: 4770, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_001, name: Ritter, aliase: [], pv_monat: 4695, pv_quelle: wiki, status: Neaktivno }
+  - { code: 23.02.03_080, name: Inquisition, aliase: [], pv_monat: 4560, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_031, name: Lehen, aliase: [], artikel: Lehnswesen, pv_monat: 4020, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_108, name: Lehnsherr, aliase: [], artikel: Lehnswesen, pv_monat: 4020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.03_029, name: Leibeigenschaft, aliase: [], pv_monat: 3735, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_098, name: Leibeigener, aliase: [], artikel: Leibeigenschaft, pv_monat: 3735, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.03_026, name: Graf, aliase: [], pv_monat: 3600, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_075, name: Hellebarde, aliase: [], pv_monat: 3510, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_100, name: Tafelrunde, aliase: [], pv_monat: 3480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.03_025, name: Herzog, aliase: [], pv_monat: 3465, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_036, name: Zunft, aliase: [], pv_monat: 3105, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_048, name: Kathedrale, aliase: [], pv_monat: 3090, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_044, name: Kloster, aliase: [], pv_monat: 3060, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_061, name: Wappen, aliase: [], pv_monat: 2910, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_024, name: Fürst, aliase: [], pv_monat: 2745, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_005, name: Bergfried, aliase: [ Burgfried ], pv_monat: 2700, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_107, name: Scheiterhaufen, aliase: [], pv_monat: 2505, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.03_022, name: König, aliase: [], pv_monat: 2355, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_058, name: Ritterorden, aliase: [], pv_monat: 2355, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_016, name: Armbrust, aliase: [], pv_monat: 2340, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_027, name: Baron, aliase: [], pv_monat: 2340, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_077, name: Hofnarr, aliase: [], artikel: Narr, pv_monat: 2250, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_070, name: Kemenate, aliase: [], pv_monat: 2190, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_074, name: Morgenstern, aliase: [], pv_monat: 2190, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_104, name: Festung, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.03_055, name: Pranger, aliase: [], pv_monat: 2010, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 23.02.03_013, name: Schwert, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_019, name: Tjost, aliase: [], pv_monat: 1875, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 23.02.03_033, name: Grundherr, aliase: [], artikel: Grundherrschaft, pv_monat: 1800, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_034, name: Zehnt, aliase: [], pv_monat: 1755, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_054, name: Kerker, aliase: [], pv_monat: 1680, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_069, name: Verlies, aliase: [], artikel: Kerker, pv_monat: 1680, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_017, name: Langbogen, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_060, name: Herold, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_032, name: Vasall, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_043, name: Mönch, aliase: [], artikel: Mönchtum, pv_monat: 1560, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_038, name: Handwerker, aliase: [], artikel: Handwerk, pv_monat: 1515, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_071, name: Katapult, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_041, name: Minnesang, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_042, name: Minnesänger, aliase: [], artikel: Minnesang, pv_monat: 1470, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_095, name: Harnisch, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.03_099, name: Frondienst, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.03_073, name: Streitkolben, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_051, name: Stadtmauer, aliase: [], pv_monat: 1275, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_011, name: Kettenhemd, aliase: [], artikel: Kettenrüstung, pv_monat: 1185, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_096, name: Brustpanzer, aliase: [], artikel: Plattenpanzer, pv_monat: 1170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.03_006, name: Palas, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_045, name: Abtei, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_091, name: Dolch, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.03_039, name: Schmied, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_063, name: Ritterschlag, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_008, name: Zinne, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_014, name: Lanze, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_113, name: Speer, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.03_047, name: Pilger, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_072, name: Belagerung, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_092, name: Streitaxt, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.03_012, name: Helm, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_086, name: Prinz, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.03_078, name: Gaukler, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_018, name: Turnier, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_117, name: Turm, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.03_003, name: Burggraben, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_067, name: Schießscharte, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_097, name: Fahne, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.03_114, name: Fackel, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.03_004, name: Zugbrücke, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_103, name: Rittersaal, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.03_109, name: Rammbock, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.03_089, name: Bogenschütze, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.03_110, name: Belagerungsturm, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.03_066, name: Wehrgang, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_064, name: Burgkapelle, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_009, name: Burgtor, aliase: [], artikel: Tor (Architektur), pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_053, name: Burgvogt, aliase: [], pv_monat: 135, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_052, name: Burgherr, aliase: [], artikel: Thomas Burgherr, pv_monat: 75, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_007, name: Burgmauer, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.03_010, name: Rüstung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.02.03_015, name: Schild, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.02.03_020, name: Knappe, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.02.03_021, name: Page, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.02.03_035, name: Bauer, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.02.03_037, name: Gilde, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.02.03_040, name: Burgfräulein, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 23.02.03_049, name: Dom, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.02.03_050, name: Marktplatz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.02.03_057, name: Burgfried, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 23.02.03_062, name: Banner, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.02.03_065, name: Burghof, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.02.03_068, name: Fallgitter, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.02.03_076, name: Visier, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.02.03_083, name: Burgherrin, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 23.02.03_085, name: Prinzessin, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.02.03_087, name: Königin, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.02.03_088, name: Kerkermeister, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 23.02.03_090, name: Schwertkampf, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.02.03_093, name: Kriegsross, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 23.02.03_094, name: Pferd, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.02.03_111, name: Pfeil, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.02.03_112, name: Bogen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.02.03_115, name: Drache, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.02.03_116, name: Burgruine, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

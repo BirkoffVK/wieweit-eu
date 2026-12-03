@@ -1,0 +1,91 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 24.02.07
+edition: "01"
+gruppe: "24"
+untergruppe: "24.02"
+frage: Nenne ein typisches Wort aus dem Berlinerischen oder Ruhrdeutsch.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 24 Sprache, Literatur & Redewendungen - prosirena verzija.xlsx#24.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne ein typisches Wort aus dem Berlinerischen oder Ruhrdeutsch.
+antworten:
+  - { code: 24.02.07_035, name: Kohlenpott, aliase: [], artikel: Ruhrgebiet, pv_monat: 15585, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.07_047, name: Currywurst, aliase: [], pv_monat: 5025, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.07_061, name: Hackepeter, aliase: [], artikel: Mett, pv_monat: 4710, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.02.07_062, name: Eisbein, aliase: [], pv_monat: 4710, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.02.07_046, name: Muckefuck, aliase: [], artikel: Kaffeeähnliches Getränk, pv_monat: 3720, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.07_041, name: Pfannkuchen, aliase: [], pv_monat: 2880, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.07_017, name: Piefke, aliase: [], pv_monat: 2445, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.07_007, name: Kiez, aliase: [], pv_monat: 1920, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.07_050, name: Macker, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.07_042, name: Späti, aliase: [], artikel: Spätkauf, pv_monat: 1155, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.07_060, name: Zeche, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.02.07_026, name: Knifte, aliase: [], artikel: Butterbrot, pv_monat: 930, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 24.02.07_012, name: Keule, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.07_022, name: Malochen, aliase: [], artikel: Maloche, pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.07_013, name: Alter, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.07_065, name: Schnauze, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.02.07_008, name: Schrippe, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.07_045, name: Knorke, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.07_003, name: Wat, aliase: [ Watt ], pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.07_053, name: Plörre, aliase: [], artikel: Blümchenkaffee, pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.07_027, name: Büdchen, aliase: [], artikel: Bude, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.07_037, name: Fatzke, aliase: [], pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.07_025, name: Dönekes, aliase: [], artikel: Döntje, pv_monat: 150, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 24.02.07_031, name: Kanne, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.07_044, name: Schnieke, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.07_018, name: Berliner Schnauze, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.07_020, name: Hömma, aliase: [], artikel: Hömma!, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.07_019, name: Tach, aliase: [], artikel: Enrico Tach, pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.02.07_001, name: Icke, aliase: [ Ick ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.02.07_002, name: Dit, aliase: [ Det ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.02.07_004, name: Det, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 24.02.07_005, name: Jut, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.02.07_006, name: Juten Tach, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.02.07_009, name: Stulle, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.02.07_010, name: Molle, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.02.07_011, name: Bolle, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.02.07_014, name: Kiekste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.02.07_015, name: Ick, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 24.02.07_016, name: Nüscht, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.02.07_021, name: Kumma, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.02.07_023, name: Pott, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.02.07_024, name: Kumpel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.02.07_028, name: Pilsken, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.02.07_029, name: Schicht, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.02.07_030, name: Anne Bude, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.02.07_032, name: Boah ey, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.02.07_033, name: Wat is los, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.02.07_034, name: Watt, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 24.02.07_036, name: Atze, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.02.07_038, name: Jau, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.02.07_039, name: Dufte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.02.07_040, name: Bulette, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.02.07_043, name: Kieken, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.02.07_048, name: Trinkhalle, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.02.07_049, name: Pöhlen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.02.07_051, name: Tacheles, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.02.07_052, name: Quatschen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.02.07_054, name: Ooch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 24.02.07_055, name: Wa, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 24.02.07_056, name: Mensch Meier, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 24.02.07_057, name: Janz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 24.02.07_058, name: Jeil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 24.02.07_059, name: Dat, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 24.02.07_063, name: Berliner Weiße, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 24.02.07_064, name: Jott, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

@@ -1,0 +1,116 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 15.06.04
+edition: "01"
+gruppe: "15"
+untergruppe: "15.06"
+frage: Nenne eine Süßigkeit oder ein Eis aus der Kindheit.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2027-01-07
+    spiel: de
+    tag: 53
+status_katalog: Spremno
+quelle: 15 Schule, Spiele & Kindheit - prosirena verzija.xlsx#15.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne eine Süßigkeit oder ein Eis aus der Kindheit.
+antworten:
+  - { code: 15.06.04_043, name: Campino, aliase: [], pv_monat: 16020, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_077, name: Lakritz, aliase: [], pv_monat: 7155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.04_014, name: Kinder Schokolade, aliase: [], pv_monat: 5460, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_056, name: Kinder Riegel, aliase: [], artikel: Kinder Schokolade, pv_monat: 5460, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_029, name: Split, aliase: [], pv_monat: 4980, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_075, name: Schokolade, aliase: [], pv_monat: 4695, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.04_058, name: Schokokuss, aliase: [ Schaumkuss ], pv_monat: 4590, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_024, name: Capri Eis, aliase: [ Capri ], artikel: Capri, pv_monat: 3390, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 15.06.04_049, name: Raider, aliase: [ Twix ], artikel: Twix, pv_monat: 3315, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 15.06.04_059, name: Marshmallows, aliase: [ Mäusespeck ], artikel: Marshmallow, pv_monat: 3270, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_078, name: Kaugummi, aliase: [], pv_monat: 2250, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.04_028, name: Kaktus Eis, aliase: [ Kaktus ], artikel: Kakteengewächse, pv_monat: 2115, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, jackpot: true }
+  - { code: 15.06.04_038, name: Maoam, aliase: [], pv_monat: 2100, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_048, name: M&M's, aliase: [], artikel: M&M’s, pv_monat: 2100, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_051, name: Snickers, aliase: [], pv_monat: 1920, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_002, name: Esspapier, aliase: [], artikel: Oblate, pv_monat: 1755, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_042, name: Werther's Original, aliase: [], artikel: Werther’s Original, pv_monat: 1755, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_053, name: Hanuta, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_008, name: Gummibärchen, aliase: [], artikel: Gummibär, pv_monat: 1680, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_073, name: Eis, aliase: [], pv_monat: 1680, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.04_057, name: Milchschnitte, aliase: [], artikel: Milch-Schnitte, pv_monat: 1665, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_052, name: Milky Way, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_020, name: Chupa Chups, aliase: [], pv_monat: 1605, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_003, name: Ahoj-Brause, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_055, name: Knoppers, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_015, name: Überraschungsei, aliase: [ Ü-Ei, Kinder Überraschung ], artikel: Kinder Überraschung, pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_022, name: Eiskonfekt, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_047, name: Smarties, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_066, name: Ed von Schleck, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_082, name: Spaghettieis, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.04_046, name: Tic Tac, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_061, name: Puffreis, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_013, name: Nimm2, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_007, name: Fruchtgummi, aliase: [], artikel: Gummibonbon, pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_079, name: Weingummi, aliase: [], artikel: Gummibonbon, pv_monat: 825, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.04_005, name: Hubba Bubba, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_060, name: Zuckerwatte, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_044, name: Sugus, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_019, name: Lutscher, aliase: [], artikel: Dauerlutscher, pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_045, name: Mentos, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_012, name: Fruchtkaramellen, aliase: [], artikel: Fruchtkaramelle, pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_001, name: Brausepulver, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_017, name: Liebesperlen, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_026, name: Nogger, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_072, name: Softeis, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_086, name: Schokoriegel, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.04_035, name: Brausetablette, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_023, name: Flutschfinger, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_065, name: Dolomiti, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_071, name: Kratzeis, aliase: [], artikel: Wassereis (Speiseeis), pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_025, name: Calippo, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_084, name: Vanilleeis, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.04_004, name: Center Shock, aliase: [], artikel: "Anomalie, Pt. 1", pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_069, name: Solero, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.04_083, name: Schokoeis, aliase: [], artikel: Schokoladeneis, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.04_085, name: Erdbeereis, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.04_006, name: Kaugummikugeln, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.06.04_009, name: Colafläschchen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.06.04_010, name: Saure Schnüre, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.06.04_011, name: Lakritzschnecken, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.06.04_016, name: Schleckmuscheln, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.06.04_018, name: Zuckerstangen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.06.04_021, name: Knisterbrause, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.06.04_027, name: Cornetto, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.06.04_030, name: Mini Milk, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.06.04_031, name: Wassereis, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.06.04_032, name: Kaugummizigaretten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 15.06.04_033, name: Schlümpfe-Fruchtgummi, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.06.04_034, name: Brause-Ufo, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.06.04_036, name: Push Pop, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.06.04_037, name: Ring Pop, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.06.04_039, name: Mamba, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.06.04_040, name: Fritt, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.06.04_041, name: Storck Riesen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.06.04_050, name: Mars, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.06.04_054, name: Duplo, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.06.04_062, name: Haribo Goldbären, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.06.04_063, name: Tropifrutti, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.06.04_064, name: Bum Bum, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.06.04_067, name: Brauner Bär, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.06.04_068, name: Twister, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.06.04_070, name: Magnum, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.06.04_074, name: Eis am Stiel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.06.04_076, name: Bonbons, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 15.06.04_080, name: Gummischlangen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 15.06.04_081, name: Brausebonbon, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

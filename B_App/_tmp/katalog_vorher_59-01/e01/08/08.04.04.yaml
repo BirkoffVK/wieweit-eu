@@ -1,0 +1,100 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 08.04.04
+edition: "01"
+gruppe: "08"
+untergruppe: "08.04"
+frage: Nenne eine Art von Sitzmöbel.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2027-01-02
+    spiel: de
+    tag: 48
+status_katalog: Spremno
+quelle: 08 Küche, Haushalt & Garten - prosirena verzija.xlsx#08.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne eine Art von Sitzmöbel.
+antworten:
+  - { code: 08.04.04_050, name: Klavierhocker, aliase: [], artikel: Klavier, pv_monat: 5265, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.04_035, name: Ottomane, aliase: [], pv_monat: 2205, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.04_023, name: Chaiselongue, aliase: [], pv_monat: 1785, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 08.04.04_003, name: Sofa, aliase: [ Couch ], pv_monat: 1275, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.04_033, name: Wohnlandschaft, aliase: [], artikel: Sofa, pv_monat: 1275, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.04_034, name: Recamiere, aliase: [], artikel: Récamière, pv_monat: 1215, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.04_005, name: Bank, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.04_058, name: Strandkorb, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.04_061, name: Thron, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.04_028, name: Freischwinger, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.04_053, name: Schemel, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.04_002, name: Sessel, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.04_014, name: Ohrensessel, aliase: [], artikel: Sessel, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.04_038, name: Polsterstuhl, aliase: [], artikel: Sessel, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.04_065, name: Lehnstuhl, aliase: [], artikel: Sessel, pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.04.04_026, name: Hochstuhl, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.04_054, name: Bierbank, aliase: [], artikel: Biergarnitur, pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.04_057, name: Hollywoodschaukel, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.04_059, name: Hängematte, aliase: [ Hangematte ], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.04_007, name: Bürostuhl, aliase: [ Burostuhl ], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.04_008, name: Schaukelstuhl, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.04_024, name: Schreibtischstuhl, aliase: [], artikel: Bürostuhl, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.04_031, name: Eckbank, aliase: [], artikel: Bank (Möbel), pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.04_055, name: Parkbank, aliase: [], artikel: Bank (Möbel), pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.04_056, name: Gartenbank, aliase: [], artikel: Bank (Möbel), pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.04_052, name: Melkschemel, aliase: [], pv_monat: 105, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.04_021, name: Sitzsack, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.04_046, name: Kniestuhl, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.04_064, name: Sitzball, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.04_009, name: Liegestuhl, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.04_010, name: Klappstuhl, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.04_011, name: Barhocker, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.04_030, name: Massagesessel, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 08.04.04_016, name: Hängesessel, aliase: [ Hangesessel ], artikel: Hängesitz, pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.04_025, name: Kinderstuhl, aliase: [], artikel: Hochstuhl (Sitzmöbel), pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.04.04_069, name: Hängestuhl, aliase: [], artikel: Hängesitz, pv_monat: 0, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.04.04_001, name: Stuhl, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.04.04_004, name: Hocker, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.04.04_006, name: Sitzbank, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.04.04_012, name: Esszimmerstuhl, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.04.04_013, name: Loungesessel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.04.04_015, name: Drehstuhl, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.04.04_017, name: Gartenstuhl, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.04.04_018, name: Campingstuhl, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.04.04_019, name: Schlafsofa, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.04.04_020, name: Pouf, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.04.04_022, name: Relaxsessel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.04.04_027, name: Schwingstuhl, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.04.04_029, name: Rattansessel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.04.04_032, name: Ecksofa, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.04.04_036, name: Kanapee, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.04.04_037, name: Diwan, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.04.04_039, name: Armlehnstuhl, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.04.04_040, name: Holzstuhl, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.04.04_041, name: Küchenstuhl, aliase: [ Kuchenstuhl ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.04.04_042, name: Stapelstuhl, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.04.04_043, name: Regiestuhl, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.04.04_044, name: Gaming-Stuhl, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.04.04_045, name: Chefsessel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.04.04_047, name: Sattelhocker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.04.04_048, name: Sitzhocker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.04.04_049, name: Fußhocker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.04.04_051, name: Klavierbank, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.04.04_060, name: Kirchenbank, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.04.04_062, name: Sitzwürfel, aliase: [ Sitzwurfel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.04.04_063, name: Bodenkissen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.04.04_066, name: Eckcouch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 08.04.04_067, name: Zweisitzer, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 08.04.04_068, name: Dreisitzer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 08.04.04_070, name: Barstuhl, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

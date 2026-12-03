@@ -1,0 +1,114 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 06.05.06
+edition: "01"
+gruppe: "06"
+untergruppe: "06.05"
+frage: Nenne ein Dokument oder einen Plan auf einer Baustelle.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-01
+    spiel: de
+    tag: 16
+status_katalog: Spremno
+quelle: 06 Handwerk, Bau & Renovierung - prosirena verzija.xlsx#06.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 6
+frage_quelle: Nenne ein Dokument oder einen Plan auf einer Baustelle.
+antworten:
+  - { code: 06.05.06_049, name: Rechnung, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.06_006, name: Baugenehmigung, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.06_010, name: Leistungsverzeichnis, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.06_041, name: Sicherheits- und Gesundheitsschutzplan, aliase: [ SiGe-Plan, SiGePlan ], artikel: Sicherheits- und Gesundheitsschutzkoordinator, pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.06_011, name: Ausschreibung, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.06_034, name: Schnittzeichnung, aliase: [], artikel: Schnitt (Darstellung), pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.06_021, name: Werkplan, aliase: [], artikel: Ausführungsplanung, pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.06_002, name: Grundriss, aliase: [], pv_monat: 525, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.06_043, name: Gefährdungsbeurteilung, aliase: [ Gefahrdungsbeurteilung ], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.06_051, name: Materialliste, aliase: [], artikel: Stückliste, pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.06_052, name: Stückliste, aliase: [ Stuckliste ], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.06_048, name: Aufmaß, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.06_032, name: Höhenplan, aliase: [ Hohenplan ], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.06_050, name: Lieferschein, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.06_001, name: Bauplan, aliase: [], artikel: Bauzeichnung, pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.06_016, name: Standsicherheitsnachweis, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.06_005, name: Bauantrag, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.06_008, name: Bautagebuch, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 06.05.06_013, name: Werkvertrag, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.06_017, name: Bewehrungsplan, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.06_018, name: Schalplan, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.06_024, name: Installationsplan, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.06_038, name: Terminplan, aliase: [], artikel: Terminplanung, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.06_046, name: Mängelliste, aliase: [ Mangelliste ], artikel: Fragenkatalog, pv_monat: 75, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 06.05.06_014, name: Bauvertrag, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.06_037, name: Bauzeitenplan, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.06_029, name: Kanalplan, aliase: [], artikel: Hammarby IP, pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.06_003, name: Lageplan, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.05.06_004, name: Bebauungsplan, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.05.06_007, name: Bauakte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.06_009, name: Baubeschreibung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.05.06_012, name: Angebot, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.05.06_015, name: Statik, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.05.06_019, name: Detailplan, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.06_020, name: Ausführungsplan, aliase: [ Ausfuhrungsplan ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.05.06_022, name: Montageplan, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.06_023, name: Elektroplan, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.06_025, name: Sanitärplan, aliase: [ Sanitarplan ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.06_026, name: Heizungsplan, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.06_027, name: Lüftungsplan, aliase: [ Luftungsplan ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.06_028, name: Entwässerungsplan, aliase: [ Entwasserungsplan ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.06_030, name: Trassenplan, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.06_031, name: Vermessungsplan, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.06_033, name: Schnittplan, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.06_035, name: Ansichtsplan, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.06_036, name: Fassadenplan, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.06_039, name: Baustellenplan, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.06_040, name: Baustelleneinrichtungsplan, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.06_042, name: SiGe-Plan, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 06.05.06_044, name: Prüfprotokoll, aliase: [ Prufprotokoll ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.06_045, name: Abnahmeprotokoll, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.06_047, name: Bauprotokoll, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.06_053, name: Baustellenordnung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.06_054, name: Baugrundgutachten, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.05.06_055, name: Bodengutachten, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.05.06_056, name: Wärmeschutznachweis, aliase: [ Warmeschutznachweis ], pv_monat: null, status: Aktivno }
+  - { code: 06.05.06_057, name: Energieausweis, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.05.06_058, name: Brandschutzkonzept, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.05.06_059, name: Schallschutznachweis, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.05.06_060, name: Flucht- und Rettungsplan, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.05.06_061, name: Bestandsplan, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.05.06_062, name: Revisionsplan, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.05.06_063, name: Leitungsplan, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.05.06_064, name: Kabelplan, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.05.06_065, name: Schaltplan, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.05.06_066, name: Stromlaufplan, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.05.06_067, name: Dachstuhlplan, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.05.06_068, name: Sparrenplan, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.05.06_069, name: Fundamentplan, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.05.06_070, name: Rohbauplan, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.05.06_071, name: Abbruchgenehmigung, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.05.06_072, name: Baubeginnsanzeige, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.05.06_073, name: Fertigstellungsanzeige, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.05.06_074, name: Mängelrüge, aliase: [ Mangelruge ], pv_monat: null, status: Aktivno }
+  - { code: 06.05.06_075, name: Regiebericht, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.05.06_076, name: Stundenzettel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.05.06_077, name: Tagesbericht, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.05.06_078, name: Wochenbericht, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.05.06_079, name: Nachtrag, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.05.06_080, name: Kostenberechnung, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.05.06_081, name: Kostenanschlag, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.05.06_082, name: Baustellenausweis, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.05.06_083, name: Verkehrszeichenplan, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.05.06_084, name: Freigabeschein, aliase: [], pv_monat: null, status: Aktivno }

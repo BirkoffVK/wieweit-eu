@@ -1,0 +1,102 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 06.06.11
+edition: "02"
+gruppe: "06"
+untergruppe: "06.06"
+frage: Nenne eine bekannte Baumarktkette.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: pruefen
+freigabe: false
+status_katalog: Spremno
+quelle: 06 Handwerk, Bau & Renovierung - prosirena verzija.xlsx#06.06
+stand: 2026-12-03
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne eine bekannte Baumarktkette.
+entstanden:
+  aus: 06.06.04
+  prolaz: s54
+  edition_aus: "01"
+antworten:
+  - { code: 06.06.11_001, name: Bauhaus, aliase: [ BAUHAUS Österreich, BAUHAUS Osterreich, Bauhaus Fachcentrum ], pv_monat: 17280, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.11_002, name: BayWa, aliase: [], artikel: Baywa, pv_monat: 2625, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.11_003, name: B1 Discount Baumarkt, aliase: [], artikel: Toom Baumarkt, pv_monat: 2400, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.11_004, name: Hellweg, aliase: [], pv_monat: 1905, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.11_005, name: Praktiker, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 06.06.11_006, name: Öbau, aliase: [ Obau ], artikel: Hagebau, pv_monat: 1320, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.11_007, name: Hagebaumarkt, aliase: [ hagebau ], artikel: Hagebau, pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.11_008, name: Max Bahr, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.11_009, name: Tedox, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.11_010, name: Hornbach, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.11_011, name: Raab Karcher, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.11_012, name: Sonderpreis Baumarkt, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.11_013, name: BauMax, aliase: [], artikel: Baumax, pv_monat: 600, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 06.06.11_014, name: Zgonc, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.11_015, name: Stark Deutschland, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.11_016, name: Bauking, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.11_017, name: Eurobaustoff, aliase: [], artikel: Eurobaustoff Handelsgesellschaft, pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.11_018, name: ZG Raiffeisen, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.11_019, name: Lagerhaus, aliase: [], artikel: Bodenspeicher, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.11_020, name: hela Profi Zentrum, aliase: [], artikel: Hela Profi Zentrum, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.11_021, name: Hammer Fachmarkt, aliase: [], artikel: Brüder Schlau, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.11_022, name: Bahr, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.11_023, name: Kemmler, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.11_024, name: Bauprofi, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.11_025, name: OBI, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.06.11_026, name: toom, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.06.11_027, name: Globus Baumarkt, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.11_028, name: BayWa Bau & Garten, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.11_029, name: Raiffeisenmarkt, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.11_030, name: Werkers Welt, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.11_031, name: Lets-Doit, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.11_032, name: Baustoff Union, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.11_033, name: Baufreund, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.11_034, name: Weko, aliase: [], pv_monat: 150, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.06.11_035, name: Bauwelt, aliase: [], pv_monat: 150, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.06.11_036, name: Baucenter, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.11_037, name: POCO, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.06.11_038, name: Quester, aliase: [], pv_monat: 150, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.06.11_039, name: hagebau Österreich, aliase: [ hagebau Osterreich ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.11_040, name: Bauvista, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.11_041, name: Knauber, aliase: [], pv_monat: 150, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.06.11_042, name: HolzLand, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.11_043, name: Baufachmarkt, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.11_044, name: B1 Baumarkt, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.11_045, name: Home Depot, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 06.06.11_046, name: "Lowe's", aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 06.06.11_047, name: Menards, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 06.06.11_048, name: Leroy Merlin, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 06.06.11_049, name: Castorama, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 06.06.11_050, name: Brico Dépôt, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 06.06.11_051, name: Bricomarché, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 06.06.11_052, name: Mr. Bricolage, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 06.06.11_053, name: "B&Q", aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 06.06.11_054, name: Wickes, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 06.06.11_055, name: Screwfix, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 06.06.11_056, name: Homebase, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 06.06.11_057, name: Bunnings, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 06.06.11_058, name: Praxis, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 06.06.11_059, name: Gamma, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 06.06.11_060, name: Karwei, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 06.06.11_061, name: Brico, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 06.06.11_062, name: Biltema, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 06.06.11_063, name: Jula, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 06.06.11_064, name: Merkury Market, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 06.06.11_065, name: Bricomart, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 06.06.11_066, name: Brico Center, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 06.06.11_067, name: Bricoman, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 06.06.11_068, name: Rona, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 06.06.11_069, name: Canadian Tire, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 06.06.11_070, name: Sodimac, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 06.06.11_071, name: Easy, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 06.06.11_072, name: Mitre 10, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }

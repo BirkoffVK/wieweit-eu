@@ -1,0 +1,91 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 09.03.02
+edition: "01"
+gruppe: "09"
+untergruppe: "09.03"
+frage: Nenne ein typisches Gericht aus Österreich oder Südtirol.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 09 Essen, Trinken & Supermarkt - prosirena verzija.xlsx#09.03
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 8
+frage_quelle: Nenne ein typisches Gericht aus Österreich oder Südtirol.
+antworten:
+  - { code: 09.03.02_001, name: Wiener Schnitzel, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_002, name: Tafelspitz, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_003, name: Kaiserschmarrn, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_004, name: Tiroler Gröstl, aliase: [ Tiroler Grostl ], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_005, name: Kaspressknödel, aliase: [ Kaspressknodel ], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_006, name: Käsespätzle, aliase: [ Kasespatzle ], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_007, name: Germknödel, aliase: [ Germknodel ], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_008, name: Frittatensuppe, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_009, name: Leberknödelsuppe, aliase: [ Leberknodelsuppe ], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_010, name: Backhendl, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_011, name: Zwiebelrostbraten, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_012, name: Salzburger Nockerl, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_013, name: Apfelstrudel, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_014, name: Topfenstrudel, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_015, name: Marillenknödel, aliase: [ Marillenknodel ], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_016, name: Gulasch, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_017, name: Palatschinken, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_018, name: Buchteln, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_019, name: Schlutzkrapfen, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_020, name: Speckknödel, aliase: [ Speckknodel ], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_021, name: Südtiroler Knödel, aliase: [ Sudtiroler Knodel ], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_022, name: Kärntner Kasnudeln, aliase: [ Karntner Kasnudeln ], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_023, name: Steirisches Wurzelfleisch, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 09.03.02_024, name: Brettljause, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 09.03.02_025, name: Krautstrudel, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_026, name: Wiener Saftgulasch, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_027, name: Schweinsbraten, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_028, name: Kümmelbraten, aliase: [ Kummelbraten ], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_029, name: Stelze, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_030, name: Fiakergulasch, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_031, name: Beuschel, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_032, name: Krautfleckerl, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_033, name: Schinkenfleckerl, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_034, name: Eiernockerl, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_035, name: Grenadiermarsch, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_036, name: Erdäpfelsalat, aliase: [ Erdapfelsalat ], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_037, name: Erdäpfelgulasch, aliase: [ Erdapfelgulasch ], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_038, name: Grießnockerlsuppe, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_039, name: Backerbsensuppe, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_040, name: Knoblauchcremesuppe, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_041, name: Kürbiscremesuppe, aliase: [ Kurbiscremesuppe ], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_042, name: Steirischer Backhendlsalat, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_043, name: Käsekrainer, aliase: [ Kasekrainer ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_044, name: Bosna, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_045, name: Leberkäsesemmel, aliase: [ Leberkasesemmel ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_046, name: Topfenknödel, aliase: [ Topfenknodel ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_047, name: Zwetschgenknödel, aliase: [ Zwetschgenknodel ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_048, name: Powidltascherl, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_049, name: Mohr im Hemd, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_050, name: Mohnnudeln, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_051, name: Scheiterhaufen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_052, name: Krapfen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_053, name: Sachertorte, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_054, name: Linzer Torte, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_055, name: Spinatknödel, aliase: [ Spinatknodel ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_056, name: Käseknödel, aliase: [ Kaseknodel ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_057, name: Knödeltris, aliase: [ Knodeltris ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_058, name: Tirtlan, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_059, name: Strauben, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_060, name: Südtiroler Marende, aliase: [ Sudtiroler Marende ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_061, name: Südtiroler Gerstensuppe, aliase: [ Sudtiroler Gerstensuppe ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_062, name: Bozner Soße, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_063, name: Vorarlberger Käsknöpfle, aliase: [ Vorarlberger Kasknopfle ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_064, name: Riebel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.02_065, name: Blunzngröstl, aliase: [ Blunzngrostl ], pv_monat: 10, status: Aktivno, pv_quelle: rang }

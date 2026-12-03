@@ -1,0 +1,76 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 20.04.03
+edition: "01"
+gruppe: "20"
+untergruppe: "20.04"
+frage: Nenne eine Affenart oder einen Menschenaffen.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 20 Tiere & Tierwelt - prosirena verzija.xlsx#20.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne eine Affenart oder einen Menschenaffen.
+antworten:
+  - { code: 20.04.03_003, name: Bonobo, aliase: [], pv_monat: 5520, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.03_004, name: Orang-Utan, aliase: [], artikel: Orang-Utans, pv_monat: 4950, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.03_001, name: Gorilla, aliase: [], artikel: Gorillas, pv_monat: 4830, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.03_032, name: Flachlandgorilla, aliase: [], artikel: Gorillas, pv_monat: 4830, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.03_002, name: Schimpanse, aliase: [], artikel: Schimpansen, pv_monat: 4515, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.03_049, name: Plumplori, aliase: [], artikel: Plumploris, pv_monat: 3405, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.03_048, name: Koboldmaki, aliase: [], artikel: Koboldmakis, pv_monat: 3345, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.03_050, name: Galago, aliase: [ Buschbaby ], artikel: Galagos, pv_monat: 3180, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 20.04.03_023, name: Meerkatze, aliase: [], artikel: Meerkatzen, pv_monat: 2940, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.03_008, name: Pavian, aliase: [], artikel: Paviane, pv_monat: 2640, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.03_021, name: Katta, aliase: [], pv_monat: 2550, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.03_009, name: Mandrill, aliase: [], pv_monat: 2445, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.03_047, name: Fingertier, aliase: [ Aye-Aye ], pv_monat: 2385, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.03_010, name: Makak, aliase: [ Makake ], artikel: Makaken, pv_monat: 2235, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.03_030, name: Makake, aliase: [], artikel: Makaken, pv_monat: 2235, pv_quelle: wiki, status: Neaktivno }
+  - { code: 20.04.03_012, name: Berberaffe, aliase: [], pv_monat: 1935, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.03_026, name: Nasenaffe, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.03_033, name: Japanmakak, aliase: [ Schneeaffe ], pv_monat: 1515, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.03_031, name: Berggorilla, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.03_011, name: Rhesusaffe, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.03_016, name: Totenkopfaffe, aliase: [], artikel: Totenkopfaffen, pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.03_015, name: Brüllaffe, aliase: [], artikel: Brüllaffen, pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.03_013, name: Kapuzineraffe, aliase: [], artikel: Kapuzineraffen, pv_monat: 1095, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.03_040, name: Zwergseidenäffchen, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.03_046, name: Mausmaki, aliase: [], artikel: Mausmakis, pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.03_007, name: Siamang, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.03_027, name: Gelada, aliase: [], artikel: Dschelada, pv_monat: 675, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 20.04.03_018, name: Weißbüschelaffe, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.03_039, name: Lisztäffchen, aliase: [], artikel: Lisztaffe, pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.03_038, name: Kaiserschnurrbarttamarin, aliase: [], pv_monat: 525, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.03_022, name: Indri, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.03_034, name: Mantelpavian, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.03_017, name: Krallenaffe, aliase: [], artikel: Krallenaffen, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.03_019, name: Tamarin, aliase: [], artikel: Tamarine, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.03_036, name: Stummelaffe, aliase: [ Colobus ], artikel: Stummelaffen, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.03_045, name: Sifaka, aliase: [], artikel: Sifakas, pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.03_025, name: Langur, aliase: [], artikel: Languren, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.03_042, name: Nachtaffe, aliase: [], artikel: Nachtaffen, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.03_029, name: Uakari, aliase: [], artikel: Uakaris, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.03_024, name: Husarenaffe, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.03_006, name: Silbergibbon, aliase: [], pv_monat: 105, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.03_043, name: Springaffe, aliase: [], artikel: Springaffen, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.03_041, name: Wollaffe, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.03_005, name: Gibbon, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.04.03_014, name: Klammeraffe, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.04.03_020, name: Lemur, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.04.03_028, name: Saki, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.04.03_035, name: Drill, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.04.03_037, name: Goldlöwenäffchen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 20.04.03_044, name: Vari, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }

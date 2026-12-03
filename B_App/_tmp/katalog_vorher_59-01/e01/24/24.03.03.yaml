@@ -1,0 +1,94 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 24.03.03
+edition: "01"
+gruppe: "24"
+untergruppe: "24.03"
+frage: Nenne einen Teil oder Bestandteil eines gedruckten Buches.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-11-27
+    spiel: de
+    tag: 12
+status_katalog: Spremno
+quelle: 24 Sprache, Literatur & Redewendungen - prosirena verzija.xlsx#24.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne einen Teil oder Bestandteil eines gedruckten Buches.
+antworten:
+  - { code: 24.03.03_022, name: ISBN, aliase: [], artikel: Internationale Standardbuchnummer, pv_monat: 3330, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.03_035, name: Papier, aliase: [], pv_monat: 3225, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.03_056, name: Text, aliase: [], pv_monat: 2115, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.03_057, name: Barcode, aliase: [ Strichcode ], artikel: Strichcode, pv_monat: 2040, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.03_020, name: Impressum, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.03_019, name: Glossar, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.03_028, name: Anhang, aliase: [], artikel: Addendum, pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.03_016, name: Fußnote, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.03_029, name: Satzspiegel, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.03_011, name: Klappentext, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.03_041, name: Illustration, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.03_061, name: Rücken, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.03_030, name: Seitenzahl, aliase: [ Paginalzahl, Pagina, Paginierung ], artikel: Paginierung, pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.03_025, name: Schmutztitel, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 24.03.03_048, name: Hauptteil, aliase: [], artikel: Laurent-Reihe, pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.03_024, name: Vorsatzblatt, aliase: [], artikel: Vorsatz (Buchherstellung), pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.03_059, name: Titelseite, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.03_001, name: Einband, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.03_010, name: Nachwort, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.03_008, name: Inhaltsverzeichnis, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.03_063, name: Abbildungsverzeichnis, aliase: [], artikel: Inhaltsverzeichnis, pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.03_003, name: Buchrücken, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.03_026, name: Widmung, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.03_038, name: Buchschnitt, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.03_012, name: Schutzumschlag, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.03_037, name: Klebebindung, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.03_007, name: Titelblatt, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.03_002, name: Buchdeckel, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.03_004, name: Buchblock, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.03_036, name: Fadenheftung, aliase: [], artikel: Heftung (Buch), pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.03_043, name: Cover, aliase: [ Buchcover ], artikel: Buchdeckel, pv_monat: 150, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 24.03.03_033, name: Überschrift, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.03_039, name: Lesebändchen, aliase: [], artikel: Leseband (Buch), pv_monat: 120, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 24.03.03_060, name: Titelbild, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.03_018, name: Literaturverzeichnis, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.03_050, name: Kopfzeile, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.03_051, name: Fußzeile, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.03_014, name: Register, aliase: [ Index, Stichwortverzeichnis ], artikel: Stichwort (Dokumentation), pv_monat: 60, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 24.03.03_017, name: Endnote, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.03_027, name: Danksagung, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.03_053, name: Buchbinderleinen, aliase: [], artikel: Bezugsmaterial (Bucheinband), pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.03_064, name: Buchtitel, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.03_005, name: Kapitel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.03_006, name: Seite, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.03_009, name: Vorwort, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.03_013, name: Umschlag, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.03_015, name: Index, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 24.03.03_021, name: Verlagsangabe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.03.03_023, name: Lesezeichen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 24.03.03_031, name: Paginalzahl, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 24.03.03_032, name: Absatz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.03_034, name: Rand, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.03_040, name: Abbildung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.03_042, name: Buchfalz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.03.03_044, name: Rückseite, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.03_045, name: Prolog, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.03_046, name: Epilog, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.03_047, name: Einleitung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.03_049, name: Schluss, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.03_052, name: Kapitalband, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.03_054, name: Blatt, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.03_055, name: Zeile, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.03_058, name: Titel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 24.03.03_062, name: Deckel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

@@ -1,0 +1,103 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 09.01.05
+edition: "01"
+gruppe: "09"
+untergruppe: "09.01"
+frage: Nenne ein regionales Gebäck aus Deutschland, Österreich oder der Schweiz.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-07
+    spiel: de
+    tag: 22
+  - datum: 2026-12-13
+    spiel: de
+    tag: 28
+status_katalog: Spremno
+quelle: 09 Essen, Trinken & Supermarkt - prosirena verzija.xlsx#09.01
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 7
+frage_quelle: Nenne ein regionales Gebäck aus Deutschland, Österreich oder der Schweiz.
+antworten:
+  - { code: 09.01.05_005, name: Franzbrötchen, aliase: [ Franzbrotchen ], pv_monat: 12450, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.05_019, name: Sachertorte, aliase: [], pv_monat: 6855, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.05_017, name: Kaiserschmarrn, aliase: [], pv_monat: 6390, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.05_029, name: Berliner Pfannkuchen, aliase: [], pv_monat: 5715, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.05_001, name: Dresdner Christstollen, aliase: [], artikel: Stollen (Gebäck), pv_monat: 5490, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.05_018, name: Linzer Torte, aliase: [], pv_monat: 4890, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.05_016, name: Salzburger Nockerl, aliase: [], artikel: Salzburger Nockerln, pv_monat: 4800, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.05_020, name: Germknödel, aliase: [ Germknodel ], pv_monat: 4530, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.05_010, name: Dampfnudel, aliase: [], pv_monat: 4485, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.05_014, name: Pfälzer Dampfnudel, aliase: [ Pfalzer Dampfnudel ], artikel: Dampfnudel, pv_monat: 4485, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.05_021, name: Buchteln, aliase: [], pv_monat: 4470, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.05_002, name: Aachener Printen, aliase: [], pv_monat: 4395, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.05_030, name: Dresdner Eierschecke, aliase: [], artikel: Eierschecke, pv_monat: 3495, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.05_004, name: Schwarzwälder Kirschtorte, aliase: [ Schwarzwalder Kirschtorte ], pv_monat: 3060, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.05_061, name: Südtiroler Schüttelbrot, aliase: [ Sudtiroler Schuttelbrot ], artikel: Schüttelbrot, pv_monat: 2595, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.05_003, name: Nürnberger Lebkuchen, aliase: [ Nurnberger Lebkuchen ], pv_monat: 2340, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.05_042, name: Friesentorte, aliase: [], pv_monat: 2115, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.05_032, name: Frankfurter Kranz, aliase: [], pv_monat: 1935, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.05_009, name: Schwäbische Seele, aliase: [ Schwabische Seele ], artikel: Seele (Gebäck), pv_monat: 1830, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.05_058, name: Topfengolatsche, aliase: [], artikel: Kolatsche, pv_monat: 1680, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.05_034, name: Lübecker Marzipan, aliase: [ Lubecker Marzipan ], pv_monat: 1650, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.05_036, name: Pulsnitzer Pfefferkuchen, aliase: [], pv_monat: 1455, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.05_011, name: Auszogne, aliase: [], artikel: Knieküchle, pv_monat: 1125, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 09.01.05_025, name: Basler Läckerli, aliase: [ Basler Lackerli ], pv_monat: 1050, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 09.01.05_006, name: Bremer Klaben, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.05_066, name: Appenzeller Biber, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.05_024, name: Graubündner Nusstorte, aliase: [ Engadiner Nusstorte, Graubundner Nusstorte ], artikel: Bündner Nusstorte, pv_monat: 705, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 09.01.05_027, name: Engadiner Nusstorte, aliase: [], artikel: Bündner Nusstorte, pv_monat: 705, pv_quelle: wiki, status: Neaktivno }
+  - { code: 09.01.05_013, name: Krapfen, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.05_026, name: Zuger Kirschtorte, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.05_067, name: Walliser Roggenbrot, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.05_037, name: Neisser Konfekt, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.05_007, name: Bamberger Hörnla, aliase: [ Bamberger Hornla ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.01.05_008, name: Schwäbische Brezel, aliase: [ Schwabische Brezel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.05_012, name: Schmalznudel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.05_015, name: Hessischer Speckkuchen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.05_022, name: Kärntner Reindling, aliase: [ Karntner Reindling ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.05_023, name: Wiener Apfelstrudel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.05_028, name: Berner Haselnusslebkuchen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.05_031, name: Leipziger Lerche, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.01.05_033, name: Frankfurter Bethmännchen, aliase: [ Frankfurter Bethmannchen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.05_035, name: Salzwedeler Baumkuchen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.05_038, name: Aachener Streuselbrötchen, aliase: [ Aachener Streuselbrotchen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.05_039, name: Kölner Röggelchen, aliase: [ Kolner Roggelchen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.05_040, name: Westfälischer Pumpernickel, aliase: [ Westfalischer Pumpernickel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.05_041, name: Ostfriesischer Stuten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.05_043, name: Hamburger Rundstück, aliase: [ Hamburger Rundstuck ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.05_044, name: Rheinischer Mutzenmandel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.05_045, name: Schwäbischer Zwiebelkuchen, aliase: [ Schwabischer Zwiebelkuchen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.05_046, name: Badischer Flammkuchen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.05_047, name: Elsässer Gugelhupf, aliase: [ Elsasser Gugelhupf ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.05_048, name: Bayerische Brezn, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.05_049, name: Münchner Prinzregententorte, aliase: [ Munchner Prinzregententorte ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.05_050, name: Allgäuer Nonnenfürzle, aliase: [ Allgauer Nonnenfurzle ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.05_051, name: Fränkische Schneeballen, aliase: [ Frankische Schneeballen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.05_052, name: Rothenburger Schneeballen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.05_053, name: Augsburger Zwetschgendatschi, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.05_054, name: Kasseler Speckkuchen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.05_055, name: Thüringer Schmandkuchen, aliase: [ Thuringer Schmandkuchen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.05_056, name: Schlesischer Streuselkuchen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.05_057, name: Wiener Kipferl, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.05_059, name: Steirischer Kürbiskernkuchen, aliase: [ Steirischer Kurbiskernkuchen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.05_060, name: Tiroler Zelten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.05_062, name: Aargauer Rüeblitorte, aliase: [ Aargauer Rueblitorte ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.05_063, name: Basler Brunsli, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.05_064, name: Zürcher Tirggel, aliase: [ Zurcher Tirggel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.05_065, name: St. Galler Biber, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.05_068, name: Tessiner Panettone, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.05_069, name: Schweizer Zopf, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.05_070, name: Berner Züpfe, aliase: [ Berner Zupfe ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }

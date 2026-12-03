@@ -1,0 +1,79 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 12.04.10
+edition: "01"
+gruppe: "12"
+untergruppe: "12.04"
+frage: Nenne ein Symbol auf einem Pflegeetikett in der Kleidung.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 12 Kleidung, Schuhe & Mode - prosirena verzija.xlsx#12.04
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 7
+frage_quelle: Nenne ein Symbol auf einem Pflegeetikett in der Kleidung.
+antworten:
+  - { code: 12.04.10_001, name: Waschbottich, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 12.04.10_002, name: Handwäsche, aliase: [ Handwasche ], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_003, name: Nicht waschen, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_004, name: 30-Grad-Wäsche, aliase: [ 30-Grad-Wasche ], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_005, name: 40-Grad-Wäsche, aliase: [ 40-Grad-Wasche ], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_006, name: 60-Grad-Wäsche, aliase: [ 60-Grad-Wasche ], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_007, name: 90-Grad-Wäsche, aliase: [ 90-Grad-Wasche ], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_008, name: Schonwaschgang, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_009, name: Feinwäsche, aliase: [ Feinwasche ], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_010, name: Bleichen erlaubt, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_011, name: Nicht bleichen, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_012, name: Trockner erlaubt, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_013, name: Nicht im Trockner trocknen, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_014, name: Liegend trocknen, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_015, name: Auf der Leine trocknen, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_016, name: Bügeleisen, aliase: [ Bugeleisen ], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_017, name: Nicht bügeln, aliase: [ Nicht bugeln ], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_018, name: Chemische Reinigung, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_019, name: Nicht chemisch reinigen, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_020, name: Professionelle Nassreinigung, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 12.04.10_021, name: Ein Punkt im Bügeleisen, aliase: [ Ein Punkt im Bugeleisen ], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_022, name: Zwei Punkte im Bügeleisen, aliase: [ Zwei Punkte im Bugeleisen ], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_023, name: Drei Punkte im Bügeleisen, aliase: [ Drei Punkte im Bugeleisen ], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_024, name: Dreieck, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_025, name: Durchgestrichenes Dreieck, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_026, name: Kreis, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_027, name: Durchgestrichener Kreis, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_028, name: Quadrat, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_029, name: Quadrat mit Kreis, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_030, name: Durchgestrichenes Bügeleisen, aliase: [ Durchgestrichenes Bugeleisen ], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_031, name: Durchgestrichener Waschbottich, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_032, name: Waschbottich mit Hand, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_033, name: Waschbottich mit Strich, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_034, name: Waschbottich mit zwei Strichen, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_035, name: 20-Grad-Wäsche, aliase: [ 20-Grad-Wasche ], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_036, name: 50-Grad-Wäsche, aliase: [ 50-Grad-Wasche ], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_037, name: 95-Grad-Wäsche, aliase: [ 95-Grad-Wasche ], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_038, name: Kochwäsche, aliase: [ Kochwasche ], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_039, name: Kaltwäsche, aliase: [ Kaltwasche ], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_040, name: Sauerstoffbleiche erlaubt, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_041, name: Chlorbleiche erlaubt, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_042, name: Ohne Dampf bügeln, aliase: [ Ohne Dampf bugeln ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_043, name: Trocknen mit niedriger Temperatur, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_044, name: Trocknen mit normaler Temperatur, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_045, name: Tropfnass trocknen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_046, name: Im Schatten trocknen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_047, name: Nicht auswringen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_048, name: Symbol P im Kreis, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_049, name: Symbol F im Kreis, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_050, name: Symbol W im Kreis, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_051, name: Symbol A im Kreis, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_052, name: Ein Punkt im Trockner, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.04.10_053, name: Zwei Punkte im Trockner, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

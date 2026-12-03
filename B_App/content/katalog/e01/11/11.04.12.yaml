@@ -1,0 +1,184 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 11.04.12
+edition: "01"
+gruppe: "11"
+untergruppe: "11.04"
+frage: Nenne etwas, das man im Wellnesshotel machen oder buchen kann.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 11 Gesundheit, Medizin & Körperpflege - prosirena verzija.xlsx#11.04
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne etwas, das man im Wellnesshotel machen oder buchen kann.
+entstanden:
+  aus: 11.04.04
+  prolaz: p1
+antworten:
+  - { code: 11.04.12_079, name: Pilates, aliase: [], pv_monat: 14985, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_035, name: Yoga, aliase: [], pv_monat: 8715, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_154, name: Reiki, aliase: [], pv_monat: 5070, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_080, name: Qigong, aliase: [], pv_monat: 4920, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_034, name: Meditation, aliase: [], pv_monat: 4680, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_118, name: Tennis, aliase: [], pv_monat: 4545, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_049, name: Gradierwerk, aliase: [], pv_monat: 4185, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_131, name: Ayurveda, aliase: [], pv_monat: 4170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_005, name: Hamam, aliase: [], pv_monat: 3570, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_001, name: Sauna, aliase: [], pv_monat: 3345, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_002, name: Finnische Sauna, aliase: [], artikel: Sauna, pv_monat: 3345, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_004, name: Dampfbad, aliase: [], artikel: Sauna, pv_monat: 3345, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_094, name: Saunieren, aliase: [], artikel: Sauna, pv_monat: 3345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_149, name: Dampfsauna, aliase: [], artikel: Sauna, pv_monat: 3345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_013, name: Thai-Massage, aliase: [], pv_monat: 3015, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_088, name: Akupunktur, aliase: [], pv_monat: 2595, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_087, name: Physiotherapie, aliase: [], pv_monat: 2565, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_136, name: Autogenes Training, aliase: [], pv_monat: 2415, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_061, name: Shiatsu, aliase: [], pv_monat: 2010, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_142, name: Zumba, aliase: [], pv_monat: 1920, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_137, name: Progressive Muskelentspannung, aliase: [], pv_monat: 1815, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_006, name: Massage, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_007, name: Klassische Massage, aliase: [], artikel: Massage, pv_monat: 1800, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_063, name: Lymphdrainage, aliase: [], artikel: Manuelle Lymphdrainage, pv_monat: 1425, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_124, name: Haarentfernung, aliase: [], artikel: Körperhaarentfernung, pv_monat: 1215, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_107, name: Frühstück, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_125, name: Friseur, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_019, name: Thermalbad, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_051, name: Kältekammer, aliase: [ Kaltekammer ], artikel: Kryotherapie, pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_052, name: Kryotherapie, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_120, name: Waldbaden, aliase: [], pv_monat: 1035, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_024, name: Fangopackung, aliase: [], artikel: Fango, pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_081, name: Fango, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_074, name: Heilfasten, aliase: [], artikel: Fasten, pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_082, name: Schwimmen, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_102, name: Infinity-Pool, aliase: [], artikel: Infinitypool, pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_112, name: Wandern, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_143, name: Aerobic, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_117, name: Nordic Walking, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_039, name: Floating, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 11.04.12_010, name: Fußreflexzonenmassage, aliase: [], artikel: Reflexzonenmassage, pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_084, name: Fußmassage, aliase: [], artikel: Reflexzonenmassage, pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_089, name: Reflexzonenmassage, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_083, name: Kosmetik, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_075, name: Gesichtsmaske, aliase: [], artikel: Maske, pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_040, name: Heilbad, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_130, name: Make-up, aliase: [], artikel: Schminke, pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_030, name: Whirlpool, aliase: [ Jacuzzi ], artikel: Jacuzzi, pv_monat: 630, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 11.04.12_031, name: Jacuzzi, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.04.12_133, name: Basenfasten, aliase: [], artikel: Basische Ernährung, pv_monat: 585, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_032, name: Infrarotkabine, aliase: [], artikel: Infrarotwärmekabine, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_091, name: Kräuterbad, aliase: [], artikel: Balneologie, pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_045, name: Tepidarium, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_093, name: Schwimmbad, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_105, name: Halbpension, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_103, name: Solarium, aliase: [ Sonnenbank ], pv_monat: 465, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_121, name: Spaziergang, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_029, name: Pediküre, aliase: [ Pedikure ], artikel: Fußpflege, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_055, name: Wassertreten, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_122, name: Fußpflege, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_047, name: Caldarium, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_085, name: Peeling, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_022, name: Schlammbad, aliase: [], artikel: Moorbad, pv_monat: 360, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 11.04.12_090, name: Moorbad, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_062, name: Klangschalenmassage, aliase: [], artikel: Klangtherapie, pv_monat: 345, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_064, name: Bindegewebsmassage, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_140, name: Rückenschule, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_101, name: Hallenbad, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_021, name: Solebad, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_028, name: Maniküre, aliase: [ Manikure ], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_050, name: Inhalation, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_071, name: Kohlensäurebad, aliase: [ Kohlensaurebad ], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_048, name: Salzgrotte, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_038, name: Aqua-Fitness, aliase: [], artikel: Aquafitness, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_145, name: Aqua-Jogging, aliase: [], artikel: Aquafitness, pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_098, name: Personal Training, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_155, name: Ernährungsberatung, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_018, name: Fußbad, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_046, name: Laconium, aliase: [], artikel: Sudatorium, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_106, name: Vollpension, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_153, name: Sportmassage, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_017, name: Wechselbad, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_110, name: Weinprobe, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_069, name: Rasul, aliase: [], artikel: Rasūl, pv_monat: 75, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_114, name: Radtour, aliase: [], artikel: Fahrradtourismus, pv_monat: 75, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_037, name: Wassergymnastik, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_044, name: Salzsauna, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_073, name: Trinkkur, aliase: [], artikel: Brunnenkur, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_033, name: Ruheraum, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.04.12_115, name: Fahrradverleih, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_026, name: Körperpeeling, aliase: [ Korperpeeling ], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.12_097, name: Fitnessraum, aliase: [ Fitnessstudio, Gym ], pv_monat: 0, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_003, name: Bio-Sauna, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.12_008, name: Rückenmassage, aliase: [ Ruckenmassage ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.12_009, name: Ganzkörpermassage, aliase: [ Ganzkorpermassage ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.12_011, name: Hot-Stone-Massage, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.12_012, name: Aromamassage, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.12_014, name: Ayurveda-Massage, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.12_015, name: Kneipp-Anwendung, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.12_016, name: Kneipp-Guss, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.12_020, name: Mineralbad, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.12_023, name: Moorpackung, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.12_025, name: Algenpackung, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.12_027, name: Gesichtsbehandlung, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.12_036, name: Atemübung, aliase: [ Atemubung ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.12_041, name: Wärmeanwendung, aliase: [ Warmeanwendung ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.12_042, name: Saunaaufguss, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.12_043, name: Kräutersauna, aliase: [ Krautersauna ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.12_053, name: Eisbad, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.04.12_054, name: Tauchbecken, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.12_056, name: Armbad, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.12_057, name: Kopfmassage, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.12_058, name: Nackenmassage, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.12_059, name: Gesichtsmassage, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.12_060, name: Lomi-Lomi-Massage, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.12_065, name: Paarmassage, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.12_066, name: Kräuterstempelmassage, aliase: [ Krauterstempelmassage ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.12_067, name: Honigmassage, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.12_068, name: Schokoladenmassage, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.12_070, name: Heubad, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.12_072, name: Schwefelbad, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.12_076, name: Ganzkörperpackung, aliase: [ Ganzkorperpackung ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.12_077, name: Salzpeeling, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.12_078, name: Zuckerpeeling, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.12_086, name: Packung, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_092, name: Pool, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_095, name: Spa, aliase: [ Day Spa ], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_096, name: Wellnesspaket, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_099, name: Liegewiese, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_100, name: Außenpool, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_104, name: Zimmerservice, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_108, name: Candle-Light-Dinner, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_109, name: Gourmetmenü, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_111, name: Kochkurs, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_113, name: Geführte Wanderung, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_116, name: E-Bike-Verleih, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_119, name: Golf, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_123, name: Waxing, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_126, name: Wimpern färben, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_127, name: Augenbrauen zupfen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_128, name: Kosmetikbehandlung, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_129, name: Beauty-Behandlung, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_132, name: Detox, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_134, name: Fastenkur, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_135, name: Saftkur, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_138, name: Entspannungskurs, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_139, name: Achtsamkeitstraining, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_141, name: Stretching, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_144, name: Spinning, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_146, name: Kneipp-Becken, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_147, name: Erlebnisdusche, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_148, name: Eisbrunnen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_150, name: Private Spa, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_151, name: Romantikpaket, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.04.12_152, name: Wellnesswochenende, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

@@ -1,0 +1,86 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 21.04.05
+edition: "01"
+gruppe: "21"
+untergruppe: "21.04"
+frage: Nenne ein Zubehör für Zimmerpflanzen.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 21 Pflanzen, Blumen & Pilze - prosirena verzija.xlsx#21.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne ein Zubehör für Zimmerpflanzen.
+antworten:
+  - { code: 21.04.05_057, name: Erde, aliase: [], pv_monat: 23790, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.04.05_019, name: Vermiculit, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.05_054, name: Hygrometer, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.05_040, name: Neemöl, aliase: [], artikel: Niemöl, pv_monat: 1215, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.05_015, name: Blähton, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.05_012, name: Dünger, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.05_033, name: Handschuhe, aliase: [], artikel: Handschuh, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.05_039, name: Gelbtafel, aliase: [ Gelbsticker ], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.05_060, name: Bewässerungssystem, aliase: [], artikel: Bewässerung, pv_monat: 345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.04.05_023, name: Pflanzenlampe, aliase: [], artikel: Photosynthetisch aktive Strahlung, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.05_053, name: Luftbefeuchter, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.05_056, name: Topf, aliase: [], artikel: Kochtopf, pv_monat: 255, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.04.05_001, name: Blumentopf, aliase: [ Pflanztopf ], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.05_003, name: Übertopf, aliase: [], artikel: Blumentopf, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.05_026, name: Blumenampel, aliase: [], artikel: Blumentopf, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.05_008, name: Gießkanne, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.05_005, name: Blumenerde, aliase: [ Pflanzerde ], artikel: Pflanzenerde, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.05_006, name: Pflanzerde, aliase: [], artikel: Pflanzenerde, pv_monat: 90, pv_quelle: wiki, status: Neaktivno }
+  - { code: 21.04.05_021, name: Rankhilfe, aliase: [], artikel: Rankgerüst, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.05_047, name: Rankgitter, aliase: [], artikel: Rankgerüst, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.05_004, name: Untersetzer, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.05_031, name: Gartenschere, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.05_009, name: Sprühflasche, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.04.05_002, name: Pflanztopf, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 21.04.05_007, name: Zimmerpflanzenerde, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.04.05_010, name: Pflanzensprüher, aliase: [ Wassersprüher ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.04.05_011, name: Wassersprüher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 21.04.05_013, name: Flüssigdünger, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.04.05_014, name: Düngestäbchen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.04.05_016, name: Drainagekies, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.04.05_017, name: Kokoserde, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.04.05_018, name: Perlit, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 21.04.05_020, name: Moosstab, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 21.04.05_022, name: Pflanzenstütze, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.04.05_024, name: Pflanzenständer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.04.05_025, name: Blumenhocker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.04.05_027, name: Pflanzkorb, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.04.05_028, name: Feuchtigkeitsmesser, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.04.05_029, name: Hydrokulturgranulat, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.04.05_030, name: Umtopfschaufel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.04.05_032, name: Pflanzenschere, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.04.05_034, name: Pflanzenetikett, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.04.05_035, name: Bewässerungskugel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 21.04.05_036, name: Blumenroller, aliase: [ Pflanzenroller ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.04.05_037, name: Pflanzentreppe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.04.05_038, name: Makramee-Blumenampel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.04.05_041, name: Orchideenerde, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.04.05_042, name: Kakteenerde, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.04.05_043, name: Anzuchterde, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.04.05_044, name: Sphagnum-Moos, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.04.05_045, name: Pflanzenclip, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.04.05_046, name: Bambusstab, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.04.05_048, name: Wasserstandsanzeiger, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.04.05_049, name: Tonkegel, aliase: [ Blumat ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.04.05_050, name: Umtopfmatte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.04.05_051, name: Zimmergewächshaus, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.04.05_052, name: Blattglanzspray, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.04.05_055, name: Gießanzeiger, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.04.05_058, name: Tontopf, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 21.04.05_059, name: Pflanzenfutter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

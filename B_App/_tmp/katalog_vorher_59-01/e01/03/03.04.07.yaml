@@ -1,0 +1,102 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 03.04.07
+edition: "01"
+gruppe: "03"
+untergruppe: "03.04"
+frage: Nenne einen weltberühmten Großflughafen außerhalb Europas.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 03 Verkehr, Bahn & Autobahn - prosirena verzija.xlsx#03.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 6
+frage_quelle: Nenne einen weltberühmten Großflughafen außerhalb Europas.
+antworten:
+  - { code: 03.04.07_001, name: Hartsfield-Jackson Atlanta International Airport, aliase: [], artikel: Hartsfield–Jackson Atlanta International Airport, pv_monat: 2010, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_007, name: John F. Kennedy International Airport, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_002, name: Dubai International Airport, aliase: [], artikel: Flughafen Dubai, pv_monat: 1680, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_004, name: Hong Kong International Airport, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_010, name: O'Hare International Airport, aliase: [], artikel: Chicago O’Hare International Airport, pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_058, name: Kansai International Airport, aliase: [], artikel: Flughafen Kansai, pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_008, name: Los Angeles International Airport, aliase: [], pv_monat: 1275, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_013, name: Denver International Airport, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_032, name: Newark Liberty International Airport, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_025, name: Hamad International Airport, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_021, name: Shanghai Pudong International Airport, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_019, name: Beijing Capital International Airport, aliase: [], artikel: Flughafen Peking-Hauptstadt, pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_034, name: Washington Dulles International Airport, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_052, name: Suvarnabhumi Airport, aliase: [], artikel: Flughafen Bangkok/Suvarnabhumi, pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_018, name: Incheon International Airport, aliase: [], artikel: Flughafen Incheon, pv_monat: 915, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_011, name: Dallas/Fort Worth International Airport, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_036, name: Harry Reid International Airport, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_014, name: Toronto Pearson International Airport, aliase: [], artikel: Flughafen Toronto-Pearson, pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_057, name: Taiwan Taoyuan International Airport, aliase: [], artikel: Flughafen Taiwan Taoyuan, pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_012, name: Miami International Airport, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_023, name: Indira Gandhi International Airport, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_028, name: Cairo International Airport, aliase: [], artikel: Flughafen Kairo-International, pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_056, name: Tan Son Nhat International Airport, aliase: [], artikel: Flughafen Tan-Son-Nhat, pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_063, name: King Khalid International Airport, aliase: [], artikel: Flughafen Riad, pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_053, name: Kuala Lumpur International Airport, aliase: [], artikel: Flughafen Kuala Lumpur, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_022, name: Guangzhou Baiyun International Airport, aliase: [], artikel: Flughafen Guangzhou-Baiyun (seit 2004), pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_038, name: Charlotte Douglas International Airport, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_026, name: King Abdulaziz International Airport, aliase: [], artikel: Internationaler König-Abd-al-Aziz-Flughafen, pv_monat: 465, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_009, name: San Francisco International Airport, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_016, name: Sydney Airport, aliase: [], artikel: Kingsford Smith International Airport, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_048, name: Jorge Chávez International Airport, aliase: [], artikel: Flughafen Lima, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_054, name: Soekarno-Hatta International Airport, aliase: [], artikel: Flughafen Soekarno-Hatta, pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_047, name: El Dorado International Airport, aliase: [], artikel: Flughafen Bogotá, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_040, name: George Bush Intercontinental Airport, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_069, name: Cape Town International Airport, aliase: [], artikel: Flughafen Kapstadt, pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_035, name: Seattle-Tacoma International Airport, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_015, name: Vancouver International Airport, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_065, name: Queen Alia International Airport, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_076, name: Daniel K. Inouye International Airport, aliase: [ Honolulu International Airport, Flughafen Honolulu ], pv_monat: 315, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.04.07_055, name: Ninoy Aquino International Airport, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_067, name: Jomo Kenyatta International Airport, aliase: [], artikel: Flughafen Jomo Kenyatta International, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_072, name: Auckland Airport, aliase: [], artikel: Flughafen Auckland, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_061, name: Chengdu Tianfu International Airport, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_037, name: Orlando International Airport, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_059, name: Gimpo International Airport, aliase: [], artikel: Flughafen Gimpo, pv_monat: 255, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_017, name: Melbourne Airport, aliase: [], artikel: Flughafen Melbourne, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_062, name: Kempegowda International Airport, aliase: [], artikel: Flughafen Bengaluru, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_041, name: Minneapolis-Saint Paul International Airport, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_039, name: Phoenix Sky Harbor International Airport, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_043, name: Philadelphia International Airport, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_045, name: Calgary International Airport, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_070, name: Brisbane Airport, aliase: [], artikel: Flughafen Brisbane, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.07_075, name: Salt Lake City International Airport, aliase: [], pv_monat: 105, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.04.07_003, name: Singapore Changi Airport, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 03.04.07_005, name: Tokyo Haneda Airport, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.04.07_006, name: Tokyo Narita Airport, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 03.04.07_020, name: Beijing Daxing International Airport, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.04.07_024, name: Chhatrapati Shivaji Maharaj International Airport, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.04.07_027, name: Abu Dhabi Zayed International Airport, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.04.07_029, name: O. R. Tambo International Airport, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.04.07_030, name: Mexico City International Airport, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.04.07_031, name: São Paulo-Guarulhos International Airport, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.04.07_033, name: Boston Logan International Airport, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.04.07_042, name: Detroit Metropolitan Airport, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.04.07_044, name: Montréal-Trudeau International Airport, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.04.07_046, name: Cancún International Airport, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.04.07_049, name: Arturo Merino Benítez International Airport, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.04.07_050, name: Ministro Pistarini International Airport, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.04.07_051, name: Rio de Janeiro-Galeão International Airport, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.04.07_060, name: Shenzhen Bao'an International Airport, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.04.07_064, name: Ben Gurion Airport, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.04.07_066, name: Addis Ababa Bole International Airport, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.04.07_068, name: Mohammed V International Airport, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.04.07_071, name: Perth Airport, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.04.07_073, name: Shanghai Hongqiao International Airport, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 03.04.07_074, name: Hanoi Noi Bai International Airport, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

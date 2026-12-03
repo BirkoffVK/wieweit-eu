@@ -1,0 +1,87 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 09.04.08
+edition: "01"
+gruppe: "09"
+untergruppe: "09.04"
+frage: Nenne ein Wurzelgemüse oder Knollengemüse.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-11
+    spiel: de
+    tag: 26
+status_katalog: Spremno
+quelle: 09 Essen, Trinken & Supermarkt - prosirena verzija.xlsx#09.04
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne ein Wurzelgemüse oder Knollengemüse.
+antworten:
+  - { code: 09.04.08_001, name: Karotte, aliase: [ Möhre, Mohre, Mohrrübe, Mohrrube, Wurzel ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_002, name: Kartoffel, aliase: [ Erdapfel ], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_003, name: Pastinake, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_004, name: Sellerieknolle, aliase: [ Knollensellerie, Sellerie ], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_005, name: Rote Bete, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_006, name: Rettich, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_007, name: Radieschen, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_008, name: Steckrübe, aliase: [ Steckrube ], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_009, name: Kohlrabi, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_010, name: Topinambur, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 09.04.08_011, name: Süßkartoffel, aliase: [ Susskartoffel ], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_012, name: Ingwer, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_013, name: Meerrettich, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_014, name: Petersilienwurzel, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_015, name: Schwarzwurzel, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_016, name: Yamswurzel, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_017, name: Maniok, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_018, name: Taro, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_019, name: Knollensellerie, aliase: [], pv_monat: 843, status: Neaktivno, pv_quelle: rang }
+  - { code: 09.04.08_020, name: Knollenfenchel, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_021, name: Mairübe, aliase: [ Mairube ], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_022, name: Navette, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_023, name: Knollenziest, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_024, name: Gelbe Bete, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_025, name: Wasabi, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 09.04.08_026, name: Weiße Bete, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_027, name: Ringelbete, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_028, name: Chioggia-Bete, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_029, name: Urkarotte, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_030, name: Schwarze Karotte, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_031, name: Gelbe Rübe, aliase: [ Gelbe Rube ], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_032, name: Herbstrübe, aliase: [ Herbstrube ], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_033, name: Teltower Rübchen, aliase: [ Teltower Rubchen ], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_034, name: Speiserübe, aliase: [ Speiserube ], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_035, name: Wasserrübe, aliase: [ Wasserrube ], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_036, name: Weiße Rübe, aliase: [ Weisse Rube ], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_037, name: Bierrettich, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_038, name: Schwarzer Rettich, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_039, name: Daikon, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_040, name: Eiszapfen, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_041, name: Kurkuma, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_042, name: Galgant, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_043, name: Haferwurzel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_044, name: Zuckerwurzel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_045, name: Kerbelrübe, aliase: [ Kerbelrube ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_046, name: Knollenkerbel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_047, name: Zwiebel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_048, name: Knoblauch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_049, name: Schalotte, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_050, name: Lotoswurzel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_051, name: Klettenwurzel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_052, name: Oca, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_053, name: Ulluco, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_054, name: Jicama, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_055, name: Yacon, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_056, name: Kudzu, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.08_057, name: Pfeilwurz, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

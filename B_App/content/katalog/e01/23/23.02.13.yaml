@@ -1,0 +1,118 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 23.02.13
+edition: "01"
+gruppe: "23"
+untergruppe: "23.02"
+frage: Nenne ein bekanntes Adelsgeschlecht.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 23 Politik & Geschichte - prosirena verzija.xlsx#23.02
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 6
+frage_quelle: Nenne ein bekanntes Adelsgeschlecht.
+entstanden:
+  aus: 23.02.04
+  prolaz: p1
+antworten:
+  - { code: 23.02.13_043, name: Liechtenstein, aliase: [], pv_monat: 40410, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.13_036, name: Bismarck, aliase: [], artikel: Otto von Bismarck, pv_monat: 40185, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.13_015, name: Hessen, aliase: [], pv_monat: 31140, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.13_033, name: Hannover, aliase: [ Haus Hannover ], pv_monat: 28410, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.13_001, name: Habsburger, aliase: [], artikel: Habsburg, pv_monat: 22230, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.13_037, name: Stauffenberg, aliase: [], artikel: Claus Schenk Graf von Stauffenberg, pv_monat: 20250, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.13_002, name: Hohenzollern, aliase: [], pv_monat: 15945, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.13_003, name: Wittelsbacher, aliase: [], artikel: Wittelsbach, pv_monat: 10545, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.13_010, name: Merowinger, aliase: [], pv_monat: 9795, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.13_082, name: Metternich, aliase: [], artikel: Klemens Wenzel Lothar von Metternich, pv_monat: 8910, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_006, name: Staufer, aliase: [], pv_monat: 8460, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.13_020, name: Thurn und Taxis, aliase: [], pv_monat: 8385, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.13_005, name: Welfen, aliase: [], pv_monat: 8205, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.13_009, name: Karolinger, aliase: [], pv_monat: 7605, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.13_046, name: Medici, aliase: [], pv_monat: 7485, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_034, name: Fugger, aliase: [], pv_monat: 6390, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.13_011, name: Askanier, aliase: [], pv_monat: 6120, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.13_045, name: Bourbonen, aliase: [], artikel: Haus Bourbon, pv_monat: 5295, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_054, name: Plantagenet, aliase: [], artikel: Haus Plantagenet, pv_monat: 5130, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_008, name: Ottonen, aliase: [], artikel: Liudolfinger, pv_monat: 4695, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.13_031, name: Liudolfinger, aliase: [], pv_monat: 4695, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.13_007, name: Salier, aliase: [], pv_monat: 4575, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.13_048, name: Romanow, aliase: [], pv_monat: 4470, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_088, name: Faber-Castell, aliase: [], pv_monat: 4440, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_004, name: Wettiner, aliase: [], artikel: Haus Wettin, pv_monat: 4230, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.13_056, name: York, aliase: [ Haus York ], pv_monat: 4215, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_060, name: Savoyen, aliase: [ Haus Savoyen ], pv_monat: 4200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_057, name: Kapetinger, aliase: [], pv_monat: 4035, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_083, name: Esterházy, aliase: [], pv_monat: 3690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_053, name: Borgia, aliase: [], pv_monat: 3255, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_067, name: Orsini, aliase: [], pv_monat: 3210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_017, name: Babenberger, aliase: [], pv_monat: 3060, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.13_014, name: Mecklenburg, aliase: [], pv_monat: 2985, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.13_081, name: Sayn-Wittgenstein, aliase: [], pv_monat: 2835, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_016, name: Zähringer, aliase: [], pv_monat: 2730, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.13_061, name: Grimaldi, aliase: [], pv_monat: 2655, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_041, name: Anhalt, aliase: [], pv_monat: 2640, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.13_080, name: Schaumburg-Lippe, aliase: [], pv_monat: 2625, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_029, name: Württemberger, aliase: [ Haus Württemberg ], artikel: Haus Württemberg, pv_monat: 2565, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 23.02.13_040, name: Waldeck, aliase: [], pv_monat: 2520, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.13_051, name: Oranien, aliase: [], artikel: Haus Oranien-Nassau, pv_monat: 2400, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_077, name: Rurikiden, aliase: [], pv_monat: 2400, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_070, name: Bernadotte, aliase: [], pv_monat: 2235, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_058, name: Orléans, aliase: [ Haus Orléans ], pv_monat: 2205, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_026, name: Hohenzollern-Sigmaringen, aliase: [], pv_monat: 1950, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.13_078, name: Osmanen, aliase: [], artikel: Osman (Dynastie), pv_monat: 1800, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_089, name: Tokugawa, aliase: [], pv_monat: 1635, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_055, name: Lancaster, aliase: [ Haus Lancaster ], artikel: Haus Lancaster, pv_monat: 1515, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_075, name: Přemysliden, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_019, name: Hohenlohe, aliase: [], pv_monat: 1485, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.13_042, name: Baden, aliase: [ Haus Baden ], artikel: Haus Baden, pv_monat: 1395, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 23.02.13_074, name: Piasten, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_035, name: Welser, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.13_059, name: Bonaparte, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_065, name: Visconti, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_073, name: Jagiellonen, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_071, name: Wasa, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_062, name: Sforza, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_021, name: Lippe, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.13_013, name: Oldenburger, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.13_064, name: Gonzaga, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_066, name: Farnese, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_012, name: Nassauer, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.13_023, name: Schwarzburg, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 23.02.13_076, name: Árpáden, aliase: [], artikel: Arpaden, pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_052, name: Valois, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_018, name: Sachsen-Coburg und Gotha, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.02.13_022, name: Reuß, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 23.02.13_024, name: Leiningen, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.02.13_025, name: Fürstenberg, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.02.13_027, name: Schönburg, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.02.13_028, name: Hardenberg, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.02.13_030, name: Luxemburger, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.02.13_032, name: Battenberg, aliase: [ Mountbatten ], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.02.13_038, name: Moltke, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.02.13_039, name: Bülow, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.02.13_044, name: Öttingen, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.02.13_047, name: Windsor, aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_049, name: Tudor, aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_050, name: Stuart, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_063, name: Este, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_068, name: Colonna, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_069, name: Braganza, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_072, name: Glücksburg, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_079, name: Rothschild, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_084, name: Schwarzenberg, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_085, name: Lobkowicz, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_086, name: Guttenberg, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.02.13_087, name: Stolberg, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

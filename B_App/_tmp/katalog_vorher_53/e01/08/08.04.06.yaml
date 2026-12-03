@@ -1,0 +1,95 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 08.04.06
+edition: "01"
+gruppe: "08"
+untergruppe: "08.04"
+frage: Womit aus Stoff macht man die Wohnung gemütlich?
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-11-28
+    spiel: de
+    tag: 13
+status_katalog: Spremno
+quelle: 08 Küche, Haushalt & Garten - prosirena verzija.xlsx#08.04
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Womit aus Stoff macht man die Wohnung gemütlich?
+antworten:
+  - { code: 08.04.06_001, name: Teppich, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_002, name: Vorhang, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_003, name: Gardine, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_004, name: Kissen, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_005, name: Sofakissen, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_006, name: Decke, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_007, name: Wohndecke, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_008, name: Tagesdecke, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_009, name: Bettüberwurf, aliase: [ Bettuberwurf ], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_010, name: Tischdecke, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_011, name: Tischläufer, aliase: [ Tischlaufer ], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_012, name: Plaid, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_013, name: Sitzkissen, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_014, name: Bodenkissen, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_015, name: Wandteppich, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 08.04.06_016, name: Rollo, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_017, name: Stoffrollo, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_018, name: Kissenbezug, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_019, name: Bettwäsche, aliase: [ Bettwasche ], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_020, name: Bettlaken, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_021, name: Jalousie aus Stoff, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_022, name: Wolldecke, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_023, name: Fellimitat, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 08.04.06_024, name: Überwurf, aliase: [ Uberwurf ], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_025, name: Hussen, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_026, name: Stoffserviette, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_027, name: Badvorleger, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_028, name: Kuscheldecke, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_029, name: Fleecedecke, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_030, name: Strickdecke, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_031, name: Patchworkdecke, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_032, name: Steppdecke, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_033, name: Zierkissen, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_034, name: Dekokissen, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_035, name: Nackenkissen, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_036, name: Stuhlkissen, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_037, name: Bankauflage, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_038, name: Sitzauflage, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_039, name: Läufer, aliase: [ Laufer ], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_040, name: Teppichläufer, aliase: [ Teppichlaufer ], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_041, name: Läuferteppich, aliase: [ Lauferteppich ], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_042, name: Hochflorteppich, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_043, name: Flokati, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_044, name: Kelim, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_045, name: Orientteppich, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_046, name: Webteppich, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_047, name: Schaffell, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_048, name: Lammfell, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_049, name: Fellteppich, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_050, name: Schiebegardine, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_051, name: Flächenvorhang, aliase: [ Flachenvorhang ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_052, name: Raffrollo, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_053, name: Plissee, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_054, name: Verdunklungsvorhang, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_055, name: Ösenvorhang, aliase: [ Osenvorhang ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_056, name: Schlaufenschal, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_057, name: Tischset, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_058, name: Platzset, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_059, name: Lampenschirm aus Stoff, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_060, name: Sitzsack, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_061, name: Stoffpouf, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_062, name: Zugluftstopper, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_063, name: Türvorhang, aliase: [ Turvorhang ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_064, name: Makramee, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.04.06_065, name: Gobelin, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

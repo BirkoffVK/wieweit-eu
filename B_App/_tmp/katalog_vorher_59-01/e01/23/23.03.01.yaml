@@ -1,0 +1,53 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 23.03.01
+edition: "01"
+gruppe: "23"
+untergruppe: "23.03"
+frage: Nenne ein Bundesministerium der deutschen Bundesregierung.
+grenzen: null
+bereich: null
+typ: null
+komplett: true
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 23 Politik & Geschichte - prosirena verzija.xlsx#23.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 7
+frage_quelle: Nenne ein Bundesministerium der deutschen Bundesregierung.
+antworten:
+  - { code: 23.03.01_005, name: Bundesministerium der Verteidigung, aliase: [ Verteidigungsministerium, BMVg ], pv_monat: 5085, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.01_003, name: Auswärtiges Amt, aliase: [ Außenministerium, AA ], pv_monat: 4350, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.01_001, name: Bundesministerium der Finanzen, aliase: [ Finanzministerium, BMF ], pv_monat: 3330, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.01_002, name: Bundesministerium des Innern, aliase: [ Innenministerium, BMI ], pv_monat: 3135, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.01_011, name: Bundesministerium für Wirtschaft und Klimaschutz, aliase: [ Wirtschaftsministerium, BMWK ], artikel: Bundesministerium für Wirtschaft und Energie, pv_monat: 2760, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.01_019, name: Bundesministerium für Wirtschaft und Energie, aliase: [ BMWE ], pv_monat: 2760, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.03.01_025, name: Bundesministerium für Wirtschaft und Technologie, aliase: [ BMWi ], artikel: Bundesministerium für Wirtschaft und Energie, pv_monat: 2760, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.03.01_007, name: Bundesministerium für Arbeit und Soziales, aliase: [ Arbeitsministerium, BMAS ], pv_monat: 2685, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.01_013, name: Bundesministerium für Verkehr, aliase: [ Bundesministerium für Digitales und Verkehr, BMDV, Verkehrsministerium, BMV ], artikel: Bundesministerium für Verkehr (Deutschland), pv_monat: 2370, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 23.03.01_014, name: Bundesministerium für Digitales und Verkehr, aliase: [], artikel: Bundesministerium für Verkehr (Deutschland), pv_monat: 2370, pv_quelle: wiki, status: Neaktivno }
+  - { code: 23.03.01_024, name: Bundesministerium für Verkehr und digitale Infrastruktur, aliase: [ BMVI ], artikel: Bundesministerium für Verkehr (Deutschland), pv_monat: 2370, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.03.01_009, name: Bundesministerium für Bildung und Forschung, aliase: [ Bildungsministerium, BMBF ], artikel: "Bundesministerium für Forschung, Technologie und Raumfahrt", pv_monat: 2145, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.01_018, name: "Bundesministerium für Forschung, Technologie und Raumfahrt", aliase: [ Forschungsministerium, BMFTR ], pv_monat: 2145, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.03.01_010, name: Bundesministerium für wirtschaftliche Zusammenarbeit und Entwicklung, aliase: [ Entwicklungsministerium, BMZ ], pv_monat: 1905, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 23.03.01_021, name: "Bundesministerium für Bildung, Familie, Senioren, Frauen und Jugend", aliase: [ BMBFSFJ ], pv_monat: 1740, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.03.01_023, name: "Bundesministerium für Umwelt, Klimaschutz, Naturschutz und nukleare Sicherheit", aliase: [ BMUKN ], pv_monat: 1635, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.03.01_017, name: Bundesministerium für Digitalisierung und Staatsmodernisierung, aliase: [ Digitalministerium, BMDS ], artikel: Bundesministerium für Digitales und Staatsmodernisierung, pv_monat: 1530, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 23.03.01_004, name: Bundesministerium der Justiz, aliase: [ Justizministerium, BMJ ], artikel: Bundesministerium der Justiz und für Verbraucherschutz, pv_monat: 1320, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.01_020, name: Bundesministerium der Justiz und für Verbraucherschutz, aliase: [ BMJV ], pv_monat: 1320, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.03.01_008, name: Bundesministerium für Ernährung und Landwirtschaft, aliase: [ Landwirtschaftsministerium, BMEL ], artikel: "Bundesministerium für Landwirtschaft, Ernährung und Heimat", pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.01_022, name: "Bundesministerium für Landwirtschaft, Ernährung und Heimat", aliase: [ BMLEH ], pv_monat: 1230, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.03.01_026, name: Bundesministerium für Post und Telekommunikation, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.03.01_027, name: Bundesministerium für innerdeutsche Beziehungen, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.03.01_006, name: Bundesministerium für Gesundheit, aliase: [ Gesundheitsministerium, BMG ], artikel: Gesundheitsministerium, pv_monat: 135, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 23.03.01_015, name: Bundesministerium für Familie und Senioren, aliase: [ Familienministerium, BMFSFJ ], artikel: Familienministerium, pv_monat: 120, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 23.03.01_016, name: Bundesministerium für Wohnen und Stadtentwicklung, aliase: [ Bauministerium, BMWSB ], artikel: Bauministerium, pv_monat: 90, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 23.03.01_012, name: Bundesministerium für Umwelt und Naturschutz, aliase: [ Umweltministerium, BMUV ], artikel: Umweltministerium, pv_monat: 60, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }

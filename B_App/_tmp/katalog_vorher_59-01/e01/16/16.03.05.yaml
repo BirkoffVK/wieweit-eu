@@ -1,0 +1,103 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 16.03.05
+edition: "01"
+gruppe: "16"
+untergruppe: "16.03"
+frage: Nenne ein Zubehörteil für Gamer am PC oder an der Konsole.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2027-01-07
+    spiel: de
+    tag: 53
+status_katalog: Spremno
+quelle: 16 Digitales, Internet & Gaming - prosirena verzija.xlsx#16.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne ein Zubehörteil für Gamer am PC oder an der Konsole.
+antworten:
+  - { code: 16.03.05_065, name: Tastatur, aliase: [], pv_monat: 1845, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.03.05_001, name: Gaming-Maus, aliase: [], artikel: Computermaus, pv_monat: 1515, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.05_007, name: Mikrofon, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.05_041, name: Netzwerkkabel, aliase: [], artikel: Patchkabel, pv_monat: 1335, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.05_072, name: LAN-Kabel, aliase: [], artikel: Patchkabel, pv_monat: 1335, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.03.05_040, name: USB-Stick, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.05_025, name: Lautsprecher, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.05_069, name: Bildschirm, aliase: [], pv_monat: 915, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.03.05_036, name: Kopfhörer, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.05_071, name: Kamera, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.03.05_014, name: VR-Brille, aliase: [], artikel: Virtual-Reality-Headset, pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.05_008, name: Webcam, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.05_047, name: Greenscreen, aliase: [], artikel: Chroma Keying, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.05_059, name: Panzerglas, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.05_051, name: Flugstick, aliase: [ HOTAS ], artikel: HOTAS, pv_monat: 480, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 16.03.05_037, name: Speicherkarte, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.05_005, name: Joystick, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.05_063, name: Steckdosenleiste, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.05_003, name: Gamepad, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Neaktivno }
+  - { code: 16.03.05_004, name: Controller, aliase: [ Gamepad ], artikel: Gamepad, pv_monat: 330, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 16.03.05_035, name: Dockingstation, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.05_045, name: Mischpult, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.05_066, name: Headset, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.03.05_011, name: Lenkrad, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.05_020, name: USB-Hub, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.05_026, name: Soundbar, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.05_038, name: Externe Festplatte, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.05_033, name: Popfilter, aliase: [], artikel: Mikrofon-Windschutz, pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.05_062, name: Kabelkanal, aliase: [], pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.05_029, name: Grafiktablett, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.05_012, name: Pedale, aliase: [], artikel: Pedal, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.05_068, name: Schreibtisch, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.03.05_002, name: Gaming-Tastatur, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.05_010, name: Mauspad, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.05_055, name: Akkupack, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.05_052, name: Tanzmatte, aliase: [], pv_monat: 45, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.03.05_006, name: Gaming-Headset, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.03.05_009, name: Gaming-Stuhl, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 16.03.05_013, name: Schalthebel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.03.05_015, name: Monitor, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.03.05_016, name: Gaming-Monitor, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.03.05_017, name: Capture Card, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.03.05_018, name: Streaming-Deck, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 16.03.05_019, name: Stream Deck, aliase: [ Streaming-Deck ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.03.05_021, name: Headset-Ständer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.03.05_022, name: Controller-Ladestation, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.03.05_023, name: Controller-Halterung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.03.05_024, name: Gaming-Schreibtisch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.03.05_027, name: LED-Leiste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.03.05_028, name: RGB-Beleuchtung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.03.05_030, name: Handballenauflage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.03.05_031, name: USB-Mikrofon, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.03.05_032, name: Mikrofonarm, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.03.05_034, name: Maus-Bungee, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 16.03.05_039, name: SSD, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.03.05_042, name: HDMI-Kabel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.03.05_043, name: DisplayPort-Kabel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.03.05_044, name: Audiointerface, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.03.05_046, name: Ringlicht, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.03.05_048, name: Monitorarm, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.03.05_049, name: Gaming-Brille, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.03.05_050, name: Arcade-Stick, aliase: [ Fightstick ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.03.05_053, name: Gitarren-Controller, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.03.05_054, name: Motion-Controller, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.03.05_056, name: Ladekabel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.03.05_057, name: Transporttasche, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.03.05_058, name: Schutzhülle, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.03.05_060, name: Kühlpad, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.03.05_061, name: Staubschutz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.03.05_064, name: Maus, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 16.03.05_067, name: Stuhl, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 16.03.05_070, name: Daumenaufsätze, aliase: [ Thumb Grips ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.03.05_073, name: Gaming-Kopfhörer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

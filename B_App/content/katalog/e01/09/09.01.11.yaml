@@ -1,0 +1,155 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 09.01.11
+edition: "01"
+gruppe: "09"
+untergruppe: "09.01"
+frage: Nenne einen Kuchen oder eine Torte.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 09 Essen, Trinken & Supermarkt - prosirena verzija.xlsx#09.01
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne einen Kuchen oder eine Torte.
+entstanden:
+  aus: 09.01.04
+  prolaz: p1
+antworten:
+  - { code: 09.01.11_119, name: Panettone, aliase: [], pv_monat: 7065, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_004, name: Sachertorte, aliase: [], pv_monat: 6855, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_029, name: Baumkuchen, aliase: [], pv_monat: 5895, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_070, name: Tiramisutorte, aliase: [], artikel: Tiramisu, pv_monat: 5340, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_023, name: Linzer Torte, aliase: [], pv_monat: 4890, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_115, name: Red Velvet Cake, aliase: [], pv_monat: 4035, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_117, name: Pavlova, aliase: [], pv_monat: 4005, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_111, name: Tarte Tatin, aliase: [], pv_monat: 3555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_031, name: Eierschecke, aliase: [], pv_monat: 3495, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_002, name: Schwarzwälder Kirschtorte, aliase: [ Schwarzwalder Kirschtorte ], pv_monat: 3060, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_007, name: Bienenstich, aliase: [], pv_monat: 2820, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_024, name: Prinzregententorte, aliase: [], pv_monat: 2700, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_021, name: Gugelhupf, aliase: [], pv_monat: 2595, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_099, name: Kalter Hund, aliase: [ Kalte Schnauze ], pv_monat: 2520, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_049, name: Russischer Zupfkuchen, aliase: [], pv_monat: 2220, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_061, name: Zupfkuchen, aliase: [], artikel: Russischer Zupfkuchen, pv_monat: 2220, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_040, name: Friesentorte, aliase: [], pv_monat: 2115, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_013, name: Frankfurter Kranz, aliase: [], pv_monat: 1935, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_001, name: Käsekuchen, aliase: [ Kasekuchen ], pv_monat: 1860, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_064, name: Quarkkuchen, aliase: [], artikel: Käsekuchen, pv_monat: 1860, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_065, name: Topfenkuchen, aliase: [], artikel: Käsekuchen, pv_monat: 1860, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_078, name: Quarktorte, aliase: [], artikel: Käsekuchen, pv_monat: 1860, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_081, name: Cheesecake, aliase: [], artikel: Käsekuchen, pv_monat: 1860, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_033, name: Esterházy-Torte, aliase: [], pv_monat: 1815, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_006, name: Donauwelle, aliase: [], pv_monat: 1545, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_034, name: Dobostorte, aliase: [], pv_monat: 1545, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_097, name: Schneewittchenkuchen, aliase: [], artikel: Donauwelle, pv_monat: 1545, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_035, name: Malakofftorte, aliase: [], pv_monat: 1530, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_032, name: Herrentorte, aliase: [], pv_monat: 1485, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_060, name: Kürbiskuchen, aliase: [ Kurbiskuchen ], artikel: Pumpkin Pie, pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_113, name: Tarte, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_067, name: Sahnetorte, aliase: [], artikel: Torte, pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_083, name: Hefekuchen, aliase: [], artikel: Hefeteig, pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_069, name: Buttercremetorte, aliase: [], artikel: Buttercreme, pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_123, name: Königskuchen, aliase: [], artikel: Dreikönigskuchen, pv_monat: 825, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_037, name: Cremeschnitte, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_003, name: Apfelkuchen, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_010, name: Streuselkuchen, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_121, name: Honigkuchen, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_039, name: Engadiner Nusstorte, aliase: [], artikel: Bündner Nusstorte, pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_036, name: Kardinalschnitte, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_116, name: Key Lime Pie, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_018, name: Pflaumenkuchen, aliase: [], artikel: Zwetschgenkuchen, pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_028, name: Zwetschgendatschi, aliase: [], artikel: Zwetschgenkuchen, pv_monat: 615, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 09.01.11_075, name: Zwetschgenkuchen, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_008, name: Marmorkuchen, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_019, name: Mohnkuchen, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_100, name: Zebrakuchen, aliase: [], artikel: Marmorkuchen, pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_126, name: Prinzessinnentorte, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_009, name: Butterkuchen, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_118, name: Zuckerkuchen, aliase: [], artikel: Butterkuchen, pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_038, name: Zuger Kirschtorte, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_124, name: Prasselkuchen, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_011, name: Zitronenkuchen, aliase: [], artikel: Rührkuchen, pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_054, name: Eierlikörkuchen, aliase: [ Eierlikorkuchen ], artikel: Rührkuchen, pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_058, name: Karottenkuchen, aliase: [], artikel: Rüeblitorte, pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_059, name: Möhrenkuchen, aliase: [ Mohrenkuchen ], artikel: Rüeblitorte, pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_082, name: Rührkuchen, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_055, name: Sandkuchen, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_056, name: Nusskuchen, aliase: [], artikel: Sandkuchen, pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_051, name: Fantakuchen, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_084, name: Blechkuchen, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_022, name: Biskuitrolle, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_057, name: Schokoladenkuchen, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_026, name: Schmandkuchen, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_122, name: Englischer Kuchen, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_027, name: Käse-Sahne-Torte, aliase: [ Kase-Sahne-Torte ], artikel: Käsesahnetorte, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_104, name: Fürst-Pückler-Torte, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_091, name: Geburtstagstorte, aliase: [], artikel: Geburtstagskuchen, pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_094, name: Spanische Vanilletorte, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_087, name: Obstkuchen, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_090, name: Hochzeitstorte, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_005, name: Erdbeertorte, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_012, name: Nusstorte, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_042, name: Rhabarberkuchen, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_046, name: Heidelbeerkuchen, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_047, name: Blaubeerkuchen, aliase: [], artikel: Heidelbeerkuchen, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_074, name: Erdbeerkuchen, aliase: [], artikel: Erdbeertorte, pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_092, name: Mohntorte, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_017, name: Kirschkuchen, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_014, name: Obsttorte, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_016, name: Himbeertorte, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.11_015, name: Schokoladentorte, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.11_020, name: Rüblikuchen, aliase: [ Rublikuchen ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.11_025, name: Marzipantorte, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.11_030, name: Trümmertorte, aliase: [ Trummertorte ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 09.01.11_041, name: Stachelbeerbaisertorte, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.11_043, name: Rhabarberbaiser, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.11_044, name: Aprikosenkuchen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.11_045, name: Birnenkuchen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.11_048, name: Mandarinen-Schmand-Kuchen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.11_050, name: Papageienkuchen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.11_052, name: Ameisenkuchen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.11_053, name: Rotweinkuchen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.11_062, name: Gedeckter Apfelkuchen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.11_063, name: Apfelstreuselkuchen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.11_066, name: Mohnstreuselkuchen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.11_068, name: Mokkacreme-Torte, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.11_071, name: Erdbeer-Sahne-Torte, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.11_072, name: Apfeltorte, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_073, name: Kirschtorte, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_076, name: Bananenkuchen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_077, name: Schokotorte, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_079, name: Joghurttorte, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_080, name: Eierlikörtorte, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_085, name: Mandelkuchen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_086, name: Orangenkuchen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_088, name: Biskuittorte, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_089, name: Kokoskuchen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_093, name: Mozarttorte, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_095, name: Imperialtorte, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_096, name: Pischingertorte, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_098, name: Maulwurfkuchen, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_101, name: Becherkuchen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_102, name: Wolkenkuchen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_103, name: Philadelphia-Torte, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_105, name: Holländer Kirschtorte, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_106, name: Flockentorte, aliase: [ Flockensahne ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_107, name: Johannisbeerkuchen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_108, name: Mirabellenkuchen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_109, name: Pfirsichkuchen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_110, name: Versunkener Apfelkuchen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_112, name: Zitronentarte, aliase: [ Tarte au Citron ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_114, name: Brownies, aliase: [ Brownie ], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_120, name: Gewürzkuchen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.01.11_125, name: Kirschstreuselkuchen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

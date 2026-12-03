@@ -1,0 +1,85 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 04.03.05
+edition: "01"
+gruppe: "04"
+untergruppe: "04.03"
+frage: Nenne einen bekannten Badeort auf Sylt, Rügen oder Usedom.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 04 Seen, Berge & Natur - prosirena verzija.xlsx#04.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 6
+frage_quelle: Nenne einen bekannten Badeort auf Sylt, Rügen oder Usedom.
+antworten:
+  - { code: 04.03.05_016, name: Prora, aliase: [], pv_monat: 13035, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.05_008, name: Binz, aliase: [], pv_monat: 3630, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.05_001, name: Westerland, aliase: [], pv_monat: 3135, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.05_012, name: Sassnitz, aliase: [], pv_monat: 2610, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.05_027, name: Peenemünde, aliase: [ Peenemunde ], pv_monat: 2445, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.05_015, name: Putbus, aliase: [], pv_monat: 2280, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 04.03.05_018, name: Heringsdorf, aliase: [], pv_monat: 2190, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.05_017, name: Zinnowitz, aliase: [], pv_monat: 2085, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.05_009, name: Sellin, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.05_003, name: List auf Sylt, aliase: [], pv_monat: 1575, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.05_011, name: Göhren (Rügen), aliase: [ Gohren (Rugen), Göhren, Gohren ], pv_monat: 1575, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.05_020, name: Bansin, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.05_021, name: Koserow, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.05_007, name: Keitum, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.05_002, name: Kampen (Sylt), aliase: [ Kampen ], pv_monat: 930, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 04.03.05_022, name: Karlshagen, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.05_005, name: Hörnum (Sylt), aliase: [ Hornum (Sylt), Hörnum, Hornum ], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.05_010, name: Baabe, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.05_013, name: Glowe, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.05_004, name: Wenningstedt, aliase: [], artikel: Wenningstedt-Braderup (Sylt), pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.05_023, name: Trassenheide, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.05_024, name: Ückeritz, aliase: [ Uckeritz ], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.05_006, name: Rantum, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.05_026, name: Zempin, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.05_014, name: Lohme, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.05_028, name: Thiessow, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.05_025, name: Loddin, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.05_029, name: Gager, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.05_019, name: Ahlbeck, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.03.05_030, name: Braderup, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.05_031, name: Morsum, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.05_032, name: Archsum, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.05_033, name: Tinnum, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.05_034, name: Munkmarsch, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.05_035, name: Breege, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.05_036, name: Juliusruh, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.05_037, name: Altenkirchen (Rügen), aliase: [ Altenkirchen (Rugen), Altenkirchen ], pv_monat: null, status: Aktivno }
+  - { code: 04.03.05_038, name: Dranske, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.05_039, name: Wiek, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.05_040, name: Lauterbach (Rügen), aliase: [ Lauterbach (Rugen), Lauterbach ], pv_monat: null, status: Aktivno }
+  - { code: 04.03.05_041, name: Middelhagen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.05_042, name: Lobbe, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.05_043, name: Klein Zicker, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.05_044, name: Groß Zicker, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.05_045, name: Zirkow, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.05_046, name: Lancken-Granitz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.05_047, name: Lietzow, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.05_048, name: Sagard, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.05_049, name: Bergen auf Rügen, aliase: [ Bergen auf Rugen ], pv_monat: null, status: Aktivno }
+  - { code: 04.03.05_050, name: Swinemünde, aliase: [ Swinemunde ], pv_monat: null, status: Aktivno }
+  - { code: 04.03.05_051, name: Kölpinsee (Usedom), aliase: [ Kolpinsee (Usedom), Kölpinsee, Kolpinsee ], pv_monat: null, status: Aktivno }
+  - { code: 04.03.05_052, name: Stubbenfelde, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.05_053, name: Bannemin, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.05_054, name: Mölschow, aliase: [ Molschow ], pv_monat: null, status: Aktivno }
+  - { code: 04.03.05_055, name: Pudagla, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.05_056, name: Benz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.05_057, name: Kamminke, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.05_058, name: Korswandt, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.05_059, name: Garz (Usedom), aliase: [ Garz ], pv_monat: null, status: Aktivno }

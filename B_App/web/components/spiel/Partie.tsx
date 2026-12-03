@@ -2,6 +2,7 @@
 // Sprint 12 – igra dana (iz starog Spiel.tsx): Tagesdreieck → pitanja → vožnja → Tagesbilanz.
 // Samo Hinfahrt (odluka Kresimira 20. 11. 2026). Podaci aktivne lige (lib/spieldaten.ts) čitaju se pri iscrtavanju.
 // Supabase način (02c, 03d, 04a): prepoznavanje na serveru, službena vožnja dana, osvježavanje, kandidatura.
+import { EnterTaste } from "../ui/EnterTaste";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FahrzeugBild } from "../FahrzeugBild";
 import Karte, { type FelderZustand, type Kamera, type Strecke } from "../Karte";
@@ -58,7 +59,7 @@ const INTRO_KEY = "wieweit:intro:gesehen";
 // Sprint 27 (A1, odluka Kresimira 24. 11. 2026): uvod u 3 koraka s primjerom; pravilo 1.7 – po jedna kratka rečenica
 function Einfuehrung({ fertig }: { fertig: () => void }) {
   return (
-    <section className="einfuehrung" aria-labelledby="einf-titel">
+    <section className="kasten betont einfuehrung" aria-labelledby="einf-titel">
       <h2 id="einf-titel">{t("intro.titel")}</h2>
       <ol>
         <li>
@@ -113,6 +114,9 @@ export default function Partie({
   const [sel, setSel] = useState({ von: tag.stationen[0], nach: zieleVon(tag, tag.stationen[0])[0] });
   const [gewaehlt, setGewaehlt] = useState({ von: false, nach: false });
   const [phase, setPhase] = useState<Phase>("start");
+  // Sprint 58 (odluka Kresimira 2. 12. 2026): vožnja upravo završena → Tagesbilanz otvara Fahrtenbuch i pomiče se na njega
+  const [frisch, setFrisch] = useState(false);
+  useEffect(() => setFrisch(false), [tagNr]);
   useVersionSperre(phase === "lesen" || phase === "frage" || phase === "fahrt" || phase === "karte"); // Sprint 40: ne usred vožnje
   // Odluka Kresimira 26. 11. 2026: C2 uklonjen – poslije današnje vožnje početna je uvijek Tagesbilanz
   const [i, setI] = useState(0);
@@ -145,8 +149,9 @@ export default function Partie({
   // Test 24. 11. 2026 (Kresimir, Android): kad se otvori tipkovnica, karta i redak „wo“ nestanu, a preglednik zadrži stari
   // pomak – pitanje i polje odu iznad vidljivog dijela. Zato se tada stranica vrati na vrh (pitanje + polje ostaju vidljivi),
   // i još jednom kad tipkovnica promijeni visinu prozora (visualViewport) – samo na dodirnim zaslonima
+  // Test 1. 12. 2026 (tablet u landscapeu): isto i na širim dodirnim zaslonima – tipkovnica tamo zauzme pola visine
   useEffect(() => {
-    if (!tippt || !window.matchMedia("(pointer: coarse) and (max-width: 899px)").matches) return;
+    if (!tippt || !window.matchMedia("(pointer: coarse)").matches) return;
     const nachOben = () => window.scrollTo({ top: 0, behavior: "auto" });
     const raf = requestAnimationFrame(nachOben);
     const t = window.setTimeout(nachOben, 350);
@@ -288,6 +293,7 @@ export default function Partie({
         f.antworten = voll[k].antworten;
         f.nur_eigene = voll[k].nur_eigene; // 04b: do zatvaranja dana samo vlastiti odgovor
         if (voll[k].anzahl_antworten) f.anzahl_antworten = voll[k].anzahl_antworten;
+        f.bestes = voll[k].bestes;
       }
     });
   }
@@ -559,6 +565,7 @@ export default function Partie({
     setPos(p);
     setPosAnim(p);
     setPhase("ende");
+    setFrisch(true);
     if (e.radar) klang("radar");
     else if (e.station === sel.nach) klang("ziel"); // Sprint 24: stigao na cilj
     speichern({ von: sel.von, nach: sel.nach, hin: erg, hinEnde: e, phase: "ende" });
@@ -1073,6 +1080,7 @@ export default function Partie({
           <button className="knopf haupt gross" onClick={weiterJetzt}>
             {zuende ? t("fahrt.zur_tagesbilanz") : t("frage.naechste")}
           </button>
+          <EnterTaste onEnter={weiterJetzt} />
           {/* Test 24. 11. 2026 (Kresimir): na mobitelu umjesto kartica gradova jedan redak (bez skrolanja) */}
           {phase === "karte" && (neuJetzt.length > 0 || pos >= L) && (
             <p className="fahrt-neu leise klein">
@@ -1119,6 +1127,7 @@ export default function Partie({
       speicher={speicher}
       kandidat={kandidat}
       start={startInfo}
+      frisch={frisch}
     />
   );
 }

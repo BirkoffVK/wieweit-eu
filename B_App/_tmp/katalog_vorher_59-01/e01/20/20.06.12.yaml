@@ -1,0 +1,117 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 20.06.12
+edition: "01"
+gruppe: "20"
+untergruppe: "20.06"
+frage: Nenne ein Produkt, das von Nutztieren stammt.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 20 Tiere & Tierwelt - prosirena verzija.xlsx#20.06
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne ein Produkt, das von Nutztieren stammt.
+entstanden:
+  aus: 20.06.10
+  prolaz: p1
+antworten:
+  - { code: 20.06.12_067, name: Kefir, aliase: [], pv_monat: 10530, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.06.12_088, name: Leber, aliase: [], pv_monat: 8145, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.06.12_029, name: Propolis, aliase: [], pv_monat: 6555, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_038, name: Kaschmir, aliase: [], pv_monat: 5220, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_073, name: Butterschmalz, aliase: [ Ghee ], pv_monat: 4920, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.06.12_063, name: Gelatine, aliase: [], pv_monat: 4440, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.06.12_042, name: Putenfleisch, aliase: [], artikel: Pute, pv_monat: 4200, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_052, name: Knochen, aliase: [], pv_monat: 4170, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_009, name: Honig, aliase: [], pv_monat: 4035, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_084, name: Blutwurst, aliase: [], pv_monat: 4035, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.06.12_056, name: Joghurt, aliase: [], pv_monat: 3915, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.06.12_034, name: Büffelmilch, aliase: [], artikel: Wasserbüffel, pv_monat: 3855, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_008, name: Angorawolle, aliase: [], artikel: Mohair, pv_monat: 3600, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_039, name: Mohair, aliase: [], pv_monat: 3600, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_001, name: Milch, aliase: [], pv_monat: 3510, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_002, name: Kuhmilch, aliase: [], artikel: Milch, pv_monat: 3510, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_075, name: Kondensmilch, aliase: [], pv_monat: 3465, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.06.12_054, name: Käse, aliase: [], pv_monat: 3420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.06.12_055, name: Butter, aliase: [], pv_monat: 3315, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.06.12_070, name: Schmand, aliase: [], pv_monat: 3120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.06.12_079, name: Salami, aliase: [], pv_monat: 3075, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.06.12_030, name: Seide, aliase: [ Rohseide ], pv_monat: 3060, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 20.06.12_081, name: Schnitzel, aliase: [], pv_monat: 3045, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.06.12_082, name: Bratwurst, aliase: [], pv_monat: 3030, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.06.12_066, name: Mozzarella, aliase: [], pv_monat: 3000, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.06.12_048, name: Lanolin, aliase: [ Wollwachs ], artikel: Wollwachs, pv_monat: 2715, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 20.06.12_069, name: Frischkäse, aliase: [], pv_monat: 2715, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.06.12_028, name: Gelée royale, aliase: [], pv_monat: 2565, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_072, name: Molke, aliase: [], pv_monat: 2505, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.06.12_046, name: Schmalz, aliase: [], pv_monat: 2460, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_071, name: Crème fraîche, aliase: [], pv_monat: 2430, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.06.12_068, name: Buttermilch, aliase: [], pv_monat: 2385, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.06.12_083, name: Leberwurst, aliase: [], pv_monat: 2370, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.06.12_059, name: Wurst, aliase: [], pv_monat: 2040, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.06.12_047, name: Talg, aliase: [], pv_monat: 2010, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_080, name: Steak, aliase: [], pv_monat: 1905, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.06.12_060, name: Schinken, aliase: [], pv_monat: 1890, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.06.12_032, name: Wachs, aliase: [], pv_monat: 1680, pv_quelle: wiki, status: Neaktivno }
+  - { code: 20.06.12_012, name: Hühnerei, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_062, name: Hackfleisch, aliase: [], pv_monat: 1620, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.06.12_061, name: Speck, aliase: [], pv_monat: 1545, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.06.12_024, name: Lammfleisch, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_017, name: Leder, aliase: [], pv_monat: 1485, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_021, name: Rindfleisch, aliase: [], pv_monat: 1485, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_011, name: Eier, aliase: [], artikel: Ei, pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_005, name: Wolle, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_010, name: Bienenwachs, aliase: [ Wachs ], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_074, name: Milchpulver, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.06.12_045, name: Kalbfleisch, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_020, name: Fleisch, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_016, name: Daunen, aliase: [], artikel: Daune, pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_022, name: Schweinefleisch, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_036, name: Wachtelei, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_050, name: Gülle, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_006, name: Schafwolle, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_040, name: Merinowolle, aliase: [], artikel: Schafwolle, pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_085, name: Pferdefleisch, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.06.12_076, name: Pelz, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.06.12_051, name: Horn, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_053, name: Fell, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.06.12_087, name: Innereien, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.06.12_064, name: Ziegenkäse, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.06.12_065, name: Schafskäse, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.06.12_049, name: Mist, aliase: [ Stallmist ], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_003, name: Ziegenmilch, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_013, name: Entenei, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_019, name: Schaffell, aliase: [], artikel: Lammfell, pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_025, name: Ziegenfleisch, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_077, name: Lammfell, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.06.12_023, name: Hühnerfleisch, aliase: [], artikel: Geflügelfleisch, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_033, name: Stutenmilch, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_004, name: Schafmilch, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_007, name: Alpakawolle, aliase: [], artikel: Alpaka (Textilie), pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_041, name: Rosshaar, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_035, name: Kamelmilch, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_078, name: Knochenmehl, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.06.12_043, name: Entenfleisch, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_086, name: Kaninchenfleisch, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.06.12_027, name: Borsten, aliase: [], artikel: Borstenhaar, pv_monat: 150, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 20.06.12_018, name: Rinderhaut, aliase: [], artikel: Rindshaut, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.06.12_014, name: Gänseei, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 20.06.12_015, name: Federn, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.06.12_026, name: Ziegenhaar, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 20.06.12_031, name: Rohseide, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 20.06.12_037, name: Straußenei, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 20.06.12_044, name: Gänsefleisch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 20.06.12_057, name: Quark, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.06.12_058, name: Sahne, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

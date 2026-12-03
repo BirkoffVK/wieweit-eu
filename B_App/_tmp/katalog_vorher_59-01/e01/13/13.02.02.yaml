@@ -1,0 +1,105 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 13.02.02
+edition: "01"
+gruppe: "13"
+untergruppe: "13.02"
+frage: Nenne eine berühmte Märchenfigur.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 13 Fernsehen, Film & Serien - prosirena verzija.xlsx#13.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne eine berühmte Märchenfigur.
+antworten:
+  - { code: 13.02.02_013, name: Wolf, aliase: [], pv_monat: 14325, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_057, name: Baba Jaga, aliase: [], pv_monat: 12030, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_028, name: Bremer Stadtmusikanten, aliase: [], artikel: Die Bremer Stadtmusikanten, pv_monat: 8070, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_079, name: Rattenfänger von Hameln, aliase: [], pv_monat: 7695, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.02.02_075, name: Pinocchio, aliase: [], pv_monat: 7245, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.02.02_002, name: Schneewittchen, aliase: [], pv_monat: 6930, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_006, name: Rumpelstilzchen, aliase: [], pv_monat: 6615, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_010, name: Frau Holle, aliase: [], pv_monat: 5730, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_004, name: Dornröschen, aliase: [], pv_monat: 5595, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_074, name: Teufel, aliase: [], pv_monat: 5520, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_070, name: Rübezahl, aliase: [], pv_monat: 5220, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_001, name: Rotkäppchen, aliase: [], pv_monat: 5010, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_066, name: Ritter, aliase: [], pv_monat: 4695, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_003, name: Aschenputtel, aliase: [], pv_monat: 4440, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_014, name: Hexe, aliase: [], pv_monat: 4065, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_005, name: Rapunzel, aliase: [], pv_monat: 3540, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_024, name: Einhorn, aliase: [], pv_monat: 3330, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_049, name: Aladin, aliase: [ Aladdin ], pv_monat: 2715, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_047, name: Prinzessin auf der Erbse, aliase: [], artikel: Die Prinzessin auf der Erbse, pv_monat: 2520, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_052, name: Scheherazade, aliase: [], pv_monat: 2430, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_017, name: König, aliase: [], pv_monat: 2355, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_034, name: Hans im Glück, aliase: [], pv_monat: 2340, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_062, name: Kobold, aliase: [], pv_monat: 2325, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_067, name: Hofnarr, aliase: [], artikel: Narr, pv_monat: 2250, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_050, name: Ali Baba, aliase: [], artikel: Ali Baba und die vierzig Räuber (Märchen), pv_monat: 2115, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_051, name: Sindbad, aliase: [], pv_monat: 2100, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_035, name: König Drosselbart, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_058, name: Väterchen Frost, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_015, name: Fee, aliase: [], pv_monat: 1770, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_043, name: Kleine Meerjungfrau, aliase: [ Meerjungfrau ], pv_monat: 1755, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_040, name: Allerleirauh, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_055, name: Kalif Storch, aliase: [], artikel: Die Geschichte von Kalif Storch, pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_042, name: Joringel, aliase: [], artikel: Jorinde und Joringel, pv_monat: 1425, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_064, name: Nixe, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_023, name: Riese, aliase: [], pv_monat: 1275, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_046, name: Däumelinchen, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_059, name: Jäger, aliase: [], pv_monat: 945, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_016, name: Zauberer, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_036, name: Eisenhans, aliase: [], artikel: Der Eisenhans, pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_053, name: Flaschengeist, aliase: [ Dschinn ], pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_019, name: Prinz, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_078, name: Großmutter, aliase: [], artikel: Großeltern, pv_monat: 585, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.02.02_076, name: Stiefmutter, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.02.02_038, name: Gevatter Tod, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_029, name: Däumling, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 13.02.02_048, name: Zinnsoldat, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_073, name: Bärenhäuter, aliase: [], artikel: Der Bärenhäuter, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_008, name: Gretel, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_041, name: Jorinde, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.02_007, name: Hänsel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.02.02_009, name: Froschkönig, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.02.02_011, name: Gestiefelter Kater, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.02.02_012, name: Böse Königin, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.02.02_018, name: Königin, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.02.02_020, name: Prinzessin, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.02.02_021, name: Zwerg, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.02.02_022, name: Drache, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.02.02_025, name: Böse Stiefmutter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.02.02_026, name: Goldmarie, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.02.02_027, name: Pechmarie, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 13.02.02_030, name: Sterntaler, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.02.02_031, name: Schneeweißchen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.02.02_032, name: Rosenrot, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.02.02_033, name: Tapferes Schneiderlein, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.02.02_037, name: Treuer Johannes, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.02.02_039, name: Gänsemagd, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.02.02_044, name: Hässliches Entlein, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.02.02_045, name: Schneekönigin, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.02.02_054, name: Zwerg Nase, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.02.02_056, name: Kleiner Muck, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.02.02_060, name: Böser Wolf, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.02.02_061, name: Gute Fee, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.02.02_063, name: Troll, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.02.02_065, name: Wassermann, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.02.02_068, name: Müller, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.02.02_069, name: Wichtelmänner, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.02.02_071, name: Sieben Zwerge, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.02.02_072, name: Sieben Geißlein, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.02.02_077, name: Stiefschwestern, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

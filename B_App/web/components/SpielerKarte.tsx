@@ -142,9 +142,9 @@ export function SpielerKarteHost() {
         {!k && !fehler && <p className="leise">{t("allgemein.laedt")}</p>}
         {k && (
           <>
-            <ul className="dp-kacheln">
+            <ul className="kacheln dp-kacheln">
               {kacheln.map(([wert, label, tipp]) => (
-                <li key={label}>
+                <li key={label} className="kachel">
                   <b>{wert}</b>
                   <small className="leise">
                     {label}
@@ -171,16 +171,16 @@ export function SpielerKarteHost() {
             </ul>
             {k.details && (
               <>
-                <ul className="dp-kacheln">
-                  <li>
+                <ul className="kacheln dp-kacheln">
+                  <li className="kachel">
                     <b>{fmtZahl(k.details.fahrten)}</b>
                     <small className="leise">{t("spieler.fahrten")}</small>
                   </li>
-                  <li>
+                  <li className="kachel">
                     <b>{proz(k.details.schnitt)}</b>
                     <small className="leise">{t("ligen.st_schnitt")}</small>
                   </li>
-                  <li>
+                  <li className="kachel">
                     <b>{proz(k.details.beste)}</b>
                     <small className="leise">{t("ligen.st_beste")}</small>
                   </li>

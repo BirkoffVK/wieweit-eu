@@ -1,0 +1,101 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 24.03.06
+edition: "01"
+gruppe: "24"
+untergruppe: "24.03"
+frage: Nenne einen Begriff rund um Bibliothek und Buchhandel.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 24 Sprache, Literatur & Redewendungen - prosirena verzija.xlsx#24.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne einen Begriff rund um Bibliothek und Buchhandel.
+antworten:
+  - { code: 24.03.06_074, name: Roman, aliase: [], pv_monat: 4695, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.06_023, name: Autor, aliase: [ Autorin ], pv_monat: 3450, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_024, name: Autorin, aliase: [], artikel: Autor, pv_monat: 3450, pv_quelle: wiki, status: Neaktivno }
+  - { code: 24.03.06_010, name: ISBN, aliase: [], artikel: Internationale Standardbuchnummer, pv_monat: 3330, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_059, name: Onleihe, aliase: [], pv_monat: 2760, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_065, name: Buch, aliase: [], pv_monat: 2040, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.06_017, name: Hörbuch, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_030, name: Impressum, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_004, name: Bibliothek, aliase: [], pv_monat: 1305, pv_quelle: wiki, status: Neaktivno }
+  - { code: 24.03.06_051, name: Bücherei, aliase: [], artikel: Bibliothek, pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_034, name: Rezension, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_001, name: Bestseller, aliase: [], pv_monat: 915, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_044, name: Selfpublishing, aliase: [], artikel: Selbstverlag, pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_050, name: Buchpreisbindung, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_073, name: Bücherschrank, aliase: [], artikel: Öffentlicher Bücherschrank, pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.06_026, name: Lektorat, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_061, name: Bestsellerliste, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_016, name: E-Book, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_002, name: Verlag, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_047, name: Sachbuch, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_054, name: Nationalbibliothek, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_063, name: Klappentext, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_064, name: E-Book-Reader, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_055, name: Bibliothekar, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_018, name: Taschenbuch, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_046, name: Bibliografie, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_019, name: Hardcover, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_015, name: Antiquariat, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_036, name: Bestellung, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_043, name: Manuskript, aliase: [], artikel: Handschrift (Paläographie), pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_071, name: Buchhandel, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.06_032, name: Buchmesse, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_049, name: Inhaltsverzeichnis, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_068, name: Bücherregal, aliase: [], artikel: Regal (Möbelstück), pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.06_014, name: Buchrücken, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_027, name: Korrektorat, aliase: [], artikel: Korrektor, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_035, name: Literaturkritik, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_060, name: Mängelexemplar, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_056, name: Buchhändler, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_062, name: Signierstunde, aliase: [], artikel: Autogramm, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_003, name: Buchhandlung, aliase: [], pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_067, name: Buchladen, aliase: [], artikel: Buchhandlung, pv_monat: 195, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.06_021, name: Erstausgabe, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_029, name: Druckerei, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_037, name: Reservierung, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_040, name: Leseratte, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 24.03.06_052, name: Stadtbibliothek, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_053, name: Universitätsbibliothek, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_039, name: Fernleihe, aliase: [], pv_monat: 135, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 24.03.06_075, name: Schmöker, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.06_070, name: Bücherbus, aliase: [], artikel: Fahrbibliothek, pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.06_038, name: Lesesaal, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_041, name: Leseprobe, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_066, name: Leihgebühr, aliase: [], artikel: Leihvertrag, pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.06_006, name: Ausleihe, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_033, name: Vorbestellung, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_022, name: Neuerscheinung, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_045, name: Verlagsprogramm, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.06_005, name: Leihfrist, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.03.06_007, name: Rückgabe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.03.06_008, name: Bibliotheksausweis, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.03.06_009, name: Katalog, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.06_011, name: Lesezeichen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.06_012, name: Signatur, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.06_013, name: Regal, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.06_020, name: Auflage, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.06_025, name: Lektor, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.06_028, name: Übersetzung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.06_031, name: Lesung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.06_042, name: Buchpreis, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.06_048, name: Kapitel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.06_057, name: Mahngebühr, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.06_058, name: Verlängerung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.06_069, name: Bücherwurm, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 24.03.06_072, name: Buchgutschein, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

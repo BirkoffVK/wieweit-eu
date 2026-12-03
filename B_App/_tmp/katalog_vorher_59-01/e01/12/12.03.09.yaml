@@ -1,0 +1,75 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 12.03.09
+edition: "01"
+gruppe: "12"
+untergruppe: "12.03"
+frage: Nenne eine Art von Hausschuhen.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-15
+    spiel: de
+    tag: 30
+status_katalog: Spremno
+quelle: 12 Kleidung, Schuhe & Mode - prosirena verzija.xlsx#12.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne eine Art von Hausschuhen.
+antworten:
+  - { code: 12.03.09_033, name: Birkenstock, aliase: [], pv_monat: 4545, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.09_032, name: Crocs, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.09_001, name: Pantoffel, aliase: [ Hausschuh, Schlappen, Latschen ], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.09_045, name: Schlapfen, aliase: [], artikel: Pantoffel, pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.09_013, name: Clog, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.09_018, name: Stoppersocke, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.09_002, name: Hausschuh, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Neaktivno }
+  - { code: 12.03.09_005, name: Puschen, aliase: [], artikel: Hausschuh, pv_monat: 180, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 12.03.09_031, name: Badeschlappen, aliase: [], artikel: Badeschuh, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.09_004, name: Hüttenschuh, aliase: [ Huttenschuh ], pv_monat: 60, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 12.03.09_039, name: Turnschläppchen, aliase: [ Turnschlappchen ], artikel: Gymnastikschuh, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.09_043, name: Pantöffelchen, aliase: [ Pantoffelchen ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.09_003, name: Filzpantoffel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.09_006, name: Hausslipper, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.09_007, name: Pantoletten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.09_008, name: Fellhausschuh, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.09_009, name: Lederhausschuh, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.09_010, name: Wollhausschuh, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.09_011, name: Strickhausschuh, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.09_012, name: Kuschelhausschuh, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.09_014, name: Zehenslipper, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.09_015, name: Haussandale, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.09_016, name: Ballerina-Hausschuh, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.09_017, name: Haussocke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.09_019, name: Filzpantoffeln, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.09_020, name: Filzclog, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.09_021, name: Filzhausschuh, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.09_022, name: Lammfellpantoffel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.09_023, name: Lammfellhausschuh, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.09_024, name: Plüschhausschuh, aliase: [ Pluschhausschuh ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.09_025, name: Tierhausschuh, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.09_026, name: Einhornhausschuh, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.09_027, name: Wärmehausschuh, aliase: [ Warmehausschuh ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.09_028, name: Mikrowellen-Hausschuh, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.09_029, name: Gästehausschuh, aliase: [ Gastehausschuh ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.09_030, name: Hotelhausschuh, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.09_034, name: Korkpantolette, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.09_035, name: Mokassin-Hausschuh, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.09_036, name: Klett-Hausschuh, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.09_037, name: Krabbelpuschen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.09_038, name: Lederpuschen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.09_040, name: Schlupfhausschuh, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.09_041, name: Offener Hausschuh, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.09_042, name: Geschlossener Hausschuh, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.09_044, name: Fink, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }

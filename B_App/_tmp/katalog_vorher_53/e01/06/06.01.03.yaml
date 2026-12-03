@@ -1,0 +1,105 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 06.01.03
+edition: "01"
+gruppe: "06"
+untergruppe: "06.01"
+frage: Nenne ein Mess- oder Prüfwerkzeug im Handwerk.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 06 Handwerk, Bau & Renovierung - prosirena verzija.xlsx#06.01
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 7
+frage_quelle: Nenne ein Mess- oder Prüfwerkzeug im Handwerk.
+antworten:
+  - { code: 06.01.03_017, name: Geodreieck, aliase: [], pv_monat: 2655, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 06.01.03_010, name: Messschieber, aliase: [], pv_monat: 2520, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.03_011, name: Schieblehre, aliase: [], artikel: Messschieber, pv_monat: 2520, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.03_027, name: Drehmomentschlüssel, aliase: [ Drehmomentschlussel ], pv_monat: 1995, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.03_002, name: Gliedermaßstab, aliase: [ Meterstab ], artikel: Zollstock (Messgerät), pv_monat: 1785, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.03_028, name: Spannungsprüfer, aliase: [ Stromprüfer, Stromprufer, Phasenprufer, Spannungsprufer ], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.03_033, name: Phasenprüfer, aliase: [], artikel: Spannungsprüfer, pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.03_037, name: Thermometer, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.03_039, name: Wärmebildkamera, aliase: [ Warmebildkamera ], pv_monat: 990, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 06.01.03_040, name: Manometer, aliase: [], artikel: Druckmessgerät, pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.03_005, name: Wasserwaage, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.03_050, name: Tachometer, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Neaktivno }
+  - { code: 06.01.03_030, name: Multimeter, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.03_013, name: Bügelmessschraube, aliase: [ Bugelmessschraube ], artikel: Messschraube, pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.03_038, name: Infrarotthermometer, aliase: [], artikel: Pyrometer, pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.03_003, name: Maßband, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.03_004, name: Rollmaßband, aliase: [], artikel: Maßband, pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.03_031, name: Stromzange, aliase: [], artikel: Zangenstrommesser, pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.03_021, name: Schnurlot, aliase: [], artikel: Lot (Messzeug), pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.03_009, name: Laserentfernungsmesser, aliase: [], artikel: Elektrooptische Entfernungsmessung, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.03_025, name: Fühlerlehre, aliase: [ Fuhlerlehre ], pv_monat: 345, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.03_026, name: Messuhr, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.03_023, name: Neigungsmesser, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.03_014, name: Winkelmesser, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.03_018, name: Streichmaß, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.03_019, name: Reißnadel, aliase: [], artikel: Anreißen, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.03_022, name: Richtscheit, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.03_015, name: Anschlagwinkel, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.03_032, name: Durchgangsprüfer, aliase: [ Durchgangsprufer ], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.03_034, name: Leitungssucher, aliase: [], artikel: Ortungsgerät (Haustechnik), pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.03_008, name: Rotationslaser, aliase: [], pv_monat: 75, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.03_048, name: Lecksuchgerät, aliase: [ Lecksuchgerat ], artikel: Lecksucher, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.03_001, name: Zollstock, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.01.03_006, name: Laser-Wasserwaage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.03_007, name: Kreuzlinienlaser, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.03_012, name: Mikrometer, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.01.03_016, name: Schreinerwinkel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.03_020, name: Lot, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.01.03_024, name: Tiefenmaß, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.03_029, name: zweipoliger Spannungsprüfer, aliase: [ Zweipoliger Spannungsprufer ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.03_035, name: Feuchtigkeitsmessgerät, aliase: [ Feuchtigkeitsmessgerat ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.03_036, name: Holzfeuchtemessgerät, aliase: [ Holzfeuchtemessgerat ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.03_041, name: Druckprüfer, aliase: [ Druckprufer ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.03_042, name: Wasserwaagenlibelle, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.03_043, name: Prüflampe, aliase: [ Pruflampe ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.03_044, name: Leitungstester, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.03_045, name: Kabellängenmessgerät, aliase: [ Kabellangenmessgerat ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.03_046, name: Ortungsgerät, aliase: [ Ortungsgerat ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.03_047, name: Detektor, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.01.03_049, name: Materialdickenmessgerät, aliase: [ Materialdickenmessgerat ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.03_051, name: Winkelprüfer, aliase: [ Winkelprufer ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.03_052, name: Stahllineal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.01.03_053, name: Haarlineal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.01.03_054, name: Schmiege, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.01.03_055, name: Gehrungswinkel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.01.03_056, name: Zimmermannswinkel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.01.03_057, name: Schlauchwaage, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.01.03_058, name: Nivelliergerät, aliase: [ Nivelliergerat ], pv_monat: null, status: Aktivno }
+  - { code: 06.01.03_059, name: Theodolit, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.01.03_060, name: Messrad, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.01.03_061, name: Konturenlehre, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.01.03_062, name: Gewindelehre, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.01.03_063, name: Radienlehre, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.01.03_064, name: Grenzlehrdorn, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.01.03_065, name: Endmaß, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.01.03_066, name: Schichtdickenmessgerät, aliase: [ Schichtdickenmessgerat ], pv_monat: null, status: Aktivno }
+  - { code: 06.01.03_067, name: Schallpegelmessgerät, aliase: [ Schallpegelmessgerat ], pv_monat: null, status: Aktivno }
+  - { code: 06.01.03_068, name: Luxmeter, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.01.03_069, name: Anemometer, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.01.03_070, name: Hygrometer, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.01.03_071, name: Isolationsmessgerät, aliase: [ Isolationsmessgerat ], pv_monat: null, status: Aktivno }
+  - { code: 06.01.03_072, name: Drehfeldmessgerät, aliase: [ Drehfeldmessgerat ], pv_monat: null, status: Aktivno }
+  - { code: 06.01.03_073, name: Steckdosentester, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.01.03_074, name: Endoskopkamera, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.01.03_075, name: Rohrkamera, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.01.03_076, name: Rissbreitenlineal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.01.03_077, name: Schweißnahtlehre, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.01.03_078, name: Abgasmessgerät, aliase: [ Abgasmessgerat ], pv_monat: null, status: Aktivno }
+  - { code: 06.01.03_079, name: Gaswarngerät, aliase: [ Gaswarngerat ], pv_monat: null, status: Aktivno }

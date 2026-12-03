@@ -1,0 +1,83 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 16.02.09
+edition: "01"
+gruppe: "16"
+untergruppe: "16.02"
+frage: Nenne ein berufliches Netzwerk oder Karriereportal im Internet.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 16 Digitales, Internet & Gaming - prosirena verzija.xlsx#16.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne ein berufliches Netzwerk oder Karriereportal im Internet.
+antworten:
+  - { code: 16.02.09_001, name: LinkedIn, aliase: [], pv_monat: 8895, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.09_011, name: Arbeitsagentur, aliase: [], artikel: Bundesagentur für Arbeit, pv_monat: 7320, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.09_003, name: Indeed, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.09_013, name: Randstad, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.09_009, name: kununu, aliase: [], artikel: Kununu, pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.09_014, name: Adecco, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.09_004, name: StepStone, aliase: [], artikel: Stepstone, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.09_030, name: Fiverr, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.09_043, name: Interamt, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.09_045, name: GULP, aliase: [], artikel: Randstad N.V., pv_monat: 225, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.09_022, name: karriere.at, aliase: [], artikel: Karriere.at, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.09_057, name: Jobbörse, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.02.09_008, name: Glassdoor, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.09_038, name: Jobvalley, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.09_006, name: Jobware, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.09_029, name: Upwork, aliase: [], artikel: Upwork.com, pv_monat: 60, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 16.02.09_033, name: Jooble, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.09_044, name: Bund.de, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.09_048, name: Toptal, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.09_053, name: CareerBuilder, aliase: [], artikel: Careerbuilder, pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.09_002, name: Xing, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.02.09_005, name: Monster, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.02.09_007, name: Joblift, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.09_010, name: Jobbörse der Bundesagentur für Arbeit, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.09_012, name: Hays, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.02.09_015, name: Workwise, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.09_016, name: stellenanzeigen.de, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.09_017, name: meinestadt.de Jobs, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.09_018, name: JobScout24, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.02.09_019, name: SwissDevJobs, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.09_020, name: jobs.ch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.09_021, name: Jobup, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.09_023, name: hokify, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.09_024, name: willhaben Jobs, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.09_025, name: Experteer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.09_026, name: Jobvector, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.09_027, name: Get in IT, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.09_028, name: Freelancermap, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.09_031, name: GitHub Jobs, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 16.02.09_032, name: Kimeta, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.09_034, name: Adzuna, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.09_035, name: Metajob, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.09_036, name: HeyJobs, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.09_037, name: Zenjob, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.09_039, name: Ausbildung.de, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.09_040, name: AZUBIYO, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.09_041, name: Absolventa, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.09_042, name: Staufenbiel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.02.09_046, name: Malt, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.02.09_047, name: Freelance.de, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.09_049, name: Wellfound, aliase: [ AngelList ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.09_050, name: We Work Remotely, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.09_051, name: Remote OK, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.09_052, name: ZipRecruiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.09_054, name: Robert Half, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.09_055, name: Michael Page, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.02.09_056, name: Manpower, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }

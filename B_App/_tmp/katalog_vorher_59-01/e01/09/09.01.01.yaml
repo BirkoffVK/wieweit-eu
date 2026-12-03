@@ -1,0 +1,101 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 09.01.01
+edition: "01"
+gruppe: "09"
+untergruppe: "09.01"
+frage: Nenne eine klassische Brotsorte beim deutschen Bäcker.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 09 Essen, Trinken & Supermarkt - prosirena verzija.xlsx#09.01
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne eine klassische Brotsorte beim deutschen Bäcker.
+antworten:
+  - { code: 09.01.01_006, name: Sauerteigbrot, aliase: [], artikel: Sauerteig, pv_monat: 6225, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.01_028, name: Malzbrot, aliase: [], artikel: Brot, pv_monat: 4980, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 09.01.01_020, name: Pumpernickel, aliase: [], pv_monat: 4560, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 09.01.01_057, name: Brioche, aliase: [], pv_monat: 3675, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.01_058, name: Focaccia, aliase: [], pv_monat: 3225, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.01_072, name: Schüttelbrot, aliase: [ Schuttelbrot ], pv_monat: 2595, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.01_022, name: Baguette, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.01_048, name: Kommissbrot, aliase: [], pv_monat: 1695, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.01_053, name: Stuten, aliase: [], pv_monat: 1545, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.01_023, name: Fladenbrot, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.01_001, name: Mischbrot, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.01_009, name: Graubrot, aliase: [], artikel: Mischbrot, pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.01_013, name: Roggenmischbrot, aliase: [], artikel: Mischbrot, pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.01_014, name: Weizenmischbrot, aliase: [], artikel: Mischbrot, pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.01_019, name: Toastbrot, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.01_021, name: Ciabatta, aliase: [], pv_monat: 1245, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.01_002, name: Roggenbrot, aliase: [], pv_monat: 1215, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.01_071, name: Vinschgauer, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.01_046, name: Grahambrot, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.01_004, name: Vollkornbrot, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.01_026, name: Kürbiskernbrot, aliase: [ Kurbiskernbrot ], artikel: Vollkornbrot, pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.01_064, name: Treberbrot, aliase: [], artikel: Treber, pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.01_036, name: Weltmeisterbrot, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.01_003, name: Weizenbrot, aliase: [], artikel: Weißbrot, pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.01_033, name: Weißbrot, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.01_056, name: Hefezopf, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.01_050, name: Paderborner Landbrot, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.01_069, name: Maisbrot, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.01_005, name: Bauernbrot, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.01_049, name: Kasseler Brot, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.01_060, name: Tomatenbrot, aliase: [], artikel: Pa amb tomàquet, pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.01_015, name: Kartoffelbrot, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.01_007, name: Dinkelbrot, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.01_041, name: Eiweißbrot, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.01_061, name: Knoblauchbrot, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.01_012, name: Mehrkornbrot, aliase: [], artikel: Spezialbrot, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.01_030, name: Zwiebelbrot, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.01_047, name: Schrotbrot, aliase: [], artikel: Spezialbrot, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.01_063, name: Bierbrot, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.01_008, name: Schwarzbrot, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.01.01_010, name: Krustenbrot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.01_011, name: Körnerbrot, aliase: [ Kornerbrot ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.01_016, name: Landbrot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.01_017, name: Hausbrot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.01_018, name: Kastenbrot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.01_024, name: Walnussbrot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.01_025, name: Sonnenblumenbrot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.01_027, name: Haferbrot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.01_029, name: Buttermilchbrot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.01_031, name: Kümmelbrot, aliase: [ Kummelbrot ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.01_032, name: Schwäbisches Bauernbrot, aliase: [ Schwabisches Bauernbrot ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.01_034, name: Holzofenbrot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.01_035, name: Steinofenbrot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.01_037, name: Dreikornbrot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.01_038, name: Fünfkornbrot, aliase: [ Funfkornbrot ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.01_039, name: Sechskornbrot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.01_040, name: Siebenkornbrot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.01_042, name: Low-Carb-Brot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.01_043, name: Dinkelvollkornbrot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.01_044, name: Roggenvollkornbrot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.01_045, name: Weizenvollkornbrot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.01_051, name: Frankenlaib, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.01_052, name: Münsterländer Stuten, aliase: [ Munsterlander Stuten ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.01_054, name: Rosinenbrot, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.01.01_055, name: Milchbrot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.01_059, name: Olivenbrot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.01_062, name: Speckbrot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.01_065, name: Emmerbrot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.01_066, name: Einkornbrot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.01_067, name: Kamutbrot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.01_068, name: Buchweizenbrot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.01_070, name: Kastanienbrot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.01_073, name: Laugenbrot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.01.01_074, name: Leinsamenbrot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.01.01_075, name: Nussbrot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

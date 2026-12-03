@@ -1,0 +1,107 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 19.06.06
+edition: "01"
+gruppe: "19"
+untergruppe: "19.06"
+frage: Nenne ein Teil eines Fahrrads.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 19 Sportarten, Olympia & Wettkämpfe - prosirena verzija.xlsx#19.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne ein Teil eines Fahrrads.
+antworten:
+  - { code: 19.06.06_069, name: Licht, aliase: [], pv_monat: 3870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.06.06_061, name: Akku, aliase: [], artikel: Akkumulator, pv_monat: 2580, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.06_055, name: Nabenschaltung, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.06_062, name: Motor, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.06_075, name: Mantel, aliase: [], pv_monat: 1305, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.06.06_015, name: Schaltzug, aliase: [], artikel: Bowdenzug, pv_monat: 1275, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.06_019, name: Felgenbremse, aliase: [], artikel: Fahrradbremse, pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.06_057, name: Rücktrittbremse, aliase: [], artikel: Fahrradbremse, pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.06_028, name: Ventil, aliase: [], pv_monat: 945, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.06_026, name: Reifen, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.06_054, name: Nabendynamo, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.06_018, name: Scheibenbremse, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.06_040, name: Scheinwerfer, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.06_024, name: Nabe, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.06_072, name: Rückstrahler, aliase: [], artikel: Retroreflektor, pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.06.06_035, name: Tretlager, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.06_071, name: Lampe, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.06.06_022, name: Bremsschlauch, aliase: [], artikel: Bremse (Kraftfahrzeug), pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.06_020, name: Bremsbelag, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.06_056, name: Kettenschaltung, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.06_009, name: Ritzel, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.06_004, name: Sattelstütze, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.06_077, name: Sattelstange, aliase: [], artikel: Sattelstütze, pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.06.06_008, name: Kette, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.06_017, name: Bremsscheibe, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.06_021, name: Bremssattel, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.06_068, name: Bremse, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.06.06_014, name: Gangschaltung, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.06_039, name: Klingel, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.06_007, name: Kettenblatt, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.06_049, name: Lenkerband, aliase: [], artikel: Fahrradlenker, pv_monat: 225, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.06_080, name: Lenkergriff, aliase: [], artikel: Fahrradlenker, pv_monat: 225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.06.06_027, name: Schlauch, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.06_074, name: Ständer, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.06.06_076, name: Tretkurbel, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.06.06_006, name: Kurbel, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.06_051, name: Steckachse, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 19.06.06_012, name: Umwerfer, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.06_005, name: Pedal, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.06_050, name: Schnellspanner, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.06_081, name: Bremsklotz, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.06.06_041, name: Rücklicht, aliase: [], artikel: Rückleuchte, pv_monat: 135, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.06_046, name: Fahrradcomputer, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.06_060, name: Fahrradschloss, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.06_044, name: Fahrradständer, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.06_016, name: Bremshebel, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.06_037, name: Schutzblech, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.06_067, name: Sattelklemme, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.06_073, name: Stützräder, aliase: [], artikel: Stützrad, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.06.06_078, name: Kettenschutz, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.06.06_079, name: Lenkstange, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.06.06_058, name: Bremszug, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.06_001, name: Rahmen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.06.06_002, name: Lenker, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.06.06_003, name: Sattel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.06.06_010, name: Kassette, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.06.06_011, name: Schaltwerk, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.06.06_013, name: Schalthebel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.06.06_023, name: Speiche, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.06.06_025, name: Felge, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.06.06_029, name: Laufrad, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.06.06_030, name: Vorderrad, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.06.06_031, name: Hinterrad, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.06.06_032, name: Gabel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.06.06_033, name: Steuersatz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.06.06_034, name: Vorbau, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.06.06_036, name: Freilauf, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.06.06_038, name: Gepäckträger, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.06.06_042, name: Dynamo, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.06.06_043, name: Kettenkasten, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 19.06.06_045, name: Flaschenhalter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.06.06_047, name: Reflektor, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.06.06_048, name: Griff, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.06.06_052, name: Federgabel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.06.06_053, name: Dämpfer, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.06.06_059, name: Fahrradkorb, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.06.06_063, name: Display, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.06.06_064, name: Oberrohr, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.06.06_065, name: Unterrohr, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.06.06_066, name: Sattelrohr, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.06.06_070, name: Schaltung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

@@ -1,0 +1,93 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 09.01.03
+edition: "01"
+gruppe: "09"
+untergruppe: "09.01"
+frage: Nenne ein süßes Teilchen oder Plundergebäck vom Bäcker.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 09 Essen, Trinken & Supermarkt - prosirena verzija.xlsx#09.01
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne ein süßes Teilchen oder Plundergebäck vom Bäcker.
+antworten:
+  - { code: 09.01.03_001, name: Berliner, aliase: [ Krapfen, Pfannkuchen, Berliner Pfannkuchen ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_002, name: Krapfen, aliase: [], pv_monat: 24600, status: Neaktivno, pv_quelle: rang }
+  - { code: 09.01.03_003, name: Pfannkuchen, aliase: [], pv_monat: 20172, status: Neaktivno, pv_quelle: rang }
+  - { code: 09.01.03_004, name: Apfeltasche, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_005, name: Kirschplunder, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_006, name: Puddingplunder, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_007, name: Quarktasche, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_008, name: Nussschnecke, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_009, name: Zimtschnecke, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_010, name: Mohnschnecke, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_011, name: Rosinenschnecke, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_012, name: Franzbrötchen, aliase: [ Franzbrotchen ], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_013, name: Croissant, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_014, name: Schokocroissant, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_015, name: Mandelhörnchen, aliase: [ Mandelhornchen ], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_016, name: Streuselschnecke, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_017, name: Streuseltaler, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_018, name: Amerikaner, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 09.01.03_019, name: Eclair, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_020, name: Windbeutel, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_021, name: Bienenstich, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_022, name: Hefeschnecke, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_023, name: Marzipancroissant, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_024, name: Nussplunder, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_025, name: Aprikosenplunder, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_026, name: Puddingbrezel, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_027, name: Quarkbällchen, aliase: [ Quarkballchen ], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_028, name: Spritzkuchen, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 09.01.03_029, name: Donut, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_030, name: Schweineohr, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_031, name: Schweinsohr, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_032, name: Nussecke, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_033, name: Nusszopf, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_034, name: Mohnzopf, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_035, name: Hefezopf, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_036, name: Rosinenbrötchen, aliase: [ Rosinenbrotchen ], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_037, name: Schokobrötchen, aliase: [ Schokobrotchen ], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_038, name: Milchbrötchen, aliase: [ Milchbrotchen ], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_039, name: Butterhörnchen, aliase: [ Butterhornchen ], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_040, name: Nougatcroissant, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_041, name: Pistaziencroissant, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_042, name: Apfelplunder, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_043, name: Erdbeerplunder, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_044, name: Himbeerplunder, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_045, name: Mohnplunder, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_046, name: Marzipanplunder, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_047, name: Topfengolatsche, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_048, name: Apfelstrudel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_049, name: Schillerlocke, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_050, name: Schaumrolle, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_051, name: Liebesknochen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_052, name: Rumkugel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_053, name: Granatsplitter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_054, name: Berliner Bollen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_055, name: Mutzenmandeln, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_056, name: Auszogne, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_057, name: Schmalznudel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_058, name: Kameruner, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_059, name: Muffin, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_060, name: Brownie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_061, name: Cookie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_062, name: Zitronenrolle, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_063, name: Erdbeertörtchen, aliase: [ Erdbeertortchen ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_064, name: Obsttörtchen, aliase: [ Obsttortchen ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_065, name: Mandelbienenstich, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_066, name: Kopenhagener, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.01.03_067, name: Plunderstange, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

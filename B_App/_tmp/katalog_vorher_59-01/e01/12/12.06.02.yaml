@@ -1,0 +1,90 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 12.06.02
+edition: "01"
+gruppe: "12"
+untergruppe: "12.06"
+frage: Nenne eine Hutart.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 12 Kleidung, Schuhe & Mode - prosirena verzija.xlsx#12.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne eine Hutart.
+antworten:
+  - { code: 12.06.02_049, name: Bollenhut, aliase: [], pv_monat: 2190, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.02_042, name: Doktorhut, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.02_003, name: Melone, aliase: [ Bowler ], pv_monat: 1560, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.02_010, name: Filzhut, aliase: [], artikel: Hut, pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.02_019, name: Trachtenhut, aliase: [], artikel: Hut, pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.02_029, name: Stetson, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.02_015, name: Dreispitz, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.02_058, name: Birett, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.02_002, name: Zylinder, aliase: [ Zylinderhut ], artikel: Zylinder (Hut), pv_monat: 945, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 12.06.02_016, name: Zylinderhut, aliase: [], artikel: Zylinder (Hut), pv_monat: 945, pv_quelle: wiki, status: Neaktivno }
+  - { code: 12.06.02_004, name: Panamahut, aliase: [], artikel: Panama-Hut, pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.02_032, name: Südwester, aliase: [ Sudwester ], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.02_064, name: Napoleonhut, aliase: [], artikel: Zweispitz (Hut), pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.06.02_041, name: Klappzylinder, aliase: [], artikel: Chapeau Claque (Hut), pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.02_030, name: Akubra, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.02_008, name: Cowboyhut, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.02_020, name: Tirolerhut, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.02_025, name: Kreissäge, aliase: [ Kreissage ], pv_monat: 540, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 12.06.02_028, name: Borsalino, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.02_054, name: Fascinator, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.02_007, name: Sombrero, aliase: [], pv_monat: 525, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.02_022, name: Pillbox-Hut, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.02_057, name: Kardinalshut, aliase: [], artikel: Galero, pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.02_046, name: Narrenkappe, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.02_011, name: Schlapphut, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.02_050, name: Seppelhut, aliase: [], artikel: Seppel, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.02_031, name: Tropenhelm, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.02_021, name: Glockenhut, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.02_001, name: Strohhut, aliase: [], pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.02_055, name: Boater, aliase: [], artikel: Strohhut, pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.02_056, name: Canotier, aliase: [], artikel: Strohhut, pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.02_012, name: Fischerhut, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.02_036, name: Reishut, aliase: [], artikel: Kasa (Hut), pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.02_027, name: Pork Pie, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.02_005, name: Fedora, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.06.02_006, name: Trilby, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.06.02_009, name: Sonnenhut, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.06.02_013, name: Baskenhut, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.02_014, name: Zweispitz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 12.06.02_017, name: Homburger, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.06.02_018, name: Bowler, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 12.06.02_023, name: Safarihut, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.02_024, name: Flapperhut, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.02_026, name: Bucket Hat, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.02_033, name: Regenhut, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.02_034, name: Gartenhut, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.02_035, name: Strandhut, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.02_037, name: Kegelhut, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.06.02_038, name: Fes, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.06.02_039, name: Fez, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.06.02_040, name: Chapeau Claque, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.06.02_043, name: Abschlusshut, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.02_044, name: Hexenhut, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.02_045, name: Zaubererhut, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.02_047, name: Jägerhut, aliase: [ Jagerhut ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.02_048, name: Forsthut, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.02_051, name: Gamsbarthut, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.02_052, name: Florentiner, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.06.02_053, name: Capeline, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.02_059, name: Kamelhaarhut, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.02_060, name: Lederhut, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.02_061, name: Wanderhut, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 12.06.02_062, name: Partyhut, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 12.06.02_063, name: Piratenhut, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

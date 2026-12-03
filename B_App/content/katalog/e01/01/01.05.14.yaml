@@ -1,0 +1,351 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 01.05.14
+edition: "01"
+gruppe: "01"
+untergruppe: "01.05"
+frage: Nenne einen bekannten Kur- oder Badeort.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+status_katalog: Spremno
+quelle: 01 Geografie Deutschlands - prosirena verzija.xlsx#01.05
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 7
+frage_quelle: Nenne einen bekannten Kur- oder Badeort.
+entstanden:
+  aus: 01.05.04
+  prolaz: p1
+antworten:
+  - { code: 01.05.14_216, name: Helgoland, aliase: [], pv_monat: 27225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_033, name: Aachen, aliase: [], pv_monat: 24345, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_001, name: Wiesbaden, aliase: [], pv_monat: 17325, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_002, name: Baden-Baden, aliase: [], pv_monat: 11400, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_003, name: Bad Kissingen, aliase: [], pv_monat: 10935, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_004, name: Bad Kreuznach, aliase: [], pv_monat: 10920, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_260, name: Meran, aliase: [ Merano ], pv_monat: 10410, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_147, name: Karlsbad, aliase: [ Karlovy Vary ], pv_monat: 9780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_199, name: Garmisch-Partenkirchen, aliase: [], pv_monat: 9435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_198, name: Berchtesgaden, aliase: [], pv_monat: 9375, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_135, name: Sylt, aliase: [], pv_monat: 9015, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_143, name: Cuxhaven, aliase: [], pv_monat: 8985, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_071, name: Norderney, aliase: [], pv_monat: 8910, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_005, name: Bad Homburg vor der Höhe, aliase: [ Bad Homburg ], pv_monat: 8490, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_072, name: Borkum, aliase: [], pv_monat: 8160, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_197, name: Oberstdorf, aliase: [], pv_monat: 7935, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_006, name: Bad Salzuflen, aliase: [], pv_monat: 7830, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_007, name: Bad Reichenhall, aliase: [], pv_monat: 7665, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_008, name: Bad Mergentheim, aliase: [], pv_monat: 7575, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_009, name: Bad Hersfeld, aliase: [], pv_monat: 7275, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_134, name: Amrum, aliase: [], pv_monat: 7050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_314, name: Antalya, aliase: [], pv_monat: 6615, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_200, name: Füssen, aliase: [], pv_monat: 6405, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_010, name: Bad Oeynhausen, aliase: [], pv_monat: 6390, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_280, name: Nizza, aliase: [ Nice ], pv_monat: 6210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_011, name: Bad Wildungen, aliase: [], pv_monat: 6120, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_045, name: Bad Wimpfen, aliase: [], pv_monat: 6015, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_012, name: Bad Pyrmont, aliase: [], pv_monat: 5910, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_053, name: Bad Dürkheim, aliase: [], pv_monat: 5865, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_319, name: Hurghada, aliase: [], pv_monat: 5775, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_133, name: Föhr, aliase: [], pv_monat: 5730, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_013, name: Bad Nauheim, aliase: [], pv_monat: 5610, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_130, name: Juist, aliase: [], pv_monat: 5445, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_297, name: Swinemünde, aliase: [ Świnoujście, Swinoujscie ], artikel: Świnoujście, pv_monat: 5295, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_014, name: Bad Tölz, aliase: [], pv_monat: 5280, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_015, name: Bad Ems, aliase: [], pv_monat: 5220, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_292, name: Brighton, aliase: [], pv_monat: 5220, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_296, name: Kolberg, aliase: [ Kołobrzeg, Kolobrzeg ], artikel: Kołobrzeg, pv_monat: 5205, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_070, name: St. Peter-Ording, aliase: [ Sankt Peter-Ording ], artikel: Sankt Peter-Ording, pv_monat: 5130, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_016, name: Bad Harzburg, aliase: [], pv_monat: 5055, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_303, name: Benidorm, aliase: [], pv_monat: 5040, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_132, name: Wangerooge, aliase: [], pv_monat: 5025, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_243, name: Davos, aliase: [], pv_monat: 5025, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_131, name: Langeoog, aliase: [], pv_monat: 4965, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_069, name: Kühlungsborn, aliase: [], pv_monat: 4830, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_017, name: Bad Zwischenahn, aliase: [], pv_monat: 4800, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.05.14_144, name: Büsum, aliase: [], pv_monat: 4800, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_036, name: Bad Urach, aliase: [], pv_monat: 4680, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_018, name: Bad Wörishofen, aliase: [], pv_monat: 4575, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_056, name: Bad Münstereifel, aliase: [], pv_monat: 4470, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_128, name: Bad Oldesloe, aliase: [], pv_monat: 4440, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_106, name: Bad Neustadt an der Saale, aliase: [ Bad Neustadt ], pv_monat: 4260, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_214, name: Spiekeroog, aliase: [], pv_monat: 4260, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_046, name: Bad Staffelstein, aliase: [], pv_monat: 4230, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_151, name: Bad Gastein, aliase: [], pv_monat: 4155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_019, name: Bad Segeberg, aliase: [], pv_monat: 4125, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_020, name: Bad Neuenahr-Ahrweiler, aliase: [ Bad Neuenahr ], pv_monat: 4110, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_148, name: Marienbad, aliase: [ Mariánské Lázně ], pv_monat: 4110, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_242, name: St. Moritz, aliase: [ Sankt Moritz ], pv_monat: 4095, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_039, name: Bad Säckingen, aliase: [], pv_monat: 4035, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_194, name: Braunlage, aliase: [], pv_monat: 4035, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_021, name: Bad Füssing, aliase: [], pv_monat: 3990, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.05.14_139, name: Timmendorfer Strand, aliase: [], pv_monat: 3945, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_305, name: Marbella, aliase: [], pv_monat: 3930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_150, name: Bad Ischl, aliase: [], pv_monat: 3900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_054, name: Bad Bergzabern, aliase: [], pv_monat: 3840, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_022, name: Bad Schandau, aliase: [], pv_monat: 3825, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_057, name: Bad Honnef, aliase: [], pv_monat: 3825, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_201, name: Warnemünde, aliase: [], pv_monat: 3780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_193, name: Winterberg, aliase: [], pv_monat: 3750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_034, name: Bad Aibling, aliase: [], pv_monat: 3735, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_023, name: Bad Saarow, aliase: [], pv_monat: 3720, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_090, name: Bad Berleburg, aliase: [], pv_monat: 3630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_061, name: Bad Bentheim, aliase: [], pv_monat: 3600, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_099, name: Bad Arolsen, aliase: [], pv_monat: 3600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_075, name: Bad Langensalza, aliase: [], pv_monat: 3570, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_076, name: Bad Salzungen, aliase: [], pv_monat: 3525, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_152, name: Baden bei Wien, aliase: [], artikel: Baden (Niederösterreich), pv_monat: 3495, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_047, name: Bad Windsheim, aliase: [], pv_monat: 3450, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_177, name: Bad Godesberg, aliase: [], pv_monat: 3420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_294, name: Bournemouth, aliase: [], pv_monat: 3405, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_037, name: Bad Waldsee, aliase: [], pv_monat: 3345, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_290, name: Bath, aliase: [], pv_monat: 3345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_024, name: Bad Krozingen, aliase: [], pv_monat: 3330, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_178, name: Bad Cannstatt, aliase: [], pv_monat: 3270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_089, name: Bad Gandersheim, aliase: [], pv_monat: 3255, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_092, name: Bad Orb, aliase: [], pv_monat: 3225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_025, name: Bad Vilbel, aliase: [], pv_monat: 3195, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_068, name: Binz, aliase: [], pv_monat: 3165, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_100, name: Bad Sooden-Allendorf, aliase: [], pv_monat: 3165, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_284, name: Ostende, aliase: [ Oostende ], pv_monat: 3120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_048, name: Bad Brückenau, aliase: [], pv_monat: 3090, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_038, name: Bad Saulgau, aliase: [], pv_monat: 3015, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_215, name: Baltrum, aliase: [], pv_monat: 2970, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_058, name: Bad Driburg, aliase: [], pv_monat: 2955, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_065, name: Bad Doberan, aliase: [], pv_monat: 2955, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_212, name: Laboe, aliase: [], pv_monat: 2940, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_063, name: Bad Lauterberg im Harz, aliase: [ Bad Lauterberg ], pv_monat: 2895, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_202, name: Boltenhagen, aliase: [], pv_monat: 2895, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_035, name: Bad Wildbad, aliase: [], pv_monat: 2790, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_026, name: Bad Elster, aliase: [], pv_monat: 2760, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_138, name: Zingst, aliase: [], pv_monat: 2760, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_051, name: Bad Hindelang, aliase: [], pv_monat: 2745, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_064, name: Bad Sachsa, aliase: [], pv_monat: 2745, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_208, name: Heiligenhafen, aliase: [], pv_monat: 2745, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_245, name: Scuol, aliase: [], pv_monat: 2745, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_096, name: Bad Camberg, aliase: [], pv_monat: 2730, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_159, name: Bad Frankenhausen, aliase: [], artikel: Bad Frankenhausen/Kyffhäuser, pv_monat: 2730, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_062, name: Bad Bevensen, aliase: [], pv_monat: 2715, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_027, name: Bad Griesbach im Rottal, aliase: [ Bad Griesbach ], pv_monat: 2700, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_320, name: Scharm El-Scheich, aliase: [ Sharm el-Sheikh ], artikel: Scharm asch-Schaich, pv_monat: 2700, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_295, name: Zoppot, aliase: [ Sopot ], artikel: Sopot, pv_monat: 2670, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_082, name: Bad Rothenfelde, aliase: [], pv_monat: 2640, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_129, name: Westerland, aliase: [], pv_monat: 2625, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_149, name: Franzensbad, aliase: [], artikel: Františkovy Lázně, pv_monat: 2625, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_140, name: Grömitz, aliase: [], pv_monat: 2595, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_041, name: Badenweiler, aliase: [], pv_monat: 2565, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_158, name: Rimini, aliase: [], pv_monat: 2535, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_141, name: Travemünde, aliase: [], artikel: Lübeck-Travemünde, pv_monat: 2505, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_153, name: Vichy, aliase: [], pv_monat: 2475, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_028, name: Bad Dürrheim, aliase: [], pv_monat: 2460, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_126, name: Bad Muskau, aliase: [], pv_monat: 2445, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_080, name: Bad Brambach, aliase: [], pv_monat: 2430, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_044, name: Bad Rappenau, aliase: [], pv_monat: 2385, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_073, name: Bad Belzig, aliase: [], pv_monat: 2370, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_220, name: Norddeich, aliase: [], pv_monat: 2370, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_029, name: Bad Wiessee, aliase: [], pv_monat: 2355, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_030, name: Bad Soden am Taunus, aliase: [ Bad Soden ], pv_monat: 2340, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_155, name: Abano Terme, aliase: [], pv_monat: 2340, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_282, name: Saint-Tropez, aliase: [], pv_monat: 2325, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_298, name: Misdroy, aliase: [ Międzyzdroje, Miedzyzdroje ], artikel: Międzyzdroje, pv_monat: 2325, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_196, name: Hinterzarten, aliase: [], pv_monat: 2310, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_142, name: Scharbeutz, aliase: [], pv_monat: 2295, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_173, name: Bad Malente-Gremsmühlen, aliase: [ Malente ], artikel: Malente, pv_monat: 2280, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_206, name: Prerow, aliase: [], pv_monat: 2265, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_293, name: Blackpool, aliase: [], pv_monat: 2235, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_066, name: Heiligendamm, aliase: [], pv_monat: 2220, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_060, name: Bad Sassendorf, aliase: [], pv_monat: 2205, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_286, name: Scheveningen, aliase: [], pv_monat: 2205, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_059, name: Bad Lippspringe, aliase: [], pv_monat: 2175, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_097, name: Bad Salzschlirf, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_098, name: Bad Karlshafen, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_281, name: Cannes, aliase: [], pv_monat: 2115, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_083, name: Bad Essen, aliase: [], pv_monat: 2100, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_091, name: Bad Laasphe, aliase: [], pv_monat: 2070, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_279, name: Biarritz, aliase: [], pv_monat: 2040, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_031, name: Bad Bramstedt, aliase: [], pv_monat: 2025, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_095, name: Bad Schwalbach, aliase: [], pv_monat: 2010, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_300, name: Bad Flinsberg, aliase: [ Świeradów-Zdrój ], artikel: Świeradów-Zdrój, pv_monat: 2010, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_067, name: Heringsdorf, aliase: [], pv_monat: 1995, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_228, name: Bad Radkersburg, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_050, name: Bad Kötzting, aliase: [], pv_monat: 1965, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_087, name: Bad Nenndorf, aliase: [], pv_monat: 1950, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_116, name: Bad Wurzach, aliase: [], pv_monat: 1950, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_318, name: Sotschi, aliase: [ Sochi ], pv_monat: 1950, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_259, name: Opatija, aliase: [ Abbazia ], pv_monat: 1905, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_266, name: Sirmione, aliase: [], pv_monat: 1905, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_074, name: Bad Freienwalde (Oder), aliase: [ Bad Freienwalde ], pv_monat: 1890, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_244, name: Arosa, aliase: [], pv_monat: 1875, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_093, name: Bad Soden-Salmünster, aliase: [], pv_monat: 1860, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_136, name: Zinnowitz, aliase: [], pv_monat: 1845, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_049, name: Bad Steben, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_114, name: Bad Buchau, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_315, name: Alanya, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_317, name: Bodrum, aliase: [], pv_monat: 1815, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_032, name: Bad Birnbach, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_221, name: Dangast, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_223, name: Bad Hofgastein, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_078, name: Bad Berka, aliase: [], pv_monat: 1770, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_165, name: Bad Breisig, aliase: [], pv_monat: 1740, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_322, name: Acapulco, aliase: [], pv_monat: 1740, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_160, name: Bad Dürrenberg, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_163, name: Bad Sobernheim, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_085, name: Bad Iburg, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_124, name: Bad Kösen, aliase: [], pv_monat: 1695, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_239, name: Bad Ragaz, aliase: [], pv_monat: 1680, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_224, name: Bad Aussee, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_307, name: Sitges, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_042, name: Bad Herrenalb, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_127, name: Bad Fallingbostel, aliase: [], pv_monat: 1635, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_179, name: Bad Königshofen, aliase: [], artikel: Bad Königshofen im Grabfeld, pv_monat: 1635, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_234, name: Bad Goisern, aliase: [], artikel: Bad Goisern am Hallstättersee, pv_monat: 1635, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_137, name: Graal-Müritz, aliase: [], pv_monat: 1605, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_161, name: Bad Gögging, aliase: [], pv_monat: 1605, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_125, name: Bad Wilsnack, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_052, name: Bad Grönenbach, aliase: [], pv_monat: 1575, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_217, name: Wyk auf Föhr, aliase: [ Wyk ], pv_monat: 1560, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_081, name: Bad Salzdetfurth, aliase: [], pv_monat: 1545, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_183, name: Bad Liebenwerda, aliase: [], pv_monat: 1545, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_101, name: Bad Endorf, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_191, name: Schlangenbad, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_107, name: Bad Rodach, aliase: [], pv_monat: 1485, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_121, name: Bad Düben, aliase: [], pv_monat: 1485, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_109, name: Bad Schönborn, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_304, name: Torremolinos, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_077, name: Bad Sulza, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_088, name: Bad Münder am Deister, aliase: [ Bad Münder ], pv_monat: 1425, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_123, name: Bad Schmiedeberg, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_169, name: Bad Lobenstein, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_213, name: Damp, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_043, name: Bad Liebenzell, aliase: [], pv_monat: 1365, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_154, name: Montecatini Terme, aliase: [ Montecatini ], pv_monat: 1350, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_184, name: Bad Gottleuba, aliase: [], artikel: Bad Gottleuba-Berggießhübel, pv_monat: 1350, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_273, name: Caorle, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_118, name: Bad Köstritz, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_264, name: Bormio, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_321, name: Miami Beach, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_172, name: Bad Bederkesa, aliase: [], pv_monat: 1305, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_195, name: Hahnenklee, aliase: [], artikel: Hahnenklee-Bockswiese, pv_monat: 1260, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_236, name: Bad Mitterndorf, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_288, name: Noordwijk, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_055, name: Bad Bertrich, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_115, name: Bad Schussenried, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_203, name: Sellin, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_079, name: Bad Schlema, aliase: [], pv_monat: 1215, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_102, name: Bad Feilnbach, aliase: [], pv_monat: 1215, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_094, name: Bad König, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_120, name: Bad Lausick, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_122, name: Bad Lauchstädt, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_270, name: Jesolo, aliase: [ Lido di Jesolo ], pv_monat: 1185, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_302, name: Lloret de Mar, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_105, name: Bad Bocklet, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_251, name: Joachimsthal, aliase: [ Jáchymov ], pv_monat: 1170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_112, name: Bad Boll, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_164, name: Bad Marienberg, aliase: [], artikel: Bad Marienberg (Westerwald), pv_monat: 1140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_253, name: Hévíz, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_287, name: Zandvoort, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_104, name: Bad Abbach, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_226, name: Bad Vöslau, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_084, name: Bad Laer, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_249, name: Yverdon-les-Bains, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_174, name: Bad Wünnenberg, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_167, name: Bad Münster am Stein-Ebernburg, aliase: [ Bad Münster am Stein ], pv_monat: 1065, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_103, name: Bad Kohlgrub, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_308, name: Estoril, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_309, name: Goldstrand, aliase: [ Slatni Pjasazi ], artikel: Slatni pjasazi, pv_monat: 1050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_313, name: Budva, aliase: [], pv_monat: 1035, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_241, name: Leukerbad, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_207, name: Koserow, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_285, name: Knokke, aliase: [ Knokke-Heist ], artikel: Knokke-Heist, pv_monat: 990, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_146, name: Bansin, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_086, name: Bad Eilsen, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_168, name: Bad Zwesten, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_186, name: Bad Bodenteich, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_210, name: Kellenhusen, aliase: [], artikel: Kellenhusen (Ostsee), pv_monat: 960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_235, name: Bad Leonfelden, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_283, name: Deauville, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_117, name: Bad Klosterlausnitz, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_261, name: Montegrotto Terme, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_156, name: Evian-les-Bains, aliase: [ Evian ], artikel: Évian-les-Bains, pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_271, name: Lignano, aliase: [ Lignano Sabbiadoro ], artikel: Lignano Sabbiadoro, pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_110, name: Bad Teinach-Zavelstein, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_246, name: Bad Zurzach, aliase: [ Zurzach ], pv_monat: 885, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_108, name: Bad Berneck, aliase: [], artikel: Bad Berneck im Fichtelgebirge, pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_225, name: Bad Hall, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_040, name: Bad Bellingen, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.14_162, name: Bad Heilbrunn, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_227, name: Bad Tatzmannsdorf, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_267, name: Saturnia, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_265, name: Levico Terme, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_275, name: Aix-les-Bains, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_182, name: Bad Rippoldsau, aliase: [], artikel: Bad Rippoldsau-Schapbach, pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_230, name: Bad Waltersdorf, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_233, name: Bad Schallerbach, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_181, name: Bad Ditzenbach, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_185, name: Bad Tennstedt, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_205, name: Baabe, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_229, name: Bad Kleinkirchheim, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_111, name: Bad Peterstal-Griesbach, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_166, name: Bad Hönningen, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_175, name: Bad Westernkotten, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_218, name: Wenningstedt, aliase: [], artikel: Wenningstedt-Braderup (Sylt), pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_222, name: Bensersiel, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_257, name: Piešťany, aliase: [ Pistyan ], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_312, name: Herkulesbad, aliase: [ Băile Herculane, Baile Herculane ], artikel: Băile Herculane, pv_monat: 585, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_301, name: Bad Kudowa, aliase: [ Kudowa-Zdrój ], artikel: Kudowa-Zdrój, pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_119, name: Bad Liebenstein, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_180, name: Bad Alexandersbad, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_232, name: Bad Blumau, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_291, name: Harrogate, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_306, name: Salou, aliase: [], pv_monat: 525, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_171, name: Bad Suderode, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_188, name: Bad Emstal, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_255, name: Sárvár, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_113, name: Bad Überkingen, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_190, name: Bad Bayersoien, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_237, name: Bad Deutsch-Altenburg, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_310, name: Sonnenstrand, aliase: [ Slantschew Brjag ], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_187, name: Bad Fredeburg, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_268, name: Riccione, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_269, name: Cattolica, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_189, name: Bad Salzhausen, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_276, name: Vittel, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_299, name: Krynica, aliase: [ Krynica-Zdrój ], artikel: Krynica-Zdrój, pv_monat: 330, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_258, name: Rogaška Slatina, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_252, name: Luhačovice, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_254, name: Bük, aliase: [ Bükfürdő ], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_176, name: Bad Meinberg, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_263, name: Salsomaggiore Terme, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_272, name: Bibione, aliase: [], artikel: San Michele al Tagliamento, pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_311, name: Mamaia, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_256, name: Harkány, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_277, name: Contrexéville, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_238, name: Warmbad Villach, aliase: [], artikel: Warmbad-Judendorf, pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_145, name: Ahlbeck, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_157, name: Spa, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_170, name: Bad Grund, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_192, name: Willingen, aliase: [], pv_monat: 2400, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_204, name: Göhren, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_209, name: Dahme, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_211, name: Glücksburg, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_219, name: Kampen, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_231, name: Loipersdorf, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_240, name: Baden, aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_247, name: Vals, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_248, name: Rheinfelden, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_250, name: Teplitz, aliase: [ Teplice ], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_262, name: Ischia, aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_274, name: Grado, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_278, name: Dax, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_289, name: Valkenburg, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.05.14_316, name: Side, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

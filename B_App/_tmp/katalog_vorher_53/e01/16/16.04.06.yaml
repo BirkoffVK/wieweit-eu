@@ -1,0 +1,117 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 16.04.06
+edition: "01"
+gruppe: "16"
+untergruppe: "16.04"
+frage: Nenne eine Dateiendung am Computer (z. B. .pdf, .jpg, .mp3).
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 16 Digitales, Internet & Gaming - prosirena verzija.xlsx#16.04
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne eine Dateiendung am Computer (z. B. .pdf, .jpg, .mp3).
+antworten:
+  - { code: 16.04.06_001, name: .pdf, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_002, name: .jpg, aliase: [ .jpeg ], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_003, name: .jpeg, aliase: [], pv_monat: 20172, status: Neaktivno, pv_quelle: rang }
+  - { code: 16.04.06_004, name: .png, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_005, name: .gif, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_006, name: .webp, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_007, name: .svg, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_008, name: .bmp, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_009, name: .tif, aliase: [ .tiff ], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_010, name: .tiff, aliase: [], pv_monat: 5029, status: Neaktivno, pv_quelle: rang }
+  - { code: 16.04.06_011, name: .heic, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_012, name: .ico, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_013, name: .mp3, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_014, name: .wav, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_015, name: .flac, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_016, name: .ogg, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_017, name: .aac, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_018, name: .m4a, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_019, name: .mp4, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_020, name: .avi, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_021, name: .mov, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_022, name: .mkv, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_023, name: .webm, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_024, name: .wmv, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_025, name: .txt, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_026, name: .doc, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_027, name: .docx, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_028, name: .xls, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_029, name: .xlsx, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_030, name: .ppt, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_031, name: .pptx, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_032, name: .csv, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_033, name: .json, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_034, name: .xml, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_035, name: .html, aliase: [ .htm ], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_036, name: .htm, aliase: [], pv_monat: 29, status: Neaktivno, pv_quelle: rang }
+  - { code: 16.04.06_037, name: .css, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_038, name: .js, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_039, name: .ts, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_040, name: .py, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_041, name: .java, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_042, name: .cpp, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_043, name: .c, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_044, name: .h, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_045, name: .php, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_046, name: .sql, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_047, name: .zip, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_048, name: .rar, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_049, name: .7z, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_050, name: .tar, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_051, name: .gz, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_052, name: .exe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_053, name: .msi, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_054, name: .apk, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_055, name: .ipa, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_056, name: .iso, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_057, name: .dmg, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_058, name: .psd, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_059, name: .ai, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_060, name: .eps, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_061, name: .blend, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 16.04.06_062, name: .fbx, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_063, name: .glb, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_064, name: .gltf, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_065, name: .obj, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_066, name: .stl, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_067, name: .db, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_068, name: .sqlite, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_069, name: .yaml, aliase: [ .yml ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_070, name: .yml, aliase: [], pv_monat: 10, status: Neaktivno, pv_quelle: rang }
+  - { code: 16.04.06_071, name: .md, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_072, name: .log, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_073, name: .ini, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_074, name: .bat, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 16.04.06_075, name: .sh, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_076, name: .rtf, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_077, name: .odt, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_078, name: .ods, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_079, name: .odp, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_080, name: .epub, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_081, name: .raw, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_082, name: .dll, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_083, name: .sys, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_084, name: .ttf, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_085, name: .otf, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_086, name: .woff, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_087, name: .ics, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_088, name: .vcf, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_089, name: .eml, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_090, name: .dwg, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.04.06_091, name: .dxf, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

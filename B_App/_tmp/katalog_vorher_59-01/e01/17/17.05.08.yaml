@@ -1,0 +1,86 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 17.05.08
+edition: "01"
+gruppe: "17"
+untergruppe: "17.05"
+frage: Nenne ein Familienfest oder Lebensereignis.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 17 Traditionen, Feste & Jahreszeiten - prosirena verzija.xlsx#17.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne ein Familienfest oder Lebensereignis.
+antworten:
+  - { code: 17.05.08_015, name: Goldene Hochzeit, aliase: [], artikel: Hochzeitstag, pv_monat: 19695, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.08_020, name: Hochzeitsjubiläum, aliase: [], artikel: Hochzeitstag, pv_monat: 19695, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.08_031, name: Diamantene Hochzeit, aliase: [], artikel: Hochzeitstag, pv_monat: 19695, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.08_041, name: Weihnachten, aliase: [], pv_monat: 9060, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.08_009, name: Abitur, aliase: [], pv_monat: 4545, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.08_057, name: Abiball, aliase: [], artikel: Abitur, pv_monat: 4545, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.05.08_059, name: Schwangerschaft, aliase: [], pv_monat: 4530, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.05.08_047, name: Bar Mizwa, aliase: [], artikel: Bar Mitzwa, pv_monat: 3300, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.08_048, name: Bat Mizwa, aliase: [], artikel: Bar Mitzwa, pv_monat: 3300, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.08_042, name: Ostern, aliase: [], pv_monat: 3225, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.08_030, name: Volljährigkeit, aliase: [ 18. Geburtstag ], pv_monat: 3120, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.08_016, name: Geburt, aliase: [], pv_monat: 3060, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.08_043, name: Silvester, aliase: [], pv_monat: 2760, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.08_007, name: Firmung, aliase: [], pv_monat: 2535, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.08_002, name: Taufe, aliase: [], pv_monat: 1920, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.08_008, name: Jugendweihe, aliase: [], pv_monat: 1875, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.08_011, name: Hochzeit, aliase: [], pv_monat: 1785, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.08_017, name: Babyparty, aliase: [ Babyshower, Baby Shower ], pv_monat: 1710, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.08_001, name: Geburtstag, aliase: [], pv_monat: 1680, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.08_032, name: Richtfest, aliase: [], pv_monat: 1560, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.08_006, name: Konfirmation, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.08_005, name: Kommunion, aliase: [], pv_monat: 1335, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.08_034, name: Führerschein, aliase: [], pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.08_046, name: Namenstag, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.08_050, name: Beerdigung, aliase: [ Trauerfeier ], artikel: Bestattung, pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.08_012, name: Verlobung, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.08_044, name: Muttertag, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.08_013, name: Polterabend, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.08_058, name: Scheidung, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.05.08_022, name: Studienabschluss, aliase: [], artikel: Hochschulabschluss, pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.08_056, name: Jubiläum, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.05.08_019, name: Junggesellenabschied, aliase: [ JGA ], pv_monat: 750, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 17.05.08_045, name: Vatertag, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.08_024, name: Ruhestand, aliase: [ Renteneintritt, Rente ], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.08_010, name: Schulabschluss, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.08_003, name: Einschulung, aliase: [ Erster Schultag ], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.08_040, name: Klassentreffen, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.08_028, name: Namensfeier, aliase: [], artikel: Namensweihe, pv_monat: 90, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 17.05.08_055, name: Kindergeburtstag, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.05.08_033, name: Hauskauf, aliase: [ Hausbau ], artikel: Hausbau, pv_monat: 60, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 17.05.08_053, name: Sommerfest, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.08_037, name: Dienstjubiläum, aliase: [], artikel: Dienstjubiläumsverordnung, pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.08_004, name: Erster Schultag, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 17.05.08_014, name: Silberhochzeit, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.05.08_018, name: Babyshower, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 17.05.08_021, name: Runder Geburtstag, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.08_023, name: Ausbildungsabschluss, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.08_025, name: Renteneintritt, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 17.05.08_026, name: Umzug, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.05.08_027, name: Einweihungsfeier, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.08_029, name: Willkommensfest, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.08_035, name: Berufseinstieg, aliase: [ Erster Job ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.08_036, name: Beförderung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.05.08_038, name: Firmenjubiläum, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.08_039, name: Familientreffen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.08_049, name: Beschneidungsfest, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.05.08_051, name: Abschiedsfeier, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.08_052, name: Gartenparty, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.08_054, name: Promotion, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.05.08_060, name: Umzugsparty, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

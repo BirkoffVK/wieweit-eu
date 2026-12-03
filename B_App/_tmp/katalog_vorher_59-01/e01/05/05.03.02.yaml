@@ -1,0 +1,128 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 05.03.02
+edition: "01"
+gruppe: "05"
+untergruppe: "05.03"
+frage: Was findet man in einem Wohnmobil oder Wohnwagen?
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 05 Urlaub & Reisen - prosirena verzija.xlsx#05.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 7
+frage_quelle: Was findet man in einem Wohnmobil oder Wohnwagen?
+antworten:
+  - { code: 05.03.02_010, name: Toilette, aliase: [], pv_monat: 3915, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_075, name: Licht, aliase: [], pv_monat: 3870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.03.02_008, name: Kühlschrank, aliase: [ Kuhlschrank ], pv_monat: 2775, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_009, name: Gefrierfach, aliase: [], artikel: Kühlschrank, pv_monat: 2775, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_022, name: Wechselrichter, aliase: [], pv_monat: 2625, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.03.02_052, name: WLAN-Router, aliase: [], artikel: Router, pv_monat: 2370, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_088, name: Besteck, aliase: [], artikel: Essbesteck, pv_monat: 1920, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.03.02_068, name: Spiegel, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_090, name: Radio, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.03.02_017, name: Klimaanlage, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_077, name: Fenster, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.03.02_053, name: Steckdose, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_074, name: Sofa, aliase: [], pv_monat: 1275, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.03.02_026, name: Fernseher, aliase: [], artikel: Fernsehgerät, pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_070, name: Feuerlöscher, aliase: [ Feuerloscher ], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_040, name: Kaffeemaschine, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_065, name: Anhängerkupplung, aliase: [ Anhangerkupplung ], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_011, name: Dusche, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_002, name: Matratze, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_078, name: Tür, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.03.02_001, name: Bett, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_041, name: Wasserhahn, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_082, name: Herd, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.03.02_072, name: Rauchmelder, aliase: [], artikel: Brandmelder, pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_023, name: Gasflasche, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_035, name: Sitzgruppe, aliase: [], artikel: Möbel, pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_042, name: Boiler, aliase: [], artikel: Heißwasserbereiter, pv_monat: 585, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_043, name: Warmwasserboiler, aliase: [], artikel: Heißwasserbereiter, pv_monat: 585, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_049, name: Standheizung, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_004, name: Tisch, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_076, name: Lampe, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.03.02_089, name: Pfanne, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.03.02_020, name: Solaranlage, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_038, name: Backofen, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_005, name: Küche, aliase: [ Kuche ], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_091, name: Lüftung, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.03.02_037, name: Gasherd, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_081, name: Kochfeld, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.03.02_050, name: Gasheizung, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_024, name: Schrank, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_012, name: Waschbecken, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_016, name: Heizung, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_018, name: Markise, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.03.02_056, name: Vorzelt, aliase: [], artikel: Zelt, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_093, name: Fahrerhaus, aliase: [], artikel: Führerhaus, pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.03.02_102, name: Kissen, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.03.02_045, name: Kassettentoilette, aliase: [], artikel: Bordtoilette, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_079, name: Gardine, aliase: [], artikel: Vorhang (Textilie), pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.03.02_101, name: Dachluke, aliase: [], artikel: Luke, pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.03.02_051, name: Satellitenschüssel, aliase: [ Satellitenschussel ], artikel: Parabolantenne (TV), pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_094, name: Lenkrad, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.03.02_069, name: Mülleimer, aliase: [ Mulleimer ], artikel: Abfalleimer, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_007, name: Spüle, aliase: [ Spule ], artikel: Spülbecken, pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_013, name: Wassertank, aliase: [], artikel: Wasserspeicher, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_048, name: Wasserpumpe, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_083, name: Spülbecken, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.03.02_100, name: Landstromanschluss, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.03.02_019, name: Dachfenster, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_044, name: Chemietoilette, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_062, name: Gießkanne, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_059, name: Kabeltrommel, aliase: [], artikel: Spule (Rolle), pv_monat: 105, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_028, name: Fahrradträger, aliase: [ Fahrradtrager ], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_034, name: Stockbett, aliase: [], artikel: Hochbett, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_098, name: Gasanlage, aliase: [], artikel: Gasinstallation, pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.03.02_031, name: Mückennetz, aliase: [ Muckennetz ], artikel: Moskitonetz, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_036, name: Drehsitz, aliase: [], artikel: Ardha Matsyendrasana, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_055, name: LED-Leuchte, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_064, name: Dachbox, aliase: [], artikel: Autogepäckträger, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_066, name: Rückfahrkamera, aliase: [ Ruckfahrkamera ], artikel: Rückfahrsystem, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.02_092, name: Dunstabzugshaube, aliase: [], artikel: Dunstabzug, pv_monat: 0, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.03.02_003, name: Sitzbank, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.03.02_006, name: Kocher, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.03.02_014, name: Abwassertank, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.02_015, name: Frischwassertank, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.02_021, name: Batterie, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.03.02_025, name: Staufach, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.02_027, name: Campinggeschirr, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.02_029, name: Trittstufe, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.03.02_030, name: Verdunklungsrollo, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.02_032, name: Hubbett, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.02_033, name: Alkoven, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.03.02_039, name: Mikrowelle, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.03.02_046, name: Grauwassertank, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.02_047, name: Schwarzwassertank, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.02_054, name: USB-Anschluss, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.02_057, name: Auffahrkeile, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.02_058, name: Stützen, aliase: [ Stutzen ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.03.02_060, name: CEE-Adapter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.02_061, name: Wasserschlauch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.03.02_063, name: Heckgarage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.02_067, name: Navigationsgerät, aliase: [ Navigationsgerat ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.03.02_071, name: Gaswarner, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.02_073, name: Vorhang, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.03.02_080, name: Bad, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.03.02_084, name: Kleiderschrank, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.03.02_085, name: Regal, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.03.02_086, name: Stauraum, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.03.02_087, name: Geschirr, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.03.02_095, name: Rollo, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.03.02_096, name: Insektenschutz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.03.02_097, name: Sitzecke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.03.02_099, name: Bordbatterie, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

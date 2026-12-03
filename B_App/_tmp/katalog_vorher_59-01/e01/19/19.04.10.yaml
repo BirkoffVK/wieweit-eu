@@ -1,0 +1,94 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 19.04.10
+edition: "01"
+gruppe: "19"
+untergruppe: "19.04"
+frage: Nenne einen Begriff aus dem Ausdauersport und Triathlon.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 19 Sportarten, Olympia & Wettkämpfe - prosirena verzija.xlsx#19.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 7
+frage_quelle: Nenne einen Begriff aus dem Ausdauersport und Triathlon.
+antworten:
+  - { code: 19.04.10_001, name: Triathlon, aliase: [], pv_monat: 4515, pv_quelle: wiki, status: Neaktivno }
+  - { code: 19.04.10_004, name: Ironman, aliase: [], pv_monat: 3210, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.10_056, name: Ultramarathon, aliase: [], pv_monat: 2550, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.04.10_024, name: VO2max, aliase: [], artikel: Maximale Sauerstoffaufnahme, pv_monat: 2325, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.10_046, name: Isotonisches Getränk, aliase: [], pv_monat: 1875, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.10_047, name: Elektrolyte, aliase: [], artikel: Elektrolyt, pv_monat: 1800, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.10_043, name: Ruhepuls, aliase: [], artikel: Puls, pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.10_060, name: Puls, aliase: [], pv_monat: 1305, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.04.10_023, name: Herzfrequenz, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.10_054, name: Challenge Roth, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.10_021, name: Anaerobe Schwelle, aliase: [ Laktatschwelle ], pv_monat: 945, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.10_022, name: Laktatschwelle, aliase: [], artikel: Anaerobe Schwelle, pv_monat: 945, pv_quelle: wiki, status: Neaktivno }
+  - { code: 19.04.10_011, name: Schwimmen, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.10_041, name: Laktat, aliase: [], artikel: Lactate, pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.10_044, name: Maximalpuls, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.10_040, name: Seitenstechen, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.10_057, name: Ausdauer, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.04.10_062, name: Dauerlauf, aliase: [], artikel: Jogging, pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.04.10_002, name: Duathlon, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.10_026, name: Intervalltraining, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.10_038, name: Hungerast, aliase: [], artikel: Mann mit dem Hammer, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.10_039, name: Mann mit dem Hammer, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.10_058, name: Ausdauertraining, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.04.10_012, name: Radfahren, aliase: [], artikel: Fahrradfahren, pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.10_061, name: Training, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.04.10_031, name: Neoprenanzug, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.10_064, name: Radhelm, aliase: [], artikel: Fahrradhelm, pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.04.10_025, name: Grundlagenausdauer, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.10_017, name: Verpflegung, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.10_036, name: Windschattenfahren, aliase: [], artikel: Windschatten, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.10_034, name: Leistungsdiagnostik, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.10_063, name: Pulsuhr, aliase: [], artikel: Herzfrequenzmessgerät, pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.04.10_003, name: Aquathlon, aliase: [], artikel: Swim & Run, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.10_033, name: Trittfrequenz, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 19.04.10_018, name: Carboloading, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 19.04.10_037, name: Tapering, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.10_045, name: Energiegel, aliase: [], artikel: Kohlenhydratkonzentrat, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.10_048, name: Zeitstrafe, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.10_065, name: Schwimmbrille, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.04.10_005, name: Halbironman, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.04.10_006, name: Langdistanz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.04.10_007, name: Mitteldistanz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.04.10_008, name: Olympische Distanz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.04.10_009, name: Sprintdistanz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.04.10_010, name: Supersprint, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.04.10_013, name: Laufen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.04.10_014, name: Wechselzone, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.04.10_015, name: Erster Wechsel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.04.10_016, name: Zweiter Wechsel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.04.10_019, name: Pacing, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.04.10_020, name: Aerobe Ausdauer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.04.10_027, name: Regeneration, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.04.10_028, name: Ermüdung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.04.10_029, name: Aeroposition, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.04.10_030, name: Zeitfahrrad, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.04.10_032, name: Koppeltraining, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.04.10_035, name: Windschattenverbot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.04.10_042, name: Pulsbereich, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.04.10_049, name: Penalty Box, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.04.10_050, name: Startnummernband, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.04.10_051, name: Zeitmesschip, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.04.10_052, name: Finisher, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.04.10_053, name: Cut-off-Zeit, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.04.10_055, name: Marathon, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 19.04.10_059, name: Kondition, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 19.04.10_066, name: Radschuhe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 19.04.10_067, name: Aufwärmen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 19.04.10_068, name: Dehnen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

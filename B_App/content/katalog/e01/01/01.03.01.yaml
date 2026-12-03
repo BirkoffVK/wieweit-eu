@@ -20,7 +20,7 @@ freigabe: true
 status_katalog: Spremno
 quelle: 01 Geografie Deutschlands - prosirena verzija.xlsx#01.03
 stand: 2026-11-27
-pv_zeitraum: 60 dana do 2026-11-19
+pv_zeitraum: 60 dana do 2026-12-02
 leichtigkeit: 8
 frage_quelle: Nenne eine deutsche Stadt, die mit „Bad“ beginnt.
 antworten:
@@ -31,8 +31,10 @@ antworten:
   - { code: 01.03.01_003, name: Bad Reichenhall, aliase: [], pv_monat: 7665, pv_quelle: wiki, status: Aktivno }
   - { code: 01.03.01_008, name: Bad Mergentheim, aliase: [], pv_monat: 7575, pv_quelle: wiki, status: Aktivno }
   - { code: 01.03.01_011, name: Bad Dürkheim, aliase: [], pv_monat: 7290, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_031, name: Bad Hersfeld, aliase: [], pv_monat: 6750, pv_quelle: wiki, status: Aktivno }
   - { code: 01.03.01_016, name: Bad Oeynhausen, aliase: [], pv_monat: 6390, pv_quelle: wiki, status: Aktivno }
   - { code: 01.03.01_028, name: Bad Wimpfen, aliase: [], pv_monat: 6345, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_032, name: Bad Wildungen, aliase: [], pv_monat: 5925, pv_quelle: wiki, status: Aktivno }
   - { code: 01.03.01_018, name: Bad Pyrmont, aliase: [], pv_monat: 5910, pv_quelle: wiki, status: Aktivno }
   - { code: 01.03.01_009, name: Bad Nauheim, aliase: [], pv_monat: 5610, pv_quelle: wiki, status: Aktivno }
   - { code: 01.03.01_004, name: Bad Tölz, aliase: [], pv_monat: 5280, pv_quelle: wiki, status: Aktivno, jackpot: true }
@@ -43,80 +45,102 @@ antworten:
   - { code: 01.03.01_025, name: Bad Säckingen, aliase: [], pv_monat: 4605, pv_quelle: wiki, status: Aktivno }
   - { code: 01.03.01_006, name: Bad Wörishofen, aliase: [], pv_monat: 4575, pv_quelle: wiki, status: Aktivno }
   - { code: 01.03.01_021, name: Bad Oldesloe, aliase: [], pv_monat: 4425, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_076, name: Bad Neustadt an der Saale, aliase: [ Bad Neustadt ], pv_monat: 4260, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_077, name: Bad Staffelstein, aliase: [], pv_monat: 4230, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_045, name: Bad Zwischenahn, aliase: [], pv_monat: 4215, pv_quelle: wiki, status: Aktivno }
   - { code: 01.03.01_020, name: Bad Segeberg, aliase: [], pv_monat: 4125, pv_quelle: wiki, status: Aktivno, jackpot: true }
   - { code: 01.03.01_015, name: Bad Neuenahr-Ahrweiler, aliase: [], pv_monat: 4110, pv_quelle: wiki, status: Aktivno }
   - { code: 01.03.01_013, name: Bad Honnef, aliase: [], pv_monat: 4095, pv_quelle: wiki, status: Aktivno }
   - { code: 01.03.01_005, name: Bad Aibling, aliase: [], pv_monat: 4050, pv_quelle: wiki, status: Aktivno }
   - { code: 01.03.01_007, name: Bad Füssing, aliase: [], pv_monat: 3990, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_095, name: Bad Bergzabern, aliase: [], pv_monat: 3840, pv_quelle: wiki, status: Aktivno }
   - { code: 01.03.01_026, name: Bad Waldsee, aliase: [], pv_monat: 3720, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_042, name: Bad Berleburg, aliase: [], pv_monat: 3630, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_036, name: Bad Arolsen, aliase: [], pv_monat: 3600, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_046, name: Bad Bentheim, aliase: [], pv_monat: 3600, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_063, name: Bad Langensalza, aliase: [], pv_monat: 3570, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_059, name: Bad Saarow, aliase: [], pv_monat: 3540, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_064, name: Bad Salzungen, aliase: [], pv_monat: 3525, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_078, name: Bad Windsheim, aliase: [], pv_monat: 3450, pv_quelle: wiki, status: Aktivno }
   - { code: 01.03.01_024, name: Bad Krozingen, aliase: [], pv_monat: 3330, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_047, name: Bad Gandersheim, aliase: [], pv_monat: 3255, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_037, name: Bad Orb, aliase: [], pv_monat: 3225, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_070, name: Bad Schandau, aliase: [], pv_monat: 3180, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_038, name: Bad Sooden-Allendorf, aliase: [], pv_monat: 3165, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_079, name: Bad Brückenau, aliase: [], pv_monat: 3090, pv_quelle: wiki, status: Aktivno }
   - { code: 01.03.01_029, name: Bad Wildbad, aliase: [], pv_monat: 3030, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_030, name: Bad Vilbel, aliase: [], pv_monat: 3015, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_087, name: Bad Saulgau, aliase: [], pv_monat: 3015, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_040, name: Bad Driburg, aliase: [], pv_monat: 2955, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_054, name: Bad Doberan, aliase: [], pv_monat: 2955, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_048, name: Bad Lauterberg im Harz, aliase: [ Bad Lauterberg ], pv_monat: 2895, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_049, name: Bad Sachsa, aliase: [], pv_monat: 2745, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_034, name: Bad Camberg, aliase: [], pv_monat: 2730, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_065, name: Bad Frankenhausen/Kyffhäuser, aliase: [ Bad Frankenhausen ], pv_monat: 2730, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_052, name: Bad Bevensen, aliase: [], pv_monat: 2715, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_103, name: Bad Rothenfelde, aliase: [], pv_monat: 2640, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.01_071, name: Bad Elster, aliase: [], pv_monat: 2610, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_080, name: Bad Griesbach im Rottal, aliase: [ Bad Griesbach ], pv_monat: 2490, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_074, name: Bad Muskau, aliase: [], pv_monat: 2445, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_072, name: Bad Brambach, aliase: [], pv_monat: 2430, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_086, name: Bad Rappenau, aliase: [], pv_monat: 2385, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_057, name: Bad Belzig, aliase: [], pv_monat: 2370, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_088, name: Bad Dürrheim, aliase: [], pv_monat: 2310, pv_quelle: wiki, status: Aktivno }
   - { code: 01.03.01_022, name: Bad Schwartau, aliase: [], pv_monat: 2295, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_084, name: Bad Wiessee, aliase: [], pv_monat: 2235, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_033, name: Bad Soden am Taunus, aliase: [ Bad Soden ], pv_monat: 2220, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_044, name: Bad Sassendorf, aliase: [], pv_monat: 2205, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_085, name: Bad Friedrichshall, aliase: [], pv_monat: 2190, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_041, name: Bad Lippspringe, aliase: [], pv_monat: 2175, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_039, name: Bad Karlshafen, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_104, name: Bad Essen, aliase: [], pv_monat: 2100, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.01_043, name: Bad Laasphe, aliase: [], pv_monat: 2070, pv_quelle: wiki, status: Aktivno }
   - { code: 01.03.01_023, name: Bad Bramstedt, aliase: [], pv_monat: 2025, pv_quelle: wiki, status: Aktivno }
-  - { code: 01.03.01_030, name: Bad Vilbel, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_031, name: Bad Hersfeld, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_032, name: Bad Wildungen, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_033, name: Bad Soden am Taunus, aliase: [ Bad Soden ], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_034, name: Bad Camberg, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_035, name: Bad Schwalbach, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_036, name: Bad Arolsen, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_037, name: Bad Orb, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_038, name: Bad Sooden-Allendorf, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_039, name: Bad Karlshafen, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_040, name: Bad Driburg, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_041, name: Bad Lippspringe, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_042, name: Bad Berleburg, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_043, name: Bad Laasphe, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_044, name: Bad Sassendorf, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_045, name: Bad Zwischenahn, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_046, name: Bad Bentheim, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_047, name: Bad Gandersheim, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_048, name: Bad Lauterberg im Harz, aliase: [ Bad Lauterberg ], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_049, name: Bad Sachsa, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_050, name: Bad Münder am Deister, aliase: [ Bad Münder ], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_051, name: Bad Nenndorf, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_052, name: Bad Bevensen, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_053, name: Bad Fallingbostel, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_054, name: Bad Doberan, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_055, name: Bad Sülze, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_056, name: Bad Freienwalde (Oder), aliase: [ Bad Freienwalde ], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_057, name: Bad Belzig, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_058, name: Bad Liebenwerda, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_059, name: Bad Saarow, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_060, name: Bad Dürrenberg, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_061, name: Bad Kösen, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_062, name: Bad Schmiedeberg, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_063, name: Bad Langensalza, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_064, name: Bad Salzungen, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_065, name: Bad Frankenhausen/Kyffhäuser, aliase: [ Bad Frankenhausen ], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_066, name: Bad Blankenburg, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_067, name: Bad Lobenstein, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_068, name: Bad Berka, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_069, name: Bad Sulza, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_070, name: Bad Schandau, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_071, name: Bad Elster, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_072, name: Bad Brambach, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_073, name: Bad Düben, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_074, name: Bad Muskau, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_075, name: Bad Gottleuba-Berggießhübel, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_076, name: Bad Neustadt an der Saale, aliase: [ Bad Neustadt ], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_077, name: Bad Staffelstein, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_078, name: Bad Windsheim, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_079, name: Bad Brückenau, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_080, name: Bad Griesbach im Rottal, aliase: [ Bad Griesbach ], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_081, name: Bad Kötzting, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_082, name: Bad Rodach, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_083, name: Bad Steben, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_084, name: Bad Wiessee, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_085, name: Bad Friedrichshall, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_086, name: Bad Rappenau, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_087, name: Bad Saulgau, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_088, name: Bad Dürrheim, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_089, name: Bad Herrenalb, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_090, name: Bad Liebenzell, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_091, name: Bad Wurzach, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_092, name: Bad Buchau, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_093, name: Bad Schussenried, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_094, name: Bad Marienberg (Westerwald), aliase: [ Bad Marienberg ], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_095, name: Bad Bergzabern, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 01.03.01_096, name: Bad Sobernheim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.01_035, name: Bad Schwalbach, aliase: [], pv_monat: 2010, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_081, name: Bad Kötzting, aliase: [], pv_monat: 1965, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_051, name: Bad Nenndorf, aliase: [], pv_monat: 1950, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_091, name: Bad Wurzach, aliase: [], pv_monat: 1950, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_056, name: Bad Freienwalde (Oder), aliase: [ Bad Freienwalde ], pv_monat: 1890, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_112, name: Bad Soden-Salmünster, aliase: [], pv_monat: 1860, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.01_083, name: Bad Steben, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_092, name: Bad Buchau, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_068, name: Bad Berka, aliase: [], pv_monat: 1770, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_101, name: Bad Breisig, aliase: [], pv_monat: 1740, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.01_060, name: Bad Dürrenberg, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_096, name: Bad Sobernheim, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_105, name: Bad Iburg, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.01_061, name: Bad Kösen, aliase: [], pv_monat: 1695, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_089, name: Bad Herrenalb, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_053, name: Bad Fallingbostel, aliase: [], pv_monat: 1635, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_098, name: Bad Birnbach, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.01_120, name: Bad Wilsnack, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.01_058, name: Bad Liebenwerda, aliase: [], pv_monat: 1545, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_107, name: Bad Salzdetfurth, aliase: [], pv_monat: 1545, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.01_066, name: Bad Blankenburg, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_113, name: Bad Endorf, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.01_073, name: Bad Düben, aliase: [], pv_monat: 1485, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_082, name: Bad Rodach, aliase: [], pv_monat: 1485, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_108, name: Bad Schönborn, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.01_069, name: Bad Sulza, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_050, name: Bad Münder am Deister, aliase: [ Bad Münder ], pv_monat: 1425, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_062, name: Bad Schmiedeberg, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_067, name: Bad Lobenstein, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_090, name: Bad Liebenzell, aliase: [], pv_monat: 1365, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_075, name: Bad Gottleuba-Berggießhübel, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_118, name: Bad Köstritz, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.01_093, name: Bad Schussenried, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_100, name: Bad Bertrich, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.01_114, name: Bad Feilnbach, aliase: [], pv_monat: 1215, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.01_117, name: Bad Schlema, aliase: [], pv_monat: 1215, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.01_111, name: Bad König, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.01_116, name: Bad Lausick, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.01_094, name: Bad Marienberg (Westerwald), aliase: [ Bad Marienberg ], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_097, name: Bad Abbach, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.01_106, name: Bad Laer, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.01_115, name: Bad Kohlgrub, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.01_109, name: Bad Teinach-Zavelstein, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.01_099, name: Bad Bellingen, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.01_055, name: Bad Sülze, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.01_110, name: Bad Peterstal-Griesbach, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.01_102, name: Bad Hönningen, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.01_119, name: Bad Liebenstein, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }

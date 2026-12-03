@@ -1,0 +1,154 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 01.05.11
+edition: "01"
+gruppe: "01"
+untergruppe: "01.05"
+frage: Nenne eine Stadt an der Nordsee.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+status_katalog: Spremno
+quelle: 01 Geografie Deutschlands - prosirena verzija.xlsx#01.05
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 7
+frage_quelle: Nenne eine Stadt an der Nordsee.
+entstanden:
+  aus: 01.05.01
+  prolaz: p1
+antworten:
+  - { code: 01.05.11_001, name: Hamburg, aliase: [], pv_monat: 52215, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_002, name: Helgoland, aliase: [], pv_monat: 28155, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_003, name: Bremerhaven, aliase: [], pv_monat: 13680, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_004, name: Emden, aliase: [], pv_monat: 12915, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_005, name: Wilhelmshaven, aliase: [], pv_monat: 12285, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_106, name: Edinburgh, aliase: [], pv_monat: 12210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_006, name: Sylt (Westerland), aliase: [ Sylt, Westerland ], artikel: Sylt, pv_monat: 10860, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 01.05.11_007, name: Cuxhaven, aliase: [], pv_monat: 10140, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_008, name: Norderney, aliase: [], pv_monat: 9915, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_009, name: Borkum, aliase: [], pv_monat: 9345, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_083, name: Den Haag, aliase: [], pv_monat: 9210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_010, name: Husum, aliase: [], pv_monat: 7965, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_059, name: Amrum, aliase: [], pv_monat: 7050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_107, name: Newcastle upon Tyne, aliase: [ Newcastle ], pv_monat: 6900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_011, name: Büsum, aliase: [], pv_monat: 6675, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_012, name: St. Peter-Ording, aliase: [ Sankt Peter-Ording ], artikel: Sankt Peter-Ording, pv_monat: 6105, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.05.11_041, name: Juist, aliase: [], pv_monat: 5445, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_077, name: Dünkirchen, aliase: [ Dunkerque ], artikel: Dunkerque, pv_monat: 5445, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_013, name: Varel, aliase: [], pv_monat: 5400, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_045, name: Wangerooge, aliase: [], pv_monat: 5025, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_043, name: Langeoog, aliase: [], pv_monat: 4965, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_092, name: Texel, aliase: [], pv_monat: 4605, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_044, name: Spiekeroog, aliase: [], pv_monat: 4260, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_014, name: Jever, aliase: [], pv_monat: 4215, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.05.11_062, name: Neuwerk, aliase: [], pv_monat: 4110, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_098, name: Rømø, aliase: [ Römö ], pv_monat: 3900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_073, name: Stavanger, aliase: [], pv_monat: 3690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_015, name: Wittmund, aliase: [], pv_monat: 3600, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_070, name: Esbjerg, aliase: [], pv_monat: 3555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_016, name: Glückstadt, aliase: [], pv_monat: 3480, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_071, name: Ostende, aliase: [], pv_monat: 3120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_042, name: Baltrum, aliase: [], pv_monat: 2970, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_017, name: Otterndorf, aliase: [], pv_monat: 2895, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_018, name: Brunsbüttel, aliase: [], pv_monat: 2730, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_019, name: Tönning, aliase: [], pv_monat: 2730, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_020, name: Esens, aliase: [], pv_monat: 2610, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_031, name: Butjadingen, aliase: [], pv_monat: 2520, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_072, name: Aberdeen, aliase: [], pv_monat: 2460, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_029, name: Nordenham, aliase: [], pv_monat: 2430, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_095, name: Ameland, aliase: [], pv_monat: 2430, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_039, name: Norddeich, aliase: [], pv_monat: 2370, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_040, name: Greetsiel, aliase: [], pv_monat: 2355, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_021, name: Niebüll, aliase: [], pv_monat: 2340, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_022, name: Dangast, aliase: [], pv_monat: 2265, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_074, name: Scheveningen, aliase: [], pv_monat: 2205, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_030, name: Brake (Unterweser), aliase: [ Brake ], pv_monat: 2070, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_060, name: Pellworm, aliase: [], pv_monat: 1920, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_056, name: Meldorf, aliase: [], pv_monat: 1905, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_122, name: Hooge, aliase: [], pv_monat: 1890, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_023, name: Wyk auf Föhr, aliase: [ Wyk, Föhr ], pv_monat: 1800, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_058, name: Wesselburen, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_125, name: Wangerland, aliase: [], pv_monat: 1785, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_089, name: Vlissingen, aliase: [], pv_monat: 1740, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_124, name: Krummhörn, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_036, name: Neuharlingersiel, aliase: [], pv_monat: 1680, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_110, name: Scarborough, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_024, name: Schortens, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_025, name: Friedrichskoog, aliase: [], pv_monat: 1560, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_035, name: Carolinensiel, aliase: [], pv_monat: 1560, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_100, name: Blåvand, aliase: [], pv_monat: 1530, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_108, name: Sunderland, aliase: [], pv_monat: 1530, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_097, name: Hvide Sande, aliase: [], pv_monat: 1455, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_046, name: List auf Sylt, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_099, name: Fanø, aliase: [], pv_monat: 1335, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_096, name: Schiermonnikoog, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_032, name: Hooksiel, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_084, name: Noordwijk, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_088, name: Domburg, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_114, name: Dundee, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_053, name: Dagebüll, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_061, name: Nordstrand, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_093, name: Terschelling, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_111, name: Whitby, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_075, name: Zandvoort, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_123, name: Langeneß, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_034, name: Schillig, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_079, name: Knokke-Heist, aliase: [ Knokke ], pv_monat: 990, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_078, name: Zeebrügge, aliase: [ Zeebrugge ], artikel: Zeebrugge, pv_monat: 975, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_076, name: Den Helder, aliase: [], pv_monat: 945, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_054, name: Bredstedt, aliase: [], pv_monat: 915, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_049, name: Keitum, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_087, name: IJmuiden, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_090, name: Hoek van Holland, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_047, name: Kampen (Sylt), aliase: [ Kampen ], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_055, name: Garding, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_033, name: Horumersiel, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_091, name: Harlingen, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_050, name: Hörnum (Sylt), aliase: [ Hörnum ], pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_048, name: Wenningstedt-Braderup, aliase: [], artikel: Wenningstedt-Braderup (Sylt), pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_064, name: Wremen, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_085, name: Katwijk, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_037, name: Bensersiel, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_094, name: Vlieland, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_080, name: De Panne, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_065, name: Tossens, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_104, name: Haugesund, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_052, name: Nebel (Amrum), aliase: [ Nebel ], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_069, name: Rantum, aliase: [], pv_monat: 525, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_038, name: Dornumersiel, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_081, name: Blankenberge, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_101, name: Thyborøn, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_066, name: Burhave, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_115, name: Grimsby, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_067, name: Pilsum, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_082, name: Nieuwpoort, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_086, name: Egmond aan Zee, aliase: [], artikel: Egmond, pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_102, name: Hanstholm, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_026, name: Norden, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_112, name: Great Yarmouth, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_051, name: Wittdün auf Amrum, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_063, name: Duhnen, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_068, name: Westerhever, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_116, name: Hartlepool, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_121, name: Harwich, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_120, name: Felixstowe, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_113, name: Lowestoft, aliase: [], pv_monat: 195, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_117, name: Peterhead, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_118, name: Cromer, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_119, name: Skegness, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_027, name: Büsumer Deichhausen, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.11_105, name: Egersund, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_028, name: Dorum (Wurster Nordseeküste), aliase: [ Wurster Nordseeküste, Dorum ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, pv_excel: 16500, status: Aktivno }
+  - { code: 01.05.11_057, name: Marne, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 01.05.11_103, name: Bergen, aliase: [], pv_monat: 9000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.05.11_109, name: Hull, aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

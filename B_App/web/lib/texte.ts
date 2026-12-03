@@ -11,21 +11,33 @@
 //   Što je na ekranu bez zagrada, nije izvučeno u datoteku jezika.
 // - Vrijednost je tekst ili objekt množine { one, other, … } (pravila jezika zna preglednik: Intl.PluralRules).
 // - {ime} u tekstu = zamjena: t("duell.gegen", { name }) ; {n} kod množine = broj kako je predan (formatirati s fmtZahl po potrebi).
+// - 45-03j (odluka Kresimira 1. 12. 2026: admin odvojen od igre): ključevi admin.* su u web/texte-admin/<jezik>.json (de-DE, en-GB, hr-HR),
+//   ne u datotekama igre. Admin ih registrira s adminTexte() – tada spracheLaden() uz jezik igre učitava i /daten/texte-admin/<jezik>.json.
+//   Igra ih ne učitava ni ne ugrađuje (samo tip ključa).
 // Samo za igru u pregledniku: ne uvoziti u lib/ datoteke koje se kopiraju na server (erkennen, felder, netz, fahrt, typen).
 import type { ReactNode } from "react";
 import deDE from "../texte/de-DE.json";
+import type deAdmin from "../texte-admin/de-DE.json";
 
 type Mnozina = Partial<Record<Intl.LDMLPluralRule, string>> & { other: string };
 type Wert = string | Mnozina;
 type Vars = Record<string, string | number | null | undefined>;
-export type TextKey = keyof typeof deDE;
+export type TextKey = keyof typeof deDE | keyof typeof deAdmin;
 
 export const PSEUDO = "xx";
 const UI_SPEICHER = "wieweit:ui_sprache";
 const UI_COOKIE = "wieweit_ui";
 const BASISPFAD = process.env.NEXT_PUBLIC_WIEWEIT_BASEPATH ?? "";
 
-const SPRACHEN: Record<string, Record<string, Wert>> = { "de-DE": deDE as Record<string, Wert> };
+const SPRACHEN: Record<string, Record<string, Wert>> = { "de-DE": { ...(deDE as Record<string, Wert>) } };
+const DE = SPRACHEN["de-DE"]; // osnova i rezerva (uz admin i ključevi admin.*)
+let ZUSATZ = ""; // 45-03j: mapa dodatnog paketa u /daten/ (admin: "texte-admin")
+
+/** 45-03j: admin dodaje svoje tekstove (de-DE ugrađen, ostali jezici iz /daten/<ordner>/<jezik>.json). Pozvati prije spracheBereit(). */
+export function adminTexte(de: Record<string, unknown>, ordner = "texte-admin") {
+  Object.assign(DE, de as Record<string, Wert>);
+  ZUSATZ = ordner;
+}
 const BASIS: Record<string, string> = { "de-AT": "de-DE", "de-CH": "de-DE" };
 
 let SPIEL_SPRACHE = "de-DE"; // jezik aktivne igre
@@ -46,9 +58,36 @@ export function spracheSetzen(sprache?: string, zeitzone?: string) {
   neuBerechnen();
 }
 export const aktuelleSprache = () => FORMAT;
+// 45-03e (odluka Kresimira 1. 12. 2026: srpski latinicom): preglednik za „sr-RS“ piše ćirilicom – za Intl (datumi, nazivi) latinica.
+// Oznaka jezika (profil, datoteke, kolačić) ostaje „sr-RS“.
+const INTL: Record<string, string> = { "sr-RS": "sr-Latn-RS", "sr-ME": "sr-Latn-ME" };
+// 45-03i (odluka Kresimira 1. 12. 2026): crnogorski s tehničkom oznakom sr-ME (sustav prima samo xx-YY) – vlastiti naziv, skupina i kratica
+const NAZIV: Record<string, string> = { "sr-ME": "crnogorski (Crna Gora)", "la-VA": "Latina" };
+const SKUPINA: Record<string, [string, string]> = { "sr-ME": ["cnr", "Crnogorski"], "la-VA": ["la", "Latina"] };
+const KRATICA: Record<string, string> = { "sr-ME": "CNR" };
+/** Kratica jezika za gumb u zaglavlju (de-DE → DE, sr-ME → CNR). */
+export const sprachKurz = (s: string) => KRATICA[s] ?? s.split("-")[0].toUpperCase();
+export const intlCode = (s: string) => INTL[s] ?? s;
+/** Jezik za Intl (toLocaleDateString, DateTimeFormat …) – kao aktuelleSprache, ali srpski latinicom. */
+export const intlSprache = () => intlCode(FORMAT);
 export const aktuelleZone = () => ZONE;
 /** Jezik sučelja koji je igrač izabrao ("" = jezik igre). */
 export const uiSprache = () => UI;
+// 45-03c: izbor jezika koji još nije u profilu (javne stranice Workera ili neuspjelo spremanje) – igra ga pri učitavanju upiše u profil
+const UI_NEU = "wieweit:ui_neu";
+export function uiNeu(): boolean {
+  try {
+    return localStorage.getItem(UI_NEU) === "1";
+  } catch {
+    return false;
+  }
+}
+export function uiNeuMerken(an: boolean) {
+  try {
+    if (an) localStorage.setItem(UI_NEU, "1");
+    else localStorage.removeItem(UI_NEU);
+  } catch {}
+}
 /** Izbor spremljen u pregledniku (i prije spracheBereit) – za usklađivanje s profilom (44-05). */
 export function uiGespeichert(): string {
   try {
@@ -66,14 +105,17 @@ export function spracheLaden(s?: string): Promise<void> {
   let p = LADEN.get(s);
   if (!p) {
     p = (async () => {
-      const r = await fetch(`${BASISPFAD}/daten/texte/${s}.json`);
+      const [r, z] = await Promise.all([
+        fetch(`${BASISPFAD}/daten/texte/${s}.json`),
+        ZUSATZ ? fetch(`${BASISPFAD}/daten/${ZUSATZ}/${s}.json`).catch(() => null) : null,
+      ]);
       if (!r.ok) return;
       const { _basis, ...rest } = (await r.json()) as Record<string, Wert>;
       if (typeof _basis === "string" && _basis !== s) {
         BASIS[s] = _basis;
         await spracheLaden(_basis);
       }
-      SPRACHEN[s] = rest;
+      SPRACHEN[s] = z?.ok ? { ...rest, ...((await z.json()) as Record<string, Wert>) } : rest; // dodatni paket postoji samo za neke jezike
     })().catch(() => {
       LADEN.delete(s); // sljedeći pokušaj ponovno učitava
     });
@@ -119,7 +161,7 @@ const klammern = (w: Wert): Wert =>
 
 function wert(key: string): Wert | undefined {
   const pseudo = SPRACHE === PSEUDO;
-  const w = kette(pseudo ? SPIEL_SPRACHE : SPRACHE, key) ?? (deDE as Record<string, Wert>)[key];
+  const w = kette(pseudo ? SPIEL_SPRACHE : SPRACHE, key) ?? DE[key];
   return w !== undefined && pseudo ? klammern(w) : w;
 }
 
@@ -134,7 +176,7 @@ export const textDa = (key: string): key is TextKey => wert(key) !== undefined;
 /** Tekst na zadanom jeziku, neovisno o jeziku sučelja (45-01b2: prompt za KI uvijek u potpunosti na jeziku igre).
  *  Datoteku jezika prije učitati (`await spracheLaden(sprache)`); bez nje vrijedi osnova jezika ili de-DE. */
 export function tIn(sprache: string, key: TextKey, vars?: Vars): string {
-  const w = kette(sprache, key) ?? (deDE as Record<string, Wert>)[key];
+  const w = kette(sprache, key) ?? DE[key];
   if (w === undefined) return key;
   return ersetzen(typeof w === "string" ? w : w.other, vars);
 }
@@ -157,7 +199,7 @@ export function tn(key: TextKey, n: number, vars?: Vars): string {
   const w = wert(key);
   if (w === undefined) return key;
   if (typeof w === "string") return ersetzen(w, { n, ...vars });
-  const oblik = w[new Intl.PluralRules(FORMAT).select(n)] ?? w.other;
+  const oblik = w[new Intl.PluralRules(intlSprache()).select(n)] ?? w.other;
   return ersetzen(oblik, { n, ...vars });
 }
 
@@ -174,15 +216,34 @@ export function tx(key: TextKey, teile: Record<string, ReactNode>): ReactNode[] 
 /** Naziv jezika na samom tom jeziku (de-DE → „Deutsch (Deutschland)“, hr-HR → „hrvatski (Hrvatska)“) – za izbor jezika, bez prijevoda. */
 export function sprachName(code: string): string {
   try {
-    return new Intl.DisplayNames([code], { type: "language" }).of(code) ?? code;
+    return NAZIV[code] ?? new Intl.DisplayNames([intlCode(code)], { type: "language" }).of(code) ?? code;
   } catch {
     return code;
   }
 }
 
+/** 45-03f (odluka Kresimira 1. 12. 2026): izbornik jezika grupiran po jeziku – naslov = naziv jezika na samom tom jeziku
+ *  („Deutsch“, „English“, „Español“ …), skupine abecedno po naslovu, unutar skupine redoslijed popisa. */
+export function sprachGruppen(liste: string[]): { titel: string; sprachen: string[] }[] {
+  const m = new Map<string, string[]>();
+  for (const s of liste) {
+    const j = SKUPINA[s]?.[0] ?? s.split("-")[0];
+    m.set(j, [...(m.get(j) ?? []), s]);
+  }
+  const titel = (j: string, s: string) => {
+    if (SKUPINA[s]) return SKUPINA[s][1];
+    let n = j;
+    try {
+      n = new Intl.DisplayNames([intlCode(s)], { type: "language" }).of(j) ?? j;
+    } catch {}
+    return n.charAt(0).toLocaleUpperCase(intlCode(s)) + n.slice(1);
+  };
+  return [...m.entries()].map(([j, sprachen]) => ({ titel: titel(j, sprachen[0]), sprachen })).sort((a, b) => a.titel.localeCompare(b.titel));
+}
+
 /** Broj u formatu jezika (1.234,5). */
-export const fmtZahl = (n: number, opt?: Intl.NumberFormatOptions) => n.toLocaleString(FORMAT, opt);
+export const fmtZahl = (n: number, opt?: Intl.NumberFormatOptions) => n.toLocaleString(intlSprache(), opt);
 
 /** Datum/vrijeme u formatu jezika i zoni igre. */
 export const fmtDatum = (d: Date | number | string, opt?: Intl.DateTimeFormatOptions) =>
-  new Intl.DateTimeFormat(FORMAT, { timeZone: ZONE, ...opt }).format(typeof d === "string" ? new Date(d) : d);
+  new Intl.DateTimeFormat(intlSprache(), { timeZone: ZONE, ...opt }).format(typeof d === "string" ? new Date(d) : d);

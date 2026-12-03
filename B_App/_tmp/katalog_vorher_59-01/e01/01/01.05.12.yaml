@@ -1,0 +1,166 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 01.05.12
+edition: "01"
+gruppe: "01"
+untergruppe: "01.05"
+frage: Nenne eine Stadt an der Ostsee.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 01 Geografie Deutschlands - prosirena verzija.xlsx#01.05
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne eine Stadt an der Ostsee.
+entstanden:
+  aus: 01.05.02
+  prolaz: p1
+antworten:
+  - { code: 01.05.12_001, name: Lübeck, aliase: [], pv_monat: 23220, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_090, name: Kaliningrad, aliase: [ Königsberg ], pv_monat: 22755, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_002, name: Kiel, aliase: [], pv_monat: 17205, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_091, name: Sankt Petersburg, aliase: [ St. Petersburg ], pv_monat: 16935, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_003, name: Rostock, aliase: [], pv_monat: 16890, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_004, name: Wismar, aliase: [], pv_monat: 15690, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_085, name: Kopenhagen, aliase: [], pv_monat: 15090, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_005, name: Stralsund, aliase: [], pv_monat: 14535, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_079, name: Danzig, aliase: [ Gdańsk ], pv_monat: 14430, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_006, name: Flensburg, aliase: [], pv_monat: 13995, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_007, name: Greifswald, aliase: [], pv_monat: 13050, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_080, name: Stettin, aliase: [ Szczecin ], pv_monat: 12735, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_082, name: Tallinn, aliase: [ Reval ], pv_monat: 12165, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_083, name: Stockholm, aliase: [], pv_monat: 12165, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_100, name: Usedom, aliase: [], pv_monat: 11310, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_067, name: Prora, aliase: [], pv_monat: 10815, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_081, name: Riga, aliase: [], pv_monat: 9795, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_101, name: Rügen, aliase: [], pv_monat: 8835, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_084, name: Helsinki, aliase: [], pv_monat: 8715, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_008, name: Fehmarn, aliase: [ Burg auf Fehmarn ], pv_monat: 7830, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_009, name: Eckernförde, aliase: [], pv_monat: 6840, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_010, name: Kühlungsborn, aliase: [], pv_monat: 6120, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_042, name: Schleswig, aliase: [], pv_monat: 5940, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_088, name: Malmö, aliase: [], pv_monat: 5460, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_093, name: Swinemünde, aliase: [ Świnoujście ], artikel: Świnoujście, pv_monat: 5295, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_089, name: Klaipėda, aliase: [ Memel ], pv_monat: 5235, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_092, name: Kolberg, aliase: [ Kołobrzeg ], artikel: Kołobrzeg, pv_monat: 5205, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_011, name: Warnemünde, aliase: [], pv_monat: 4725, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_012, name: Timmendorfer Strand, aliase: [], pv_monat: 4635, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.05.12_013, name: Kappeln, aliase: [], pv_monat: 4620, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_105, name: Bornholm, aliase: [], pv_monat: 4455, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_086, name: Gdynia, aliase: [ Gdingen ], pv_monat: 4230, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_014, name: Boltenhagen, aliase: [], pv_monat: 4005, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_045, name: Wustrow (Fischland), aliase: [ Wustrow ], pv_monat: 3915, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_058, name: Wolgast, aliase: [], pv_monat: 3810, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_015, name: Zingst, aliase: [], pv_monat: 3720, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_016, name: Bad Doberan, aliase: [], pv_monat: 3690, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_017, name: Binz, aliase: [], pv_monat: 3630, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_018, name: Grömitz, aliase: [], pv_monat: 3570, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_019, name: Neustadt in Holstein, aliase: [], pv_monat: 3480, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_020, name: Glücksburg (Ostsee), aliase: [ Glücksburg ], pv_monat: 3450, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_097, name: Insel Poel, aliase: [ Poel ], artikel: Poel, pv_monat: 3420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_021, name: Heiligenhafen, aliase: [], pv_monat: 3345, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_112, name: Sønderborg, aliase: [ Sonderburg ], pv_monat: 3330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_118, name: Oulu, aliase: [], pv_monat: 3240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_064, name: Ueckermünde, aliase: [], pv_monat: 3180, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_022, name: Travemünde, aliase: [], artikel: Lübeck-Travemünde, pv_monat: 3045, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.05.12_023, name: Prerow, aliase: [], pv_monat: 2940, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_031, name: Laboe, aliase: [], pv_monat: 2940, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_048, name: Barth, aliase: [], pv_monat: 2925, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_095, name: Turku, aliase: [ Åbo ], pv_monat: 2820, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_041, name: Arnis, aliase: [], pv_monat: 2700, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_024, name: Scharbeutz, aliase: [], pv_monat: 2670, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_087, name: Sopot, aliase: [ Zoppot ], pv_monat: 2670, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_025, name: Sassnitz, aliase: [], pv_monat: 2610, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_050, name: Bergen auf Rügen, aliase: [], pv_monat: 2475, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_124, name: Liepāja, aliase: [ Libau ], pv_monat: 2340, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_137, name: Misdroy, aliase: [ Międzyzdroje ], artikel: Międzyzdroje, pv_monat: 2325, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_065, name: Hiddensee, aliase: [], pv_monat: 2310, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_044, name: Heiligendamm, aliase: [], pv_monat: 2220, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_026, name: Heringsdorf, aliase: [], pv_monat: 2190, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_049, name: Ribnitz-Damgarten, aliase: [], pv_monat: 2145, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_027, name: Zinnowitz, aliase: [], pv_monat: 2085, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_129, name: Baltijsk, aliase: [ Pillau ], pv_monat: 2085, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_046, name: Ahrenshoop, aliase: [], pv_monat: 2070, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_116, name: Umeå, aliase: [], pv_monat: 2070, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_028, name: Graal-Müritz, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_132, name: Wyborg, aliase: [ Vyborg ], pv_monat: 1950, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_066, name: Peenemünde, aliase: [], pv_monat: 1920, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_117, name: Luleå, aliase: [], pv_monat: 1785, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_051, name: Putbus, aliase: [], pv_monat: 1695, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_094, name: Visby, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_110, name: Helsingborg, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_029, name: Ahlbeck (Heringsdorf), aliase: [ Ahlbeck ], pv_monat: 1545, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_108, name: Ystad, aliase: [], pv_monat: 1530, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_107, name: Kalmar, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_070, name: Großenbrode, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_032, name: Schönberg (Holstein), aliase: [ Schönberg ], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_039, name: Damp, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_109, name: Trelleborg, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_052, name: Sellin, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_030, name: Bansin, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_106, name: Karlskrona, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_111, name: Helsingør, aliase: [ Helsingör ], pv_monat: 1125, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_063, name: Lubmin, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_096, name: Puttgarden, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_071, name: Weißenhäuser Strand, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_120, name: Mariehamn, aliase: [], pv_monat: 1035, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_061, name: Koserow, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_035, name: Kellenhusen, aliase: [], artikel: Kellenhusen (Ostsee), pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_115, name: Sundsvall, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_125, name: Ventspils, aliase: [ Windau ], pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_136, name: Ustka, aliase: [], pv_monat: 915, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_135, name: Łeba, aliase: [ Leba ], pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_034, name: Dahme (Holstein), aliase: [ Dahme ], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_077, name: Heikendorf, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_119, name: Vaasa, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_130, name: Selenogradsk, aliase: [ Cranz ], pv_monat: 840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_036, name: Sierksdorf, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_113, name: Svendborg, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_114, name: Gävle, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_121, name: Pärnu, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_072, name: Dierhagen, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_073, name: Born auf dem Darß, aliase: [], artikel: Born a. Darß, pv_monat: 705, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_053, name: Baabe, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_040, name: Maasholm, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_059, name: Karlshagen, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_123, name: Kuressaare, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_102, name: Dranske, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_060, name: Trassenheide, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_068, name: Strande, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_104, name: Rønne, aliase: [ Rönne ], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_126, name: Jūrmala, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_127, name: Palanga, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_131, name: Swetlogorsk, aliase: [ Rauschen ], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_055, name: Glowe, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_062, name: Ückeritz, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_047, name: Wieck a. Darß, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_037, name: Haffkrug, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_103, name: Altefähr, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_057, name: Lauterbach (Rügen), aliase: [ Lauterbach ], pv_monat: 345, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_098, name: Zempin, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_075, name: Thiessow, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_076, name: Lohme, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_122, name: Haapsalu, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_056, name: Breege, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_099, name: Loddin, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_078, name: Wendtorf, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_043, name: Rerik, aliase: [], artikel: Ostseebad Rerik, pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.12_033, name: Hohwacht, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 01.05.12_038, name: Niendorf (Ostsee), aliase: [ Niendorf ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 01.05.12_054, name: Göhren, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 01.05.12_069, name: Schilksee, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_074, name: Nienhagen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_128, name: Nida, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_133, name: Kronstadt, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.05.12_134, name: Hel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

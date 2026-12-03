@@ -1,0 +1,137 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 10.02.04
+edition: "01"
+gruppe: "10"
+untergruppe: "10.02"
+frage: Nenne ein bekanntes Automodell von Mercedes-Benz, BMW oder Audi.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-14
+    spiel: de
+    tag: 29
+status_katalog: Spremno
+quelle: 10 Auto, Technik & Elektronik - prosirena verzija.xlsx#10.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne ein bekanntes Automodell von Mercedes-Benz, BMW oder Audi.
+antworten:
+  - { code: 10.02.04_020, name: BMW 3er, aliase: [], pv_monat: 26535, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_022, name: BMW 5er, aliase: [], pv_monat: 21825, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_002, name: Mercedes-Benz E-Klasse, aliase: [], pv_monat: 21090, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_096, name: E-Klasse, aliase: [ Mercedes E-Klasse ], artikel: Mercedes-Benz E-Klasse, pv_monat: 21090, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 10.02.04_001, name: Mercedes-Benz C-Klasse, aliase: [], pv_monat: 20700, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_095, name: C-Klasse, aliase: [ Mercedes C-Klasse ], artikel: Mercedes-Benz C-Klasse, pv_monat: 20700, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 10.02.04_018, name: BMW 1er, aliase: [], pv_monat: 16530, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_038, name: Audi A6, aliase: [], pv_monat: 15780, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_006, name: Mercedes-Benz G-Klasse, aliase: [], pv_monat: 14370, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 10.02.04_099, name: G-Klasse, aliase: [ Mercedes G-Klasse ], artikel: Mercedes-Benz G-Klasse, pv_monat: 14370, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 10.02.04_025, name: BMW X3, aliase: [], pv_monat: 12750, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_035, name: Audi A3, aliase: [], pv_monat: 12585, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_023, name: BMW 7er, aliase: [], pv_monat: 12540, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_026, name: BMW X5, aliase: [], pv_monat: 12405, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_003, name: Mercedes-Benz S-Klasse, aliase: [], pv_monat: 12375, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_097, name: S-Klasse, aliase: [ Mercedes S-Klasse ], artikel: Mercedes-Benz S-Klasse, pv_monat: 12375, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 10.02.04_073, name: BMW i5, aliase: [], artikel: BMW G60, pv_monat: 11685, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_004, name: Mercedes-Benz A-Klasse, aliase: [], pv_monat: 11070, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_098, name: A-Klasse, aliase: [ Mercedes A-Klasse ], artikel: Mercedes-Benz A-Klasse, pv_monat: 11070, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 10.02.04_024, name: BMW X1, aliase: [], pv_monat: 9990, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_009, name: Mercedes-Benz GLC, aliase: [], pv_monat: 9870, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_029, name: BMW i3, aliase: [], pv_monat: 9675, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_037, name: Audi A5, aliase: [], pv_monat: 9285, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_036, name: Audi A4, aliase: [], artikel: Audi 80/A4, pv_monat: 9255, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_091, name: Audi 80, aliase: [], artikel: Audi 80/A4, pv_monat: 9255, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_054, name: Mercedes-Benz EQV, aliase: [], artikel: Mercedes-Benz Baureihe 447, pv_monat: 9030, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_017, name: Mercedes-Benz Sprinter, aliase: [], pv_monat: 8970, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_007, name: Mercedes-Benz CLA, aliase: [], pv_monat: 8760, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_076, name: BMW iX1, aliase: [], artikel: BMW U11, pv_monat: 8325, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_030, name: BMW i4, aliase: [], artikel: BMW G22, pv_monat: 8145, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_082, name: Audi Q4 e-tron, aliase: [], pv_monat: 7890, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_040, name: Audi A8, aliase: [], pv_monat: 7740, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_046, name: Audi TT, aliase: [], pv_monat: 7245, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_005, name: Mercedes-Benz B-Klasse, aliase: [], pv_monat: 7125, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_043, name: Audi Q5, aliase: [], pv_monat: 6990, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_033, name: BMW M5, aliase: [], pv_monat: 6750, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_089, name: Audi RS6, aliase: [], pv_monat: 6735, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_012, name: Mercedes-Benz SL, aliase: [], artikel: Mercedes-Benz SL-Klasse, pv_monat: 6720, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_074, name: BMW i7, aliase: [], artikel: BMW G70, pv_monat: 6600, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_010, name: Mercedes-Benz GLE, aliase: [], pv_monat: 6480, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_044, name: Audi Q7, aliase: [], pv_monat: 6150, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_021, name: BMW 4er, aliase: [], pv_monat: 6090, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_019, name: BMW 2er, aliase: [], pv_monat: 6015, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_008, name: Mercedes-Benz CLS, aliase: [], pv_monat: 5940, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_032, name: BMW M3, aliase: [], pv_monat: 5460, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_055, name: Mercedes-Benz CLE, aliase: [], artikel: Mercedes-Benz Baureihe 236, pv_monat: 5430, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_078, name: BMW M2, aliase: [], pv_monat: 5415, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_075, name: BMW i8, aliase: [], pv_monat: 5355, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_028, name: BMW Z4, aliase: [], pv_monat: 5220, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_077, name: BMW iX3, aliase: [], pv_monat: 5115, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_049, name: Mercedes-Benz GLA, aliase: [], pv_monat: 5100, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_047, name: Audi R8, aliase: [], pv_monat: 4980, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 10.02.04_087, name: Audi RS3, aliase: [], pv_monat: 4935, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_042, name: Audi Q3, aliase: [], pv_monat: 4830, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_065, name: BMW 6er, aliase: [], pv_monat: 4725, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_034, name: Audi A1, aliase: [], pv_monat: 4680, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_083, name: Audi Q6 e-tron, aliase: [], pv_monat: 4500, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_048, name: Audi e-tron GT, aliase: [], pv_monat: 4485, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_071, name: BMW Z3, aliase: [], pv_monat: 4350, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_084, name: Audi Q8 e-tron, aliase: [], pv_monat: 4350, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_045, name: Audi Q8, aliase: [], pv_monat: 4335, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_090, name: Audi RS Q8, aliase: [], artikel: Audi Q8, pv_monat: 4335, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_080, name: BMW M8, aliase: [], artikel: BMW G15, pv_monat: 4320, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_102, name: BMW M1, aliase: [], pv_monat: 4305, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.04_056, name: Mercedes-Benz SLK, aliase: [], pv_monat: 4110, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_088, name: Audi RS4, aliase: [], pv_monat: 4110, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_105, name: Audi RS5, aliase: [], pv_monat: 4095, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.04_086, name: Audi S4, aliase: [], pv_monat: 4080, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_031, name: BMW iX, aliase: [], pv_monat: 4050, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_094, name: Audi Quattro, aliase: [], artikel: Audi quattro, pv_monat: 4005, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_060, name: Mercedes-Benz Vito, aliase: [], pv_monat: 3945, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_041, name: Audi Q2, aliase: [], pv_monat: 3915, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_059, name: Mercedes-Benz GLK, aliase: [], artikel: Mercedes-Benz X 204, pv_monat: 3855, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_050, name: Mercedes-Benz GLB, aliase: [], pv_monat: 3690, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_014, name: Mercedes-Benz V-Klasse, aliase: [], pv_monat: 3660, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_066, name: BMW 8er, aliase: [], pv_monat: 3630, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_104, name: Audi S5, aliase: [], pv_monat: 3570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.04_039, name: Audi A7, aliase: [], pv_monat: 3420, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_106, name: Audi RS7, aliase: [], artikel: Audi A7, pv_monat: 3420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.04_100, name: Mercedes-Benz SLS AMG, aliase: [ SLS AMG ], pv_monat: 3390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.04_092, name: Audi 100, aliase: [], pv_monat: 3375, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_085, name: Audi S3, aliase: [], pv_monat: 3360, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_057, name: Mercedes-Benz SLC, aliase: [], artikel: Mercedes-Benz R 172, pv_monat: 3225, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_069, name: BMW X7, aliase: [], pv_monat: 3060, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_070, name: BMW XM, aliase: [], pv_monat: 2925, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_067, name: BMW X2, aliase: [], pv_monat: 2880, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_027, name: BMW X6, aliase: [], pv_monat: 2820, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_072, name: BMW Z8, aliase: [], pv_monat: 2730, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_068, name: BMW X4, aliase: [], pv_monat: 2355, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_051, name: Mercedes-Benz EQA, aliase: [], artikel: Mercedes-Benz H 243, pv_monat: 2190, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_015, name: Mercedes-Benz EQS, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_063, name: Mercedes-Benz R-Klasse, aliase: [], artikel: Mercedes-Benz Baureihe 251, pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_093, name: Audi 200, aliase: [], pv_monat: 2055, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_016, name: Mercedes-Benz EQE, aliase: [], pv_monat: 2040, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_011, name: Mercedes-Benz GLS, aliase: [], pv_monat: 2010, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_052, name: Mercedes-Benz EQB, aliase: [], artikel: Mercedes-Benz X 243, pv_monat: 1995, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_053, name: Mercedes-Benz EQC, aliase: [], artikel: Mercedes-Benz N 293, pv_monat: 1875, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_062, name: Mercedes-Benz T-Klasse, aliase: [], artikel: Mercedes-Benz W 420, pv_monat: 1650, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_101, name: BMW M6, aliase: [], pv_monat: 1620, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.04_103, name: BMW Z1, aliase: [], pv_monat: 1485, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.04_061, name: Mercedes-Benz Citan, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_079, name: BMW M4, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.04_013, name: Mercedes-Benz AMG GT, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.02.04_058, name: Mercedes-Benz ML, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.02.04_064, name: Mercedes-Benz 190, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.04_081, name: Audi A2, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.04_107, name: Audi e-tron, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

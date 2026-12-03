@@ -1,0 +1,100 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 11.04.10
+edition: "01"
+gruppe: "11"
+untergruppe: "11.04"
+frage: Nenne eine Entspannungstechnik gegen Stress.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-28
+    spiel: de
+    tag: 43
+status_katalog: Spremno
+quelle: 11 Gesundheit, Medizin & Körperpflege - prosirena verzija.xlsx#11.04
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Nenne eine Entspannungstechnik gegen Stress.
+antworten:
+  - { code: 11.04.10_001, name: Yoga, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_002, name: Meditation, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_003, name: Atemübung, aliase: [ Atemubung ], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_004, name: Atemmeditation, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_005, name: Autogenes Training, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_006, name: Progressive Muskelentspannung, aliase: [ PMR ], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_007, name: PMR, aliase: [], pv_monat: 9120, status: Neaktivno, pv_quelle: rang }
+  - { code: 11.04.10_008, name: Achtsamkeitstraining, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_009, name: Body Scan, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_010, name: Fantasiereise, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_011, name: Qi Gong, aliase: [], pv_monat: 4123, status: Neaktivno, pv_quelle: rang }
+  - { code: 11.04.10_012, name: Qigong, aliase: [ Qi Gong ], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_013, name: Tai-Chi, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_014, name: Pilates, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_015, name: Dehnübungen, aliase: [ Dehnubungen ], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_016, name: Spaziergang, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_017, name: Waldbaden, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 11.04.10_018, name: Muskelentspannung, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_019, name: Visualisierung, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_020, name: Geführte Meditation, aliase: [ Gefuhrte Meditation ], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_021, name: Mantra-Meditation, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_022, name: Körperreise, aliase: [ Korperreise ], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_023, name: Entspannungsmusik, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_024, name: Klangschalenmeditation, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_025, name: Massagen, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_026, name: Klangtherapie, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_027, name: Stretching, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_028, name: Journaling, aliase: [], pv_monat: 141, status: Neaktivno, pv_quelle: rang }
+  - { code: 11.04.10_029, name: Tagebuchschreiben, aliase: [ Journaling ], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_030, name: Tiefenatmung, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_031, name: Bauchatmung, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_032, name: Zwerchfellatmung, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_033, name: Schlafhygiene, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_034, name: Ruhepause, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_035, name: Digital Detox, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 11.04.10_036, name: Naturspaziergang, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_037, name: MBSR, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_038, name: Zen-Meditation, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_039, name: Gehmeditation, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_040, name: Transzendentale Meditation, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_041, name: 4-7-8-Atmung, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_042, name: Box-Breathing, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_043, name: Wechselatmung, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_044, name: Powernap, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_045, name: Mittagsschlaf, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_046, name: Sauna, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_047, name: Warmes Bad, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_048, name: Entspannungsbad, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_049, name: Aromatherapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_050, name: Lesen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_051, name: Musik hören, aliase: [ Musik horen ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_052, name: Naturgeräusche hören, aliase: [ Naturgerausche horen ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_053, name: Malen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_054, name: Mandala malen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_055, name: Stricken, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_056, name: Gartenarbeit, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_057, name: Joggen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_058, name: Schwimmen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_059, name: Radfahren, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_060, name: Tanzen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_061, name: Lachyoga, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_062, name: Lachen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_063, name: Singen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_064, name: Biofeedback, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_065, name: Neurofeedback, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_066, name: Hypnose, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_067, name: Selbsthypnose, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_068, name: EFT-Klopftechnik, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_069, name: Akupressur, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.10_070, name: Feldenkrais, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

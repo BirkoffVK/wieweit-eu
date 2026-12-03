@@ -13,7 +13,7 @@ import type { Spieldaten, SpielInfo } from "./typen";
 import { stationMap } from "./netz";
 import { feldMap } from "./felder";
 
-import { aktuelleSprache, spracheSetzen, t } from "./texte";
+import { intlSprache, spracheSetzen, t } from "./texte";
 type Pfad = { name: string; d: string };
 export type KarteDaten = {
   w: number;
@@ -113,7 +113,7 @@ export function regioWiederOffen(s: SpielInfo | undefined): string | null {
     if (n === heute + 1) return "morgen";
     const [j, m, d] = START_DE().split("-").map(Number);
     const dt = new Date(j, m - 1, d + n - 1);
-    return dt.toLocaleDateString(aktuelleSprache(), { weekday: "short", day: "numeric", month: "numeric" });
+    return dt.toLocaleDateString(intlSprache(), { weekday: "short", day: "numeric", month: "numeric" });
   }
   return null;
 }
@@ -167,8 +167,11 @@ export function meineSpieleSetzen(ids: string[] | null | undefined) {
 }
 /** Glavne igre koje igrač još nema (za „+ Sprache“). */
 export const weitereSpiele = () => HAUPTSPIELE().filter((s) => !meineSpiele().some((m) => m.id === s.id));
-/** Zastava iz jezika igre (de-DE → 🇩🇪): regionalni znakovi, bez slika i tuđih marki. */
+/** Zastava iz jezika igre (de-DE → 🇩🇪): regionalni znakovi, bez slika i tuđih marki.
+ *  45-03k (odluka Kresimira 1. 12. 2026): latinski ima oznaku la-VA (Vatikan, zbog oblika jezik-ZEMLJA), a znak je antički hram. */
+const ZNAK: Record<string, string> = { "la-VA": "🏛️" };
 export const flagge = (sprache = "de-DE") =>
+  ZNAK[sprache] ?? // texte:ignore (znak, ne tekst)
   String.fromCodePoint(...(sprache.split("-")[1] ?? "DE").toUpperCase().split("").map((c) => 0x1f1e6 + c.charCodeAt(0) - 65));
 
 // liga iz adrese: /de/regio/<ime>/ ili ?liga=<ime|id>; inače glavna igra

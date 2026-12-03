@@ -1,0 +1,83 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 21.02.13
+edition: "01"
+gruppe: "21"
+untergruppe: "21.02"
+frage: Nenne eine Zwiebel- oder Knollenblume.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 21 Pflanzen, Blumen & Pilze - prosirena verzija.xlsx#21.02
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne eine Zwiebel- oder Knollenblume.
+entstanden:
+  aus: 21.02.05
+  prolaz: p1
+antworten:
+  - { code: 21.02.13_015, name: Alpenveilchen, aliase: [], pv_monat: 5040, pv_quelle: wiki, status: Neaktivno }
+  - { code: 21.02.13_049, name: Herbstzeitlose, aliase: [], pv_monat: 4860, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.02.13_044, name: Dahlie, aliase: [], artikel: Dahlien, pv_monat: 3090, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.02.13_029, name: Bärlauch, aliase: [], pv_monat: 2490, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.02.13_048, name: Iris, aliase: [ Schwertlilie ], artikel: Schwertlilien, pv_monat: 2265, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 21.02.13_001, name: Tulpe, aliase: [], artikel: Tulpen, pv_monat: 1575, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.02.13_002, name: Narzisse, aliase: [ Osterglocke ], artikel: Narzissen, pv_monat: 1470, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.02.13_039, name: Ranunkel, aliase: [], artikel: Hahnenfuß, pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.02.13_007, name: Schneeglöckchen, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.02.13_005, name: Hyazinthe, aliase: [], artikel: Hyazinthen, pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.02.13_051, name: Tuberose, aliase: [], pv_monat: 1035, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.02.13_042, name: Gladiole, aliase: [], artikel: Gladiolen, pv_monat: 945, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.02.13_010, name: Schachbrettblume, aliase: [], artikel: Schachblume, pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.02.13_050, name: Montbretie, aliase: [], artikel: Montbretien, pv_monat: 675, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.02.13_022, name: Glanzstern, aliase: [], artikel: T Coronae Borealis, pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.02.13_052, name: Glücksklee, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.02.13_040, name: Freesie, aliase: [], artikel: Freesien, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.02.13_014, name: Winterling, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.02.13_006, name: Traubenhyazinthe, aliase: [], artikel: Traubenhyazinthen, pv_monat: 525, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.02.13_038, name: Muscari, aliase: [], artikel: Traubenhyazinthen, pv_monat: 525, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.02.13_008, name: Märzenbecher, aliase: [], artikel: Frühlingsknotenblume, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.02.13_053, name: Türkenbund, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.02.13_009, name: Blaustern, aliase: [], artikel: Blausterne, pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.02.13_021, name: Kaiserkrone, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.02.13_045, name: Knollenbegonie, aliase: [], artikel: Knollenbegonien, pv_monat: 435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.02.13_003, name: Osterglocke, aliase: [], artikel: Gelbe Narzisse, pv_monat: 390, pv_quelle: wiki, status: Neaktivno }
+  - { code: 21.02.13_023, name: Hasenglöckchen, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.02.13_026, name: Milchstern, aliase: [], artikel: Milchsterne, pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.02.13_036, name: Fritillaria, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.02.13_032, name: Dichternarzisse, aliase: [], artikel: Weiße Narzisse, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.02.13_018, name: Hundszahnlilie, aliase: [], artikel: Hunds-Zahnlilie, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.02.13_019, name: Puschkinie, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 21.02.13_024, name: Sizilianischer Honiglauch, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 21.02.13_027, name: Prärielilie, aliase: [ Camassia ], artikel: Prärielilien, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.02.13_028, name: Sommer-Knotenblume, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.02.13_054, name: Gloxinie, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.02.13_025, name: Schneestolz, aliase: [ Chionodoxa ], artikel: Sternhyazinthen, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.02.13_033, name: Tazette, aliase: [], artikel: Strauß-Narzisse, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.02.13_046, name: Canna, aliase: [ Blumenrohr ], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.02.13_004, name: Krokus, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 21.02.13_011, name: Zierlauch, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.02.13_012, name: Anemone, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 21.02.13_013, name: Frühlingsanemone, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.02.13_016, name: Netzblatt-Iris, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.02.13_017, name: Zwergiris, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.02.13_020, name: Sternhyazinthe, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.02.13_030, name: Wildtulpe, aliase: [], pv_monat: 150, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 21.02.13_031, name: Botanische Tulpe, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.02.13_034, name: Goldlauch, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.02.13_035, name: Kugellauch, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.02.13_037, name: Scilla, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 21.02.13_041, name: Lilie, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 21.02.13_043, name: Amaryllis, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 21.02.13_047, name: Calla, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

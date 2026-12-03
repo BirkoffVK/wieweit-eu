@@ -1,0 +1,122 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 06.05.05
+edition: "01"
+gruppe: "06"
+untergruppe: "06.05"
+frage: Nenne eine Art von Leiter oder Gerüst.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-11-28
+    spiel: de
+    tag: 13
+status_katalog: Spremno
+quelle: 06 Handwerk, Bau & Renovierung - prosirena verzija.xlsx#06.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne eine Art von Leiter oder Gerüst.
+antworten:
+  - { code: 06.05.05_088, name: Drehleiter, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.05_050, name: Hubarbeitsbühne, aliase: [ Hubarbeitsbuhne ], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.05_001, name: Stehleiter, aliase: [], artikel: Leiter (Gerät), pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.05_002, name: Anlegeleiter, aliase: [], artikel: Leiter (Gerät), pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.05_007, name: Trittleiter, aliase: [], artikel: Leiter (Gerät), pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.05_011, name: Treppenleiter, aliase: [], artikel: Leiter (Gerät), pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.05_013, name: Dachdeckerleiter, aliase: [], artikel: Leiter (Gerät), pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.05_022, name: Bockleiter, aliase: [], artikel: Leiter (Gerät), pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.05_040, name: Turmgerüst, aliase: [ Turmgerust ], artikel: Fördergerüst, pv_monat: 465, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.05_054, name: Steckleiter, aliase: [], artikel: Leiter (Gerät), pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.05_055, name: Hakenleiter, aliase: [], artikel: Leiter (Gerät), pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.05_058, name: Aluleiter, aliase: [], artikel: Leiter (Gerät), pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.05_062, name: Steigleiter, aliase: [], artikel: Leiter (Gerät), pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.05_080, name: Klappleiter, aliase: [], artikel: Leiter (Gerät), pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.05_087, name: Feuerwehrleiter, aliase: [], artikel: Leiter (Gerät), pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.05_089, name: Hubsteiger, aliase: [], artikel: Hubarbeitsbühne, pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.05_081, name: Baugerüst, aliase: [], artikel: Gerüst, pv_monat: 375, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.05_073, name: Lehrgerüst, aliase: [ Lehrgerust ], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.05_047, name: Treppenturm, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.05_090, name: Hebebühne, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.05_049, name: Arbeitsbühne, aliase: [ Arbeitsbuhne ], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.05_085, name: Tritthocker, aliase: [], artikel: Elefantenfuß (Gerät), pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.05_014, name: Seilleiter, aliase: [], artikel: Strickleiter, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.05_015, name: Strickleiter, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 06.05.05_063, name: Notleiter, aliase: [], artikel: Strickleiter, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.05_084, name: Bambusgerüst, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.05_079, name: Scherenbühne, aliase: [ Scherenbuhne ], artikel: Scherenarbeitsbühne, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.05_036, name: Konsolgerüst, aliase: [ Konsolgerust ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.05_039, name: Traggerüst, aliase: [ Traggerust ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.05_003, name: Schiebeleiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_004, name: Teleskopleiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_005, name: Mehrzweckleiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_006, name: Klapptrittleiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_008, name: Haushaltsleiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_009, name: Podestleiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_010, name: Plattformleiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_012, name: Dachleiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_016, name: Einholmleiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_017, name: Doppelleiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_018, name: Sprossenleiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_019, name: Stufenleiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_020, name: Aufstiegsleiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_021, name: Fassadenleiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_023, name: Gerüstleiter, aliase: [ Gerustleiter ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_024, name: Rollgerüst, aliase: [ Rollgerust ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_025, name: Fahrgerüst, aliase: [ Fahrgerust ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_026, name: Standgerüst, aliase: [ Standgerust ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_027, name: Fassadengerüst, aliase: [ Fassadengerust ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_028, name: Rahmengerüst, aliase: [ Rahmengerust ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_029, name: Modulgerüst, aliase: [ Modulgerust ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_030, name: Systemgerüst, aliase: [ Systemgerust ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_031, name: Arbeitsgerüst, aliase: [ Arbeitsgerust ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_032, name: Schutzgerüst, aliase: [ Schutzgerust ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_033, name: Hängegerüst, aliase: [ Hangegerust ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 06.05.05_034, name: Leitergerüst, aliase: [ Leitergerust ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_035, name: Bockgerüst, aliase: [ Bockgerust ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_037, name: Raumgerüst, aliase: [ Raumgerust ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_038, name: Deckengerüst, aliase: [ Deckengerust ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_041, name: Malergerüst, aliase: [ Malergerust ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_042, name: Maurergerüst, aliase: [ Maurergerust ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_043, name: Stahlrohrgerüst, aliase: [ Stahlrohrgerust ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_044, name: Aluminiumgerüst, aliase: [ Aluminiumgerust ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_045, name: Faltgerüst, aliase: [ Faltgerust ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_046, name: Klappgerüst, aliase: [ Klappgerust ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_048, name: Gerüsttreppe, aliase: [ Gerusttreppe ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_051, name: Gelenkleiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_052, name: Vielzweckleiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_053, name: Seilzugleiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_056, name: Obstbaumleiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_057, name: Holzleiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_059, name: Fiberglasleiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_060, name: Regalleiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_061, name: Schachtleiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_064, name: Feuerleiter, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.05.05_065, name: Dachfanggerüst, aliase: [ Dachfanggerust ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_066, name: Fanggerüst, aliase: [ Fanggerust ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_067, name: Auslegergerüst, aliase: [ Auslegergerust ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_068, name: Stangengerüst, aliase: [ Stangengerust ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_069, name: Blitzgerüst, aliase: [ Blitzgerust ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_070, name: Zimmerergerüst, aliase: [ Zimmerergerust ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_071, name: Dachdeckergerüst, aliase: [ Dachdeckergerust ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_072, name: Schalungsgerüst, aliase: [ Schalungsgerust ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_074, name: Sondergerüst, aliase: [ Sondergerust ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_075, name: Kleingerüst, aliase: [ Kleingerust ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_076, name: Zimmergerüst, aliase: [ Zimmergerust ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_077, name: Treppengerüst, aliase: [ Treppengerust ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_078, name: Schwebegerüst, aliase: [ Schwebegerust ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.05_082, name: Rohrgerüst, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 06.05.05_083, name: Holzgerüst, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 06.05.05_086, name: Hühnerleiter, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.05.05_091, name: Metallleiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 06.05.05_092, name: Klapptritt, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

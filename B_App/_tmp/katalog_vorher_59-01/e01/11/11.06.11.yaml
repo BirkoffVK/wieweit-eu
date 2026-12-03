@@ -1,0 +1,192 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 11.06.11
+edition: "01"
+gruppe: "11"
+untergruppe: "11.06"
+frage: Nenne etwas, das man im Badezimmer findet.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 11 Gesundheit, Medizin & Körperpflege - prosirena verzija.xlsx#11.06
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne etwas, das man im Badezimmer findet.
+entstanden:
+  aus: 11.06.01
+  prolaz: p1
+antworten:
+  - { code: 11.06.11_038, name: Vaseline, aliase: [], pv_monat: 5235, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 11.06.11_101, name: Bidet, aliase: [], pv_monat: 4485, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_093, name: Toilette, aliase: [], pv_monat: 3630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_003, name: Seife, aliase: [], pv_monat: 2715, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_042, name: Parfüm, aliase: [ Parfum ], pv_monat: 2295, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_043, name: Eau de Toilette, aliase: [], artikel: Parfüm, pv_monat: 2295, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_095, name: Föhn, aliase: [], pv_monat: 2220, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_126, name: Waschmaschine, aliase: [], pv_monat: 1890, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_092, name: Spiegel, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_128, name: Abfluss, aliase: [], pv_monat: 1560, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_131, name: Fenster, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_145, name: Medikamente, aliase: [], artikel: Arzneimittel, pv_monat: 1260, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_019, name: Zahnpasta, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_082, name: Zahncreme, aliase: [], artikel: Zahnpasta, pv_monat: 1230, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_102, name: Toilettenpapier, aliase: [ Klopapier ], pv_monat: 1185, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_098, name: Waage, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_024, name: Haarspülung, aliase: [ Conditioner, Spülung, Spulung, Haarspulung ], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_079, name: Zahnbürste, aliase: [], pv_monat: 915, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_152, name: Elektrische Zahnbürste, aliase: [], artikel: Zahnbürste, pv_monat: 915, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_090, name: Dusche, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_099, name: Duschvorhang, aliase: [], artikel: Dusche, pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_100, name: Duschkabine, aliase: [], artikel: Dusche, pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_104, name: Duschkopf, aliase: [], artikel: Dusche, pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_130, name: Lüfter, aliase: [], artikel: Ventilator, pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_021, name: Rasiergel, aliase: [], artikel: Rasur, pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_103, name: Wasserhahn, aliase: [ Armatur ], pv_monat: 780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_113, name: Rasierer, aliase: [], artikel: Rasur, pv_monat: 780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_114, name: Elektrorasierer, aliase: [], artikel: Rasur, pv_monat: 780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_115, name: Nassrasierer, aliase: [], artikel: Rasur, pv_monat: 780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_048, name: Gesichtsmaske, aliase: [], artikel: Maske, pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_149, name: Make-up, aliase: [ Schminke ], artikel: Schminke, pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_134, name: Spülkasten, aliase: [], artikel: Toilettenspülung, pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_001, name: Shampoo, aliase: [], artikel: Haarwaschmittel, pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_025, name: Conditioner, aliase: [], artikel: Haarwaschmittel, pv_monat: 600, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.06.11_066, name: Trockenshampoo, aliase: [], artikel: Haarwaschmittel, pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_085, name: Wattestäbchen, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_151, name: Wimperntusche, aliase: [ Mascara ], artikel: Mascara (Kosmetik), pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_015, name: Deodorant, aliase: [ Deo ], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_016, name: Deo-Roller, aliase: [], artikel: Deodorant, pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_161, name: Nagellack, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_089, name: Badewanne, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_160, name: Lockenwickler, aliase: [], artikel: Locken, pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_139, name: Badeente, aliase: [ Quietscheente ], artikel: Quietscheentchen, pv_monat: 405, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_033, name: Peeling, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_148, name: Kulturbeutel, aliase: [ Kulturtasche ], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_034, name: Sonnencreme, aliase: [], artikel: Sonnenschutzmittel, pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_071, name: Nagellackentferner, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_074, name: Babypuder, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_118, name: Kamm, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_109, name: Heizung, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_150, name: Lippenstift, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_018, name: Antitranspirant, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_091, name: Waschbecken, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_023, name: Aftershave, aliase: [], artikel: Rasierwasser, pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_083, name: Zahnseide, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_147, name: Fieberthermometer, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_061, name: Badesalz, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_116, name: Rasierklinge, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_140, name: Bademantel, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_094, name: Handtuch, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_107, name: Handtuchhalter, aliase: [], artikel: Handtuch, pv_monat: 255, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_002, name: Duschgel, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_011, name: Hautcreme, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_013, name: Handcreme, aliase: [], artikel: Hautcreme, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_124, name: Pinzette, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_127, name: Mülleimer, aliase: [], artikel: Abfalleimer, pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_132, name: Klobrille, aliase: [], artikel: Toilettensitz, pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_133, name: Klodeckel, aliase: [], artikel: Toilettensitz, pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_163, name: Klostein, aliase: [], artikel: Toilettenstein, pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_020, name: Mundspülung, aliase: [ Mundspulung ], artikel: Mundspüllösung, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_022, name: Rasierschaum, aliase: [], artikel: Rasiercreme, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_070, name: Rasiercreme, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_084, name: Mundwasser, aliase: [], artikel: Mundspüllösung, pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_129, name: Stöpsel, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_141, name: Waschlappen, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_159, name: Haargummi, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_136, name: WC-Reiniger, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_027, name: Haarspray, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_068, name: Bartöl, aliase: [ Bartol ], artikel: Bartpflege, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_069, name: Bartshampoo, aliase: [], artikel: Bartpflege, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_077, name: Selbstbräuner, aliase: [ Selbstbrauner ], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_078, name: Feuchttücher, aliase: [ Feuchttucher ], artikel: Feuchttuch, pv_monat: 135, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_009, name: Körperlotion, aliase: [ Bodylotion, Korperlotion ], artikel: Lotion, pv_monat: 120, pv_quelle: wiki, pv_hinweis: alias, status: Neaktivno }
+  - { code: 11.06.11_010, name: Bodylotion, aliase: [ Körperlotion, Korperlotion ], artikel: Lotion, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_081, name: Lotion, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_097, name: Klobürste, aliase: [], artikel: Toilettenbürste, pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_117, name: Haarbürste, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_153, name: Munddusche, aliase: [], pv_monat: 105, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_004, name: Flüssigseife, aliase: [ Flussigseife ], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_008, name: Schaumbad, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_028, name: Haargel, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_040, name: Körperöl, aliase: [ Korperol ], artikel: Massageöl, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_064, name: Haarwachs, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_086, name: Badeschaum, aliase: [], artikel: Schaumbad, pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_123, name: Nagelfeile, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_125, name: Wäschekorb, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_029, name: Haaröl, aliase: [ Haarol ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_067, name: Hitzeschutzspray, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_111, name: Seifenspender, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_122, name: Nagelschere, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_007, name: Badezusatz, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_026, name: Haarkur, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_030, name: Gesichtswasser, aliase: [], artikel: Reinigungswasser, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_041, name: Badeöl, aliase: [ Badeol ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_044, name: Tagescreme, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_053, name: Make-up-Entferner, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_059, name: Duschöl, aliase: [ Duschol ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_062, name: Badekugel, aliase: [], artikel: Badezusatz, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_076, name: Wundschutzcreme, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_119, name: Lockenstab, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_137, name: Badreiniger, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_144, name: Hausapotheke, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_156, name: Lufterfrischer, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_162, name: Duschhaube, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_014, name: Fußcreme, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_045, name: Nachtcreme, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_046, name: Augencreme, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_057, name: Körperpeeling, aliase: [ Korperpeeling ], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_072, name: Nagelöl, aliase: [ Nagelol ], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.11_005, name: Handseife, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.11_006, name: Waschlotion, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.11_012, name: Gesichtscreme, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.11_017, name: Deo-Spray, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.11_031, name: Mizellenwasser, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.11_032, name: Gesichtsreiniger, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.11_035, name: After-Sun-Lotion, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.11_036, name: Intimwaschlotion, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 11.06.11_037, name: Lippenpflege, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.11_039, name: Nagelcreme, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.11_047, name: Gesichtsserum, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.11_049, name: Tuchmaske, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.11_050, name: Reinigungsmilch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.11_051, name: Reinigungsschaum, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.11_052, name: Waschgel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.11_054, name: Augen-Make-up-Entferner, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.11_055, name: Körperbutter, aliase: [ Korperbutter ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.11_056, name: Körpermilch, aliase: [ Korpermilch ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.11_058, name: Duschpeeling, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.11_060, name: Duschschaum, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.11_063, name: Haarmaske, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.11_065, name: Schaumfestiger, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.11_073, name: Deo-Stick, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.11_075, name: Körperpuder, aliase: [ Korperpuder ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.11_080, name: Creme, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_087, name: Duschbad, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_088, name: Wattepads, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_096, name: Badematte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_105, name: Fliesen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_106, name: Spiegelschrank, aliase: [ Badezimmerschrank ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_108, name: Handtuchheizkörper, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_110, name: Seifenschale, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_112, name: Zahnputzbecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_120, name: Glätteisen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_121, name: Wattebäusche, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_135, name: Klorollenhalter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_138, name: Duschabzieher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_142, name: Hocker, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_143, name: Regal, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_146, name: Pflaster, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_154, name: Tampons, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_155, name: Binden, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_157, name: Duschmatte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.06.11_158, name: Kosmetiktücher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

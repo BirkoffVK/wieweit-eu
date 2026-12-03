@@ -1,0 +1,79 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 01.01.07
+edition: "01"
+gruppe: "01"
+untergruppe: "01.01"
+frage: Nenne eine Stadt am Neckar.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 01 Geografie Deutschlands - prosirena verzija.xlsx#01.01
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne eine Stadt am Neckar.
+antworten:
+  - { code: 01.01.07_001, name: Stuttgart, aliase: [], pv_monat: 29100, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_002, name: Mannheim, aliase: [], pv_monat: 26820, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_003, name: Heidelberg, aliase: [], pv_monat: 23865, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_005, name: Tübingen, aliase: [], pv_monat: 17100, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_004, name: Heilbronn, aliase: [], pv_monat: 13680, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_007, name: Villingen-Schwenningen, aliase: [], pv_monat: 10650, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_012, name: Rottweil, aliase: [], pv_monat: 10260, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.01.07_008, name: Ludwigsburg, aliase: [], pv_monat: 9675, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_006, name: Esslingen am Neckar, aliase: [ Esslingen ], pv_monat: 8610, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_018, name: Bad Wimpfen, aliase: [], pv_monat: 6345, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_016, name: Neckarsulm, aliase: [], pv_monat: 5280, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_010, name: Nürtingen, aliase: [], pv_monat: 5235, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_013, name: Mosbach, aliase: [], pv_monat: 4995, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_009, name: Rottenburg am Neckar, aliase: [ Rottenburg ], pv_monat: 4200, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_028, name: Ladenburg, aliase: [], pv_monat: 3495, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_021, name: Marbach am Neckar, aliase: [ Marbach ], pv_monat: 3210, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.01.07_015, name: Eberbach, aliase: [], pv_monat: 2850, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_014, name: Horb am Neckar, aliase: [ Horb ], pv_monat: 2640, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_025, name: Oberndorf am Neckar, aliase: [ Oberndorf ], pv_monat: 2535, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_017, name: Bad Friedrichshall, aliase: [], pv_monat: 2400, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_029, name: Bad Rappenau, aliase: [], pv_monat: 2385, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_020, name: Besigheim, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_027, name: Neckargemünd, aliase: [], pv_monat: 1815, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_019, name: Lauffen am Neckar, aliase: [ Lauffen ], pv_monat: 1785, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_022, name: Freiberg am Neckar, aliase: [], pv_monat: 1560, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_011, name: Plochingen, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_024, name: Wendlingen am Neckar, aliase: [ Wendlingen ], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_034, name: Neckarsteinach, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_026, name: Sulz am Neckar, aliase: [ Sulz ], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_033, name: Hirschhorn (Neckar), aliase: [ Hirschhorn ], pv_monat: 1035, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_023, name: Remseck am Neckar, aliase: [ Remseck ], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_035, name: Dossenheim, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_041, name: Köngen, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_046, name: Deißlingen, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_038, name: Wernau (Neckar), aliase: [ Wernau ], pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_037, name: Edingen-Neckarhausen, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_043, name: Kirchentellinsfurt, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_036, name: Ilvesheim, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_040, name: Deizisau, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_042, name: Neckartenzlingen, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_031, name: Haßmersheim, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_048, name: Pleidelsheim, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_047, name: Benningen am Neckar, aliase: [ Benningen ], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_044, name: Starzach, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_051, name: Kirchheim am Neckar, aliase: [ Kirchheim ], pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_039, name: Altbach, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_049, name: Mundelsheim, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_053, name: Neckarwestheim, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.07_050, name: Hessigheim, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_052, name: Gemmrigheim, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_032, name: Neckargerach, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.07_030, name: Gundelsheim, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 01.01.07_045, name: Epfindorf, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }

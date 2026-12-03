@@ -1,0 +1,53 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 01.03.05
+edition: "01"
+gruppe: "01"
+untergruppe: "01.03"
+frage: Nenne eine deutsche Stadt, die auf „-hausen“ endet.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 01 Geografie Deutschlands - prosirena verzija.xlsx#01.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 5
+frage_quelle: Nenne eine deutsche Stadt, die auf „-hausen“ endet.
+antworten:
+  - { code: 01.03.05_001, name: Oberhausen, aliase: [], pv_monat: 9915, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.05_002, name: Nordhausen, aliase: [], pv_monat: 9255, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.05_003, name: Recklinghausen, aliase: [], pv_monat: 8580, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.05_005, name: Lüdinghausen, aliase: [], pv_monat: 3540, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.05_006, name: Witzenhausen, aliase: [], pv_monat: 3375, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.03.05_004, name: Sondershausen, aliase: [], pv_monat: 2835, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.03.05_007, name: Waltershausen, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.05_008, name: Mühlhausen/Thüringen, aliase: [ Mühlhausen ], pv_monat: null, status: Aktivno }
+  - { code: 01.03.05_009, name: Bad Oeynhausen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.05_010, name: Wolfratshausen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.05_011, name: Burghausen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.05_012, name: Gunzenhausen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.05_013, name: Hildburghausen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.05_014, name: Sangerhausen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.05_015, name: Gelnhausen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.05_016, name: Babenhausen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.05_017, name: Königs Wusterhausen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.05_018, name: Obertshausen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.05_019, name: Bad Frankenhausen/Kyffhäuser, aliase: [ Bad Frankenhausen ], pv_monat: null, status: Aktivno }
+  - { code: 01.03.05_020, name: Thannhausen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.05_021, name: Wildeshausen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.05_022, name: Eschershausen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.05_023, name: Ochsenhausen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.05_024, name: Bruchhausen-Vilsen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.05_025, name: Neuhausen auf den Fildern, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.05_026, name: Allershausen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.03.05_027, name: Fahrenzhausen, aliase: [], pv_monat: null, status: Aktivno }

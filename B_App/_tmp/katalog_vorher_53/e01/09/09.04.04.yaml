@@ -1,0 +1,93 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 09.04.04
+edition: "01"
+gruppe: "09"
+untergruppe: "09.04"
+frage: Nenne eine exotische Frucht oder Südfrucht.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 09 Essen, Trinken & Supermarkt - prosirena verzija.xlsx#09.04
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne eine exotische Frucht oder Südfrucht.
+antworten:
+  - { code: 09.04.04_001, name: Mango, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_002, name: Ananas, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_003, name: Papaya, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_004, name: Maracuja, aliase: [ Passionsfrucht ], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_005, name: Passionsfrucht, aliase: [], pv_monat: 13564, status: Neaktivno, pv_quelle: rang }
+  - { code: 09.04.04_006, name: Litschi, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_007, name: Drachenfrucht, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_008, name: Guave, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_009, name: Kaki, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_010, name: Granatapfel, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_011, name: Feige, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_012, name: Dattel, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_013, name: Kokosnuss, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_014, name: Sternfrucht, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_015, name: Jackfrucht, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_016, name: Durian, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 09.04.04_017, name: Rambutan, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_018, name: Mangostan, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_019, name: Physalis, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_020, name: Kumquat, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_021, name: Pomelo, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_022, name: Avocado, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_023, name: Cherimoya, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_024, name: Kaktusfeige, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 09.04.04_025, name: Bananenpassionsfrucht, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_026, name: Tamarinde, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_027, name: Longan, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_028, name: Pepino, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_029, name: Banane, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_030, name: Kiwi, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_031, name: Goldkiwi, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_032, name: Orange, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_033, name: Mandarine, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_034, name: Clementine, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_035, name: Zitrone, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_036, name: Limette, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_037, name: Grapefruit, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_038, name: Blutorange, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_039, name: Yuzu, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_040, name: Fingerlimette, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_041, name: Bergamotte, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_042, name: Sharonfrucht, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_043, name: Persimone, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_044, name: Pitahaya, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_045, name: Karambole, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_046, name: Kiwano, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_047, name: Hornmelone, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_048, name: Curuba, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_049, name: Tamarillo, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_050, name: Baumtomate, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_051, name: Nashi-Birne, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_052, name: Loquat, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_053, name: Wollmispel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_054, name: Salak, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_055, name: Schlangenfrucht, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_056, name: Soursop, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_057, name: Stachelannone, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_058, name: Zuckerapfel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_059, name: Sapotille, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_060, name: Lulo, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_061, name: Acerola, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_062, name: Açaí, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_063, name: Cupuaçu, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_064, name: Brotfrucht, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_065, name: Kochbanane, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_066, name: Jujube, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.04_067, name: Noni, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

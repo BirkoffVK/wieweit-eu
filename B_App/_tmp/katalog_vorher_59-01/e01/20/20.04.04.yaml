@@ -1,0 +1,81 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 20.04.04
+edition: "01"
+gruppe: "20"
+untergruppe: "20.04"
+frage: Nenne ein Tier, das in Australien heimisch ist.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 20 Tiere & Tierwelt - prosirena verzija.xlsx#20.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne ein Tier, das in Australien heimisch ist.
+antworten:
+  - { code: 20.04.04_004, name: Schnabeltier, aliase: [], pv_monat: 14370, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_010, name: Quokka, aliase: [], pv_monat: 9900, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 20.04.04_003, name: Wombat, aliase: [], artikel: Wombats, pv_monat: 9600, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_002, name: Koala, aliase: [], pv_monat: 9060, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_028, name: Salzwasserkrokodil, aliase: [], artikel: Leistenkrokodil, pv_monat: 7395, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_006, name: Tasmanischer Teufel, aliase: [], artikel: Beutelteufel, pv_monat: 7305, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_052, name: Krokodil, aliase: [], artikel: Krokodile, pv_monat: 7170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.04.04_009, name: Dingo, aliase: [], pv_monat: 7140, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_049, name: Weißer Hai, aliase: [], pv_monat: 6705, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_001, name: Känguru, aliase: [], artikel: Kängurus, pv_monat: 6450, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_026, name: Flughund, aliase: [], artikel: Flughunde, pv_monat: 5985, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_005, name: Ameisenigel, aliase: [], pv_monat: 5745, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_008, name: Kasuar, aliase: [], artikel: Kasuare, pv_monat: 5520, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_020, name: Waran, aliase: [ Warane ], artikel: Warane, pv_monat: 5445, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_053, name: Schlange, aliase: [], artikel: Schlangen, pv_monat: 5280, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.04.04_054, name: Papagei, aliase: [], artikel: Papageien, pv_monat: 4815, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.04.04_017, name: Wellensittich, aliase: [], pv_monat: 4560, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_048, name: Dugong, aliase: [], pv_monat: 4545, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_047, name: Würfelqualle, aliase: [ Seewespe ], artikel: Würfelquallen, pv_monat: 4455, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_019, name: Kakadu, aliase: [], artikel: Kakadus, pv_monat: 3915, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_007, name: Emu, aliase: [], artikel: Großer Emu, pv_monat: 3900, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_018, name: Nymphensittich, aliase: [], pv_monat: 2850, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_011, name: Wallaby, aliase: [], artikel: Wallabys, pv_monat: 2760, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_051, name: Lachender Hans, aliase: [], artikel: Jägerliest, pv_monat: 2670, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.04.04_021, name: Bartagame, aliase: [], artikel: Bartagamen, pv_monat: 2400, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_027, name: Meeresschildkröte, aliase: [], artikel: Meeresschildkröten, pv_monat: 2400, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_046, name: Rotrückenspinne, aliase: [], pv_monat: 1995, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_032, name: Possum, aliase: [ Kusu ], pv_monat: 1950, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_035, name: Trauerschwan, aliase: [], artikel: Schwarzschwan, pv_monat: 1755, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_022, name: Taipan, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_029, name: Rotes Riesenkänguru, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_042, name: Dornteufel, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_031, name: Baumkänguru, aliase: [], artikel: Baumkängurus, pv_monat: 1215, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_023, name: Braunschlange, aliase: [], artikel: Braunschlangen, pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_036, name: Keilschwanzadler, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_034, name: Zwergpinguin, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_039, name: Gelbhaubenkakadu, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_015, name: Leierschwanz, aliase: [], artikel: Leierschwänze, pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_012, name: Numbat, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_033, name: Nasenbeutler, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_016, name: Rosakakadu, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_043, name: Todesotter, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_013, name: Beutelmarder, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_038, name: Regenbogenlori, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_044, name: Tigerotter, aliase: [], artikel: Tigerottern, pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_041, name: Blauzungenskink, aliase: [], artikel: Gemeiner Blauzungenskink, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_030, name: Graues Riesenkänguru, aliase: [], artikel: Graue Riesenkängurus, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_024, name: Bilby, aliase: [], artikel: Großer Kaninchennasenbeutler, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_037, name: Zebrafink, aliase: [], artikel: Zebraamadine, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.04_014, name: Kookaburra, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.04.04_025, name: Zuckergleiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 20.04.04_040, name: Kragenagame, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 20.04.04_045, name: Trichternetzspinne, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.04.04_050, name: Clownfisch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.04.04_055, name: Hai, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

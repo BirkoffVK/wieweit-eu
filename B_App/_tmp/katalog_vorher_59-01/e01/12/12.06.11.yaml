@@ -1,0 +1,135 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 12.06.11
+edition: "01"
+gruppe: "12"
+untergruppe: "12.06"
+frage: Nenne ein Stück Berufskleidung.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+status_katalog: Spremno
+quelle: 12 Kleidung, Schuhe & Mode - prosirena verzija.xlsx#12.06
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne ein Stück Berufskleidung.
+entstanden:
+  aus: 12.06.05
+  prolaz: p1
+antworten:
+  - { code: 12.06.11_083, name: Krawatte, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_088, name: Ordenstracht, aliase: [ Habit ], artikel: Habit, pv_monat: 1530, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_053, name: Stethoskop, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.11_065, name: Talar, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_087, name: Soutane, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_018, name: Uniform, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.11_086, name: Richterrobe, aliase: [ Robe ], artikel: Robe, pv_monat: 1170, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_081, name: Polizeimütze, aliase: [], artikel: Schirmmütze, pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_082, name: Schirmmütze, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_040, name: FFP2-Maske, aliase: [], artikel: Atemschutzmaske, pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.11_104, name: Atemschutzmaske, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_084, name: Anzug, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_054, name: Überschuhe, aliase: [ Uberschuhe ], artikel: Galoschen, pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.11_059, name: Haube, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_071, name: Schutzhelm, aliase: [], artikel: Helm, pv_monat: 750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_095, name: Raumanzug, aliase: [ Astronautenanzug ], pv_monat: 750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_072, name: Kittelschürze, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_050, name: Arbeitsschuhe, aliase: [], artikel: Sicherheitsschuh, pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.11_070, name: Sicherheitsschuhe, aliase: [], artikel: Sicherheitsschuh, pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_058, name: Handschuhe, aliase: [], artikel: Handschuh, pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_014, name: Kochmütze, aliase: [ Kochmutze ], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.11_015, name: Kochhaube, aliase: [], artikel: Kochmütze, pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.11_090, name: Matrosenanzug, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_023, name: Clogs, aliase: [], artikel: Clog, pv_monat: 450, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 12.06.11_034, name: T-Shirt, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.11_067, name: Overall, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_080, name: Gummistiefel, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_094, name: Taucheranzug, aliase: [], artikel: Tauchanzug, pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_033, name: Poloshirt, aliase: [], artikel: Polohemd, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.11_062, name: Polizeiuniform, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_069, name: Latzhose, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_077, name: Gehörschutz, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_013, name: Kochschürze, aliase: [ Kochschurze ], artikel: Schürze, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.11_016, name: Schürze, aliase: [ Schurze ], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.11_068, name: Blaumann, aliase: [], artikel: Arbeitskleidung, pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_097, name: Lederschürze, aliase: [], artikel: Schürze, pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_001, name: Arztkittel, aliase: [ Kittel ], artikel: Kittel, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.11_038, name: Schutzbrille, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.11_078, name: Feuerwehrhelm, aliase: [], artikel: Ausrüstung von Feuerwehrangehörigen, pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_006, name: Mund-Nasen-Schutz, aliase: [ Maske, OP-Maske ], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.11_075, name: Schutzanzug, aliase: [], artikel: Schutzkleidung, pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_035, name: Einmalhandschuhe, aliase: [], artikel: Einmalhandschuh, pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.11_079, name: Feuerwehrstiefel, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_066, name: Warnweste, aliase: [], pv_monat: 135, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_024, name: Laborkittel, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.11_039, name: Gesichtsvisier, aliase: [], artikel: Visier (Helm), pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.11_102, name: Zimmermannshose, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_041, name: Haarnetz, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.11_074, name: Arbeitshandschuhe, aliase: [], artikel: Schutzhandschuh, pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_076, name: Schutzhandschuhe, aliase: [], artikel: Schutzhandschuh, pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_011, name: Kochjacke, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.11_012, name: Kochhose, aliase: [], artikel: Bäckerhose, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.11_032, name: Schlupfhose, aliase: [], artikel: Schlupf (Kleidung), pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.11_047, name: Latzschürze, aliase: [ Latzschurze ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.11_052, name: Namensschild, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.11_002, name: Kasack, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.06.11_003, name: OP-Kittel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.11_004, name: OP-Hose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.11_005, name: OP-Haube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.11_007, name: Schutzkittel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.11_008, name: Pflegekittel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.11_009, name: Pflegerkasack, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 12.06.11_010, name: Arbeitshose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.11_017, name: Dienstkleidung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.06.11_019, name: Hygienekittel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.11_020, name: Einmalschürze, aliase: [ Einmalschurze ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.11_021, name: OP-Bereichskleidung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.11_022, name: OP-Schuhe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.11_025, name: Doktorkittel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.11_026, name: Schwesternkittel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.11_027, name: Schwesternkleid, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.11_028, name: Schwesternhaube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.11_029, name: Krankenhauskleidung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.11_030, name: Bereichskleidung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.11_031, name: Schlupfkasack, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.11_036, name: OP-Handschuhe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.11_037, name: Sterile Handschuhe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.11_042, name: Schiffchen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.06.11_043, name: Bandana Koch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.11_044, name: Halstuch Koch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.11_045, name: Bistroschürze, aliase: [ Bistroschurze ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.11_046, name: Vorbindeschürze, aliase: [ Vorbindeschurze ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.11_048, name: Küchenschuhe, aliase: [ Kuchenschuhe ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.11_049, name: Rutschfeste Schuhe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.11_051, name: Sicherheitsschuhe Küche, aliase: [ Sicherheitsschuhe Kuche ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.11_055, name: Röntgenschürze, aliase: [ Rontgenschurze ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.11_056, name: Bleischürze, aliase: [ Bleischurze ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.11_057, name: Mundschutz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_060, name: Kochkittel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_061, name: Kochhut, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_063, name: Feuerwehruniform, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_064, name: Pilotenuniform, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_073, name: Arbeitsjacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_085, name: Kostüm, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_089, name: Kapitänsmütze, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_091, name: Zimmermannskluft, aliase: [ Kluft ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_092, name: Zylinder, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_093, name: Imkeranzug, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_096, name: Schweißerhelm, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_098, name: Kellnerweste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_099, name: Fliege, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_100, name: Malerkittel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_101, name: Malerhose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_103, name: Warnjacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_105, name: Knieschoner, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 12.06.11_106, name: Stahlkappenschuhe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

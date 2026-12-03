@@ -1,0 +1,104 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 17.02.05
+edition: "01"
+gruppe: "17"
+untergruppe: "17.02"
+frage: Was gehört zu einem klassischen Festzelt auf dem Oktoberfest oder Cannstatter Wasen?
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 17 Traditionen, Feste & Jahreszeiten - prosirena verzija.xlsx#17.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Was gehört zu einem klassischen Festzelt auf dem Oktoberfest oder Cannstatter Wasen?
+antworten:
+  - { code: 17.02.05_052, name: Leberkäse, aliase: [], artikel: Fleischkäse, pv_monat: 9975, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.05_018, name: Obazda, aliase: [], artikel: Obatzter, pv_monat: 8580, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.05_048, name: Lebkuchenherz, aliase: [], artikel: Lebkuchen, pv_monat: 8175, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.05_034, name: Musik, aliase: [], pv_monat: 7095, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.05_011, name: Brezel, aliase: [], pv_monat: 6570, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.05_051, name: Kaiserschmarrn, aliase: [], pv_monat: 6390, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.05_016, name: Weißwurst, aliase: [], pv_monat: 6345, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.05_064, name: Bier, aliase: [], pv_monat: 5490, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.05_020, name: Sauerkraut, aliase: [], pv_monat: 5055, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.05_053, name: Süßer Senf, aliase: [], artikel: Senf, pv_monat: 4920, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.05_015, name: Schweinshaxe, aliase: [ Haxn ], artikel: Eisbein, pv_monat: 4710, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.05_032, name: Haxn, aliase: [], artikel: Eisbein, pv_monat: 4710, pv_quelle: wiki, status: Neaktivno }
+  - { code: 17.02.05_075, name: Toilette, aliase: [], pv_monat: 3630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.05_069, name: Käse, aliase: [], pv_monat: 3420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.05_017, name: Bratwurst, aliase: [], pv_monat: 3030, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.05_012, name: Brotzeit, aliase: [], artikel: Zwischenmahlzeit, pv_monat: 2970, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.05_050, name: Käsespätzle, aliase: [], pv_monat: 2505, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.05_068, name: Wurst, aliase: [], pv_monat: 2040, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.05_036, name: Radler, aliase: [], pv_monat: 1815, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.05_009, name: Dirndl, aliase: [], pv_monat: 1695, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.05_021, name: Kartoffelsalat, aliase: [], pv_monat: 1530, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.05_031, name: Trachtenhut, aliase: [], artikel: Hut, pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.05_070, name: Hut, aliase: [], pv_monat: 1305, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.05_038, name: Weinschorle, aliase: [], artikel: Schorle, pv_monat: 1245, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.05_002, name: Maßkrug, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.05_067, name: Limonade, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.05_043, name: Ausschank, aliase: [], artikel: Gastronomie, pv_monat: 1065, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.05_010, name: Lederhose, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.05_029, name: Prosit, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.05_013, name: Hendl, aliase: [ Hähnchen, Brathähnchen, Brathendl ], artikel: Brathähnchen, pv_monat: 780, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 17.02.05_044, name: Empore, aliase: [ Box ], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.05_059, name: Trachtenjanker, aliase: [], artikel: Janker, pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.05_054, name: Kellnerin, aliase: [ Wiesnbedienung ], artikel: Kellner, pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.05_066, name: Kellner, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.05_030, name: Bierdeckel, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.05_045, name: Biergarten, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.05_062, name: O'zapft is!, aliase: [], artikel: O’zapft is!, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.05_007, name: Blasmusik, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.05_065, name: Blaskapelle, aliase: [], artikel: Blasmusik, pv_monat: 435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.05_033, name: Gäste, aliase: [], artikel: Gast, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.05_003, name: Bierbank, aliase: [], artikel: Biergarnitur, pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.05_004, name: Biertisch, aliase: [], artikel: Biergarnitur, pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.05_072, name: Schürze, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.05_074, name: Trinkspruch, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.05_028, name: Fassanstich, aliase: [], pv_monat: 195, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 17.02.05_042, name: Zapfanlage, aliase: [ Schank ], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.05_040, name: Tischreservierung, aliase: [], artikel: Reservierung, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.05_005, name: Bierzelt, aliase: [], artikel: Festzelt, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.05_006, name: Festzelt, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Neaktivno }
+  - { code: 17.02.05_039, name: Schunkeln, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.05_060, name: Blumenkranz, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.05_024, name: Tanzfläche, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.05_001, name: Bierkrug, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.02.05_008, name: Trachtenkapelle, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.02.05_014, name: Hähnchen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 17.02.05_019, name: Radi, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 17.02.05_022, name: Liveband, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.02.05_023, name: Bühne, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.02.05_025, name: Festwirt, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.02.05_026, name: Bedienung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.02.05_027, name: Bierfass, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.02.05_035, name: Festbier, aliase: [ Wiesnbier ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.02.05_037, name: Spezi, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.02.05_041, name: Biermarken, aliase: [ Wertmarken ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.02.05_046, name: Zeltdekoration, aliase: [ Girlanden ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.02.05_047, name: Fahnen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.02.05_049, name: Ochs am Spieß, aliase: [ Ochsenbraten ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.02.05_055, name: Security, aliase: [ Ordner ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.02.05_056, name: Eingang, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.02.05_057, name: Trachtenhemd, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.02.05_058, name: Haferlschuhe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.02.05_061, name: Stimmung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.02.05_063, name: Maß, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 17.02.05_071, name: Tracht, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 17.02.05_073, name: Lieder, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 17.02.05_076, name: Garderobe, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 17.02.05_077, name: Mitsingen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 17.02.05_078, name: Tanzen auf Bänken, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

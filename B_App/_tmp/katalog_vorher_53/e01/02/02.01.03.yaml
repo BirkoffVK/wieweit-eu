@@ -1,0 +1,92 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 02.01.03
+edition: "01"
+gruppe: "02"
+untergruppe: "02.01"
+frage: Nenne eine Stadt in Tirol oder Vorarlberg.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-13
+    spiel: de
+    tag: 28
+status_katalog: Spremno
+quelle: 02 DACH-Nachbarn & Europa - prosirena verzija.xlsx#02.01
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 6
+frage_quelle: Nenne eine Stadt in Tirol oder Vorarlberg.
+antworten:
+  - { code: 02.01.03_001, name: Innsbruck, aliase: [], pv_monat: 18165, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.03_014, name: Bregenz, aliase: [], pv_monat: 9465, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.03_015, name: Dornbirn, aliase: [], pv_monat: 5820, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.03_002, name: Kufstein, aliase: [], pv_monat: 4785, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.03_007, name: Lienz, aliase: [], pv_monat: 4665, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.03_016, name: Feldkirch, aliase: [], pv_monat: 3900, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.03_003, name: Kitzbühel, aliase: [ Kitzbuhel ], pv_monat: 3540, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.01.03_005, name: Hall in Tirol, aliase: [], pv_monat: 3120, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.03_017, name: Bludenz, aliase: [], pv_monat: 2580, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.03_010, name: Reutte, aliase: [], pv_monat: 2445, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.03_018, name: Hohenems, aliase: [], pv_monat: 2415, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.03_021, name: Lustenau, aliase: [], pv_monat: 2235, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.01.03_004, name: Schwaz, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.03_006, name: Wörgl, aliase: [ Worgl ], pv_monat: 2130, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.03_008, name: Imst, aliase: [], pv_monat: 2025, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.03_011, name: Telfs, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.03_012, name: Jenbach, aliase: [], pv_monat: 945, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.03_019, name: Rankweil, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.03_020, name: Hard, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.03_009, name: Landeck, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.01.03_013, name: Rattenberg, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.01.03_022, name: Vils, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.03_023, name: Rum, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.03_024, name: Wattens, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.03_025, name: Zirl, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.03_026, name: Völs, aliase: [ Vols ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.03_027, name: Seefeld in Tirol, aliase: [ Seefeld ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.03_028, name: St. Johann in Tirol, aliase: [ St. Johann, Sankt Johann in Tirol ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.03_029, name: Fieberbrunn, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.03_030, name: Kirchberg in Tirol, aliase: [ Kirchberg ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.03_031, name: Hopfgarten im Brixental, aliase: [ Hopfgarten ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.03_032, name: Brixlegg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.03_033, name: Kramsach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.03_034, name: Mayrhofen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.03_035, name: Fügen, aliase: [ Fugen ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.03_036, name: Zell am Ziller, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.03_037, name: Steinach am Brenner, aliase: [ Steinach ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.03_038, name: Matrei am Brenner, aliase: [ Matrei ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.03_039, name: Fulpmes, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.03_040, name: Neustift im Stubaital, aliase: [ Neustift ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.03_041, name: Ötz, aliase: [ Otz ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.03_042, name: Sölden, aliase: [ Solden ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.03_043, name: Ischgl, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.03_044, name: St. Anton am Arlberg, aliase: [ St. Anton, Sankt Anton am Arlberg ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.03_045, name: Sillian, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.03_046, name: Matrei in Osttirol, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.03_047, name: Götzis, aliase: [ Gotzis ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.03_048, name: Lauterach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.03_049, name: Wolfurt, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.03_050, name: Höchst (Vorarlberg), aliase: [ Hochst (Vorarlberg), Höchst, Hochst ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.03_051, name: Altach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.03_052, name: Frastanz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.03_053, name: Nenzing, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.03_054, name: Schruns, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.03_055, name: Mittelberg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.03_056, name: Lech am Arlberg, aliase: [ Lech ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.03_057, name: Bezau, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.03_058, name: Egg (Vorarlberg), aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.03_059, name: Hörbranz, aliase: [ Horbranz ], pv_monat: null, status: Aktivno }
+  - { code: 02.01.03_060, name: Lochau, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.03_061, name: Koblach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.03_062, name: Mäder, aliase: [ Mader ], pv_monat: null, status: Aktivno }

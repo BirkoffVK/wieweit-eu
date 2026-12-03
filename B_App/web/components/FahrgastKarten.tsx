@@ -54,10 +54,13 @@ export function AboKarte({ onAbo }: { onAbo: () => void }) {
   else if (probe?.bis) zustand = tn("abokarte.probe", Math.max(0, Math.ceil((Date.parse(probe.bis) - Date.now()) / 864e5)));
 
   return (
-    <div className={aktiv ? "abo-karte an" : "abo-karte"}>
+    <div className={aktiv ? "kasten abo-karte an" : "kasten abo-karte"}>
       <div className="ak-kopf">
-        <b>{t(aktiv ? "abokarte.titel_abo" : "abokarte.titel_ohne")}</b>
-        {zustand && <span className="leise klein">{zustand}</span>}
+        {/* 2. 12. 2026 (snimka mobitela): naslov i datum lijevo jedan ispod drugog, gumb desno u istom redu */}
+        <span className="ak-titel">
+          <b>{t(aktiv ? "abokarte.titel_abo" : "abokarte.titel_ohne")}</b>
+          {zustand && <span className="leise klein">{zustand}</span>}
+        </span>
         <span className="ak-knoepfe">
           {aktiv ? (
             <button className="knopf klein" onClick={onAbo}>
@@ -107,7 +110,7 @@ export function MeldungenKarte() {
   }, []);
   if (!liste.length) return null;
   return (
-    <div className="meld-karte" id="fg-meldungen">
+    <div className="kasten meld-karte" id="fg-meldungen">
       <h3 className="meld-titel">
         {t("meldung.titel")} <Tipp text={t("tipp.meldungen")} label={t("tipp.was_ist", { name: t("meldung.titel") })} />
       </h3>

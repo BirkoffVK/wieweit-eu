@@ -1,0 +1,92 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 03.02.02
+edition: "01"
+gruppe: "03"
+untergruppe: "03.02"
+frage: Nenne einen bekannten Kopfbahnhof in Deutschland oder Europa.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 03 Verkehr, Bahn & Autobahn - prosirena verzija.xlsx#03.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 4
+frage_quelle: Nenne einen bekannten Kopfbahnhof in Deutschland oder Europa.
+antworten:
+  - { code: 03.02.02_007, name: Hamburg-Altona, aliase: [], artikel: Bezirk Altona, pv_monat: 5460, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.02_003, name: München Hauptbahnhof, aliase: [ Munchen Hauptbahnhof, München Hbf, Munchen Hbf ], pv_monat: 4965, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.02_002, name: Leipzig Hauptbahnhof, aliase: [ Leipzig Hbf ], pv_monat: 4680, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.02_001, name: Frankfurt am Main Hauptbahnhof, aliase: [ Frankfurt Hbf, Frankfurt ], artikel: Frankfurt (Main) Hauptbahnhof, pv_monat: 3090, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.02_004, name: Stuttgart Hauptbahnhof, aliase: [ Stuttgart Hbf ], pv_monat: 2985, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.02_024, name: Zürich Hauptbahnhof, aliase: [ Zurich Hauptbahnhof, Zürich HB, Zurich HB ], pv_monat: 2475, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.02_021, name: Milano Centrale, aliase: [], artikel: Bahnhof Milano Centrale, pv_monat: 1665, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.02_009, name: Dresden Hauptbahnhof, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.02_027, name: Basel SBB, aliase: [], artikel: Bahnhof Basel SBB, pv_monat: 1470, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.02_010, name: Paris Gare du Nord, aliase: [], artikel: Bahnhof Paris-Nord, pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.02_020, name: Roma Termini, aliase: [], artikel: Bahnhof Roma Termini, pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.02_028, name: Wien Franz-Josefs-Bahnhof, aliase: [], pv_monat: 915, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.02_029, name: Budapest Keleti pályaudvar, aliase: [], artikel: Bahnhof Budapest-Keleti, pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.02_011, name: Paris Gare de l'Est, aliase: [], artikel: Bahnhof Paris-Est, pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.02_008, name: Kassel Hauptbahnhof, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.02_005, name: Wiesbaden Hauptbahnhof, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 03.02.02_006, name: Kiel Hauptbahnhof, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 03.02.02_012, name: Paris Gare de Lyon, aliase: [], artikel: Bahnhof Paris-Gare-de-Lyon, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.02_023, name: Firenze Santa Maria Novella, aliase: [], artikel: Bahnhof Firenze Santa Maria Novella, pv_monat: 525, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.02_030, name: Budapest Nyugati pályaudvar, aliase: [], artikel: Bahnhof Budapest-Nyugati, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.02_013, name: Paris Gare Montparnasse, aliase: [], artikel: Bahnhof Paris-Montparnasse, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.02_026, name: Genève-Cornavin, aliase: [], artikel: Bahnhof Genève-Cornavin, pv_monat: 270, pv_quelle: wiki, status: Neaktivno }
+  - { code: 03.02.02_031, name: Praha Masarykovo nádraží, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.02_015, name: London Euston, aliase: [], artikel: Bahnhof London Euston, pv_monat: 255, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.02_022, name: Napoli Centrale, aliase: [], artikel: Bahnhof Napoli Centrale, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.02_014, name: London King's Cross, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.02.02_016, name: London Paddington, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.02.02_017, name: London Liverpool Street, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.02.02_018, name: London Victoria, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.02.02_019, name: London Waterloo, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.02.02_025, name: Luzern Bahnhof, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.02.02_032, name: Paris Gare Saint-Lazare, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.02_033, name: Paris Gare d'Austerlitz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.02_034, name: London St Pancras International, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.02_035, name: London Charing Cross, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.02_036, name: London Marylebone, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.02_037, name: London Cannon Street, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.02_038, name: London Fenchurch Street, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.02_039, name: Venezia Santa Lucia, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.02_040, name: Torino Porta Nuova, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.02_041, name: Palermo Centrale, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.02_042, name: Madrid Atocha, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.02_043, name: Barcelona Estació de França, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.02_044, name: Lisboa Santa Apolónia, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.02_045, name: Lisboa Rossio, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.02_046, name: Porto São Bento, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.02_047, name: Wien Westbahnhof, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.02_048, name: Budapest Déli pályaudvar, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.02_049, name: Den Haag Centraal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.02_050, name: Helsinki Hauptbahnhof, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.02_051, name: Lindau-Insel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.02_052, name: Oberstdorf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.02_053, name: Garmisch-Partenkirchen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.02_054, name: Berchtesgaden Hauptbahnhof, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.02_055, name: Westerland (Sylt), aliase: [ Westerland ], pv_monat: null, status: Aktivno }
+  - { code: 03.02.02_056, name: Cuxhaven, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.02_057, name: Norddeich Mole, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.02_058, name: Füssen, aliase: [ Fussen ], pv_monat: null, status: Aktivno }
+  - { code: 03.02.02_059, name: Tegernsee, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.02_060, name: Marseille-Saint-Charles, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.02_061, name: Glasgow Central, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.02_062, name: Glasgow Queen Street, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.02_063, name: Liverpool Lime Street, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.02_064, name: Moskau Leningrader Bahnhof, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.02_065, name: Moskau Kasaner Bahnhof, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.02.02_066, name: Sankt Petersburg Moskauer Bahnhof, aliase: [ St. Petersburg Moskauer Bahnhof ], pv_monat: null, status: Aktivno }

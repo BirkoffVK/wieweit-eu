@@ -1,0 +1,90 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 22.05.04
+edition: "01"
+gruppe: "22"
+untergruppe: "22.05"
+frage: Nenne einen bekannten Wind oder Sturm mit eigenem Namen.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 22 Wissenschaft, Forschung & Entdeckungen - prosirena verzija.xlsx#22.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 7
+frage_quelle: Nenne einen bekannten Wind oder Sturm mit eigenem Namen.
+antworten:
+  - { code: 22.05.04_030, name: Tornado, aliase: [], pv_monat: 6375, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.05.04_027, name: Hurrikan, aliase: [], pv_monat: 4695, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.05.04_006, name: Passatwind, aliase: [], artikel: Passat (Windsystem), pv_monat: 3270, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.05.04_001, name: Föhn, aliase: [], pv_monat: 2220, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.05.04_007, name: Monsun, aliase: [], pv_monat: 2175, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.05.04_028, name: Taifun, aliase: [], pv_monat: 1950, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.05.04_029, name: Zyklon, aliase: [], pv_monat: 1575, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.05.04_004, name: Scirocco, aliase: [ Schirokko ], pv_monat: 1215, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.05.04_005, name: Schirokko, aliase: [], artikel: Scirocco, pv_monat: 1215, pv_quelle: wiki, status: Neaktivno }
+  - { code: 22.05.04_031, name: Orkan, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.05.04_052, name: Blizzard, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.05.04_056, name: Christian, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.05.04_047, name: Calima, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.05.04_010, name: Meltemi, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.05.04_011, name: Etesien, aliase: [], artikel: Meltemi, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.05.04_042, name: Xaver, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.05.04_025, name: Seewind, aliase: [], artikel: Land-See-Windsystem, pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.05.04_021, name: Santa-Ana-Wind, aliase: [], artikel: Santa-Ana-Winde, pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.05.04_037, name: Kyrill, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.05.04_046, name: Wiebke, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.05.04_008, name: Harmattan, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.05.04_022, name: Sundowner, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 22.05.04_059, name: Dorian, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.05.04_014, name: Bise, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.05.04_023, name: Bergwind, aliase: [], artikel: Berg- und Talwind-Zirkulation, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.05.04_024, name: Talwind, aliase: [], artikel: Berg- und Talwind-Zirkulation, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.05.04_061, name: Ian, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.05.04_045, name: Zeynep, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.05.04_054, name: Xynthia, aliase: [], artikel: Orkan Xynthia, pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.05.04_058, name: Harvey, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.05.04_063, name: Ciara, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.05.04_016, name: Libeccio, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.05.04_057, name: Burglind, aliase: [], artikel: Sturmtief Burglind, pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.05.04_012, name: Pampero, aliase: [], pv_monat: 45, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.05.04_002, name: Mistral, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.05.04_003, name: Bora, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.05.04_009, name: Chinook, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.05.04_013, name: Zonda, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.05.04_015, name: Tramontana, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.05.04_017, name: Levanter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 22.05.04_018, name: Simoom, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 22.05.04_019, name: Samum, aliase: [ Simoom ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.05.04_020, name: Khamsin, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.05.04_026, name: Landwind, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.05.04_032, name: Williwaw, aliase: [ Williwaws ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 22.05.04_033, name: Williwaws, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 22.05.04_034, name: Westerlies, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 22.05.04_035, name: Polarostwind, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 22.05.04_036, name: Südwestmonsun, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 22.05.04_038, name: Lothar, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.05.04_039, name: Katrina, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.05.04_040, name: Sandy, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.05.04_041, name: Irma, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.05.04_043, name: Sabine, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.05.04_044, name: Friederike, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.05.04_048, name: Ghibli, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.05.04_049, name: Jugo, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.05.04_050, name: Maestral, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.05.04_051, name: Burán, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 22.05.04_053, name: Passat, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 22.05.04_055, name: Anatol, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 22.05.04_060, name: Andrew, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 22.05.04_062, name: Haiyan, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 22.05.04_064, name: Vivian, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

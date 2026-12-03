@@ -1,0 +1,93 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 12.02.02
+edition: "01"
+gruppe: "12"
+untergruppe: "12.02"
+frage: Nenne eine Hosenart.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 12 Kleidung, Schuhe & Mode - prosirena verzija.xlsx#12.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne eine Hosenart.
+antworten:
+  - { code: 12.02.02_001, name: Jeans, aliase: [], pv_monat: 3060, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.02_016, name: Röhrenjeans, aliase: [ Rohrenjeans ], artikel: Jeans, pv_monat: 3060, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.02_018, name: Boyfriend-Jeans, aliase: [], artikel: Jeans, pv_monat: 3060, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.02_067, name: Bluejeans, aliase: [], artikel: Jeans, pv_monat: 3060, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.02.02_036, name: Knickerbocker, aliase: [], pv_monat: 1860, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.02_013, name: Cordhose, aliase: [], artikel: Cord (Gewebe), pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.02_014, name: Lederhose, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 12.02.02_008, name: Leggings, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.02_051, name: Laufhose, aliase: [], artikel: Leggings, pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.02_015, name: Schlaghose, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.02_020, name: Culotte, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.02_052, name: Badehose, aliase: [], artikel: Badebekleidung, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.02_035, name: Pluderhose, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.02_002, name: Shorts, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.02_012, name: Hotpants, aliase: [], artikel: Shorts, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.02_017, name: Mom Jeans, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.02_037, name: Kniebundhose, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.02_039, name: Jodhpurs, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.02_022, name: Bundfaltenhose, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.02_025, name: Latzhose, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.02_033, name: Karottenhose, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.02_006, name: Jogginghose, aliase: [ Sweatpants, Schlabberhose ], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.02_023, name: Trainingshose, aliase: [], artikel: Jogginghose, pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.02_063, name: Sporthose, aliase: [], artikel: Jogginghose, pv_monat: 285, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.02.02_038, name: Reithose, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.02_010, name: Caprihose, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.02_034, name: Pumphose, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.02_065, name: Hüfthose, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.02.02_026, name: Haremshose, aliase: [], artikel: Sirwal, pv_monat: 150, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 12.02.02_049, name: Treggings, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.02_024, name: Radlerhose, aliase: [], artikel: Radhose, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.02_048, name: Jeggings, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.02_040, name: Skihose, aliase: [], artikel: Skianzug, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.02_042, name: Regenhose, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.02_041, name: Schneehose, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.02_003, name: Chino, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.02.02_004, name: Stoffhose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.02_005, name: Anzughose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.02_007, name: Cargo-Hose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.02_009, name: Leinenhose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.02_011, name: Bermudahose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.02_019, name: Straight-Leg-Jeans, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.02_021, name: Palazzohose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.02_027, name: Skinny Jeans, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.02_028, name: Baggy Jeans, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.02_029, name: Bootcut-Jeans, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.02_030, name: Wide-Leg-Jeans, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.02_031, name: Marlenehose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.02_032, name: Paperbag-Hose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.02_043, name: Wanderhose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.02_044, name: Trekkinghose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.02_045, name: Zip-off-Hose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.02_046, name: Arbeitshose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.02_047, name: Thermohose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.02_050, name: Yogahose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.02_053, name: Schlafanzughose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.02_054, name: Pyjamahose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.02_055, name: Samthose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.02_056, name: Seidenhose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.02_057, name: Strickhose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.02_058, name: 7/8-Hose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.02_059, name: Dreiviertelhose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.02_060, name: Kurze Hose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.02_061, name: Chino-Shorts, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.02_062, name: Jeansshorts, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.02_064, name: Jogger, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 12.02.02_066, name: Ballonhose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

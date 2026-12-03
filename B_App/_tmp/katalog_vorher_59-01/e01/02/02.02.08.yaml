@@ -1,0 +1,105 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 02.02.08
+edition: "01"
+gruppe: "02"
+untergruppe: "02.02"
+frage: Nenne eine Schweizer Gemeinde oder Stadt im Kanton Graubünden oder Wallis.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 02 DACH-Nachbarn & Europa - prosirena verzija.xlsx#02.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 5
+frage_quelle: Nenne eine Schweizer Gemeinde oder Stadt im Kanton Graubünden oder Wallis.
+antworten:
+  - { code: 02.02.08_001, name: Chur, aliase: [], pv_monat: 6630, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_002, name: Davos, aliase: [], pv_monat: 5190, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_003, name: Sankt Moritz, aliase: [ St. Moritz ], artikel: St. Moritz, pv_monat: 4245, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_021, name: Zermatt, aliase: [], pv_monat: 3975, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_007, name: Scuol, aliase: [], pv_monat: 2895, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_051, name: Samnaun, aliase: [], pv_monat: 2790, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_024, name: Crans-Montana, aliase: [], pv_monat: 2775, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_016, name: Sitten, aliase: [ Sion ], pv_monat: 2250, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_020, name: Visp, aliase: [], pv_monat: 1995, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.02.08_004, name: Arosa, aliase: [], pv_monat: 1920, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_010, name: Poschiavo, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_015, name: Samedan, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_006, name: Pontresina, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_022, name: Saas-Fee, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_062, name: Lens, aliase: [], pv_monat: 1365, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_046, name: Sils im Engadin/Segl, aliase: [ Sils ], pv_monat: 1335, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_005, name: Klosters, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_031, name: Maienfeld, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_017, name: Martigny, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_012, name: Disentis/Mustér, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_013, name: Flims, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_011, name: Zernez, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_025, name: Leukerbad, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_043, name: Savognin, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_023, name: Sierre, aliase: [ Siders ], artikel: Siders, pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_027, name: Verbier, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_009, name: Thusis, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_048, name: Zuoz, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_028, name: Naters, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_036, name: Laax, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_019, name: Brig-Glis, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.02.08_040, name: Sedrun, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_030, name: Domat/Ems, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_041, name: Andeer, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_068, name: Grächen, aliase: [ Grachen ], pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_045, name: Silvaplana, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_064, name: Raron, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_063, name: Leuk, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_018, name: Monthey, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_050, name: Val Müstair, aliase: [ Val Mustair ], artikel: Münstertal (Alpental), pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_071, name: Riederalp, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_039, name: Tujetsch, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_032, name: Zizers, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_047, name: Celerina/Schlarigna, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_049, name: Bregaglia, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_066, name: Täsch, aliase: [ Tasch ], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_069, name: Fiesch, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_026, name: Nendaz, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_053, name: Mesocco, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_033, name: Bonaduz, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_035, name: Trin, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_072, name: Evolène, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_075, name: Champéry, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_008, name: Ilanz/Glion, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_079, name: Zinal, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.02.08_037, name: Falera, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_067, name: Saas-Grund, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_029, name: Igis, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_034, name: Tamins, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_044, name: Bergün Filisur, aliase: [ Bergun Filisur ], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_073, name: Anniviers, aliase: [], pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_054, name: Grono, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_060, name: Savièse, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_070, name: Bettmeralp, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_077, name: Orsières, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_056, name: Fully, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_057, name: Conthey, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_055, name: Collombey-Muraz, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_061, name: Ayent, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_059, name: Val de Bagnes, aliase: [], pv_monat: 75, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_058, name: Bagnes, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_076, name: Vouvry, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.08_014, name: Landquart, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.02.08_038, name: Vals, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.02.08_042, name: Splügen, aliase: [ Splugen ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.02.08_052, name: Roveredo, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.02.08_065, name: St. Niklaus, aliase: [ Sankt Niklaus ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.02.08_074, name: Saint-Maurice, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.02.08_078, name: Lenzerheide, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

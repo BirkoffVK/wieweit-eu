@@ -1,0 +1,126 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 11.05.14
+edition: "01"
+gruppe: "11"
+untergruppe: "11.05"
+frage: Nenne eine Krankheit, die von Tieren auf Menschen übertragen wird.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 11 Gesundheit, Medizin & Körperpflege - prosirena verzija.xlsx#11.05
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne eine Krankheit, die von Tieren auf Menschen übertragen wird.
+entstanden:
+  aus: 11.05.10
+  prolaz: p1
+antworten:
+  - { code: 11.05.14_061, name: Pest, aliase: [], pv_monat: 17610, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_072, name: Creutzfeldt-Jakob-Krankheit, aliase: [ Rinderwahnsinn, BSE ], pv_monat: 9795, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_059, name: Tollwut, aliase: [], pv_monat: 9285, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_010, name: Lyme-Borreliose, aliase: [], pv_monat: 8265, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.05.14_069, name: Milzbrand, aliase: [ Anthrax ], pv_monat: 7845, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_001, name: Malaria, aliase: [], pv_monat: 7155, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.14_088, name: Chagas-Krankheit, aliase: [], pv_monat: 5520, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_002, name: Denguefieber, aliase: [], pv_monat: 5175, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.14_055, name: Dengue, aliase: [], artikel: Denguefieber, pv_monat: 5175, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_015, name: Fleckfieber, aliase: [], pv_monat: 3855, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.14_064, name: Hantavirus, aliase: [], artikel: Hantaviren, pv_monat: 3750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_004, name: Chikungunya-Fieber, aliase: [], artikel: Chikungunyafieber, pv_monat: 3510, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.14_057, name: Chikungunya, aliase: [], artikel: Chikungunyafieber, pv_monat: 3510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_063, name: Toxoplasmose, aliase: [], pv_monat: 3435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_093, name: Bandwurm, aliase: [], artikel: Bandwürmer, pv_monat: 2865, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_047, name: Leishmaniose, aliase: [], pv_monat: 2775, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.14_008, name: FSME, aliase: [ Frühsommer-Meningoenzephalitis, Fruhsommer-Meningoenzephalitis ], artikel: Frühsommer-Meningoenzephalitis, pv_monat: 2670, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.14_009, name: Frühsommer-Meningoenzephalitis, aliase: [ Fruhsommer-Meningoenzephalitis ], pv_monat: 2670, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.05.14_006, name: Gelbfieber, aliase: [], pv_monat: 2505, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.14_067, name: Fuchsbandwurm, aliase: [], pv_monat: 2370, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_016, name: Tularämie, aliase: [ Tularamie ], pv_monat: 2220, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.14_070, name: Leptospirose, aliase: [ Weil-Krankheit ], pv_monat: 1770, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_052, name: Elefantiasis, aliase: [], artikel: Elephantiasis, pv_monat: 1740, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.14_011, name: Borreliose, aliase: [ Lyme-Borreliose ], pv_monat: 1695, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.14_068, name: Brucellose, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_007, name: Japanische Enzephalitis, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.14_013, name: Babesiose, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 11.05.14_076, name: Trichinose, aliase: [], artikel: Trichinellose, pv_monat: 1140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_096, name: Hepatitis E, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_081, name: Affenpocken, aliase: [ Mpox ], artikel: Mpox, pv_monat: 1050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_031, name: Q-Fieber, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.14_079, name: EHEC, aliase: [], artikel: Enterohämorrhagische Escherichia coli, pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_073, name: Katzenkratzkrankheit, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_092, name: Schweinebandwurm, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_077, name: Listeriose, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_014, name: Rickettsiose, aliase: [], artikel: Rickettsien, pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.14_097, name: Rindertuberkulose, aliase: [], artikel: Tuberkulose der Rinder, pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_062, name: Salmonellose, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_082, name: Marburg-Fieber, aliase: [], artikel: Marburgfieber, pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_017, name: Krim-Kongo-Fieber, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.14_084, name: Nipah-Virus, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_053, name: Onchozerkose, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.14_054, name: Flussblindheit, aliase: [], artikel: Onchozerkose, pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.14_074, name: Hundebandwurm, aliase: [], artikel: Dreigliedriger Hundebandwurm, pv_monat: 435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_005, name: West-Nil-Fieber, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.14_091, name: Rinderbandwurm, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_086, name: SARS, aliase: [], artikel: Schweres akutes Atemwegssyndrom, pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_080, name: Kuhpocken, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_071, name: Papageienkrankheit, aliase: [ Psittakose, Ornithose ], artikel: Ornithose, pv_monat: 315, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_087, name: Hautpilz, aliase: [ Ringelflechte ], artikel: Tinea corporis, pv_monat: 315, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_040, name: Sindbis-Fieber, aliase: [], artikel: Sindbis-Virus, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.14_075, name: Echinokokkose, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_083, name: Lassa-Fieber, aliase: [], artikel: Lassafieber, pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_012, name: Anaplasmose, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.14_036, name: Rückfallfieber, aliase: [ Ruckfallfieber ], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.14_090, name: Rattenbissfieber, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_039, name: Bartonellose, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.14_095, name: Yersiniose, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_048, name: Sandmückenfieber, aliase: [ Sandmuckenfieber ], artikel: Pappatacifieber, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.14_049, name: Pappatacifieber, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.14_050, name: Herzwurmerkrankung, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.14_021, name: Rift-Valley-Fieber, aliase: [], artikel: Rifttalfieber, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.14_033, name: Rocky-Mountain-Fleckfieber, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.14_022, name: Oropouche-Fieber, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.14_023, name: St.-Louis-Enzephalitis, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.14_037, name: Zeckenparalyse, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.14_038, name: Neoehrlichiose, aliase: [], artikel: Candidatus Neoehrlichia mikurensis, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.14_051, name: Dirofilariose, aliase: [], artikel: Dirofilarien, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.14_020, name: Ross-River-Fieber, aliase: [], artikel: Ross-River-Virus, pv_monat: 45, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.14_032, name: Colorado-Zeckenfieber, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.14_041, name: Mayaro-Fieber, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.14_046, name: Batai-Virus, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.14_003, name: Zika-Virus-Infektion, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.14_018, name: Powassan-Virus-Infektion, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.14_019, name: Usutu-Virus-Infektion, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 11.05.14_024, name: Östliche Pferdeenzephalitis, aliase: [ Ostliche Pferdeenzephalitis ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.14_025, name: Westliche Pferdeenzephalitis, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.14_026, name: Venezolanische Pferdeenzephalitis, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.14_027, name: La-Crosse-Enzephalitis, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.14_028, name: Lymphatische Filariose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.14_029, name: Zweijähriges Rückfallfieber, aliase: [ Zweijahriges Ruckfallfieber ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.14_030, name: Ehrlichiose, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.05.14_034, name: Mittelmeer-Fleckfieber, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.14_035, name: Zeckenbissfieber, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.14_042, name: Barmah-Forest-Fieber, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.14_043, name: Murray-Valley-Enzephalitis, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.14_044, name: Jamestown-Canyon-Virus, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.14_045, name: Tahyna-Fieber, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.14_056, name: Zika, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_058, name: Lyme, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_060, name: Vogelgrippe, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_065, name: Ebola, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_066, name: Schweinegrippe, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_078, name: Campylobacter-Infektion, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_085, name: MERS, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_089, name: Schlafkrankheit, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.05.14_094, name: Rotz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

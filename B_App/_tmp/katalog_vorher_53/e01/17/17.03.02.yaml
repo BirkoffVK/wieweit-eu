@@ -1,0 +1,74 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 17.03.02
+edition: "01"
+gruppe: "17"
+untergruppe: "17.03"
+frage: Was versteckt der Osterhase im Garten oder in der Wohnung?
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 17 Traditionen, Feste & Jahreszeiten - prosirena verzija.xlsx#17.03
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Was versteckt der Osterhase im Garten oder in der Wohnung?
+antworten:
+  - { code: 17.03.02_001, name: Ostereier, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_002, name: Bunte Eier, aliase: [ Gefärbte Eier ], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_003, name: Gefärbte Eier, aliase: [], pv_monat: 20172, status: Neaktivno, pv_quelle: rang }
+  - { code: 17.03.02_004, name: Schokoladeneier, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_005, name: Schokohasen, aliase: [ Osterhasen, Schokoladenhase ], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_006, name: Osterhasen, aliase: [], pv_monat: 11122, status: Neaktivno, pv_quelle: rang }
+  - { code: 17.03.02_007, name: Ostersüßigkeiten, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_008, name: Osternest, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_009, name: Osterkörbchen, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_010, name: Schokoladenfiguren, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_011, name: Bonbons, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_012, name: Fruchtgummi, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_013, name: Kleine Geschenke, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_014, name: Spielzeug, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_015, name: Überraschungseier, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_016, name: Marzipaneier, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_017, name: Osterlamm, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_018, name: Osterküken, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 17.03.02_019, name: Geldgeschenk, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 17.03.02_020, name: Plüschhase, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_021, name: Nougateier, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_022, name: Zuckereier, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_023, name: Krokanteier, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_024, name: Geleebananen, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_025, name: Gummibärchen, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_026, name: Pralinen, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_027, name: Schokokäfer, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_028, name: Schokoschafe, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_029, name: Lutscher, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_030, name: Kekse, aliase: [ Osterplätzchen ], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_031, name: Bücher, aliase: [ Buch ], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_032, name: Malbuch, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_033, name: Buntstifte, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_034, name: Straßenmalkreide, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_035, name: Seifenblasen, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_036, name: Springseil, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_037, name: Ball, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_038, name: Lego, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_039, name: Playmobil, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_040, name: Puzzle, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_041, name: Kartenspiel, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_042, name: Gutschein, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_043, name: Sticker, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_044, name: Kuscheltier, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_045, name: Socken, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_046, name: Blumensamen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_047, name: Gekochte Eier, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.03.02_048, name: Eierliköreier, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

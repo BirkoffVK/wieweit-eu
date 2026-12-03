@@ -1,0 +1,99 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 06.04.10
+edition: "01"
+gruppe: "06"
+untergruppe: "06.04"
+frage: Nenne eine bekannte Marke für Befestigungstechnik.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 06 Handwerk, Bau & Renovierung - prosirena verzija.xlsx#06.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 4
+frage_quelle: Nenne eine bekannte Marke für Befestigungstechnik.
+antworten:
+  - { code: 06.04.10_030, name: Kaiser, aliase: [], pv_monat: 4800, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.10_008, name: Mungo, aliase: [], pv_monat: 2835, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.10_045, name: Tesa, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Neaktivno, jackpot: true }
+  - { code: 06.04.10_042, name: Caparol, aliase: [], artikel: Deutsche Amphibolin-Werke, pv_monat: 930, pv_quelle: wiki, status: Neaktivno }
+  - { code: 06.04.10_034, name: Friedrich, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Neaktivno }
+  - { code: 06.04.10_017, name: Böllhoff, aliase: [ Bollhoff ], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.10_038, name: Häfele, aliase: [ Hafele ], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.10_044, name: Pattex, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Neaktivno }
+  - { code: 06.04.10_011, name: EJOT, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.10_041, name: Knauf, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Neaktivno }
+  - { code: 06.04.10_025, name: Schraubenwerk Gaisbach, aliase: [], artikel: SWG Schraubenwerk Gaisbach, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.10_031, name: Wago, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.10_027, name: Pitzl, aliase: [], artikel: August Pitzl, pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.10_001, name: Fischer, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.04.10_002, name: Würth, aliase: [ Wurth ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.04.10_003, name: Hilti, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.04.10_004, name: Spax, aliase: [ ABC Spax ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 06.04.10_005, name: HECO, aliase: [ Heco-Schrauben ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.10_006, name: TOX, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.10_007, name: Sormat, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.10_009, name: Rawlplug, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.10_010, name: Simpson Strong-Tie, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.10_012, name: Dübeltechnik, aliase: [ Dubeltechnik ], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 06.04.10_013, name: Upat, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.10_014, name: Heco-Schrauben, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 06.04.10_015, name: Rothoblaas, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.10_016, name: SFS, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.04.10_018, name: Bossard, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.04.10_019, name: Schrauben-Jäger, aliase: [ Schrauben-Jager ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.10_020, name: Berner, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.04.10_021, name: BTI, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.04.10_022, name: Reisser, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.04.10_023, name: Dresselhaus, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.04.10_024, name: Schäfer + Peters, aliase: [ Schafer + Peters ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.10_026, name: ABC Spax, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 06.04.10_028, name: GH Baubeschläge, aliase: [ GH Baubeschlage ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.10_029, name: Gustav Alberts, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.10_032, name: MKT, aliase: [ MKT Metall-Kunststoff-Technik ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.04.10_033, name: MKT Metall-Kunststoff-Technik, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 06.04.10_035, name: Nord-Lock, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.10_036, name: Powers Fasteners, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.10_037, name: Hafele, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 06.04.10_039, name: Hettich, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.04.10_040, name: Blum, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.04.10_043, name: Soudal, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 06.04.10_046, name: OBO Bettermann, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.04.10_047, name: Halfen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.04.10_048, name: Leviat, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.04.10_049, name: Peikko, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.04.10_050, name: Schöck, aliase: [ Schock ], pv_monat: null, status: Aktivno }
+  - { code: 06.04.10_051, name: Sikla, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.04.10_052, name: Müpro, aliase: [ Mupro ], pv_monat: null, status: Aktivno }
+  - { code: 06.04.10_053, name: MEFA, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.04.10_054, name: Walraven, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.04.10_055, name: celo, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.04.10_056, name: Apolo MEA, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.04.10_057, name: Liebig, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.04.10_058, name: Allfa, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.04.10_059, name: Eurotec, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.04.10_060, name: Sihga, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.04.10_061, name: Sherpa, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.04.10_062, name: Knapp, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.04.10_063, name: Bierbach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.04.10_064, name: Ferdinand Gross, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.04.10_065, name: Reyher, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.04.10_066, name: Keller & Kalmbach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.04.10_067, name: SWG, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.04.10_068, name: Wasi, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.04.10_069, name: Gesipa, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.04.10_070, name: Pop, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.04.10_071, name: Norma, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.04.10_072, name: ABA, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.04.10_073, name: Oetiker, aliase: [], pv_monat: null, status: Aktivno }

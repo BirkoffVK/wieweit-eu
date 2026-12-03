@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { rpc, useAdmin } from "@/lib/admin";
-import { sprachName, t, uiSprache, uiSpracheSetzen, type TextKey } from "@web/lib/texte";
+import { sprachGruppen, sprachName, t, uiSprache, uiSpracheSetzen, type TextKey } from "@web/lib/texte";
 
 const pfadNorm = (p: string | null) => (p ?? "/").replace(/\/+$/, "") || "/";
 
@@ -58,7 +58,7 @@ export default function Shell({ children }: { children: ReactNode }) {
   const pfad = pfadNorm(usePathname());
   const [sprachen, setSprachen] = useState<string[]>(["de-DE"]);
   useEffect(() => {
-    fetch("/daten/texte/index.json")
+    fetch("/daten/texte-admin/index.json") // 45-03j: samo jezici admina (web/texte-admin/), ne svi jezici igre
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => Array.isArray(j) && j.length && setSprachen(j))
       .catch(() => {});
@@ -99,10 +99,14 @@ export default function Shell({ children }: { children: ReactNode }) {
             <label className="a-wahl">
               <span>{t("admin.app_sprache")}</span>
               <select value={uiSprache() || "de-DE"} onChange={(e) => spracheWaehlen(e.target.value)}>
-                {sprachen.map((c) => (
-                  <option key={c} value={c}>
-                    {sprachName(c)}
-                  </option>
+                {sprachGruppen(sprachen).map((g) => (
+                  <optgroup key={g.titel} label={g.titel}>
+                    {g.sprachen.map((c) => (
+                      <option key={c} value={c}>
+                        {sprachName(c)}
+                      </option>
+                    ))}
+                  </optgroup>
                 ))}
               </select>
             </label>

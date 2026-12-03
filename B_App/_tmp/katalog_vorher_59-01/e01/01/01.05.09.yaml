@@ -1,0 +1,94 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 01.05.09
+edition: "01"
+gruppe: "01"
+untergruppe: "01.05"
+frage: Nenne eine deutsche Grenzstadt zu Frankreich, der Schweiz oder Österreich.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 01 Geografie Deutschlands - prosirena verzija.xlsx#01.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 5
+frage_quelle: Nenne eine deutsche Grenzstadt zu Frankreich, der Schweiz oder Österreich.
+antworten:
+  - { code: 01.05.09_004, name: Konstanz, aliase: [], pv_monat: 15315, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_001, name: Saarbrücken, aliase: [], pv_monat: 13500, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_012, name: Passau, aliase: [], pv_monat: 13275, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_054, name: Büsingen am Hochrhein, aliase: [], pv_monat: 13110, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.09_007, name: Lörrach, aliase: [], pv_monat: 9450, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_040, name: Garmisch-Partenkirchen, aliase: [], pv_monat: 9435, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_043, name: Berchtesgaden, aliase: [], pv_monat: 9375, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_037, name: Oberstdorf, aliase: [], pv_monat: 7935, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_014, name: Burghausen, aliase: [], pv_monat: 7635, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_034, name: Lindau (Bodensee), aliase: [ Lindau ], pv_monat: 7350, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_013, name: Füssen, aliase: [], pv_monat: 7215, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_023, name: Pirmasens, aliase: [], pv_monat: 6960, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_042, name: Bad Reichenhall, aliase: [], pv_monat: 6795, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_027, name: Rastatt, aliase: [], pv_monat: 6000, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_032, name: Singen (Hohentwiel), aliase: [ Singen ], pv_monat: 5640, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_019, name: Saarlouis, aliase: [], pv_monat: 5535, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_016, name: Mittenwald, aliase: [], pv_monat: 5280, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_002, name: Kehl, aliase: [], pv_monat: 5100, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.05.09_009, name: Waldshut-Tiengen, aliase: [], pv_monat: 5085, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_010, name: Bad Säckingen, aliase: [], pv_monat: 4605, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_003, name: Weil am Rhein, aliase: [], pv_monat: 4560, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_005, name: Breisach am Rhein, aliase: [], pv_monat: 4275, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_022, name: Zweibrücken, aliase: [], pv_monat: 4185, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_036, name: Oberstaufen, aliase: [], pv_monat: 4050, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_024, name: Bad Bergzabern, aliase: [], pv_monat: 3840, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_011, name: Freilassing, aliase: [], pv_monat: 3390, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.05.09_008, name: Rheinfelden (Baden), aliase: [], pv_monat: 3315, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_060, name: Ramsau bei Berchtesgaden, aliase: [], pv_monat: 3225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.09_039, name: Pfronten, aliase: [], pv_monat: 2790, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_038, name: Bad Hindelang, aliase: [], pv_monat: 2745, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_020, name: Völklingen, aliase: [], pv_monat: 2520, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_061, name: Schönau am Königssee, aliase: [], pv_monat: 2520, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.09_057, name: Reit im Winkl, aliase: [], pv_monat: 2325, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.09_015, name: Simbach am Inn, aliase: [], pv_monat: 2220, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_041, name: Oberaudorf, aliase: [], pv_monat: 2025, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_056, name: Bayrischzell, aliase: [], pv_monat: 1965, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.09_021, name: Blieskastel, aliase: [], pv_monat: 1920, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_006, name: Neuenburg am Rhein, aliase: [], pv_monat: 1740, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_035, name: Scheidegg, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_026, name: Wörth am Rhein, aliase: [ Wörth ], pv_monat: 1680, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_044, name: Laufen (Salzach), aliase: [ Laufen ], pv_monat: 1665, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_066, name: Grenzach-Wyhlen, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.09_059, name: Bischofswiesen, aliase: [], pv_monat: 1455, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.09_029, name: Laufenburg (Baden), aliase: [ Laufenburg ], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_045, name: Tittmoning, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_017, name: Kiefersfelden, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_046, name: Pocking, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_055, name: Jestetten, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.09_047, name: Wegscheid, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_030, name: Stühlingen, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_068, name: Bad Bellingen, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.09_033, name: Gailingen am Hochrhein, aliase: [ Gailingen ], pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_050, name: Kleinblittersdorf, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.09_063, name: Marktschellenberg, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.09_067, name: Efringen-Kirchen, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.09_051, name: Überherrn, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.09_062, name: Piding, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.09_031, name: Tengen, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.09_052, name: Mandelbachtal, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.09_065, name: Neuhaus am Inn, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.09_049, name: Großrosseln, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.09_053, name: Schweigen-Rechtenbach, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.09_058, name: Schleching, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.09_048, name: Gersheim, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.09_018, name: Perl, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 01.05.09_025, name: Kandel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 01.05.09_028, name: Rheinau, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 01.05.09_064, name: Kirchdorf am Inn, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

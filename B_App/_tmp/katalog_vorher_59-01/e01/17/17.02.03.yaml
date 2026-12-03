@@ -1,0 +1,116 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 17.02.03
+edition: "01"
+gruppe: "17"
+untergruppe: "17.02"
+frage: Nenne einen Begriff oder Brauch rund um Karneval, Fastnacht oder Fasching.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-12
+    spiel: de
+    tag: 27
+status_katalog: Spremno
+quelle: 17 Traditionen, Feste & Jahreszeiten - prosirena verzija.xlsx#17.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne einen Begriff oder Brauch rund um Karneval, Fastnacht oder Fasching.
+antworten:
+  - { code: 17.02.03_029, name: Hexenverbrennung, aliase: [], artikel: Hexenverfolgung, pv_monat: 10140, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_041, name: Straßenkarneval, aliase: [], artikel: "Karneval, Fastnacht und Fasching", pv_monat: 5535, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_062, name: Karneval, aliase: [], artikel: "Karneval, Fastnacht und Fasching", pv_monat: 5535, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.03_064, name: Fastnacht, aliase: [], artikel: "Karneval, Fastnacht und Fasching", pv_monat: 5535, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.03_083, name: Hexe, aliase: [], pv_monat: 4065, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.03_086, name: Harlekin, aliase: [], pv_monat: 3405, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.03_039, name: 11. November, aliase: [ 11.11. ], pv_monat: 2565, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_070, name: Clown, aliase: [], pv_monat: 1935, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.03_001, name: Rosenmontag, aliase: [], pv_monat: 1620, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_085, name: Cowboy, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.03_026, name: Fasnet, aliase: [], artikel: Schwäbisch-alemannische Fastnacht, pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_004, name: Aschermittwoch, aliase: [], pv_monat: 1335, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_061, name: Fastenzeit, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_013, name: Garde, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_002, name: Weiberfastnacht, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_028, name: Guggenmusik, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_045, name: Polonaise, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_055, name: Holzmaske, aliase: [ Larve ], artikel: Larve, pv_monat: 810, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 17.02.03_079, name: Perücke, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.03_012, name: Funkenmariechen, aliase: [], artikel: Tanzmariechen, pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_017, name: Maske, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_050, name: Gardetanz, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_078, name: Schminken, aliase: [], artikel: Schminke, pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.03_021, name: Narrenruf, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_022, name: Alaaf, aliase: [], artikel: Narrenruf, pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_023, name: Helau, aliase: [], artikel: Narrenruf, pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_056, name: Berliner, aliase: [ Krapfen ], artikel: Krapfen, pv_monat: 570, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 17.02.03_030, name: Schmotziger Donnerstag, aliase: [], artikel: Schmutziger Donnerstag, pv_monat: 510, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 17.02.03_038, name: Hoppeditz, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_003, name: Fastnachtsdienstag, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_010, name: Büttenrede, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_040, name: Fünfte Jahreszeit, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_042, name: Veilchendienstag, aliase: [], artikel: Fastnachtsdienstag, pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_037, name: Nubbelverbrennung, aliase: [ Nubbel ], artikel: Nubbel, pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_014, name: Narrenkappe, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_018, name: Konfetti, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_011, name: Elferrat, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_052, name: Morgestraich, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_005, name: Karnevalsumzug, aliase: [ Fasnachtsumzug, Faschingsumzug ], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_006, name: Rosenmontagszug, aliase: [], artikel: Karnevalsumzug, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_008, name: Karnevalssitzung, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_009, name: Prunksitzung, aliase: [], artikel: Karnevalssitzung, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_034, name: Karnevalsprinz, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_054, name: Häs, aliase: [], artikel: Narrenhäs, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_059, name: Sitzungspräsident, aliase: [], artikel: Karnevalssitzung, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_060, name: Tusch, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_071, name: Tollität, aliase: [], artikel: Karnevalsprinz, pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.03_007, name: Karnevalsverein, aliase: [], pv_monat: 135, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_015, name: Narrenkostüm, aliase: [], artikel: Faschingskostüm, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_031, name: Narrenzunft, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_051, name: Männerballett, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_069, name: Pappnase, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.03_046, name: Schunkeln, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_047, name: Bützchen, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_081, name: Kehraus, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.03_035, name: Rathaussturm, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_048, name: Karnevalsorden, aliase: [ Orden ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_053, name: Narrensprung, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_027, name: Narrenbaum, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_043, name: Nelkensamstag, aliase: [], artikel: Schmalziger Samstag, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_044, name: Tulpensonntag, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.02.03_082, name: Geldbeutelwaschen, aliase: [], artikel: Geldbeutelwäsche, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.02.03_016, name: Verkleidung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.02.03_019, name: Kamelle, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.02.03_020, name: Strüßjer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 17.02.03_024, name: Faschingsball, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.02.03_025, name: Fasnachtsumzug, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 17.02.03_032, name: Dreigestirn, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.02.03_033, name: Prinzenpaar, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.02.03_036, name: Krawatte abschneiden, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.02.03_049, name: Festwagen, aliase: [ Motivwagen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.02.03_057, name: Luftschlangen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.02.03_058, name: Karnevalsmusik, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.02.03_063, name: Fasching, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 17.02.03_065, name: Kostüm, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 17.02.03_066, name: Kostümparty, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 17.02.03_067, name: Umzug, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 17.02.03_068, name: Bonbons, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 17.02.03_072, name: Jecken, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 17.02.03_073, name: Narren, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 17.02.03_074, name: Fasnacht, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 17.02.03_075, name: Fassenacht, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 17.02.03_076, name: Heringsessen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 17.02.03_077, name: Maskenball, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 17.02.03_080, name: Karnevalslieder, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 17.02.03_084, name: Pirat, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

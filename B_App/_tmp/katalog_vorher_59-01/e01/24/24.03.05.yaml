@@ -1,0 +1,94 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 24.03.05
+edition: "01"
+gruppe: "24"
+untergruppe: "24.03"
+frage: Nenne eine bekannte deutschsprachige Tageszeitung oder ein Nachrichtenmagazin.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 24 Sprache, Literatur & Redewendungen - prosirena verzija.xlsx#24.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne eine bekannte deutsche Tageszeitung oder ein Nachrichtenmagazin.
+antworten:
+  - { code: 24.03.05_028, name: Cicero, aliase: [], artikel: Marcus Tullius Cicero, pv_monat: 17040, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 24.03.05_023, name: Der Spiegel, aliase: [], pv_monat: 16170, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_002, name: Die Zeit, aliase: [], pv_monat: 12345, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_030, name: Junge Freiheit, aliase: [], pv_monat: 10230, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_003, name: Süddeutsche Zeitung, aliase: [ SZ ], pv_monat: 9960, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_004, name: Frankfurter Allgemeine Zeitung, aliase: [ FAZ ], pv_monat: 9660, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_005, name: Die Welt, aliase: [], pv_monat: 9270, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_034, name: Neue Zürcher Zeitung, aliase: [], pv_monat: 8175, pv_quelle: wiki, status: Neaktivno }
+  - { code: 24.03.05_006, name: taz, aliase: [], artikel: Die Tageszeitung, pv_monat: 7425, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_009, name: Berliner Zeitung, aliase: [], pv_monat: 6765, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_025, name: Stern, aliase: [], pv_monat: 5595, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_010, name: Tagesspiegel, aliase: [], pv_monat: 5535, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_067, name: Die Weltwoche, aliase: [], pv_monat: 5235, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.05_032, name: Der Standard, aliase: [], pv_monat: 4515, pv_quelle: wiki, status: Neaktivno }
+  - { code: 24.03.05_024, name: Focus, aliase: [], pv_monat: 3945, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_008, name: Frankfurter Rundschau, aliase: [], pv_monat: 3060, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_057, name: Kronen Zeitung, aliase: [ Krone ], pv_monat: 3060, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.05_055, name: Neues Deutschland, aliase: [], artikel: Nd, pv_monat: 2820, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.05_007, name: Handelsblatt, aliase: [], pv_monat: 2475, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_056, name: Berliner Morgenpost, aliase: [], pv_monat: 1965, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.05_031, name: Die Presse, aliase: [], pv_monat: 1755, pv_quelle: wiki, status: Neaktivno }
+  - { code: 24.03.05_014, name: Münchner Merkur, aliase: [], pv_monat: 1740, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_063, name: Tages-Anzeiger, aliase: [], pv_monat: 1740, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.05_022, name: B.Z., aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_013, name: Hamburger Abendblatt, aliase: [], pv_monat: 1575, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_011, name: Rheinische Post, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_065, name: 20 Minuten, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.05_015, name: Stuttgarter Zeitung, aliase: [], pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_012, name: Westdeutsche Allgemeine Zeitung, aliase: [ WAZ ], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_020, name: Kölner Stadt-Anzeiger, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_017, name: Augsburger Allgemeine, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_058, name: Kleine Zeitung, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.05_035, name: Hamburger Morgenpost, aliase: [ MOPO ], pv_monat: 1095, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_068, name: Schwäbische Zeitung, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.05_026, name: Wirtschaftswoche, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_051, name: Neue Osnabrücker Zeitung, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_049, name: Mitteldeutsche Zeitung, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_040, name: Südwest Presse, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_039, name: Badische Zeitung, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_052, name: Westfälische Nachrichten, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_048, name: Sächsische Zeitung, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_054, name: Welt am Sonntag, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.05_037, name: Abendzeitung, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_047, name: Leipziger Volkszeitung, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_029, name: Die Tagespost, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 24.03.05_038, name: tz, aliase: [], artikel: Tz, pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_036, name: Berliner Kurier, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_018, name: Nürnberger Nachrichten, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_019, name: Hannoversche Allgemeine Zeitung, aliase: [ HAZ ], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_016, name: Stuttgarter Nachrichten, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_042, name: Rhein-Zeitung, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_046, name: Ostsee-Zeitung, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_045, name: Kieler Nachrichten, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_050, name: Thüringer Allgemeine, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_053, name: Bild am Sonntag, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.05_059, name: Salzburger Nachrichten, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.05_043, name: Saarbrücker Zeitung, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_060, name: Tiroler Tageszeitung, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.05_044, name: Weser-Kurier, aliase: [], artikel: Bremer Tageszeitungen, pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_066, name: Basler Zeitung, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.05_041, name: Mannheimer Morgen, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.05_001, name: Bild, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.05_021, name: Express, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.05_027, name: Capital, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.05_033, name: Kurier, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 24.03.05_061, name: profil, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 24.03.05_062, name: Heute, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 24.03.05_064, name: Blick, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

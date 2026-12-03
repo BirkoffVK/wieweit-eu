@@ -1,0 +1,126 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 16.03.07
+edition: "01"
+gruppe: "16"
+untergruppe: "16.03"
+frage: Nenne einen Begriff aus der Gaming-Welt.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 16 Digitales, Internet & Gaming - prosirena verzija.xlsx#16.03
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Nenne einen Begriff aus der Gaming-Welt.
+antworten:
+  - { code: 16.03.07_001, name: Level, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_002, name: Bosskampf, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_003, name: Respawn, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_004, name: Checkpoint, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_005, name: Quest, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_006, name: NPC, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_007, name: Loot, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_008, name: Drop, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_009, name: Farmen, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_010, name: Grinden, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_011, name: Speedrun, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_012, name: Let’s Play, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_013, name: Walkthrough, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_014, name: Gameplay, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_015, name: Skill, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_016, name: Perk, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_017, name: Buff, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_018, name: Debuff, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_019, name: Nerf, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_020, name: Patch, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_021, name: Update, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_022, name: Bug, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_023, name: Glitch, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_024, name: Lag, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_025, name: Ping, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_026, name: FPS, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_027, name: Hitbox, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_028, name: Spawn, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_029, name: Cooldown, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_030, name: Mana, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_031, name: HP, aliase: [], pv_monat: 78, status: Neaktivno, pv_quelle: rang }
+  - { code: 16.03.07_032, name: Lebenspunkte, aliase: [ HP, Health Points ], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_033, name: XP, aliase: [], pv_monat: 52, status: Neaktivno, pv_quelle: rang }
+  - { code: 16.03.07_034, name: Erfahrungspunkte, aliase: [ XP, Experience Points ], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_035, name: Achievement, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_036, name: Trophäe, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_037, name: Leaderboard, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_038, name: Matchmaking, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_039, name: Lobby, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_040, name: Multiplayer, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_041, name: Singleplayer, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_042, name: Co-op, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_043, name: PvP, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_044, name: PvE, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_045, name: Clan, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_046, name: Gilde, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_047, name: Raid, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_048, name: Dungeon, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_049, name: Crafting, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_050, name: Inventar, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_051, name: Skin, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_052, name: Battle Pass, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_053, name: DLC, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_054, name: Early Access, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_055, name: Free-to-play, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_056, name: Pay-to-win, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_057, name: Open World, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_058, name: Fast Travel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_059, name: Permadeath, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_060, name: Savegame, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_061, name: Game Over, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_062, name: AFK, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 16.03.07_063, name: GG, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_064, name: Noob, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 16.03.07_065, name: Pro-Gamer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_066, name: Cheat, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_067, name: Mod, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_068, name: Server, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_069, name: Client, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_070, name: Steam, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_071, name: E-Sport, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_072, name: Combo, aliase: [ Combo-Kette ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_073, name: Combo-Kette, aliase: [], pv_monat: 10, status: Neaktivno, pv_quelle: rang }
+  - { code: 16.03.07_074, name: Headshot, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_075, name: Critical Hit, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_076, name: Endgame, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_077, name: Meta, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_078, name: Tutorial, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_079, name: Highscore, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_080, name: Easter Egg, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_081, name: Cutscene, aliase: [ Zwischensequenz ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_082, name: Lootbox, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_083, name: Mikrotransaktion, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_084, name: Crossplay, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_085, name: Splitscreen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_086, name: LAN-Party, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_087, name: Ragequit, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_088, name: Camper, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_089, name: Smurf, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_090, name: Tank, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_091, name: Healer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_092, name: DPS, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_093, name: Aggro, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_094, name: AoE, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_095, name: RNG, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_096, name: K/D-Ratio, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_097, name: Rank, aliase: [ Rangliste ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_098, name: Season, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_099, name: Remake, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.07_100, name: Remaster, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

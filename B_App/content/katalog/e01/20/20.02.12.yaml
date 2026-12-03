@@ -1,0 +1,204 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 20.02.12
+edition: "01"
+gruppe: "20"
+untergruppe: "20.02"
+frage: Nenne eine bekannte Tierfigur aus Film, Fernsehen oder Comic.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 20 Tiere & Tierwelt - prosirena verzija.xlsx#20.02
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne eine bekannte Tierfigur aus Film, Fernsehen oder Comic.
+entstanden:
+  aus: 20.02.10
+  prolaz: p1
+antworten:
+  - { code: 20.02.12_154, name: Rocket, aliase: [ Rocket Raccoon ], artikel: Figuren aus dem Marvel-Universum, pv_monat: 43200, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_004, name: Beethoven, aliase: [], artikel: Ludwig van Beethoven, pv_monat: 29070, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.12_123, name: Scrat, aliase: [], artikel: Ice Age, pv_monat: 15870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_152, name: Kleiner Onkel, aliase: [], artikel: Pippi Langstrumpf, pv_monat: 15570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_003, name: Kommissar Rex, aliase: [], pv_monat: 12045, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.12_008, name: Pluto, aliase: [], pv_monat: 11265, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.12_136, name: Moby Dick, aliase: [], artikel: Moby-Dick, pv_monat: 10680, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_011, name: Struppi, aliase: [], artikel: Tim und Struppi, pv_monat: 10005, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.12_163, name: SpongeBob, aliase: [ SpongeBob Schwammkopf ], artikel: SpongeBob Schwammkopf, pv_monat: 9810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_164, name: Patrick Star, aliase: [ Patrick ], artikel: SpongeBob Schwammkopf, pv_monat: 9810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_166, name: Mr. Krabs, aliase: [], artikel: SpongeBob Schwammkopf, pv_monat: 9810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_133, name: Jolly Jumper, aliase: [], artikel: Lucky Luke, pv_monat: 9780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_101, name: Benjamin Blümchen, aliase: [], pv_monat: 9225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_075, name: Taz, aliase: [], artikel: Die Tageszeitung, pv_monat: 7425, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_111, name: Shaun das Schaf, aliase: [], pv_monat: 7410, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_054, name: Bluey, aliase: [], pv_monat: 5790, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.12_169, name: Der kleine Maulwurf, aliase: [ Maulwurf, Krtek ], pv_monat: 5640, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_099, name: Tigger, aliase: [], artikel: Pu der Bär, pv_monat: 5625, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_006, name: Scooby-Doo, aliase: [], pv_monat: 5445, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.12_040, name: Knecht Ruprecht, aliase: [], pv_monat: 5370, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.12_069, name: Biene Maja, aliase: [], pv_monat: 5085, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_085, name: Shir Khan, aliase: [ Shere Khan ], artikel: Das Dschungelbuch (1967), pv_monat: 5010, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_096, name: Fozzie Bär, aliase: [], artikel: Die Muppet Show, pv_monat: 4890, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_098, name: Ferkel, aliase: [], artikel: Hausschwein, pv_monat: 4800, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_160, name: Peppa Wutz, aliase: [], pv_monat: 4515, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_042, name: Gromit, aliase: [], artikel: Wallace & Gromit, pv_monat: 4020, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.12_112, name: Alfred J. Kwak, aliase: [], pv_monat: 3570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_142, name: Dagobert Duck, aliase: [], pv_monat: 3525, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_061, name: Micky Maus, aliase: [ Mickey Mouse ], pv_monat: 3330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_033, name: Der gestiefelte Kater, aliase: [], pv_monat: 3240, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.12_097, name: Paddington, aliase: [ Paddington Bär ], artikel: Paddington Bär, pv_monat: 3240, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_170, name: Raupe Nimmersatt, aliase: [ Die kleine Raupe Nimmersatt ], artikel: Die kleine Raupe Nimmersatt, pv_monat: 3105, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_029, name: Kater Karlo, aliase: [], artikel: Liste der Bewohner Entenhausens, pv_monat: 3090, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.12_141, name: Daisy Duck, aliase: [], artikel: Liste der Bewohner Entenhausens, pv_monat: 3090, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_144, name: Minnie Maus, aliase: [], artikel: Liste der Bewohner Entenhausens, pv_monat: 3090, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_027, name: Hello Kitty, aliase: [], pv_monat: 2970, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.12_062, name: Donald Duck, aliase: [], pv_monat: 2910, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_064, name: Winnie Puuh, aliase: [], pv_monat: 2730, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_050, name: Krummbein, aliase: [], artikel: Tiere der Harry-Potter-Romane, pv_monat: 2580, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.12_051, name: Mrs. Norris, aliase: [], artikel: Tiere der Harry-Potter-Romane, pv_monat: 2580, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.12_001, name: Lassie, aliase: [], pv_monat: 2520, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.12_105, name: Paulchen Panther, aliase: [ Rosaroter Panther, Pink Panther ], artikel: Der rosarote Panther (Fernsehserie), pv_monat: 2520, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_110, name: Pingu, aliase: [], pv_monat: 2445, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_113, name: Po, aliase: [ Kung Fu Panda ], artikel: Kung Fu Panda, pv_monat: 2325, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_145, name: Pikachu, aliase: [], pv_monat: 2250, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_106, name: Fix und Foxi, aliase: [], pv_monat: 2145, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_108, name: Mecki, aliase: [], pv_monat: 2070, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_161, name: Skye, aliase: [], pv_monat: 2010, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_074, name: Speedy Gonzales, aliase: [], pv_monat: 1920, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_116, name: Gloria, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_038, name: Azrael, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.12_022, name: Odie, aliase: [], artikel: Garfield (Comic), pv_monat: 1575, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.12_034, name: Grinsekatze, aliase: [], artikel: Cheshire Cat, pv_monat: 1545, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.12_063, name: Bugs Bunny, aliase: [], pv_monat: 1485, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_002, name: Rin Tin Tin, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.12_094, name: Kermit, aliase: [ Kermit der Frosch ], artikel: "Kermit, der Frosch", pv_monat: 1380, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_135, name: King Kong, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_109, name: Petzi, aliase: [], pv_monat: 1335, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_171, name: Kater Mikesch, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_009, name: Goofy, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.12_028, name: Grumpy Cat, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 20.02.12_020, name: Balto, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.12_043, name: Rantanplan, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.12_084, name: Baghira, aliase: [ Bagheera ], artikel: Bagheera, pv_monat: 1035, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_072, name: Daffy Duck, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_091, name: Sebastian, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_055, name: Doraemon, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.12_127, name: Stuart Little, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_147, name: Woody Woodpecker, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_048, name: Cujo, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.12_095, name: Miss Piggy, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_119, name: Skipper, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_070, name: Tweety, aliase: [], artikel: Sylvester und Tweety (Zeichentrickfiguren), pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_071, name: Schweinchen Dick, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_149, name: Yogi Bär, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_059, name: Lady, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_155, name: Hedwig, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_026, name: Felix the Cat, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.12_158, name: Rudolph, aliase: [ Rudolph das rotnasige Rentier, Rudolf ], artikel: Rudolf, pv_monat: 570, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_159, name: Sven, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_118, name: King Julien, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_165, name: Thaddäus, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_056, name: Nyan Cat, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.12_086, name: Kaa, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_058, name: Mauzi, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.12_032, name: Simon’s Cat, aliase: [ Simons Cat ], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.12_134, name: Willy, aliase: [ Free Willy ], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_126, name: Remy, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_093, name: Iago, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_172, name: Ostwind, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_102, name: Willi, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_018, name: Strolch, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.12_104, name: Die Maus, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_088, name: Dorie, aliase: [ Dory ], artikel: Dory, pv_monat: 90, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_090, name: Fabius, aliase: [ Flounder ], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_036, name: Thomas O'Malley, aliase: [], artikel: Thomas O’Malley, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.12_153, name: Herr Nilsson, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_005, name: Hachiko, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.12_007, name: Snoopy, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.12_010, name: Idefix, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.12_012, name: Fiffi, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 20.02.12_013, name: Clifford, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.12_014, name: Pongo, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.12_015, name: Perdita, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.12_016, name: Toto, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.12_017, name: Susi, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.12_019, name: Bolt, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.12_021, name: Dug, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.12_023, name: Garfield, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.12_024, name: Tom, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.12_025, name: Sylvester, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.12_030, name: Salem, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 20.02.12_031, name: Pusheen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 20.02.12_035, name: Marie, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.12_037, name: Duchess, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.12_039, name: Snowball, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.12_041, name: Brian Griffin, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.12_044, name: Bello, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.12_045, name: Marley, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.12_046, name: Benji, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.12_047, name: Hooch, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.12_049, name: Fang, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.12_052, name: Chase, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.12_053, name: Marshall, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.12_057, name: Findus, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.12_060, name: Rex, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_065, name: Bambi, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_066, name: Simba, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_067, name: Dumbo, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_068, name: Nemo, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_073, name: Road Runner, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_076, name: Pumbaa, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_077, name: Timon, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_078, name: Nala, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_079, name: Mufasa, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_080, name: Scar, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_081, name: Zazu, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_082, name: Rafiki, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_083, name: Balu, aliase: [ Baloo ], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_087, name: King Louie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_089, name: Marlin, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_092, name: Abu, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_100, name: I-Aah, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_103, name: Flip, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_107, name: Lupo, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_114, name: Alex, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_115, name: Marty, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_117, name: Melman, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_120, name: Sid, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_121, name: Manni, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_122, name: Diego, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_124, name: Judy Hopps, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_125, name: Nick Wilde, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_128, name: Babe, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_129, name: Flipper, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_130, name: Skippy, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_131, name: Fury, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_132, name: Black Beauty, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_137, name: Klopfer, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_138, name: Jiminy Grille, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_139, name: Chip, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_140, name: Chap, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_143, name: Gustav Gans, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_146, name: Sonic, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_148, name: Jerry, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_150, name: Boo Boo, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_151, name: Kimba, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_156, name: Seidenschnabel, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_157, name: Fawkes, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_162, name: Rubble, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_167, name: Gary, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_168, name: Rabe Socke, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_173, name: Bernard, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_174, name: Bianca, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.12_175, name: Woodstock, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

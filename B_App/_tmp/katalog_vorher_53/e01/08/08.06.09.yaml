@@ -1,0 +1,97 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 08.06.09
+edition: "01"
+gruppe: "08"
+untergruppe: "08.06"
+frage: Nenne ein Süßungsmittel.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-01
+    spiel: de
+    tag: 16
+status_katalog: Spremno
+quelle: 08 Küche, Haushalt & Garten - prosirena verzija.xlsx#08.06
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne ein Süßungsmittel.
+antworten:
+  - { code: 08.06.09_001, name: Zucker, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_002, name: Honig, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_003, name: Ahornsirup, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_004, name: Agavendicksaft, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_005, name: Stevia, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_006, name: Xylit, aliase: [ Birkenzucker ], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_007, name: Erythrit, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_008, name: Brauner Zucker, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_009, name: Rohrzucker, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_010, name: Kokosblütenzucker, aliase: [ Kokosblutenzucker ], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_011, name: Traubenzucker, aliase: [ Dextrose, Glukose ], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_012, name: Fruchtzucker, aliase: [ Fruktose ], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_013, name: Reissirup, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_014, name: Dattelsirup, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_015, name: Zuckerrübensirup, aliase: [ Zuckerrubensirup ], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_016, name: Melasse, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 08.06.09_017, name: Birkenzucker, aliase: [], pv_monat: 1254, status: Neaktivno, pv_quelle: rang }
+  - { code: 08.06.09_018, name: Süßstoff, aliase: [ Süßungsmittel, Sussungsmittel, Sussstoff ], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_019, name: Saccharin, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_020, name: Aspartam, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_021, name: Sukralose, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_022, name: Maltit, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_023, name: Sorbit, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_024, name: Glukosesirup, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_025, name: Invertzuckersirup, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_026, name: Puderzucker, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_027, name: Vanillezucker, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_028, name: Kandiszucker, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 08.06.09_029, name: Karamellsirup, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_030, name: Dattelpaste, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_031, name: Weißer Zucker, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_032, name: Haushaltszucker, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_033, name: Kristallzucker, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_034, name: Raffinade, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_035, name: Rohrohrzucker, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_036, name: Vollrohrzucker, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_037, name: Muscovado, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_038, name: Palmblütenzucker, aliase: [ Palmblutenzucker ], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_039, name: Palmzucker, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_040, name: Gelierzucker, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_041, name: Hagelzucker, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_042, name: Würfelzucker, aliase: [ Wurfelzucker ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_043, name: Milchzucker, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_044, name: Laktose, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_045, name: Malzzucker, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_046, name: Maltose, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_047, name: Apfeldicksaft, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_048, name: Birnendicksaft, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_049, name: Traubensirup, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_050, name: Maissirup, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_051, name: Fruktosesirup, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_052, name: Gerstenmalz, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_053, name: Malzextrakt, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_054, name: Yaconsirup, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_055, name: Acesulfam K, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_056, name: Cyclamat, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_057, name: Thaumatin, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_058, name: Neohesperidin, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_059, name: Isomalt, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_060, name: Mannit, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_061, name: Laktit, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_062, name: Allulose, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_063, name: Datteln, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_064, name: Dattelzucker, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_065, name: Rosinen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_066, name: Apfelmus, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 08.06.09_067, name: Bananenmus, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

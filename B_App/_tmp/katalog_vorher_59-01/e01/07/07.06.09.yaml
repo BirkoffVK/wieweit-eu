@@ -1,0 +1,95 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 07.06.09
+edition: "01"
+gruppe: "07"
+untergruppe: "07.06"
+frage: Nenne einen Beruf in der Spieleentwicklung (Gaming-Branche).
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 07 Berufe & Arbeitswelt - prosirena verzija.xlsx#07.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 5
+frage_quelle: Nenne einen Beruf in der Spieleentwicklung (Gaming-Branche).
+antworten:
+  - { code: 07.06.09_047, name: Synchronsprecher, aliase: [], pv_monat: 4485, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.06.09_046, name: Komponist, aliase: [], pv_monat: 2760, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.06.09_049, name: Übersetzer, aliase: [ Ubersetzer ], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.06.09_064, name: Programmierer, aliase: [], artikel: Softwareentwickler, pv_monat: 1050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.06.09_002, name: Spieleentwickler, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.06.09_067, name: Designer, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.06.09_065, name: Grafiker, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.06.09_030, name: Art-Director, aliase: [], artikel: Artdirector, pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.06.09_031, name: Creative-Director, aliase: [], artikel: Creative Director, pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.06.09_017, name: UX-Designer, aliase: [], artikel: User Experience, pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.06.09_001, name: Game-Designer, aliase: [], artikel: Game Designer, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.06.09_061, name: Spieledesigner, aliase: [], artikel: Game-Design, pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.06.09_005, name: Level-Designer, aliase: [], artikel: Leveldesign, pv_monat: 75, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.06.09_003, name: Gameplay-Programmierer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_004, name: Game-Programmierer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_006, name: Game-Artist, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_007, name: 3D-Artist, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_008, name: Concept-Artist, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_009, name: Technical Artist, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_010, name: Animator, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.06.09_011, name: Sound-Designer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_012, name: Narrative-Designer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 07.06.09_013, name: Quest-Designer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 07.06.09_014, name: Game-Producer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_015, name: QA-Tester, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_016, name: UI-Designer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_018, name: Engine-Programmierer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_019, name: Multiplayer-Programmierer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_020, name: Game-Writer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_021, name: Community-Manager, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_022, name: 2D-Artist, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_023, name: Character-Artist, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_024, name: Environment-Artist, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_025, name: VFX-Artist, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_026, name: Lighting-Artist, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_027, name: Texture-Artist, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_028, name: Rigger, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.06.09_029, name: Motion-Capture-Artist, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_032, name: Game-Director, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_033, name: Technical-Director, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_034, name: Lead-Designer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_035, name: Combat-Designer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_036, name: System-Designer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_037, name: Economy-Designer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_038, name: Monetization-Manager, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_039, name: Grafikprogrammierer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_040, name: KI-Programmierer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_041, name: Audio-Programmierer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_042, name: Tools-Programmierer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_043, name: Network-Engineer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_044, name: Backend-Entwickler, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_045, name: DevOps-Engineer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_048, name: Lokalisierungsmanager, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_050, name: Spieletester, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_051, name: Release-Manager, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_052, name: Publishing-Manager, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_053, name: Marketing-Manager Gaming, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_054, name: PR-Manager Gaming, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_055, name: E-Sport-Manager, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_056, name: Streamer, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.06.09_057, name: Spielejournalist, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_058, name: Data-Analyst Gaming, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.06.09_059, name: Game-Developer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 07.06.09_060, name: Spieleprogrammierer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 07.06.09_062, name: Game-Tester, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 07.06.09_063, name: Tester, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 07.06.09_066, name: Entwickler, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 07.06.09_068, name: Producer, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 07.06.09_069, name: 3D-Modellierer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

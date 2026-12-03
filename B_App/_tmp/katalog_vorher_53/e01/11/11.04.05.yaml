@@ -1,0 +1,88 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 11.04.05
+edition: "01"
+gruppe: "11"
+untergruppe: "11.04"
+frage: Nenne ein Hausmittel gegen Magenbeschwerden oder Übelkeit.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 11 Gesundheit, Medizin & Körperpflege - prosirena verzija.xlsx#11.04
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne ein Hausmittel gegen Magenbeschwerden oder Übelkeit.
+antworten:
+  - { code: 11.04.05_001, name: Kamillentee, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_002, name: Fencheltee, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_003, name: Pfefferminztee, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_004, name: Kümmeltee, aliase: [ Kummeltee ], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_005, name: Anistee, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_006, name: Ingwertee, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_007, name: Melissentee, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_008, name: Fenchel-Anis-Kümmel-Tee, aliase: [ Fenchel-Anis-Kummel-Tee ], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_009, name: Wärmflasche, aliase: [ Warmflasche ], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_010, name: Ruhe, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_011, name: Leichte Kost, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_012, name: Zwieback, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_013, name: Banane, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_014, name: Reis, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_015, name: Haferbrei, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_016, name: Haferschleim, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_017, name: Geriebener Apfel, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 11.04.05_018, name: Kartoffelbrei, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_019, name: Kleine Mahlzeiten, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_020, name: Ausreichend trinken, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_021, name: Kräutertee, aliase: [ Krautertee ], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_022, name: Stilles Wasser, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_023, name: Elektrolytlösung, aliase: [ Elektrolytlosung ], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_024, name: Salzstangen, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 11.04.05_025, name: Schonkost, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_026, name: Magenfreundliche Suppe, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_027, name: Warme Brühe, aliase: [ Warme Bruhe ], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_028, name: Ingwerwasser, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_029, name: Haferflocken, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_030, name: Karottensuppe, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_031, name: Morosche Karottensuppe, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_032, name: Heilerde, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_033, name: Natron, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_034, name: Bitterstoffe, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_035, name: Schwedenbitter, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_036, name: Wermuttee, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_037, name: Schafgarbentee, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_038, name: Salbeitee, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_039, name: Schwarzer Tee, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_040, name: Cola, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_041, name: Cola und Salzstangen, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_042, name: Kartoffelsaft, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_043, name: Leinsamen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_044, name: Flohsamenschalen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_045, name: Weißbrot, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_046, name: Toastbrot, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_047, name: Knäckebrot, aliase: [ Knackebrot ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_048, name: Gekochte Kartoffeln, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_049, name: Gemüsebrühe, aliase: [ Gemusebruhe ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_050, name: Hühnerbrühe, aliase: [ Huhnerbruhe ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_051, name: Kirschkernkissen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_052, name: Bauchmassage, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_053, name: Frische Luft, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_054, name: Spaziergang, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_055, name: Ingwer kauen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_056, name: Kümmel kauen, aliase: [ Kummel kauen ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_057, name: Fenchelsamen kauen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_058, name: Apfelessig, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_059, name: Mandelmilch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_060, name: Mandeln kauen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_061, name: Kamillenblüten, aliase: [ Kamillenbluten ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.05_062, name: Wärmekissen, aliase: [ Warmekissen ], pv_monat: 10, status: Aktivno, pv_quelle: rang }

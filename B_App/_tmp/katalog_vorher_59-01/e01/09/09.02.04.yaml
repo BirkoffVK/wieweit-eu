@@ -1,0 +1,96 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 09.02.04
+edition: "01"
+gruppe: "09"
+untergruppe: "09.02"
+frage: Nenne ein Milchprodukt aus dem Kühlregal.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 09 Essen, Trinken & Supermarkt - prosirena verzija.xlsx#09.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne ein Milchprodukt aus dem Kühlregal.
+antworten:
+  - { code: 09.02.04_010, name: Skyr, aliase: [], pv_monat: 14265, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_009, name: Kefir, aliase: [], pv_monat: 10530, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_043, name: Ghee, aliase: [], pv_monat: 7560, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_050, name: Magerquark, aliase: [], artikel: Quark (Milchprodukt), pv_monat: 4980, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_051, name: Speisequark, aliase: [], artikel: Quark (Milchprodukt), pv_monat: 4980, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_053, name: Sahnequark, aliase: [], artikel: Quark (Milchprodukt), pv_monat: 4980, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_042, name: Butterschmalz, aliase: [], pv_monat: 4920, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_021, name: Mascarpone, aliase: [], pv_monat: 4830, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_022, name: Ricotta, aliase: [], pv_monat: 4560, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_012, name: Hüttenkäse, aliase: [ Huttenkase ], pv_monat: 4260, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_054, name: Körniger Frischkäse, aliase: [ Korniger Frischkase ], artikel: Hüttenkäse, pv_monat: 4260, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_002, name: Joghurt, aliase: [], pv_monat: 3915, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_019, name: Trinkjoghurt, aliase: [], artikel: Joghurt, pv_monat: 3915, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_026, name: Fruchtjoghurt, aliase: [], artikel: Joghurt, pv_monat: 3915, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_044, name: Naturjoghurt, aliase: [], artikel: Joghurt, pv_monat: 3915, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_045, name: Sahnejoghurt, aliase: [], artikel: Joghurt, pv_monat: 3915, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_001, name: Milch, aliase: [], pv_monat: 3510, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_027, name: Vollmilch, aliase: [], artikel: Milch, pv_monat: 3510, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_028, name: Fettarme Milch, aliase: [], artikel: Milch, pv_monat: 3510, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_029, name: Frischmilch, aliase: [], artikel: Milch, pv_monat: 3510, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_015, name: Kondensmilch, aliase: [], pv_monat: 3465, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_024, name: Käse, aliase: [ Kase ], pv_monat: 3420, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_007, name: Butter, aliase: [], pv_monat: 3315, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_039, name: Kräuterbutter, aliase: [ Krauterbutter ], artikel: Butter, pv_monat: 3315, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_040, name: Süßrahmbutter, aliase: [ Sussrahmbutter ], artikel: Butter, pv_monat: 3315, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_041, name: Sauerrahmbutter, aliase: [], artikel: Butter, pv_monat: 3315, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_056, name: Feta, aliase: [], pv_monat: 3270, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_005, name: Schmand, aliase: [], pv_monat: 3120, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_023, name: Sauerrahm, aliase: [], artikel: Schmand, pv_monat: 3120, pv_quelle: wiki, status: Neaktivno }
+  - { code: 09.02.04_055, name: Mozzarella, aliase: [], pv_monat: 3000, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_017, name: Kakao, aliase: [], pv_monat: 2820, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_014, name: Saure Sahne, aliase: [ Sauerrahm ], artikel: Rahm, pv_monat: 2730, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_038, name: Süße Sahne, aliase: [ Susse Sahne ], artikel: Rahm, pv_monat: 2730, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_068, name: Rahm, aliase: [], pv_monat: 2730, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.02.04_011, name: Frischkäse, aliase: [ Frischkase ], pv_monat: 2715, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_057, name: Schmelzkäse, aliase: [ Schmelzkase ], pv_monat: 2550, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_020, name: Molke, aliase: [], pv_monat: 2505, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 09.02.04_018, name: Ayran, aliase: [], pv_monat: 2445, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_006, name: Crème fraîche, aliase: [], pv_monat: 2430, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_008, name: Buttermilch, aliase: [], pv_monat: 2385, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_016, name: Milchreis, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_063, name: Milchschnitte, aliase: [], artikel: Milch-Schnitte, pv_monat: 1665, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_058, name: Pudding, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_060, name: Sahnepudding, aliase: [], artikel: Pudding, pv_monat: 1590, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_013, name: Dickmilch, aliase: [], pv_monat: 1575, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 09.02.04_035, name: Schlagsahne, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_064, name: Kinder Pingui, aliase: [], artikel: Kinder Pinguí, pv_monat: 1455, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_047, name: Lassi, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_030, name: H-Milch, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_031, name: Heumilch, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_048, name: Schwedenmilch, aliase: [], artikel: Filmjölk, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_033, name: Ziegenmilch, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_032, name: Vorzugsmilch, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_037, name: Kaffeesahne, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_065, name: Eiskaffee, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_034, name: Schafsmilch, aliase: [], artikel: Schafmilch, pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_061, name: Quarkspeise, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.04_003, name: Quark, aliase: [ Topfen ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.02.04_004, name: Sahne, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.02.04_025, name: Griechischer Joghurt, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.02.04_036, name: Kochsahne, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.04_046, name: Kefir-Drink, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.04_049, name: Sauermilch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.02.04_052, name: Kräuterquark, aliase: [ Krauterquark ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.04_059, name: Grießpudding, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.04_062, name: Fruchtquark, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.04_066, name: Vanillemilch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.04_067, name: Erdbeermilch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.04_069, name: Schokomilch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.02.04_070, name: Joghurtdrink, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

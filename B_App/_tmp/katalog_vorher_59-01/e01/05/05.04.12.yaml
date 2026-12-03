@@ -1,0 +1,229 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 05.04.12
+edition: "01"
+gruppe: "05"
+untergruppe: "05.04"
+frage: Nenne ein berühmtes Schloss oder eine Burg in Europa.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 05 Urlaub & Reisen - prosirena verzija.xlsx#05.04
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne ein berühmtes Schloss oder eine Burg in Europa.
+entstanden:
+  aus: 05.04.03
+  prolaz: p1
+antworten:
+  - { code: 05.04.12_001, name: Schloss Neuschwanstein, aliase: [], pv_monat: 20400, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_199, name: Kehlsteinhaus, aliase: [], pv_monat: 13620, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_100, name: Alhambra, aliase: [], pv_monat: 12945, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_096, name: Schloss Versailles, aliase: [], pv_monat: 12390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_002, name: Schloss Schönbrunn, aliase: [ Schloss Schonbrunn ], pv_monat: 11310, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_003, name: Burg Eltz, aliase: [], pv_monat: 10830, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_004, name: Burg Hohenzollern, aliase: [], pv_monat: 10440, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_126, name: Castel Sant'Angelo, aliase: [ Engelsburg ], artikel: Engelsburg, pv_monat: 9600, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_005, name: Wartburg, aliase: [], pv_monat: 9495, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_006, name: Schloss Belvedere, aliase: [], pv_monat: 7425, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_007, name: Schloss Sanssouci, aliase: [], pv_monat: 7380, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_103, name: Buckingham Palace, aliase: [], pv_monat: 7170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_109, name: Tower of London, aliase: [], pv_monat: 6795, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_200, name: Dresdner Zwinger, aliase: [ Zwinger ], artikel: Zwinger (Dresden), pv_monat: 6705, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_008, name: Hofburg Wien, aliase: [], artikel: Hofburg, pv_monat: 6285, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_125, name: Castel del Monte, aliase: [], pv_monat: 6240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_009, name: Schloss Drachenburg, aliase: [], pv_monat: 6120, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_010, name: Schloss Nymphenburg, aliase: [], pv_monat: 6030, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_011, name: Heidelberger Schloss, aliase: [], pv_monat: 6000, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_097, name: Windsor Castle, aliase: [], pv_monat: 5610, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_012, name: Schweriner Schloss, aliase: [], pv_monat: 5280, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_092, name: Schloss Bellevue, aliase: [], pv_monat: 4950, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_073, name: Festung Königstein, aliase: [ Festung Konigstein ], pv_monat: 4815, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_104, name: Schloss Bran, aliase: [ Dracula-Schloss ], pv_monat: 4755, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_128, name: Schloss Miramare, aliase: [], pv_monat: 4650, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_102, name: Prager Burg, aliase: [], pv_monat: 4605, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_116, name: Carcassonne, aliase: [ Cité von Carcassonne ], pv_monat: 4560, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_013, name: Schloss Charlottenburg, aliase: [], pv_monat: 4545, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_014, name: Schloss Linderhof, aliase: [], pv_monat: 4530, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_095, name: Münchner Residenz, aliase: [], pv_monat: 4140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_045, name: Würzburger Residenz, aliase: [ Wurzburger Residenz ], pv_monat: 3975, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_184, name: Hambacher Schloss, aliase: [], pv_monat: 3960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_015, name: Reichsburg Cochem, aliase: [], pv_monat: 3900, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_159, name: Balmoral Castle, aliase: [], pv_monat: 3375, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_016, name: Nürnberger Burg, aliase: [ Nurnberger Burg ], pv_monat: 3360, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_138, name: Marienburg Malbork, aliase: [ Ordensburg Marienburg, Malbork ], artikel: Malbork, pv_monat: 3150, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_088, name: Schloss Habsburg, aliase: [], artikel: Habsburg (Burg), pv_monat: 3060, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_098, name: Schloss Chambord, aliase: [], pv_monat: 3015, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_034, name: Schloss Hohenschwangau, aliase: [], pv_monat: 2850, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_071, name: Schloss Wernigerode, aliase: [], pv_monat: 2790, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_183, name: Burg Trifels, aliase: [], artikel: Reichsburg Trifels, pv_monat: 2625, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_094, name: Residenzschloss Dresden, aliase: [], pv_monat: 2520, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_017, name: Festung Hohensalzburg, aliase: [], pv_monat: 2415, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_047, name: Veste Coburg, aliase: [], pv_monat: 2280, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_041, name: Schloss Sigmaringen, aliase: [], pv_monat: 2265, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_185, name: Burg Hohenwerfen, aliase: [], artikel: Festung Hohenwerfen, pv_monat: 2205, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_170, name: Kensington Palace, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_169, name: Hampton Court Palace, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_018, name: Burg Kreuzenstein, aliase: [], pv_monat: 2010, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_050, name: Schloss Schleißheim, aliase: [], artikel: Schlossanlage Schleißheim, pv_monat: 2010, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_064, name: Schloss Gottorf, aliase: [], pv_monat: 1995, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_019, name: Marksburg, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.04.12_020, name: Burg Hochosterwitz, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_056, name: Schloss Nordkirchen, aliase: [], pv_monat: 1965, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_140, name: Burgpalast Budapest, aliase: [ Budaer Burg ], artikel: Burgpalast, pv_monat: 1935, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_165, name: Highclere Castle, aliase: [], pv_monat: 1935, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_068, name: Schloss Wilhelmshöhe, aliase: [ Schloss Wilhelmshohe ], pv_monat: 1920, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_127, name: Königspalast Caserta, aliase: [ Reggia di Caserta ], artikel: Schloss Caserta, pv_monat: 1890, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_076, name: Schloss Friedenstein, aliase: [], pv_monat: 1875, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_046, name: Festung Marienberg, aliase: [], pv_monat: 1845, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_069, name: Schloss Cecilienhof, aliase: [], artikel: Cecilienhof, pv_monat: 1800, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_124, name: Castello Sforzesco, aliase: [], pv_monat: 1770, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_141, name: Schloss Gödöllő, aliase: [], pv_monat: 1740, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_164, name: Alnwick Castle, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_186, name: Schloss Hof, aliase: [], pv_monat: 1695, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_106, name: Schloss Fontainebleau, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_180, name: Schloss Stolzenfels, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_055, name: Schloss Benrath, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_070, name: Schloss Rheinsberg, aliase: [], pv_monat: 1635, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_152, name: Winterpalast, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_158, name: Eilean Donan Castle, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_021, name: Schloss Pillnitz, aliase: [], pv_monat: 1530, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_022, name: Schloss Mirabell, aliase: [], pv_monat: 1530, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_084, name: Schloss Vaduz, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_093, name: Burg Liechtenstein, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_037, name: Schloss Solitude, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_101, name: Edinburgh Castle, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_179, name: Burg Pfalzgrafenstein, aliase: [ Pfalzgrafenstein ], pv_monat: 1455, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_052, name: Schloss Johannisburg, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_058, name: Burg Altena, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_155, name: Bamburgh Castle, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_040, name: Schloss Karlsruhe, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_066, name: Schloss Braunfels, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_079, name: Schloss Laxenburg, aliase: [], artikel: Schlösser von Laxenburg, pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_038, name: Schloss Schwetzingen, aliase: [], pv_monat: 1395, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_187, name: Schloss Babelsberg, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_142, name: Burg Hunedoara, aliase: [ Burg Corvin ], pv_monat: 1365, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_061, name: Schloss Bückeburg, aliase: [ Schloss Buckeburg ], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_023, name: Schloss Chillon, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_075, name: Schloss Colditz, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_090, name: Schloss Tarasp, aliase: [], pv_monat: 1275, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_042, name: Burg Meersburg, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_099, name: Schloss Chenonceau, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_151, name: Katharinenpalast, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_024, name: Schloss Ambras, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_122, name: Pena-Palast, aliase: [ Palácio da Pena ], artikel: Schloss Pena, pv_monat: 1185, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_132, name: Burg Karlštejn, aliase: [ Burg Karlstein ], pv_monat: 1185, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_051, name: Schloss Mespelbrunn, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_135, name: Zipser Burg, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_107, name: Schloss Peterhof, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_188, name: Schloss Herrenhausen, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_108, name: Schloss Kronborg, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_044, name: Burg Teck, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_134, name: Schloss Hluboká, aliase: [ Schloss Frauenberg ], artikel: Schloss Hluboká nad Vltavou, pv_monat: 1065, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_057, name: Schloss Moyland, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_110, name: Schloss Chantilly, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_115, name: Schloss Vaux-le-Vicomte, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_123, name: Castelo de São Jorge, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_177, name: Burg Katz, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_181, name: Burg Rheinstein, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_111, name: Schloss Amboise, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_157, name: Stirling Castle, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_175, name: Burg Rheinfels, aliase: [], pv_monat: 945, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_193, name: Burg Giebichenstein, aliase: [], pv_monat: 945, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_080, name: Schloss Grafenegg, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_049, name: Burg Trausnitz, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_146, name: Schloss Rosenborg, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_147, name: Schloss Drottningholm, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_148, name: Schloss Gripsholm, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_194, name: Schloss Hartenfels, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_171, name: Burg Gravensteen, aliase: [], artikel: Gravensteen, pv_monat: 855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_043, name: Burg Hohenneuffen, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_119, name: El Escorial, aliase: [ Escorial ], pv_monat: 795, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_053, name: Burg Satzvey, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_133, name: Schloss Krumau, aliase: [ Schloss Český Krumlov ], artikel: Schloss Český Krumlov, pv_monat: 765, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_160, name: Urquhart Castle, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_039, name: Schloss Bruchsal, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_083, name: Burg Forchtenstein, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_077, name: Schloss Hellbrunn, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_198, name: Burg Rötteln, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_062, name: Schloss Hämelschenburg, aliase: [ Schloss Hamelschenburg ], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_025, name: Schloss Lenzburg, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_060, name: Schloss Celle, aliase: [], artikel: Celler Schloss, pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_112, name: Schloss Blois, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_161, name: Caernarfon Castle, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_182, name: Burg Lahneck, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_190, name: Schloss Güstrow, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_065, name: Schloss Ahrensburg, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_143, name: Wasserburg Trakai, aliase: [ Burg Trakai ], pv_monat: 555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_191, name: Schloss Wolfenbüttel, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_139, name: Königsschloss Warschau, aliase: [], artikel: Warschauer Schloss, pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_144, name: Schloss Frederiksborg, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_174, name: Burg Vianden, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_178, name: Burg Maus, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_189, name: Schloss Weikersheim, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_091, name: Burgen von Bellinzona, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_156, name: Dover Castle, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_163, name: Cardiff Castle, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_195, name: Schloss Wörlitz, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_129, name: Castel Nuovo, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_196, name: Schloss Branitz, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_153, name: Warwick Castle, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_026, name: Schloss Thun, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_089, name: Schloss Kyburg, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_173, name: Schloss Het Loo, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_121, name: Alcázar von Segovia, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_168, name: Dublin Castle, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_162, name: Conwy Castle, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_027, name: Schloss Hallwyl, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_145, name: Schloss Egeskov, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_086, name: Schloss Schadau, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_113, name: Schloss Azay-le-Rideau, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_166, name: Blarney Castle, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_087, name: Schloss Burgdorf, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_154, name: Leeds Castle, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_114, name: Schloss Villandry, aliase: [], artikel: Château de Villandry, pv_monat: 225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_149, name: Schloss Kalmar, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_028, name: Schloss Oberhofen, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_136, name: Burg Bojnice, aliase: [ Schloss Bojnice ], artikel: Schloss Bojnice, pv_monat: 210, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_167, name: Kilkenny Castle, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_085, name: Schloss Spiez, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.12_172, name: Muiderslot, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_029, name: Schloss Herrenchiemsee, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.04.12_030, name: Schloss Moritzburg, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.04.12_031, name: Schloss Eggenberg, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.04.12_032, name: Schloss Gruyères, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 05.04.12_033, name: Burg Rapperswil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.12_035, name: Schloss Lichtenstein, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.04.12_036, name: Schloss Ludwigsburg, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.04.12_048, name: Burg Burghausen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.04.12_054, name: Schloss Augustusburg, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.04.12_059, name: Schloss Marienburg, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.04.12_063, name: Schloss Glücksburg, aliase: [ Schloss Glucksburg ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.04.12_067, name: Schloss Marburg, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.04.12_072, name: Burg Falkenstein, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.04.12_074, name: Albrechtsburg Meißen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.12_078, name: Schloss Esterházy, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.04.12_081, name: Burg Riegersburg, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.12_082, name: Burg Aggstein, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.12_105, name: Schloss Peles, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_117, name: Papstpalast Avignon, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_118, name: Königspalast Madrid, aliase: [ Palacio Real ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_120, name: Alcázar von Sevilla, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_130, name: Burg Bled, aliase: [ Bleder Burg ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_131, name: Burg Predjama, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_137, name: Wawel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_150, name: Burg Olavinlinna, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_176, name: Burg Reichenstein, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_192, name: Leuchtenburg, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.12_197, name: Burg Stahleck, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

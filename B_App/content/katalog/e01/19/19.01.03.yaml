@@ -20,23 +20,27 @@ freigabe: true
 status_katalog: Spremno
 quelle: 19 Sportarten, Olympia & Wettkämpfe - prosirena verzija.xlsx#19.01
 stand: 2026-11-27
-pv_zeitraum: null
+pv_zeitraum: 60 dana do 2026-12-02
 leichtigkeit: 8
 frage_quelle: Nenne eine Wassersportart bei Olympia.
 antworten:
-  - { code: 19.01.03_001, name: Schwimmen, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
-  - { code: 19.01.03_002, name: Wasserball, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
-  - { code: 19.01.03_003, name: Rudern, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
-  - { code: 19.01.03_004, name: Kanurennsport, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
-  - { code: 19.01.03_005, name: Kanuslalom, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
-  - { code: 19.01.03_006, name: Segeln, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
-  - { code: 19.01.03_007, name: Wasserspringen, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
-  - { code: 19.01.03_008, name: Synchronschwimmen, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
-  - { code: 19.01.03_009, name: Freiwasserschwimmen, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang, jackpot: true }
-  - { code: 19.01.03_010, name: Surfen, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
-  - { code: 19.01.03_011, name: Kitesurfen, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang, jackpot: true }
-  - { code: 19.01.03_012, name: Windsurfen, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
-  - { code: 19.01.03_013, name: Turmspringen, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
-  - { code: 19.01.03_014, name: Kunstspringen, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
-  - { code: 19.01.03_015, name: Kajak, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
-  - { code: 19.01.03_016, name: Canadier, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 19.01.03_011, name: Kitesurfen, aliase: [], pv_monat: 1455, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 19.01.03_002, name: Wasserball, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.03_010, name: Surfen, aliase: [], artikel: Wellenreiten, pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.03_019, name: Wellenreiten, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.03_003, name: Rudern, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.03_007, name: Wasserspringen, aliase: [], pv_monat: 1035, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.03_014, name: Kunstspringen, aliase: [], artikel: Wasserspringen, pv_monat: 1035, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.03_001, name: Schwimmen, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.03_015, name: Kajak, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.03_006, name: Segeln, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.03_017, name: Kanu, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.03_012, name: Windsurfen, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.03_008, name: Synchronschwimmen, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.03_009, name: Freiwasserschwimmen, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 19.01.03_016, name: Canadier, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.03_004, name: Kanurennsport, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.03_005, name: Kanuslalom, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.03_013, name: Turmspringen, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.01.03_018, name: Kunstschwimmen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 19.01.03_020, name: Kajak-Cross, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

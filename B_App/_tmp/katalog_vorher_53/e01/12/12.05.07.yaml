@@ -1,0 +1,93 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 12.05.07
+edition: "01"
+gruppe: "12"
+untergruppe: "12.05"
+frage: Nenne eine Uhrenart oder einen Teil einer Armbanduhr.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2027-01-14
+    spiel: de
+    tag: 60
+status_katalog: Spremno
+quelle: 12 Kleidung, Schuhe & Mode - prosirena verzija.xlsx#12.05
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 8
+frage_quelle: Nenne eine Uhrenart oder einen Teil einer Armbanduhr.
+antworten:
+  - { code: 12.05.07_001, name: Armbanduhr, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_002, name: Quarzuhr, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_003, name: Automatikuhr, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_004, name: Mechanische Uhr, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_005, name: Smartwatch, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_006, name: Digitaluhr, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_007, name: Analoguhr, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_008, name: Chronograph, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_009, name: Taucheruhr, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_010, name: Fliegeruhr, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_011, name: Sportuhr, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_012, name: Luxusuhr, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_013, name: Uhrgehäuse, aliase: [ Uhrgehause ], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_014, name: Zifferblatt, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_015, name: Zeiger, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_016, name: Stundenzeiger, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_017, name: Minutenzeiger, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_018, name: Sekundenzeiger, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_019, name: Uhrglas, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_020, name: Krone, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_021, name: Lünette, aliase: [ Lunette ], pv_monat: 567, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 12.05.07_022, name: Uhrarmband, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_023, name: Schließe, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_024, name: Federsteg, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 12.05.07_025, name: Datumsanzeige, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_026, name: Uhrwerk, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_027, name: Batterie, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_028, name: Rotor, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_029, name: Gehäuseboden, aliase: [ Gehauseboden ], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_030, name: Taschenuhr, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_031, name: Solaruhr, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_032, name: Funkuhr, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_033, name: Handaufzugsuhr, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_034, name: Dresswatch, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_035, name: Feld-Uhr, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_036, name: GMT-Uhr, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_037, name: Weltzeituhr, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_038, name: Skelettuhr, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_039, name: Kinderuhr, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_040, name: Damenarmbanduhr, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_041, name: Herrenarmbanduhr, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_042, name: Fitnessuhr, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_043, name: Pulsuhr, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_044, name: Laufuhr, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_045, name: Stoppuhr, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_046, name: Kaliber, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_047, name: Unruh, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_048, name: Spiralfeder, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_049, name: Zahnrad, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_050, name: Drücker, aliase: [ Drucker ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_051, name: Saphirglas, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_052, name: Mineralglas, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_053, name: Dornschließe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_054, name: Faltschließe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_055, name: Lederarmband, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_056, name: Metallarmband, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_057, name: Edelstahlarmband, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_058, name: Milanaise-Armband, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_059, name: Nato-Strap, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_060, name: Index, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_061, name: Leuchtmasse, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_062, name: Dichtung, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.07_063, name: Bandanstoß, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

@@ -20,15 +20,21 @@ freigabe: true
 status_katalog: Spremno
 quelle: 06 Handwerk, Bau & Renovierung - prosirena verzija.xlsx#06.04
 stand: 2026-11-27
-pv_zeitraum: 60 dana do 2026-11-19
+pv_zeitraum: 60 dana do 2026-12-02
 leichtigkeit: 7
 frage_quelle: Nenne ein typisches Kleinteil aus dem Baumarkt (Schrauben & Zubehör).
 antworten:
   - { code: 06.04.04_036, name: Schraube, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.04_099, name: Holzschraube, aliase: [], artikel: Schraube, pv_monat: 1860, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.04.04_095, name: Magnet, aliase: [], pv_monat: 1740, pv_quelle: wiki, status: Aktivno, neu: p1 }
   - { code: 06.04.04_027, name: Gewindestange, aliase: [], artikel: Gewinde, pv_monat: 1605, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.04_083, name: Aderendhülse, aliase: [ Aderendhulse ], pv_monat: 1515, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.04_065, name: Winkel, aliase: [], pv_monat: 1485, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.04_067, name: Scharnier, aliase: [], pv_monat: 1455, pv_quelle: wiki, status: Aktivno }
   - { code: 06.04.04_033, name: Blindniete, aliase: [], artikel: Niet, pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
   - { code: 06.04.04_034, name: Hohlniete, aliase: [], artikel: Niet, pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
   - { code: 06.04.04_001, name: Mutter, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.04_060, name: Dübel, aliase: [ Dubel ], pv_monat: 1185, pv_quelle: wiki, status: Aktivno }
   - { code: 06.04.04_002, name: Sechskantmutter, aliase: [], artikel: Mutter (Technik), pv_monat: 900, pv_quelle: wiki, status: Aktivno }
   - { code: 06.04.04_003, name: Flügelmutter, aliase: [ Flugelmutter ], artikel: Mutter (Technik), pv_monat: 900, pv_quelle: wiki, status: Aktivno }
   - { code: 06.04.04_004, name: Hutmutter, aliase: [], artikel: Mutter (Technik), pv_monat: 900, pv_quelle: wiki, status: Aktivno }
@@ -36,74 +42,86 @@ antworten:
   - { code: 06.04.04_008, name: Vierkantmutter, aliase: [], artikel: Mutter (Technik), pv_monat: 900, pv_quelle: wiki, status: Aktivno }
   - { code: 06.04.04_009, name: Einschlagmutter, aliase: [], artikel: Mutter (Technik), pv_monat: 900, pv_quelle: wiki, status: Aktivno }
   - { code: 06.04.04_038, name: Tackerklammer, aliase: [], artikel: Heftklammer, pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.04_052, name: Kontermutter, aliase: [], artikel: Mutter (Technik), pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.04_055, name: Kronenmutter, aliase: [], artikel: Mutter (Technik), pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.04_056, name: Rändelmutter, aliase: [ Randelmutter ], artikel: Mutter (Technik), pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.04_058, name: Nutenstein, aliase: [], artikel: Mutter (Technik), pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.04_100, name: Schraubenmutter, aliase: [], artikel: Mutter (Technik), pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
   - { code: 06.04.04_037, name: Nagel, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
   - { code: 06.04.04_050, name: O-Ring, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
   - { code: 06.04.04_043, name: Karabinerhaken, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno, jackpot: true }
   - { code: 06.04.04_013, name: Federring, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.04_088, name: Seil, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
   - { code: 06.04.04_010, name: Unterlegscheibe, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
   - { code: 06.04.04_011, name: Beilagscheibe, aliase: [], artikel: Unterlegscheibe, pv_monat: 690, pv_quelle: wiki, status: Aktivno }
   - { code: 06.04.04_012, name: Karosseriescheibe, aliase: [], artikel: Unterlegscheibe, pv_monat: 690, pv_quelle: wiki, status: Aktivno }
   - { code: 06.04.04_019, name: Sicherungsring, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno }
   - { code: 06.04.04_017, name: Sprengring, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.04_061, name: Kabelbinder, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.04_098, name: Knopf, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
   - { code: 06.04.04_044, name: Schäkel, aliase: [ Schakel ], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.04_085, name: Reißzwecke, aliase: [ Heftzwecke ], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
   - { code: 06.04.04_020, name: Splint, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
   - { code: 06.04.04_049, name: Dichtung, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.04_086, name: Draht, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.04.04_082, name: Schrumpfschlauch, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.04_076, name: Kettenglied, aliase: [], artikel: Kette, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.04_087, name: Kette, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.04.04_090, name: Öse, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
   - { code: 06.04.04_026, name: Spannstift, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno }
   - { code: 06.04.04_025, name: Zylinderstift, aliase: [], artikel: Stift (Maschinenbau), pv_monat: 210, pv_quelle: wiki, status: Aktivno }
   - { code: 06.04.04_029, name: Rampamuffe, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.04_062, name: Schlauchschelle, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.04_094, name: Vorhängeschloss, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
   - { code: 06.04.04_048, name: Scheibe, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.04_075, name: Spannschloss, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.04_063, name: Rohrschelle, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
   - { code: 06.04.04_047, name: Seilklemme, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.04_057, name: Käfigmutter, aliase: [ Kafigmutter ], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.04_073, name: Türpuffer, aliase: [ Turpuffer ], artikel: Türstopper, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.04_077, name: Notglied, aliase: [], artikel: Maillon Rapide, pv_monat: 75, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.04_064, name: Kabelschelle, aliase: [], artikel: Nagelschelle, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.04_081, name: Nagelschelle, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
   - { code: 06.04.04_031, name: Distanzhülse, aliase: [ Distanzhulse ], artikel: Distanzring, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
-  - { code: 06.04.04_006, name: Sicherungsmutter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.04.04_007, name: Ringmutter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.04.04_014, name: Zahnscheibe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.04.04_015, name: Fächerscheibe, aliase: [ Facherscheibe ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
-  - { code: 06.04.04_016, name: Sicherungsscheibe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.04.04_018, name: Seegering, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.04.04_021, name: Federstecker, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
-  - { code: 06.04.04_022, name: R-Clip, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.04.04_023, name: Bolzen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
-  - { code: 06.04.04_024, name: Passstift, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.04.04_028, name: Gewindehülse, aliase: [ Gewindehulse ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.04.04_030, name: Einschraubmuffe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.04.04_032, name: Abstandshalter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.04.04_035, name: Niete, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
-  - { code: 06.04.04_039, name: Haken, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
-  - { code: 06.04.04_040, name: Schraubhaken, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.04.04_041, name: Ösenschraube, aliase: [ Osenschraube ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.04.04_042, name: Ringöse, aliase: [ Ringose ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.04.04_045, name: Kausche, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
-  - { code: 06.04.04_046, name: Drahtseilklemme, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.04.04_051, name: Schlüsselring, aliase: [ Schlusselring ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
-  - { code: 06.04.04_052, name: Kontermutter, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.04_053, name: Langmutter, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.04_054, name: Verbindungsmutter, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.04_055, name: Kronenmutter, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.04_056, name: Rändelmutter, aliase: [ Randelmutter ], pv_monat: null, status: Aktivno }
-  - { code: 06.04.04_057, name: Käfigmutter, aliase: [ Kafigmutter ], pv_monat: null, status: Aktivno }
-  - { code: 06.04.04_058, name: Nutenstein, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.04_059, name: Hammermutter, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.04_060, name: Dübel, aliase: [ Dubel ], pv_monat: null, status: Aktivno }
-  - { code: 06.04.04_061, name: Kabelbinder, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.04_062, name: Schlauchschelle, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.04_063, name: Rohrschelle, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.04_064, name: Kabelschelle, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.04_065, name: Winkel, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.04_066, name: Flachverbinder, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.04_067, name: Scharnier, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.04_068, name: Abdeckkappe, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.04_069, name: Schraubenkappe, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.04_070, name: Filzgleiter, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.04_071, name: Möbelgleiter, aliase: [ Mobelgleiter ], pv_monat: null, status: Aktivno }
-  - { code: 06.04.04_072, name: Gummipuffer, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.04_073, name: Türpuffer, aliase: [ Turpuffer ], pv_monat: null, status: Aktivno }
-  - { code: 06.04.04_074, name: Bodenträger, aliase: [ Bodentrager ], pv_monat: null, status: Aktivno }
-  - { code: 06.04.04_075, name: Spannschloss, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.04_076, name: Kettenglied, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.04_077, name: Notglied, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.04_078, name: S-Haken, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.04_079, name: Deckenhaken, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.04_080, name: Bilderhaken, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.04_081, name: Nagelschelle, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.04_082, name: Schrumpfschlauch, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.04_083, name: Aderendhülse, aliase: [ Aderendhulse ], pv_monat: null, status: Aktivno }
+  - { code: 06.04.04_070, name: Filzgleiter, aliase: [], artikel: Möbelgleiter, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.04_071, name: Möbelgleiter, aliase: [ Mobelgleiter ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.04_006, name: Sicherungsmutter, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.04_007, name: Ringmutter, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.04_014, name: Zahnscheibe, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.04_015, name: Fächerscheibe, aliase: [ Facherscheibe ], pv_monat: 150, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.04.04_016, name: Sicherungsscheibe, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.04_018, name: Seegering, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.04_021, name: Federstecker, aliase: [], pv_monat: 150, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.04.04_022, name: R-Clip, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.04_023, name: Bolzen, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.04.04_024, name: Passstift, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.04_028, name: Gewindehülse, aliase: [ Gewindehulse ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.04_030, name: Einschraubmuffe, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.04_032, name: Abstandshalter, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.04_035, name: Niete, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.04.04_039, name: Haken, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.04.04_040, name: Schraubhaken, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.04_041, name: Ösenschraube, aliase: [ Osenschraube ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.04_042, name: Ringöse, aliase: [ Ringose ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.04_045, name: Kausche, aliase: [], pv_monat: 150, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.04.04_046, name: Drahtseilklemme, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.04_051, name: Schlüsselring, aliase: [ Schlusselring ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 06.04.04_053, name: Langmutter, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.04_054, name: Verbindungsmutter, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.04_059, name: Hammermutter, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.04_066, name: Flachverbinder, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.04_068, name: Abdeckkappe, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.04_069, name: Schraubenkappe, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.04_072, name: Gummipuffer, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.04_074, name: Bodenträger, aliase: [ Bodentrager ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.04_078, name: S-Haken, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.04_079, name: Deckenhaken, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.04_080, name: Bilderhaken, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.04_084, name: Klammer, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.04.04_089, name: Schnur, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.04.04_091, name: Ring, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.04.04_092, name: Stift, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.04.04_093, name: Schloss, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.04.04_096, name: Rolle, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.04.04_097, name: Griff, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.04.04_101, name: Kabelklemme, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

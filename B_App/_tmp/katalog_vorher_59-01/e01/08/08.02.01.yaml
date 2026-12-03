@@ -1,0 +1,86 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 08.02.01
+edition: "01"
+gruppe: "08"
+untergruppe: "08.02"
+frage: Nenne ein klassisches Kochgeschirr.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 08 Küche, Haushalt & Garten - prosirena verzija.xlsx#08.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne ein klassisches Kochgeschirr.
+antworten:
+  - { code: 08.02.01_057, name: Espressokanne, aliase: [], pv_monat: 4665, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.01_035, name: Tajine, aliase: [], pv_monat: 3120, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.01_004, name: Stieltopf, aliase: [], artikel: Kasserolle, pv_monat: 1710, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.01_011, name: Kasserolle, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.01_006, name: Schnellkochtopf, aliase: [], pv_monat: 1575, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.01_026, name: Wasserbadtopf, aliase: [], artikel: Bain-Marie, pv_monat: 1485, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.01_021, name: Römertopf, aliase: [ Romertopf ], pv_monat: 1365, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 08.02.01_018, name: Schmorpfanne, aliase: [], artikel: Sauteuse, pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.01_038, name: Sauteuse, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.01_034, name: Fonduetopf, aliase: [], artikel: Caquelon, pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.01_007, name: Schmortopf, aliase: [], artikel: Kokotte (Topf), pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.01_037, name: Cocotte, aliase: [], artikel: Kokotte (Topf), pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.01_009, name: Wok, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.01_002, name: Pfanne, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.01_003, name: Bratpfanne, aliase: [], artikel: Pfanne, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.01_010, name: Grillpfanne, aliase: [], artikel: Pfanne, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.01_042, name: Eisenpfanne, aliase: [], artikel: Pfanne, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.01_045, name: Teflonpfanne, aliase: [], artikel: Pfanne, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.01_008, name: Bräter, aliase: [ Brater ], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.01_036, name: Dutch Oven, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.01_001, name: Kochtopf, aliase: [ Topf ], pv_monat: 255, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.01_054, name: Backblech, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.01_055, name: Wasserkessel, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.01_056, name: Flötenkessel, aliase: [ Flotenkessel ], artikel: Wasserkessel, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.01_031, name: Einkochtopf, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.02.01_016, name: Spargeltopf, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 08.02.01_005, name: Suppentopf, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.01_012, name: Milchtopf, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.02.01_013, name: Saucentopf, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.01_014, name: Pastatopf, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.01_015, name: Dampfgarer-Topf, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.01_017, name: Fischpfanne, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.01_019, name: Eierpfanne, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.01_020, name: Gusseisentopf, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.01_022, name: Auflaufform, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.01_023, name: Schmorbräter, aliase: [ Schmorbrater ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.01_024, name: Crêpes-Pfanne, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.01_025, name: Marmeladentopf, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.01_027, name: Fleischtopf, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.01_028, name: Gemüsetopf, aliase: [ Gemusetopf ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.01_029, name: Kartoffeltopf, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.01_030, name: Nudeltopf, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.01_032, name: Glühweintopf, aliase: [ Gluhweintopf ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.01_033, name: Fondue-Caquelon, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.01_039, name: Servierpfanne, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.01_040, name: Paellapfanne, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.01_041, name: Steakpfanne, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.01_043, name: Gusseisenpfanne, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.01_044, name: Edelstahlpfanne, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.01_046, name: Keramikpfanne, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.01_047, name: Kupfertopf, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.01_048, name: Emailletopf, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.01_049, name: Dampfeinsatz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.01_050, name: Dämpfkorb, aliase: [ Dampfkorb ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.01_051, name: Gratinform, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.01_052, name: Lasagneform, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.01_053, name: Gänsebräter, aliase: [ Gansebrater ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.01_058, name: Milchkännchen, aliase: [ Milchkannchen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.02.01_059, name: Teekessel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 08.02.01_060, name: Tontopf, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

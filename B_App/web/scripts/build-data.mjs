@@ -279,3 +279,6 @@ console.log(SERVER ? "data: Supabase način – spiel.json BEZ popisa odgovora (
 const n = spiel.tage.reduce((s, t) => s + t.hin.length + t.rueck.length, 0);
 console.log(`data: lokalna pitanja: ${Object.keys(spiel.routenfragen).length} (mjesta s pitanjima: ${Object.keys(fragenProOrt).length}); trasa: ${spiel.tage.reduce((s, t) => s + Object.keys(t.trassen).length, 0)}`);
 console.log(`data: ${spiel.tage.length} dana, ${n} pitanja, mreža ${spiel.netz.orte.length} stanica / ${spiel.netz.kanten.length} veza, ${F.felder.length} polja (${F.summe_km2.toLocaleString("de-DE")} km²), ${spiel.klein.length} manjih mjesta, ${Object.keys(spiel.texte).length} tekstova`);
+
+// Sprint 52: podaci za mod učenja jezika (public/daten/lernen.json) – isto što i npm run lernen
+await import("./lernen.mjs");

@@ -1,0 +1,125 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 13.01.05
+edition: "01"
+gruppe: "13"
+untergruppe: "13.01"
+frage: Nenne eine internationale Krimiserie aus den USA oder Großbritannien.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 13 Fernsehen, Film & Serien - prosirena verzija.xlsx#13.01
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne eine internationale Krimiserie aus den USA oder Großbritannien.
+antworten:
+  - { code: 13.01.05_009, name: The Mentalist, aliase: [], pv_monat: 41640, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_013, name: Luther, aliase: [], artikel: Martin Luther, pv_monat: 38220, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_052, name: Death in Paradise, aliase: [], pv_monat: 37635, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_007, name: NCIS, aliase: [ Navy CIS ], artikel: Navy CIS, pv_monat: 33930, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 13.01.05_086, name: Breaking Bad, aliase: [], pv_monat: 33090, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_078, name: Twin Peaks, aliase: [], pv_monat: 25065, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_024, name: The Blacklist, aliase: [], pv_monat: 22185, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_064, name: Person of Interest, aliase: [], pv_monat: 21960, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_089, name: Chicago P.D., aliase: [], pv_monat: 21660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.01.05_020, name: True Detective, aliase: [], pv_monat: 15660, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_085, name: The Sopranos, aliase: [], artikel: Die Sopranos, pv_monat: 15525, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_087, name: Better Call Saul, aliase: [], pv_monat: 15255, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_016, name: Inspector Barnaby, aliase: [], pv_monat: 14730, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_088, name: Midsomer Murders, aliase: [], artikel: Inspector Barnaby, pv_monat: 14730, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.01.05_004, name: Criminal Minds, aliase: [], pv_monat: 13440, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_039, name: Hannibal, aliase: [], pv_monat: 10875, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_028, name: Blue Bloods, aliase: [], artikel: Blue Bloods – Crime Scene New York, pv_monat: 10065, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_066, name: Only Murders in the Building, aliase: [], pv_monat: 9270, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_069, name: Miami Vice, aliase: [], pv_monat: 9075, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_006, name: "Law & Order: SVU", aliase: [], artikel: "Law & Order: Special Victims Unit", pv_monat: 8550, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_030, name: Hawaii Five-0, aliase: [], pv_monat: 8100, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 13.01.05_023, name: The Wire, aliase: [], pv_monat: 7935, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_043, name: Agatha Christie's Poirot, aliase: [ Poirot ], artikel: Agatha Christie’s Poirot, pv_monat: 7785, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_014, name: Broadchurch, aliase: [], pv_monat: 6915, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_031, name: Columbo, aliase: [], pv_monat: 6585, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_075, name: Mord ist ihr Hobby, aliase: [ Murder, She Wrote ], pv_monat: 6405, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_021, name: Mindhunter, aliase: [], pv_monat: 5970, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_001, name: "CSI: Den Tätern auf der Spur", aliase: [ CSI, "CSI: Las Vegas" ], artikel: "CSI: Vegas", pv_monat: 5955, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_002, name: "CSI: Miami", aliase: [], pv_monat: 5745, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_008, name: "NCIS: Los Angeles", aliase: [ "Navy CIS: L.A.", "Navy CIS: Los Angeles" ], artikel: "Navy CIS: L.A.", pv_monat: 5460, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_044, name: Miss Marple, aliase: [], pv_monat: 5370, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_005, name: Law & Order, aliase: [], pv_monat: 5250, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_040, name: Narcos, aliase: [], pv_monat: 5100, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_063, name: Numb3rs, aliase: [ Numbers ], artikel: Numbers – Die Logik des Verbrechens, pv_monat: 4755, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_046, name: Shetland, aliase: [], artikel: Shetlandinseln, pv_monat: 4440, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_090, name: FBI, aliase: [], artikel: Federal Bureau of Investigation, pv_monat: 4395, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.01.05_042, name: Peaky Blinders, aliase: [], pv_monat: 4245, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_060, name: Rizzoli & Isles, aliase: [], pv_monat: 3705, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_003, name: "CSI: NY", aliase: [], pv_monat: 3030, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_072, name: Die Straßen von San Francisco, aliase: [], pv_monat: 2700, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_038, name: Justified, aliase: [], pv_monat: 2685, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_026, name: Mare of Easttown, aliase: [], pv_monat: 2250, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_047, name: Der junge Inspektor Morse, aliase: [ Endeavour ], pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_074, name: Cagney & Lacey, aliase: [], pv_monat: 2070, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_061, name: The Closer, aliase: [], pv_monat: 2025, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_034, name: Lie to Me, aliase: [], pv_monat: 1950, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_056, name: "NCIS: New Orleans", aliase: [ "Navy CIS: New Orleans" ], artikel: "Navy CIS: New Orleans", pv_monat: 1935, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_055, name: "Law & Order: Criminal Intent", aliase: [], artikel: Criminal Intent – Verbrechen im Visier, pv_monat: 1845, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_081, name: Strike, aliase: [ C.B. Strike ], artikel: Strike (Fernsehserie), pv_monat: 1800, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 13.01.05_098, name: Das Model und der Schnüffler, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.01.05_096, name: Nash Bridges, aliase: [], pv_monat: 1770, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.01.05_022, name: Fargo, aliase: [], pv_monat: 1680, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 13.01.05_033, name: Psych, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_094, name: Inspector Lynley, aliase: [], pv_monat: 1545, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.01.05_036, name: The Shield, aliase: [], artikel: The Shield – Gesetz der Gewalt, pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_099, name: "Law & Order: Organized Crime", aliase: [], pv_monat: 1335, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.01.05_059, name: Crossing Jordan, aliase: [], artikel: Crossing Jordan – Pathologin mit Profil, pv_monat: 1320, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_015, name: Line of Duty, aliase: [], pv_monat: 1245, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_017, name: Inspector Morse, aliase: [], artikel: "Inspektor Morse, Mordkommission Oxford", pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_091, name: NYPD Blue, aliase: [], artikel: New York Cops – NYPD Blue, pv_monat: 1140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.01.05_062, name: Major Crimes, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_051, name: Heißer Verdacht, aliase: [ Prime Suspect ], artikel: Heißer Verdacht (Fernsehserie), pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_049, name: Silent Witness, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_080, name: The Fall, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_077, name: Perry Mason, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.01.05_097, name: Hill Street Blues, aliase: [], artikel: Polizeirevier Hill Street, pv_monat: 495, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.01.05_010, name: Castle, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.01.05_011, name: Bones, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.01.05_012, name: Sherlock, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.01.05_018, name: Vera, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.01.05_019, name: Happy Valley, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.01.05_025, name: Dexter, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.01.05_027, name: The Killing, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.01.05_029, name: Elementary, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.01.05_032, name: Monk, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.01.05_035, name: White Collar, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.01.05_037, name: Bosch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.01.05_041, name: Ozark, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.01.05_045, name: Grantchester, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.01.05_048, name: Lewis, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.01.05_050, name: Waking the Dead, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.01.05_053, name: Father Brown, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.01.05_054, name: Unforgotten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.01.05_057, name: Cold Case, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.01.05_058, name: Without a Trace, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.01.05_065, name: The Sinner, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.01.05_067, name: Poker Face, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.01.05_068, name: Reacher, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.01.05_070, name: Magnum, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.01.05_071, name: Kojak, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.01.05_073, name: Starsky & Hutch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.01.05_076, name: Matlock, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.01.05_079, name: Marcella, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.01.05_082, name: Slow Horses, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.01.05_083, name: The Rookie, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.01.05_084, name: Lucifer, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.01.05_092, name: Quincy, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 13.01.05_093, name: Hunter, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 13.01.05_095, name: A Touch of Frost, aliase: [ Inspector Frost ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

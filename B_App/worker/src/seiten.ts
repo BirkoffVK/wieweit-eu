@@ -2,7 +2,7 @@
 // Podaci dolaze iz baze (reisen_tag / reisen_uebersicht / reisen_archiv – pragovi su već primijenjeni u bazi).
 // Javno samo zbirni podaci; osobni okvir „Deine Fahrt“ puni preglednik (klient.ts), nikad ovaj HTML.
 import daten from "./daten.json";
-import { t as T, tn as Tn, aktuelleSprache, aktuelleZone, tGruppe, type TextKey } from "./texte";
+import { t as T, tn as Tn, PSEUDO, aktuelleSprache, aktuelleZone, intlSprache, sprachGruppen, sprachKurz, sprachName, sprachenListe, tGruppe, uiJetzt, type TextKey } from "./texte";
 
 export type Zelle = number | string;
 export type Histo = { n: number; radar: number; avg: number | null; max: number | null; bins: number[] };
@@ -88,22 +88,39 @@ export const slug = (id: string) => id.replace(/_/g, "-");
 export const bahnhofLink = (id: string) => (ORTE[id] ? `<a href="/de/bahnhof/${slug(id)}/">${esc(name(id))}</a>` : esc(name(id)));
 
 export function datumLang(iso: string) {
-  return new Intl.DateTimeFormat(aktuelleSprache(), { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(
+  return new Intl.DateTimeFormat(intlSprache(), { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(
     new Date(`${iso}T12:00:00Z`)
   );
 }
 export const datumKurz = (iso: string) =>
-  new Intl.DateTimeFormat(aktuelleSprache(), { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
+  new Intl.DateTimeFormat(intlSprache(), { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
 const monatName = (ym: string) =>
-  new Intl.DateTimeFormat(aktuelleSprache(), { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${ym}-15T12:00:00Z`));
+  new Intl.DateTimeFormat(intlSprache(), { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${ym}-15T12:00:00Z`));
 const dreieck = (st: string[]) => st.map(name).join(" · ");
 const dreieckLinks = (st: string[]) => st.map(bahnhofLink).join(" · ");
 
 // ---------- okvir stranice ----------
 // Sprint 16 (O1, odluka Kresimira 21. 11. 2026: stranice izgledaju kao igra): isto zaglavlje (marka, navigacija
-// Heute · Freunde · Duell · Reisen – kao Navi.tsx; ?, Konto, zvuk, tema – kao Teile.tsx Kopf; 27. 11. 2026), isto podnožje; bild/jsonld za SEO (H), fotos = napomena o izvoru
+// Heute · Freunde · Duell · Reisen – kao Navi.tsx; ?, Konto, zvuk, jezik – kao Teile.tsx Kopf; 27. 11. 2026), isto podnožje; bild/jsonld za SEO (H), fotos = napomena o izvoru
 type Kopf = { titel: string; beschreibung: string; pfad: string; index: boolean; aktiv?: "reisen"; bild?: string; jsonld?: object; fotos?: boolean };
-const themaJs = () => `(function(){var b=document.getElementById("thema");if(!b)return;function s(){var d=document.documentElement.dataset.theme==="dunkel";b.textContent=d?"\u2600\uFE0F":"\uD83C\uDF19";b.setAttribute("aria-label",d?${JSON.stringify(T("schalter.design_hell"))}:${JSON.stringify(T("schalter.design_dunkel"))})}s();b.addEventListener("click",function(){var n=document.documentElement.dataset.theme==="dunkel"?"hell":"dunkel";document.documentElement.dataset.theme=n;try{localStorage.setItem("wieweit:theme",n)}catch(e){}s()})})();`;
+// 45-03c (odluka Kresimira 1. 12. 2026): jezik sučelja u zaglavlju umjesto gumba teme (tema je u igri › Fahrgast) – isti izgled kao
+// web/components/SprachKnopf.tsx. Stranice nemaju vezu s profilom: izbor ide u preglednik i kolačić `wieweit_ui` uz oznaku
+// `wieweit:ui_neu` – igra ga pri sljedećem učitavanju upiše u profil (inače bi ga jezik iz profila pregazio).
+const ZNAK: Record<string, string> = { "la-VA": "🏛️" }; // 45-03k: latinski (la-VA) – antički hram umjesto zastave Vatikana; isto kao web/lib/liga.ts
+const flagge = (s: string) => ZNAK[s] ?? String.fromCodePoint(...(s.split("-")[1] ?? "DE").toUpperCase().split("").map((c) => 0x1f1e6 + c.charCodeAt(0) - 65));
+function sprachKnopf(): string {
+  const liste = sprachenListe();
+  if (liste.length < 2) return "";
+  const jetzt = uiJetzt();
+  const anzeige = jetzt === PSEUDO ? "[xx]" : `${flagge(jetzt)} ${sprachKurz(jetzt)}`;
+  const optionen =
+    (liste.includes(jetzt) ? "" : `<option value="" selected>${esc(jetzt)}</option>`) +
+    sprachGruppen(liste)
+      .map((g) => `<optgroup label="${esc(g.titel)}">${g.sprachen.map((s) => `<option value="${esc(s)}"${s === jetzt ? " selected" : ""}>${flagge(s)} ${esc(sprachName(s))}</option>`).join("")}</optgroup>`)
+      .join("");
+  return `<label class="sprach-knopf" title="${esc(T("fahrgast.ui_sprache"))}"><span aria-hidden="true">${anzeige} <span class="sprach-pfeil">▾</span></span><select id="sprache" aria-label="${esc(T("fahrgast.ui_sprache"))}">${optionen}</select></label>`;
+}
+const spracheJs = () => `(function(){var s=document.getElementById("sprache");if(!s)return;s.addEventListener("change",function(){var v=s.value;try{if(v)localStorage.setItem("wieweit:ui_sprache",v);else localStorage.removeItem("wieweit:ui_sprache");localStorage.setItem("wieweit:ui_neu","1")}catch(e){}document.cookie=v?"wieweit_ui="+encodeURIComponent(v)+"; path=/; max-age=31536000; SameSite=Lax":"wieweit_ui=; path=/; max-age=0; SameSite=Lax";s.disabled=true;location.reload()})})();`;
 
 // Sprint 32 (K6): prijavljeni igrač i na stranicama Workera vidi da je prijavljen – samo iz pohrane preglednika, bez poziva serveru
 const kontoJs = () => `(function(){try{var a=document.getElementById("konto-link");var j=JSON.parse(localStorage.getItem("wieweit-auth")||"null");if(a&&j&&j.user&&!j.user.is_anonymous){a.classList.remove("gast");a.classList.add("an");var t=a.querySelector(".konto-text");if(t)t.remove();var h=document.createElement("span");h.className="konto-haken";h.setAttribute("aria-hidden","true");h.textContent="\u2713";a.appendChild(h);a.setAttribute("aria-label",${JSON.stringify(T("worker.fahrgast_angemeldet"))});a.title=a.getAttribute("aria-label")}}catch(e){}
@@ -162,12 +179,13 @@ ${k.jsonld ? `<script type="application/ld+json">${JSON.stringify(k.jsonld).repl
     <a href="${START}?ansicht=ligen"><span class="navi-emoji" aria-hidden="true"><svg class="navi-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="15.5" cy="8" r="3.2" fill="var(--gelb)"/><path fill="var(--gelb)" d="M10.6 19c.3-3.2 2.4-5.5 4.9-5.5s4.6 2.3 4.9 5.5H10.6Z"/><circle cx="8.5" cy="8.5" r="3.6" fill="currentColor"/><path fill="currentColor" d="M2.5 20c.3-3.7 2.9-6.3 6-6.3s5.7 2.6 6 6.3h-12Z"/></svg></span><span class="navi-name">${esc(T("navi.freunde"))}</span></a>
     <a href="${START}?ansicht=duell"><span class="navi-emoji" aria-hidden="true"><svg class="navi-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M4 3h3.2l8.6 8.6-1.6 1.6L5.6 4.6 4 3Zm16 0h-3.2l-8.6 8.6 1.6 1.6 8.6-8.6L20 3Z"/><path fill="var(--gelb)" d="M6.2 13.4l1.4-1.4 4.4 4.4-1.4 1.4-1-1-2.4 2.4.7.7-1.4 1.4-3.5-3.5 1.4-1.4.7.7 2.4-2.4-1.3-1.3Zm11.6 0-1.4-1.4-4.4 4.4 1.4 1.4 1-1 2.4 2.4-.7.7 1.4 1.4 3.5-3.5-1.4-1.4-.7.7-2.4-2.4 1.3-1.3Z"/></svg></span><span class="navi-name">${esc(T("navi.duell"))}</span></a>
     <a href="/de/reisen/" class="${k.aktiv === "reisen" ? "an" : ""}"${k.aktiv === "reisen" ? ' aria-current="page"' : ""}><span class="navi-emoji" aria-hidden="true"><svg class="navi-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M6 4.5A2.5 2.5 0 0 1 8.5 2h7A2.5 2.5 0 0 1 18 4.5V15a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V4.5Zm2 1.5v4h8V6H8Z"/><circle cx="9" cy="14.2" r="1.3" fill="var(--gelb)"/><circle cx="15" cy="14.2" r="1.3" fill="var(--gelb)"/><path fill="currentColor" d="M8.2 18.5h2.2L8.6 22H6.4l1.8-3.5Zm5.4 0h2.2l1.8 3.5h-2.2l-1.8-3.5Z"/></svg></span><span class="navi-name">${esc(T("navi.reisen"))}</span></a>
+    <a href="${START}?ansicht=lernen"><span class="navi-emoji" aria-hidden="true"><svg class="navi-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M2 5.2C4.8 4 8 4 11 5.6V20c-3-1.6-6.2-1.6-9-.4V5.2Zm11 .4C16 4 19.2 4 22 5.2v14.4c-2.8-1.2-6-1.2-9 .4V5.6Z"/><path fill="var(--gelb)" d="M16 4.6h3v7l-1.5-1.2L16 11.6v-7Z"/></svg></span><span class="navi-name">${esc(T("navi.lernen"))}</span></a>
   </nav>
   <div class="kopf-info">
     <a class="thema hilfe-knopf" href="${START}?ansicht=regeln" title="${esc(T("hilfe.so_funktionierts"))}" aria-label="${esc(T("hilfe.so_funktionierts"))}">?</a>
     <a class="thema konto-knopf gast" id="konto-link" href="${START}?ansicht=fahrgast" title="${esc(T("konto.anmelden"))}" aria-label="${esc(T("konto.anmelden"))}"><span class="konto-figur" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path fill="currentColor" d="M4 20.5c.4-4.2 3.7-7 8-7s7.6 2.8 8 7H4Z"/><circle cx="18" cy="5" r="2.6" fill="var(--gelb)"/></svg></span><span class="konto-text" aria-hidden="true">${esc(T("konto.anmelden"))}</span></a>
     <button class="thema klang" id="klang" type="button" title="${esc(T("schalter.ton_aus"))}" aria-label="${esc(T("schalter.ton_aus"))}">🔊</button>
-    <button class="thema thema-knopf" id="thema" type="button" title="${esc(T("schalter.design_wechseln"))}" aria-label="${esc(T("schalter.design_dunkel"))}">🌙</button>
+    ${sprachKnopf()}
   </div>
 </header>
 <main class="inhalt">
@@ -176,7 +194,7 @@ ${inhalt}
 <footer class="fuss"><img src="/dabrory-d.svg" alt="" width="26" height="21"> <span>${T("worker.fuss", { studio: '<a href="https://dabrory.games">dabrory.games</a>', archiv: `<a href="/de/reisen/archiv/">${esc(T("worker.archiv"))}</a>`, bahnhoefe: `<a href="/de/bahnhof/">${esc(T("worker.bahnhoefe"))}</a>` })}</span>
 <span class="quellen">${esc(T("fuss.quellen"))}${k.fotos ? esc(T("worker.fotos_commons")) : ""}</span>
 <span class="fuss-recht"><a href="/impressum/">${esc(T("fuss.impressum"))}</a> · <a href="/datenschutz/">${esc(T("fuss.datenschutz"))}</a></span></footer>
-<script>${themaJs()}${kontoJs()}</script>
+<script>${spracheJs()}${kontoJs()}</script>
 ${cfg}
 ${u.analyticsToken ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="${esc(JSON.stringify({ token: u.analyticsToken }))}"></script>` : ""}
 </body>

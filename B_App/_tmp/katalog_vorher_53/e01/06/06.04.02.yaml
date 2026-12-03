@@ -1,0 +1,104 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 06.04.02
+edition: "01"
+gruppe: "06"
+untergruppe: "06.04"
+frage: Nenne eine Art von Dübel.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 06 Handwerk, Bau & Renovierung - prosirena verzija.xlsx#06.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 5
+frage_quelle: Nenne eine Art von Dübel.
+antworten:
+  - { code: 06.04.02_001, name: Spreizdübel, aliase: [ Spreizdubel ], artikel: Dübel, pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.02_005, name: Kunststoffdübel, aliase: [ Kunststoffdubel ], artikel: Dübel, pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.02_021, name: Schlagdübel, aliase: [ Schlagdubel ], artikel: Dübel, pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.02_034, name: Verbundanker, aliase: [], artikel: Dübel, pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.02_037, name: Dämmstoffdübel, aliase: [ Dammstoffdubel ], artikel: Dübel, pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.02_046, name: Hinterschnittanker, aliase: [], artikel: Dübel, pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.02_049, name: Holzdübel, aliase: [ Holzdubel ], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.02_035, name: Klebeanker, aliase: [], artikel: Gebirgsanker, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.02_002, name: Universaldübel, aliase: [ Universaldubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_003, name: Allzweckdübel, aliase: [ Allzweckdubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_004, name: Nylondübel, aliase: [ Nylondubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_006, name: Metalldübel, aliase: [ Metalldubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_007, name: Hohlraumdübel, aliase: [ Hohlraumdubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_008, name: Hohlraum-Metalldübel, aliase: [ Hohlraum-Metalldubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_009, name: Kippdübel, aliase: [ Kippdubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 06.04.02_010, name: Klappdübel, aliase: [ Klappdubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_011, name: Federklappdübel, aliase: [ Federklappdubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_012, name: Gipskartondübel, aliase: [ Gipskartondubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_013, name: Gipskarton-Schneckendübel, aliase: [ Gipskarton-Schneckendubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_014, name: Schneckendübel, aliase: [ Schneckendubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_015, name: Plattendübel, aliase: [ Plattendubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_016, name: Porenbetondübel, aliase: [ Porenbetondubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_017, name: Gasbetondübel, aliase: [ Gasbetondubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_018, name: Rahmendübel, aliase: [ Rahmendubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_019, name: Langschaftdübel, aliase: [ Langschaftdubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_020, name: Nageldübel, aliase: [ Nageldubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_022, name: Schwerlastdübel, aliase: [ Schwerlastdubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_023, name: Bolzenanker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_024, name: Keilanker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_025, name: Ankerbolzen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_026, name: Betondübel, aliase: [ Betondubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_027, name: Betonschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_028, name: Einschlaganker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_029, name: Innengewindeanker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_030, name: Messingdübel, aliase: [ Messingdubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_031, name: Stahldübel, aliase: [ Stahldubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_032, name: Injektionsdübel, aliase: [ Injektionsdubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_033, name: Chemischer Dübel, aliase: [ Chemischer Dubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 06.04.02_036, name: Flüssigdübel, aliase: [ Flussigdubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_038, name: Tellerdübel, aliase: [ Tellerdubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_039, name: Spiraldübel, aliase: [ Spiraldubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_040, name: Sockeldübel, aliase: [ Sockeldubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_041, name: Fensterrahmendübel, aliase: [ Fensterrahmendubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_042, name: Gerüstdübel, aliase: [ Gerustdubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_043, name: Rohrdübel, aliase: [ Rohrdubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_044, name: Federdübel, aliase: [ Federdubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_045, name: Siebhülse, aliase: [ Siebhulse ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_047, name: Mauerwerksdübel, aliase: [ Mauerwerksdubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_048, name: Lochsteindübel, aliase: [ Lochsteindubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_050, name: Riffeldübel, aliase: [ Riffeldubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_051, name: Runddübel, aliase: [ Runddubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.02_052, name: Knotendübel, aliase: [ Knotendubel ], pv_monat: null, status: Aktivno }
+  - { code: 06.04.02_053, name: DuoPower, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.04.02_054, name: Fischerdübel, aliase: [ Fischerdubel ], pv_monat: null, status: Aktivno }
+  - { code: 06.04.02_055, name: Metallspreizdübel, aliase: [ Metallspreizdubel ], pv_monat: null, status: Aktivno }
+  - { code: 06.04.02_056, name: Hochleistungsanker, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.04.02_057, name: Schwerlastanker, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.04.02_058, name: Hülsenanker, aliase: [ Hulsenanker ], pv_monat: null, status: Aktivno }
+  - { code: 06.04.02_059, name: Deckennagel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.04.02_060, name: Blitzdübel, aliase: [ Blitzdubel ], pv_monat: null, status: Aktivno }
+  - { code: 06.04.02_061, name: Kabeldübel, aliase: [ Kabeldubel ], pv_monat: null, status: Aktivno }
+  - { code: 06.04.02_062, name: Schellendübel, aliase: [ Schellendubel ], pv_monat: null, status: Aktivno }
+  - { code: 06.04.02_063, name: Isolierdübel, aliase: [ Isolierdubel ], pv_monat: null, status: Aktivno }
+  - { code: 06.04.02_064, name: Styropordübel, aliase: [ Styropordubel ], pv_monat: null, status: Aktivno }
+  - { code: 06.04.02_065, name: WDVS-Dübel, aliase: [ WDVS-Dubel ], pv_monat: null, status: Aktivno }
+  - { code: 06.04.02_066, name: Fassadendübel, aliase: [ Fassadendubel ], pv_monat: null, status: Aktivno }
+  - { code: 06.04.02_067, name: Treppenstufendübel, aliase: [ Treppenstufendubel ], pv_monat: null, status: Aktivno }
+  - { code: 06.04.02_068, name: Sanitärdübel, aliase: [ Sanitardubel ], pv_monat: null, status: Aktivno }
+  - { code: 06.04.02_069, name: Waschtischdübel, aliase: [ Waschtischdubel ], pv_monat: null, status: Aktivno }
+  - { code: 06.04.02_070, name: WC-Dübel, aliase: [ WC-Dubel ], pv_monat: null, status: Aktivno }
+  - { code: 06.04.02_071, name: Flachdübel, aliase: [ Flachdubel ], pv_monat: null, status: Aktivno }
+  - { code: 06.04.02_072, name: Lamellodübel, aliase: [ Lamellodubel ], pv_monat: null, status: Aktivno }
+  - { code: 06.04.02_073, name: Dominodübel, aliase: [ Dominodubel ], pv_monat: null, status: Aktivno }
+  - { code: 06.04.02_074, name: Spreizanker, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.04.02_075, name: Zuganker, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.04.02_076, name: Gipskarton-Kippdübel, aliase: [ Gipskarton-Kippdubel ], pv_monat: null, status: Aktivno }
+  - { code: 06.04.02_077, name: Schraubdübel, aliase: [ Schraubdubel ], pv_monat: null, status: Aktivno }
+  - { code: 06.04.02_078, name: Einschraubdübel, aliase: [ Einschraubdubel ], pv_monat: null, status: Aktivno }

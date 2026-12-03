@@ -1,0 +1,126 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 03.06.07
+edition: "01"
+gruppe: "03"
+untergruppe: "03.06"
+frage: Nenne einen Begriff aus der Seefahrt und Navigation.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 03 Verkehr, Bahn & Autobahn - prosirena verzija.xlsx#03.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 8
+frage_quelle: Nenne einen Begriff aus der Seefahrt und Navigation.
+antworten:
+  - { code: 03.06.07_005, name: Kiel, aliase: [], pv_monat: 17205, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_032, name: Tide, aliase: [], artikel: Gezeiten, pv_monat: 5145, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_035, name: Gezeiten, aliase: [], pv_monat: 5145, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_044, name: GPS, aliase: [], artikel: Global Positioning System, pv_monat: 4515, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_001, name: Backbord, aliase: [], artikel: Backbord und Steuerbord, pv_monat: 4080, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_002, name: Steuerbord, aliase: [], artikel: Backbord und Steuerbord, pv_monat: 4080, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_014, name: Radar, aliase: [], pv_monat: 3840, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_013, name: Kompass, aliase: [], pv_monat: 3285, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_019, name: Seemeile, aliase: [], pv_monat: 2760, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_010, name: Leuchtturm, aliase: [], pv_monat: 2730, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_006, name: Brücke, aliase: [ Brucke ], pv_monat: 2625, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_058, name: Takelage, aliase: [], pv_monat: 1935, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_015, name: Sonar, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_009, name: Anker, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_027, name: Mole, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_031, name: Schleuse, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_029, name: Pier, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_039, name: Navigation, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Neaktivno }
+  - { code: 03.06.07_026, name: Reede, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_036, name: Untiefe, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_008, name: Ruder, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_023, name: Schifffahrtsstraße, aliase: [], artikel: Wasserstraße, pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_020, name: Tiefgang, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_024, name: Lotse, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_050, name: Positionslicht, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_056, name: Segel, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_037, name: Sandbank, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_011, name: Leuchtfeuer, aliase: [], artikel: Befeuerung (Seefahrt), pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_033, name: Ebbe, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_012, name: Seekarte, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_004, name: Heck, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_034, name: Flut, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_016, name: Peilung, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_048, name: Rettungsinsel, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_022, name: Fahrwasser, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_038, name: Fahrrinne, aliase: [], artikel: Fahrwasser, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_049, name: Rettungsweste, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_047, name: Seenot, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_059, name: Rettungsring, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_041, name: Hafenkapitän, aliase: [ Hafenkapitan ], pv_monat: 135, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_030, name: Hafenbecken, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_042, name: Schiffsmeldedienst, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.07_003, name: Bug, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.06.07_007, name: Steuerrad, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.06.07_017, name: Kurs, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.06.07_018, name: Knoten, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.06.07_021, name: Freibord, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.06.07_025, name: Lotsenstation, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.06.07_028, name: Kai, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.06.07_040, name: Hafeneinfahrt, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.06.07_043, name: AIS, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.06.07_045, name: Mayday, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 03.06.07_046, name: SOS, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.06.07_051, name: Boje, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.06.07_052, name: Tonne, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.06.07_053, name: Bake, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.06.07_054, name: Luv, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 03.06.07_055, name: Lee, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.06.07_057, name: Mast, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.06.07_060, name: Sextant, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.07_061, name: Logbuch, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.07_062, name: Echolot, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.07_063, name: Chronometer, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.07_064, name: Autopilot, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.07_065, name: Seekrankheit, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.07_066, name: Seegang, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.07_067, name: Dünung, aliase: [ Dunung ], pv_monat: null, status: Aktivno }
+  - { code: 03.06.07_068, name: Sturmflut, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.07_069, name: Windstärke, aliase: [ Windstarke ], pv_monat: null, status: Aktivno }
+  - { code: 03.06.07_070, name: Beaufortskala, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.07_071, name: Flaute, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.07_072, name: Brise, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.07_073, name: Kentern, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.07_074, name: Havarie, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.07_075, name: Schiffbruch, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.07_076, name: Treibeis, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.07_077, name: Eisberg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.07_078, name: Nebelhorn, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.07_079, name: Signalflagge, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.07_080, name: Seefunk, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.07_081, name: Palstek, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.07_082, name: Webeleinstek, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.07_083, name: Achtknoten, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.07_084, name: Anlegen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.07_085, name: Ablegen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.07_086, name: Festmachen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.07_087, name: Wenden, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.07_088, name: Halsen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.07_089, name: Kreuzen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.07_090, name: Beidrehen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.07_091, name: Mann über Bord, aliase: [ Mann uber Bord ], pv_monat: null, status: Aktivno }
+  - { code: 03.06.07_092, name: Kapitän, aliase: [ Kapitan ], pv_monat: null, status: Aktivno }
+  - { code: 03.06.07_093, name: Steuermann, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.07_094, name: Matrose, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.07_095, name: Bootsmann, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.07_096, name: Smutje, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.07_097, name: Kombüse, aliase: [ Kombuse ], pv_monat: null, status: Aktivno }
+  - { code: 03.06.07_098, name: Koje, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.07_099, name: Seemannsgarn, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.06.07_100, name: Äquatortaufe, aliase: [ Aquatortaufe ], pv_monat: null, status: Aktivno }

@@ -1,0 +1,108 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 05.04.04
+edition: "01"
+gruppe: "05"
+untergruppe: "05.04"
+frage: Nenne eine berühmte Kirche oder Kathedrale in Europa.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 05 Urlaub & Reisen - prosirena verzija.xlsx#05.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 8
+frage_quelle: Nenne eine berühmte Kirche oder Kathedrale in Europa.
+antworten:
+  - { code: 05.04.04_006, name: Sagrada Família, aliase: [], pv_monat: 34755, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.04_003, name: Kölner Dom, aliase: [ Kolner Dom, Dom zu Köln, Dom zu Koln ], pv_monat: 21900, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.04_001, name: Petersdom, aliase: [], pv_monat: 15510, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.04_017, name: Ulmer Münster, aliase: [ Ulmer Munster ], pv_monat: 12465, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.04_002, name: Notre-Dame de Paris, aliase: [], artikel: Kathedrale Notre-Dame de Paris, pv_monat: 12045, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.04_025, name: Sixtinische Kapelle, aliase: [], pv_monat: 9915, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.04.04_020, name: Dom zu Speyer, aliase: [], artikel: Speyerer Dom, pv_monat: 8220, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.04_018, name: Straßburger Münster, aliase: [ Strassburger Munster ], pv_monat: 7575, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.04_016, name: Aachener Dom, aliase: [], pv_monat: 6945, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.04_015, name: Berliner Dom, aliase: [], pv_monat: 6615, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.04_029, name: Basilika Sacré-Cœur, aliase: [], artikel: Sacré-Cœur de Montmartre, pv_monat: 6540, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.04_004, name: Mailänder Dom, aliase: [ Mailander Dom ], artikel: Dom zu Mailand, pv_monat: 6315, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.04_007, name: Westminster Abbey, aliase: [], pv_monat: 5820, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.04_023, name: Kathedrale von Florenz, aliase: [], artikel: Dom zu Florenz, pv_monat: 5490, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.04_019, name: Freiburger Münster, aliase: [ Freiburger Munster ], pv_monat: 4620, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.04_008, name: St Paul's Cathedral, aliase: [], artikel: St Paul’s Cathedral, pv_monat: 4530, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.04_024, name: Markusdom, aliase: [], pv_monat: 4020, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.04_010, name: Kathedrale von Reims, aliase: [], pv_monat: 3660, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.04_027, name: Kathedrale von Sevilla, aliase: [], pv_monat: 3660, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.04_022, name: Dom zu Mainz, aliase: [], artikel: Mainzer Dom, pv_monat: 3600, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.04_021, name: Dom zu Trier, aliase: [], artikel: Trierer Dom, pv_monat: 3375, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.04_009, name: Kathedrale von Chartres, aliase: [], pv_monat: 2805, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.04_026, name: Dom von Siena, aliase: [], artikel: Dom zu Siena, pv_monat: 2355, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.04_028, name: Kathedrale von Santiago de Compostela, aliase: [], pv_monat: 2280, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.04_011, name: Kathedrale von Amiens, aliase: [], pv_monat: 2115, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.04_012, name: Kathedrale von Rouen, aliase: [], pv_monat: 2025, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.04_013, name: Kathedrale von Canterbury, aliase: [], pv_monat: 1770, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.04_014, name: Kathedrale von York, aliase: [], artikel: York Minster, pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.04_030, name: Basilius-Kathedrale, aliase: [], artikel: Basiliuskathedrale (Moskau), pv_monat: 690, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.04.04_031, name: Isaakskathedrale, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.04_032, name: Alexander-Newski-Kathedrale, aliase: [], artikel: Alexander-Newski-Kirche, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.04_005, name: Stephansdom Wien, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.04_033, name: Frauenkirche Dresden, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_034, name: Frauenkirche München, aliase: [ Frauenkirche Munchen ], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_035, name: Hamburger Michel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_036, name: Kaiser-Wilhelm-Gedächtniskirche, aliase: [ Kaiser-Wilhelm-Gedachtniskirche ], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_037, name: Thomaskirche Leipzig, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_038, name: Nikolaikirche Leipzig, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_039, name: Wormser Dom, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_040, name: Bamberger Dom, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_041, name: Regensburger Dom, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_042, name: Würzburger Dom, aliase: [ Wurzburger Dom ], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_043, name: Passauer Dom, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_044, name: Augsburger Dom, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_045, name: Magdeburger Dom, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_046, name: Erfurter Dom, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_047, name: Naumburger Dom, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_048, name: Hildesheimer Dom, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_049, name: Braunschweiger Dom, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_050, name: Lübecker Dom, aliase: [ Lubecker Dom ], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_051, name: Wieskirche, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_052, name: Vierzehnheiligen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_053, name: Karlskirche Wien, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_054, name: Salzburger Dom, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_055, name: Basler Münster, aliase: [ Basler Munster ], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_056, name: Berner Münster, aliase: [ Berner Munster ], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_057, name: Grossmünster Zürich, aliase: [ Grossmunster Zurich ], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_058, name: Fraumünster Zürich, aliase: [ Fraumunster Zurich ], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_059, name: Kathedrale von Lausanne, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_060, name: Veitsdom Prag, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_061, name: Matthiaskirche Budapest, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_062, name: St.-Stephans-Basilika Budapest, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_063, name: Marienkirche Krakau, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_064, name: Wawel-Kathedrale, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_065, name: Marienkirche Danzig, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_066, name: Dom zu Pisa, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_067, name: Dom von Orvieto, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_068, name: Lateranbasilika, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_069, name: Santa Maria Maggiore, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_070, name: Kathedrale von Burgos, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_071, name: Kathedrale von Toledo, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_072, name: Mezquita-Catedral de Córdoba, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_073, name: Kathedrale von Palma, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_074, name: Hieronymitenkloster Lissabon, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_075, name: Hallgrímskirkja, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_076, name: Dom zu Uppsala, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_077, name: Nidarosdom, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_078, name: Dom zu Helsinki, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_079, name: St.-Bavo-Kathedrale Gent, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_080, name: Liebfrauenkathedrale Antwerpen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_081, name: Hagia Sophia, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.04_082, name: Sainte-Chapelle, aliase: [], pv_monat: null, status: Aktivno }

@@ -1,0 +1,97 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 09.03.05
+edition: "01"
+gruppe: "09"
+untergruppe: "09.03"
+frage: Nenne eine beliebte Suppe oder einen Eintopf.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 09 Essen, Trinken & Supermarkt - prosirena verzija.xlsx#09.03
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Nenne eine beliebte Suppe oder einen Eintopf.
+antworten:
+  - { code: 09.03.05_001, name: Kartoffelsuppe, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_002, name: Tomatensuppe, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_003, name: Hühnersuppe, aliase: [ Huhnersuppe ], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_004, name: Gemüsesuppe, aliase: [ Gemusesuppe ], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_005, name: Erbsensuppe, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_006, name: Linsensuppe, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_007, name: Gulaschsuppe, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_008, name: Kürbissuppe, aliase: [ Kurbissuppe ], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_009, name: Rinderbrühe, aliase: [ Rinderbruhe ], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_010, name: Nudelsuppe, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_011, name: Zwiebelsuppe, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_012, name: Pilzsuppe, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_013, name: Spargelsuppe, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_014, name: Brokkolisuppe, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_015, name: Blumenkohlsuppe, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_016, name: Bohneneintopf, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_017, name: Linseneintopf, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_018, name: Erbseneintopf, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_019, name: Minestrone, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_020, name: Soljanka, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 09.03.05_021, name: Käselauchsuppe, aliase: [ Kaselauchsuppe ], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_022, name: Grießklößchensuppe, aliase: [ Griessklosschensuppe ], pv_monat: 465, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 09.03.05_023, name: Frittatensuppe, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_024, name: Leberknödelsuppe, aliase: [ Leberknodelsuppe ], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_025, name: Maultaschensuppe, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_026, name: Graupensuppe, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_027, name: Rote-Bete-Suppe, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_028, name: Fischsuppe, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_029, name: Kohlsuppe, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_030, name: Möhrensuppe, aliase: [ Mohrensuppe ], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_031, name: Borschtsch, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_032, name: Gazpacho, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_033, name: Bouillabaisse, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_034, name: Ramen, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_035, name: Pho, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_036, name: Miso-Suppe, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_037, name: Tom Kha Gai, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_038, name: Tom Yum, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_039, name: Mulligatawny, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_040, name: Chili con Carne, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_041, name: Pichelsteiner, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_042, name: Steckrübeneintopf, aliase: [ Steckrubeneintopf ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_043, name: Wirsingeintopf, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_044, name: Grünkohleintopf, aliase: [ Grunkohleintopf ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_045, name: Weißkohleintopf, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_046, name: Sauerkrauteintopf, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_047, name: Kichererbseneintopf, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_048, name: Kartoffeleintopf, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_049, name: Gemüseeintopf, aliase: [ Gemuseeintopf ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_050, name: Möhren-Ingwer-Suppe, aliase: [ Mohren-Ingwer-Suppe ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_051, name: Süßkartoffelsuppe, aliase: [ Susskartoffelsuppe ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_052, name: Erbsen-Minz-Suppe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_053, name: Champignoncremesuppe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_054, name: Steinpilzsuppe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_055, name: Knoblauchsuppe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_056, name: Bärlauchsuppe, aliase: [ Barlauchsuppe ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_057, name: Spinatsuppe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_058, name: Erbsencremesuppe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_059, name: Lauchcremesuppe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_060, name: Selleriesuppe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_061, name: Pastinakensuppe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_062, name: Hochzeitssuppe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_063, name: Flädlesuppe, aliase: [ Fladlesuppe ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_064, name: Backerbsensuppe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_065, name: Markklößchensuppe, aliase: [ Markklosschensuppe ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_066, name: Eierstichsuppe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_067, name: Buchstabensuppe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_068, name: Hackfleisch-Lauch-Suppe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_069, name: Pizzasuppe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_070, name: Biersuppe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.03.05_071, name: Weinsuppe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

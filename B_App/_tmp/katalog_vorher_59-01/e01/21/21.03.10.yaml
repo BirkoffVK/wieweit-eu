@@ -1,0 +1,64 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 21.03.10
+edition: "01"
+gruppe: "21"
+untergruppe: "21.03"
+frage: Nenne einen Pilz, der in der Lebensmittelherstellung genutzt wird.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 21 Pflanzen, Blumen & Pilze - prosirena verzija.xlsx#21.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 5
+frage_quelle: Nenne einen Pilz, der in der Lebensmittelherstellung genutzt wird.
+antworten:
+  - { code: 21.03.10_024, name: Kombucha-Pilz, aliase: [ Teepilz ], artikel: Kombucha, pv_monat: 13440, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 21.03.10_035, name: Trüffel, aliase: [], pv_monat: 7110, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.10_025, name: Sauerteighefe, aliase: [], artikel: Sauerteig, pv_monat: 6225, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.10_007, name: Austernseitling, aliase: [], artikel: Austern-Seitling, pv_monat: 6015, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.10_034, name: Steinpilz, aliase: [], artikel: Gemeiner Steinpilz, pv_monat: 5040, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.10_005, name: Champignon, aliase: [], artikel: Champignons, pv_monat: 4185, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.10_006, name: Shiitake, aliase: [], pv_monat: 3375, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.10_001, name: Bäckerhefe, aliase: [ Saccharomyces cerevisiae, Hefe ], artikel: Backhefe, pv_monat: 3360, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.10_002, name: Saccharomyces cerevisiae, aliase: [], artikel: Backhefe, pv_monat: 3360, pv_quelle: wiki, status: Neaktivno }
+  - { code: 21.03.10_003, name: Bierhefe, aliase: [], artikel: Backhefe, pv_monat: 3360, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.10_026, name: Trockenhefe, aliase: [], artikel: Backhefe, pv_monat: 3360, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.10_027, name: Frischhefe, aliase: [], artikel: Backhefe, pv_monat: 3360, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.10_037, name: Backhefe, aliase: [], pv_monat: 3360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.03.10_038, name: Brauhefe, aliase: [], artikel: Backhefe, pv_monat: 3360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.03.10_020, name: Nährhefe, aliase: [], pv_monat: 3180, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.10_033, name: Kräuterseitling, aliase: [], artikel: Brauner Kräuter-Seitling, pv_monat: 3045, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.10_031, name: Aspergillus niger, aliase: [], artikel: Schwarzer Gießkannenschimmel, pv_monat: 1275, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.10_011, name: Edelschimmel, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.10_012, name: Koji-Pilz, aliase: [ Aspergillus oryzae ], artikel: Aspergillus flavus var. oryzae, pv_monat: 570, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 21.03.10_013, name: Aspergillus oryzae, aliase: [], artikel: Aspergillus flavus var. oryzae, pv_monat: 570, pv_quelle: wiki, status: Neaktivno }
+  - { code: 21.03.10_008, name: Penicillium roqueforti, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.10_009, name: Penicillium camemberti, aliase: [ Penicillium candidum ], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.10_030, name: Fusarium venenatum, aliase: [ Quorn ], artikel: Fusarium, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.10_036, name: Botrytis cinerea, aliase: [ Edelfäule ], artikel: Grauschimmelfäule, pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.10_004, name: Weinhefe, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.10_015, name: Tempeh-Pilz, aliase: [ Rhizopus oligosporus ], artikel: Rhizopus microsporus, pv_monat: 90, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 21.03.10_016, name: Rhizopus oligosporus, aliase: [], artikel: Rhizopus microsporus, pv_monat: 90, pv_quelle: wiki, status: Neaktivno }
+  - { code: 21.03.10_032, name: Penicillium nalgiovense, aliase: [ Salamischimmel ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.10_014, name: Aspergillus sojae, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.10_010, name: Penicillium candidum, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 21.03.10_017, name: Rhizopus oryzae, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.03.10_018, name: Kefirhefe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.03.10_019, name: Torulahefe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 21.03.10_021, name: Rotschmierekultur, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno, jackpot: true }
+  - { code: 21.03.10_022, name: Blauschimmel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 21.03.10_023, name: Weißschimmel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.03.10_028, name: Wildhefe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.03.10_029, name: Sekt-Hefe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }

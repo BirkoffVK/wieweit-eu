@@ -1,0 +1,83 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 12.03.03
+edition: "01"
+gruppe: "12"
+untergruppe: "12.03"
+frage: Nenne eine Stiefelart.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 12 Kleidung, Schuhe & Mode - prosirena verzija.xlsx#12.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne eine Stiefelart.
+antworten:
+  - { code: 12.03.03_021, name: Springerstiefel, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 12.03.03_005, name: Chelsea-Boot, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.03_024, name: Combat-Boot, aliase: [], artikel: Combat Boat 90, pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.03_007, name: Stiefelette, aliase: [], artikel: Stiefel, pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.03_028, name: Schaftstiefel, aliase: [], artikel: Stiefel, pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.03_010, name: Arbeitsstiefel, aliase: [], artikel: Sicherheitsschuh, pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.03_011, name: Sicherheitsstiefel, aliase: [], artikel: Sicherheitsschuh, pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.03_057, name: Stahlkappenstiefel, aliase: [], artikel: Sicherheitsschuh, pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.03.03_001, name: Gummistiefel, aliase: [ Regenstiefel ], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.03_004, name: Cowboystiefel, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.03_042, name: Westernstiefel, aliase: [], artikel: Cowboystiefel, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.03_015, name: Overknee-Stiefel, aliase: [], artikel: Overknees, pv_monat: 255, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.03_014, name: Kampfstiefel, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.03_017, name: Bergstiefel, aliase: [], artikel: Bergschuh, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.03_043, name: Feuerwehrstiefel, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.03_003, name: Wanderstiefel, aliase: [], artikel: Wanderschuh, pv_monat: 135, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.03_008, name: Reitstiefel, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.03_018, name: Skistiefel, aliase: [], artikel: Skischuh, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.03_049, name: Stulpenstiefel, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.03_046, name: Watstiefel, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.03_002, name: Winterstiefel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.03_006, name: Schnürstiefel, aliase: [ Schnurstiefel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.03_009, name: Motorradstiefel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.03_012, name: Moonboot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 12.03.03_013, name: Schneestiefel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.03_016, name: Plateau-Stiefel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.03_019, name: Gummistiefelette, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.03_020, name: Thermostiefel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.03_022, name: Biker-Boot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.03_023, name: Bikerstiefel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.03_025, name: Chukka-Boot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.03_026, name: Desert-Boot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.03_027, name: Ankle-Boot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.03_029, name: Langschaftstiefel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.03_030, name: Kurzschaftstiefel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.03_031, name: Kniestiefel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.03_032, name: Lederstiefel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.03_033, name: Wildlederstiefel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.03_034, name: Lackstiefel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.03_035, name: Lammfellstiefel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.03_036, name: Fellstiefel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.03_037, name: UGG-Boot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.03_038, name: Timberland-Boot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.03_039, name: Workboot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.03_040, name: Wüstenschuh, aliase: [ Wustenschuh ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.03_041, name: Jodhpurs-Stiefelette, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.03_044, name: Forststiefel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.03_045, name: Schnittschutzstiefel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.03_047, name: Anglerstiefel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.03_048, name: Segelstiefel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.03_050, name: Raffstiefel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.03_051, name: Keilstiefel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.03_052, name: Absatzstiefel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.03_053, name: Slouch-Boot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.03_054, name: Sock-Boot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.03_055, name: Trekkingstiefel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 12.03.03_056, name: Jagdstiefel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

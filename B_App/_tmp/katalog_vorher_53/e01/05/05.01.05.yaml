@@ -1,0 +1,94 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 05.01.05
+edition: "01"
+gruppe: "05"
+untergruppe: "05.01"
+frage: Welche Dokumente oder Karten braucht man auf Auslandsreisen?
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-01
+    spiel: de
+    tag: 16
+status_katalog: Spremno
+quelle: 05 Urlaub & Reisen - prosirena verzija.xlsx#05.01
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 7
+frage_quelle: Welche Dokumente oder Karten braucht man auf Auslandsreisen?
+antworten:
+  - { code: 05.01.05_019, name: Fahrzeugschein, aliase: [ Zulassungsbescheinigung ], pv_monat: 6105, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.05_016, name: Debitkarte, aliase: [], pv_monat: 3540, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.05_014, name: Kreditkarte, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.05_018, name: Zulassungsbescheinigung, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Neaktivno }
+  - { code: 05.01.05_004, name: Führerschein, aliase: [ Fuhrerschein ], pv_monat: 1455, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.05_001, name: Reisepass, aliase: [], pv_monat: 1335, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.05_022, name: Geburtsurkunde, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.01.05_003, name: Visum, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.05_005, name: internationaler Führerschein, aliase: [ internationaler Fuhrerschein ], artikel: Internationaler Führerschein, pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.05_008, name: Impfpass, aliase: [], artikel: Impfausweis, pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.05_002, name: Personalausweis, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.05_017, name: Bargeld, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.05_020, name: Grüne Versicherungskarte, aliase: [ Grune Versicherungskarte ], artikel: Internationale Versicherungskarte für Kraftverkehr, pv_monat: 450, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.01.05_011, name: Bahnticket, aliase: [], artikel: Fahrkarte, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.05_009, name: Flugticket, aliase: [], artikel: Ticket (Luftfahrt), pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.05_010, name: Bordkarte, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.05_025, name: Internationaler Studentenausweis, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.05_024, name: Studentenausweis, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.05_007, name: Auslandskrankenversicherung, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.05_021, name: Reisevollmacht, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.05_006, name: Krankenversicherungskarte, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.01.05_012, name: Hotelreservierung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.01.05_013, name: Reisebestätigung, aliase: [ Reisebestatigung ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.01.05_015, name: EC-Karte, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.01.05_023, name: Notfallkontakte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.01.05_026, name: Mietwagenbuchung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.01.05_027, name: Kinderreisepass, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.05_028, name: Vorläufiger Reisepass, aliase: [ Vorlaufiger Reisepass ], pv_monat: null, status: Aktivno }
+  - { code: 05.01.05_029, name: ESTA, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.05_030, name: ETA, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.05_031, name: Einreiseformular, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.05_032, name: Zollerklärung, aliase: [ Zollerklarung ], pv_monat: null, status: Aktivno }
+  - { code: 05.01.05_033, name: Reiseversicherung, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.05_034, name: Reiserücktrittsversicherung, aliase: [ Reiserucktrittsversicherung ], pv_monat: null, status: Aktivno }
+  - { code: 05.01.05_035, name: ADAC-Mitgliedskarte, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.05_036, name: Schutzbrief, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.05_037, name: Mautvignette, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.05_038, name: Umweltplakette, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.05_039, name: EU-Heimtierausweis, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.05_040, name: Tauchschein, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.05_041, name: Segelschein, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.05_042, name: Sportbootführerschein, aliase: [ Sportbootfuhrerschein ], pv_monat: null, status: Aktivno }
+  - { code: 05.01.05_043, name: Skipass, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.05_044, name: Eintrittskarte, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.05_045, name: Fährticket, aliase: [ Fahrticket ], pv_monat: null, status: Aktivno }
+  - { code: 05.01.05_046, name: Busticket, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.05_047, name: BahnCard, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.05_048, name: Bonusmeilenkarte, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.05_049, name: Girocard, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.05_050, name: Prepaid-Kreditkarte, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.05_051, name: Reisescheck, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.05_052, name: Fremdwährung, aliase: [ Fremdwahrung ], pv_monat: null, status: Aktivno }
+  - { code: 05.01.05_053, name: Passkopie, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.05_054, name: Passfoto, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.05_055, name: Arztbrief, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.05_056, name: Medikamentenbescheinigung, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.05_057, name: Allergiepass, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.05_058, name: Blutspendeausweis, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.05_059, name: Organspendeausweis, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.05_060, name: Schwerbehindertenausweis, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.05_061, name: Jugendherbergsausweis, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.05_062, name: Camping-Key-Europe, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.05_063, name: DAV-Ausweis, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.05_064, name: Heiratsurkunde, aliase: [], pv_monat: null, status: Aktivno }

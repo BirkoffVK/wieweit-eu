@@ -1,0 +1,85 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 15.06.08
+edition: "01"
+gruppe: "15"
+untergruppe: "15.06"
+frage: Nenne ein Sammelalbum oder Tauschobjekt auf dem Schulhof.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-04
+    spiel: de
+    tag: 19
+status_katalog: Spremno
+quelle: 15 Schule, Spiele & Kindheit - prosirena verzija.xlsx#15.06
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne ein Sammelalbum oder Tauschobjekt auf dem Schulhof.
+antworten:
+  - { code: 15.06.08_001, name: Panini-Fußballbilder, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_002, name: Panini-Sammelalbum, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_003, name: Pokémon-Karten, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_004, name: Yu-Gi-Oh!-Karten, aliase: [ Yu-Gi-Oh ], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_005, name: Diddl-Blätter, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_006, name: Diddl-Block, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_007, name: Ü-Ei-Figuren, aliase: [ Überraschungsei-Figuren ], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_008, name: Pogs, aliase: [ Caps, Tazos ], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_009, name: Caps, aliase: [], pv_monat: 6132, status: Neaktivno, pv_quelle: rang }
+  - { code: 15.06.08_010, name: Glasmurmeln, aliase: [], pv_monat: 5029, status: Neaktivno, pv_quelle: rang }
+  - { code: 15.06.08_011, name: Murmeln, aliase: [ Glasmurmeln, Klicker ], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_012, name: Fußball-Sticker, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_013, name: Fußball-Sammelkarten, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_014, name: Stickeralbum, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_015, name: Briefmarken, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 15.06.08_016, name: Sammelbilder, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_017, name: Dragon-Ball-Karten, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_018, name: "Magic: The Gathering-Karten", aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_019, name: Beyblade, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_020, name: Matchbox-Autos, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_021, name: Hot-Wheels-Autos, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_022, name: Schlümpfe-Figuren, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_023, name: Monster in My Pocket, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_024, name: Sammelfiguren, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_025, name: Star-Wars-Sammelkarten, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_026, name: Aufkleber, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 15.06.08_027, name: Tauschkarten, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_028, name: Match Attax, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_029, name: Topps-Karten, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_030, name: WM-Sticker, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_031, name: EM-Sticker, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_032, name: Bravo-Starschnitt, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_033, name: Bravo-Poster, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_034, name: Glanzbilder, aliase: [ Oblaten ], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_035, name: Freundschaftsarmbänder, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_036, name: Scoubidou-Bänder, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_037, name: Loom Bands, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_038, name: Flummis, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_039, name: Gogos, aliase: [ Crazy Bones ], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_040, name: Bakugan, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_041, name: Filly-Pferde, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_042, name: Schleich-Tiere, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_043, name: Lego-Minifiguren, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_044, name: Playmobil-Figuren, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_045, name: Kronkorken, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_046, name: Telefonkarten, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_047, name: Münzen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_048, name: Postkarten, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_049, name: Autogrammkarten, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_050, name: Duftstifte, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_051, name: Radiergummis, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_052, name: Stickerheft, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_053, name: Digimon-Karten, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_054, name: One-Piece-Karten, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.06.08_055, name: Lorcana-Karten, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

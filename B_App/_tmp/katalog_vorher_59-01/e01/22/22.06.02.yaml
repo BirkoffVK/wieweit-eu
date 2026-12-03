@@ -1,0 +1,70 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 22.06.02
+edition: "01"
+gruppe: "22"
+untergruppe: "22.06"
+frage: Nenne einen dreidimensionalen geometrischen Körper.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 22 Wissenschaft, Forschung & Entdeckungen - prosirena verzija.xlsx#22.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+entfernt:
+  - code: 22.06.02_024
+    name: Kegelspitze
+frage_quelle: Nenne einen dreidimensionalen geometrischen Körper.
+antworten:
+  - { code: 22.06.02_040, name: Möbiusband, aliase: [], pv_monat: 4680, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.02_003, name: Kugel, aliase: [], pv_monat: 3405, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.02_016, name: Halbkugel, aliase: [], artikel: Kugel, pv_monat: 3405, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.02_007, name: Tetraeder, aliase: [], pv_monat: 3240, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.02_009, name: Dodekaeder, aliase: [], pv_monat: 2970, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.02_010, name: Ikosaeder, aliase: [], pv_monat: 2415, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.02_037, name: Obelisk, aliase: [], pv_monat: 2235, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.02_035, name: Doppelkegel, aliase: [], artikel: Kegel (Geometrie), pv_monat: 1875, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.02_018, name: Torus, aliase: [ Ringtorus ], pv_monat: 1815, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 22.06.02_019, name: Ringtorus, aliase: [], artikel: Torus, pv_monat: 1815, pv_quelle: wiki, status: Neaktivno }
+  - { code: 22.06.02_041, name: Kleinsche Flasche, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.02_002, name: Quader, aliase: [], pv_monat: 1755, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.02_020, name: Hohlzylinder, aliase: [], artikel: Zylinder (Geometrie), pv_monat: 1755, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.02_008, name: Oktaeder, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.02_029, name: Polyeder, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.02_014, name: Kegelstumpf, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.02_017, name: Ellipsoid, aliase: [], pv_monat: 945, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.02_030, name: Parallelepiped, aliase: [ Spat ], pv_monat: 915, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.02_033, name: Kugelabschnitt, aliase: [ Kugelkalotte ], artikel: Kugelsegment, pv_monat: 585, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.02_022, name: Rotationsparaboloid, aliase: [], artikel: Paraboloid, pv_monat: 465, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.02_039, name: Ikosaederstumpf, aliase: [ Fußballkörper ], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.02_026, name: Kuboktaeder, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.02_027, name: Rhombendodekaeder, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.02_015, name: Pyramidenstumpf, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.02_028, name: Hexaeder, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.02_025, name: Antiprisma, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.02_038, name: Keil, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.02_031, name: Hohlkugel, aliase: [], artikel: Kugelschale, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.02_036, name: Doppelpyramide, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.02_034, name: Kugelausschnitt, aliase: [], pv_monat: 105, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.02_032, name: Kugelschicht, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.02_001, name: Würfel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.02_004, name: Zylinder, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.02_005, name: Kegel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.02_006, name: Pyramide, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.02_011, name: Prisma, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.02_012, name: Dreiecksprisma, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 22.06.02_013, name: Sechseckprisma, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 22.06.02_021, name: Zweischalenhyperboloid, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 22.06.02_023, name: Quadratische Pyramide, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 22.06.02_042, name: Kubus, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

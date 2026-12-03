@@ -1,0 +1,86 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 09.04.03
+edition: "01"
+gruppe: "09"
+untergruppe: "09.04"
+frage: Nenne eine Salatsorte oder ein Blattgemüse.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 09 Essen, Trinken & Supermarkt - prosirena verzija.xlsx#09.04
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne eine Salatsorte oder ein Blattgemüse.
+antworten:
+  - { code: 09.04.03_001, name: Kopfsalat, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_002, name: Eisbergsalat, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_003, name: Feldsalat, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_004, name: Rucola, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_005, name: Romanasalat, aliase: [ Römersalat, Romersalat ], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_006, name: Endiviensalat, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_007, name: Lollo Rosso, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_008, name: Lollo Bionda, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_009, name: Radicchio, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_010, name: Chicorée, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_011, name: Friséesalat, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_012, name: Babyspinat, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_013, name: Spinat, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_014, name: Mangold, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_015, name: Pflücksalat, aliase: [ Pflucksalat ], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_016, name: Bataviasalat, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_017, name: Eichblattsalat, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_018, name: Asia-Salat, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_019, name: Pak Choi, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_020, name: Postelein, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 09.04.03_021, name: Kresse, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_022, name: Mizuna, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_023, name: Portulak, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 09.04.03_024, name: Römersalat, aliase: [ Romersalat ], pv_monat: 312, status: Neaktivno, pv_quelle: rang }
+  - { code: 09.04.03_025, name: Salatherzen, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_026, name: Mini-Romana, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_027, name: Butterkopfsalat, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_028, name: Schnittsalat, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_029, name: Babyleaf-Salat, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_030, name: Mesclun, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_031, name: Wildkräutersalat, aliase: [ Wildkrautersalat ], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_032, name: Löwenzahnsalat, aliase: [ Lowenzahnsalat ], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_033, name: Brunnenkresse, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_034, name: Gartenkresse, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_035, name: Kapuzinerkresse, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_036, name: Sauerampfer, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_037, name: Giersch, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_038, name: Brennnessel, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_039, name: Bärlauch, aliase: [ Barlauch ], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_040, name: Grünkohl, aliase: [ Grunkohl ], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_041, name: Schwarzkohl, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_042, name: Palmkohl, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_043, name: Chinakohl, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_044, name: Spitzkohl, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_045, name: Wirsing, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_046, name: Weißkohl, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_047, name: Rotkohl, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_048, name: Kohlrabiblätter, aliase: [ Kohlrabiblatter ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_049, name: Rote-Bete-Blätter, aliase: [ Rote-Bete-Blatter ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_050, name: Zuckerhut, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_051, name: Catalogna, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_052, name: Puntarelle, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_053, name: Tatsoi, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_054, name: Komatsuna, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_055, name: Senfblätter, aliase: [ Senfblatter ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_056, name: Shiso, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_057, name: Amaranthblätter, aliase: [ Amaranthblatter ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_058, name: Neuseeländer Spinat, aliase: [ Neuseelander Spinat ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_059, name: Rübstiel, aliase: [ Rubstiel ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.03_060, name: Stängelkohl, aliase: [ Stangelkohl ], pv_monat: 10, status: Aktivno, pv_quelle: rang }

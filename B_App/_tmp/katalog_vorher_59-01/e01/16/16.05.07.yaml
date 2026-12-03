@@ -1,0 +1,122 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 16.05.07
+edition: "01"
+gruppe: "16"
+untergruppe: "16.05"
+frage: Nenne einen Begriff rund ums Streaming.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 16 Digitales, Internet & Gaming - prosirena verzija.xlsx#16.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne einen Begriff rund ums Streaming.
+antworten:
+  - { code: 16.05.07_040, name: Algorithmus, aliase: [], pv_monat: 8370, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.07_029, name: Favoriten, aliase: [], pv_monat: 3615, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.07_082, name: Film, aliase: [], pv_monat: 3525, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.05.07_089, name: WLAN, aliase: [], artikel: Wireless Local Area Network, pv_monat: 3405, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.05.07_094, name: Streamingdienst, aliase: [], artikel: Streaming Media, pv_monat: 2985, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.05.07_002, name: Download, aliase: [], pv_monat: 2700, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.07_051, name: Chromecast, aliase: [], pv_monat: 2340, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.07_013, name: Full HD, aliase: [], pv_monat: 1770, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.07_064, name: Dolby Atmos, aliase: [], pv_monat: 1755, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.07_034, name: Werbung, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.07_068, name: VOD, aliase: [ Video on Demand ], artikel: Video-on-Demand, pv_monat: 1650, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 16.05.07_085, name: Cliffhanger, aliase: [], pv_monat: 1305, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.05.07_006, name: Livestream, aliase: [], artikel: Livestreaming, pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.07_043, name: Bandbreite, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.07_060, name: Binge-Watching, aliase: [], artikel: Binge Watching, pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.07_004, name: Abonnement, aliase: [ Abo ], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.07_053, name: Smart-TV, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.07_052, name: AirPlay, aliase: [], artikel: AirPlay (Schnittstelle), pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.07_057, name: Shuffle, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Neaktivno, jackpot: true }
+  - { code: 16.05.07_058, name: Zufallswiedergabe, aliase: [ Shuffle ], artikel: Shuffle, pv_monat: 600, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 16.05.07_087, name: Trailer, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.05.07_045, name: Bildrate, aliase: [], artikel: Bildfrequenz, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.07_017, name: Synchronisation, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.07_065, name: Dolby Vision, aliase: [], artikel: High Dynamic Range Video, pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.07_021, name: Pause, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.07_062, name: Geoblocking, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.07_084, name: Season, aliase: [], artikel: Staffel (Fernsehproduktion), pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.05.07_088, name: Internetverbindung, aliase: [], artikel: Internetzugang, pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.05.07_054, name: Mediathek, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.07_066, name: Codec, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.07_010, name: Bitrate, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.07_070, name: Flatrate, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.07_016, name: Untertitel, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.07_069, name: Pay-per-View, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.07_071, name: Kündigung, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.07_018, name: Originalton, aliase: [], pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.07_007, name: On-Demand, aliase: [], artikel: On-demand, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.07_041, name: Verlauf, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.07_001, name: Playlist, aliase: [], artikel: Wiedergabeliste, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.07_078, name: Streaming-Box, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.07_074, name: Warteschlange, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.07_047, name: Tonspur, aliase: [], pv_monat: 75, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.07_019, name: Autoplay, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.07_028, name: Watchlist, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.07_032, name: Nutzerprofil, aliase: [], artikel: Benutzerprofil, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.07_008, name: Pufferung, aliase: [ Buffering ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.07_055, name: Replay, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.07_036, name: Testabo, aliase: [ Probeabo ], artikel: Probeabonnement, pv_monat: 0, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 16.05.07_037, name: Probeabo, aliase: [], artikel: Probeabonnement, pv_monat: 0, pv_quelle: wiki, status: Neaktivno }
+  - { code: 16.05.07_003, name: Abo, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 16.05.07_005, name: Streaming, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.05.07_009, name: Buffering, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 16.05.07_011, name: Auflösung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.05.07_012, name: HD, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.05.07_014, name: 4K, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.05.07_015, name: 8K, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.05.07_020, name: Wiedergabe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.05.07_022, name: Vorspulen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.05.07_023, name: Zurückspulen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.05.07_024, name: Skip Intro, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 16.05.07_025, name: Nächste Folge, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.05.07_026, name: Staffel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.05.07_027, name: Episode, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.05.07_030, name: Offline-Modus, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.05.07_031, name: Offline-Download, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.05.07_033, name: Familienabo, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.05.07_035, name: Werbefrei, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.05.07_038, name: Premium, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.05.07_039, name: Empfehlungen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.05.07_042, name: Sehverlauf, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.05.07_044, name: Datenvolumen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.05.07_046, name: Frame, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.05.07_048, name: Audioqualität, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.05.07_049, name: Casting, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.05.07_050, name: Bildschirmspiegelung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.05.07_056, name: Repeat, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.05.07_059, name: Wiedergabegeschwindigkeit, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.05.07_061, name: Account-Sharing, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.05.07_063, name: HDR, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.05.07_067, name: Latenz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.05.07_072, name: Jugendschutz-PIN, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.05.07_073, name: Kinderprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.05.07_075, name: Top 10, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.05.07_076, name: Originalserie, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.05.07_077, name: Exklusivtitel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.05.07_079, name: Watchparty, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.05.07_080, name: Stream, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 16.05.07_081, name: Serie, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 16.05.07_083, name: Folge, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 16.05.07_086, name: Spoiler, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 16.05.07_090, name: Ruckeln, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.05.07_091, name: Ladezeit, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.05.07_092, name: Videoqualität, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.05.07_093, name: Weiterschauen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.05.07_095, name: Gratismonat, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.05.07_096, name: Binge, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

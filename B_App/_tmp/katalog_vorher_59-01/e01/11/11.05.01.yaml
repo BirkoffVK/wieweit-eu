@@ -1,0 +1,100 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 11.05.01
+edition: "01"
+gruppe: "11"
+untergruppe: "11.05"
+frage: Nenne eine typische Sportverletzung.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 11 Gesundheit, Medizin & Körperpflege - prosirena verzija.xlsx#11.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne eine typische Sportverletzung.
+antworten:
+  - { code: 11.05.01_067, name: Hexenschuss, aliase: [], pv_monat: 7515, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_024, name: Tennisarm, aliase: [], artikel: Tennis, pv_monat: 4545, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 11.05.01_066, name: Bandscheibenvorfall, aliase: [], pv_monat: 3825, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_061, name: Fersensporn, aliase: [], pv_monat: 3600, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_012, name: Gehirnerschütterung, aliase: [ Gehirnerschutterung ], artikel: Schädel-Hirn-Trauma, pv_monat: 2670, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_062, name: Plantarfasziitis, aliase: [], pv_monat: 2625, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_057, name: Bluterguss, aliase: [], artikel: Hämatom, pv_monat: 2115, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_018, name: Kreuzbandriss, aliase: [], pv_monat: 1935, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_025, name: Golferellenbogen, aliase: [], artikel: Epicondylitis, pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_055, name: Muskelkater, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_021, name: Luxation, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.05.01_022, name: Ausrenkung, aliase: [ Luxation, Ausgekugeltes Gelenk ], artikel: Luxation, pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_072, name: Verrenkung, aliase: [], artikel: Luxation, pv_monat: 1200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.01_026, name: Bursitis, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Neaktivno, jackpot: true }
+  - { code: 11.05.01_027, name: Schleimbeutelentzündung, aliase: [ Bursitis, Schleimbeutelentzundung ], artikel: Bursitis, pv_monat: 1155, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_030, name: Schienbeinkantensyndrom, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_008, name: Knochenbruch, aliase: [ Fraktur, Bruch ], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_010, name: Ermüdungsbruch, aliase: [ Stressfraktur, Ermudungsbruch ], artikel: Knochenbruch, pv_monat: 1050, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 11.05.01_011, name: Stressfraktur, aliase: [], artikel: Knochenbruch, pv_monat: 1050, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.05.01_046, name: Armbruch, aliase: [], artikel: Knochenbruch, pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_047, name: Beinbruch, aliase: [], artikel: Knochenbruch, pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_031, name: Muskelkrampf, aliase: [], artikel: Krampf, pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_002, name: Muskelfaserriss, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_003, name: Muskelriss, aliase: [], artikel: Muskelfaserriss, pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_017, name: Meniskusriss, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_007, name: Prellung, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_028, name: Tendinitis, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.05.01_029, name: Sehnenentzündung, aliase: [ Tendinitis, Sehnenscheidenentzündung, Sehnenscheidenentzundung, Sehnenentzundung ], artikel: Tendinitis, pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_059, name: Läuferknie, aliase: [ Lauferknie ], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_006, name: Verstauchung, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_056, name: Pferdekuss, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_050, name: Rippenbruch, aliase: [], artikel: Rippenfraktur, pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_054, name: Knöchelbruch, aliase: [ Knochelbruch ], artikel: Sprunggelenkfraktur, pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_073, name: Knorpelschaden, aliase: [], artikel: Chondropathie, pv_monat: 465, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.01_033, name: Patellaspitzensyndrom, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_023, name: Schulterluxation, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_001, name: Muskelzerrung, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_016, name: Achillessehnenriss, aliase: [], artikel: Achillessehnenruptur, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_039, name: Umknicken, aliase: [], artikel: Supinationstrauma, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_004, name: Bänderriss, aliase: [ Banderriss ], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_041, name: Außenbandriss, aliase: [], artikel: Bänderriss, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_045, name: Schlüsselbeinbruch, aliase: [ Schlusselbeinbruch ], artikel: Klavikulafraktur, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_063, name: Achillessehnenentzündung, aliase: [ Achillessehnenentzundung ], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_065, name: Schultereckgelenksprengung, aliase: [], artikel: Schultereckgelenksverrenkung, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_014, name: Platzwunde, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_068, name: Wirbelbruch, aliase: [], pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_015, name: Sehnenriss, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_037, name: Rippenprellung, aliase: [], artikel: Thoraxprellung, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_005, name: Bänderdehnung, aliase: [ Banderdehnung ], pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_040, name: Bänderzerrung, aliase: [ Banderzerrung ], artikel: Bänderdehnung, pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_071, name: Zerrung, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.01_051, name: Nasenbeinbruch, aliase: [], artikel: Nasenbeinfraktur, pv_monat: 135, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_013, name: Schürfwunde, aliase: [ Schurfwunde ], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_049, name: Wadenbeinbruch, aliase: [], artikel: Fibulafraktur, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_070, name: Zahnverlust, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_036, name: Leistenzerrung, aliase: [], pv_monat: 75, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_069, name: Jochbeinbruch, aliase: [], artikel: Laterale Mittelgesichtsfraktur, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.01_009, name: Fraktur, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 11.05.01_019, name: Kapselriss, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.01_020, name: Kapselverletzung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.01_032, name: Überlastungsverletzung, aliase: [ Uberlastungsverletzung ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.01_034, name: Sprunggelenksdistorsion, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.01_035, name: Adduktorenzerrung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.01_038, name: Handgelenksverstauchung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.01_042, name: Innenbandriss, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.01_043, name: Syndesmosebandriss, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.01_044, name: Vorderer Kreuzbandriss, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.01_048, name: Schienbeinbruch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.01_052, name: Fingerbruch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.01_053, name: Handgelenksbruch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.01_058, name: Blase, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.05.01_060, name: Springerknie, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.01_064, name: Rotatorenmanschettenriss, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.01_074, name: Meniskusschaden, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

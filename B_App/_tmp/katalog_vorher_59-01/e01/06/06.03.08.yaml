@@ -1,0 +1,117 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 06.03.08
+edition: "01"
+gruppe: "06"
+untergruppe: "06.03"
+frage: Nenne ein Material für Rohre und Leitungen.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-06
+    spiel: de
+    tag: 21
+status_katalog: Spremno
+quelle: 06 Handwerk, Bau & Renovierung - prosirena verzija.xlsx#06.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 5
+frage_quelle: Nenne ein Material für Rohre und Leitungen.
+antworten:
+  - { code: 06.03.08_001, name: Kupfer, aliase: [], pv_monat: 9495, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.08_078, name: Aluminium, aliase: [], pv_monat: 8550, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.03.08_074, name: Eisen, aliase: [], pv_monat: 7815, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.03.08_079, name: Messing, aliase: [], pv_monat: 6840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.03.08_073, name: Stahl, aliase: [], pv_monat: 6225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.03.08_077, name: Blei, aliase: [], pv_monat: 6090, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.03.08_003, name: Edelstahlrohr, aliase: [], artikel: Edelstahl, pv_monat: 4590, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.08_076, name: PVC, aliase: [], artikel: Polyvinylchlorid, pv_monat: 4245, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.03.08_009, name: PVC-Rohr, aliase: [], artikel: Kunststoff, pv_monat: 4185, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.08_075, name: Edelstahl, aliase: [], pv_monat: 3975, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.03.08_072, name: Kunststoff, aliase: [], pv_monat: 3735, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.03.08_080, name: Beton, aliase: [], pv_monat: 3540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.03.08_048, name: Faserzementrohr, aliase: [], artikel: Faserzement, pv_monat: 2865, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.08_085, name: Gusseisen, aliase: [], pv_monat: 2250, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.03.08_082, name: Gummi, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.03.08_018, name: KG-Rohr, aliase: [], artikel: Kanalgrundrohr, pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.08_086, name: Steinzeug, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.03.08_046, name: SML-Rohr, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.08_017, name: HT-Rohr, aliase: [], artikel: Hochtemperaturrohr, pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.08_008, name: Kunststoffrohr, aliase: [], artikel: Rohr (Technik), pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.08_054, name: Wickelfalzrohr, aliase: [], artikel: Rohr (Technik), pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.08_037, name: Abwasserrohr, aliase: [], artikel: Abwasserleitung, pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.08_002, name: Kupferrohr, aliase: [], artikel: Rohrleitung, pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.08_029, name: Elektroinstallationsrohr, aliase: [], artikel: Leitungsverlegung, pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.08_061, name: Steigleitung, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.08_034, name: Wasserleitung, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.08_059, name: Fallrohr, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.08_060, name: Regenfallrohr, aliase: [], artikel: Fallrohr, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.08_068, name: Schrumpfschlauch, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.08_019, name: Mehrschichtverbundrohr, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.08_028, name: Leerrohr, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.08_027, name: Wellrohr, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.08_031, name: Kabelkanal, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.08_011, name: PE-Rohr, aliase: [], artikel: Polyethylenrohr, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.08_070, name: Stahlpanzerrohr, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.08_071, name: Panzerrohr, aliase: [], artikel: Stahlpanzerrohr, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.08_004, name: Stahlrohr, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.08_038, name: Drainagerohr, aliase: [], artikel: Sickerleitung, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.08_055, name: Lüftungsrohr, aliase: [ Luftungsrohr ], artikel: Lüftungskanal, pv_monat: 135, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.08_023, name: Betonrohr, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 06.03.08_030, name: Kabelschutzrohr, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.08_051, name: Panzerschlauch, aliase: [], artikel: Stahlflexleitung, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.08_056, name: Ofenrohr, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.08_022, name: GFK-Rohr, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.08_041, name: Metallschlauch, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.08_057, name: Rauchrohr, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.03.08_005, name: Verzinktes Stahlrohr, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.08_006, name: Aluminiumrohr, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.08_007, name: Gusseisenrohr, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.08_010, name: PVC-U-Rohr, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.08_012, name: HDPE-Rohr, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.08_013, name: PE-X-Rohr, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.08_014, name: PEX-Rohr, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.08_015, name: PP-Rohr, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.08_016, name: PP-R-Rohr, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.08_020, name: Aluminiumverbundrohr, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.08_021, name: Metallverbundrohr, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.08_024, name: Steinzeugrohr, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.08_025, name: Tonrohr, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 06.03.08_026, name: Glasrohr, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.08_032, name: Schutzschlauch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.08_033, name: Flexrohr, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.08_035, name: Gasleitung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.03.08_036, name: Heizungsrohr, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.08_039, name: Druckrohr, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.08_040, name: Kunststoffschlauch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.08_042, name: Edelstahlwellrohr, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.08_043, name: Messingrohr, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.08_044, name: Bleirohr, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.08_045, name: C-Stahlrohr, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.08_047, name: Stahlbetonrohr, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.08_049, name: Gummischlauch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.08_050, name: Silikonschlauch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.08_052, name: Flexschlauch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.08_053, name: Spiralschlauch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.08_058, name: Abgasrohr, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.03.08_062, name: Zuleitung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.08_063, name: Trinkwasserrohr, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.08_064, name: Fußbodenheizungsrohr, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.08_065, name: Fernwärmerohr, aliase: [ Fernwarmerohr ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.08_066, name: Mikrorohr, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.08_067, name: Speedpipe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.08_069, name: Isolierrohr, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.03.08_081, name: Ton, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.03.08_083, name: PE, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.03.08_084, name: PP, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.03.08_087, name: Plastikrohr, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

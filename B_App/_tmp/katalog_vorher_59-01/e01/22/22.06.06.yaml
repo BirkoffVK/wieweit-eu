@@ -1,0 +1,87 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 22.06.06
+edition: "01"
+gruppe: "22"
+untergruppe: "22.06"
+frage: Nenne einen Begriff aus der Statistik und Wahrscheinlichkeitsrechnung.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 22 Wissenschaft, Forschung & Entdeckungen - prosirena verzija.xlsx#22.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne einen Begriff aus der Statistik und Wahrscheinlichkeitsrechnung.
+antworten:
+  - { code: 22.06.06_025, name: Normalverteilung, aliase: [], pv_monat: 11205, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.06_038, name: Gaußsche Glockenkurve, aliase: [ Glockenkurve ], artikel: Normalverteilung, pv_monat: 11205, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.06_057, name: Gaußverteilung, aliase: [], artikel: Normalverteilung, pv_monat: 11205, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.06.06_007, name: Standardabweichung, aliase: [], artikel: Varianz (Stochastik), pv_monat: 7005, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.06_003, name: Median, aliase: [], pv_monat: 5775, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.06_027, name: Poissonverteilung, aliase: [], artikel: Poisson-Verteilung, pv_monat: 4935, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.06_026, name: Binomialverteilung, aliase: [], pv_monat: 3795, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.06_040, name: Satz von Bayes, aliase: [], pv_monat: 3465, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.06_048, name: Boxplot, aliase: [], artikel: Box-Plot, pv_monat: 3360, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.06_028, name: Konfidenzintervall, aliase: [], pv_monat: 2895, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.06_017, name: Erwartungswert, aliase: [], pv_monat: 2730, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.06_023, name: Kausalität, aliase: [], pv_monat: 2700, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 22.06.06_002, name: Arithmetisches Mittel, aliase: [], pv_monat: 2325, pv_quelle: wiki, status: Neaktivno }
+  - { code: 22.06.06_022, name: Korrelation, aliase: [], pv_monat: 2325, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.06_031, name: p-Wert, aliase: [], artikel: P-Wert, pv_monat: 2055, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.06_052, name: Permutation, aliase: [], pv_monat: 1950, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.06_056, name: Korrelationskoeffizient, aliase: [], artikel: Korrelationskoeffizient nach Bravais-Pearson, pv_monat: 1770, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.06.06_034, name: Histogramm, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.06_039, name: Bedingte Wahrscheinlichkeit, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.06_044, name: Gesetz der großen Zahlen, aliase: [], pv_monat: 1335, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.06_006, name: Varianz, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.06_018, name: Zufallsvariable, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.06_043, name: Bernoulli-Experiment, aliase: [], artikel: Bernoulli-Verteilung, pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.06_059, name: Prozent, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.06.06_035, name: Verteilungsfunktion, aliase: [], pv_monat: 1035, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.06_012, name: Wahrscheinlichkeit, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.06_051, name: Zufall, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.06_041, name: Baumdiagramm, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.06_001, name: Durchschnitt, aliase: [ Arithmetisches Mittel, Mittelwert ], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.06_020, name: Ereignis, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.06_030, name: Hypothesentest, aliase: [], artikel: Statistischer Test, pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.06_015, name: Stichprobe, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.06_013, name: Relative Häufigkeit, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.06_033, name: Streudiagramm, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.06_036, name: Dichtefunktion, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.06_055, name: Gleichverteilung, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.06.06_037, name: Schätzfunktion, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.06_016, name: Grundgesamtheit, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.06_032, name: Ausreißer, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 22.06.06_042, name: Vierfeldertafel, aliase: [], artikel: Kontingenztafel, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.06_045, name: Nullhypothese, aliase: [], artikel: Hypothese (Statistik), pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.06_046, name: Alternativhypothese, aliase: [], artikel: Hypothese (Statistik), pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.06_019, name: Zufallsexperiment, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.06_058, name: Umfrage, aliase: [], artikel: Befragung, pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.06.06_060, name: Gegenereignis, aliase: [], artikel: Ereignis (Wahrscheinlichkeitstheorie), pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.06.06_061, name: Laplace-Experiment, aliase: [], artikel: Diskrete Gleichverteilung, pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.06.06_014, name: Absolute Häufigkeit, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.06_004, name: Modalwert, aliase: [ Modus ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.06_005, name: Modus, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 22.06.06_008, name: Spannweite, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.06_009, name: Quartil, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.06_010, name: Perzentil, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.06_011, name: Quantil, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.06_021, name: Unabhängigkeit, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.06_024, name: Regression, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.06_029, name: Signifikanz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.06_047, name: Kovarianz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.06_049, name: Maximum, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.06_050, name: Minimum, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.06_053, name: Kombination, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.06_054, name: Streuung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

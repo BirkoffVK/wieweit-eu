@@ -1,0 +1,107 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 15.03.02
+edition: "01"
+gruppe: "15"
+untergruppe: "15.03"
+frage: Nenne ein bekanntes Kartenspiel.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-27
+    spiel: de
+    tag: 42
+status_katalog: Spremno
+quelle: 15 Schule, Spiele & Kindheit - prosirena verzija.xlsx#15.03
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Nenne ein bekanntes Kartenspiel.
+antworten:
+  - { code: 15.03.02_001, name: Skat, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_002, name: Doppelkopf, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_003, name: Poker, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_004, name: Bridge, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_005, name: Mau-Mau, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_006, name: Uno, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_007, name: Schafkopf, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_008, name: Canasta, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_009, name: Rommé, aliase: [ Rummy ], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_010, name: Schwimmen, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_011, name: Quartett, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_012, name: Schwarzer Peter, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_013, name: Schnapsen, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_014, name: Watten, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_015, name: Durak, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_016, name: Patience, aliase: [ Solitaire, Solitär ], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_017, name: Solitaire, aliase: [], pv_monat: 1254, status: Neaktivno, pv_quelle: rang }
+  - { code: 15.03.02_018, name: Memory, aliase: [], pv_monat: 1028, status: Neaktivno, pv_quelle: rang }
+  - { code: 15.03.02_019, name: Phase 10, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_020, name: Ligretto, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_021, name: Skip-Bo, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_022, name: Elfer raus!, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_023, name: 6 nimmt!, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_024, name: The Mind, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_025, name: Wizard, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_026, name: Exploding Kittens, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 15.03.02_027, name: Halli Galli, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_028, name: Bohnanza, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_029, name: Tichu, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_030, name: Tarock, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_031, name: Ramsch, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_032, name: Arschloch, aliase: [], pv_monat: 64, status: Neaktivno, pv_quelle: rang, jackpot: true }
+  - { code: 15.03.02_033, name: Präsident, aliase: [ Arschloch, Bettler ], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_034, name: Blackjack, aliase: [ Siebzehn und Vier ], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_035, name: Baccarat, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_036, name: Gin Rummy, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_037, name: Cribbage, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_038, name: Whist, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_039, name: Hearts, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_040, name: Spades, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_041, name: Gaigel, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_042, name: Binokel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_043, name: Jassen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_044, name: Schieber, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_045, name: Bauernschnapsen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_046, name: Sechsundsechzig, aliase: [ "66" ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_047, name: Einunddreißig, aliase: [ "31" ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_048, name: Lügen, aliase: [ Mogeln ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_049, name: Krieg, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_050, name: Bang!, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_051, name: Munchkin, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_052, name: Die Werwölfe von Düsterwald, aliase: [ Werwölfe ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_053, name: Love Letter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_054, name: Coup, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_055, name: Sushi Go!, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_056, name: Hanabi, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_057, name: The Game, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_058, name: Skyjo, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_059, name: Cabo, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_060, name: Skull King, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_061, name: Frantic, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_062, name: Cards Against Humanity, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_063, name: "Magic: The Gathering", aliase: [ Magic ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_064, name: Pokémon, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_065, name: Yu-Gi-Oh!, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_066, name: Dobble, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_067, name: Set, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_068, name: Black Stories, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_069, name: Kuhhandel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_070, name: Abluxxen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_071, name: Krass Kariert, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_072, name: Scout, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_073, name: Die Crew, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_074, name: Dominion, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_075, name: Uno Flip, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_076, name: Dos, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.02_077, name: Speed, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

@@ -20,79 +20,91 @@ freigabe: true
 status_katalog: Spremno
 quelle: 05 Urlaub & Reisen - prosirena verzija.xlsx#05.02
 stand: 2026-11-27
-pv_zeitraum: 60 dana do 2026-11-19
+pv_zeitraum: 60 dana do 2026-12-02
 leichtigkeit: 8
 frage_quelle: Nenne eine Form von Urlaub.
 antworten:
+  - { code: 05.02.09_045, name: Glamping, aliase: [], pv_monat: 2460, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.09_060, name: Sabbatical, aliase: [], pv_monat: 2400, pv_quelle: wiki, status: Aktivno }
   - { code: 05.02.09_030, name: Pilgerreise, aliase: [], artikel: Wallfahrt, pv_monat: 1620, pv_quelle: wiki, status: Aktivno, jackpot: true }
   - { code: 05.02.09_003, name: Kreuzfahrt, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
   - { code: 05.02.09_021, name: Roadtrip, aliase: [], artikel: Road Trip, pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.09_046, name: Flusskreuzfahrt, aliase: [], artikel: Kreuzfahrt, pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.09_037, name: Reiterurlaub, aliase: [], artikel: Reiten, pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
   - { code: 05.02.09_027, name: Safari, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.09_069, name: Balkonien, aliase: [], artikel: Balkon, pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.09_052, name: Flitterwochen, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.09_062, name: Interrail, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno }
   - { code: 05.02.09_007, name: Rundreise, aliase: [], artikel: Reise, pv_monat: 495, pv_quelle: wiki, status: Aktivno }
   - { code: 05.02.09_013, name: Aktivurlaub, aliase: [], artikel: Reise, pv_monat: 495, pv_quelle: wiki, status: Aktivno }
   - { code: 05.02.09_020, name: Fernreise, aliase: [], artikel: Reise, pv_monat: 495, pv_quelle: wiki, status: Aktivno }
   - { code: 05.02.09_001, name: Pauschalreise, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
   - { code: 05.02.09_026, name: Backpacking, aliase: [], artikel: Rucksacktourismus, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.09_047, name: Weltreise, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
   - { code: 05.02.09_016, name: Cluburlaub, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.09_074, name: Erholungsurlaub, aliase: [], pv_monat: 195, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.02.09_068, name: Heimaturlaub, aliase: [], artikel: Fronturlaub, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.09_071, name: Ökotourismus, aliase: [ Okotourismus ], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.09_084, name: Radreise, aliase: [], artikel: Fahrradtourismus, pv_monat: 75, pv_quelle: wiki, status: Aktivno, neu: p1 }
   - { code: 05.02.09_002, name: Individualreise, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
   - { code: 05.02.09_014, name: Abenteuerurlaub, aliase: [], artikel: Abenteuerreise, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.09_059, name: Workation, aliase: [], artikel: Coworkation, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
   - { code: 05.02.09_006, name: Städtereise, aliase: [ Stadtereise ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
   - { code: 05.02.09_029, name: Sprachreise, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, jackpot: true }
-  - { code: 05.02.09_004, name: Strandurlaub, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 05.02.09_005, name: Badeurlaub, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 05.02.09_008, name: Campingurlaub, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 05.02.09_009, name: Wanderurlaub, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 05.02.09_010, name: Skiurlaub, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 05.02.09_011, name: Winterurlaub, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 05.02.09_012, name: Wellnessurlaub, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 05.02.09_015, name: Familienurlaub, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 05.02.09_017, name: All-inclusive-Urlaub, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 05.02.09_018, name: Kurzurlaub, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 05.02.09_019, name: Wochenendtrip, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 05.02.09_022, name: Fahrradurlaub, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 05.02.09_023, name: Segelurlaub, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 05.02.09_024, name: Busreise, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 05.02.09_025, name: Bahnreise, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 05.02.09_028, name: Bildungsreise, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
-  - { code: 05.02.09_031, name: Kulturreise, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 05.02.09_032, name: Inselurlaub, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 05.02.09_033, name: Last-minute-Reise, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 05.02.09_034, name: Sommerurlaub, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.09_035, name: Bergurlaub, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.09_036, name: Bauernhofurlaub, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.09_037, name: Reiterurlaub, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.09_038, name: Angelurlaub, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.09_039, name: Tauchurlaub, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.09_040, name: Surfurlaub, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.09_041, name: Golfurlaub, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.09_042, name: Kletterurlaub, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.09_043, name: Motorradreise, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.09_044, name: Wohnmobilurlaub, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.09_045, name: Glamping, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.09_046, name: Flusskreuzfahrt, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.09_047, name: Weltreise, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.09_048, name: Studienreise, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.09_049, name: Gruppenreise, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.09_050, name: Singlereise, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.09_051, name: Pärchenurlaub, aliase: [ Parchenurlaub ], pv_monat: null, status: Aktivno }
-  - { code: 05.02.09_052, name: Flitterwochen, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.09_053, name: Hochzeitsreise, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.09_054, name: Jugendreise, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.09_055, name: Seniorenurlaub, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.09_056, name: Kururlaub, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.09_057, name: Fastenurlaub, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.09_058, name: Yoga-Retreat, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.09_059, name: Workation, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.09_060, name: Sabbatical, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.09_061, name: Work and Travel, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.09_062, name: Interrail, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.09_063, name: Hausbooturlaub, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.09_064, name: Weinreise, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.09_065, name: Genussreise, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.09_066, name: Städtetrip, aliase: [ Stadtetrip ], pv_monat: null, status: Aktivno }
-  - { code: 05.02.09_067, name: Tagesausflug, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.09_068, name: Heimaturlaub, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.09_069, name: Balkonien, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.09_070, name: Nachhaltiger Urlaub, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.09_071, name: Ökotourismus, aliase: [ Okotourismus ], pv_monat: null, status: Aktivno }
-  - { code: 05.02.09_072, name: Luxusurlaub, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.02.09_043, name: Motorradreise, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.09_049, name: Gruppenreise, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.09_067, name: Tagesausflug, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.09_050, name: Singlereise, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.09_004, name: Strandurlaub, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.09_005, name: Badeurlaub, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.09_008, name: Campingurlaub, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.09_009, name: Wanderurlaub, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.09_010, name: Skiurlaub, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.09_011, name: Winterurlaub, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.09_012, name: Wellnessurlaub, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.09_015, name: Familienurlaub, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.09_017, name: All-inclusive-Urlaub, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.09_018, name: Kurzurlaub, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.09_019, name: Wochenendtrip, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.09_022, name: Fahrradurlaub, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.09_023, name: Segelurlaub, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.09_024, name: Busreise, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.09_025, name: Bahnreise, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.09_028, name: Bildungsreise, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.02.09_031, name: Kulturreise, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.09_032, name: Inselurlaub, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.09_033, name: Last-minute-Reise, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.09_034, name: Sommerurlaub, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.09_035, name: Bergurlaub, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.09_036, name: Bauernhofurlaub, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.09_038, name: Angelurlaub, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.09_039, name: Tauchurlaub, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.09_040, name: Surfurlaub, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.09_041, name: Golfurlaub, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.09_042, name: Kletterurlaub, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.09_044, name: Wohnmobilurlaub, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.09_048, name: Studienreise, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.02.09_051, name: Pärchenurlaub, aliase: [ Parchenurlaub ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.09_053, name: Hochzeitsreise, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.02.09_054, name: Jugendreise, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.09_055, name: Seniorenurlaub, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.09_056, name: Kururlaub, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.09_057, name: Fastenurlaub, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.09_058, name: Yoga-Retreat, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.09_061, name: Work and Travel, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.09_063, name: Hausbooturlaub, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.09_064, name: Weinreise, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.09_065, name: Genussreise, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.09_066, name: Städtetrip, aliase: [ Stadtetrip ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.09_070, name: Nachhaltiger Urlaub, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.09_072, name: Luxusurlaub, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.02.09_073, name: Sonnenurlaub, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.02.09_075, name: Natururlaub, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.02.09_076, name: Pauschalurlaub, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.02.09_077, name: Sporturlaub, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.02.09_078, name: Staycation, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.02.09_079, name: Rucksackurlaub, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.02.09_080, name: Hotelurlaub, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.02.09_081, name: Ferienhausurlaub, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.02.09_082, name: Erlebnisurlaub, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.02.09_083, name: Urlaub am Meer, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

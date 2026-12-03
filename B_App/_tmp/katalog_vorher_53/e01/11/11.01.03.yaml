@@ -1,0 +1,104 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 11.01.03
+edition: "01"
+gruppe: "11"
+untergruppe: "11.01"
+frage: In welcher Form gibt es Medikamente in der Apotheke?
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 11 Gesundheit, Medizin & Körperpflege - prosirena verzija.xlsx#11.01
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: In welcher Form gibt es Medikamente in der Apotheke?
+antworten:
+  - { code: 11.01.03_001, name: Tablette, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_002, name: Filmtablette, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_003, name: Brausetablette, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_004, name: Kautablette, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_005, name: Lutschtablette, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_006, name: Schmelztablette, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_007, name: Retardtablette, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_008, name: Kapsel, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_009, name: Hartkapsel, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_010, name: Weichkapsel, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_011, name: Dragee, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_012, name: Tropfen, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_013, name: Augentropfen, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_014, name: Ohrentropfen, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_015, name: Nasentropfen, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_016, name: Salbe, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_017, name: Creme, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_018, name: Gel, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_019, name: Paste, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_020, name: Lotion, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_021, name: Spray, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_022, name: Nasenspray, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_023, name: Inhalationsspray, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_024, name: Aerosol, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_025, name: Lösung, aliase: [ Losung ], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_026, name: Suspension, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_027, name: Sirup, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_028, name: Saft, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_029, name: Hustensaft, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_030, name: Zäpfchen, aliase: [ Suppositorium, Zapfchen ], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_031, name: Suppositorium, aliase: [], pv_monat: 78, status: Neaktivno, pv_quelle: rang, jackpot: true }
+  - { code: 11.01.03_032, name: Infusion, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_033, name: Injektion, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_034, name: Pulver, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_035, name: Granulat, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_036, name: Pflaster, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_037, name: Wirkstoffpflaster, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_038, name: Trinkampulle, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 11.01.03_039, name: Schaum, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_040, name: Emulsion, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_041, name: Augensalbe, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_042, name: Mundspülung, aliase: [ Mundspulung ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_043, name: Spritze, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_044, name: Fertigspritze, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_045, name: Pen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_046, name: Injektionspen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_047, name: Ampulle, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_048, name: Tinktur, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_049, name: Elixier, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_050, name: Balsam, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_051, name: Öl, aliase: [ Ol ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_052, name: Medizinisches Öl, aliase: [ Medizinisches Ol ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_053, name: Badezusatz, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_054, name: Medizinischer Tee, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_055, name: Arzneitee, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_056, name: Globuli, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_057, name: Pastille, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_058, name: Lutschpastille, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_059, name: Kaugummi, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_060, name: Medizinischer Kaugummi, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_061, name: Klistier, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_062, name: Einlauf, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_063, name: Vaginalzäpfchen, aliase: [ Vaginalzapfchen ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_064, name: Ovulum, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_065, name: Rachenspülung, aliase: [ Rachenspulung ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_066, name: Gurgellösung, aliase: [ Gurgellosung ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_067, name: Rachen-Spray, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_068, name: Halsspray, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_069, name: Wundspray, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_070, name: Nagellack, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_071, name: Medizinischer Nagellack, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_072, name: Shampoo, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_073, name: Medizinisches Shampoo, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_074, name: Puder, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_075, name: Inhalationspulver, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_076, name: Inhalationslösung, aliase: [ Inhalationslosung ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_077, name: Transdermales Pflaster, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.03_078, name: Implantat, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

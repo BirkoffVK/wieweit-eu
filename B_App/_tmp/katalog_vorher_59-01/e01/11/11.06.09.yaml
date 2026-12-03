@@ -1,0 +1,94 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 11.06.09
+edition: "01"
+gruppe: "11"
+untergruppe: "11.06"
+frage: Nenne ein Hygieneprodukt aus Papier oder Watte.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 11 Gesundheit, Medizin & Körperpflege - prosirena verzija.xlsx#11.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne ein Hygieneprodukt aus Papier oder Watte.
+antworten:
+  - { code: 11.06.09_028, name: Tampon, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.09_001, name: Toilettenpapier, aliase: [ Klopapier, WC-Papier ], pv_monat: 1185, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.09_037, name: Windel, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.09_038, name: Babywindel, aliase: [], artikel: Windel, pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.09_012, name: Wattestäbchen, aliase: [ Ohrenstäbchen, Ohrenstabchen, Q-Tips, Wattestabchen ], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.09_026, name: Slipeinlage, aliase: [], artikel: Monatshygiene, pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.09_027, name: Damenbinde, aliase: [ Periodenbinde, Binde ], artikel: Monatshygiene, pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.09_004, name: Taschentuch, aliase: [ Papiertaschentücher, Papiertaschentucher, Taschentücher, Taschentucher, Tempo ], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.09_055, name: Löschpapier, aliase: [ Loschpapier ], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.09_011, name: Wattebausch, aliase: [], artikel: Watte, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.09_013, name: Watte, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.09_016, name: Papierserviette, aliase: [], artikel: Serviette, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.09_017, name: Serviette, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.09_033, name: Kompresse, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.09_034, name: Mullkompresse, aliase: [], artikel: Kompresse, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.09_002, name: Küchenrolle, aliase: [ Küchenpapier, Kuchenpapier, Zewa, Kuchenrolle ], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.09_003, name: Küchenpapier, aliase: [ Kuchenpapier ], artikel: Küchenrolle, pv_monat: 270, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.06.09_018, name: Papiertuch, aliase: [], artikel: Tissue-Papier, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.09_068, name: Kleenex, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.09_049, name: Reinigungstuch, aliase: [], artikel: Putzlappen, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.09_007, name: Feuchttuch, aliase: [], pv_monat: 135, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.09_010, name: Wattepad, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.09_041, name: Stilleinlage, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.09_031, name: Verbandwatte, aliase: [], pv_monat: 45, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.09_050, name: Erfrischungstuch, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.09_052, name: Brillenputztuch, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.09_005, name: Papiertaschentücher, aliase: [ Papiertaschentucher ], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 11.06.09_006, name: Kosmetiktuch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.09_008, name: Babyfeuchttuch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.09_009, name: Toilettenfeuchttuch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.09_014, name: Abschminkpad, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.09_015, name: Zellstofftuch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.09_019, name: Handtuchpapier, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 11.06.09_020, name: Papierhandtuch, aliase: [ Handtuchpapier ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.09_021, name: Hygienetuch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.09_022, name: Einmalwaschlappen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 11.06.09_023, name: Einmalhandtuch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.09_024, name: Papiereinlage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.09_025, name: Papierunterlage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.09_029, name: Periodenbinde, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 11.06.09_030, name: Mulltupfer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.09_032, name: Wundwatte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.09_035, name: Papiertischdecke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 11.06.09_036, name: Wickelunterlage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.09_039, name: Erwachsenenwindel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.09_040, name: Inkontinenzeinlage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.09_042, name: Wochenbetteinlage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.09_043, name: Krankenunterlage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.09_044, name: Ärzterolle, aliase: [ Arzterolle ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.09_045, name: Liegenabdeckung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.09_046, name: Toilettensitzauflage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.09_047, name: WC-Sitz-Papier, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.09_048, name: Abschminktuch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.09_051, name: Desinfektionstuch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.09_053, name: Gesichtstuch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.09_054, name: Blotting Paper, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.09_056, name: Zellstofftupfer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.09_057, name: Zellstoffrolle, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.09_058, name: Zellstoffkompresse, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.09_059, name: Watterolle, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.09_060, name: Wattetupfer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.09_061, name: Augenwattepad, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.09_062, name: Babywattestäbchen, aliase: [ Babywattestabchen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.09_063, name: Falthandtuch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.09_064, name: Papierspender-Rolle, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.09_065, name: Putzpapier, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.09_066, name: Werkstattpapier, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.09_067, name: Nasenputztuch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }

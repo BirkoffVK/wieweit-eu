@@ -574,6 +574,8 @@ function nurEigene(fragen: Frage[], erg: Ergebnis[]): Frage[] {
       antworten: f.antworten.map((a, idx) => (idx === eigen ? a : null)) as unknown as Frage["antworten"],
       anzahl_antworten: f.antworten.length,
       nur_eigene: true,
+      // 2. 12. 2026 (Kresimir): Fahrtenbuch uvijek „km / najviše moguće“ – samo rijetkost najjačeg odgovora i Rakete, bez imena
+      bestes: { s: Math.max(0, ...f.antworten.filter((a) => !a.j).map((a) => a.s)), ...(f.antworten.some((a) => a.j) ? { j: 1 } : {}) },
     };
   });
 }

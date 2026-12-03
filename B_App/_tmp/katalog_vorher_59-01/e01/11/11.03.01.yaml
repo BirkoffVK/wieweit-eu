@@ -1,0 +1,128 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 11.03.01
+edition: "01"
+gruppe: "11"
+untergruppe: "11.03"
+frage: Nenne eine Fachrichtung eines Arztes.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2027-01-11
+    spiel: de
+    tag: 57
+status_katalog: Spremno
+quelle: 11 Gesundheit, Medizin & Körperpflege - prosirena verzija.xlsx#11.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne eine Fachrichtung eines Arztes.
+antworten:
+  - { code: 11.03.01_042, name: Palliativmedizin, aliase: [], pv_monat: 4920, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_036, name: Pathologie, aliase: [], pv_monat: 4620, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_007, name: Endokrinologie, aliase: [], pv_monat: 3705, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_026, name: Neurologie, aliase: [], pv_monat: 3270, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_090, name: Neurologe, aliase: [], artikel: Neurologie, pv_monat: 3270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.01_046, name: Viszeralchirurgie, aliase: [], pv_monat: 2955, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_009, name: Onkologie, aliase: [], pv_monat: 2670, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_004, name: Gastroenterologie, aliase: [], pv_monat: 2640, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_067, name: Psychosomatik, aliase: [], pv_monat: 2550, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_016, name: Orthopädie, aliase: [ Orthopadie ], pv_monat: 2505, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_088, name: Orthopäde, aliase: [], artikel: Orthopädie, pv_monat: 2505, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.01_041, name: Geriatrie, aliase: [], pv_monat: 2460, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_025, name: Urologie, aliase: [], pv_monat: 2265, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_051, name: Strahlentherapie, aliase: [], pv_monat: 2085, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_062, name: Proktologie, aliase: [], pv_monat: 2085, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_027, name: Psychiatrie, aliase: [], pv_monat: 2070, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_018, name: Allgemeinchirurgie, aliase: [], artikel: Chirurgie, pv_monat: 2040, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_085, name: Chirurgie, aliase: [], pv_monat: 2040, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.01_087, name: Chirurg, aliase: [], artikel: Chirurgie, pv_monat: 2040, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.01_059, name: Angiologie, aliase: [], pv_monat: 1995, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_028, name: Psychotherapie, aliase: [], pv_monat: 1950, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_023, name: Frauenheilkunde, aliase: [ Gynäkologie, Gynakologie, Frauenarzt ], artikel: Gynäkologie, pv_monat: 1890, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_024, name: Gynäkologie, aliase: [ Gynakologie ], pv_monat: 1890, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.03.01_021, name: Kinderheilkunde, aliase: [ Pädiatrie, Padiatrie, Kinderarzt ], artikel: Pädiatrie, pv_monat: 1860, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_022, name: Pädiatrie, aliase: [ Padiatrie ], pv_monat: 1860, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.03.01_006, name: Nephrologie, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_002, name: Innere Medizin, aliase: [], pv_monat: 1740, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_086, name: Internist, aliase: [], artikel: Innere Medizin, pv_monat: 1740, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.01_037, name: Nuklearmedizin, aliase: [], pv_monat: 1485, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_052, name: Rechtsmedizin, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_053, name: Gerichtsmedizin, aliase: [], artikel: Rechtsmedizin, pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_077, name: Hygiene, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_008, name: Hämatologie, aliase: [ Hamatologie ], pv_monat: 1425, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_091, name: Psychiater, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.01_068, name: Schmerzmedizin, aliase: [], artikel: Schmerztherapie, pv_monat: 1365, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_012, name: Augenheilkunde, aliase: [ Ophthalmologie, Augenarzt ], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_013, name: Ophthalmologie, aliase: [], artikel: Augenheilkunde, pv_monat: 1290, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.03.01_005, name: Pneumologie, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_029, name: Radiologie, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_064, name: Andrologie, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_047, name: Thoraxchirurgie, aliase: [], artikel: Brustkorb, pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_003, name: Kardiologie, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_093, name: Kardiologe, aliase: [], artikel: Kardiologie, pv_monat: 1050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.01_019, name: Neurochirurgie, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_063, name: Phlebologie, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_030, name: Anästhesiologie, aliase: [ Anasthesiologie ], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_094, name: Anästhesist, aliase: [], artikel: Anästhesiologie, pv_monat: 990, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.01_020, name: Gefäßchirurgie, aliase: [ Gefasschirurgie ], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_010, name: Dermatologie, aliase: [ Hautarzt, Hautärztin, Hautarztin ], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_011, name: Hautarzt, aliase: [], artikel: Dermatologie, pv_monat: 930, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.03.01_097, name: Dermatologe, aliase: [], artikel: Dermatologie, pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.01_014, name: Hals-Nasen-Ohren-Heilkunde, aliase: [ HNO, HNO-Arzt ], pv_monat: 915, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_065, name: Neonatologie, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_039, name: Kieferorthopädie, aliase: [ Kieferorthopadie ], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_080, name: Rehabilitationsmedizin, aliase: [], artikel: Medizinische Rehabilitation, pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_044, name: Plastische Chirurgie, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_096, name: Zahnarzt, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.01_038, name: Zahnmedizin, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_034, name: Rheumatologie, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_084, name: Hausarzt, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_040, name: Mund-Kiefer-Gesichtschirurgie, aliase: [], artikel: "Mund-, Kiefer- und Gesichtschirurgie", pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_017, name: Unfallchirurgie, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_055, name: Mikrobiologie, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_057, name: Immunologie, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_078, name: Pharmakologie, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_043, name: Humangenetik, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 11.03.01_069, name: Intensivmedizin, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_001, name: Allgemeinmedizin, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_031, name: Notfallmedizin, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_050, name: Oralchirurgie, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_095, name: Allgemeinarzt, aliase: [], artikel: Allgemeinmedizin, pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.01_061, name: Hepatologie, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_081, name: Phoniatrie, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_076, name: Sozialmedizin, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_079, name: Physikalische Medizin, aliase: [], artikel: Physikalische und Rehabilitative Medizin, pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_033, name: Sportmedizin, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 11.03.01_045, name: Herzchirurgie, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_056, name: Virologie, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_032, name: Arbeitsmedizin, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_066, name: Kinder- und Jugendpsychiatrie, aliase: [], artikel: Kinder- und Jugendpsychiatrie und -psychotherapie, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_035, name: Infektiologie, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_054, name: Labormedizin, aliase: [], artikel: Laboratoriumsmedizin, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_049, name: Handchirurgie, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_060, name: Diabetologie, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_098, name: Gynäkologe, aliase: [], artikel: Facharzt für Frauenheilkunde und Geburtshilfe, pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.01_071, name: Tropenmedizin, aliase: [], pv_monat: 135, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_075, name: Umweltmedizin, aliase: [], pv_monat: 135, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_058, name: Allergologie, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_083, name: Ernährungsmedizin, aliase: [ Ernahrungsmedizin ], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_089, name: Urologe, aliase: [], artikel: Facharzt für Urologie, pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.01_082, name: Schlafmedizin, aliase: [], pv_monat: 105, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_070, name: Transfusionsmedizin, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_092, name: Radiologe, aliase: [], artikel: Facharzt für Radiologie, pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.01_048, name: Kinderchirurgie, aliase: [], artikel: Kinder- und Jugendchirurgie, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_073, name: Flugmedizin, aliase: [], artikel: Flug- und Raumfahrtmedizin, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_074, name: Tauchmedizin, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_072, name: Reisemedizin, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.01_015, name: HNO, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }

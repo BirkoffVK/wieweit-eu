@@ -1,0 +1,142 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 06.06.01
+edition: "01"
+gruppe: "06"
+untergruppe: "06.06"
+frage: Was kauft man klassischerweise im Baumarkt für eine Renovierung?
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 06 Handwerk, Bau & Renovierung - prosirena verzija.xlsx#06.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Was kauft man klassischerweise im Baumarkt für eine Renovierung?
+antworten:
+  - { code: 06.06.01_101, name: Zement, aliase: [], pv_monat: 5295, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.06.01_100, name: Gips, aliase: [], pv_monat: 3660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.06.01_023, name: Silikon, aliase: [], artikel: Silikone, pv_monat: 3435, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_103, name: Holz, aliase: [], pv_monat: 2640, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.06.01_046, name: Schraube, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_089, name: Farbe, aliase: [], pv_monat: 1875, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.06.01_024, name: Acryl, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_062, name: Gipskartonplatte, aliase: [], artikel: Gipskarton, pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_063, name: Rigipsplatte, aliase: [], artikel: Gipskarton, pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_088, name: Terpentinersatz, aliase: [], artikel: Testbenzin, pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_112, name: Rigips, aliase: [ Gipskarton ], artikel: Gipskarton, pv_monat: 1410, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 06.06.01_102, name: Mörtel, aliase: [], pv_monat: 1395, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.06.01_047, name: Dübel, aliase: [ Dubel ], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_094, name: Schraubenzieher, aliase: [ Schraubendreher ], pv_monat: 1215, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.06.01_002, name: Dispersionsfarbe, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_007, name: Acryllack, aliase: [], artikel: Acrylfarbe, pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_026, name: Raufasertapete, aliase: [ Raufaser ], artikel: Raufaser, pv_monat: 1125, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 06.06.01_085, name: Montagekleber, aliase: [], artikel: Klebstoff, pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_095, name: Bohrer, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.06.01_105, name: Kabel, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.06.01_086, name: Holzleim, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_092, name: Hammer, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.06.01_032, name: Schleifpapier, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_018, name: Malerkrepp, aliase: [ Kreppband, Abklebeband ], artikel: Klebeband, pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_054, name: Abdeckband, aliase: [], artikel: Klebeband, pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_041, name: Parkett, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_091, name: Nagel, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.06.01_083, name: Türgriff, aliase: [ Turgriff ], artikel: Tür, pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_099, name: Klebeband, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.06.01_009, name: Lasur, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_042, name: Vinylboden, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_072, name: Wasserwaage, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_114, name: Laminatboden, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.06.01_005, name: Lack, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_106, name: Wasserhahn, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.06.01_050, name: Bauschaum, aliase: [ PU-Schaum, Montageschaum ], artikel: Montageschaum, pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_028, name: Tapetenkleister, aliase: [ Kleister ], artikel: Kleister, pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_040, name: Laminat, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_098, name: Teppich, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.06.01_097, name: Maßband, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.06.01_011, name: Tiefengrund, aliase: [], artikel: Tiefgrund, pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_070, name: Cuttermesser, aliase: [], artikel: Cutter (Messer), pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_036, name: Fugenmörtel, aliase: [ Fugenmortel ], artikel: Mauermörtel, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_037, name: Fliese, aliase: [], artikel: Keramikfliese, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_067, name: Holzöl, aliase: [ Holzol ], artikel: Tungöl, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_109, name: Handschuhe, aliase: [], artikel: Handschuh, pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.06.01_096, name: Säge, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.06.01_115, name: Leim, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.06.01_048, name: Bohrmaschine, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_025, name: Tapete, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_108, name: Tapetenrolle, aliase: [], artikel: Tapete, pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.06.01_093, name: Zange, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.06.01_010, name: Grundierung, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_012, name: Pinsel, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_079, name: Bauschuttsack, aliase: [], artikel: Bigbag, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_081, name: Lichtschalter, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_027, name: Vliestapete, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_052, name: Reinigungsmittel, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_019, name: Spachtelmasse, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_021, name: Fugenspachtel, aliase: [], artikel: Spachtelmasse, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_056, name: Eimer, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_057, name: Malervlies, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_059, name: Trittschalldämmung, aliase: [ Trittschalldammung ], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_077, name: Schutzbrille, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_076, name: Staubmaske, aliase: [], artikel: Schutzmaske, pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_049, name: Akkuschrauber, aliase: [ Akku-Bohrschrauber, Akkubohrer ], artikel: Bohrschrauber, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_004, name: Latexfarbe, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_034, name: Fugenmasse, aliase: [], artikel: Dichtstoff, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_051, name: Dichtstoff, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_055, name: Rührstab, aliase: [ Ruhrstab ], artikel: Pürierstab, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_058, name: Teppichboden, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_030, name: Japanspachtel, aliase: [], pv_monat: 135, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_001, name: Wandfarbe, aliase: [], artikel: Anstrichmittel, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_031, name: Glättkelle, aliase: [ Glattkelle ], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_043, name: Sockelleiste, aliase: [ Scheuerleiste ], artikel: Leiste (Bauteil), pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_044, name: Fußleiste, aliase: [], artikel: Leiste (Bauteil), pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_035, name: Fliesenkleber, aliase: [], artikel: Mörtel und Klebstoffe für Fliesen und Platten, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_075, name: Arbeitshandschuhe, aliase: [], artikel: Schutzhandschuh, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_013, name: Farbroller, aliase: [ Malerrolle ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_066, name: Abtönfarbe, aliase: [ Abtonfarbe ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_073, name: Teleskopstange, aliase: [], artikel: Teleskoprohr, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.06.01_107, name: Schleifer, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.06.01_104, name: Bretter, aliase: [], artikel: Gusti Bretter, pv_monat: 0, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.06.01_003, name: Deckenfarbe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.01_006, name: Holzlack, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.01_008, name: Buntlack, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.01_014, name: Farbwalze, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.01_015, name: Abstreifgitter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 06.06.01_016, name: Farbwanne, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.01_017, name: Abdeckfolie, aliase: [ Malerfolie ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.01_020, name: Fertigspachtel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.01_022, name: Reparaturspachtel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.01_029, name: Spachtel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.06.01_033, name: Schleifschwamm, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.01_038, name: Bodenfliese, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.01_039, name: Wandfliese, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.01_045, name: Leiste, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.06.01_053, name: Farbentferner, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.01_060, name: Dampfsperrfolie, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.01_061, name: Übergangsprofil, aliase: [ Ubergangsprofil ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.01_064, name: Putz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.06.01_065, name: Rollputz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.01_068, name: Parkettlack, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.01_069, name: Silikonpistole, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.01_071, name: Zollstock, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.06.01_074, name: Leiter, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.06.01_078, name: Müllsäcke, aliase: [ Mullsacke ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.01_080, name: Steckdosen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.01_082, name: Lampen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.06.01_084, name: Innentür, aliase: [ Innentur ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.01_087, name: Pinselreiniger, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.06.01_090, name: Kleber, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.06.01_110, name: Schwamm, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.06.01_111, name: Farbeimer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 06.06.01_113, name: Plane, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.06.01_116, name: Dämmung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

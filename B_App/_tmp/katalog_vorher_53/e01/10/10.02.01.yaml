@@ -1,0 +1,106 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 10.02.01
+edition: "01"
+gruppe: "10"
+untergruppe: "10.02"
+frage: Nenne eine bekannte Automarke auf deutschen Straßen.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 10 Auto, Technik & Elektronik - prosirena verzija.xlsx#10.02
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Nenne eine bekannte Automarke auf deutschen Straßen.
+antworten:
+  - { code: 10.02.01_001, name: Volkswagen, aliase: [ VW ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_002, name: Mercedes-Benz, aliase: [ Mercedes, Benz ], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_003, name: BMW, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_004, name: Audi, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_005, name: Opel, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_006, name: Ford, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_007, name: Skoda, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_008, name: Toyota, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_009, name: Hyundai, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_010, name: Kia, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_011, name: Renault, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_012, name: Peugeot, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_013, name: Citroën, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_014, name: Fiat, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_015, name: Seat, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_016, name: Cupra, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_017, name: Dacia, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_018, name: Mazda, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_019, name: Nissan, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_020, name: Honda, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_021, name: Suzuki, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_022, name: Mitsubishi, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_023, name: Mini, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_024, name: Porsche, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_025, name: Volvo, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_026, name: Tesla, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_027, name: Jeep, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_028, name: Land Rover, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_029, name: Jaguar, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_030, name: Lexus, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_031, name: Alfa Romeo, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_032, name: Subaru, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_033, name: Smart, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_034, name: Polestar, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_035, name: BYD, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 10.02.01_036, name: MG, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_037, name: Chrysler, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_038, name: Dodge, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_039, name: Maserati, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_040, name: Bentley, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_041, name: Ferrari, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 10.02.01_042, name: Lamborghini, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_043, name: Aston Martin, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_044, name: Rolls-Royce, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_045, name: Bugatti, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_046, name: McLaren, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_047, name: Lotus, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_048, name: Lancia, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_049, name: Abarth, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_050, name: DS Automobiles, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_051, name: Alpine, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_052, name: Chevrolet, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_053, name: Cadillac, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_054, name: Lincoln, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_055, name: GMC, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_056, name: RAM, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_057, name: Buick, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_058, name: Saab, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_059, name: Daihatsu, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_060, name: Isuzu, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_061, name: SsangYong, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_062, name: Genesis, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_063, name: Infiniti, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_064, name: Nio, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_065, name: Xpeng, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_066, name: Lynk & Co, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_067, name: Ora, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_068, name: Wey, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_069, name: GWM, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_070, name: Leapmotor, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_071, name: Aiways, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_072, name: VinFast, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_073, name: Maxus, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_074, name: Lada, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_075, name: Trabant, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_076, name: Wartburg, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_077, name: Maybach, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_078, name: Alpina, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_079, name: Iveco, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.02.01_080, name: MAN, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

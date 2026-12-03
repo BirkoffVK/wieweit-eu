@@ -1,0 +1,82 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 21.05.03
+edition: "01"
+gruppe: "21"
+untergruppe: "21.05"
+frage: Nenne eine Nutzpflanze auf dem Ackerfeld.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 21 Pflanzen, Blumen & Pilze - prosirena verzija.xlsx#21.05
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Nenne eine Nutzpflanze auf dem Ackerfeld.
+antworten:
+  - { code: 21.05.03_001, name: Weizen, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_002, name: Roggen, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_003, name: Gerste, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_004, name: Hafer, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_005, name: Mais, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_006, name: Raps, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_007, name: Kartoffel, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_008, name: Zuckerrübe, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_009, name: Sonnenblume, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_010, name: Sojabohne, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_011, name: Erbse, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_012, name: Ackerbohne, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_013, name: Lupine, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_014, name: Dinkel, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_015, name: Triticale, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_016, name: Lein, aliase: [ Flachs ], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_017, name: Flachs, aliase: [], pv_monat: 1254, status: Neaktivno, pv_quelle: rang }
+  - { code: 21.05.03_018, name: Hanf, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_019, name: Senf, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_020, name: Möhre, aliase: [], pv_monat: 691, status: Neaktivno, pv_quelle: rang }
+  - { code: 21.05.03_021, name: Karotte, aliase: [ Möhre ], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_022, name: Zwiebel, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_023, name: Knoblauch, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_024, name: Kohl, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_025, name: Weißkohl, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_026, name: Rotkohl, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_027, name: Blumenkohl, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_028, name: Brokkoli, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_029, name: Spargel, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_030, name: Kürbis, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_031, name: Tabak, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 21.05.03_032, name: Hopfen, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_033, name: Luzerne, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 21.05.03_034, name: Klee, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_035, name: Kichererbse, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_036, name: Linse, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_037, name: Futterrübe, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_038, name: Rote Bete, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_039, name: Steckrübe, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_040, name: Sellerie, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_041, name: Lauch, aliase: [ Porree ], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_042, name: Wirsing, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_043, name: Rosenkohl, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_044, name: Grünkohl, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_045, name: Kohlrabi, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_046, name: Salat, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_047, name: Spinat, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_048, name: Erdbeere, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_049, name: Mohn, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_050, name: Buchweizen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_051, name: Hirse, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_052, name: Phacelia, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_053, name: Weinrebe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_054, name: Baumwolle, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_055, name: Reis, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.05.03_056, name: Zuckerrohr, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

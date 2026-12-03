@@ -14,6 +14,7 @@ export type Frage = {
   antworten: Antwort[]; // Supabase način: prazno (ili djelomično) dok server ne vrati rješenja
   anzahl_antworten?: number; // Supabase način: broj odgovora na serveru
   nur_eigene?: boolean; // 04b: dan još nije zatvoren – popis sadrži samo igračev odgovor (puni popis nakon ponoći)
+  bestes?: { s: number; j?: number }; // 2. 12. 2026: uz nur_eigene – rijetkost najjačeg odgovora (bez imena) za „najviše moguće“ u Fahrtenbuchu
 };
 
 export type Fahrzeug = { id: string; name: string; emoji: string; ab_seltenheit?: number; km: number; farbe: string };

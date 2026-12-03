@@ -1,0 +1,83 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 09.02.10
+edition: "01"
+gruppe: "09"
+untergruppe: "09.02"
+frage: Wie kann man Eier zum Frühstück zubereiten?
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 09 Essen, Trinken & Supermarkt - prosirena verzija.xlsx#09.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Wie kann man Eier zum Frühstück zubereiten?
+antworten:
+  - { code: 09.02.10_012, name: Shakshuka, aliase: [], artikel: Schakschuka, pv_monat: 12420, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 09.02.10_042, name: Arme Ritter, aliase: [], pv_monat: 7815, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.10_043, name: French Toast, aliase: [], artikel: Arme Ritter, pv_monat: 7815, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.10_047, name: Kaiserschmarrn, aliase: [], pv_monat: 6390, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.10_048, name: Quiche, aliase: [], pv_monat: 3885, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.10_021, name: Strammer Max, aliase: [], pv_monat: 3690, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.10_044, name: Pfannkuchen, aliase: [], pv_monat: 2880, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.10_045, name: Eierkuchen, aliase: [], artikel: Pfannkuchen, pv_monat: 2880, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.10_049, name: Solei, aliase: [], pv_monat: 2730, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.10_031, name: Menemen, aliase: [], pv_monat: 2190, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.10_007, name: Pochiertes Ei, aliase: [], artikel: Verlorene Eier, pv_monat: 1845, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.10_020, name: Verlorenes Ei, aliase: [], artikel: Verlorene Eier, pv_monat: 1845, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.10_002, name: Spiegelei, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.10_006, name: Omelett, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.10_046, name: Crêpes, aliase: [], artikel: Crêpe, pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.10_009, name: Eierstich, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 09.02.10_014, name: Frittata, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.10_050, name: Russische Eier, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.10_052, name: Onsen-Ei, aliase: [], artikel: Onsen-Tamago, pv_monat: 1125, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.10_017, name: Wachtelei, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Neaktivno }
+  - { code: 09.02.10_001, name: Rührei, aliase: [ Ruhrei ], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.10_051, name: Gefüllte Eier, aliase: [ Gefullte Eier ], pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.10_003, name: Gekochtes Ei, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.10_004, name: Weichgekochtes Ei, aliase: [], artikel: Gekochtes Ei, pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.10_005, name: Hartgekochtes Ei, aliase: [], artikel: Gekochtes Ei, pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.10_011, name: Frühstücksei, aliase: [ Fruhstucksei ], artikel: Gekochtes Ei, pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.10_053, name: Tamagoyaki, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.10_015, name: Eiersalat, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.10_025, name: Rührei mit Tomaten, aliase: [ Ruhrei mit Tomaten ], artikel: Chinesisches Tomatenrührei, pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.10_008, name: Eier im Glas, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.10_010, name: Bauernomelett, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.10_013, name: Egg Benedict, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.10_016, name: Gebratenes Ei, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.10_018, name: Kräuterrührei, aliase: [ Krauterruhrei ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.10_019, name: Wachsweiches Ei, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.10_022, name: Spiegelei mit Speck, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.10_023, name: Rührei mit Speck, aliase: [ Ruhrei mit Speck ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.10_024, name: Rührei mit Schnittlauch, aliase: [ Ruhrei mit Schnittlauch ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.10_026, name: Käseomelett, aliase: [ Kaseomelett ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.10_027, name: Schinkenomelett, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.10_028, name: Gemüseomelett, aliase: [ Gemuseomelett ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.10_029, name: Pilzomelett, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.10_030, name: Spanische Tortilla, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.10_032, name: Huevos Rancheros, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.10_033, name: Eggs Florentine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.10_034, name: Eggs Royale, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.10_035, name: Egg-Drop-Sandwich, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.10_036, name: Eier-Sandwich, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.10_037, name: Eier-Muffins, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.10_038, name: Ofenei, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.10_039, name: Ei im Brötchen, aliase: [ Ei im Brotchen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.10_040, name: Ei im Toast, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.10_041, name: Toad in the Hole, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.10_054, name: Hartes Ei, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.02.10_055, name: Weiches Ei, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.02.10_056, name: Eier kochen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.02.10_057, name: Eier braten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

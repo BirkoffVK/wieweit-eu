@@ -24,7 +24,7 @@ veroeffentlicht:
 status_katalog: Spremno
 quelle: 06 Handwerk, Bau & Renovierung - prosirena verzija.xlsx#06.04
 stand: 2026-11-27
-pv_zeitraum: 60 dana do 2026-11-19
+pv_zeitraum: 60 dana do 2026-12-02
 leichtigkeit: 8
 frage_quelle: Nenne ein Beschlagteil für Türen, Fenster oder Möbel.
 antworten:
@@ -33,10 +33,12 @@ antworten:
   - { code: 06.04.05_012, name: Topfscharnier, aliase: [], artikel: Scharnier, pv_monat: 1515, pv_quelle: wiki, status: Aktivno }
   - { code: 06.04.05_013, name: Möbelscharnier, aliase: [ Mobelscharnier ], artikel: Scharnier, pv_monat: 1515, pv_quelle: wiki, status: Aktivno }
   - { code: 06.04.05_014, name: Klavierband, aliase: [], artikel: Scharnier, pv_monat: 1515, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 06.04.05_078, name: Kreuzgehänge, aliase: [ Kreuzgehange ], artikel: Scharnier, pv_monat: 1455, pv_quelle: wiki, status: Aktivno }
   - { code: 06.04.05_001, name: Türgriff, aliase: [ Turklinke, Klinke, Turgriff ], artikel: Tür, pv_monat: 840, pv_quelle: wiki, status: Aktivno }
   - { code: 06.04.05_005, name: Türschloss, aliase: [ Turschloss ], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
   - { code: 06.04.05_006, name: Einsteckschloss, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
   - { code: 06.04.05_007, name: Schließzylinder, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.05_098, name: Knopf, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
   - { code: 06.04.05_040, name: Gasdruckfeder, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno }
   - { code: 06.04.05_008, name: Profilzylinder, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
   - { code: 06.04.05_002, name: Türklinke, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
@@ -45,73 +47,88 @@ antworten:
   - { code: 06.04.05_020, name: Fensterbeschlag, aliase: [], artikel: Beschlag, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
   - { code: 06.04.05_009, name: Schließblech, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
   - { code: 06.04.05_016, name: Türschließer, aliase: [ Turschliesser ], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.05_063, name: Kastenschloss, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.05_075, name: Fitschenband, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.05_076, name: Aufschraubband, aliase: [], artikel: Fitschenband, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.05_065, name: Vorhängeschloss, aliase: [ Vorhangeschloss ], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
   - { code: 06.04.05_004, name: Türknauf, aliase: [ Turknauf ], artikel: Knauf, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
   - { code: 06.04.05_017, name: Türspion, aliase: [ Turspion ], pv_monat: 180, pv_quelle: wiki, status: Aktivno, jackpot: true }
   - { code: 06.04.05_048, name: Laufrolle, aliase: [], artikel: Laufrolle (Panzer), pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.05_089, name: Knauf, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
   - { code: 06.04.05_045, name: Schnäpper, aliase: [ Schnapper ], artikel: Südseeschnäpper, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.05_062, name: Panzerriegel, aliase: [], artikel: Querriegelschloss, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
   - { code: 06.04.05_015, name: Türstopper, aliase: [ Turstopper ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
   - { code: 06.04.05_018, name: Fenstergriff, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
   - { code: 06.04.05_019, name: Fensterolive, aliase: [], artikel: Fenstergriff, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
   - { code: 06.04.05_023, name: Fensterriegel, aliase: [], artikel: Fenstergriff, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
   - { code: 06.04.05_046, name: Türpuffer, aliase: [ Turpuffer ], artikel: Türstopper, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.05_060, name: Türkette, aliase: [ Turkette ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.05_081, name: Lenkrolle, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
   - { code: 06.04.05_031, name: Vollauszug, aliase: [], artikel: Schubladenauszug, pv_monat: 45, pv_quelle: wiki, status: Aktivno }
-  - { code: 06.04.05_021, name: Dreh-Kipp-Beschlag, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.04.05_022, name: Fensterband, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
-  - { code: 06.04.05_024, name: Fensterverriegelung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.04.05_025, name: Fensterschere, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.04.05_026, name: Fensterfeststeller, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.04.05_027, name: Möbelgriff, aliase: [ Mobelgriff ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.04.05_028, name: Schubladengriff, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.04.05_029, name: Möbelknopf, aliase: [ Mobelknopf ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.04.05_030, name: Schubladenschiene, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.04.05_032, name: Teilauszug, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.04.05_033, name: Kugelauszug, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.04.05_034, name: Schubkastenauszug, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.04.05_035, name: Bodenträger, aliase: [ Bodentrager ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.04.05_036, name: Regalträger, aliase: [ Regaltrager ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.04.05_037, name: Klappenbeschlag, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.04.05_038, name: Klappenstütze, aliase: [ Klappenstutze ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.04.05_039, name: Klappenhalter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.04.05_041, name: Magnetschnäpper, aliase: [ Magnetschnapper ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.04.05_042, name: Möbelschloss, aliase: [ Mobelschloss ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.04.05_043, name: Schrankriegel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.04.05_044, name: Schubriegel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.04.05_047, name: Rollenführung, aliase: [ Rollenfuhrung ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.04.05_049, name: Schiebetürbeschlag, aliase: [ Schiebeturbeschlag ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.04.05_051, name: Schiebetürrolle, aliase: [ Schiebeturrolle ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.04.05_052, name: Möbelfuß, aliase: [ Mobelfuss ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.04.05_053, name: Rosette, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.05_054, name: Schlüsselrosette, aliase: [ Schlusselrosette ], pv_monat: null, status: Aktivno }
-  - { code: 06.04.05_055, name: Langschild, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.05_056, name: Kurzschild, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.05_057, name: Schutzbeschlag, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.05_058, name: Sicherheitsbeschlag, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.05_059, name: Türschild, aliase: [ Turschild ], pv_monat: null, status: Aktivno }
-  - { code: 06.04.05_060, name: Türkette, aliase: [ Turkette ], pv_monat: null, status: Aktivno }
-  - { code: 06.04.05_061, name: Querriegel, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.05_062, name: Panzerriegel, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.05_063, name: Kastenschloss, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.05_064, name: Riegelschloss, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.05_065, name: Vorhängeschloss, aliase: [ Vorhangeschloss ], pv_monat: null, status: Aktivno }
-  - { code: 06.04.05_066, name: Überfalle, aliase: [ Uberfalle ], pv_monat: null, status: Aktivno }
-  - { code: 06.04.05_067, name: Kantenriegel, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.05_068, name: Balkontürschnäpper, aliase: [ Balkonturschnapper ], pv_monat: null, status: Aktivno }
-  - { code: 06.04.05_069, name: Kipp-Schließblech, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.05_070, name: Eckumlenkung, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.05_071, name: Fenstergetriebe, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.05_072, name: Softclose-Dämpfer, aliase: [ Softclose-Dampfer ], pv_monat: null, status: Aktivno }
-  - { code: 06.04.05_073, name: Türdämpfer, aliase: [ Turdampfer ], pv_monat: null, status: Aktivno }
-  - { code: 06.04.05_074, name: Einbohrband, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.05_075, name: Fitschenband, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.05_076, name: Aufschraubband, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.05_077, name: Ladenband, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.05_078, name: Kreuzgehänge, aliase: [ Kreuzgehange ], pv_monat: null, status: Aktivno }
-  - { code: 06.04.05_079, name: Torband, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.05_080, name: Möbelrolle, aliase: [ Mobelrolle ], pv_monat: null, status: Aktivno }
-  - { code: 06.04.05_081, name: Lenkrolle, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.05_082, name: Sockelfuß, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.05_083, name: Kleiderstangenlager, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.05_084, name: Schrankaufhänger, aliase: [ Schrankaufhanger ], pv_monat: null, status: Aktivno }
-  - { code: 06.04.05_085, name: Griffmuschel, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.05_086, name: Muschelgriff, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.04.05_087, name: Griffleiste, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.04.05_057, name: Schutzbeschlag, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.05_059, name: Türschild, aliase: [ Turschild ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.05_073, name: Türdämpfer, aliase: [ Turdampfer ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.05_099, name: Handgriff, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.04.05_103, name: Türfeststeller, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.04.05_021, name: Dreh-Kipp-Beschlag, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_022, name: Fensterband, aliase: [], pv_monat: 150, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.04.05_024, name: Fensterverriegelung, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_025, name: Fensterschere, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_026, name: Fensterfeststeller, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_027, name: Möbelgriff, aliase: [ Mobelgriff ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_028, name: Schubladengriff, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_029, name: Möbelknopf, aliase: [ Mobelknopf ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_030, name: Schubladenschiene, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_032, name: Teilauszug, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_033, name: Kugelauszug, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_034, name: Schubkastenauszug, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_035, name: Bodenträger, aliase: [ Bodentrager ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_036, name: Regalträger, aliase: [ Regaltrager ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_037, name: Klappenbeschlag, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_038, name: Klappenstütze, aliase: [ Klappenstutze ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_039, name: Klappenhalter, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_041, name: Magnetschnäpper, aliase: [ Magnetschnapper ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_042, name: Möbelschloss, aliase: [ Mobelschloss ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_043, name: Schrankriegel, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_044, name: Schubriegel, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_047, name: Rollenführung, aliase: [ Rollenfuhrung ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_049, name: Schiebetürbeschlag, aliase: [ Schiebeturbeschlag ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_051, name: Schiebetürrolle, aliase: [ Schiebeturrolle ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_052, name: Möbelfuß, aliase: [ Mobelfuss ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_053, name: Rosette, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.04.05_054, name: Schlüsselrosette, aliase: [ Schlusselrosette ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_055, name: Langschild, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.04.05_056, name: Kurzschild, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.04.05_058, name: Sicherheitsbeschlag, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_061, name: Querriegel, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_064, name: Riegelschloss, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_066, name: Überfalle, aliase: [ Uberfalle ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_067, name: Kantenriegel, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_068, name: Balkontürschnäpper, aliase: [ Balkonturschnapper ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_069, name: Kipp-Schließblech, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_070, name: Eckumlenkung, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_071, name: Fenstergetriebe, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_072, name: Softclose-Dämpfer, aliase: [ Softclose-Dampfer ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_074, name: Einbohrband, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_077, name: Ladenband, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_079, name: Torband, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_080, name: Möbelrolle, aliase: [ Mobelrolle ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_082, name: Sockelfuß, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_083, name: Kleiderstangenlager, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_084, name: Schrankaufhänger, aliase: [ Schrankaufhanger ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_085, name: Griffmuschel, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_086, name: Muschelgriff, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_087, name: Griffleiste, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.05_088, name: Griff, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.04.05_090, name: Schloss, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.04.05_091, name: Riegel, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.04.05_092, name: Haken, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.04.05_093, name: Band, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.04.05_094, name: Zylinder, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.04.05_095, name: Schiene, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.04.05_096, name: Schubladenführung, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 06.04.05_097, name: Auszug, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.04.05_100, name: Spion, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.04.05_101, name: Puffer, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.04.05_102, name: Stopper, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.04.05_104, name: Magnetverschluss, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

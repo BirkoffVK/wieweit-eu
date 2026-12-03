@@ -1,0 +1,76 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 18.03.10
+edition: "01"
+gruppe: "18"
+untergruppe: "18.03"
+frage: Nenne ein berühmtes Finalstadion der Champions League oder einer WM.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2027-01-11
+    spiel: de
+    tag: 57
+status_katalog: Spremno
+quelle: 18 Fußball – Vereine, Stadien & Legenden - prosirena verzija.xlsx#18.03
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 6
+frage_quelle: Nenne ein berühmtes Finalstadion der Champions League oder einer WM.
+antworten:
+  - { code: 18.03.10_001, name: Wembley-Stadion, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_002, name: Olympiastadion Berlin, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_003, name: Allianz Arena, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_004, name: Signal Iduna Park, aliase: [ Westfalenstadion ], pv_monat: 16541, status: Neaktivno, pv_quelle: rang }
+  - { code: 18.03.10_005, name: Santiago-Bernabéu-Stadion, aliase: [ Santiago Bernabeu, Bernabeu ], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_006, name: Camp Nou, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_007, name: San Siro, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_008, name: Stadio Olimpico Rom, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_009, name: Stade de France, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_010, name: Estádio da Luz, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_011, name: Estádio do Dragão, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_012, name: Johan-Cruyff-Arena, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_013, name: Hampden Park, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_014, name: Atatürk-Olympiastadion, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_015, name: Lusail Iconic Stadium, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_016, name: Stadion Maracanã, aliase: [ Maracana ], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_017, name: Aztekenstadion, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_018, name: Rose Bowl, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_019, name: Olympiastadion München, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_020, name: MetLife Stadium, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_021, name: Nationalstadion Peking, aliase: [], pv_monat: 567, status: Neaktivno, pv_quelle: rang, jackpot: true }
+  - { code: 18.03.10_022, name: International Stadium Yokohama, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_023, name: Soccer City, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 18.03.10_024, name: Estadio Centenario, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_025, name: Stadio Nazionale PNF, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_026, name: Stade Olympique Yves-du-Manoir, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_027, name: Wankdorfstadion, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_028, name: Råsundastadion, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_029, name: Estadio Nacional de Chile, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_030, name: Estadio Monumental, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_031, name: Olympiastadion Luschniki, aliase: [ Luschniki-Stadion ], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_032, name: Ernst-Happel-Stadion, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_033, name: Parc des Princes, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_034, name: De Kuip, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_035, name: Olympiastadion Amsterdam, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_036, name: Heysel-Stadion, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_037, name: MHPArena, aliase: [ Neckarstadion ], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_038, name: Veltins-Arena, aliase: [ Arena AufSchalke ], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_039, name: Old Trafford, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_040, name: Olympiastadion Athen, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_041, name: Olympiastadion Kiew, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_042, name: Principality Stadium, aliase: [ Millennium Stadium ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_043, name: Estadio Metropolitano, aliase: [ Metropolitano ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_044, name: Estadio Ramón Sánchez-Pizjuán, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_045, name: Stadio San Nicola, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.03.10_046, name: Puskás Aréna, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

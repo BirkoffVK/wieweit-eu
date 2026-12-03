@@ -1,0 +1,76 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 03.01.07
+edition: "01"
+gruppe: "03"
+untergruppe: "03.01"
+frage: Nenne eine Stadt entlang der Autobahn A9.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 03 Verkehr, Bahn & Autobahn - prosirena verzija.xlsx#03.01
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 5
+frage_quelle: Nenne eine Stadt entlang der Autobahn A9.
+antworten:
+  - { code: 03.01.07_001, name: Berlin, aliase: [], pv_monat: 88080, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_017, name: München, aliase: [ Munchen ], pv_monat: 51645, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_005, name: Leipzig, aliase: [], pv_monat: 34950, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_014, name: Nürnberg, aliase: [ Nurnberg ], pv_monat: 34800, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_004, name: Halle (Saale), aliase: [ Halle ], pv_monat: 24495, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_002, name: Potsdam, aliase: [], pv_monat: 17670, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_007, name: Jena, aliase: [], pv_monat: 16380, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_015, name: Ingolstadt, aliase: [], pv_monat: 13515, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_012, name: Bayreuth, aliase: [], pv_monat: 9960, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 03.01.07_006, name: Naumburg (Saale), aliase: [ Naumburg ], pv_monat: 8910, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 03.01.07_003, name: Dessau-Roßlau, aliase: [], pv_monat: 5670, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_028, name: Weißenfels, aliase: [], pv_monat: 5130, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_016, name: Pfaffenhofen an der Ilm, aliase: [ Pfaffenhofen ], pv_monat: 4680, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_025, name: Delitzsch, aliase: [], pv_monat: 2940, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_019, name: Lauf an der Pegnitz, aliase: [], pv_monat: 2760, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_020, name: Bitterfeld-Wolfen, aliase: [], pv_monat: 2385, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_018, name: Garching bei München, aliase: [ Garching bei Munchen, Garching ], pv_monat: 2265, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_008, name: Eisenberg (Thüringen), aliase: [ Eisenberg (Thuringen), Eisenberg ], pv_monat: 2205, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_033, name: Naila, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_049, name: Unterschleißheim, aliase: [], pv_monat: 2070, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_021, name: Beelitz, aliase: [], pv_monat: 1890, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_026, name: Schkeuditz, aliase: [], pv_monat: 1875, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_038, name: Hilpoltstein, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_034, name: Münchberg, aliase: [ Munchberg ], pv_monat: 1740, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_027, name: Bad Dürrenberg, aliase: [ Bad Durrenberg ], pv_monat: 1725, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_010, name: Schleiz, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_047, name: Neufahrn bei Freising, aliase: [ Neufahrn ], pv_monat: 1425, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_032, name: Bad Lobenstein, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_043, name: Manching, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_039, name: Greding, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_009, name: Triptis, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_023, name: Coswig (Anhalt), aliase: [ Coswig ], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_031, name: Stadtroda, aliase: [], pv_monat: 1035, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_030, name: Hermsdorf (Thüringen), aliase: [ Hermsdorf (Thuringen), Hermsdorf ], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_050, name: Röthenbach an der Pegnitz, aliase: [ Rothenbach an der Pegnitz, Röthenbach, Rothenbach ], pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_036, name: Bad Berneck im Fichtelgebirge, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_044, name: Reichertshofen, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_037, name: Allersberg, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_046, name: Allershausen, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_035, name: Gefrees, aliase: [], pv_monat: 525, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_024, name: Oranienbaum-Wörlitz, aliase: [ Oranienbaum-Worlitz ], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_045, name: Schweitenkirchen, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_022, name: Niemegk, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_040, name: Kinding, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_042, name: Lenting, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.07_011, name: Hof, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.01.07_013, name: Pegnitz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.01.07_029, name: Osterfeld, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.01.07_041, name: Denkendorf, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.01.07_048, name: Eching, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }

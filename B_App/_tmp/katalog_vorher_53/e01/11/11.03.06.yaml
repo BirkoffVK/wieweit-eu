@@ -1,0 +1,105 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 11.03.06
+edition: "01"
+gruppe: "11"
+untergruppe: "11.03"
+frage: Nenne eine Therapieform.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 11 Gesundheit, Medizin & Körperpflege - prosirena verzija.xlsx#11.03
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne eine Therapieform.
+antworten:
+  - { code: 11.03.06_001, name: Physiotherapie, aliase: [ Krankengymnastik, Physio ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_002, name: Ergotherapie, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_003, name: Logopädie, aliase: [ Sprachtherapie, Logopadie ], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_004, name: Psychotherapie, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_005, name: Verhaltenstherapie, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_006, name: Gesprächstherapie, aliase: [ Gesprachstherapie ], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_007, name: Kognitive Verhaltenstherapie, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_008, name: Expositionstherapie, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_009, name: Familientherapie, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_010, name: Paartherapie, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_011, name: Gruppentherapie, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_012, name: Musiktherapie, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 11.03.06_013, name: Kunsttherapie, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_014, name: Atemtherapie, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_015, name: Bewegungstherapie, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_016, name: Manualtherapie, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_017, name: Massagetherapie, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_018, name: Wärmetherapie, aliase: [ Warmetherapie ], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_019, name: Kältetherapie, aliase: [ Kaltetherapie ], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_020, name: Elektrotherapie, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_021, name: Lichttherapie, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_022, name: Strahlentherapie, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_023, name: Chemotherapie, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_024, name: Immuntherapie, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_025, name: Hormontherapie, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_026, name: Dialyse, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_027, name: Ernährungstherapie, aliase: [ Ernahrungstherapie ], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_028, name: Schmerztherapie, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_029, name: Rehabilitation, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_030, name: Hydrotherapie, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 11.03.06_031, name: Krankengymnastik, aliase: [], pv_monat: 78, status: Neaktivno, pv_quelle: rang }
+  - { code: 11.03.06_032, name: Beckenbodentraining, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_033, name: Sporttherapie, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_034, name: Sprachtherapie, aliase: [], pv_monat: 43, status: Neaktivno, pv_quelle: rang }
+  - { code: 11.03.06_035, name: Schlucktherapie, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_036, name: Infusionstherapie, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_037, name: Antibiotikatherapie, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_038, name: Operative Therapie, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_039, name: Palliativtherapie, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_040, name: Psychoanalyse, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_041, name: Tiefenpsychologie, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_042, name: Systemische Therapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_043, name: Gestalttherapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_044, name: Traumatherapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_045, name: EMDR, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_046, name: Hypnotherapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_047, name: Tanztherapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_048, name: Reittherapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_049, name: Hippotherapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_050, name: Tiergestützte Therapie, aliase: [ Tiergestutzte Therapie ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_051, name: Spieltherapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_052, name: Arbeitstherapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_053, name: Beschäftigungstherapie, aliase: [ Beschaftigungstherapie ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_054, name: Suchttherapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_055, name: Entzugstherapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_056, name: Lymphdrainage, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_057, name: Manuelle Lymphdrainage, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_058, name: Fangotherapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_059, name: Balneotherapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_060, name: Thalassotherapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_061, name: Kneipp-Therapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_062, name: Ultraschalltherapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_063, name: Stoßwellentherapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_064, name: Lasertherapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_065, name: Sauerstofftherapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_066, name: Inhalationstherapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_067, name: Medikamentöse Therapie, aliase: [ Medikamentose Therapie ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_068, name: Gentherapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_069, name: Stammzelltherapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_070, name: Bluttransfusion, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_071, name: Eigenbluttherapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_072, name: Akupunktur, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_073, name: Osteopathie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_074, name: Chiropraktik, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_075, name: Phytotherapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_076, name: Aromatherapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_077, name: Klangtherapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_078, name: Kryotherapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.06_079, name: Hyperthermie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

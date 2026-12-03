@@ -1,0 +1,118 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 06.05.04
+edition: "01"
+gruppe: "06"
+untergruppe: "06.05"
+frage: Nenne ein Gewerk im Hausbau (z. B. Rohbau, Trockenbau).
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 06 Handwerk, Bau & Renovierung - prosirena verzija.xlsx#06.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 5
+frage_quelle: Nenne ein Gewerk im Hausbau (z. B. Rohbau, Trockenbau).
+antworten:
+  - { code: 06.05.04_082, name: Malerei, aliase: [], pv_monat: 2775, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.04_087, name: Klempnerei, aliase: [ Spenglerei ], artikel: Klempner, pv_monat: 2310, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.04_005, name: Betonbau, aliase: [], artikel: Stahlbeton, pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.04_006, name: Stahlbetonbau, aliase: [], artikel: Stahlbeton, pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.04_033, name: Schlosserei, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.04_014, name: Trockenbau, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.04_059, name: Treppenbau, aliase: [], artikel: Treppe, pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.04_075, name: Brandschutz, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.04_074, name: Brandmeldetechnik, aliase: [], artikel: Brandmeldeanlage, pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.04_025, name: Elektroinstallation, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.04_003, name: Tiefbau, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.04_007, name: Mauerwerksbau, aliase: [], artikel: Mauerwerk, pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.04_061, name: Ofenbau, aliase: [], artikel: Ofen, pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.04_043, name: Garten- und Landschaftsbau, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.04_072, name: Gebäudeautomation, aliase: [ Gebaudeautomation ], pv_monat: 525, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.04_029, name: Lüftungsbau, aliase: [ Luftungsbau ], artikel: "Anlagenmechaniker für Sanitär-, Heizungs- und Klimatechnik", pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.04_092, name: Lüftung, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.04_002, name: Hochbau, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.04_010, name: Holzbau, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.04_039, name: Gerüstbau, aliase: [ Gerustbau ], artikel: Gerüst, pv_monat: 405, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 06.05.04_041, name: Straßenbau, aliase: [], artikel: Straßen- und Wegebau, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.04_055, name: Brunnenbau, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.04_026, name: Sanitärinstallation, aliase: [ Sanitarinstallation ], artikel: Sanitärtechnik, pv_monat: 345, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.04_085, name: Heizung, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.04_034, name: Metallbau, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.04_046, name: Bauwerksabdichtung, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.04_049, name: Bauschlosserei, aliase: [], artikel: Metallbau, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.04_084, name: Sanitär, aliase: [], artikel: Sanitärtechnik, pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.04_057, name: Baugrundverbesserung, aliase: [], artikel: Baugrund, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.04_035, name: Stahlbau, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.04_028, name: Klimatechnik, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.04_080, name: Zimmerei, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.04_004, name: Erdbau, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.04_083, name: Elektrik, aliase: [ Elektro ], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.04_052, name: Entkernung, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.04_086, name: Schreinerei, aliase: [ Tischlerei ], artikel: Tischlerei, pv_monat: 165, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.04_015, name: Innenausbau, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.04_027, name: Heizungsbau, aliase: [], artikel: Heizungsbauer, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.04_030, name: Fensterbau, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.04_054, name: Spezialtiefbau, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.04_076, name: Schallschutz, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.04_077, name: Akustikbau, aliase: [], artikel: Schallschutz, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.04_040, name: Kanalbau, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.04_069, name: Torbau, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.04_032, name: Glaserei, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.04_058, name: Fertigteilbau, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.04_079, name: Bautrocknung, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.04_001, name: Rohbau, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.05.04_008, name: Maurerarbeiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.04_009, name: Zimmererarbeiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.04_011, name: Dachdeckerarbeiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.04_012, name: Klempnerarbeiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.04_013, name: Spenglerarbeiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.04_016, name: Verputzen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.04_017, name: Putzarbeiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.04_018, name: Stuckarbeiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.04_019, name: Estricharbeiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.04_020, name: Fliesenarbeiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.04_021, name: Bodenverlegung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.04_022, name: Parkettarbeiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.04_023, name: Malerarbeiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.04_024, name: Tapezierarbeiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.04_031, name: Türenmontage, aliase: [ Turenmontage ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.04_036, name: Fassadenbau, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.04_037, name: Dämmarbeiten, aliase: [ Dammarbeiten ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.04_038, name: Abdichtungsarbeiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.04_042, name: Pflasterarbeiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.04_044, name: Schornsteinbau, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 06.05.04_045, name: Aufzugsbau, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.04_047, name: Tischlerarbeiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.04_048, name: Schreinerarbeiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.04_050, name: Bodenlegerarbeiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.04_051, name: Abbrucharbeiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.04_053, name: Schadstoffsanierung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.04_056, name: Drainagearbeiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.04_060, name: Kaminbau, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.04_062, name: Kachelofenbau, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.04_063, name: Natursteinarbeiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.04_064, name: Steinmetzarbeiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.04_065, name: Terrazzoarbeiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.04_066, name: Rolladenbau, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.04_067, name: Sonnenschutztechnik, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.04_068, name: Zaunbau, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.04_070, name: Photovoltaikmontage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.04_071, name: Blitzschutzbau, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.04_073, name: Smart-Home-Installation, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.04_078, name: Baufeinreinigung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.04_081, name: Dachdeckerei, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 06.05.04_088, name: Maurerei, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 06.05.04_089, name: Gipserei, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 06.05.04_090, name: Isolierung, aliase: [ Dämmung ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.05.04_091, name: Ausbau, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

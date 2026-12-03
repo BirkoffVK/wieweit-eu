@@ -1,0 +1,93 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 13.03.06
+edition: "01"
+gruppe: "13"
+untergruppe: "13.03"
+frage: Nenne eine bekannte Nachrichtensendung oder ein Politmagazin im deutschen TV.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 13 Fernsehen, Film & Serien - prosirena verzija.xlsx#13.03
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne eine bekannte Nachrichtensendung oder ein Politmagazin im deutschen TV.
+antworten:
+  - { code: 13.03.06_001, name: Tagesschau, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_002, name: Heute, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_003, name: Heute journal, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_004, name: Tagesthemen, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_005, name: RTL aktuell, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_006, name: Sat.1 Nachrichten, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_007, name: Welt Nachrichten, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_008, name: Newstime, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_009, name: Berlin direkt, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 13.03.06_010, name: Bericht aus Berlin, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_011, name: Monitor, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_012, name: Panorama, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_013, name: Kontraste, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_014, name: Frontal, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_015, name: Report Mainz, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_016, name: Report München, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_017, name: Fakt, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_018, name: Plusminus, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_019, name: Auslandsjournal, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_020, name: Weltspiegel, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_021, name: ZDF spezial, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_022, name: Brennpunkt, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_023, name: Hart aber fair, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_024, name: Maybrit Illner, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_025, name: Markus Lanz, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_026, name: Maischberger, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_027, name: Presseclub, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 13.03.06_028, name: Nachtmagazin, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_029, name: ARD-Morgenmagazin, aliase: [ Morgenmagazin ], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_030, name: ZDF-Morgenmagazin, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_031, name: ARD-Mittagsmagazin, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_032, name: ZDF-Mittagsmagazin, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_033, name: RTL Nachtjournal, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_034, name: RTL Direkt, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_035, name: Punkt 12, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_036, name: Stern TV, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_037, name: Spiegel TV, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_038, name: Extra – Das RTL-Magazin, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_039, name: Akte, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_040, name: Arte Journal, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_041, name: Kulturzeit, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_042, name: ZDFzoom, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_043, name: Die Story im Ersten, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_044, name: WDR aktuell, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_045, name: Aktuelle Stunde, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_046, name: NDR Info, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_047, name: BR24, aliase: [ Rundschau ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_048, name: Abendschau, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_049, name: Hessenschau, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_050, name: Landesschau, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_051, name: MDR aktuell, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_052, name: rbb24, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_053, name: buten un binnen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_054, name: Hamburg Journal, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_055, name: Westpol, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_056, name: Klartext, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_057, name: Kontrovers, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_058, name: Anne Will, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_059, name: Caren Miosga, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_060, name: Münchner Runde, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_061, name: Unter den Linden, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_062, name: Phoenix Runde, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_063, name: Politbarometer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_064, name: heute Xpress, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_065, name: heute-show, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_066, name: WISO, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 13.03.06_067, name: Marktcheck, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

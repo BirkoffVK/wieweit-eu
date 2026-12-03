@@ -1,0 +1,125 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 05.05.05
+edition: "01"
+gruppe: "05"
+untergruppe: "05.05"
+frage: Was gehört zu einem klassischen Freibad-Besuch im Sommer?
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-19
+    spiel: de
+    tag: 34
+status_katalog: Spremno
+quelle: 05 Urlaub & Reisen - prosirena verzija.xlsx#05.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Was gehört zu einem klassischen Freibad-Besuch im Sommer?
+antworten:
+  - { code: 05.05.05_078, name: Sonne, aliase: [], pv_monat: 13965, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.05_079, name: Wasser, aliase: [], pv_monat: 10155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.05_066, name: Brezel, aliase: [], pv_monat: 6570, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_068, name: Bier, aliase: [], pv_monat: 5490, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_051, name: Baum, aliase: [], pv_monat: 5370, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_090, name: Chlor, aliase: [], pv_monat: 5235, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.05_064, name: Currywurst, aliase: [], pv_monat: 5025, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_058, name: Uhr, aliase: [], pv_monat: 4200, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_014, name: Toilette, aliase: [], pv_monat: 3915, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_026, name: Pommes, aliase: [], artikel: Pommes frites, pv_monat: 3810, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.05.05_069, name: Wespen, aliase: [], artikel: Echte Wespen, pv_monat: 3525, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_020, name: Bikini, aliase: [], pv_monat: 3300, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_065, name: Bratwurst, aliase: [], pv_monat: 3030, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_061, name: Tischtennisplatte, aliase: [], artikel: Tischtennis, pv_monat: 2700, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_067, name: Cola, aliase: [], pv_monat: 2610, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_089, name: Eiscreme, aliase: [], artikel: Speiseeis, pv_monat: 2505, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.05_073, name: Föhn, aliase: [ Fohn, Haartrockner ], pv_monat: 2220, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_025, name: Eis, aliase: [], pv_monat: 1635, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_027, name: Kiosk, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_024, name: Wasserball, aliase: [], pv_monat: 1215, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_085, name: Limonade, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.05_028, name: Gastronomie, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_075, name: Schwimmen, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.05_003, name: Schwimmbecken, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_004, name: Nichtschwimmerbecken, aliase: [], artikel: Schwimmbecken, pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_005, name: Kinderbecken, aliase: [], artikel: Schwimmbecken, pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_013, name: Dusche, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_043, name: Schwimmbahn, aliase: [], artikel: Schwimmbecken, pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_012, name: Spind, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_019, name: Badehose, aliase: [], artikel: Badebekleidung, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_084, name: Sonnenbrille, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.05_070, name: Sonnenbrand, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_017, name: Sonnencreme, aliase: [], artikel: Sonnenschutzmittel, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_021, name: Badeanzug, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_031, name: Wasserspielplatz, aliase: [], artikel: Spielplatz, pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_083, name: Sonnenmilch, aliase: [], artikel: Sonnenschutzmittel, pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.05_008, name: Sprungturm, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_032, name: Kasse, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_062, name: Spielplatz, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_018, name: Handtuch, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_048, name: Wasserrutsche, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_082, name: Badetuch, aliase: [], artikel: Handtuch, pv_monat: 255, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.05_077, name: Sonnenbaden, aliase: [], artikel: Sonnenbad, pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.05_016, name: Rettungsschwimmer, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_030, name: Sonnenschirm, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_072, name: Kopfsprung, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_001, name: Eintrittskarte, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_034, name: Dauerkarte, aliase: [], artikel: Eintrittskarte, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_007, name: Rutsche, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_039, name: Wellenbecken, aliase: [], artikel: Wellenbad, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_071, name: Arschbombe, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_009, name: Sprungbrett, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_023, name: Schwimmflügel, aliase: [ Schwimmflugel ], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_093, name: Schließfach, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.05_011, name: Umkleidekabine, aliase: [], artikel: Umkleideraum, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_063, name: Sandkasten, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_022, name: Schwimmbrille, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_029, name: Liegestuhl, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_057, name: Anzeigetafel, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_092, name: Umkleide, aliase: [], artikel: Umkleideraum, pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.05_095, name: Kleingeld, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.05_081, name: Wasserpistole, aliase: [], pv_monat: 45, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.05_006, name: Planschbecken, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.05_002, name: Eintrittsband, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.05_010, name: Liegewiese, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.05_015, name: Bademeister, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 05.05.05_033, name: Drehkreuz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.05.05_035, name: Saisonkarte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.05_036, name: Zehnerkarte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.05_037, name: Schwimmerbecken, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.05_038, name: Sportbecken, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.05_040, name: Strömungskanal, aliase: [ Stromungskanal ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.05.05_041, name: Whirlpool, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.05.05_042, name: Startblock, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.05.05_044, name: Leine, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.05.05_045, name: Dreimeterbrett, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.05_046, name: Fünfmeterbrett, aliase: [ Funfmeterbrett ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.05_047, name: Zehnmeterturm, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.05_049, name: Breitrutsche, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.05_050, name: Schattenplatz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.05_052, name: Picknickdecke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.05_053, name: Fußbecken, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.05_054, name: Durchschreitebecken, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.05_055, name: Chlorgeruch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.05_056, name: Wassertemperatur, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.05_059, name: Lautsprecherdurchsage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.05_060, name: Beachvolleyballfeld, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.05_074, name: Wertfach, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.05_076, name: Baden, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.05.05_080, name: Planschen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.05.05_086, name: Snacks, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.05.05_087, name: Chips, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.05.05_088, name: Würstchen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.05.05_091, name: Eintritt, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.05.05_094, name: Kinder, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

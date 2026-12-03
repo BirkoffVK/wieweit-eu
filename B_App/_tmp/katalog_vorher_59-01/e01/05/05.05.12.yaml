@@ -1,0 +1,272 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 05.05.12
+edition: "01"
+gruppe: "05"
+untergruppe: "05.05"
+frage: Nenne eine bekannte Urlaubsinsel oder Küste am Meer.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 05 Urlaub & Reisen - prosirena verzija.xlsx#05.05
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne eine bekannte Urlaubsinsel oder Küste am Meer.
+entstanden:
+  aus: 05.05.10
+  prolaz: p1
+antworten:
+  - { code: 05.05.12_092, name: Malta, aliase: [], pv_monat: 36675, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_088, name: Madeira, aliase: [], pv_monat: 31725, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_159, name: Mauritius, aliase: [], pv_monat: 31665, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_093, name: Kroatien, aliase: [], pv_monat: 28155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_107, name: Helgoland, aliase: [], pv_monat: 27225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_001, name: Kreta, aliase: [], pv_monat: 25800, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_087, name: Kanarische Inseln, aliase: [], pv_monat: 23850, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_169, name: Sri Lanka, aliase: [], pv_monat: 22380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_160, name: Sansibar, aliase: [], pv_monat: 21480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_161, name: Hawaii, aliase: [], pv_monat: 19485, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_083, name: Teneriffa, aliase: [], pv_monat: 17325, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_080, name: Mallorca, aliase: [], pv_monat: 17130, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_151, name: Azoren, aliase: [], pv_monat: 16650, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_158, name: Seychellen, aliase: [], pv_monat: 16620, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_157, name: Malediven, aliase: [], pv_monat: 16005, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_052, name: Sizilien, aliase: [], pv_monat: 15165, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_053, name: Sardinien, aliase: [], pv_monat: 14595, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_163, name: Kuba, aliase: [], pv_monat: 14505, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_054, name: Korsika, aliase: [], pv_monat: 13785, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_091, name: Zypern, aliase: [], pv_monat: 13725, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_002, name: Nordseeküste, aliase: [ Nordseekuste ], artikel: Nordsee, pv_monat: 13605, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_003, name: Istrien, aliase: [], pv_monat: 13170, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_177, name: Florida, aliase: [], pv_monat: 12555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_172, name: Fidschi, aliase: [], pv_monat: 12180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_004, name: Ostseeküste, aliase: [ Ostseekuste ], artikel: Ostsee, pv_monat: 12105, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_168, name: Curaçao, aliase: [], pv_monat: 12060, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_074, name: Nordsee, aliase: [], pv_monat: 11865, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_085, name: Fuerteventura, aliase: [], pv_monat: 11700, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_176, name: Karibik, aliase: [], pv_monat: 11580, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_096, name: Usedom, aliase: [], pv_monat: 11310, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_005, name: Bretagne, aliase: [], pv_monat: 11220, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_165, name: Bahamas, aliase: [], pv_monat: 11205, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_084, name: Gran Canaria, aliase: [], pv_monat: 11100, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_073, name: Ostsee, aliase: [], pv_monat: 10830, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_051, name: Kalabrien, aliase: [], pv_monat: 10665, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_166, name: Barbados, aliase: [], pv_monat: 10170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_241, name: Mittelmeer, aliase: [], pv_monat: 9825, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_164, name: Jamaika, aliase: [], pv_monat: 9435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_167, name: Aruba, aliase: [], pv_monat: 9240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_094, name: Sylt, aliase: [], pv_monat: 9015, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_230, name: Cuxhaven, aliase: [], pv_monat: 8985, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_098, name: Norderney, aliase: [], pv_monat: 8910, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_095, name: Rügen, aliase: [], pv_monat: 8835, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_006, name: Peloponnes, aliase: [], pv_monat: 8730, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_154, name: Bali, aliase: [], pv_monat: 8670, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_086, name: Lanzarote, aliase: [], pv_monat: 8610, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_184, name: Rotes Meer, aliase: [], pv_monat: 8445, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_007, name: Normandie, aliase: [], pv_monat: 8415, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_082, name: Balearen, aliase: [], artikel: Balearische Inseln, pv_monat: 8265, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_008, name: Cinque Terre, aliase: [], pv_monat: 8205, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_099, name: Borkum, aliase: [], pv_monat: 8160, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_141, name: Elba, aliase: [], pv_monat: 8070, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_090, name: Korfu, aliase: [], pv_monat: 7590, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_112, name: La Palma, aliase: [], pv_monat: 7440, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_009, name: Algarve, aliase: [], pv_monat: 7380, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_089, name: Rhodos, aliase: [], pv_monat: 7380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_010, name: Côte d’Azur, aliase: [ Französische Riviera, Franzosische Riviera ], pv_monat: 7260, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_011, name: Französische Riviera, aliase: [ Franzosische Riviera ], artikel: Côte d’Azur, pv_monat: 7260, pv_quelle: wiki, status: Neaktivno }
+  - { code: 05.05.12_105, name: Amrum, aliase: [], pv_monat: 7050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_173, name: Tahiti, aliase: [], pv_monat: 7020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_148, name: Jersey, aliase: [], pv_monat: 6720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_097, name: Fehmarn, aliase: [], pv_monat: 6675, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_061, name: Cornwall, aliase: [], pv_monat: 6645, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_187, name: Antalya, aliase: [], pv_monat: 6615, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_215, name: Lagos, aliase: [], pv_monat: 6555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_012, name: Amalfiküste, aliase: [ Amalfikuste ], pv_monat: 6405, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_196, name: Nizza, aliase: [], pv_monat: 6210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_013, name: Adriaküste, aliase: [ Adriakuste ], artikel: Adriatisches Meer, pv_monat: 5820, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_185, name: Hurghada, aliase: [], pv_monat: 5775, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_106, name: Föhr, aliase: [], pv_monat: 5730, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_113, name: La Gomera, aliase: [], pv_monat: 5550, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_100, name: Juist, aliase: [], pv_monat: 5445, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_174, name: Bora Bora, aliase: [], pv_monat: 5415, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_240, name: Brighton, aliase: [], pv_monat: 5220, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_072, name: Sankt Peter-Ording, aliase: [ St. Peter-Ording ], pv_monat: 5130, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_192, name: Benidorm, aliase: [], pv_monat: 5040, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_103, name: Wangerooge, aliase: [], pv_monat: 5025, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_203, name: Split, aliase: [], pv_monat: 4980, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_101, name: Langeoog, aliase: [], pv_monat: 4965, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_114, name: El Hierro, aliase: [], pv_monat: 4950, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_226, name: Kühlungsborn, aliase: [], pv_monat: 4830, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_229, name: Büsum, aliase: [], pv_monat: 4800, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_143, name: Liparische Inseln, aliase: [], pv_monat: 4575, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_081, name: Ibiza, aliase: [], pv_monat: 4500, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_145, name: Bornholm, aliase: [], pv_monat: 4455, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_079, name: Adria, aliase: [], artikel: Adriatisches Meer, pv_monat: 4440, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_149, name: Guernsey, aliase: [], pv_monat: 4275, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_102, name: Spiekeroog, aliase: [], pv_monat: 4260, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_202, name: Dubrovnik, aliase: [], pv_monat: 4245, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_071, name: Timmendorfer Strand, aliase: [], pv_monat: 3945, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_194, name: Marbella, aliase: [], pv_monat: 3930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_219, name: Agadir, aliase: [], pv_monat: 3930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_144, name: Djerba, aliase: [], pv_monat: 3900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_204, name: Zadar, aliase: [], pv_monat: 3870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_070, name: Kurische Nehrung, aliase: [], pv_monat: 3780, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_225, name: Warnemünde, aliase: [], pv_monat: 3780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_065, name: Zeeland, aliase: [], artikel: Provinz Zeeland, pv_monat: 3615, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_117, name: Kos, aliase: [], pv_monat: 3450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_109, name: Poel, aliase: [], pv_monat: 3420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_139, name: Capri, aliase: [], pv_monat: 3390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_146, name: Gotland, aliase: [], pv_monat: 3240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_175, name: Gozo, aliase: [], pv_monat: 3240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_150, name: Isle of Wight, aliase: [], pv_monat: 3165, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_223, name: Binz, aliase: [], pv_monat: 3165, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_238, name: Ostende, aliase: [], pv_monat: 3120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_110, name: Menorca, aliase: [], pv_monat: 3030, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_104, name: Baltrum, aliase: [], pv_monat: 2970, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_234, name: Boltenhagen, aliase: [], pv_monat: 2895, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_121, name: Kefalonia, aliase: [], pv_monat: 2790, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_208, name: Taormina, aliase: [], pv_monat: 2790, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_014, name: Costa del Sol, aliase: [], pv_monat: 2760, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_156, name: Koh Samui, aliase: [], artikel: Ko Samui, pv_monat: 2760, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_227, name: Zingst, aliase: [], pv_monat: 2760, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_186, name: Scharm El-Scheich, aliase: [], artikel: Scharm asch-Schaich, pv_monat: 2700, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_221, name: Sopot, aliase: [], pv_monat: 2670, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_055, name: Chalkidiki, aliase: [], pv_monat: 2655, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_228, name: Westerland, aliase: [], pv_monat: 2625, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_207, name: Portofino, aliase: [], pv_monat: 2610, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_233, name: Grömitz, aliase: [], pv_monat: 2595, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_076, name: Rimini, aliase: [], pv_monat: 2535, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_231, name: Travemünde, aliase: [], artikel: Lübeck-Travemünde, pv_monat: 2505, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_015, name: Costa Brava, aliase: [], pv_monat: 2400, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_120, name: Zakynthos, aliase: [], pv_monat: 2370, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_125, name: Lesbos, aliase: [], pv_monat: 2370, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_111, name: Formentera, aliase: [], pv_monat: 2340, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_198, name: Saint-Tropez, aliase: [], pv_monat: 2325, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_108, name: Hiddensee, aliase: [], pv_monat: 2310, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_209, name: Sanremo, aliase: [], pv_monat: 2310, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_232, name: Scharbeutz, aliase: [], pv_monat: 2295, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_016, name: Italienische Riviera, aliase: [], pv_monat: 2280, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_236, name: Scheveningen, aliase: [], pv_monat: 2205, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_142, name: Lampedusa, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_197, name: Cannes, aliase: [], pv_monat: 2115, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_239, name: Skagen, aliase: [], pv_monat: 2055, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_152, name: Porto Santo, aliase: [], pv_monat: 2040, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_199, name: Biarritz, aliase: [], pv_monat: 2040, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_224, name: Heringsdorf, aliase: [], pv_monat: 1995, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_050, name: Salento, aliase: [], pv_monat: 1950, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_017, name: Costa Blanca, aliase: [], pv_monat: 1920, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_118, name: Naxos, aliase: [], pv_monat: 1905, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_124, name: Samos, aliase: [], pv_monat: 1875, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_018, name: Costa de la Luz, aliase: [], pv_monat: 1845, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_189, name: Alanya, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_190, name: Bodrum, aliase: [], pv_monat: 1815, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_205, name: Sorrent, aliase: [], pv_monat: 1815, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_201, name: Rovinj, aliase: [], pv_monat: 1785, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_206, name: Positano, aliase: [], pv_monat: 1785, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_019, name: Costa Smeralda, aliase: [], pv_monat: 1680, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_162, name: Maui, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_116, name: Mykonos, aliase: [], pv_monat: 1635, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_128, name: Karpathos, aliase: [], pv_monat: 1635, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_130, name: Krk, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_049, name: Gargano, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_195, name: Torremolinos, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_123, name: Thassos, aliase: [], artikel: Thasos, pv_monat: 1455, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_122, name: Lefkada, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_129, name: Milos, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_212, name: Caorle, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_200, name: Poreč, aliase: [], pv_monat: 1335, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_178, name: Miami Beach, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_182, name: Big Sur, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_214, name: Albufeira, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_020, name: Goldstrand, aliase: [], artikel: Slatni pjasazi, pv_monat: 1275, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.05.12_021, name: Kvarner Bucht, aliase: [], artikel: Kvarner-Bucht, pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_022, name: Türkische Riviera, aliase: [ Turkische Riviera ], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_147, name: Öland, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_077, name: Lido di Jesolo, aliase: [], artikel: Jesolo, pv_monat: 1185, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_078, name: Lloret de Mar, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_170, name: Langkawi, aliase: [], artikel: Pulau Langkawi, pv_monat: 1170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_218, name: Hammamet, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_235, name: Zandvoort, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_217, name: Cascais, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_023, name: Playa de Palma, aliase: [], artikel: Platja de Palma, pv_monat: 1065, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.05.12_136, name: Cres, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_180, name: Ipanema, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_237, name: Knokke, aliase: [], artikel: Knokke-Heist, pv_monat: 990, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_062, name: Jurassic Coast, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_024, name: Costa Calma, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_034, name: Costa Cálida, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_119, name: Paros, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_210, name: Lignano, aliase: [], artikel: Lignano Sabbiadoro, pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_025, name: Bondi Beach, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Neaktivno }
+  - { code: 05.05.12_132, name: Brač, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_133, name: Korčula, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_126, name: Skiathos, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_041, name: Côte d'Opale, aliase: [], artikel: Côte d’Opale, pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_048, name: Cilento, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_131, name: Hvar, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_042, name: Côte de Granit Rose, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_138, name: Vis, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_191, name: Marmaris, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_134, name: Rab, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_026, name: Makarska Riviera, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_027, name: Sonnenstrand, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_171, name: Boracay, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_193, name: Salou, aliase: [], pv_monat: 525, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_028, name: Costa Verde, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_029, name: Costa Dorada, aliase: [], artikel: Costa Daurada, pv_monat: 465, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_135, name: Pag, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_033, name: Costa Tropical, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_057, name: Albanische Riviera, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_067, name: Dänische Südsee, aliase: [ Danische Sudsee ], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_137, name: Lošinj, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_035, name: Costa del Azahar, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_047, name: Costa Rei, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_211, name: Bibione, aliase: [], artikel: San Michele al Tagliamento, pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_040, name: Côte Vermeille, aliase: [], pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_063, name: Wild Atlantic Way, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_045, name: Versilia, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_030, name: Dalmatinische Küste, aliase: [ Dalmatinische Kuste ], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_220, name: Mamaia, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_036, name: Costa Vasca, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_069, name: Polnische Ostseeküste, aliase: [ Polnische Ostseekuste ], artikel: Pobrzeża Południowobałtyckie, pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.12_031, name: Lykische Küste, aliase: [ Lykische Kuste ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.12_032, name: Olympische Riviera, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.12_037, name: Costa Vicentina, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.12_038, name: Costa de Prata, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.12_039, name: Côte d'Argent, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.12_043, name: Ligurische Riviera, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.12_044, name: Riviera Romagnola, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.12_046, name: Toskanische Küste, aliase: [ Toskanische Kuste ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.12_056, name: Ägäisküste, aliase: [ Agaiskuste ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.12_058, name: Budva Riviera, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.12_059, name: Crikvenica Riviera, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.12_060, name: Opatija Riviera, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.12_064, name: Nordseeküste Niederlande, aliase: [ Nordseekuste Niederlande ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.12_066, name: Dänische Nordseeküste, aliase: [ Danische Nordseekuste ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.12_068, name: Schwedische Westküste, aliase: [ Schwedische Westkuste ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.12_075, name: Riviera, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_115, name: Santorini, aliase: [ Santorin ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_127, name: Hydra, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_140, name: Ischia, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_153, name: Kapverden, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_155, name: Phuket, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_179, name: Copacabana, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_181, name: Gold Coast, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_183, name: Malibu, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_188, name: Side, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_213, name: Grado, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_216, name: Nazaré, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_222, name: Kolberg, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_242, name: Atlantikküste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.05.12_243, name: Schwarzmeerküste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

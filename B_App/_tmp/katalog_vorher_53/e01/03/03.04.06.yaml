@@ -1,0 +1,63 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 03.04.06
+edition: "01"
+gruppe: "03"
+untergruppe: "03.04"
+frage: Nenne einen deutschen Regional- oder Ferienflughafen.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 03 Verkehr, Bahn & Autobahn - prosirena verzija.xlsx#03.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 4
+frage_quelle: Nenne einen deutschen Regional- oder Ferienflughafen.
+antworten:
+  - { code: 03.04.06_001, name: Flughafen Frankfurt-Hahn, aliase: [ Frankfurt-Hahn ], pv_monat: 4260, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.06_002, name: Flughafen Memmingen, aliase: [ Memmingen ], pv_monat: 3315, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.06_003, name: Flughafen Weeze, aliase: [ Weeze ], artikel: Flughafen Niederrhein, pv_monat: 2685, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.06_006, name: Flughafen Münster/Osnabrück, aliase: [ Flughafen Munster/Osnabruck, Münster/Osnabrück, Munster/Osnabruck ], pv_monat: 2100, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.06_007, name: Flughafen Dortmund, aliase: [ Dortmund ], pv_monat: 1920, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.06_004, name: Flughafen Karlsruhe/Baden-Baden, aliase: [ Karlsruhe/Baden-Baden ], pv_monat: 1890, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.06_013, name: Flughafen Kassel-Calden, aliase: [ Kassel-Calden ], pv_monat: 1800, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.06_009, name: Flughafen Rostock-Laage, aliase: [ Rostock-Laage ], pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.06_008, name: Flughafen Friedrichshafen, aliase: [ Friedrichshafen ], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.06_005, name: Flughafen Paderborn/Lippstadt, aliase: [ Paderborn/Lippstadt ], pv_monat: 1335, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.06_010, name: Flughafen Erfurt-Weimar, aliase: [ Erfurt-Weimar ], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.06_012, name: Flughafen Lübeck, aliase: [ Flughafen Lubeck, Lübeck, Lubeck ], artikel: Flughafen Lübeck-Blankensee, pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.06_014, name: Flughafen Sylt, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 03.04.06_011, name: Flughafen Saarbrücken, aliase: [ Flughafen Saarbrucken, Saarbrücken, Saarbrucken ], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.06_015, name: Flughafen Heringsdorf, aliase: [ Heringsdorf ], pv_monat: 1035, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 03.04.06_018, name: Flughafen Magdeburg-Cochstedt, aliase: [ Magdeburg-Cochstedt ], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.06_020, name: Flughafen Siegerland, aliase: [ Siegerland ], pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.06_017, name: Flughafen Altenburg-Nobitz, aliase: [ Altenburg-Nobitz ], artikel: Leipzig-Altenburg Airport, pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.06_016, name: Flughafen Zweibrücken, aliase: [ Flughafen Zweibrucken, Zweibrücken, Zweibrucken ], artikel: Flugplatz Zweibrücken, pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.06_019, name: Flughafen Hof-Plauen, aliase: [ Hof-Plauen ], artikel: Verkehrslandeplatz Hof-Plauen, pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.06_021, name: Flughafen Mannheim City, aliase: [ Mannheim City ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.04.06_022, name: Flughafen Braunschweig-Wolfsburg, aliase: [ Braunschweig-Wolfsburg ], pv_monat: null, status: Aktivno }
+  - { code: 03.04.06_023, name: Flughafen Augsburg, aliase: [ Augsburg ], pv_monat: null, status: Aktivno }
+  - { code: 03.04.06_024, name: Flughafen Ingolstadt-Manching, aliase: [ Ingolstadt-Manching ], pv_monat: null, status: Aktivno }
+  - { code: 03.04.06_025, name: Flughafen Lahr, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.06_026, name: Flughafen Neubrandenburg, aliase: [ Neubrandenburg ], pv_monat: null, status: Aktivno }
+  - { code: 03.04.06_027, name: Flughafen Barth, aliase: [ Barth ], pv_monat: null, status: Aktivno }
+  - { code: 03.04.06_028, name: Flughafen Emden, aliase: [ Emden ], pv_monat: null, status: Aktivno }
+  - { code: 03.04.06_029, name: Flughafen Heide-Büsum, aliase: [ Flughafen Heide-Busum, Heide-Büsum, Heide-Busum ], pv_monat: null, status: Aktivno }
+  - { code: 03.04.06_030, name: Flughafen Kiel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.06_031, name: Flughafen Mönchengladbach, aliase: [ Flughafen Monchengladbach, Mönchengladbach, Monchengladbach ], pv_monat: null, status: Aktivno }
+  - { code: 03.04.06_032, name: Flughafen Oberpfaffenhofen, aliase: [ Oberpfaffenhofen ], pv_monat: null, status: Aktivno }
+  - { code: 03.04.06_033, name: Flughafen Schwäbisch Hall, aliase: [ Flughafen Schwabisch Hall, Schwäbisch Hall, Schwabisch Hall ], pv_monat: null, status: Aktivno }
+  - { code: 03.04.06_034, name: Flughafen Bayreuth, aliase: [ Bayreuth ], pv_monat: null, status: Aktivno }
+  - { code: 03.04.06_035, name: Flughafen Schwerin-Parchim, aliase: [ Schwerin-Parchim ], pv_monat: null, status: Aktivno }
+  - { code: 03.04.06_036, name: Flugplatz Borkum, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.06_037, name: Flughafen Wilhelmshaven, aliase: [ Wilhelmshaven ], pv_monat: null, status: Aktivno }

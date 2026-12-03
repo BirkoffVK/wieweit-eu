@@ -60,7 +60,7 @@ export function AntwortListe({
             <>
               {/* Test 24. 11. 2026 (odluka Kresimira, kao dokle.eu): filter po vozilu s brojem odgovora */}
               {fahrzeuge.length > 1 && (
-                <div className="aa-filter" role="group" aria-label={t("antwort.filter_aria")}>
+                <div className="chips aa-filter" role="group" aria-label={t("antwort.filter_aria")}>
                   <button type="button" className={fzWahl == null ? "an" : ""} aria-pressed={fzWahl == null} onClick={() => setFzWahl(null)}>
                     {t("antwort.alle", { n: zeilen.length })}
                   </button>

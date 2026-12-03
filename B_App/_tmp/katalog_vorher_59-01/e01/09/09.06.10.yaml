@@ -1,0 +1,90 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 09.06.10
+edition: "01"
+gruppe: "09"
+untergruppe: "09.06"
+frage: Nenne einen bekannten Eisbecher in der Eisdiele.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 09 Essen, Trinken & Supermarkt - prosirena verzija.xlsx#09.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne einen bekannten Eisbecher in der Eisdiele.
+antworten:
+  - { code: 09.06.10_047, name: Birne Helene, aliase: [], pv_monat: 3255, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.06.10_058, name: Schwedeneisbecher, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.06.10_001, name: Spaghettieis, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.06.10_002, name: Bananensplit, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.06.10_020, name: Coupe Dänemark, aliase: [ Coupe Danemark ], pv_monat: 780, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 09.06.10_018, name: Eiskaffee, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.06.10_003, name: Früchtebecher, aliase: [ Fruchtebecher ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_004, name: Schokobecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_005, name: Amarenabecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_006, name: Erdbeerbecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_007, name: Nussbecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_008, name: Kiwibecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_009, name: Joghurtbecher, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.06.10_010, name: Krokantbecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_011, name: Karamellbecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_012, name: Tropenbecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_013, name: Pfirsich-Melba, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_014, name: Eis mit heißen Himbeeren, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 09.06.10_015, name: Schwarzwaldbecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_016, name: Himbeerbecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_017, name: Kirschenbecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_019, name: Eisschokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_021, name: Eisbecher Hawaii, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_022, name: Moccabecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_023, name: Malagabecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_024, name: After-Eight-Becher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_025, name: Raffaellobecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_026, name: Pinocchiobecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_027, name: Kinderbecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_028, name: Biene-Maja-Becher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_029, name: Schlumpfbecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_030, name: Smartiesbecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_031, name: Gummibärchenbecher, aliase: [ Gummibarchenbecher ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_032, name: Cookiebecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_033, name: Oreobecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_034, name: Stracciatellabecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_035, name: Pistazienbecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_036, name: Walnussbecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_037, name: Haselnussbecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_038, name: Eierlikörbecher, aliase: [ Eierlikorbecher ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_039, name: Baileysbecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_040, name: Amarettobecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_041, name: Tiramisubecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_042, name: Zabaionebecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_043, name: Spaghettieis Carbonara, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_044, name: Spaghettieis Bolognese, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_045, name: Lasagne-Eis, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_046, name: Pizza-Eis, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_048, name: Heisse Liebe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_050, name: Waldbeerbecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_051, name: Blaubeerbecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_052, name: Mangobecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_053, name: Melonenbecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_054, name: Ananasbecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_055, name: Zitronenbecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_056, name: Sorbetbecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_057, name: Tartufo-Becher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_059, name: Fürst-Pückler-Becher, aliase: [ Furst-Puckler-Becher ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_060, name: Cassata-Becher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_061, name: Nutellabecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_062, name: Rocherbecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_063, name: Bueno-Becher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_064, name: Kaffeebecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.10_065, name: Dame Blanche, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

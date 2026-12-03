@@ -1,0 +1,57 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 17.06.08
+edition: "01"
+gruppe: "17"
+untergruppe: "17.06"
+frage: Nenne einen bekannten Bauernregel- oder Wettermonat im Herbst.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: entwurf
+freigabe: false
+status_katalog: Prüfen
+quelle: 17 Traditionen, Feste & Jahreszeiten - prosirena verzija.xlsx#17.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 7
+frage_quelle: Nenne einen bekannten Bauernregel- oder Wettermonat im Herbst.
+antworten:
+  - { code: 17.06.08_011, name: Martinstag, aliase: [], pv_monat: 14685, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.08_007, name: Allerheiligen, aliase: [], pv_monat: 9135, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.08_009, name: Michaelistag, aliase: [], artikel: Erzengel Michael, pv_monat: 8205, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.08_022, name: Reformationstag, aliase: [], pv_monat: 7470, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.08_018, name: Erntedank, aliase: [], artikel: Erntedankfest, pv_monat: 6750, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.08_023, name: Allerseelen, aliase: [], pv_monat: 5610, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.08_003, name: November, aliase: [], pv_monat: 5340, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.08_028, name: Nebelmond, aliase: [], artikel: November, pv_monat: 5340, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.08_002, name: Oktober, aliase: [], pv_monat: 4170, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.08_029, name: Weinmond, aliase: [], artikel: Oktober, pv_monat: 4170, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.08_031, name: Gilbhart, aliase: [], artikel: Oktober, pv_monat: 4170, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.08_016, name: Herbstanfang, aliase: [], artikel: Äquinoktium, pv_monat: 3360, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.08_017, name: Tagundnachtgleiche, aliase: [], artikel: Äquinoktium, pv_monat: 3360, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.08_027, name: Andreastag, aliase: [], artikel: Andreas (Apostel), pv_monat: 2985, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.08_012, name: Hubertustag, aliase: [], artikel: Hubertus von Lüttich, pv_monat: 2730, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.08_015, name: Matthäustag, aliase: [], artikel: Matthäus (Apostel), pv_monat: 2130, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.08_004, name: Altweibersommer, aliase: [], pv_monat: 2100, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.08_001, name: September, aliase: [], pv_monat: 1995, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.08_025, name: Elisabethtag, aliase: [], artikel: 19. November, pv_monat: 1245, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.08_020, name: Ursulatag, aliase: [], artikel: Ursula (Vorname), pv_monat: 915, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.08_005, name: Goldener Oktober, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.08_014, name: Mariä Geburt, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.08_024, name: Leonharditag, aliase: [], artikel: Leonhard, pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.08_008, name: Siebenbrüdertag, aliase: [], artikel: Felicitas und ihre Söhne, pv_monat: 345, pv_quelle: wiki, status: Neaktivno, jackpot: true }
+  - { code: 17.06.08_006, name: Martinssommer, aliase: [], artikel: Martini-Sommer, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.08_013, name: Ägidius, aliase: [ Ägidiustag ], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.08_010, name: Gallustag, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.08_019, name: Theresientag, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.08_021, name: Simoni und Judä, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.08_026, name: Katharinentag, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.08_030, name: Scheiding, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }

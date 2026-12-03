@@ -1,0 +1,61 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 19.02.09
+edition: "01"
+gruppe: "19"
+untergruppe: "19.02"
+frage: Nenne eine bekannte deutsche Eishockey-Mannschaft (DEL).
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 19 Sportarten, Olympia & Wettkämpfe - prosirena verzija.xlsx#19.02
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 7
+frage_quelle: Nenne eine bekannte deutsche Eishockey-Mannschaft (DEL).
+antworten:
+  - { code: 19.02.09_001, name: Eisbären Berlin, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 19.02.09_002, name: Adler Mannheim, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 19.02.09_003, name: EHC Red Bull München, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 19.02.09_004, name: Kölner Haie, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 19.02.09_005, name: Düsseldorfer EG, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 19.02.09_006, name: ERC Ingolstadt, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 19.02.09_007, name: Fischtown Pinguins Bremerhaven, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 19.02.09_008, name: Grizzlys Wolfsburg, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 19.02.09_009, name: Straubing Tigers, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 19.02.09_010, name: Schwenninger Wild Wings, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 19.02.09_011, name: Iserlohn Roosters, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 19.02.09_012, name: Augsburger Panther, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 19.02.09_013, name: Nürnberg Ice Tigers, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 19.02.09_014, name: Löwen Frankfurt, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 19.02.09_015, name: Dresdner Eislöwen, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 19.02.09_016, name: Krefeld Pinguine, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 19.02.09_017, name: Hamburg Freezers, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 19.02.09_018, name: Hannover Scorpions, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 19.02.09_019, name: Kassel Huskies, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 19.02.09_020, name: Bietigheim Steelers, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 19.02.09_021, name: Starbulls Rosenheim, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 19.02.09_022, name: EV Landshut, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 19.02.09_023, name: ESV Kaufbeuren, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 19.02.09_024, name: SC Riessersee, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 19.02.09_025, name: EC Bad Tölz, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 19.02.09_026, name: Ravensburg Towerstars, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 19.02.09_027, name: Lausitzer Füchse, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 19.02.09_028, name: Eispiraten Crimmitschau, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 19.02.09_029, name: EC Bad Nauheim, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 19.02.09_030, name: EHC Freiburg, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 19.02.09_031, name: Füchse Duisburg, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 19.02.09_032, name: Moskitos Essen, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 19.02.09_033, name: Revierlöwen Oberhausen, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 19.02.09_034, name: Berlin Capitals, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 19.02.09_035, name: München Barons, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }

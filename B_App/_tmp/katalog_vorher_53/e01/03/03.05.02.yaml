@@ -1,0 +1,35 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 03.05.02
+edition: "01"
+gruppe: "03"
+untergruppe: "03.05"
+frage: Nenne eine deutsche Stadt mit einer echten U-Bahn.
+grenzen: null
+bereich: null
+typ: null
+komplett: true
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-02
+    spiel: de
+    tag: 17
+status_katalog: Spremno
+quelle: 03 Verkehr, Bahn & Autobahn - prosirena verzija.xlsx#03.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 7
+frage_quelle: Nenne eine deutsche Stadt mit einer echten U-Bahn.
+kurzliste: true
+antworten:
+  - { code: 03.05.02_001, name: Berlin, aliase: [], pv_monat: 88080, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.05.02_002, name: Hamburg, aliase: [], pv_monat: 52215, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 03.05.02_003, name: München, aliase: [ Munchen ], pv_monat: 51645, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.05.02_004, name: Nürnberg, aliase: [ Nurnberg ], pv_monat: 34800, pv_quelle: wiki, status: Aktivno, jackpot: true }

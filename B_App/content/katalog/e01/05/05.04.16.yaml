@@ -1,0 +1,215 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 05.04.16
+edition: "01"
+gruppe: "05"
+untergruppe: "05.04"
+frage: Nenne einen bekannten Turm oder Aussichtspunkt.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 05 Urlaub & Reisen - prosirena verzija.xlsx#05.04
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 7
+frage_quelle: Nenne einen bekannten Turm oder Aussichtspunkt.
+entstanden:
+  aus: 05.04.08
+  prolaz: p1
+antworten:
+  - { code: 05.04.16_171, name: Sagrada Família, aliase: [], pv_monat: 32565, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_001, name: Eiffelturm, aliase: [], pv_monat: 28260, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.16_074, name: Zugspitze, aliase: [], pv_monat: 18150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_079, name: Mont Blanc, aliase: [], pv_monat: 15150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_083, name: Burj Khalifa, aliase: [], pv_monat: 15015, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_143, name: Elbphilharmonie Plaza, aliase: [ Elbphilharmonie ], artikel: Elbphilharmonie, pv_monat: 14325, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_138, name: Völkerschlachtdenkmal, aliase: [], pv_monat: 13905, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_135, name: Kehlsteinhaus, aliase: [ Eagle's Nest ], pv_monat: 13620, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_002, name: Berliner Fernsehturm, aliase: [], pv_monat: 13290, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.16_003, name: Schiefer Turm von Pisa, aliase: [ Turm von Pisa ], pv_monat: 11925, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.16_170, name: Vesuv, aliase: [], pv_monat: 11850, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_071, name: Reichstagskuppel, aliase: [], artikel: Reichstagsgebäude, pv_monat: 11280, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_081, name: Brocken, aliase: [], pv_monat: 10815, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_080, name: Großglockner, aliase: [], pv_monat: 10620, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_004, name: Big Ben, aliase: [ Elizabeth Tower ], pv_monat: 10290, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.16_005, name: Elizabeth Tower, aliase: [], artikel: Big Ben, pv_monat: 10290, pv_quelle: wiki, status: Neaktivno }
+  - { code: 05.04.16_136, name: Hermannsdenkmal, aliase: [], pv_monat: 10080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_121, name: Stephansdom, aliase: [ Steffl ], pv_monat: 9810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_144, name: Frauenkirche Dresden, aliase: [], artikel: Frauenkirche (Dresden), pv_monat: 9165, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_084, name: Empire State Building, aliase: [], pv_monat: 7515, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_097, name: One World Trade Center, aliase: [], pv_monat: 7455, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_006, name: Arc de Triomphe, aliase: [], artikel: Arc de Triomphe de l’Étoile, pv_monat: 6510, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.16_137, name: Kyffhäuserdenkmal, aliase: [], pv_monat: 6105, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_007, name: London Eye, aliase: [], pv_monat: 5895, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.16_141, name: Loreley, aliase: [], pv_monat: 5895, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_008, name: Atomium, aliase: [], pv_monat: 5865, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.04.16_139, name: Niederwalddenkmal, aliase: [], pv_monat: 5790, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_147, name: Teufelsberg, aliase: [], pv_monat: 5370, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_009, name: The Shard, aliase: [], pv_monat: 4890, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.16_165, name: Vittoriano, aliase: [], artikel: Nationaldenkmal Viktor Emanuels II., pv_monat: 4770, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_086, name: Tokyo Skytree, aliase: [], pv_monat: 4320, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_090, name: Taipei 101, aliase: [], pv_monat: 4125, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_159, name: St Paul's Cathedral, aliase: [], artikel: St Paul’s Cathedral, pv_monat: 4110, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_142, name: Hamburger Michel, aliase: [ Michel ], artikel: Hauptkirche Sankt Michaelis, pv_monat: 3810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_010, name: Turm von Belém, aliase: [], artikel: Torre de Belém, pv_monat: 3675, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.16_096, name: Shanghai Tower, aliase: [], pv_monat: 3675, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_089, name: Petronas Towers, aliase: [], pv_monat: 3390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_111, name: Montmartre, aliase: [ Sacré-Cœur ], pv_monat: 3255, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_172, name: Park Güell, aliase: [], pv_monat: 3255, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_105, name: Top of the Rock, aliase: [], artikel: Rockefeller Center, pv_monat: 3240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_127, name: Säntis, aliase: [], pv_monat: 3210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_109, name: Marina Bay Sands, aliase: [], pv_monat: 3150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_011, name: Fernsehturm Stuttgart, aliase: [], artikel: Stuttgarter Fernsehturm, pv_monat: 3120, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.16_085, name: CN Tower, aliase: [], pv_monat: 2955, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_055, name: Preikestolen, aliase: [], pv_monat: 2730, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.16_156, name: Gasometer Oberhausen, aliase: [], pv_monat: 2715, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_091, name: Willis Tower, aliase: [], pv_monat: 2580, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_182, name: Leuchtturm, aliase: [], pv_monat: 2535, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_039, name: Funkturm Berlin, aliase: [], artikel: Berliner Funkturm, pv_monat: 2505, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.16_152, name: Panorama Tower Leipzig, aliase: [ City-Hochhaus Leipzig ], artikel: City-Hochhaus Leipzig, pv_monat: 2445, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_076, name: Rigi, aliase: [], pv_monat: 2280, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_046, name: Jungfraujoch, aliase: [], pv_monat: 2265, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.16_177, name: Fischerbastei, aliase: [], pv_monat: 2205, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_072, name: Messeturm Frankfurt, aliase: [], artikel: Messeturm (Frankfurt am Main), pv_monat: 2130, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_110, name: Gateway Arch, aliase: [], artikel: Gateway Arch National Park, pv_monat: 2115, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_066, name: Cabo da Roca, aliase: [], pv_monat: 2085, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.16_087, name: Tokyo Tower, aliase: [], pv_monat: 1875, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_151, name: Jentower, aliase: [], pv_monat: 1860, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_050, name: Galataturm, aliase: [], pv_monat: 1845, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.16_035, name: Heinrich-Hertz-Turm, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.16_049, name: Aiguille du Midi, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.16_012, name: Torre Agbar, aliase: [], artikel: Torre Glòries, pv_monat: 1620, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.16_095, name: Lotte World Tower, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_088, name: Space Needle, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_184, name: Wasserturm, aliase: [], pv_monat: 1485, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_057, name: Ostankino-Turm, aliase: [], artikel: Fernsehturm Ostankino, pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.16_034, name: Colonius, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.16_044, name: Kahlenberg, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.16_013, name: Montparnasse-Turm, aliase: [], artikel: Tour Montparnasse, pv_monat: 1275, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.16_094, name: Tafelberg, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_047, name: Schilthorn, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.16_132, name: Berner Münster, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_173, name: Tibidabo, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_014, name: Torre de Hércules, aliase: [], artikel: Herkulesturm, pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.16_158, name: Tiger and Turtle, aliase: [], artikel: Tiger and Turtle – Magic Mountain, pv_monat: 1050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_180, name: Leanderturm, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_078, name: Titlis, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_102, name: Canton Tower, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_045, name: Uetliberg, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.16_122, name: Grazer Uhrturm, aliase: [ Uhrturm Graz ], pv_monat: 945, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_051, name: Turning Torso, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.16_054, name: Holmenkollen, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.16_070, name: Fernsehturm, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_174, name: Elevador de Santa Justa, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_015, name: Aussichtsturm Petrin, aliase: [], artikel: Aussichtsturm Petřín, pv_monat: 915, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.16_092, name: Oriental Pearl Tower, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_128, name: Niesen, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_150, name: Fernsehturm Dresden, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_016, name: Prager Fernsehturm, aliase: [ Fernsehturm Žižkov ], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.16_017, name: Fernsehturm Žižkov, aliase: [], artikel: Prager Fernsehturm, pv_monat: 870, pv_quelle: wiki, status: Neaktivno }
+  - { code: 05.04.16_077, name: Gornergrat, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_185, name: Aussichtsturm, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_123, name: Mönchsberg, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_181, name: Lykabettus, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_178, name: Gellértberg, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_145, name: KölnTriangle, aliase: [], artikel: Kölntriangle, pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_064, name: Torre del Oro, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.16_154, name: Fernmeldeturm Mannheim, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_100, name: Stratosphere Tower, aliase: [ The STRAT ], artikel: The Strat Las Vegas, pv_monat: 525, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_183, name: Kirchturm, aliase: [], pv_monat: 525, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_153, name: Nürnberger Fernmeldeturm, aliase: [ Nürnberger Ei ], artikel: Nürnberger Ei, pv_monat: 510, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_053, name: Rundetårn, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.16_126, name: Nordkette, aliase: [], artikel: Inntalkette, pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_148, name: Müggelturm, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_161, name: Primrose Hill, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_130, name: Stanserhorn, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_129, name: Harder Kulm, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_061, name: Torre degli Asinelli, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.16_166, name: Piazzale Michelangelo, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_149, name: Grunewaldturm, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_060, name: Blackpool Tower, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.16_175, name: Torre dos Clérigos, aliase: [], artikel: Igreja dos Clérigos, pv_monat: 315, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_186, name: Glockenturm, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_059, name: BT Tower, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.16_098, name: Sydney Tower, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_107, name: Grand Canyon Skywalk, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_069, name: Baumwipfelpfad, aliase: [], artikel: Baumkronenpfad, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.16_104, name: Milad-Turm, aliase: [], artikel: Bordsch-e Milad, pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_163, name: Calton Hill, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_101, name: KL Tower, aliase: [ Kuala Lumpur Tower ], artikel: Menara Kuala Lumpur, pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_040, name: Siegessäule, aliase: [ Siegessaule ], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.16_103, name: Macau Tower, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_119, name: Fernsehturm Vilnius, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_043, name: Pyramidenkogel, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.16_058, name: Spinnaker Tower, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.16_052, name: Kaknästurm, aliase: [ Kaknasturm ], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.16_118, name: Fernsehturm Tallinn, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_124, name: Dachstein Skywalk, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_018, name: Turm von London, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.16_117, name: Näsinneula, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_125, name: 5 Fingers, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_019, name: Olympiaturm München, aliase: [ Olympiaturm Munchen ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.16_020, name: Euromast Rotterdam, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 05.04.16_021, name: Montjuïc-Fernsehturm, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.16_022, name: Columbus-Denkmal Barcelona, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.16_023, name: Sky Garden London, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.16_024, name: Pulverturm Prag, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.16_025, name: Campanile von Venedig, aliase: [ Glockenturm des Markusdoms ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.16_026, name: Glockenturm des Markusdoms, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 05.04.16_027, name: Rathausturm München, aliase: [ Rathausturm Munchen ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.16_028, name: Danube Tower, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 05.04.16_029, name: Donauturm Wien, aliase: [ Danube Tower ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.16_030, name: Rhein-Main-Tower, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 05.04.16_031, name: Main Tower Frankfurt, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.16_032, name: Kölner Dom Aussichtsplattform, aliase: [ Kolner Dom Aussichtsplattform ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.16_033, name: Rheinturm Düsseldorf, aliase: [ Rheinturm Dusseldorf ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.16_036, name: Europaturm Frankfurt, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.16_037, name: Florianturm Dortmund, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.16_038, name: Telemax Hannover, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.16_041, name: Ulmer Münster Turm, aliase: [ Ulmer Munster Turm ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.16_042, name: TK Elevator Testturm, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.16_048, name: Matterhorn Glacier Paradise, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.16_056, name: Kulturpalast Warschau, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.16_062, name: Torre del Mangia, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.16_063, name: Giralda Sevilla, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.16_065, name: Cristo Rei Lissabon, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.16_067, name: Bastei, aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.04.16_068, name: Königsstuhl Rügen, aliase: [ Konigsstuhl Rugen ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.16_073, name: Riesenrad Wien, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_075, name: Pilatus, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_082, name: Kuppel des Petersdoms, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_093, name: Zuckerhut, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_099, name: Sky Tower Auckland, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_106, name: Christusstatue Rio, aliase: [ Cristo Redentor, Corcovado ], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_108, name: Victoria Peak, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_112, name: Türme von Notre-Dame, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_113, name: Belfried von Brügge, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_114, name: Domturm Utrecht, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_115, name: A'DAM Lookout, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_116, name: Stadshuset Stockholm, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_120, name: Avala-Turm, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_131, name: Glacier 3000, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_133, name: Feldberg, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_134, name: Wendelstein, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_140, name: Deutsches Eck, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_146, name: Panoramapunkt Potsdamer Platz, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_155, name: Merkur Baden-Baden, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_157, name: Tetraeder Bottrop, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_160, name: The Monument, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_162, name: Arthur's Seat, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_164, name: Scott Monument, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_167, name: Campanile von Florenz, aliase: [ Giottos Campanile ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_168, name: Domkuppel Florenz, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_169, name: Mailänder Dom Dachterrasse, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_176, name: Altstädter Rathausturm, aliase: [ Rathausturm Prag ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.16_179, name: Marienkirche Krakau, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

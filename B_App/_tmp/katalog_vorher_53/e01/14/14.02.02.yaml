@@ -1,0 +1,102 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 14.02.02
+edition: "01"
+gruppe: "14"
+untergruppe: "14.02"
+frage: Nenne ein Saiten- oder Zupfinstrument.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-10
+    spiel: de
+    tag: 25
+status_katalog: Spremno
+quelle: 14 Musik & Konzerte - prosirena verzija.xlsx#14.02
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne ein Saiten- oder Zupfinstrument.
+antworten:
+  - { code: 14.02.02_001, name: Gitarre, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_002, name: E-Gitarre, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_003, name: Akustikgitarre, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_004, name: Westerngitarre, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_005, name: Konzertgitarre, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_006, name: Bassgitarre, aliase: [ E-Bass, Bass ], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_007, name: E-Bass, aliase: [], pv_monat: 9120, status: Neaktivno, pv_quelle: rang }
+  - { code: 14.02.02_008, name: Violine, aliase: [ Geige ], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_009, name: Viola, aliase: [ Bratsche ], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_010, name: Cello, aliase: [ Violoncello ], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_011, name: Kontrabass, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_012, name: Harfe, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_013, name: Laute, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_014, name: Mandoline, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_015, name: Banjo, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_016, name: Ukulele, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_017, name: Zither, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 14.02.02_018, name: Hackbrett, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_019, name: Balalaika, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_020, name: Sitar, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_021, name: Sarod, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_022, name: Oud, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_023, name: Bouzouki, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_024, name: Koto, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_025, name: Shamisen, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_026, name: Erhu, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_027, name: Guzheng, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_028, name: Dulcimer, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_029, name: Dobro, aliase: [], pv_monat: 116, status: Neaktivno, pv_quelle: rang }
+  - { code: 14.02.02_030, name: Resonatorgitarre, aliase: [ Dobro ], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_031, name: Basslaute, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_032, name: Theorbe, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_033, name: Lyra, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_034, name: Charango, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_035, name: Cuatro, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_036, name: Baglama, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_037, name: Cister, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_038, name: Kantele, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 14.02.02_039, name: Kora, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_040, name: Saz, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_041, name: Pipa, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_042, name: Tamburica, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_043, name: Domra, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_044, name: Gusle, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_045, name: Fiedel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_046, name: Gambe, aliase: [ Viola da gamba ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_047, name: Drehleier, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_048, name: Nyckelharpa, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_049, name: Hardangerfiedel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_050, name: Klavier, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_051, name: Flügel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_052, name: Cembalo, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_053, name: Spinett, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_054, name: Clavichord, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_055, name: Pedal-Steel-Gitarre, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_056, name: Lap-Steel-Gitarre, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_057, name: Zwölfsaitige Gitarre, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_058, name: Flamencogitarre, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_059, name: Akustikbass, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_060, name: Mandola, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_061, name: Mandoloncello, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_062, name: Konzertharfe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_063, name: Keltische Harfe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_064, name: Leier, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_065, name: Psalterium, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_066, name: Monochord, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_067, name: Cavaquinho, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_068, name: Tres, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_069, name: Vihuela, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_070, name: Guitalele, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_071, name: Santur, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.02.02_072, name: Qanun, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

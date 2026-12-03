@@ -79,9 +79,9 @@ export function LigaKopf({ ligaId, tab, lt }: { ligaId: string; tab: LigaTabelle
   ];
   return (
     <div className="liga-kopf">
-      <ul className="dp-kacheln">
+      <ul className="kacheln dp-kacheln">
         {kacheln.map(([wert, name, tipp]) => (
-          <li key={name}>
+          <li key={name} className="kachel">
             <b>{wert}</b>
             <small className="leise">
               {name}
@@ -110,7 +110,7 @@ export function LigaKarte({ lt }: { lt: LigaTag | null }) {
         <Karte netz={lt.liga.D.netz} felder={lt.liga.D.felder} karte={lt.liga.karte} zustand={{ hin: felder }} pfad={null} strecken={strecken} kamera="dreieck" vonIds={lt.tag.stationen} />
         <span className="karte-liga">{ligaName(lt.liga.info)}</span>
       </div>
-      <div className="liga-legende" role="group" aria-label={t("ligen.karte_legende")}>
+      <div className="chips liga-legende" role="group" aria-label={t("ligen.karte_legende")}>
         {lt.linien.map((l) => (
           <button key={l.user} className={f === l.user ? "an" : ""} aria-pressed={f === l.user} onClick={() => setFokus(f === l.user ? null : l.user)}>
             <span className="ll-punkt" style={{ background: l.farbe }} aria-hidden />
@@ -179,9 +179,9 @@ export function LigaStatistikTab({ ligaId }: { ligaId: string }) {
       {auswahl}
       <p className="leise klein">{s.zeitraum === "monat" ? t("ligen.st_monat") : t("ligen.st_alle")}</p>
       <LigaStatistikKarte s={s} />
-      <ul className="dp-kacheln">
+      <ul className="kacheln dp-kacheln">
         {kacheln.map(([wert, wer, name, tipp]) => (
-          <li key={name}>
+          <li key={name} className="kachel">
             <b>{wert}</b>
             {wer && <span className="klein ls-wer">{wer}</span>}
             <small className="leise">
@@ -293,7 +293,7 @@ function LigaStatistikKarte({ s }: { s: LigaStatistik }) {
           <Tipp text={t("tipp.liga_statistik_karte")} label={t("tipp.liga_statistik_karte_label")} />
         </p>
       )}
-      <div className="liga-legende" role="group" aria-label={t("ligen.karte_legende")}>
+      <div className="chips liga-legende" role="group" aria-label={t("ligen.karte_legende")}>
         {legende.map((r) => (
           <button key={r.user} className={fokus === r.user ? "an" : ""} aria-pressed={fokus === r.user} onClick={() => setFokus(fokus === r.user ? null : r.user)}>
             <span className="ll-punkt" style={{ background: daten.farbe.get(r.user) }} aria-hidden />

@@ -10,8 +10,10 @@
 //   (odluka Kresimira 23. 11. 2026: bez čekanja 60 s)
 // - nakon odgovora odmah točan odgovor i 4 objašnjenja (odluka 22. 11.: spoileri nisu problem)
 // Sva pravila provodi baza (funkcije duell_*); ovdje je samo prikaz. Duel živi u prikazu „Freunde“ (Ligen.tsx).
+import { EnterTaste } from "./ui/EnterTaste";
 import { SpielerName } from "./SpielerKarte";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { AbcdAntworten } from "./ui/AbcdAntworten";
 import { teilenMeldung, teilenOderKopieren } from "@/lib/teilen";
 import { ANSICHT_EVENT, fahrgastOeffnen } from "./Konto";
 import { GegnerZeile, ProfilKarte, RanglisteTab, StatistikTab, useDuellProfil } from "./DuellProfil";
@@ -874,42 +876,28 @@ function FrageBox({ id, frage, weiter }: { id: string; frage: Extract<DuellFrage
         </div>
       )}
       <h3 className="duell-frage-text">{frage.frage}</h3>
-      <ol className={antwort ? "duell-antworten beantwortet" : "duell-antworten"}>
-        {frage.antworten.map((antw, i) => {
-          const richtig = antwort && antwort.richtige === i;
-          const falsch = antwort && gewaehlt === i && !richtig;
-          return (
-            <li key={i}>
-              <button
-                className={richtig ? "richtig" : falsch ? "falsch" : gewaehlt === i ? "gewaehlt" : ""}
-                disabled={gesendet.current}
-                onClick={() => senden(i)}
-              >
-                <span className="duell-marke" aria-hidden>
-                  {richtig ? "✓" : falsch ? "✗" : ""}
-                </span>
-                <span>
-                  {antw}
-                  {richtig && <span className="sr">{t("duell.sr_richtig")}</span>}
-                  {falsch && <span className="sr">{t("duell.sr_falsch")}</span>}
-                </span>
-              </button>
-              {/* Test 24. 11. 2026 (Kresimir: „pitanja skakuću“): objašnjenja više ne ulaze između odgovora – ⓘ stoji u retku
-                  odgovora (desno), a tekst u bloku rezultata ispod; odgovori ostaju na mjestu */}
-              {antwort?.erklaerungen?.[i] && antwort.richtige !== i && gewaehlt !== i && (
-                <button
-                  className={erklOffen.includes(i) ? "duell-erkl-knopf an" : "duell-erkl-knopf"}
-                  onClick={() => setErklOffen((x) => (x.includes(i) ? x.filter((y) => y !== i) : [...x, i]))}
-                  aria-label={t("duell.erklaerung_zeigen")}
-                  aria-pressed={erklOffen.includes(i)}
-                >
-                  ⓘ
-                </button>
-              )}
-            </li>
-          );
-        })}
-      </ol>
+      {/* 56-01: zajednički ABCD popis (components/ui/AbcdAntworten) */}
+      <AbcdAntworten
+        optionen={frage.antworten}
+        richtige={antwort ? antwort.richtige : null}
+        gewaehlt={gewaehlt}
+        gesperrt={gesendet.current}
+        onWaehlen={senden}
+        zusatz={(i) =>
+          // Test 24. 11. 2026 (Kresimir: „pitanja skakuću“): objašnjenja više ne ulaze između odgovora – ⓘ stoji u retku
+          // odgovora (desno), a tekst u bloku rezultata ispod; odgovori ostaju na mjestu
+          antwort?.erklaerungen?.[i] && antwort.richtige !== i && gewaehlt !== i ? (
+            <button
+              className={erklOffen.includes(i) ? "duell-erkl-knopf an" : "duell-erkl-knopf"}
+              onClick={() => setErklOffen((x) => (x.includes(i) ? x.filter((y) => y !== i) : [...x, i]))}
+              aria-label={t("duell.erklaerung_zeigen")}
+              aria-pressed={erklOffen.includes(i)}
+            >
+              ⓘ
+            </button>
+          ) : null
+        }
+      />
       <div aria-live="assertive">
         {antwort && (
           <p className={`duell-urteil ${antwort.richtig ? "ok" : "meldung"}`}>
@@ -920,9 +908,12 @@ function FrageBox({ id, frage, weiter }: { id: string; frage: Extract<DuellFrage
       {fehler && <p className="meldung">{fehler}</p>}
       {/* Test 24. 11. 2026 (odluka Kresimira): gumb za dalje u kartici, kao u vožnji (ne više u traci dolje) */}
       {(antwort || fehler) && (
-        <button className="knopf haupt gross" onClick={naechsteFrage}>
-          {zuende || !antwort ? t("allgemein.weiter") : t("frage.naechste")}
-        </button>
+        <>
+          <EnterTaste onEnter={naechsteFrage} />
+          <button className="knopf haupt gross" onClick={naechsteFrage}>
+            {zuende || !antwort ? t("allgemein.weiter") : t("frage.naechste")}
+          </button>
+        </>
       )}
       {/* Sprint 26 (E2, odluka Kresimira 24. 11. 2026): objašnjenje uz točan i vlastiti odgovor odmah, ostala na ⓘ – sada u
           bloku ispod odgovora (Test 24. 11.) */}

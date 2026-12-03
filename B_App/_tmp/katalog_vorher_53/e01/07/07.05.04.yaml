@@ -1,0 +1,93 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 07.05.04
+edition: "01"
+gruppe: "07"
+untergruppe: "07.05"
+frage: Nenne eine Führungsposition oder einen Management-Titel in einem Unternehmen.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 07 Berufe & Arbeitswelt - prosirena verzija.xlsx#07.05
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 8
+frage_quelle: Nenne eine Führungsposition oder einen Management-Titel in einem Unternehmen.
+antworten:
+  - { code: 07.05.04_001, name: Geschäftsführer, aliase: [ Geschaftsfuhrer ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_002, name: Vorstandsvorsitzender, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_003, name: CEO, aliase: [ Chief Executive Officer, Vorstandschef ], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_004, name: CFO, aliase: [ Chief Financial Officer, Finanzvorstand ], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_005, name: COO, aliase: [ Chief Operating Officer ], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_006, name: CTO, aliase: [ Chief Technology Officer, Technikvorstand ], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_007, name: CIO, aliase: [ Chief Information Officer ], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_008, name: CMO, aliase: [ Chief Marketing Officer ], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_009, name: Personalleiter, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_010, name: Abteilungsleiter, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_011, name: Teamleiter, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_012, name: Bereichsleiter, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_013, name: Projektleiter, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_014, name: Produktmanager, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_015, name: Filialleiter, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_016, name: Niederlassungsleiter, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_017, name: Vertriebsleiter, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_018, name: Marketingleiter, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_019, name: Betriebsleiter, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_020, name: Geschäftsbereichsleiter, aliase: [ Geschaftsbereichsleiter ], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_021, name: Aufsichtsratsvorsitzender, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 07.05.04_022, name: Country Manager, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 07.05.04_023, name: General Manager, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_024, name: Managing Director, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_025, name: CHRO, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_026, name: CPO, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_027, name: CDO, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_028, name: CSO, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_029, name: Vorstand, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_030, name: Vorstandsmitglied, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_031, name: Prokurist, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_032, name: Direktor, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_033, name: Geschäftsleiter, aliase: [ Geschaftsleiter ], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_034, name: Standortleiter, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_035, name: Werkleiter, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_036, name: Werksleiter, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_037, name: Produktionsleiter, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_038, name: Fertigungsleiter, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_039, name: Einkaufsleiter, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_040, name: Logistikleiter, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_041, name: Lagerleiter, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_042, name: IT-Leiter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_043, name: Finanzleiter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_044, name: Kaufmännischer Leiter, aliase: [ Kaufmannischer Leiter ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_045, name: Technischer Leiter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_046, name: Entwicklungsleiter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_047, name: Forschungsleiter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_048, name: Qualitätsleiter, aliase: [ Qualitatsleiter ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_049, name: Gruppenleiter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_050, name: Schichtleiter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_051, name: Schichtführer, aliase: [ Schichtfuhrer ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_052, name: Meister, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_053, name: Vorarbeiter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_054, name: Bezirksleiter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_055, name: Regionalleiter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_056, name: Key-Account-Director, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_057, name: Vice President, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_058, name: Senior Vice President, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_059, name: Executive Vice President, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_060, name: Head of Sales, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_061, name: Head of HR, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_062, name: Head of Marketing, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_063, name: Head of IT, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_064, name: Partner, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_065, name: Managing Partner, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_066, name: Inhaber, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.04_067, name: Präsident, aliase: [ Prasident ], pv_monat: 10, status: Aktivno, pv_quelle: rang }

@@ -1,0 +1,98 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 12.01.01
+edition: "01"
+gruppe: "12"
+untergruppe: "12.01"
+frage: Was zieht man im Winter an?
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 12 Kleidung, Schuhe & Mode - prosirena verzija.xlsx#12.01
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Was zieht man im Winter an?
+antworten:
+  - { code: 12.01.01_041, name: Kaschmirschal, aliase: [], artikel: Kaschmirwolle, pv_monat: 6375, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.01_055, name: Anorak, aliase: [], pv_monat: 2520, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.01_020, name: Parka, aliase: [], pv_monat: 1545, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.01_054, name: Dufflecoat, aliase: [], pv_monat: 1545, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.01_063, name: Mantel, aliase: [], pv_monat: 1305, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.01.01_003, name: Pullover, aliase: [ Pulli ], pv_monat: 1215, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.01_059, name: Cordhose, aliase: [], artikel: Cord (Gewebe), pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.01_057, name: Lange Unterhose, aliase: [], artikel: Unterhose, pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.01_013, name: Strumpfhose, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.01_010, name: Strickjacke, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.01_017, name: Leggings, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.01_023, name: Weste, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.01_044, name: Kapuzenpullover, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.01_064, name: Jacke, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.01.01_066, name: Strümpfe, aliase: [], artikel: Strumpf, pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.01.01_045, name: Sweatshirt, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.01_049, name: Stiefel, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.01_004, name: Schal, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.01_005, name: Mütze, aliase: [ Mutze ], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.01_006, name: Handschuhe, aliase: [], artikel: Handschuh, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.01_058, name: Flanellhemd, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.01_035, name: Pudelmütze, aliase: [ Pudelmutze ], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.01_051, name: Moonboots, aliase: [], artikel: Moon Boot, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.01_036, name: Beanie, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.01_021, name: Rollkragenpullover, aliase: [ Rolli ], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.01_062, name: Pulswärmer, aliase: [ Pulswarmer ], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.01_038, name: Schlauchschal, aliase: [], artikel: Schlauchtuch, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.01_072, name: Halstuch, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.01.01_027, name: Steppjacke, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.01_070, name: Fellmütze, aliase: [], artikel: Pelzmütze, pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.01.01_060, name: Stulpen, aliase: [], artikel: Stulpe, pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.01_016, name: Stirnband, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 12.01.01_056, name: Unterhemd, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.01_025, name: Daunenjacke, aliase: [], artikel: Daunenkleidung, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.01_029, name: Skihose, aliase: [], artikel: Skianzug, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.01_030, name: Schneeanzug, aliase: [], artikel: Skianzug, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.01_031, name: Skioverall, aliase: [], artikel: Skianzug, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.01_071, name: Ohrenschützer, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.01.01_014, name: Skiunterwäsche, aliase: [ Skiunterwasche ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.01_019, name: Schneehose, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.01_001, name: Winterjacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.01_002, name: Wintermantel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.01.01_007, name: Thermounterwäsche, aliase: [ Thermounterwasche ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.01_008, name: Wollsocken, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.01_009, name: Winterstiefel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.01_011, name: Fleecejacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.01_012, name: Daunenweste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.01_015, name: Ohrenwärmer, aliase: [ Ohrenwarmer ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 12.01.01_018, name: Funktionsshirt, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.01_022, name: Wollmütze, aliase: [ Wollmutze ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.01_024, name: Thermohose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.01_026, name: Wollmantel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.01_028, name: Skijacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.01_032, name: Fäustlinge, aliase: [ Faustlinge ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.01_033, name: Lederhandschuhe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.01_034, name: Wollhandschuhe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.01_037, name: Sturmhaube, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.01.01_039, name: Loop-Schal, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.01_040, name: Wollschal, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.01_042, name: Wollpullover, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.01_043, name: Strickpullover, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.01_046, name: Thermoleggings, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.01_047, name: Thermosocken, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.01_048, name: Kniestrümpfe, aliase: [ Kniestrumpfe ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.01_050, name: Schneestiefel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.01_052, name: Gummistiefel gefüttert, aliase: [ Gummistiefel gefuttert ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.01_053, name: Lammfellmantel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.01_061, name: Beinstulpen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.01_065, name: Socken, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 12.01.01_067, name: Wintermütze, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 12.01.01_068, name: Winterschuhe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 12.01.01_069, name: Winterhose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

@@ -1,0 +1,87 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 11.06.02
+edition: "01"
+gruppe: "11"
+untergruppe: "11.06"
+frage: Nenne einen Gegenstand für die Zahnpflege.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 11 Gesundheit, Medizin & Körperpflege - prosirena verzija.xlsx#11.06
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Nenne einen Gegenstand für die Zahnpflege.
+antworten:
+  - { code: 11.06.02_001, name: Zahnbürste, aliase: [ Zahnburste ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_002, name: Handzahnbürste, aliase: [ Handzahnburste ], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_003, name: Elektrische Zahnbürste, aliase: [ Elektrische Zahnburste ], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_004, name: Schallzahnbürste, aliase: [ Schallzahnburste ], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_005, name: Zahnpasta, aliase: [ Zahncreme ], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_006, name: Zahncreme, aliase: [], pv_monat: 11122, status: Neaktivno, pv_quelle: rang }
+  - { code: 11.06.02_007, name: Zahnseide, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_008, name: Zahnseidestick, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_009, name: Interdentalbürste, aliase: [ Interdentalburste ], pv_monat: 6132, status: Neaktivno, pv_quelle: rang }
+  - { code: 11.06.02_010, name: Zahnzwischenraumbürste, aliase: [ Interdentalbürste, Interdentalburste, Zahnzwischenraumburste ], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_011, name: Mundspülung, aliase: [ Mundspulung ], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_012, name: Zungenreiniger, aliase: [ Zungenschaber ], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_013, name: Zungenschaber, aliase: [], pv_monat: 2773, status: Neaktivno, pv_quelle: rang, jackpot: true }
+  - { code: 11.06.02_014, name: Munddusche, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_015, name: Zahnputzbecher, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_016, name: Zahnbürstenhalter, aliase: [ Zahnburstenhalter ], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_017, name: Zahnbürstenetui, aliase: [ Zahnburstenetui ], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_018, name: Zahnspangendose, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_019, name: Zahnprothesenbürste, aliase: [ Zahnprothesenburste ], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_020, name: Gebissreiniger, aliase: [ Prothesenreiniger ], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_021, name: Prothesenreiniger, aliase: [], pv_monat: 567, status: Neaktivno, pv_quelle: rang }
+  - { code: 11.06.02_022, name: Zahnputztablette, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_023, name: Fluoridgel, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_024, name: Zahnseidehalter, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_025, name: Zahnstocher, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_026, name: Zahnpflegekaugummi, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 11.06.02_027, name: Zahnspangenbürste, aliase: [ Zahnspangenburste ], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_028, name: Einbüschelbürste, aliase: [ Einbuschelburste ], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_029, name: Zahnzwischenraumreiniger, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_030, name: Kinderzahnbürste, aliase: [ Kinderzahnburste ], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_031, name: Babyzahnbürste, aliase: [ Babyzahnburste ], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_032, name: Ultraschallzahnbürste, aliase: [ Ultraschallzahnburste ], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_033, name: Bambuszahnbürste, aliase: [ Bambuszahnburste ], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_034, name: Reisezahnbürste, aliase: [ Reisezahnburste ], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_035, name: Aufsteckbürste, aliase: [ Aufsteckburste ], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_036, name: Ersatzbürstenkopf, aliase: [ Ersatzburstenkopf ], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_037, name: Zahnbürsten-Ladestation, aliase: [ Zahnbursten-Ladestation ], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_038, name: Zahnputzuhr, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_039, name: Sanduhr, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_040, name: Mundwasser, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_041, name: Mundspray, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_042, name: Zahnpulver, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_043, name: Zahnöl, aliase: [ Zahnol ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_044, name: Zahnwachs, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_045, name: Kieferorthopädisches Wachs, aliase: [ Kieferorthopadisches Wachs ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_046, name: Haftcreme, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_047, name: Prothesenhaftcreme, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_048, name: Prothesendose, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_049, name: Reinigungstabletten, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_050, name: Plaque-Färbetabletten, aliase: [ Plaque-Farbetabletten ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_051, name: Mundspiegel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_052, name: Zahnspiegel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_053, name: Zahnsteinentferner, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_054, name: Bleaching-Streifen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_055, name: Aufhellungsgel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_056, name: Knirschschiene, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_057, name: Zahnschiene, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_058, name: Fingerzahnbürste, aliase: [ Fingerzahnburste ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_059, name: Zungenbürste, aliase: [ Zungenburste ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_060, name: Zahnbürsten-Sterilisator, aliase: [ Zahnbursten-Sterilisator ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.02_061, name: Spiegel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

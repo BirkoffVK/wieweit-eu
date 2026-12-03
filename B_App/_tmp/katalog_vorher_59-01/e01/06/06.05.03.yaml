@@ -1,0 +1,124 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 06.05.03
+edition: "01"
+gruppe: "06"
+untergruppe: "06.05"
+frage: Was trägt man auf der Baustelle zur eigenen Sicherheit?
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 06 Handwerk, Bau & Renovierung - prosirena verzija.xlsx#06.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Was trägt man auf der Baustelle zur eigenen Sicherheit?
+antworten:
+  - { code: 06.05.03_084, name: Brille, aliase: [], pv_monat: 2865, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.03_077, name: Karabiner, aliase: [], pv_monat: 2325, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.03_027, name: Sicherheitsgurt, aliase: [], pv_monat: 1560, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.03_081, name: Schuhe, aliase: [], artikel: Schuh, pv_monat: 1185, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.03_020, name: Atemschutzmaske, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.03_022, name: FFP2-Maske, aliase: [], artikel: Atemschutzmaske, pv_monat: 1005, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.03_023, name: FFP3-Maske, aliase: [], artikel: Atemschutzmaske, pv_monat: 1005, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.03_001, name: Schutzhelm, aliase: [ Helm ], artikel: Helm, pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.03_002, name: Bauhelm, aliase: [], artikel: Helm, pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.03_083, name: Weste, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.03_026, name: Atemschutzfilter, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.03_089, name: Maske, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.03_003, name: Sicherheitsschuhe, aliase: [ Arbeitsschuhe ], artikel: Sicherheitsschuh, pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.03_004, name: Sicherheitsstiefel, aliase: [], artikel: Sicherheitsschuh, pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.03_082, name: Stiefel, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.03_094, name: Arbeitsstiefel, aliase: [], artikel: Sicherheitsschuh, pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.03_080, name: Handschuhe, aliase: [], artikel: Handschuh, pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.03_035, name: Chemikalienschutzanzug, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.03_088, name: Atemschutz, aliase: [], artikel: Atemschutzgerät, pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.03_092, name: Overall, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.03_079, name: Sonnencreme, aliase: [], artikel: Sonnenschutzmittel, pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.03_049, name: Latzhose, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.03_017, name: Gehörschutz, aliase: [ Gehorschutz ], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.03_091, name: Arbeitskleidung, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.03_012, name: Schutzbrille, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.03_006, name: Warnweste, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.03_067, name: Laserschutzbrille, aliase: [], artikel: Schutzbrille, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.03_021, name: Staubmaske, aliase: [], artikel: Schutzmaske, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.03_028, name: Auffanggurt, aliase: [], artikel: Klettergurt, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.03_033, name: Schutzanzug, aliase: [], artikel: Schutzkleidung, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.03_038, name: Schnittschutzhose, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 06.05.03_047, name: Rettungsweste, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Neaktivno }
+  - { code: 06.05.03_090, name: Schutzkleidung, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.03_071, name: Regenjacke, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.03_074, name: Schnittschutzjacke, aliase: [], artikel: Schnittschutzhose, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.03_019, name: Ohrstöpsel, aliase: [ Ohropax, Ohrstopsel ], artikel: Ohrenstöpsel, pv_monat: 135, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.03_085, name: Sicherheitsweste, aliase: [], artikel: Warnweste, pv_monat: 135, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.03_095, name: Leuchtweste, aliase: [], artikel: Warnweste, pv_monat: 135, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.03_015, name: Gesichtsschild, aliase: [], artikel: Visier (Helm), pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.03_030, name: Sicherheitsgeschirr, aliase: [], artikel: Absturzsicherung (Mensch), pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.03_043, name: Hitzeschutzhandschuhe, aliase: [], artikel: Hitzeschutzkleidung, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.03_065, name: Gehörschutzstöpsel, aliase: [ Gehorschutzstopsel ], artikel: Ohrenstöpsel, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.03_009, name: Schutzhandschuhe, aliase: [], artikel: Schutzhandschuh, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.03_010, name: Arbeitshandschuhe, aliase: [], artikel: Schutzhandschuh, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.03_025, name: Vollmaske, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.03_046, name: Sicherheitshandschuhe, aliase: [], artikel: Schutzhandschuh, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.03_062, name: Anstoßkappe, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.03_087, name: Ohrenschützer, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.03_072, name: Regenhose, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.03_005, name: Stahlkappenschuhe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.03_007, name: Warnjacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.03_008, name: Warnhose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.03_011, name: Schnittschutzhandschuhe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.03_013, name: Vollsichtbrille, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.03_014, name: Gesichtsschutz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.03_016, name: Visier, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.05.03_018, name: Kapselgehörschutz, aliase: [ Kapselgehorschutz ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.03_024, name: Halbmaske, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.05.03_029, name: Absturzsicherung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.05.03_031, name: Sicherungssystem, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.03_032, name: Sicherungsseil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.03_034, name: Einwegoverall, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.03_036, name: Knieschoner, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 06.05.03_037, name: Knieschutz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.03_039, name: Schweißerschürze, aliase: [ Schweisserschurze ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.03_040, name: Schweißhelm, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.03_041, name: Schweißschild, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.03_042, name: Schweißerhandschuhe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.03_044, name: Warnschutzkleidung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.03_045, name: Wetterschutzkleidung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.03_048, name: Arbeitshose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.03_050, name: Arbeitsjacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.03_051, name: Bundhose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.03_052, name: Sicherheitssandalen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.03_053, name: S3-Schuhe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.03_054, name: Gummistiefel mit Stahlkappe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.03_055, name: Kälteschutzhandschuhe, aliase: [ Kalteschutzhandschuhe ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.03_056, name: Chemikalienschutzhandschuhe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.03_057, name: Isolierhandschuhe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.03_058, name: Montagehandschuhe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.03_059, name: Lederhandschuhe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.03_060, name: Kletterhelm, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.03_061, name: Industriekletterhelm, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.03_063, name: Kinnriemen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.03_064, name: Bügelgehörschutz, aliase: [ Bugelgehorschutz ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.03_066, name: Schweißerbrille, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.03_068, name: Sonnenschutzbrille, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.03_069, name: Staubschutzanzug, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.03_070, name: Regenanzug, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.03_073, name: Schnittschutzstiefel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.03_075, name: Falldämpfer, aliase: [ Falldampfer ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.03_076, name: Höhensicherungsgerät, aliase: [ Hohensicherungsgerat ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.03_078, name: Reflektorstreifen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.03_086, name: Sicherheitsbrille, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 06.05.03_093, name: Gurt, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.05.03_096, name: Kopfschutz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.05.03_097, name: Schutzhose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 06.05.03_098, name: Augenschutz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

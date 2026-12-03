@@ -20,15 +20,18 @@ freigabe: true
 status_katalog: Spremno
 quelle: 02 DACH-Nachbarn & Europa - prosirena verzija.xlsx#02.02
 stand: 2026-11-27
-pv_zeitraum: 60 dana do 2026-11-19
+pv_zeitraum: 60 dana do 2026-12-02
 leichtigkeit: 6
 frage_quelle: Nenne eine Stadt in der französischen oder italienischen Schweiz.
 antworten:
   - { code: 02.02.04_001, name: Genf, aliase: [ Genève ], pv_monat: 9900, pv_quelle: wiki, status: Aktivno }
   - { code: 02.02.04_016, name: Lugano, aliase: [], pv_monat: 6690, pv_quelle: wiki, status: Aktivno }
   - { code: 02.02.04_002, name: Lausanne, aliase: [], pv_monat: 6165, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.04_004, name: Fribourg, aliase: [ Freiburg im Üechtland, Freiburg im Uechtland, Freiburg ], artikel: Freiburg im Üechtland, pv_monat: 4695, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 02.02.04_057, name: Biel/Bienne, aliase: [ Biel, Bienne ], pv_monat: 4335, pv_quelle: wiki, status: Aktivno }
   - { code: 02.02.04_017, name: Bellinzona, aliase: [], pv_monat: 3270, pv_quelle: wiki, status: Aktivno }
   - { code: 02.02.04_018, name: Locarno, aliase: [], pv_monat: 3165, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.04_073, name: Crans-Montana, aliase: [], pv_monat: 3060, pv_quelle: wiki, status: Aktivno, neu: p1 }
   - { code: 02.02.04_014, name: La Chaux-de-Fonds, aliase: [], pv_monat: 2805, pv_quelle: wiki, status: Aktivno, jackpot: true }
   - { code: 02.02.04_005, name: Montreux, aliase: [], pv_monat: 2550, pv_quelle: wiki, status: Aktivno }
   - { code: 02.02.04_010, name: Sitten, aliase: [ Sion ], pv_monat: 2250, pv_quelle: wiki, status: Aktivno }
@@ -38,59 +41,59 @@ antworten:
   - { code: 02.02.04_012, name: Delémont, aliase: [ Delsberg ], artikel: Delsberg, pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
   - { code: 02.02.04_006, name: Nyon, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
   - { code: 02.02.04_008, name: Yverdon-les-Bains, aliase: [], pv_monat: 1245, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.04_054, name: Moutier, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
   - { code: 02.02.04_011, name: Martigny, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
   - { code: 02.02.04_020, name: Chiasso, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.04_072, name: Verbier, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno, neu: p1 }
   - { code: 02.02.04_015, name: Le Locle, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
   - { code: 02.02.04_024, name: Sierre, aliase: [ Siders ], artikel: Siders, pv_monat: 900, pv_quelle: wiki, status: Aktivno }
   - { code: 02.02.04_019, name: Mendrisio, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.04_068, name: Morcote, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.04_070, name: Airolo, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
   - { code: 02.02.04_009, name: Morges, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.04_055, name: Saint-Imier, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
   - { code: 02.02.04_022, name: Biasca, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno }
-  - { code: 02.02.04_003, name: Neuenburg, aliase: [ Neuchâtel ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
-  - { code: 02.02.04_004, name: Fribourg, aliase: [ Freiburg im Üechtland, Freiburg im Uechtland, Freiburg ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
-  - { code: 02.02.04_023, name: Aigle, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
-  - { code: 02.02.04_025, name: Vernier, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_026, name: Lancy, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_027, name: Meyrin, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_028, name: Carouge, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_029, name: Onex, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_030, name: Thônex, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_031, name: Versoix, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_032, name: Renens, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_033, name: Pully, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_034, name: Prilly, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_035, name: Écublens, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_036, name: Gland, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_037, name: Bussigny, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_038, name: Crissier, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_039, name: Bex, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_040, name: Payerne, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_041, name: Rolle, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_042, name: Orbe, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_043, name: Bulle, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_044, name: Villars-sur-Glâne, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_045, name: Marly, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_046, name: Romont, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_047, name: Estavayer, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_048, name: Monthey, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_049, name: Collombey-Muraz, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_050, name: Fully, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_051, name: Conthey, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_052, name: Boudry, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_053, name: Val-de-Travers, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_054, name: Moutier, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_055, name: Saint-Imier, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_056, name: La Neuveville, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_057, name: Biel/Bienne, aliase: [ Biel, Bienne ], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_058, name: Minusio, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_059, name: Losone, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_060, name: Muralto, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_061, name: Massagno, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_062, name: Paradiso, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_063, name: Giubiasco, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_064, name: Gordola, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_065, name: Tenero-Contra, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_066, name: Stabio, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_067, name: Balerna, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_068, name: Morcote, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_069, name: Brissago, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.02.04_070, name: Airolo, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.04_040, name: Payerne, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.04_048, name: Monthey, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.04_028, name: Carouge, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.04_027, name: Meyrin, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.04_032, name: Renens, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.04_033, name: Pully, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.04_025, name: Vernier, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.04_056, name: La Neuveville, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.04_058, name: Minusio, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.04_060, name: Muralto, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.04_039, name: Bex, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.04_042, name: Orbe, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.04_059, name: Losone, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.04_065, name: Tenero-Contra, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.04_044, name: Villars-sur-Glâne, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.04_031, name: Versoix, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.04_066, name: Stabio, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.04_026, name: Lancy, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.04_038, name: Crissier, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.04_064, name: Gordola, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.04_034, name: Prilly, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.04_052, name: Boudry, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.04_047, name: Estavayer, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.04_050, name: Fully, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.04_051, name: Conthey, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.04_063, name: Giubiasco, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.04_067, name: Balerna, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.04_029, name: Onex, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.04_030, name: Thônex, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.04_049, name: Collombey-Muraz, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.04_061, name: Massagno, aliase: [], pv_monat: 105, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.04_003, name: Neuenburg, aliase: [ Neuchâtel ], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.02.04_023, name: Aigle, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.02.04_035, name: Écublens, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 02.02.04_036, name: Gland, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.02.04_037, name: Bussigny, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.02.04_041, name: Rolle, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.02.04_043, name: Bulle, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.02.04_045, name: Marly, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.02.04_046, name: Romont, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.02.04_053, name: Val-de-Travers, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.02.04_062, name: Paradiso, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.02.04_069, name: Brissago, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.02.04_071, name: Gruyères, aliase: [ Greyerz ], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

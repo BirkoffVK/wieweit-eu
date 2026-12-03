@@ -1,0 +1,119 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 03.04.08
+edition: "01"
+gruppe: "03"
+untergruppe: "03.04"
+frage: Nenne einen Begriff rund um Flughafen und Fliegen.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 03 Verkehr, Bahn & Autobahn - prosirena verzija.xlsx#03.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 8
+frage_quelle: Nenne einen Begriff rund um Flughafen und Fliegen.
+antworten:
+  - { code: 03.04.08_041, name: Radar, aliase: [], pv_monat: 3840, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.08_001, name: Startbahn, aliase: [], artikel: Start- und Landebahn, pv_monat: 1875, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.08_002, name: Landebahn, aliase: [], artikel: Start- und Landebahn, pv_monat: 1875, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.08_038, name: Pilot, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.08_026, name: Nonstopflug, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.08_014, name: Handgepäck, aliase: [ Handgepack ], pv_monat: 855, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.08_036, name: Cockpit, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.08_006, name: Fluglotse, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.08_039, name: Kopilot, aliase: [], artikel: Erster Offizier (Luftfahrt), pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.08_034, name: Fahrwerk, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.08_035, name: Autopilot, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.08_031, name: Flugzeugschlepper, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.08_030, name: Hangar, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.08_021, name: Abflug, aliase: [], artikel: Start (Luftfahrt), pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.08_023, name: Zwischenlandung, aliase: [], artikel: Landung, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.08_040, name: Flugsicherung, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.08_015, name: Koffer, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.08_009, name: Check-in, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.08_003, name: Rollbahn, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.08_010, name: Boarding, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.08_012, name: Sicherheitskontrolle, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.08_017, name: Flugsteig, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Neaktivno }
+  - { code: 03.04.08_018, name: Flugnummer, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.08_019, name: Flugplan, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.08_037, name: Kabinenpersonal, aliase: [], artikel: Luftfahrtpersonal, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.08_043, name: Warteschleife, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 03.04.08_022, name: Verspätung, aliase: [ Verspatung ], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.08_004, name: Rollfeld, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.08_042, name: Startfreigabe, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.08_013, name: Gepäckaufgabe, aliase: [ Gepackaufgabe ], artikel: Gepäckabfertigung, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.08_024, name: Umsteigen, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.08_025, name: Direktflug, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.08_005, name: Tower, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.04.08_007, name: Terminal, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.04.08_008, name: Gate, aliase: [ Flugsteig ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.04.08_011, name: Boardingpass, aliase: [ Bordkarte ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.04.08_016, name: Gepäckband, aliase: [ Gepackband ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.04.08_020, name: Ankunft, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.04.08_027, name: Flughafenbus, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.04.08_028, name: Pushback, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.04.08_029, name: Vorfeld, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.04.08_032, name: Enteisung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 03.04.08_033, name: Landeklappen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.04.08_044, name: Passkontrolle, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_045, name: Zollkontrolle, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_046, name: Duty-Free, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_047, name: Lounge, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_048, name: Flugbegleiter, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_049, name: Stewardess, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_050, name: Kapitän, aliase: [ Kapitan ], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_051, name: Turbulenzen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_052, name: Luftloch, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_053, name: Reiseflughöhe, aliase: [ Reiseflughohe ], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_054, name: Steigflug, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_055, name: Sinkflug, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_056, name: Landung, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_057, name: Start, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_058, name: Durchstarten, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_059, name: Notlandung, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_060, name: Notausgang, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_061, name: Rettungsweste, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_062, name: Sauerstoffmaske, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_063, name: Anschnallzeichen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_064, name: Bordverpflegung, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_065, name: Fensterplatz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_066, name: Gangplatz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_067, name: Mittelplatz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_068, name: Business Class, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_069, name: Economy Class, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_070, name: First Class, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_071, name: Übergepäck, aliase: [ Ubergepack ], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_072, name: Kofferanhänger, aliase: [ Kofferanhanger ], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_073, name: Gepäckwagen, aliase: [ Gepackwagen ], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_074, name: Fluggastbrücke, aliase: [ Fluggastbrucke ], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_075, name: Triebwerk, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_076, name: Tragfläche, aliase: [ Tragflache ], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_077, name: Seitenruder, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_078, name: Höhenruder, aliase: [ Hohenruder ], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_079, name: Blackbox, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_080, name: Flugschreiber, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_081, name: Transponder, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_082, name: Kerosin, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_083, name: Tankwagen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_084, name: Jetlag, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_085, name: Zeitzone, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_086, name: Langstreckenflug, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_087, name: Kurzstreckenflug, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_088, name: Charterflug, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_089, name: Linienflug, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_090, name: Inlandsflug, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_091, name: Flugticket, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_092, name: Online-Check-in, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.08_093, name: Anzeigetafel, aliase: [], pv_monat: null, status: Aktivno }

@@ -1,0 +1,172 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 20.01.14
+edition: "01"
+gruppe: "20"
+untergruppe: "20.01"
+frage: Nenne ein Tier, das im oder am Wasser lebt.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 20 Tiere & Tierwelt - prosirena verzija.xlsx#20.01
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne ein Tier, das im oder am Wasser lebt.
+entstanden:
+  aus: 20.01.05
+  prolaz: p1
+antworten:
+  - { code: 20.01.14_133, name: Wasserschwein, aliase: [ Capybara ], artikel: Capybara, pv_monat: 33330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_004, name: Nutria, aliase: [], pv_monat: 25245, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_125, name: Orca, aliase: [ Schwertwal ], artikel: Schwertwal, pv_monat: 15555, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_134, name: Schnabeltier, aliase: [], pv_monat: 14370, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_126, name: Pottwal, aliase: [], pv_monat: 12540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_001, name: Biber, aliase: [], pv_monat: 11700, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_127, name: Blauwal, aliase: [], pv_monat: 11460, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_015, name: Eisvogel, aliase: [], pv_monat: 10290, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_079, name: Nilpferd, aliase: [ Flusspferd ], artikel: Flusspferd, pv_monat: 8445, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_003, name: Bisamratte, aliase: [], pv_monat: 8385, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_088, name: Krake, aliase: [ Oktopus ], artikel: Kraken, pv_monat: 7965, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_104, name: Kabeljau, aliase: [ Dorsch ], artikel: Atlantischer Kabeljau, pv_monat: 7470, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_083, name: Pinguin, aliase: [], artikel: Pinguine, pv_monat: 7365, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_078, name: Krokodil, aliase: [], artikel: Krokodile, pv_monat: 7170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_032, name: Zander, aliase: [], pv_monat: 6930, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_028, name: Hecht, aliase: [], pv_monat: 6450, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_013, name: Ringelnatter, aliase: [], pv_monat: 6375, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_102, name: Thunfisch, aliase: [], artikel: Thunfische, pv_monat: 5760, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_048, name: Nilgans, aliase: [], pv_monat: 5610, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_143, name: Seegurke, aliase: [], artikel: Seegurken, pv_monat: 5400, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_076, name: Robbe, aliase: [], artikel: Robben, pv_monat: 5370, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_099, name: Wasserschildkröte, aliase: [], artikel: Schildkröten, pv_monat: 5340, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_117, name: Papageitaucher, aliase: [], pv_monat: 5295, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_016, name: Graureiher, aliase: [], pv_monat: 5265, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_124, name: Narwal, aliase: [], pv_monat: 5265, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_085, name: Seepferdchen, aliase: [], pv_monat: 5220, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_087, name: Tintenfisch, aliase: [], artikel: Tintenfische, pv_monat: 5220, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_027, name: Karpfen, aliase: [], pv_monat: 4875, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_080, name: Qualle, aliase: [], pv_monat: 4770, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_091, name: Walross, aliase: [], pv_monat: 4740, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_138, name: Kugelfisch, aliase: [], artikel: Kugelfische, pv_monat: 4635, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_018, name: Stockente, aliase: [], pv_monat: 4515, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_077, name: Seehund, aliase: [], pv_monat: 4425, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_113, name: Garnele, aliase: [ Shrimp ], pv_monat: 4380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_092, name: Otter, aliase: [], pv_monat: 4320, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_109, name: Muräne, aliase: [], artikel: Muränen, pv_monat: 4245, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_047, name: Kanadagans, aliase: [], pv_monat: 4080, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_105, name: Makrele, aliase: [], pv_monat: 3975, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_002, name: Fischotter, aliase: [], pv_monat: 3825, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_095, name: Flamingo, aliase: [], artikel: Flamingos, pv_monat: 3825, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_046, name: Graugans, aliase: [], pv_monat: 3765, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_017, name: Silberreiher, aliase: [], pv_monat: 3735, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_064, name: Forelle, aliase: [], pv_monat: 3600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_089, name: Seeigel, aliase: [], pv_monat: 3540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_068, name: Reiher, aliase: [], pv_monat: 3450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_086, name: Hummer, aliase: [], pv_monat: 3420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_132, name: Seeelefant, aliase: [ See-Elefant ], artikel: See-Elefanten, pv_monat: 3420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_020, name: Blässhuhn, aliase: [], pv_monat: 3315, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_130, name: Schweinswal, aliase: [], artikel: Schweinswale, pv_monat: 3270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_110, name: Koralle, aliase: [], pv_monat: 3225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_029, name: Flussbarsch, aliase: [], pv_monat: 3135, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_082, name: Krabbe, aliase: [], artikel: Krabben, pv_monat: 3075, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_108, name: Rochen, aliase: [], pv_monat: 3075, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_052, name: Fischadler, aliase: [], pv_monat: 3015, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_106, name: Sardine, aliase: [], pv_monat: 2970, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_131, name: Kegelrobbe, aliase: [], pv_monat: 2790, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_093, name: Seeotter, aliase: [], pv_monat: 2640, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_009, name: Erdkröte, aliase: [], pv_monat: 2625, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_081, name: Seestern, aliase: [], artikel: Seesterne, pv_monat: 2610, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_011, name: Bergmolch, aliase: [], pv_monat: 2415, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_031, name: Bachforelle, aliase: [], pv_monat: 2400, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_100, name: Meeresschildkröte, aliase: [], artikel: Meeresschildkröten, pv_monat: 2400, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_061, name: Gans, aliase: [], artikel: Gänse, pv_monat: 2370, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_114, name: Languste, aliase: [], artikel: Langusten, pv_monat: 2235, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_070, name: Molch, aliase: [], pv_monat: 2205, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_024, name: Wasseramsel, aliase: [], pv_monat: 2190, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 20.01.14_022, name: Teichhuhn, aliase: [], artikel: Teichralle, pv_monat: 2175, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_010, name: Teichmolch, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_054, name: Weißstorch, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_019, name: Höckerschwan, aliase: [], pv_monat: 2085, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_111, name: Seeanemone, aliase: [], artikel: Seeanemonen, pv_monat: 2085, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_025, name: Bachstelze, aliase: [], pv_monat: 1905, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_021, name: Haubentaucher, aliase: [], pv_monat: 1860, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_035, name: Rotauge, aliase: [], pv_monat: 1845, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_034, name: Schleie, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_084, name: Goldfisch, aliase: [], pv_monat: 1770, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_140, name: Karausche, aliase: [], pv_monat: 1770, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_119, name: Eiderente, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_120, name: Gänsesäger, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_141, name: Krill, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_037, name: Flusskrebs, aliase: [ Edelkrebs ], artikel: Edelkrebs, pv_monat: 1530, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 20.01.14_121, name: Rohrdommel, aliase: [], pv_monat: 1530, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_071, name: Kaulquappe, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_008, name: Grasfrosch, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_014, name: Würfelnatter, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_044, name: Köcherfliege, aliase: [], artikel: Köcherfliegen, pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_050, name: Krickente, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_058, name: Gelbbauchunke, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_007, name: Teichfrosch, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_042, name: Wasserspinne, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_051, name: Zwergtaucher, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_049, name: Reiherente, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_038, name: Teichmuschel, aliase: [], artikel: Große Teichmuschel, pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_040, name: Wasserläufer, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_041, name: Gelbrandkäfer, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_005, name: Wasserspitzmaus, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_043, name: Rückenschwimmer, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_122, name: Wasserfloh, aliase: [], artikel: Wasserflöhe, pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_026, name: Flussregenpfeifer, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 20.01.14_012, name: Kammmolch, aliase: [], artikel: Kammmolche, pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_006, name: Seefrosch, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_055, name: Rohrsänger, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_045, name: Eintagsfliege, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_056, name: Sumpfschildkröte, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.14_023, name: Kormoran, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.01.14_030, name: Aal, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.01.14_033, name: Wels, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.01.14_036, name: Lachs, aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.01.14_039, name: Libelle, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.01.14_053, name: Seeadler, aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.01.14_057, name: Laubfrosch, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.01.14_059, name: Ente, aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_060, name: Schwan, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_062, name: Frosch, aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_063, name: Fisch, aliase: [], pv_monat: 6000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_065, name: Krebs, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_066, name: Muschel, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_067, name: Schnecke, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_069, name: Möwe, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_072, name: Stichling, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_073, name: Wal, aliase: [], pv_monat: 9000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_074, name: Delfin, aliase: [], pv_monat: 6000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_075, name: Hai, aliase: [], pv_monat: 9000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_090, name: Seelöwe, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_094, name: Pelikan, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_096, name: Alligator, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_097, name: Kaiman, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_098, name: Anakonda, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_101, name: Hering, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_103, name: Barsch, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_107, name: Scholle, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_112, name: Schwamm, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_115, name: Auster, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_116, name: Miesmuschel, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_118, name: Albatros, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_123, name: Blutegel, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_128, name: Beluga, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_129, name: Seekuh, aliase: [], pv_monat: 1200, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_135, name: Unke, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_136, name: Piranha, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_137, name: Clownfisch, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_139, name: Stör, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.14_142, name: Seeschlange, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

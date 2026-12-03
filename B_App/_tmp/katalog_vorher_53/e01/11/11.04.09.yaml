@@ -1,0 +1,97 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 11.04.09
+edition: "01"
+gruppe: "11"
+untergruppe: "11.04"
+frage: Nenne ein Gewürz mit gesundheitsfördernder Wirkung.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-04
+    spiel: de
+    tag: 19
+status_katalog: Spremno
+quelle: 11 Gesundheit, Medizin & Körperpflege - prosirena verzija.xlsx#11.04
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne ein Gewürz mit gesundheitsfördernder Wirkung.
+antworten:
+  - { code: 11.04.09_001, name: Ingwer, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_002, name: Kurkuma, aliase: [ Kurkuma-Pulver, Gelbwurz ], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_003, name: Zimt, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_004, name: Knoblauch, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_005, name: Kardamom, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_006, name: Nelke, aliase: [ Gewürznelke, Gewurznelke, Nelken ], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_007, name: Gewürznelke, aliase: [ Gewurznelke ], pv_monat: 9120, status: Neaktivno, pv_quelle: rang }
+  - { code: 11.04.09_008, name: Schwarzer Pfeffer, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_009, name: Chili, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_010, name: Cayennepfeffer, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_011, name: Kreuzkümmel, aliase: [ Kreuzkummel ], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_012, name: Kümmel, aliase: [ Kummel ], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_013, name: Fenchel, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_014, name: Anis, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_015, name: Sternanis, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_016, name: Koriander, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_017, name: Muskatnuss, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_018, name: Safran, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_019, name: Rosmarin, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_020, name: Thymian, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_021, name: Oregano, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_022, name: Salbei, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_023, name: Basilikum, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_024, name: Petersilie, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_025, name: Dill, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_026, name: Lorbeerblatt, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_027, name: Majoran, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_028, name: Zitronengras, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_029, name: Bockshornklee, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 11.04.09_030, name: Senfkorn, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_031, name: Paprika, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_032, name: Piment, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_033, name: Vanille, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_034, name: Wacholderbeere, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 11.04.09_035, name: Kurkuma-Pulver, aliase: [], pv_monat: 35, status: Neaktivno, pv_quelle: rang }
+  - { code: 11.04.09_036, name: Pfeffer, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_037, name: Weißer Pfeffer, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_038, name: Langer Pfeffer, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_039, name: Galgant, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_040, name: Meerrettich, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_041, name: Wasabi, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_042, name: Bärlauch, aliase: [ Barlauch ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_043, name: Schnittlauch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_044, name: Bohnenkraut, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_045, name: Estragon, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_046, name: Liebstöckel, aliase: [ Liebstockel ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_047, name: Kerbel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_048, name: Kresse, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_049, name: Minze, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_050, name: Pfefferminze, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_051, name: Zitronenmelisse, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_052, name: Lavendel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_053, name: Schwarzkümmel, aliase: [ Schwarzkummel ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_054, name: Sesam, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_055, name: Mohn, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_056, name: Sumach, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_057, name: Curry, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_058, name: Ceylon-Zimt, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_059, name: Süßholz, aliase: [ Sussholz ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_060, name: Beifuß, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_061, name: Wermut, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_062, name: Ysop, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_063, name: Kapern, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_064, name: Zwiebel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_065, name: Schalotte, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_066, name: Tonkabohne, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.04.09_067, name: Kardamomkapsel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

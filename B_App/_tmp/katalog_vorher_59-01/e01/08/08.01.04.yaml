@@ -1,0 +1,87 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 08.01.04
+edition: "01"
+gruppe: "08"
+untergruppe: "08.01"
+frage: Nenne ein Gerät zum Zerkleinern, Mixen oder Pürieren von Lebensmitteln.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 08 Küche, Haushalt & Garten - prosirena verzija.xlsx#08.01
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne ein Gerät zum Zerkleinern, Mixen oder Pürieren von Lebensmitteln.
+antworten:
+  - { code: 08.01.04_023, name: Thermomix, aliase: [], pv_monat: 4350, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.04_047, name: Mandoline, aliase: [], pv_monat: 2535, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.04_044, name: Passiergerät, aliase: [ Passiergerat ], artikel: Flotte Lotte, pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.04_045, name: Flotte Lotte, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.04_060, name: Passiermühle, aliase: [], artikel: Flotte Lotte, pv_monat: 2160, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.04_011, name: Fleischwolf, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 08.01.04_046, name: Gemüsehobel, aliase: [ Gemusehobel ], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.04_016, name: Handmixer, aliase: [], artikel: Handrührgerät, pv_monat: 345, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.04_024, name: Handrührgerät, aliase: [ Handruhrgerat ], pv_monat: 345, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.04_003, name: Küchenmaschine, aliase: [ Food Processor, Kuchenmaschine ], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.04_040, name: Entsafter, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.04_042, name: Saftpresse, aliase: [], artikel: Entsafter, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.04_001, name: Standmixer, aliase: [ Blender, Mixer ], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.04_057, name: Gemüsereibe, aliase: [], artikel: Küchenreibe, pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.04_054, name: Kartoffelstampfer, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.04_056, name: Wiegemesser, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.04_002, name: Stabmixer, aliase: [ Pürierstab, Purierstab ], artikel: Pürierstab, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.04_006, name: Pürierstab, aliase: [ Purierstab ], pv_monat: 150, pv_quelle: wiki, status: Neaktivno }
+  - { code: 08.01.04_055, name: Kartoffelpresse, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.04_035, name: Gewürzmühle, aliase: [ Gewurzmuhle ], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.04_043, name: Zitruspresse, aliase: [], artikel: Zitronenpresse, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.04_059, name: Knoblauchpresse, aliase: [], pv_monat: 75, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.04_026, name: Teigknetmaschine, aliase: [], artikel: Knetmaschine, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.04_027, name: Knetmaschine, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.04_029, name: Brotschneidemaschine, aliase: [], artikel: Schneidemaschine, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.04_012, name: Gemüseschneider, aliase: [ Gemuseschneider ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.04_030, name: Aufschnittmaschine, aliase: [], artikel: Aufschnittschneidemaschine, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.04_031, name: Elektrisches Messer, aliase: [], artikel: Elektromesser, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.04_039, name: Eiscrusher, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.04_021, name: Vakuummixer, aliase: [], artikel: Vakuumprozessanlage, pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.04_004, name: Multizerkleinerer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.04_005, name: Food Processor, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 08.01.04_007, name: Smoothie-Maker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.04_008, name: Zerkleinerer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.04_009, name: Elektrische Reibe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.04_010, name: Elektrische Kaffeemühle, aliase: [ Elektrische Kaffeemuhle ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.04_013, name: Universalzerkleinerer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.04_014, name: Blender, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 08.01.04_015, name: Elektrische Getreidemühle, aliase: [ Elektrische Getreidemuhle ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.04_017, name: Elektrozerkleinerer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.04_018, name: Nussmühle, aliase: [ Nussmuhle ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 08.01.04_019, name: Mixer mit Pürieraufsatz, aliase: [ Mixer mit Purieraufsatz ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.04_020, name: Hochleistungsmixer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.04_022, name: Suppenkocher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.04_025, name: Rührmaschine, aliase: [ Ruhrmaschine ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.04_028, name: Allesschneider, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.04_032, name: Elektrischer Spiralschneider, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.04_033, name: Zwiebelschneider, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.04_034, name: Kräuterhacker, aliase: [ Krauterhacker ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.04_036, name: Mohnmühle, aliase: [ Mohnmuhle ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.04_037, name: Salz- und Pfeffermühle elektrisch, aliase: [ Salz- und Pfeffermuhle elektrisch ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.04_038, name: Ice-Crusher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.04_041, name: Slow Juicer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.04_048, name: Kutter, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.01.04_049, name: Blitzhacker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.04_050, name: Milchshake-Mixer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.04_051, name: Bar-Mixer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.04_052, name: Mörser, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 08.01.04_053, name: Reibe, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 08.01.04_058, name: Parmesanreibe, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 08.01.04_061, name: Küchenroboter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

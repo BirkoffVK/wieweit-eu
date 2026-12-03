@@ -1,0 +1,78 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 14.02.05
+edition: "01"
+gruppe: "14"
+untergruppe: "14.02"
+frage: Nenne ein Tasteninstrument.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 14 Musik & Konzerte - prosirena verzija.xlsx#14.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne ein Tasteninstrument.
+antworten:
+  - { code: 14.02.05_008, name: Cembalo, aliase: [], pv_monat: 5400, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_001, name: Klavier, aliase: [ Piano ], pv_monat: 5265, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_007, name: Akkordeon, aliase: [], pv_monat: 4935, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_004, name: Orgel, aliase: [], pv_monat: 4005, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_005, name: Kirchenorgel, aliase: [], artikel: Orgel, pv_monat: 4005, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_031, name: Pfeifenorgel, aliase: [], artikel: Orgel, pv_monat: 4005, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_012, name: Synthesizer, aliase: [], pv_monat: 2955, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_017, name: Bandoneon, aliase: [], pv_monat: 2730, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_006, name: Hammondorgel, aliase: [], pv_monat: 2355, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_049, name: Drehleier, aliase: [], pv_monat: 2355, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_011, name: Celesta, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_026, name: Konzertflügel, aliase: [], artikel: Flügel (Tasteninstrument), pv_monat: 1995, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_027, name: Stutzflügel, aliase: [], artikel: Flügel (Tasteninstrument), pv_monat: 1995, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_038, name: Steirische Harmonika, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_003, name: Keyboard, aliase: [], pv_monat: 1920, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_016, name: Harmonium, aliase: [], pv_monat: 1785, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_043, name: Mellotron, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_021, name: Fender Rhodes, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_010, name: Clavichord, aliase: [], pv_monat: 1245, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_028, name: Hammerklavier, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_018, name: Melodica, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 14.02.05_047, name: Carillon, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_009, name: Spinett, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_019, name: Concertina, aliase: [], artikel: Konzertina, pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_051, name: Ondes Martenot, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_032, name: Drehorgel, aliase: [ Leierkasten ], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_039, name: Schwyzerörgeli, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_037, name: Heimorgel, aliase: [], artikel: Elektronische Orgel, pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_020, name: Clavinet, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_042, name: Bajan, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_052, name: Pianino, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.05_033, name: Truhenorgel, aliase: [], artikel: Positiv (Musikinstrument), pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_030, name: Virginal, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_025, name: Pianola, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_040, name: Knopfakkordeon, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_023, name: Keytar, aliase: [], artikel: Umhängekeyboard, pv_monat: 390, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 14.02.05_013, name: E-Piano, aliase: [ Digitalpiano ], artikel: Elektronisches Piano, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_014, name: Digitalpiano, aliase: [], artikel: Elektronisches Piano, pv_monat: 330, pv_quelle: wiki, status: Neaktivno }
+  - { code: 14.02.05_015, name: Stagepiano, aliase: [], artikel: Elektronisches Piano, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_046, name: Workstation, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_034, name: Portativ, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_036, name: Kinoorgel, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_041, name: Pianoakkordeon, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_045, name: Masterkeyboard, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_048, name: Kinderklavier, aliase: [ Toy Piano ], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.05_002, name: Flügel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.02.05_022, name: Wurlitzer E-Piano, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 14.02.05_024, name: Vocoderkeyboard, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 14.02.05_029, name: Fortepiano, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.02.05_035, name: Positiv, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.02.05_044, name: MIDI-Keyboard, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 14.02.05_050, name: Regal, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }

@@ -1,0 +1,88 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 22.04.04
+edition: "01"
+gruppe: "22"
+untergruppe: "22.04"
+frage: Nenne ein technisches Gerät aus dem 20. Jahrhundert, das heute kaum noch genutzt wird.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 22 Wissenschaft, Forschung & Entdeckungen - prosirena verzija.xlsx#22.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne ein technisches Gerät aus dem 20. Jahrhundert, das heute kaum noch genutzt wird.
+antworten:
+  - { code: 22.04.04_040, name: Game Boy, aliase: [], pv_monat: 7395, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.04_061, name: Commodore 64, aliase: [], pv_monat: 5190, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.04.04_024, name: Floppy-Disk, aliase: [], artikel: Diskette, pv_monat: 4860, pv_quelle: wiki, status: Neaktivno }
+  - { code: 22.04.04_041, name: Tamagotchi, aliase: [], pv_monat: 4455, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.04_053, name: Radiowecker, aliase: [], artikel: Wecker, pv_monat: 3300, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.04_048, name: Rechenschieber, aliase: [], pv_monat: 2730, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.04_009, name: Faxgerät, aliase: [ Telefax, Fax ], artikel: Fax, pv_monat: 2610, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.04_035, name: Telefax, aliase: [], artikel: Fax, pv_monat: 2610, pv_quelle: wiki, status: Neaktivno }
+  - { code: 22.04.04_008, name: Schreibmaschine, aliase: [], pv_monat: 2235, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.04_004, name: Walkman, aliase: [], pv_monat: 2220, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.04_046, name: Modem, aliase: [ 56k-Modem ], pv_monat: 1695, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.04_057, name: Telex, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.04_049, name: Kugelmaus, aliase: [], artikel: Computermaus, pv_monat: 1515, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.04_034, name: Fernschreiber, aliase: [], pv_monat: 1455, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.04_020, name: Polaroidkamera, aliase: [], artikel: Polaroid, pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.04_006, name: Röhrenfernseher, aliase: [], artikel: Kathodenstrahlröhrenbildschirm, pv_monat: 1320, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.04_045, name: Röhrenmonitor, aliase: [], artikel: Kathodenstrahlröhrenbildschirm, pv_monat: 1320, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.04_055, name: Jukebox, aliase: [ Musikbox ], pv_monat: 1185, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.04_016, name: Overheadprojektor, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.04_042, name: MP3-Player, aliase: [ iPod ], pv_monat: 915, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.04_027, name: Plattenspieler, aliase: [], artikel: Schallplattenspieler, pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.04_060, name: Heimcomputer, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.04.04_003, name: Kassettenrekorder, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.04_058, name: Kassettendeck, aliase: [], artikel: Kassettenrekorder, pv_monat: 675, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.04.04_030, name: Nadeldrucker, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.04_028, name: Tonbandgerät, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.04_052, name: Weltempfänger, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.04_013, name: Wählscheibentelefon, aliase: [], artikel: Nummernschalter, pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.04_014, name: Telefonzelle, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.04_032, name: Feldtelefon, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.04_047, name: Diktiergerät, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.04_005, name: Discman, aliase: [], artikel: CD-Spieler, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.04_026, name: CD-Player, aliase: [], artikel: CD-Spieler, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.04_036, name: PDA, aliase: [ Palm Pilot ], artikel: Palm Pilot, pv_monat: 420, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 22.04.04_037, name: Palm Pilot, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Neaktivno }
+  - { code: 22.04.04_051, name: Autotelefon, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.04_038, name: Bildplattenspieler, aliase: [], artikel: Bildplatte (Speichermedium), pv_monat: 360, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 22.04.04_044, name: Camcorder, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.04_054, name: Ghettoblaster, aliase: [], artikel: Radiorekorder, pv_monat: 345, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.04_010, name: Anrufbeantworter, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.04_017, name: Diaprojektor, aliase: [ Dia-Projektor ], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.04_001, name: Videorekorder, aliase: [ VHS-Rekorder ], pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.04_002, name: VHS-Rekorder, aliase: [], artikel: Videorekorder, pv_monat: 315, pv_quelle: wiki, status: Neaktivno }
+  - { code: 22.04.04_018, name: Filmprojektor, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.04_023, name: Diskettenlaufwerk, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.04_062, name: Videokamera, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.04.04_007, name: Röhrenradio, aliase: [], artikel: Röhrenempfänger, pv_monat: 255, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.04_021, name: Analoge Kamera, aliase: [], artikel: Analogkamera, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.04_043, name: DVD-Player, aliase: [], artikel: DVD-Spieler, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.04_059, name: Kofferradio, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.04.04_011, name: Pager, aliase: [ Beeper, Beepers, Pieper ], artikel: Beeper, pv_monat: 30, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 22.04.04_031, name: Lochkartenleser, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.04_012, name: Beepers, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 22.04.04_015, name: Dia-Projektor, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 22.04.04_019, name: Super-8-Kamera, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 22.04.04_022, name: Kassettenkamera, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 22.04.04_025, name: Minidisc-Player, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 22.04.04_029, name: Reel-to-Reel-Tonband, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 22.04.04_033, name: Taschenrechner mit Druckwerk, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 22.04.04_039, name: Laserdisc-Player, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 22.04.04_050, name: Tastenhandy, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 22.04.04_056, name: Mikrofilmlesegerät, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }

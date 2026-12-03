@@ -1,0 +1,115 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 16.01.01
+edition: "01"
+gruppe: "16"
+untergruppe: "16.01"
+frage: Nenne eine bekannte App auf fast jedem Smartphone.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-25
+    spiel: de
+    tag: 40
+status_katalog: Spremno
+quelle: 16 Digitales, Internet & Gaming - prosirena verzija.xlsx#16.01
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne eine bekannte App auf fast jedem Smartphone.
+antworten:
+  - { code: 16.01.01_061, name: ChatGPT, aliase: [], pv_monat: 235995, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_003, name: YouTube, aliase: [], pv_monat: 85830, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_025, name: Google Suche, aliase: [ Google ], artikel: Google, pv_monat: 53700, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_063, name: Wikipedia, aliase: [], pv_monat: 38085, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_031, name: Amazon, aliase: [], pv_monat: 29520, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_009, name: Facebook, aliase: [], pv_monat: 28875, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_007, name: Instagram, aliase: [], pv_monat: 20370, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_008, name: TikTok, aliase: [], pv_monat: 14085, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_001, name: WhatsApp, aliase: [], pv_monat: 13950, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_030, name: PayPal, aliase: [], pv_monat: 11685, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_006, name: Gmail, aliase: [], pv_monat: 11205, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_032, name: Netflix, aliase: [], pv_monat: 10905, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_002, name: Google Maps, aliase: [ Maps ], pv_monat: 10140, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_041, name: Reddit, aliase: [], pv_monat: 9915, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_053, name: Kleinanzeigen, aliase: [], pv_monat: 9240, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_039, name: LinkedIn, aliase: [], pv_monat: 8895, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_023, name: Spotify, aliase: [], pv_monat: 7875, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_054, name: eBay, aliase: [], artikel: EBay, pv_monat: 7530, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_065, name: Apple Wallet, aliase: [], pv_monat: 7440, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_033, name: Telegram, aliase: [], pv_monat: 7125, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_077, name: Musik, aliase: [], pv_monat: 7095, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.01.01_072, name: Klarna, aliase: [], pv_monat: 6870, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_043, name: Twitch, aliase: [], pv_monat: 6270, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_037, name: Snapchat, aliase: [], pv_monat: 6120, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_080, name: Browser, aliase: [], artikel: Webbrowser, pv_monat: 5430, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.01.01_056, name: Zalando, aliase: [], pv_monat: 5385, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_040, name: Pinterest, aliase: [], pv_monat: 5310, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_062, name: DeepL, aliase: [], pv_monat: 5295, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_042, name: Discord, aliase: [], pv_monat: 5040, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_029, name: E-Mail, aliase: [], pv_monat: 4665, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_026, name: Google Übersetzer, aliase: [ Google Translate ], pv_monat: 4620, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_071, name: Sparkasse, aliase: [], pv_monat: 4350, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_004, name: Google Chrome, aliase: [ Chrome ], pv_monat: 4230, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_013, name: Uhr, aliase: [], pv_monat: 4200, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 16.01.01_083, name: Gesundheit, aliase: [], pv_monat: 3615, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.01.01_014, name: Wecker, aliase: [], pv_monat: 3300, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_060, name: Airbnb, aliase: [], pv_monat: 3255, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_076, name: Duolingo, aliase: [], pv_monat: 3165, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_068, name: Kompass, aliase: [], pv_monat: 3105, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_059, name: Booking.com, aliase: [], pv_monat: 2925, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_048, name: Amazon Prime Video, aliase: [], artikel: Prime Video, pv_monat: 2610, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_057, name: Lieferando, aliase: [], pv_monat: 2505, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_049, name: Disney+, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_012, name: Kalender, aliase: [], pv_monat: 1950, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_045, name: Microsoft Teams, aliase: [], pv_monat: 1845, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_046, name: Outlook, aliase: [], artikel: Microsoft Outlook, pv_monat: 1845, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_010, name: Telefon, aliase: [], pv_monat: 1785, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_022, name: Google Play Store, aliase: [ Play Store ], artikel: Google Play, pv_monat: 1560, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_038, name: X, aliase: [ Twitter ], pv_monat: 1425, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_020, name: Wetter, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_024, name: Google Drive, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_005, name: Safari, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_011, name: Kamera, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_021, name: App Store, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_051, name: DB Navigator, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_019, name: Nachrichten, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_047, name: Apple Music, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_036, name: Google Fotos, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_034, name: Signal, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_066, name: Google Wallet, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_084, name: Google Kalender, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.01.01_028, name: Dateien, aliase: [], artikel: Nautilus (Dateimanager), pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_016, name: Fotos, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.01.01_015, name: Rechner, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 16.01.01_017, name: Einstellungen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.01.01_018, name: Kontakte, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.01.01_027, name: Notizen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.01.01_035, name: Maps, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 16.01.01_044, name: Zoom, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.01.01_050, name: Shazam, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.01.01_052, name: DHL Paket, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.01.01_055, name: Temu, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.01.01_058, name: Uber, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.01.01_064, name: Tagesschau, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.01.01_067, name: Sprachmemos, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.01.01_069, name: Erinnerungen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.01.01_070, name: Galerie, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.01.01_073, name: Payback, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.01.01_074, name: Lidl Plus, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.01.01_075, name: REWE, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.01.01_078, name: Karten, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 16.01.01_079, name: Mail, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 16.01.01_081, name: Messenger, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 16.01.01_082, name: Podcasts, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.01.01_085, name: Wallet, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

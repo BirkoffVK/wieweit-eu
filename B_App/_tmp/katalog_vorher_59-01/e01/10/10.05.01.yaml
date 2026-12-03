@@ -1,0 +1,117 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 10.05.01
+edition: "01"
+gruppe: "10"
+untergruppe: "10.05"
+frage: Nenne ein Kabel, einen Stecker oder einen Anschluss aus der Elektronik.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 10 Auto, Technik & Elektronik - prosirena verzija.xlsx#10.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne ein Kabel, einen Stecker oder einen Anschluss aus der Elektronik.
+antworten:
+  - { code: 10.05.01_001, name: USB-A, aliase: [], artikel: Universal Serial Bus, pv_monat: 10980, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_002, name: USB-B, aliase: [], artikel: Universal Serial Bus, pv_monat: 10980, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_005, name: Mini-USB, aliase: [], artikel: Universal Serial Bus, pv_monat: 10980, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_083, name: USB, aliase: [], artikel: Universal Serial Bus, pv_monat: 10980, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.05.01_084, name: USB-Kabel, aliase: [], artikel: Universal Serial Bus, pv_monat: 10980, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.05.01_086, name: Netzstecker, aliase: [], artikel: "Länderübersicht Steckertypen, Netzspannungen und -frequenzen", pv_monat: 9540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.05.01_003, name: USB-C, aliase: [], pv_monat: 7020, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_050, name: Kaltgerätekabel, aliase: [ Kaltgeratekabel ], artikel: Gerätestecker, pv_monat: 6480, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_051, name: Kaltgerätestecker, aliase: [ Kaltgeratestecker ], artikel: Gerätestecker, pv_monat: 6480, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_052, name: Kleeblattstecker, aliase: [], artikel: Gerätestecker, pv_monat: 6480, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_010, name: DisplayPort, aliase: [], pv_monat: 5715, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_011, name: Mini DisplayPort, aliase: [], artikel: DisplayPort, pv_monat: 5715, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_014, name: Ethernet, aliase: [], pv_monat: 5610, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_007, name: HDMI, aliase: [], artikel: High Definition Multimedia Interface, pv_monat: 5010, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_008, name: Mini-HDMI, aliase: [], artikel: High Definition Multimedia Interface, pv_monat: 5010, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_042, name: Schuko, aliase: [], pv_monat: 4515, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_027, name: Glasfaserkabel, aliase: [ LWL-Kabel, Lichtwellenleiter ], artikel: Lichtwellenleiter, pv_monat: 4170, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_071, name: PCIe, aliase: [], artikel: PCI Express, pv_monat: 4155, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_067, name: RS-232, aliase: [], pv_monat: 3915, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_015, name: RJ45, aliase: [], artikel: RJ-Steckverbindung, pv_monat: 3660, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_016, name: RJ11, aliase: [], artikel: RJ-Steckverbindung, pv_monat: 3660, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_017, name: Klinkenstecker, aliase: [], pv_monat: 3615, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_018, name: "3,5-mm-Klinke", aliase: [], artikel: Klinkenstecker, pv_monat: 3615, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_087, name: Kopfhöreranschluss, aliase: [], artikel: Klinkenstecker, pv_monat: 3615, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.05.01_030, name: eSATA, aliase: [], artikel: Serial ATA, pv_monat: 3105, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_021, name: Koaxialkabel, aliase: [], pv_monat: 2925, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_072, name: M.2, aliase: [], pv_monat: 2520, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_043, name: CEE-Stecker, aliase: [], artikel: IEC 60309, pv_monat: 2460, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_049, name: Eurostecker, aliase: [], pv_monat: 2235, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_075, name: TAE-Stecker, aliase: [], artikel: Telekommunikations-Anschluss-Einheit, pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_034, name: D-Sub, aliase: [], pv_monat: 1950, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_004, name: Micro-USB, aliase: [ USB-Micro-B ], artikel: Micro-USB-Standard, pv_monat: 1905, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_035, name: XLR, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_019, name: Cinch, aliase: [ RCA ], pv_monat: 1800, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_013, name: DVI, aliase: [], artikel: Digital Visual Interface, pv_monat: 1695, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_073, name: F-Stecker, aliase: [], artikel: Koaxialstecker, pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_026, name: LAN-Kabel, aliase: [], artikel: Patchkabel, pv_monat: 1335, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_076, name: Patchkabel, aliase: [], pv_monat: 1335, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_077, name: Netzwerkkabel, aliase: [], artikel: Patchkabel, pv_monat: 1335, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_044, name: Hohlstecker, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_045, name: DC-Stecker, aliase: [], artikel: Hohlstecker, pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_033, name: SCART, aliase: [], pv_monat: 1245, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 10.05.01_032, name: FireWire, aliase: [], pv_monat: 1215, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 10.05.01_040, name: DIN-Stecker, aliase: [], artikel: DIN-Steckverbinder, pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_037, name: TOSLINK, aliase: [ Optisches Audiokabel ], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_089, name: Telefonkabel, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.05.01_023, name: Netzkabel, aliase: [ Stromkabel ], artikel: Kabel, pv_monat: 1050, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 10.05.01_024, name: Stromkabel, aliase: [], artikel: Kabel, pv_monat: 1050, pv_quelle: wiki, status: Neaktivno }
+  - { code: 10.05.01_060, name: Bananenstecker, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_068, name: Serieller Anschluss, aliase: [], artikel: Serielle Schnittstelle, pv_monat: 855, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_041, name: Molex, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_063, name: S-Video, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_036, name: Speakon, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_065, name: Component, aliase: [], artikel: Component Video, pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_070, name: LPT, aliase: [], artikel: IEEE 1284, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_079, name: Flachbandkabel, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_091, name: Adapter, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.05.01_080, name: Krokodilklemme, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_059, name: Lautsprecherkabel, aliase: [], artikel: Lautsprecherleitung, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_078, name: Verlängerungskabel, aliase: [ Verlangerungskabel ], artikel: Verlängerungsleitung, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.01_006, name: Lightning, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.05.01_009, name: Micro-HDMI, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.05.01_012, name: VGA, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.05.01_020, name: RCA, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 10.05.01_022, name: Antennenkabel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.05.01_025, name: Ladekabel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.05.01_028, name: LWL-Kabel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 10.05.01_029, name: SATA, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.05.01_031, name: Thunderbolt, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.05.01_038, name: Optisches Audiokabel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 10.05.01_039, name: BNC, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.05.01_046, name: IEC C13, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.05.01_047, name: IEC C7, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.05.01_048, name: USB-Micro-B, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 10.05.01_053, name: Mickey-Mouse-Stecker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.05.01_054, name: Rasiererstecker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.05.01_055, name: "6,3-mm-Klinke", aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.05.01_056, name: "2,5-mm-Klinke", aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.05.01_057, name: AUX-Kabel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.05.01_058, name: Audiokabel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.05.01_061, name: MIDI-Kabel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.05.01_062, name: DMX-Kabel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.05.01_064, name: Composite, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.05.01_066, name: PS/2, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.05.01_069, name: Paralleler Anschluss, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.05.01_074, name: SMA-Stecker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.05.01_081, name: Flachstecker, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.05.01_082, name: Stecker, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.05.01_085, name: HDMI-Kabel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 10.05.01_088, name: Klinke, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.05.01_090, name: Mehrfachstecker, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

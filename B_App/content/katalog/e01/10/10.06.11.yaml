@@ -1,0 +1,229 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 10.06.11
+edition: "01"
+gruppe: "10"
+untergruppe: "10.06"
+frage: Nenne eine bekannte Marke für Elektronik oder Elektrogeräte.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 10 Auto, Technik & Elektronik - prosirena verzija.xlsx#10.06
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne eine bekannte Marke für Elektronik oder Elektrogeräte.
+entstanden:
+  aus: 10.06.02
+  prolaz: p1
+antworten:
+  - { code: 10.06.11_054, name: Google, aliase: [], pv_monat: 53700, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_058, name: Nvidia, aliase: [], pv_monat: 29610, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_055, name: Amazon, aliase: [], pv_monat: 29520, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_007, name: Siemens, aliase: [], pv_monat: 12885, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_011, name: Apple, aliase: [], pv_monat: 12660, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_009, name: AEG, aliase: [], pv_monat: 9420, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_095, name: Nokia, aliase: [], pv_monat: 8745, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_012, name: Microsoft, aliase: [], pv_monat: 8475, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_036, name: Metz, aliase: [], pv_monat: 8445, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 10.06.11_111, name: Liebherr, aliase: [], pv_monat: 8175, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_050, name: Nintendo, aliase: [], pv_monat: 7620, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_200, name: PlayStation, aliase: [], pv_monat: 7065, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_005, name: Philips, aliase: [], pv_monat: 7050, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_001, name: Samsung, aliase: [], pv_monat: 6315, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_013, name: Lenovo, aliase: [], pv_monat: 6015, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_119, name: Ninja, aliase: [], pv_monat: 5820, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_008, name: Miele, aliase: [], pv_monat: 5610, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_057, name: AMD, aliase: [], pv_monat: 5565, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_030, name: Teufel, aliase: [], pv_monat: 5520, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_199, name: Xbox, aliase: [], pv_monat: 5430, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_021, name: Hisense, aliase: [], pv_monat: 5355, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_002, name: Sony, aliase: [], pv_monat: 5040, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_141, name: Fairphone, aliase: [], pv_monat: 4920, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_128, name: Oral-B, aliase: [], artikel: Procter & Gamble, pv_monat: 4770, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_019, name: Xiaomi, aliase: [], pv_monat: 4590, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_040, name: Garmin, aliase: [], pv_monat: 4080, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_148, name: Makita, aliase: [], pv_monat: 3855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_075, name: Telefunken, aliase: [], pv_monat: 3810, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_047, name: Motorola, aliase: [], artikel: "Motorola, Inc.", pv_monat: 3765, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_107, name: Bauknecht, aliase: [], pv_monat: 3735, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_110, name: Gorenje, aliase: [], pv_monat: 3525, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_056, name: Intel, aliase: [], pv_monat: 3420, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_172, name: Osram, aliase: [], pv_monat: 3375, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_029, name: Sennheiser, aliase: [], pv_monat: 3360, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_106, name: Electrolux, aliase: [], pv_monat: 3270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_192, name: BlackBerry, aliase: [], artikel: Blackberry, pv_monat: 3225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_152, name: Einhell, aliase: [], artikel: Einhell Germany, pv_monat: 3180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_099, name: Kodak, aliase: [], pv_monat: 3045, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_042, name: Dyson, aliase: [], pv_monat: 2910, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_018, name: Huawei, aliase: [], pv_monat: 2865, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_138, name: Sega, aliase: [], pv_monat: 2760, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_090, name: Crucial, aliase: [], artikel: Micron Technology, pv_monat: 2685, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_149, name: Metabo, aliase: [], pv_monat: 2670, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_108, name: Haier, aliase: [], pv_monat: 2565, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_004, name: Panasonic, aliase: [], artikel: Panasonic Corporation, pv_monat: 2550, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_074, name: Blaupunkt, aliase: [], pv_monat: 2475, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_043, name: Logitech, aliase: [], pv_monat: 2460, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_187, name: Hasselblad, aliase: [], pv_monat: 2430, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_015, name: Dell, aliase: [], artikel: Dell Technologies, pv_monat: 2415, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_116, name: Gaggenau, aliase: [], pv_monat: 2370, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_098, name: Casio, aliase: [], pv_monat: 2220, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_016, name: Asus, aliase: [], pv_monat: 2205, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_139, name: Atari, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_150, name: Festool, aliase: [], pv_monat: 2100, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_100, name: Tefal, aliase: [], pv_monat: 2085, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_024, name: Canon, aliase: [], pv_monat: 2025, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_143, name: Roborock, aliase: [], pv_monat: 1995, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_078, name: Medion, aliase: [], pv_monat: 1935, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_102, name: Krups, aliase: [], pv_monat: 1935, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_121, name: De'Longhi, aliase: [], artikel: De’Longhi, pv_monat: 1875, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_154, name: Black & Decker, aliase: [], artikel: Stanley Black & Decker, pv_monat: 1800, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_038, name: Harman Kardon, aliase: [], artikel: Harman/Kardon, pv_monat: 1770, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_183, name: Xerox, aliase: [], pv_monat: 1770, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_153, name: DeWalt, aliase: [], pv_monat: 1755, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_048, name: OnePlus, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_017, name: Acer, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_101, name: Rowenta, aliase: [], pv_monat: 1530, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_081, name: TP-Link, aliase: [], pv_monat: 1485, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_088, name: SanDisk, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_189, name: Polaroid, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_022, name: Sharp, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_039, name: Bang & Olufsen, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_067, name: Beyerdynamic, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_045, name: Anker, aliase: [], pv_monat: 1395, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_193, name: Ericsson, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_142, name: Gigaset, aliase: [], artikel: Gigaset Technologies, pv_monat: 1350, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_083, name: Ubiquiti, aliase: [], artikel: Ubiquiti Networks, pv_monat: 1320, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_163, name: Daikin, aliase: [], artikel: Daikin Industries, pv_monat: 1320, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_025, name: Nikon, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_023, name: Toshiba, aliase: [], pv_monat: 1245, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_032, name: Denon, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_041, name: GoPro, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_052, name: Olympus, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_026, name: Fujifilm, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_051, name: JVC, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_191, name: Minolta, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_114, name: Fujitsu, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_160, name: Privileg, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_167, name: Bowers & Wilkins, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_071, name: Marantz, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_120, name: KitchenAid, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_076, name: Nordmende, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_053, name: Epson, aliase: [], pv_monat: 945, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_174, name: Duracell, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_086, name: Western Digital, aliase: [], pv_monat: 915, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_037, name: Technics, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_117, name: Constructa, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_184, name: Kyocera, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_190, name: Pentax, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_084, name: Synology, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_072, name: Onkyo, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_104, name: Beurer, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_134, name: Clatronic, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_182, name: Ricoh, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_196, name: ZTE, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_194, name: Alcatel, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_155, name: Ryobi, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_129, name: Moulinex, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_144, name: iRobot, aliase: [ Roomba ], artikel: IRobot, pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_177, name: BenQ, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_158, name: Vestel, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_087, name: Seagate, aliase: [], artikel: Seagate Technology, pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_010, name: Braun, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_185, name: Konica Minolta, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_164, name: Fitbit, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_166, name: Suunto, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_070, name: Audio-Technica, aliase: [], pv_monat: 525, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_069, name: Shure, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_125, name: Russell Hobbs, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_044, name: Razer, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_162, name: Mitsubishi Electric, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_093, name: Realme, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_082, name: Netgear, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_171, name: Klipsch, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_132, name: Indesit, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_085, name: QNAP, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.06.11_175, name: Energizer, aliase: [], artikel: Energizer Holdings, pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_179, name: Eizo, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_181, name: Lexmark, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_197, name: Wacom, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_178, name: ViewSonic, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_003, name: LG, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.06.11_006, name: Bosch, aliase: [], pv_monat: 6000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.06.11_014, name: HP, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.06.11_020, name: TCL, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.06.11_027, name: JBL, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.06.11_028, name: Bose, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.06.11_031, name: Yamaha, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.06.11_033, name: Pioneer, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.06.11_034, name: Grundig, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.06.11_035, name: Loewe, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.06.11_046, name: Beats, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.06.11_049, name: Nothing, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 10.06.11_059, name: MSI, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.06.11_060, name: Gigabyte, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.06.11_061, name: Corsair, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.06.11_062, name: SteelSeries, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.06.11_063, name: Roccat, aliase: [], pv_monat: 150, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.06.11_064, name: HyperX, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.06.11_065, name: Sonos, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.06.11_066, name: Marshall, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.06.11_068, name: AKG, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.06.11_073, name: Kenwood, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.06.11_077, name: Saba, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.06.11_079, name: Hama, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.06.11_080, name: AVM, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.06.11_089, name: Kingston, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.06.11_091, name: Oppo, aliase: [], pv_monat: 1200, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.06.11_092, name: Vivo, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.06.11_094, name: Honor, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.06.11_096, name: Leica, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.06.11_097, name: Brother, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.06.11_103, name: Severin, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_105, name: Whirlpool, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_109, name: Beko, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_112, name: Vorwerk, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_113, name: Kärcher, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_115, name: Neff, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_118, name: Smeg, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_122, name: Jura, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_123, name: Melitta, aliase: [], pv_monat: 1200, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_124, name: WMF, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_126, name: Remington, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_127, name: Babyliss, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_130, name: Candy, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_131, name: Hoover, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_133, name: Bomann, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_135, name: Unold, aliase: [], pv_monat: 150, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_136, name: Rommelsbacher, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_137, name: Graef, aliase: [], pv_monat: 150, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_140, name: Commodore, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_145, name: Ecovacs, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_146, name: Shark, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_147, name: Bissell, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_151, name: Hilti, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_156, name: Parkside, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_157, name: Silvercrest, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_159, name: Thomson, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_161, name: Hitachi, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_165, name: Polar, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_168, name: Canton, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_169, name: Nubert, aliase: [], pv_monat: 150, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_170, name: KEF, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_173, name: Varta, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_176, name: Belkin, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_180, name: Iiyama, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_186, name: Zeiss, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_188, name: DJI, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_195, name: HTC, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.06.11_198, name: Cherry, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

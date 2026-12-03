@@ -1,0 +1,82 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 10.01.05
+edition: "01"
+gruppe: "10"
+untergruppe: "10.01"
+frage: Nenne ein Sicherheitsmerkmal im Innenraum eines modernen Autos.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 10 Auto, Technik & Elektronik - prosirena verzija.xlsx#10.01
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 8
+frage_quelle: Nenne ein Sicherheitsmerkmal im Innenraum eines modernen Autos.
+antworten:
+  - { code: 10.01.05_001, name: Sicherheitsgurt, aliase: [ Gurt, Anschnallgurt ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_002, name: Airbag, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_003, name: Frontairbag, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_004, name: Seitenairbag, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_005, name: Kopfairbag, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_006, name: Knieairbag, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_007, name: Kopfstütze, aliase: [ Kopfstutze ], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_008, name: Gurtstraffer, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_009, name: Gurtkraftbegrenzer, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_010, name: ISOFIX-Halterung, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_011, name: Kindersicherung, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_012, name: Kindersitzbefestigung, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_013, name: Notrufsystem eCall, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_014, name: Gurtwarnsystem, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_015, name: Türverriegelung, aliase: [ Turverriegelung ], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_016, name: Crashsensor, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_017, name: Sicherheitslenksäule, aliase: [ Sicherheitslenksaule ], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_018, name: Knautschzone, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 10.01.05_019, name: Sicherheitszelle, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_020, name: Gurt-Höhenverstellung, aliase: [ Gurt-Hohenverstellung ], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_021, name: Aktive Kopfstütze, aliase: [ Aktive Kopfstutze ], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_022, name: Notentriegelung, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_023, name: Notbremsassistent, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_024, name: Sitzbelegungserkennung, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 10.01.05_025, name: Fahrerairbag, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_026, name: Beifahrerairbag, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_027, name: Windowbag, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_028, name: Vorhangairbag, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_029, name: Mittelairbag, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_030, name: Zentralairbag, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_031, name: Beckenairbag, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_032, name: Gurtairbag, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_033, name: Dreipunktgurt, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_034, name: Beckengurt, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_035, name: Top-Tether, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_036, name: Beifahrerairbag-Abschaltung, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_037, name: Seitenaufprallschutz, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_038, name: Überrollbügel, aliase: [ Uberrollbugel ], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_039, name: Überrollschutz, aliase: [ Uberrollschutz ], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_040, name: Sicherheitsglas, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_041, name: Verbundglas, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_042, name: Sekuritglas, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_043, name: Automatische Türverriegelung, aliase: [ Automatische Turverriegelung ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_044, name: Crash-Türöffnung, aliase: [ Crash-Turoffnung ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_045, name: Warnblinkanlage, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_046, name: Nothalt-Assistent, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_047, name: Müdigkeitswarner, aliase: [ Mudigkeitswarner ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_048, name: Aufmerksamkeitsassistent, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_049, name: Innenraumkamera, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_050, name: Alkohol-Wegfahrsperre, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_051, name: Gepäcknetz, aliase: [ Gepacknetz ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_052, name: Trennnetz, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_053, name: Trenngitter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_054, name: Verzurrösen, aliase: [ Verzurrosen ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_055, name: Feuerlöscher, aliase: [ Feuerloscher ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.05_056, name: Nothammer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

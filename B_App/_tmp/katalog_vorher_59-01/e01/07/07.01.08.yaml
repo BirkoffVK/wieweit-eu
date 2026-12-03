@@ -1,0 +1,76 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 07.01.08
+edition: "01"
+gruppe: "07"
+untergruppe: "07.01"
+frage: Wer bedient auf der Baustelle schwere Baumaschinen?
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 07 Berufe & Arbeitswelt - prosirena verzija.xlsx#07.01
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 7
+frage_quelle: Wer bedient auf der Baustelle schwere Baumaschinen?
+antworten:
+  - { code: 07.01.08_002, name: Kranführer, aliase: [ Kranfuhrer ], artikel: Kran, pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.01.08_032, name: Lkw-Fahrer, aliase: [], artikel: Fernfahrer, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.01.08_044, name: Straßenbauer, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.01.08_005, name: Baugeräteführer, aliase: [ Baugeratefuhrer ], pv_monat: 45, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.01.08_043, name: Tiefbaufacharbeiter, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.01.08_045, name: Spezialtiefbauer, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.01.08_001, name: Baggerführer, aliase: [ Baggerfuhrer ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.08_003, name: Radladerfahrer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.08_004, name: Baumaschinenführer, aliase: [ Baumaschinenfuhrer ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.08_006, name: Planierraupenfahrer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 07.01.08_007, name: Walzenfahrer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.08_008, name: Gabelstaplerfahrer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.08_009, name: Mobilkranführer, aliase: [ Mobilkranfuhrer ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.08_010, name: Turmdrehkranführer, aliase: [ Turmdrehkranfuhrer ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.08_011, name: Bohrgeräteführer, aliase: [ Bohrgeratefuhrer ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.08_012, name: Raupenfahrer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.08_013, name: Muldenkipperfahrer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 07.01.08_014, name: Teleskopladerfahrer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.08_015, name: Asphaltfertigerfahrer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.08_016, name: Schaufelladerfahrer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.08_017, name: Graderfahrer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.08_018, name: Rammgeräteführer, aliase: [ Rammgeratefuhrer ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.08_019, name: Kettenbaggerfahrer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.08_020, name: Mobilbaggerfahrer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.08_021, name: Minibaggerfahrer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.08_022, name: Abbruchbaggerfahrer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.08_023, name: Seilbaggerfahrer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.08_024, name: Saugbaggerfahrer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.08_025, name: Autokranführer, aliase: [ Autokranfuhrer ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.08_026, name: Raupenkranführer, aliase: [ Raupenkranfuhrer ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.08_027, name: Teleskopkranführer, aliase: [ Teleskopkranfuhrer ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.08_028, name: Betonpumpenfahrer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.08_029, name: Fahrmischerfahrer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.08_030, name: Betonmischerfahrer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.08_031, name: Kipperfahrer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.08_033, name: Dumperfahrer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.08_034, name: Kompaktladerfahrer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.08_035, name: Straßenfräsenfahrer, aliase: [ Strassenfrasenfahrer ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.08_036, name: Grabenfräsenfahrer, aliase: [ Grabenfrasenfahrer ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.08_037, name: Tunnelbohrmaschinenführer, aliase: [ Tunnelbohrmaschinenfuhrer ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.08_038, name: Hebebühnenbediener, aliase: [ Hebebuhnenbediener ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.08_039, name: Hubsteigerfahrer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.08_040, name: Ladekranführer, aliase: [ Ladekranfuhrer ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.08_041, name: Maschinist, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.01.08_042, name: Baumaschinist, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.08_046, name: Schwertransportfahrer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.08_047, name: Baggerfahrer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 07.01.08_048, name: Kranfahrer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 07.01.08_049, name: Staplerfahrer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 07.01.08_050, name: Baumaschinenfahrer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

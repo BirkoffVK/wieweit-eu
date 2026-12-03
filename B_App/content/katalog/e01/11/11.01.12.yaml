@@ -1,0 +1,88 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 11.01.12
+edition: "01"
+gruppe: "11"
+untergruppe: "11.01"
+frage: Nenne eine Impfung.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 11 Gesundheit, Medizin & Körperpflege - prosirena verzija.xlsx#11.01
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne eine Impfung.
+entstanden:
+  aus: 11.01.09
+  prolaz: p1
+antworten:
+  - { code: 11.01.12_047, name: Tuberkulose, aliase: [], pv_monat: 26370, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.12_025, name: Gürtelrose, aliase: [ Herpes Zoster, Gurtelrose ], artikel: Herpes zoster, pv_monat: 13455, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.12_026, name: Herpes Zoster, aliase: [], artikel: Herpes zoster, pv_monat: 13455, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.01.12_032, name: Typhus, aliase: [], pv_monat: 12675, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.12_033, name: Tollwut, aliase: [], pv_monat: 9285, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 11.01.12_002, name: Diphtherie, aliase: [], pv_monat: 9045, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.12_046, name: Pocken, aliase: [], pv_monat: 8625, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.12_007, name: Masern, aliase: [], pv_monat: 8340, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.12_049, name: Milzbrand, aliase: [], pv_monat: 7845, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.12_001, name: Tetanus, aliase: [], pv_monat: 6840, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.12_042, name: Wundstarrkrampf, aliase: [], artikel: Tetanus, pv_monat: 6840, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.12_005, name: Poliomyelitis, aliase: [], pv_monat: 6375, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.01.12_006, name: Kinderlähmung, aliase: [ Poliomyelitis, Polio, Kinderlahmung ], artikel: Poliomyelitis, pv_monat: 6375, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.12_021, name: HPV, aliase: [ Humane Papillomviren ], artikel: Humane Papillomviren, pv_monat: 6240, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 11.01.12_022, name: Humane Papillomviren, aliase: [], pv_monat: 6240, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.01.12_030, name: Cholera, aliase: [], pv_monat: 5820, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.12_016, name: COVID-19, aliase: [], pv_monat: 5760, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.12_010, name: Windpocken, aliase: [ Varizellen ], pv_monat: 5535, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.12_011, name: Varizellen, aliase: [], artikel: Windpocken, pv_monat: 5535, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.01.12_003, name: Pertussis, aliase: [], artikel: Keuchhusten, pv_monat: 4815, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.01.12_004, name: Keuchhusten, aliase: [ Pertussis ], pv_monat: 4815, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.12_014, name: Influenza, aliase: [], pv_monat: 4410, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.01.12_015, name: Grippe, aliase: [ Influenza ], artikel: Influenza, pv_monat: 4410, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 11.01.12_050, name: Chikungunya, aliase: [], artikel: Chikungunyafieber, pv_monat: 3510, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.12_017, name: Pneumokokken, aliase: [], pv_monat: 3225, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.12_008, name: Mumps, aliase: [], pv_monat: 3195, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.12_018, name: Meningokokken, aliase: [], pv_monat: 2970, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.12_057, name: Hepatitis, aliase: [], pv_monat: 2775, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.12_024, name: FSME, aliase: [], artikel: Frühsommer-Meningoenzephalitis, pv_monat: 2670, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 11.01.12_053, name: Zeckenimpfung, aliase: [], artikel: Frühsommer-Meningoenzephalitis, pv_monat: 2670, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.12_031, name: Gelbfieber, aliase: [], pv_monat: 2505, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.12_012, name: Hepatitis B, aliase: [], pv_monat: 2325, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.12_009, name: Röteln, aliase: [ Roteln ], pv_monat: 2145, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.12_013, name: Hepatitis A, aliase: [], pv_monat: 2115, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.12_041, name: Corona-Impfung, aliase: [], artikel: COVID-19-Impfstoff, pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.12_035, name: MMR-Impfung, aliase: [], artikel: MMR-Impfstoff, pv_monat: 1215, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.12_034, name: Japanische Enzephalitis, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.12_045, name: Affenpocken, aliase: [], artikel: Mpox, pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.12_023, name: Rotaviren, aliase: [], artikel: Rotavirus, pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.12_028, name: Haemophilus influenzae Typ b, aliase: [], artikel: Haemophilus influenzae b-Infektion, pv_monat: 450, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.01.12_029, name: Hib, aliase: [ Haemophilus influenzae Typ b ], artikel: Haemophilus influenzae b-Infektion, pv_monat: 450, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 11.01.12_059, name: Schluckimpfung, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.12_037, name: Sechsfachimpfung, aliase: [], artikel: Hexavalenter Impfstoff, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.12_019, name: Meningokokken B, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.12_020, name: Meningokokken C, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.12_027, name: RSV, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.01.12_036, name: MMRV-Impfung, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.12_038, name: Dreifachimpfung, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.12_039, name: Vierfachimpfung, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.12_040, name: Meningokokken ACWY, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.12_043, name: Dengue-Impfung, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.12_044, name: Mpox-Impfung, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.12_048, name: BCG-Impfung, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.12_051, name: Ebola, aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.01.12_052, name: Malaria-Impfung, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.12_054, name: Gebärmutterhalskrebs-Impfung, aliase: [ Gebarmutterhalskrebs-Impfung ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.12_055, name: Lungenentzündung-Impfung, aliase: [ Lungenentzundung-Impfung ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.12_056, name: Hirnhautentzündung-Impfung, aliase: [ Hirnhautentzundung-Impfung ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.12_058, name: Fünffachimpfung, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

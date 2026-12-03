@@ -1,0 +1,144 @@
+// Sprint 52 (razrada 1. 12. 2026): podaci za mod učenja jezika → public/daten/lernen.json (preglednik ga učita tek kad se otvori „Lernen“).
+//   npm run lernen
+// Ulaz (content/lernen/): begriffe.tsv (šifra, vrsta, područje, meaning, napomena „isto kao …“), wortliste_hr.tsv (vidski_par),
+// wortliste_de.tsv / wortliste_hr.tsv (razina, čestoća za redoslijed), schreibweise_<jezik>.tsv (prikaz, lema, krivi zapisi),
+// saetze_<jezik>.tsv (cloze). U podatke ulaze samo šifre koje imaju prikaz i krive zapise u SVA TRI jezika (de, hr, en).
+// Stanica = 20 riječi jedne linije (područja), redom po razini pa čestoći.
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const WEB = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const LERNEN = path.resolve(WEB, "..", "content", "lernen");
+const SPRACHEN = ["de", "hr", "en"];
+const PRO_STATION = 20;
+
+function tsv(datei) {
+  const p = path.join(LERNEN, datei);
+  if (!fs.existsSync(p)) return [];
+  const [kopf, ...zeilen] = fs.readFileSync(p, "utf8").replace(/^﻿/, "").split(/\r?\n/).filter((z) => z.trim());
+  const h = kopf.split("\t");
+  return zeilen.map((z) => Object.fromEntries(z.split("\t").map((v, i) => [h[i], v.trim()])));
+}
+
+const begriffe = tsv("begriffe.tsv");
+const hr = new Map(tsv("wortliste_hr.tsv").map((x) => [x.kod, x]));
+const de = new Map(tsv("wortliste_de.tsv").map((x) => [x.kod, x]));
+const schreib = Object.fromEntries(SPRACHEN.map((s) => [s, new Map(tsv(`schreibweise_${s}.tsv`).map((x) => [x.kod, x]))]));
+const saetze = Object.fromEntries(SPRACHEN.map((s) => [s, tsv(`saetze_${s}.tsv`)]));
+
+// šifre koje se nikad ne nude zajedno: „isto kao W-…“ (begriffe.napomena) i vidski par (wortliste_hr.vidski_par)
+const gleich = new Map();
+const verbinden = (a, b) => {
+  if (!a || !b || a === b) return;
+  for (const [x, y] of [[a, b], [b, a]]) gleich.set(x, [...new Set([...(gleich.get(x) ?? []), y])]);
+};
+for (const b of begriffe) for (const m of (b.napomena ?? "").matchAll(/isto kao (W-\d{2}-\d{4})/g)) verbinden(b.kod, m[1]);
+for (const [kod, x] of hr) verbinden(kod, x.vidski_par);
+
+const RAZINA = { A1: 1, A2: 2, B1: 3, B2: 4 };
+const rang = (kod) => {
+  const r = Math.min(RAZINA[de.get(kod)?.razina] ?? 9, RAZINA[hr.get(kod)?.razina] ?? 9);
+  const c = Math.min(Number(de.get(kod)?.cestoca) || 9, Number(hr.get(kod)?.cestoca) || 9);
+  return r * 10 + c;
+};
+
+const out = [];
+for (const b of begriffe) {
+  if (!SPRACHEN.every((s) => schreib[s].get(b.kod)?.anzeige)) continue;
+  const w = {};
+  const s = {};
+  for (const sp of SPRACHEN) {
+    const x = schreib[sp].get(b.kod);
+    w[sp] = { anzeige: x.anzeige, lemma: x.lemma || x.anzeige, falsch: (x.falsch ?? "").split("|").map((v) => v.trim()).filter(Boolean) };
+    const liste = saetze[sp]
+      .filter((z) => z.kod === b.kod && /\{[^}]+\}/.test(z.satz))
+      .map((z) => ({ satz: z.satz, loesung: z.satz.match(/\{([^}]+)\}/)[1], ablenker: (z.ablenker ?? "").split("|").map((v) => v.trim()).filter(Boolean) }))
+      .filter((z) => z.ablenker.length >= 3);
+    if (liste.length) s[sp] = liste;
+  }
+  out.push({ kod: b.kod, vrsta: b.vrsta, podrucje: b.podrucje, meaning: b.meaning, gleich: gleich.get(b.kod) ?? [], w, s, rang: rang(b.kod) });
+}
+
+// 52-P2b (odluke Kresimira 1. 12. 2026): linija = tema, tarifna zona = razina; stanica = 20 riječi iste zone, redom po čestoći
+const ZONEN = ["A1", "A2", "B1", "B2"];
+const zoneVon = (b) => ZONEN[Math.min(Math.floor(b.rang / 10), 4) - 1] ?? "B2";
+const stationen = [];
+for (const linie of [...new Set(out.map((b) => b.podrucje))].sort()) {
+  let nr = 0;
+  for (const zone of ZONEN) {
+    const kods = out
+      .filter((b) => b.podrucje === linie && zoneVon(b) === zone)
+      .sort((a, b) => a.rang - b.rang || a.kod.localeCompare(b.kod))
+      .map((b) => b.kod);
+    for (let i = 0; i < kods.length; i += PRO_STATION) {
+      nr++;
+      stationen.push({ id: `${linie}-${zone}-${i / PRO_STATION + 1}`, linie, zone, nr, kods: kods.slice(i, i + PRO_STATION), ort: {} });
+    }
+  }
+}
+
+// Gradovi ciljne zemlje: linija = put kroz željezničku mrežu (danas samo Njemačka – data/spiel.json, glavna igra de).
+// Svaka linija kreće iz drugog velikog grada i vozi što ravnije; kad nema neposjećenog susjeda, najkraćim putem do
+// najbližeg neposjećenog (ti gradovi su opet stanice – presjedališta). Isti grad smije biti na više linija.
+function linienOrte(netz, anzahl, startIdx) {
+  const st = Object.fromEntries(netz.orte.map((o) => [o.id, o]));
+  const nb = {};
+  for (const [a, b] of netz.kanten) (nb[a] ??= []).push(b), (nb[b] ??= []).push(a);
+  const starts = netz.orte.filter((o) => o.typ === "metropole" || o.typ === "grossstadt").map((o) => o.id);
+  let akt = starts[(startIdx * 7) % starts.length];
+  const weg = [akt];
+  const besucht = new Set(weg);
+  let richtung = null;
+  while (weg.length < anzahl) {
+    const frei = (nb[akt] ?? []).filter((x) => !besucht.has(x));
+    let naechste;
+    if (frei.length) {
+      const wert = (x) => {
+        const dx = st[x].x - st[akt].x, dy = st[x].y - st[akt].y;
+        return richtung ? (dx * richtung[0] + dy * richtung[1]) / (Math.hypot(dx, dy) || 1) : -Math.hypot(dx, dy);
+      };
+      naechste = [frei.sort((a, b) => wert(b) - wert(a))[0]];
+    } else {
+      // BFS do najbližeg neposjećenog
+      const prev = { [akt]: null };
+      const q = [akt];
+      let ziel = null;
+      while (q.length && !ziel) {
+        const x = q.shift();
+        for (const y of nb[x] ?? []) if (!(y in prev)) { prev[y] = x; if (!besucht.has(y)) { ziel = y; break; } q.push(y); }
+      }
+      if (!ziel) besucht.clear(), (ziel = (nb[akt] ?? [akt])[0]);
+      naechste = [];
+      for (let x = ziel; x && x !== akt; x = prev[x]) naechste.unshift(x);
+    }
+    for (const x of naechste) {
+      if (weg.length >= anzahl) break;
+      richtung = [st[x].x - st[akt].x, st[x].y - st[akt].y];
+      const l = Math.hypot(...richtung) || 1;
+      richtung = [richtung[0] / l, richtung[1] / l];
+      weg.push(x);
+      besucht.add(x);
+      akt = x;
+    }
+  }
+  return weg;
+}
+const spielDatei = path.join(WEB, "data", "spiel.json");
+if (fs.existsSync(spielDatei)) {
+  const netz = JSON.parse(fs.readFileSync(spielDatei, "utf8")).netz;
+  [...new Set(stationen.map((s) => s.linie))].forEach((linie, i) => {
+    const sl = stationen.filter((s) => s.linie === linie);
+    linienOrte(netz, sl.length, i).forEach((ort, k) => (sl[k].ort.de = ort));
+  });
+}
+
+const daten = {
+  linien: [...new Set(stationen.map((s) => s.linie))].map((id) => ({ id })),
+  stationen,
+  begriffe: out.map(({ rang, podrucje, ...b }) => b),
+};
+fs.mkdirSync(path.join(WEB, "public", "daten"), { recursive: true });
+fs.writeFileSync(path.join(WEB, "public", "daten", "lernen.json"), JSON.stringify(daten));
+const mitSatz = Object.fromEntries(SPRACHEN.map((sp) => [sp, out.filter((b) => b.s[sp]).length]));
+console.log(`lernen: ${out.length} riječi, ${stationen.length} stanica, s rečenicama ${JSON.stringify(mitSatz)} → public/daten/lernen.json`);

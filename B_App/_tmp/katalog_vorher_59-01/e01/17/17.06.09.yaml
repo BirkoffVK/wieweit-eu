@@ -1,0 +1,90 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 17.06.09
+edition: "01"
+gruppe: "17"
+untergruppe: "17.06"
+frage: Was passiert in der Natur im Herbst?
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 17 Traditionen, Feste & Jahreszeiten - prosirena verzija.xlsx#17.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Was passiert in der Natur im Herbst?
+antworten:
+  - { code: 17.06.09_004, name: Kranichzug, aliase: [], artikel: Kranich, pv_monat: 8580, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 17.06.09_005, name: Nebel, aliase: [], pv_monat: 2100, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.09_039, name: Altweibersommer, aliase: [], pv_monat: 2100, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.09_003, name: Vogelzug, aliase: [ Vögel fliegen nach Süden ], pv_monat: 1695, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.09_061, name: Nieselregen, aliase: [], artikel: Regen, pv_monat: 1695, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.06.09_041, name: Wind, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.09_060, name: Raureif, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.06.09_027, name: Sturm, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.09_064, name: Goldener Herbst, aliase: [], artikel: Goldener Oktober, pv_monat: 795, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.06.09_028, name: Reifbildung, aliase: [], artikel: Reif (Niederschlag), pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.09_031, name: Hirschbrunft, aliase: [ Brunftzeit ], artikel: Brunft, pv_monat: 630, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 17.06.09_037, name: Morgentau, aliase: [ Tau ], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.09_011, name: Weinlese, aliase: [], artikel: Traubenlese, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.09_030, name: Erntezeit, aliase: [], artikel: Ernte, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.09_058, name: Ernte, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.06.09_001, name: Laubfall, aliase: [ Bäume verlieren Blätter ], artikel: Abszission, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.09_043, name: Bodenfrost, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.09_056, name: Bunte Blätter, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.06.09_002, name: Blätterverfärbung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.09_006, name: Morgenfrost, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.09_007, name: Temperaturabfall, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.09_008, name: Kürbisreife, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.09_009, name: Apfelernte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.09_010, name: Birnenernte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.09_012, name: Nussernte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.09_013, name: Kastanienfall, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.09_014, name: Eicheln fallen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.09_015, name: Pilzwachstum, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.09_016, name: Tiere sammeln Vorräte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.09_017, name: Winterschlafvorbereitung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.09_018, name: Winterfellbildung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.09_019, name: Tage werden kürzer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.09_020, name: Sonnenuntergang früher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.09_021, name: Blätter welken, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.09_022, name: Bäume verlieren Blätter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 17.06.09_023, name: Vögel fliegen nach Süden, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 17.06.09_024, name: Igel suchen Winterquartier, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.09_025, name: Eichhörnchen sammeln Nüsse, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.09_026, name: Regenwetter, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.06.09_029, name: Drachenwind, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 17.06.09_032, name: Kartoffelernte, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.06.09_033, name: Maisernte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.09_034, name: Zuckerrübenernte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.09_035, name: Bucheckern fallen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.09_036, name: Hagebutten reifen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.09_038, name: Spinnennetze glänzen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.09_040, name: Herbststurm, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.09_042, name: Erster Schnee, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.09_044, name: Nächte werden länger, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.09_045, name: Winterschlaf beginnt, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.09_046, name: Fledermäuse suchen Quartier, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.09_047, name: Pflanzen verwelken, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.09_048, name: Samen verbreiten sich, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.09_049, name: Bäume werden kahl, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.09_050, name: Kastanien reifen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.09_051, name: Walnüsse fallen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.09_052, name: Gänse ziehen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.09_053, name: Schwalben ziehen ab, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.09_054, name: Kühle Abende, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.09_055, name: Goldenes Licht, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.09_057, name: Äpfel fallen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 17.06.09_059, name: Kälter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 17.06.09_062, name: Laubteppich, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 17.06.09_063, name: Pfützen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

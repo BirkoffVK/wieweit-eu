@@ -1,0 +1,88 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 12.06.07
+edition: "01"
+gruppe: "12"
+untergruppe: "12.06"
+frage: Was setzte man sich früher historisch auf den Kopf?
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 12 Kleidung, Schuhe & Mode - prosirena verzija.xlsx#12.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Was setzte man sich früher historisch auf den Kopf?
+antworten:
+  - { code: 12.06.07_042, name: Eisenhut, aliase: [], pv_monat: 5685, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.07_002, name: Pickelhaube, aliase: [], pv_monat: 3090, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.07_016, name: Phrygische Mütze, aliase: [ Phrygische Mutze ], pv_monat: 2790, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 12.06.07_014, name: Tiara, aliase: [], pv_monat: 2730, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.07_039, name: Papstkrone, aliase: [], artikel: Tiara, pv_monat: 2730, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.07_046, name: Tschako, aliase: [], pv_monat: 2670, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.07_009, name: Stahlhelm, aliase: [], pv_monat: 2220, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.07_036, name: Barett, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.07_013, name: Mitra, aliase: [], pv_monat: 1905, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.07_006, name: Melone, aliase: [], pv_monat: 1560, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.07_017, name: Lorbeerkranz, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.07_060, name: Hut, aliase: [], pv_monat: 1305, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.06.07_044, name: Kettenhaube, aliase: [], artikel: Kettenrüstung, pv_monat: 1185, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.07_001, name: Krone, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.07_051, name: Schlafmütze, aliase: [ Schlafmutze ], artikel: Nachtmütze, pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.07_003, name: Dreispitz, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.07_037, name: Birett, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.07_047, name: Käppi, aliase: [ Kappi ], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.07_015, name: Diadem, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.07_026, name: Allongeperücke, aliase: [ Allongeperucke ], pv_monat: 1005, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.07_025, name: Perücke, aliase: [ Perucke ], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.07_007, name: Haube, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.07_061, name: Helm, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.06.07_040, name: Topfhelm, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.07_018, name: Napoleonhut, aliase: [], artikel: Zweispitz (Hut), pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.07_031, name: Schleier, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.07_033, name: Hennin, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.07_022, name: Wikingerhelm, aliase: [], artikel: Vendelhelm, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.07_043, name: Morion, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.07_012, name: Schlapphut, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.07_049, name: Tropenhelm, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.07_032, name: Gebende, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.07_030, name: Bundhaube, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.07_057, name: Federschmuck, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.07_021, name: Haarnetz, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.07_056, name: Kopfputz, aliase: [], artikel: Kopfschmuck, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.06.07_004, name: Zweispitz, aliase: [ Bicorn ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.06.07_005, name: Zylinder, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.06.07_008, name: Ritterhelm, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.07_010, name: Federhut, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.07_011, name: Renaissancebarett, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.07_019, name: Bicorn, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 12.06.07_020, name: Chaperon, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.06.07_023, name: Tudorhaube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.07_024, name: Kokoschnik, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 12.06.07_027, name: Puderperücke, aliase: [ Puderperucke ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.07_028, name: Zopfperücke, aliase: [ Zopfperucke ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.07_029, name: Gugel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.06.07_034, name: Spitzhut, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.06.07_035, name: Kegelhut, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.06.07_038, name: Kardinalskappe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.07_041, name: Visierhelm, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.07_045, name: Bärenfellmütze, aliase: [ Barenfellmutze ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.06.07_048, name: Schiffchen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.06.07_050, name: Korkhelm, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.07_052, name: Nachthaube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.07_053, name: Spitzenhaube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.07_054, name: Trachtenhaube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.07_055, name: Goldhaube, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.06.07_058, name: Nemes, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.06.07_059, name: Kriegshelm, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.06.07_062, name: Römerhelm, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

@@ -1,0 +1,119 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 06.04.07
+edition: "01"
+gruppe: "06"
+untergruppe: "06.04"
+frage: Nenne ein Verbindungselement im Holzbau (z. B. Winkel, Balkenschuh).
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 06 Handwerk, Bau & Renovierung - prosirena verzija.xlsx#06.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 4
+frage_quelle: Nenne ein Verbindungselement im Holzbau (z. B. Winkel, Balkenschuh).
+antworten:
+  - { code: 06.04.07_033, name: Holzschraube, aliase: [], artikel: Schraube, pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.07_039, name: Schlossschraube, aliase: [], artikel: Schraube, pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.07_082, name: Schraube, aliase: [], pv_monat: 1860, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.04.07_037, name: Gewindestange, aliase: [], artikel: Gewinde, pv_monat: 1605, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.07_084, name: Winkel, aliase: [], pv_monat: 1485, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.04.07_006, name: Holzverbinder, aliase: [], artikel: Holzverbindung, pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.07_057, name: Stabdübel, aliase: [ Stabdubel ], artikel: Dübel, pv_monat: 1185, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.07_083, name: Dübel, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.04.07_092, name: Überblattung, aliase: [], artikel: Holzverbindung, pv_monat: 1185, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.04.07_074, name: Holzleim, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.07_063, name: Kammnagel, aliase: [], artikel: Nagel, pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.07_064, name: Ankernagel, aliase: [], artikel: Nagel, pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.07_081, name: Nagel, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.04.07_088, name: Nut und Feder, aliase: [], artikel: Nut-Feder-Verbindung, pv_monat: 750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.04.07_010, name: Balkenanker, aliase: [], artikel: Anker (Bauwesen), pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.07_019, name: Zuganker, aliase: [], artikel: Anker (Bauwesen), pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.07_086, name: Verzapfung, aliase: [], artikel: Zapfenverbindung, pv_monat: 465, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.04.07_087, name: Zapfenverbindung, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.04.07_025, name: Holzdübel, aliase: [ Holzdubel ], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.07_027, name: Flachdübel, aliase: [ Flachdubel ], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.07_028, name: Lamello, aliase: [], artikel: Flachdübel, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.07_076, name: Keil, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.07_073, name: Spannschloss, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.07_020, name: Windrispenband, aliase: [], artikel: Lochband, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.07_049, name: Korpusverbinder, aliase: [], artikel: Verbindungsbeschlag, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.07_051, name: Nagelblech, aliase: [], artikel: Lochband, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.07_091, name: Lochband, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.04.07_018, name: Lochblech, aliase: [], artikel: Lochplatte (Halbzeug), pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.07_066, name: T-Verbinder, aliase: [], artikel: Kabelabzweiger, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.07_001, name: Winkelverbinder, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.07_011, name: Sparrenpfettenanker, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.07_041, name: Pfostenträger, aliase: [ Pfostentrager ], artikel: Pfostenschuh, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.07_042, name: Pfostenschuh, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.07_002, name: Montagewinkel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_003, name: Lochwinkel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_004, name: Stuhlwinkel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_005, name: Schwerlastwinkel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_007, name: Balkenschuh, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_008, name: Balkenträger, aliase: [ Balkentrager ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_009, name: Balkenverbinder, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_012, name: Sparrenanker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_013, name: Pfettenanker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_014, name: Lochplatte, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.04.07_015, name: Nagelplatte, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.04.07_016, name: Verbinderplatte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_017, name: Flachverbinder, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_021, name: Windrispenbandspanner, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_022, name: Gerberverbinder, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_023, name: Kreuzverbinder, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_024, name: Kammplatte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_026, name: Runddübel, aliase: [ Runddubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_029, name: Domino-Verbinder, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_030, name: Zapfen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.04.07_031, name: Holznagel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 06.04.07_032, name: Schwalbenschwanzverbinder, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 06.04.07_034, name: Vollgewindeschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_035, name: Tellerkopfschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_036, name: Konstruktionsschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_038, name: Bolzen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.04.07_040, name: Balkenbolzen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_043, name: Stützenfuß, aliase: [ Stutzenfuss ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_044, name: Stützenanker, aliase: [ Stutzenanker ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_045, name: Stahlwinkel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_046, name: Möbelverbinder, aliase: [ Mobelverbinder ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_047, name: Exzenterverbinder, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.04.07_048, name: Arbeitsplattenverbinder, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_050, name: Schlitzblech, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_052, name: H-Anker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_053, name: U-Pfostenträger, aliase: [ U-Pfostentrager ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_054, name: Einschlagbodenhülse, aliase: [ Einschlagbodenhulse ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_055, name: Bodenhülse, aliase: [ Bodenhulse ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_056, name: Aufschraubhülse, aliase: [ Aufschraubhulse ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_058, name: Passbolzen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_059, name: Ringdübel, aliase: [ Ringdubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_060, name: Einpressdübel, aliase: [ Einpressdubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_061, name: Bulldog-Dübel, aliase: [ Bulldog-Dubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_062, name: Scheibendübel, aliase: [ Scheibendubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_065, name: Sparrennagel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_067, name: L-Verbinder, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_068, name: Eckverbinder, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_069, name: Firstverbinder, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_070, name: Pfettenschuh, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_071, name: Säulenschuh, aliase: [ Saulenschuh ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_072, name: Zugstange, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_075, name: Fremdfeder, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_077, name: Holzkeil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_078, name: Minifix, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_079, name: Rastex, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_080, name: Bettbeschlag, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.07_085, name: Klammer, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.04.07_089, name: Metallwinkel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 06.04.07_090, name: Eckwinkel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 06.04.07_093, name: Schwalbenschwanz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

@@ -1,0 +1,104 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 24.06.09
+edition: "01"
+gruppe: "24"
+untergruppe: "24.06"
+frage: Nenne ein geflügeltes Wort oder ein berühmtes Zitat.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-08
+    spiel: de
+    tag: 23
+status_katalog: Spremno
+quelle: 24 Sprache, Literatur & Redewendungen - prosirena verzija.xlsx#24.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne ein geflügeltes Wort oder ein berühmtes Zitat.
+antworten:
+  - { code: 24.06.09_010, name: Mehr Licht, aliase: [], artikel: Johann Wolfgang von Goethe, pv_monat: 39885, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 24.06.09_017, name: Einigkeit und Recht und Freiheit, aliase: [], artikel: Deutsche Nationalhymne, pv_monat: 13575, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.06.09_028, name: Die Gedanken sind frei, aliase: [], pv_monat: 13350, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.06.09_059, name: Memento mori, aliase: [], pv_monat: 5520, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.06.09_025, name: Alles fließt, aliase: [], artikel: Panta rhei, pv_monat: 4005, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.06.09_060, name: Per aspera ad astra, aliase: [], pv_monat: 3630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.06.09_039, name: "Ich weiß, dass ich nichts weiß", aliase: [ Ich weiss, dass ich nichts weiss ], pv_monat: 3615, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.06.09_002, name: "Ich denke, also bin ich", aliase: [ Cogito ergo sum ], artikel: Cogito ergo sum, pv_monat: 3420, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.06.09_024, name: Cogito ergo sum, aliase: [], pv_monat: 3420, pv_quelle: wiki, status: Neaktivno }
+  - { code: 24.06.09_013, name: "Die Geister, die ich rief", aliase: [], artikel: "Die Geister, die ich rief …", pv_monat: 3240, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.06.09_027, name: Sapere aude, aliase: [], pv_monat: 3105, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.06.09_007, name: Carpe diem, aliase: [], pv_monat: 2775, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.06.09_041, name: I have a dream, aliase: [], artikel: I Have a Dream, pv_monat: 2670, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.06.09_052, name: Alea iacta est, aliase: [], pv_monat: 2550, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.06.09_067, name: Ich bin dann mal weg, aliase: [], pv_monat: 2310, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.06.09_014, name: Ich bin ein Berliner, aliase: [], pv_monat: 2190, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.06.09_020, name: Der Zweck heiligt die Mittel, aliase: [], artikel: Liste geflügelter Worte/D, pv_monat: 2175, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.06.09_050, name: Das also war des Pudels Kern, aliase: [], artikel: Liste geflügelter Worte/D, pv_monat: 2175, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.06.09_056, name: Der Staat bin ich, aliase: [], artikel: Liste geflügelter Worte/D, pv_monat: 2175, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.06.09_026, name: Erkenne dich selbst, aliase: [], artikel: Gnothi seauton, pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.06.09_006, name: "Veni, vidi, vici", aliase: [ Ich kam, ich sah, ich siegte ], pv_monat: 1635, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.06.09_058, name: Panem et circenses, aliase: [], pv_monat: 1605, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.06.09_073, name: "Freiheit, Gleichheit, Brüderlichkeit", aliase: [], pv_monat: 1530, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.06.09_019, name: Der Mensch ist dem Menschen ein Wolf, aliase: [], artikel: Homo homini lupus, pv_monat: 1515, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.06.09_040, name: "Niemand hat die Absicht, eine Mauer zu errichten", aliase: [], artikel: Liste geflügelter Worte/N, pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.06.09_015, name: Wir schaffen das, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.06.09_022, name: "Et tu, Brute", aliase: [], artikel: Liste lateinischer Phrasen/E, pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.06.09_061, name: Errare humanum est, aliase: [], artikel: Liste lateinischer Phrasen/E, pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.06.09_068, name: Mehr Demokratie wagen, aliase: [], artikel: Liste geflügelter Worte/M, pv_monat: 840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.06.09_044, name: "Houston, wir haben ein Problem", aliase: [], artikel: "Houston, wir haben ein Problem!", pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.06.09_049, name: Gott würfelt nicht, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.06.09_018, name: Freiheit ist immer Freiheit der Andersdenkenden, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.06.09_004, name: Wissen ist Macht, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.06.09_016, name: Wir sind das Volk, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.06.09_057, name: Nach uns die Sintflut, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.06.09_051, name: In vino veritas, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.06.09_042, name: Yes we can, aliase: [], artikel: Yes We Can, pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.06.09_069, name: Wir sind Papst, aliase: [], artikel: Wir sind Papst!, pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.06.09_074, name: Alle Menschen werden Brüder, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.06.09_031, name: Im Anfang war das Wort, aliase: [], artikel: Liste griechischer Phrasen/Epsilon, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.06.09_046, name: Der Ball ist rund, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.06.09_021, name: Die Zeit ist aus den Fugen, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.06.09_001, name: Sein oder Nichtsein, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.06.09_003, name: Der Weg ist das Ziel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.06.09_005, name: Die Würfel sind gefallen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.06.09_008, name: Der Rubikon ist überschritten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.06.09_009, name: Und sie bewegt sich doch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.06.09_011, name: "Hier stehe ich, ich kann nicht anders", aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.06.09_012, name: "Es irrt der Mensch, solang er strebt", aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.06.09_023, name: "Ich kam, ich sah, ich siegte", aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 24.06.09_029, name: Alles hat seine Zeit, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.06.09_030, name: "Was du nicht willst, das man dir tu", aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.06.09_032, name: Der Rest ist Schweigen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.06.09_033, name: Die Welt ist eine Bühne, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.06.09_034, name: Die Wahrheit liegt irgendwo da draußen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.06.09_035, name: Möge die Macht mit dir sein, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.06.09_036, name: "Hasta la vista, baby", aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.06.09_037, name: Ich liebe den Geruch von Napalm am Morgen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.06.09_038, name: "Schau mir in die Augen, Kleines", aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 24.06.09_043, name: Ein kleiner Schritt für einen Menschen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.06.09_045, name: Nach dem Spiel ist vor dem Spiel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.06.09_047, name: Man sieht nur mit dem Herzen gut, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.06.09_048, name: "Zwei Dinge sind unendlich, das Universum und die menschliche Dummheit", aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.06.09_053, name: Es werde Licht, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 24.06.09_054, name: Ein Königreich für ein Pferd, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 24.06.09_055, name: Die Würde des Menschen ist unantastbar, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 24.06.09_062, name: Tempus fugit, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 24.06.09_063, name: "Mein Name ist Bond, James Bond", aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 24.06.09_064, name: "Elementar, mein lieber Watson", aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 24.06.09_065, name: Ich komme wieder, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 24.06.09_066, name: Flasche leer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 24.06.09_070, name: Das Leben ist wie eine Schachtel Pralinen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 24.06.09_071, name: Tear down this wall, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 24.06.09_072, name: Nichts ist so beständig wie der Wandel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

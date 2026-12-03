@@ -1,0 +1,78 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 07.04.10
+edition: "01"
+gruppe: "07"
+untergruppe: "07.04"
+frage: Nenne einen Beruf im Gerichtssaal.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 07 Berufe & Arbeitswelt - prosirena verzija.xlsx#07.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne einen Beruf im Gerichtssaal.
+antworten:
+  - { code: 07.04.10_003, name: Rechtsanwalt, aliase: [], pv_monat: 2445, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.10_002, name: Staatsanwalt, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.10_040, name: Rechtsmediziner, aliase: [], artikel: Rechtsmedizin, pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.10_010, name: Rechtspfleger, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.10_001, name: Richter, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.10_017, name: Amtsrichter, aliase: [], artikel: Richter, pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.10_050, name: Wachtmeister, aliase: [], pv_monat: 1035, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.04.10_008, name: Sachverständiger, aliase: [ Sachverstandiger ], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.10_039, name: Gutachter, aliase: [], artikel: Sachverständiger, pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.10_046, name: Rechtsreferendar, aliase: [], artikel: Rechtsreferendariat, pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.10_031, name: Oberstaatsanwalt, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.10_036, name: Justizvollzugsbeamter, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.10_005, name: Protokollführer, aliase: [ Protokollfuhrer ], artikel: Protokoll (Niederschrift), pv_monat: 525, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.10_052, name: Protokollant, aliase: [], artikel: Protokoll (Niederschrift), pv_monat: 525, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.04.10_030, name: Amtsanwalt, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.10_048, name: Gerichtsschreiber, aliase: [], artikel: Schreiber, pv_monat: 435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.04.10_035, name: Justizwachtmeister, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.10_027, name: Pflichtverteidiger, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.10_044, name: Verfahrensbeistand, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.10_047, name: Anwalt, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.04.10_023, name: Arbeitsrichter, aliase: [], artikel: Arbeitsgericht, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.10_049, name: Schriftführer, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.04.10_043, name: Jugendgerichtshilfe, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.10_009, name: Gerichtsvollzieher, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.10_038, name: Gerichtszeichner, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.10_021, name: Familienrichter, aliase: [], artikel: Familiengericht (Deutschland), pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.10_032, name: Urkundsbeamter, aliase: [], artikel: Urkundsperson, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.10_006, name: Justizfachangestellter, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.10_037, name: Gerichtsreporter, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.10_007, name: Gerichtsdolmetscher, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.10_015, name: Vorsitzender Richter, aliase: [], artikel: Kollegialgericht, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.10_018, name: Landrichter, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.10_022, name: Jugendrichter, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.10_045, name: Gebärdensprachdolmetscher, aliase: [ Gebardensprachdolmetscher ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.04.10_004, name: Verteidiger, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.04.10_011, name: Schöffe, aliase: [ Schoffe ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 07.04.10_012, name: Gerichtsbediensteter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.04.10_013, name: Sitzungsvertreter der Staatsanwaltschaft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.04.10_014, name: Gerichtswachtmeister, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 07.04.10_016, name: Beisitzender Richter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.04.10_019, name: Oberlandesrichter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.04.10_020, name: Bundesrichter, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.04.10_024, name: Sozialrichter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.04.10_025, name: Verwaltungsrichter, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.04.10_026, name: Strafverteidiger, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.04.10_028, name: Nebenklagevertreter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.04.10_029, name: Opferanwalt, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.04.10_033, name: Geschäftsstellenbeamter, aliase: [ Geschaftsstellenbeamter ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.04.10_034, name: Justizsekretär, aliase: [ Justizsekretar ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.04.10_041, name: Gerichtspsychiater, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.04.10_042, name: Gerichtspsychologe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.04.10_051, name: Justizbeamter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

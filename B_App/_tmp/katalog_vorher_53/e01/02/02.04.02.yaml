@@ -1,0 +1,96 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 02.04.02
+edition: "01"
+gruppe: "02"
+untergruppe: "02.04"
+frage: Nenne eine griechische Insel.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 02 DACH-Nachbarn & Europa - prosirena verzija.xlsx#02.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 8
+frage_quelle: Nenne eine griechische Insel.
+antworten:
+  - { code: 02.04.02_001, name: Kreta, aliase: [], pv_monat: 25800, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.02_003, name: Korfu, aliase: [], pv_monat: 13650, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.02_002, name: Rhodos, aliase: [], pv_monat: 12600, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.02_004, name: Kos, aliase: [], pv_monat: 8415, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.02_006, name: Santorin, aliase: [ Santorini, Thira ], pv_monat: 7470, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.02_005, name: Zakynthos, aliase: [], pv_monat: 5265, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.02_018, name: Euböa, aliase: [ Euboa ], pv_monat: 3540, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.02_014, name: Kefalonia, aliase: [], pv_monat: 3345, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.02_010, name: Lesbos, aliase: [], pv_monat: 2820, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.04.02_007, name: Mykonos, aliase: [], pv_monat: 2715, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.02_011, name: Samos, aliase: [], pv_monat: 2685, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.02_008, name: Naxos, aliase: [], pv_monat: 2550, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.02_022, name: Karpathos, aliase: [], pv_monat: 2370, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.02_021, name: Ikaria, aliase: [], pv_monat: 2310, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.02_019, name: Ägina, aliase: [ Agina ], pv_monat: 2190, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.02_028, name: Symi, aliase: [], pv_monat: 2055, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.02_031, name: Delos, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.04.02_015, name: Thasos, aliase: [], pv_monat: 1935, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.02_013, name: Lefkada, aliase: [], pv_monat: 1845, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.02_023, name: Milos, aliase: [], pv_monat: 1845, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.02_026, name: Kalymnos, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.02_012, name: Chios, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.02_025, name: Patmos, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.02_035, name: Kythira, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.02_016, name: Skiathos, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.02_009, name: Paros, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.02_034, name: Lemnos, aliase: [], artikel: Limnos, pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.02_032, name: Amorgos, aliase: [], pv_monat: 1035, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.02_017, name: Skopelos, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.02_033, name: Samothraki, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.02_027, name: Leros, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.02_037, name: Paxos, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.02_029, name: Tinos, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.02_024, name: Ios, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.02_038, name: Antipaxos, aliase: [], artikel: Andipaxos, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.02_020, name: Hydra, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.04.02_030, name: Andros, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.04.02_036, name: Poros, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.04.02_039, name: Syros, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.02_040, name: Sifnos, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.02_041, name: Serifos, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.02_042, name: Folegandros, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.02_043, name: Kea, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.02_044, name: Kythnos, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.02_045, name: Antiparos, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.02_046, name: Anafi, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.02_047, name: Sikinos, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.02_048, name: Kimolos, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.02_049, name: Koufonisia, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.02_050, name: Ithaka, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.02_051, name: Meganisi, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.02_052, name: Alonnisos, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.02_053, name: Skyros, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.02_054, name: Spetses, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.02_055, name: Salamis, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.02_056, name: Agistri, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.02_057, name: Astypalea, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.02_058, name: Nisyros, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.02_059, name: Tilos, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.02_060, name: Halki, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.02_061, name: Kassos, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.02_062, name: Kastelorizo, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.02_063, name: Lipsi, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.02_064, name: Fourni, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.02_065, name: Psara, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.02_066, name: Inousses, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.02_067, name: Gavdos, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.02_068, name: Elafonisos, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.02_069, name: Chrysi, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.02_070, name: Spinalonga, aliase: [], pv_monat: null, status: Aktivno }

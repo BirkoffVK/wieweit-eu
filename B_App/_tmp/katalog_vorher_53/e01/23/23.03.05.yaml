@@ -1,0 +1,49 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 23.03.05
+edition: "01"
+gruppe: "23"
+untergruppe: "23.03"
+frage: Nenne eine bekannte Institution der Europäischen Union.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 23 Politik & Geschichte - prosirena verzija.xlsx#23.03
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 6
+frage_quelle: Nenne eine bekannte Institution der Europäischen Union.
+antworten:
+  - { code: 23.03.05_001, name: Europäisches Parlament, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 23.03.05_002, name: Europäische Kommission, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 23.03.05_003, name: Rat der Europäischen Union, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 23.03.05_004, name: Europäischer Rat, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 23.03.05_005, name: Gerichtshof der Europäischen Union, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 23.03.05_006, name: Europäische Zentralbank, aliase: [ EZB ], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 23.03.05_007, name: Europäischer Rechnungshof, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 23.03.05_008, name: Europäischer Wirtschafts- und Sozialausschuss, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 23.03.05_009, name: Europäischer Ausschuss der Regionen, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 23.03.05_010, name: Europäische Investitionsbank, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 23.03.05_011, name: Europäischer Bürgerbeauftragter, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 23.03.05_012, name: Europäischer Datenschutzbeauftragter, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 23.03.05_013, name: Europäischer Auswärtiger Dienst, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 23.03.05_014, name: Europäische Staatsanwaltschaft, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 23.03.05_015, name: Frontex, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 23.03.05_016, name: Europol, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 23.03.05_017, name: Eurojust, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 23.03.05_018, name: Europäische Arzneimittel-Agentur, aliase: [ EMA ], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 23.03.05_019, name: Europäische Umweltagentur, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 23.03.05_020, name: Europäische Bankenaufsichtsbehörde, aliase: [ EBA ], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 23.03.05_021, name: Europäische Chemikalienagentur, aliase: [ ECHA ], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 23.03.05_022, name: OLAF, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 23.03.05_023, name: Eurostat, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }

@@ -1,0 +1,35 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 19.02.06
+edition: "01"
+gruppe: "19"
+untergruppe: "19.02"
+frage: Nenne eine Schanze oder einen Ort der Vierschanzentournee.
+grenzen: null
+bereich: null
+typ: null
+komplett: true
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 19 Sportarten, Olympia & Wettkämpfe - prosirena verzija.xlsx#19.02
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 6
+frage_quelle: Nenne eine Schanze oder einen Ort der Vierschanzentournee.
+kurzliste: true
+antworten:
+  - { code: 19.02.06_001, name: Oberstdorf, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 19.02.06_002, name: Garmisch-Partenkirchen, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 19.02.06_003, name: Innsbruck, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 19.02.06_004, name: Bischofshofen, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 19.02.06_005, name: Schattenbergschanze, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 19.02.06_006, name: Große Olympiaschanze, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 19.02.06_007, name: Bergiselschanze, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 19.02.06_008, name: Paul-Außerleitner-Schanze, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang, jackpot: true }

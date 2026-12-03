@@ -1,0 +1,98 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 03.04.10
+edition: "01"
+gruppe: "03"
+untergruppe: "03.04"
+frage: Nenne ein deutsches Insel- oder Sportflugfeld.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 03 Verkehr, Bahn & Autobahn - prosirena verzija.xlsx#03.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 2
+frage_quelle: Nenne ein deutsches Insel- oder Sportflugfeld.
+antworten:
+  - { code: 03.04.10_008, name: Flughafen Sylt, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.10_007, name: Flugplatz Helgoland-Düne, aliase: [ Flugplatz Helgoland-Dune ], pv_monat: 765, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 03.04.10_024, name: Flugplatz Schönhagen, aliase: [ Flugplatz Schonhagen ], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.10_017, name: Flugplatz Barth, aliase: [], artikel: Flughafen Barth, pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.10_023, name: Flugplatz Egelsbach, aliase: [], artikel: Flugplatz Frankfurt-Egelsbach, pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.10_029, name: Flugplatz Augsburg, aliase: [], pv_monat: 525, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.10_021, name: Flugplatz Bonn-Hangelar, aliase: [], artikel: Flugplatz Bonn/Hangelar, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.10_014, name: Flugplatz Peenemünde, aliase: [ Flugplatz Peenemunde ], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.10_027, name: Flugplatz Oberschleißheim, aliase: [], artikel: Flugplatz Schleißheim, pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.10_022, name: Flugplatz Aachen-Merzbrück, aliase: [ Flugplatz Aachen-Merzbruck ], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.10_032, name: Flugplatz Speyer, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.10_019, name: Flugplatz Husum-Schwesing, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.10_025, name: Flugplatz Strausberg, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.10_003, name: Flugplatz Borkum, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.10_015, name: Flugplatz Rügen, aliase: [ Flugplatz Rugen ], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.10_028, name: Flugplatz Jesenwang, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.10_001, name: Flugplatz Juist, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.10_002, name: Flugplatz Norderney, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.10_005, name: Flugplatz Langeoog, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.10_004, name: Flugplatz Wangerooge, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.10_006, name: Flugplatz Baltrum, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.10_012, name: Flugplatz Wyk auf Föhr, aliase: [ Flugplatz Wyk auf Fohr ], pv_monat: 120, pv_quelle: wiki, status: Neaktivno }
+  - { code: 03.04.10_018, name: Flugplatz Anklam, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.10_020, name: Flugplatz Heide-Büsum, aliase: [ Flugplatz Heide-Busum, Flugplatz Büsum, Flugplatz Busum ], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.10_030, name: Flugplatz Tannheim, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.10_026, name: Flugplatz Saarmund, aliase: [], pv_monat: 75, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.10_010, name: Flugplatz Pellworm, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 03.04.10_011, name: Flugplatz St. Peter-Ording, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.04.10_009, name: Flugplatz Föhr, aliase: [ Flugplatz Fohr, Flugplatz Wyk auf Föhr, Flugplatz Wyk auf Fohr ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.04.10_013, name: Flugplatz Büsum, aliase: [ Flugplatz Busum ], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 03.04.10_016, name: Flugplatz Heringsdorf, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.04.10_031, name: Flugplatz Friedrichshafen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.04.10_033, name: Flugplatz Harle, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.10_034, name: Flugplatz Norddeich, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.10_035, name: Flugplatz Leer-Papenburg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.10_036, name: Flugplatz Wilhelmshaven, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.10_037, name: Flugplatz Cuxhaven/Nordholz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.10_038, name: Flugplatz Uetersen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.10_039, name: Flugplatz Itzehoe, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.10_040, name: Flugplatz Flensburg-Schäferhaus, aliase: [ Flugplatz Flensburg-Schaferhaus ], pv_monat: null, status: Aktivno }
+  - { code: 03.04.10_041, name: Flugplatz Hartenholm, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.10_042, name: Flugplatz Fehmarn-Neujellingsdorf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.10_043, name: Flugplatz Wasserkuppe, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.10_044, name: Flugplatz Hahnweide, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.10_045, name: Flugplatz Donaueschingen-Villingen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.10_046, name: Flugplatz Konstanz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.10_047, name: Flugplatz Freiburg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.10_048, name: Flugplatz Mengen-Hohentengen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.10_049, name: Flugplatz Aalen-Heidenheim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.10_050, name: Flugplatz Schwäbisch Hall, aliase: [ Flugplatz Schwabisch Hall ], pv_monat: null, status: Aktivno }
+  - { code: 03.04.10_051, name: Flugplatz Worms, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.10_052, name: Flugplatz Mainz-Finthen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.10_053, name: Flugplatz Koblenz-Winningen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.10_054, name: Flugplatz Bitburg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.10_055, name: Flugplatz Dahlemer Binz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.10_056, name: Flugplatz Mönchengladbach, aliase: [ Flugplatz Monchengladbach ], pv_monat: null, status: Aktivno }
+  - { code: 03.04.10_057, name: Flugplatz Essen/Mülheim, aliase: [ Flugplatz Essen/Mulheim ], pv_monat: null, status: Aktivno }
+  - { code: 03.04.10_058, name: Flugplatz Marl-Loemühle, aliase: [ Flugplatz Marl-Loemuhle ], pv_monat: null, status: Aktivno }
+  - { code: 03.04.10_059, name: Flugplatz Borkenberge, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.10_060, name: Flugplatz Bielefeld, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.10_061, name: Flugplatz Oerlinghausen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.10_062, name: Flugplatz Porta Westfalica, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.10_063, name: Flugplatz Hildesheim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.10_064, name: Flugplatz Hodenhagen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.10_065, name: Flugplatz Kamenz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.10_066, name: Flugplatz Bautzen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.10_067, name: Flugplatz Eisenach-Kindel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.10_068, name: Flugplatz Jena-Schöngleina, aliase: [ Flugplatz Jena-Schongleina ], pv_monat: null, status: Aktivno }
+  - { code: 03.04.10_069, name: Flugplatz Landshut, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.10_070, name: Flugplatz Straubing, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.10_071, name: Flugplatz Coburg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.04.10_072, name: Flugplatz Kempten-Durach, aliase: [], pv_monat: null, status: Aktivno }

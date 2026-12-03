@@ -1,0 +1,101 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 11.04.03
+edition: "01"
+gruppe: "11"
+untergruppe: "11.04"
+frage: Nenne ein ätherisches Öl oder einen Badezusatz zur Entspannung.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 11 Gesundheit, Medizin & Körperpflege - prosirena verzija.xlsx#11.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne ein ätherisches Öl oder einen Badezusatz zur Entspannung.
+antworten:
+  - { code: 11.04.03_016, name: Mandarinenöl, aliase: [ Mandarinenol ], artikel: Mandarine, pv_monat: 5640, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.03_008, name: Zedernholzöl, aliase: [ Zedernholzol ], artikel: Zedern, pv_monat: 4815, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.03_014, name: Rosmarinöl, aliase: [ Rosmarinol ], artikel: Rosmarin, pv_monat: 3540, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.03_004, name: Melissenöl, aliase: [ Melissenol ], artikel: Zitronenmelisse, pv_monat: 2175, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.03_062, name: Epsom-Salz, aliase: [], artikel: Magnesiumsulfat, pv_monat: 1920, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.03_064, name: Himalayasalz, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.03_037, name: Teebaumöl, aliase: [ Teebaumol ], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.03_010, name: Jasminöl, aliase: [ Jasminol ], artikel: Echter Jasmin, pv_monat: 1155, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.03_011, name: Neroliöl, aliase: [ Neroliol ], artikel: Neroli, pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.03_023, name: Meersalz, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.03_026, name: Kräuterbad, aliase: [ Krauterbad ], artikel: Balneologie, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.03_001, name: Lavendelöl, aliase: [ Lavendelol ], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.03_048, name: Nelkenöl, aliase: [ Nelkenol ], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.03_005, name: Orangenöl, aliase: [ Orangenol ], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.03_013, name: Eukalyptusöl, aliase: [ Eukalyptusol ], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.03_012, name: Pfefferminzöl, aliase: [ Pfefferminzol ], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.03_071, name: Moorbad, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.03_002, name: Rosenöl, aliase: [ Rosenol ], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.03_072, name: Solebad, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.03_009, name: Ylang-Ylang-Öl, aliase: [ Ylang-Ylang-Ol ], pv_monat: 270, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 11.04.03_024, name: Badesalz, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.03_015, name: Zitronenöl, aliase: [ Zitronenol ], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.03_053, name: Vetiveröl, aliase: [ Vetiverol ], artikel: Vetiver-Öl, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.03_007, name: Sandelholzöl, aliase: [ Sandelholzol ], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.03_021, name: Latschenkiefernöl, aliase: [ Latschenkiefernol ], pv_monat: 210, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 11.04.03_041, name: Thymianöl, aliase: [ Thymianol ], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.03_047, name: Zimtöl, aliase: [ Zimtol ], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.03_003, name: Kamillenöl, aliase: [ Kamillenol ], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.03_025, name: Schaumbad, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.03_060, name: Badeschaum, aliase: [], artikel: Schaumbad, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.03_019, name: Geranienöl, aliase: [ Geranienol ], artikel: Geraniumöl, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.03_028, name: Rosenbad, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.03_035, name: Badeöl, aliase: [ Badeol ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.03_046, name: Zitronengrasöl, aliase: [ Zitronengrasol ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.03_059, name: Badekugel, aliase: [], artikel: Badezusatz, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.03_066, name: Fichtennadelbad, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.04.03_006, name: Bergamotteöl, aliase: [ Bergamotteol ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.03_017, name: Vanilleöl, aliase: [ Vanilleol ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.03_018, name: Weihrauchöl, aliase: [ Weihrauchol ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.03_020, name: Patchouliöl, aliase: [ Patchouliol ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.03_022, name: Fichtennadelöl, aliase: [ Fichtennadelol ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.03_027, name: Lavendelbad, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.03_029, name: Aromabad, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.03_030, name: Milchbad, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.03_031, name: Ölbad, aliase: [ Olbad ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.03_032, name: Mineralbad, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.03_033, name: Basisches Bad, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.03_034, name: Badeperlen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.03_036, name: Badezusatz mit Kamille, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.03_038, name: Zirbenöl, aliase: [ Zirbenol ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.03_039, name: Tannennadelöl, aliase: [ Tannennadelol ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.03_040, name: Kiefernnadelöl, aliase: [ Kiefernnadelol ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.03_042, name: Salbeiöl, aliase: [ Salbeiol ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.03_043, name: Grapefruitöl, aliase: [ Grapefruitol ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.03_044, name: Limettenöl, aliase: [ Limettenol ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.03_045, name: Lemongrasöl, aliase: [ Lemongrasol ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.03_049, name: Ingweröl, aliase: [ Ingwerol ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.03_050, name: Kardamomöl, aliase: [ Kardamomol ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.03_051, name: Muskatellersalbeiöl, aliase: [ Muskatellersalbeiol ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.03_052, name: Majoranöl, aliase: [ Majoranol ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.03_054, name: Benzoeöl, aliase: [ Benzoeol ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.03_055, name: Myrrheöl, aliase: [ Myrrheol ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.03_056, name: Palmarosaöl, aliase: [ Palmarosaol ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.03_057, name: Rosenholzöl, aliase: [ Rosenholzol ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.03_058, name: Badebombe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.03_061, name: Totes-Meer-Salz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.03_063, name: Bittersalz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.04.03_065, name: Heublumenbad, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.03_067, name: Eukalyptusbad, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.03_068, name: Melissenbad, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.03_069, name: Baldrianbad, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.03_070, name: Kleopatrabad, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.03_073, name: Blütenbad, aliase: [ Blutenbad ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.04.03_074, name: Badetablette, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.04.03_075, name: Bademilch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

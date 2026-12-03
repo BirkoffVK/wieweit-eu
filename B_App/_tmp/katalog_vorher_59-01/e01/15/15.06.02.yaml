@@ -1,0 +1,95 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 15.06.02
+edition: "01"
+gruppe: "15"
+untergruppe: "15.06"
+frage: Nenne eine beliebte Kinder-Hörspielreihe.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 15 Schule, Spiele & Kindheit - prosirena verzija.xlsx#15.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne eine beliebte Kinder-Hörspielreihe.
+antworten:
+  - { code: 15.06.02_020, name: Pippi Langstrumpf, aliase: [], pv_monat: 15570, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_006, name: Bibi Blocksberg, aliase: [], pv_monat: 14595, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_001, name: Die drei ???, aliase: [ Die drei Fragezeichen ], pv_monat: 11775, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_003, name: TKKG, aliase: [], pv_monat: 11040, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_022, name: Die Schule der magischen Tiere, aliase: [], pv_monat: 11025, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_005, name: Benjamin Blümchen, aliase: [], pv_monat: 9225, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_007, name: Bibi und Tina, aliase: [], pv_monat: 8220, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_059, name: Michel aus Lönneberga, aliase: [], pv_monat: 7740, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_017, name: Räuber Hotzenplotz, aliase: [], pv_monat: 7395, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_038, name: Paw Patrol, aliase: [], artikel: PAW Patrol, pv_monat: 7290, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_004, name: Fünf Freunde, aliase: [], pv_monat: 7080, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_008, name: Pumuckl, aliase: [], artikel: Meister Eder und sein Pumuckl, pv_monat: 6270, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_055, name: Die Schlümpfe, aliase: [], pv_monat: 6120, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_018, name: Pettersson und Findus, aliase: [], pv_monat: 5340, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_056, name: Biene Maja, aliase: [], pv_monat: 5085, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_060, name: Ronja Räubertochter, aliase: [], pv_monat: 5040, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_069, name: Tabaluga, aliase: [], pv_monat: 4935, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.02_002, name: Die drei !!!, aliase: [ Die drei Ausrufezeichen ], pv_monat: 4560, pv_quelle: wiki, status: Neaktivno }
+  - { code: 15.06.02_039, name: Peppa Wutz, aliase: [], pv_monat: 4515, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_009, name: Käpt'n Blaubär, aliase: [], artikel: Käpt’n Blaubär, pv_monat: 4200, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_046, name: Der kleine Vampir, aliase: [], pv_monat: 3975, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_016, name: Das Sams, aliase: [], artikel: Das Sams (Film), pv_monat: 3540, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_047, name: Die kleine Hexe, aliase: [], pv_monat: 3540, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_027, name: Die drei ??? Kids, aliase: [], pv_monat: 3255, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_051, name: Urmel aus dem Eis, aliase: [], pv_monat: 2970, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_053, name: Masters of the Universe, aliase: [], pv_monat: 2925, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_036, name: Bob der Baumeister, aliase: [], pv_monat: 2835, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_063, name: WAS IST WAS, aliase: [], artikel: Was ist was, pv_monat: 2745, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_012, name: Die Olchis, aliase: [], pv_monat: 2640, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_028, name: Hanni und Nanni, aliase: [], pv_monat: 2640, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_014, name: Die Wilden Hühner, aliase: [], pv_monat: 2490, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_037, name: Feuerwehrmann Sam, aliase: [], pv_monat: 2340, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_048, name: Das kleine Gespenst, aliase: [], pv_monat: 2220, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_061, name: Elea Eluanda, aliase: [], pv_monat: 2145, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_011, name: Conni, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_064, name: Yakari, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.02_045, name: Ritter Rost, aliase: [], pv_monat: 1815, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_052, name: Jan Tenner, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_015, name: Hui Buh, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_050, name: Jim Knopf, aliase: [], artikel: Figuren aus der Jim-Knopf-Reihe, pv_monat: 1575, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_049, name: Der kleine Wassermann, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_010, name: Der kleine Drache Kokosnuss, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_041, name: Bobo Siebenschläfer, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_062, name: Sternenschweif, aliase: [], pv_monat: 1245, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_019, name: Der kleine Eisbär, aliase: [ Lars ], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_033, name: Knickerbocker-Bande, aliase: [], artikel: Die Knickerbocker-Bande, pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_043, name: Prinzessin Lillifee, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_042, name: Der kleine Rabe Socke, aliase: [], artikel: Kleiner Rabe Socke, pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_068, name: Die Zeitdetektive, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.02_021, name: Die Teufelskicker, aliase: [], artikel: Teufelskicker, pv_monat: 645, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 15.06.02_040, name: Leo Lausemaus, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_026, name: "Lars, der kleine Eisbär", aliase: [ Lars, der kleine Eisbaer ], artikel: Lars, pv_monat: 615, pv_quelle: wiki, pv_hinweis: alias, status: Neaktivno }
+  - { code: 15.06.02_058, name: Heidi, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_025, name: Die Hexe Schrumpeldei, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 15.06.02_044, name: Hexe Lilli, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_035, name: Kommissar Kugelblitz, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_032, name: Pizza-Bande, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_031, name: Die Funk-Füchse, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_030, name: Tina und Tini, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.06.02_067, name: Ostwind, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.06.02_013, name: Die Wilden Kerle, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.06.02_023, name: Die Abenteuer des kleinen Nick, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.06.02_024, name: Wendy, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.06.02_029, name: Dolly, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.06.02_034, name: Tiger-Team, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.06.02_054, name: Alf, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.06.02_057, name: Wickie, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.06.02_065, name: Kasperle, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.06.02_066, name: Die Lieben Sieben, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

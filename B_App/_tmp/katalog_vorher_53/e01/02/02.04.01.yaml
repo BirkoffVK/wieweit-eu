@@ -1,0 +1,104 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 02.04.01
+edition: "01"
+gruppe: "02"
+untergruppe: "02.04"
+frage: Nenne eine beliebte Urlaubsinsel im Mittelmeer.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-02
+    spiel: de
+    tag: 17
+status_katalog: Spremno
+quelle: 02 DACH-Nachbarn & Europa - prosirena verzija.xlsx#02.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 9
+frage_quelle: Nenne eine beliebte Urlaubsinsel im Mittelmeer.
+antworten:
+  - { code: 02.04.01_012, name: Malta, aliase: [], pv_monat: 40110, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.01_004, name: Kreta, aliase: [], pv_monat: 25800, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.01_015, name: Sardinien, aliase: [], pv_monat: 23895, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.01_001, name: Mallorca, aliase: [], pv_monat: 19080, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.01_014, name: Sizilien, aliase: [], pv_monat: 18240, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.01_016, name: Korsika, aliase: [], pv_monat: 17265, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.01_011, name: Zypern, aliase: [], pv_monat: 14730, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.01_006, name: Korfu, aliase: [], pv_monat: 13650, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.01_005, name: Rhodos, aliase: [], pv_monat: 12600, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.01_017, name: Elba, aliase: [], pv_monat: 9945, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.04.01_007, name: Kos, aliase: [], pv_monat: 8415, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.01_009, name: Santorin, aliase: [ Santorini, Thira ], pv_monat: 7470, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.01_002, name: Ibiza, aliase: [], pv_monat: 6165, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.01_008, name: Zakynthos, aliase: [], pv_monat: 5265, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.01_003, name: Menorca, aliase: [], pv_monat: 4335, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.01_019, name: Capri, aliase: [], pv_monat: 4320, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.01_013, name: Gozo, aliase: [], pv_monat: 3615, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.04.01_031, name: Kefalonia, aliase: [], pv_monat: 3345, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.01_026, name: Lesbos, aliase: [], pv_monat: 2820, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.01_010, name: Mykonos, aliase: [], pv_monat: 2715, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.01_027, name: Samos, aliase: [], pv_monat: 2685, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.01_028, name: Naxos, aliase: [], pv_monat: 2550, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.01_022, name: Krk, aliase: [], pv_monat: 2445, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.01_032, name: Thasos, aliase: [], pv_monat: 1935, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.01_030, name: Lefkada, aliase: [], pv_monat: 1845, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.01_025, name: Korčula, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.01_029, name: Paros, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.01_021, name: Brač, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.01_020, name: Hvar, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.01_024, name: Rab, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.01_023, name: Pag, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.01_018, name: Ischia, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.04.01_033, name: Formentera, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_034, name: Comino, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_035, name: Djerba, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_036, name: Cres, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_037, name: Lošinj, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_038, name: Vis, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_039, name: Mljet, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_040, name: Murter, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_041, name: Šolta, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_042, name: Čiovo, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_043, name: Dugi otok, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_044, name: Skiathos, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_045, name: Skopelos, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_046, name: Karpathos, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_047, name: Milos, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_048, name: Ios, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_049, name: Chios, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_050, name: Ikaria, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_051, name: Symi, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_052, name: Patmos, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_053, name: Tinos, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_054, name: Andros, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_055, name: Syros, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_056, name: Euböa, aliase: [ Euboa ], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_057, name: Ägina, aliase: [ Agina ], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_058, name: Hydra, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_059, name: Spetses, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_060, name: Poros, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_061, name: Paxos, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_062, name: Ithaka, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_063, name: Lipari, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_064, name: Stromboli, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_065, name: Vulcano, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_066, name: Lampedusa, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_067, name: Pantelleria, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_068, name: Procida, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_069, name: Ponza, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_070, name: Favignana, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_071, name: Giglio, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_072, name: Gökçeada, aliase: [ Gokceada ], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_073, name: Bozcaada, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.04.01_074, name: Porquerolles, aliase: [], pv_monat: null, status: Aktivno }

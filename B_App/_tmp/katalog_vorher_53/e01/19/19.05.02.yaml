@@ -1,0 +1,73 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 19.05.02
+edition: "01"
+gruppe: "19"
+untergruppe: "19.05"
+frage: Nenne eine bekannte deutsche Handball-Mannschaft (Handball-Bundesliga).
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-11-30
+    spiel: de
+    tag: 15
+status_katalog: Spremno
+quelle: 19 Sportarten, Olympia & Wettkämpfe - prosirena verzija.xlsx#19.05
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 6
+frage_quelle: Nenne eine bekannte deutsche Handball-Mannschaft (Handball-Bundesliga).
+antworten:
+  - { code: 19.05.02_001, name: THW Kiel, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.02_002, name: SC Magdeburg, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.02_003, name: SG Flensburg-Handewitt, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.02_004, name: Füchse Berlin, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.02_005, name: Rhein-Neckar Löwen, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.02_006, name: MT Melsungen, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.02_007, name: VfL Gummersbach, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.02_008, name: TBV Lemgo Lippe, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.02_009, name: HSV Hamburg, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.02_010, name: HSG Wetzlar, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.02_011, name: Frisch Auf Göppingen, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.02_012, name: TSV Hannover-Burgdorf, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.02_013, name: HC Erlangen, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.02_014, name: TVB Stuttgart, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.02_015, name: Bergischer HC, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.02_016, name: TuS N-Lübbecke, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.02_017, name: GWD Minden, aliase: [ TSV GWD Minden ], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.02_018, name: HSG Nordhorn-Lingen, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.02_019, name: HBW Balingen-Weilstetten, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.02_020, name: TUSEM Essen, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.02_021, name: ASV Hamm-Westfalen, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.02_022, name: HC Elbflorenz, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.02_023, name: DJK Rimpar Wölfe, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 19.05.02_024, name: Eulen Ludwigshafen, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 19.05.02_025, name: HSC 2000 Coburg, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.02_026, name: TSV GWD Minden, aliase: [], pv_monat: 210, status: Neaktivno, pv_quelle: rang }
+  - { code: 19.05.02_027, name: SC DHfK Leipzig, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.02_028, name: ThSV Eisenach, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.02_029, name: 1. VfL Potsdam, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.02_030, name: SG BBM Bietigheim, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.02_031, name: TV Großwallstadt, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.02_032, name: SG Wallau/Massenheim, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.02_033, name: VfL Bad Schwartau, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.02_034, name: TV Hüttenberg, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.02_035, name: Eintracht Hildesheim, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.02_036, name: Dessau-Roßlauer HV, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.02_037, name: TV 05/07 Hüttenberg, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.02_038, name: TSV Bayer Dormagen, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.02_039, name: VfL Eintracht Hagen, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.02_040, name: SG Leutershausen, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.02_041, name: VfL Pfullingen, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.02_042, name: SV Post Schwerin, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 19.05.02_043, name: Stralsunder HV, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

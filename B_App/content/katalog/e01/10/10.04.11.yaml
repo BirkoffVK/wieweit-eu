@@ -1,0 +1,124 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 10.04.11
+edition: "01"
+gruppe: "10"
+untergruppe: "10.04"
+frage: Nenne etwas, das man zum Autowaschen braucht.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+status_katalog: Spremno
+quelle: 10 Auto, Technik & Elektronik - prosirena verzija.xlsx#10.04
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne etwas, das man zum Autowaschen braucht.
+entstanden:
+  aus: 10.04.07
+  prolaz: p1
+antworten:
+  - { code: 10.04.11_082, name: Wasser, aliase: [], pv_monat: 10155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.04.11_095, name: Seife, aliase: [], pv_monat: 2715, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.04.11_047, name: Carnaubawachs, aliase: [], pv_monat: 2220, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.11_070, name: Wachs, aliase: [], pv_monat: 1680, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.04.11_080, name: Staubsauger, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.04.11_092, name: Handstaubsauger, aliase: [], artikel: Staubsauger, pv_monat: 1020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.04.11_037, name: Bremsenreiniger, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.11_069, name: Shampoo, aliase: [], artikel: Haarwaschmittel, pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.04.11_091, name: Spülmittel, aliase: [], artikel: Geschirrspülmittel, pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.04.11_071, name: Politur, aliase: [], artikel: Polieren, pv_monat: 285, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.04.11_085, name: Waschanlage, aliase: [ Autowaschanlage ], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.04.11_086, name: Waschstraße, aliase: [], artikel: Waschanlage, pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.04.11_072, name: Reinigungsmittel, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.04.11_081, name: Handtuch, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.04.11_078, name: Eimer, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.04.11_022, name: Mikrofasertuch, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.11_083, name: Gartenschlauch, aliase: [], artikel: Schlauch, pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.04.11_084, name: Schlauch, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.04.11_003, name: Glasreiniger, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.11_024, name: Waschhandschuh, aliase: [], artikel: Waschlappen, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.11_062, name: Hochdruckreiniger, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.11_067, name: Lederfett, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.11_079, name: Bürste, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.04.11_011, name: Lederpflege, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.11_066, name: Lederreiniger, aliase: [], artikel: Lederpflege, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.11_036, name: Kaltreiniger, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.11_052, name: Fensterleder, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.11_056, name: Poliermaschine, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.11_010, name: Polsterreiniger, aliase: [], artikel: Teppichreiniger (Reinigungsmittel), pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.11_001, name: Autoshampoo, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_002, name: Felgenreiniger, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_004, name: Scheibenreiniger, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_005, name: Lackpolitur, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_006, name: Autowachs, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_007, name: Keramikversiegelung, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_008, name: Cockpitreiniger, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_009, name: Innenraumreiniger, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_012, name: Kunststoffpflege, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_013, name: Gummipflege, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_014, name: Reifenglanz, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_015, name: Motorreiniger, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_016, name: Insektenentferner, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 10.04.11_017, name: Teerentferner, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_018, name: Flugrostentferner, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_019, name: Schaumreiniger, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_020, name: Schnellreiniger, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_021, name: Waschkonzentrat, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_023, name: Poliertuch, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_025, name: Schwamm, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.04.11_026, name: Lackknete, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 10.04.11_027, name: Trockenhilfe, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_028, name: Cabrioverdeckreiniger, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_029, name: Glasversiegelung, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_030, name: Silikonspray, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_031, name: Unterbodenreiniger, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_032, name: Teppichreiniger, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.04.11_033, name: Aktivschaum, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_034, name: Snow Foam, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_035, name: Vorreiniger, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_038, name: Chrompolitur, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_039, name: Metallpolitur, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_040, name: Alupolitur, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_041, name: Scheinwerferpolitur, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_042, name: Kratzerentferner, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_043, name: Lackreiniger, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_044, name: Lackversiegelung, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_045, name: Sprühwachs, aliase: [ Spruhwachs ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_046, name: Hartwachs, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_048, name: Detailer, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_049, name: Quick Detailer, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_050, name: Trockentuch, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_051, name: Lederlappen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_053, name: Felgenbürste, aliase: [ Felgenburste ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_054, name: Waschbürste, aliase: [ Waschburste ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_055, name: Detailing-Pinsel, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_057, name: Polierpad, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_058, name: Polierschwamm, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_059, name: Wascheimer, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_060, name: Grit Guard, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_061, name: Schaumsprüher, aliase: [ Schaumspruher ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_063, name: Geruchsentferner, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_064, name: Textilimprägnierung, aliase: [ Textilimpragnierung ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_065, name: Verdeckimprägnierung, aliase: [ Verdeckimpragnierung ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_068, name: Reifenpflege, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.11_073, name: Felgenpflege, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 10.04.11_074, name: Glanzspray, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 10.04.11_075, name: Kunststoffreiniger, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 10.04.11_076, name: Lackpflege, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 10.04.11_077, name: Lappen, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.04.11_087, name: SB-Waschbox, aliase: [ Waschbox ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 10.04.11_088, name: Waschmarken, aliase: [ Waschchip, Waschmünzen ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 10.04.11_089, name: Insektenschwamm, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 10.04.11_090, name: Gummiabzieher, aliase: [ Wasserabzieher, Silikonabzieher ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 10.04.11_093, name: Felgenschwamm, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 10.04.11_094, name: Kärcher, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

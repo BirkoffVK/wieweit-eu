@@ -1,0 +1,105 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 05.05.10
+edition: "01"
+gruppe: "05"
+untergruppe: "05.05"
+frage: Nenne eine bekannte Küste oder Strandregion in Europa.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 05 Urlaub & Reisen - prosirena verzija.xlsx#05.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne eine bekannte Küste oder Strandregion in Europa.
+antworten:
+  - { code: 05.05.10_028, name: Kreta, aliase: [], pv_monat: 25800, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_052, name: Sizilien, aliase: [], pv_monat: 15165, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_053, name: Sardinien, aliase: [], pv_monat: 14595, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_054, name: Korsika, aliase: [], pv_monat: 13785, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_021, name: Nordseeküste, aliase: [ Nordseekuste ], artikel: Nordsee, pv_monat: 13605, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_013, name: Istrien, aliase: [], pv_monat: 13170, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_020, name: Ostseeküste, aliase: [ Ostseekuste ], artikel: Ostsee, pv_monat: 12105, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_074, name: Nordsee, aliase: [], pv_monat: 11865, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.10_018, name: Bretagne, aliase: [], pv_monat: 11220, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_073, name: Ostsee, aliase: [], pv_monat: 10830, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.10_051, name: Kalabrien, aliase: [], pv_monat: 10665, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_029, name: Peloponnes, aliase: [], pv_monat: 8730, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_019, name: Normandie, aliase: [], pv_monat: 8415, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_009, name: Cinque Terre, aliase: [], pv_monat: 8205, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_015, name: Algarve, aliase: [], pv_monat: 7380, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_016, name: Côte d’Azur, aliase: [ Französische Riviera, Franzosische Riviera ], pv_monat: 7260, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_017, name: Französische Riviera, aliase: [ Franzosische Riviera ], artikel: Côte d’Azur, pv_monat: 7260, pv_quelle: wiki, status: Neaktivno }
+  - { code: 05.05.10_061, name: Cornwall, aliase: [], pv_monat: 6645, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_008, name: Amalfiküste, aliase: [ Amalfikuste ], pv_monat: 6405, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_011, name: Adriaküste, aliase: [ Adriakuste ], artikel: Adriatisches Meer, pv_monat: 5820, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_072, name: Sankt Peter-Ording, aliase: [ St. Peter-Ording ], pv_monat: 5130, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_079, name: Adria, aliase: [], artikel: Adriatisches Meer, pv_monat: 4440, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.10_071, name: Timmendorfer Strand, aliase: [], pv_monat: 3945, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_070, name: Kurische Nehrung, aliase: [], pv_monat: 3780, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_065, name: Zeeland, aliase: [], artikel: Provinz Zeeland, pv_monat: 3615, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_002, name: Costa del Sol, aliase: [], pv_monat: 2760, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_055, name: Chalkidiki, aliase: [], pv_monat: 2655, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_076, name: Rimini, aliase: [], pv_monat: 2535, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.10_001, name: Costa Brava, aliase: [], pv_monat: 2400, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_010, name: Italienische Riviera, aliase: [], pv_monat: 2280, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_050, name: Salento, aliase: [], pv_monat: 1950, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_003, name: Costa Blanca, aliase: [], pv_monat: 1920, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_005, name: Costa de la Luz, aliase: [], pv_monat: 1845, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_007, name: Costa Smeralda, aliase: [], pv_monat: 1680, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_049, name: Gargano, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_022, name: Goldstrand, aliase: [], artikel: Slatni pjasazi, pv_monat: 1275, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.05.10_014, name: Kvarner Bucht, aliase: [], artikel: Kvarner-Bucht, pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_025, name: Türkische Riviera, aliase: [ Turkische Riviera ], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_077, name: Lido di Jesolo, aliase: [], artikel: Jesolo, pv_monat: 1185, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.10_078, name: Lloret de Mar, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.05.10_031, name: Playa de Palma, aliase: [], artikel: Platja de Palma, pv_monat: 1065, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.05.10_062, name: Jurassic Coast, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_030, name: Costa Calma, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_034, name: Costa Cálida, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_032, name: Bondi Beach, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Neaktivno }
+  - { code: 05.05.10_041, name: Côte d'Opale, aliase: [], artikel: Côte d’Opale, pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_048, name: Cilento, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_042, name: Côte de Granit Rose, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_024, name: Makarska Riviera, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_023, name: Sonnenstrand, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_006, name: Costa Verde, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_004, name: Costa Dorada, aliase: [], artikel: Costa Daurada, pv_monat: 465, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_033, name: Costa Tropical, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_057, name: Albanische Riviera, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_067, name: Dänische Südsee, aliase: [ Danische Sudsee ], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_035, name: Costa del Azahar, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_047, name: Costa Rei, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_040, name: Côte Vermeille, aliase: [], pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_063, name: Wild Atlantic Way, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_045, name: Versilia, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_012, name: Dalmatinische Küste, aliase: [ Dalmatinische Kuste ], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_036, name: Costa Vasca, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_069, name: Polnische Ostseeküste, aliase: [ Polnische Ostseekuste ], artikel: Pobrzeża Południowobałtyckie, pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.05.10_026, name: Lykische Küste, aliase: [ Lykische Kuste ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.10_027, name: Olympische Riviera, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.10_037, name: Costa Vicentina, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.10_038, name: Costa de Prata, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.10_039, name: Côte d'Argent, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.10_043, name: Ligurische Riviera, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.10_044, name: Riviera Romagnola, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.10_046, name: Toskanische Küste, aliase: [ Toskanische Kuste ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.10_056, name: Ägäisküste, aliase: [ Agaiskuste ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.10_058, name: Budva Riviera, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.10_059, name: Crikvenica Riviera, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.10_060, name: Opatija Riviera, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.10_064, name: Nordseeküste Niederlande, aliase: [ Nordseekuste Niederlande ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.10_066, name: Dänische Nordseeküste, aliase: [ Danische Nordseekuste ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.10_068, name: Schwedische Westküste, aliase: [ Schwedische Westkuste ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.05.10_075, name: Riviera, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

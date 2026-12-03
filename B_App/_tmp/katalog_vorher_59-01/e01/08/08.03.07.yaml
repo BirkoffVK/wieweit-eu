@@ -1,0 +1,100 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 08.03.07
+edition: "01"
+gruppe: "08"
+untergruppe: "08.03"
+frage: Nenne eine Art von Zaun, Sichtschutz oder Gartenbegrenzung.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 08 Küche, Haushalt & Garten - prosirena verzija.xlsx#08.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne eine Art von Zaun, Sichtschutz oder Gartenbegrenzung.
+antworten:
+  - { code: 08.03.07_018, name: Thujahecke, aliase: [], artikel: Lebensbäume (Gattung), pv_monat: 5475, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.07_035, name: Benjeshecke, aliase: [], pv_monat: 2550, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.07_043, name: Paravent, aliase: [], artikel: Spanische Wand, pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.07_054, name: Elektrozaun, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.07_016, name: Hecke, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.07_020, name: Trockenmauer, aliase: [], artikel: Trockenmauerwerk, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.07_001, name: Holzzaun, aliase: [], artikel: Zaun, pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.07_003, name: Doppelstabmattenzaun, aliase: [], artikel: Zaun, pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.07_006, name: Staketenzaun, aliase: [], artikel: Zaun, pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.07_025, name: Bretterzaun, aliase: [], artikel: Zaun, pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.07_026, name: Drahtzaun, aliase: [], artikel: Zaun, pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.07_052, name: Wildzaun, aliase: [], artikel: Zaun, pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.07_055, name: Flechtzaun, aliase: [], artikel: Zaun, pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.07_068, name: Zaun, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.03.07_069, name: Gartenzaun, aliase: [], artikel: Zaun, pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.03.07_037, name: Spalier, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.07_070, name: Mauer, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.03.07_002, name: Maschendrahtzaun, aliase: [], artikel: Maschendraht, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.07_004, name: Jägerzaun, aliase: [ Jagerzaun ], pv_monat: 165, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 08.03.07_015, name: Steinmauer, aliase: [], artikel: Natursteinmauerwerk, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.07_024, name: Natursteinmauer, aliase: [], artikel: Natursteinmauerwerk, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.07_036, name: Rankgitter, aliase: [], artikel: Rankgerüst, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.07_053, name: Weidezaun, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.07_023, name: Palisaden, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.07_005, name: Lattenzaun, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.03.07_007, name: Sichtschutzzaun, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_008, name: Gabionenzaun, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 08.03.07_009, name: Metallzaun, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_010, name: Kunststoffzaun, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_011, name: WPC-Zaun, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_012, name: Bambuszaun, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_013, name: Weidenzaun, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_014, name: Schmiedeeiserner Zaun, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_017, name: Ligusterhecke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_019, name: Buchenhecke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_021, name: Gartenmauer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_022, name: Betonzaun, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_027, name: Schilfmatte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_028, name: Bambusmatte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_029, name: Gitterzaun, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_030, name: Eibenhecke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_031, name: Kirschlorbeerhecke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_032, name: Hainbuchenhecke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_033, name: Buchsbaumhecke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_034, name: Lebende Hecke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_038, name: Efeuwand, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_039, name: Sichtschutzstreifen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_040, name: Sichtschutzmatte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_041, name: Sichtschutznetz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_042, name: Sichtschutzplane, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_044, name: Windschutz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.03.07_045, name: Seitenmarkise, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_046, name: Aluzaun, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_047, name: Aluminiumzaun, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_048, name: Stahlzaun, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_049, name: Stabmattenzaun, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_050, name: Zierzaun, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_051, name: Koppelzaun, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_056, name: Haselnusszaun, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_057, name: Lamellenzaun, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_058, name: Rhombuszaun, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_059, name: Glaselement, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_060, name: Glaszaun, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_061, name: Klinkermauer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_062, name: Ziegelmauer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_063, name: L-Steine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_064, name: Pflanzsteine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_065, name: Hochbeet als Begrenzung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_066, name: Rasenkante, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_067, name: Beetumrandung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.07_071, name: Sichtschutz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 08.03.07_072, name: Rohrmatte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 08.03.07_073, name: Bambushecke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 08.03.07_074, name: Lorbeerhecke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

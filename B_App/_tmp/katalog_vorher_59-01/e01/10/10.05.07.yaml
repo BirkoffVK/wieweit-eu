@@ -1,0 +1,97 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 10.05.07
+edition: "01"
+gruppe: "10"
+untergruppe: "10.05"
+frage: Nenne eine drahtlose Verbindungstechnik.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 10 Auto, Technik & Elektronik - prosirena verzija.xlsx#10.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne eine drahtlose Verbindungstechnik.
+antworten:
+  - { code: 10.05.07_067, name: Starlink, aliase: [], pv_monat: 9735, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_003, name: Bluetooth, aliase: [], pv_monat: 8490, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_011, name: Zigbee, aliase: [], artikel: ZigBee, pv_monat: 6420, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_022, name: GPS, aliase: [], artikel: Global Positioning System, pv_monat: 4275, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_071, name: Radar, aliase: [], pv_monat: 3825, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_027, name: DAB+, aliase: [], artikel: Digital Audio Broadcasting, pv_monat: 3765, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_017, name: RFID, aliase: [], pv_monat: 3435, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_001, name: WLAN, aliase: [ Wi-Fi, WiFi ], artikel: Wireless Local Area Network, pv_monat: 3405, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_002, name: Wi-Fi, aliase: [], pv_monat: 3195, pv_quelle: wiki, status: Neaktivno }
+  - { code: 10.05.07_019, name: LoRaWAN, aliase: [], artikel: Long Range Wide Area Network, pv_monat: 2865, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_008, name: 5G, aliase: [], pv_monat: 2790, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_060, name: CB-Funk, aliase: [], pv_monat: 2580, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_015, name: Infrarot, aliase: [], artikel: Infrarotstrahlung, pv_monat: 2460, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_050, name: Chromecast, aliase: [], pv_monat: 2340, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_047, name: AirDrop, aliase: [], pv_monat: 2145, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_054, name: MagSafe, aliase: [], artikel: Magsafe, pv_monat: 2130, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_061, name: PMR-Funk, aliase: [], artikel: PMR446, pv_monat: 1830, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_063, name: BOS-Funk, aliase: [], pv_monat: 1785, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_040, name: 6G, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_059, name: Amateurfunk, aliase: [], artikel: Amateurfunkdienst, pv_monat: 1485, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_055, name: UKW, aliase: [], artikel: Ultrakurzwelle, pv_monat: 1395, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_069, name: GLONASS, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_044, name: VoLTE, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_049, name: Miracast, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_062, name: TETRA, aliase: [], artikel: Terrestrial Trunked Radio, pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_028, name: DVB-T2, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_020, name: DECT, aliase: [], artikel: Digital Enhanced Cordless Telecommunications, pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_045, name: Bluetooth Low Energy, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_064, name: Richtfunk, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_010, name: UMTS, aliase: [], artikel: Universal Mobile Telecommunications System, pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_023, name: UWB, aliase: [ Ultrabreitband ], artikel: Ultrabreitband, pv_monat: 750, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 10.05.07_024, name: Ultrabreitband, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Neaktivno }
+  - { code: 10.05.07_005, name: Mobilfunk, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_048, name: AirPlay, aliase: [], artikel: AirPlay (Schnittstelle), pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_012, name: Z-Wave, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_070, name: BeiDou, aliase: [], artikel: Beidou (Satellitennavigation), pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_036, name: EnOcean, aliase: [], artikel: Enocean, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_031, name: ANT+, aliase: [], artikel: ANT (Netzwerk), pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_037, name: Funkfernsteuerung, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_051, name: DLNA, aliase: [], artikel: Digital Living Network Alliance, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_035, name: WirelessHART, aliase: [], artikel: Highway Addressable Remote Transducer, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_042, name: GPRS, aliase: [], artikel: General Packet Radio Service, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_065, name: Li-Fi, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_016, name: IrDA, aliase: [], artikel: Infrared Data Association, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_025, name: WiMAX, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_032, name: Sigfox, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_030, name: Wireless USB, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_043, name: HSPA, aliase: [], artikel: High Speed Packet Access, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.07_021, name: Satellitenfunk, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 10.05.07_004, name: NFC, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.05.07_006, name: LTE, aliase: [ 4G ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.05.07_007, name: 4G, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 10.05.07_009, name: GSM, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.05.07_013, name: Thread, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.05.07_014, name: Matter, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.05.07_018, name: LoRa, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.05.07_026, name: Funk, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.05.07_029, name: Walkie-Talkie-Funk, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 10.05.07_033, name: NB-IoT, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.05.07_034, name: LTE-M, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.05.07_038, name: 2G, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.05.07_039, name: 3G, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.05.07_041, name: EDGE, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.05.07_046, name: BLE, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.05.07_052, name: Qi-Laden, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.05.07_053, name: Induktion, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.05.07_056, name: MW, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.05.07_057, name: KW, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.05.07_058, name: LW, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.05.07_066, name: Laserfunk, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.05.07_068, name: Galileo, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }

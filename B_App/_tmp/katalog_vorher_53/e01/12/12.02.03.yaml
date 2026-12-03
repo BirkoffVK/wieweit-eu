@@ -1,0 +1,82 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 12.02.03
+edition: "01"
+gruppe: "12"
+untergruppe: "12.02"
+frage: Nenne ein Oberteil für Alltag und Freizeit.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 12 Kleidung, Schuhe & Mode - prosirena verzija.xlsx#12.02
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Nenne ein Oberteil für Alltag und Freizeit.
+antworten:
+  - { code: 12.02.03_001, name: T-Shirt, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_002, name: Poloshirt, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_003, name: Bluse, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_004, name: Hemd, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_005, name: Tanktop, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_006, name: Top, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_007, name: Crop-Top, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_008, name: Tunika, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_009, name: Longsleeve, aliase: [ Langarmshirt ], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_010, name: Sweatshirt, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_011, name: Kapuzenpullover, aliase: [ Hoodie ], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_012, name: Strickjacke, aliase: [ Cardigan ], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_013, name: Cardigan, aliase: [], pv_monat: 2773, status: Neaktivno, pv_quelle: rang }
+  - { code: 12.02.03_014, name: Pullover, aliase: [ Pulli ], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_015, name: Kurzarmhemd, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_016, name: Langarmshirt, aliase: [], pv_monat: 1529, status: Neaktivno, pv_quelle: rang }
+  - { code: 12.02.03_017, name: Henley-Shirt, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 12.02.03_018, name: Trägershirt, aliase: [ Tragershirt ], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_019, name: Body, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 12.02.03_020, name: Weste, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_021, name: Oversize-Shirt, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_022, name: Funktionsshirt, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_023, name: Wickelbluse, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_024, name: Blusentop, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_025, name: Spaghettitop, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_026, name: Muskelshirt, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_027, name: Bandeau-Top, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_028, name: Neckholder-Top, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_029, name: Schulterfreies Top, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_030, name: Carmenbluse, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_031, name: Hemdbluse, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_032, name: Jeanshemd, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_033, name: Flanellhemd, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_034, name: Holzfällerhemd, aliase: [ Holzfallerhemd ], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_035, name: Leinenhemd, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_036, name: Hawaiihemd, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_037, name: Freizeithemd, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_038, name: Sweatjacke, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_039, name: Kapuzenjacke, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_040, name: Zip-Hoodie, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_041, name: Fleecejacke, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_042, name: Fleecepullover, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_043, name: Rollkragenpullover, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_044, name: Pullunder, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_045, name: Bolero, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_046, name: Blazer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_047, name: Jeansjacke, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_048, name: Lederjacke, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_049, name: Trikot, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_050, name: Raglan-Shirt, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_051, name: Ringelshirt, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_052, name: V-Neck-Shirt, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_053, name: Rundhalsshirt, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_054, name: Korsagentop, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_055, name: Peplum-Top, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.03_056, name: Kimono-Jacke, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

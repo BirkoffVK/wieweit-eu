@@ -1,0 +1,104 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 09.02.09
+edition: "01"
+gruppe: "09"
+untergruppe: "09.02"
+frage: Nenne eine vegane oder vegetarische Alternative zu Fleisch oder Milch.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 09 Essen, Trinken & Supermarkt - prosirena verzija.xlsx#09.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne eine vegane oder vegetarische Alternative zu Fleisch oder Milch.
+antworten:
+  - { code: 09.02.09_002, name: Tempeh, aliase: [], pv_monat: 12600, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.09_016, name: Cashewdrink, aliase: [], artikel: Cashewbaum, pv_monat: 10410, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.09_025, name: Falafel, aliase: [], pv_monat: 9750, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.09_003, name: Seitan, aliase: [], pv_monat: 9270, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.09_001, name: Tofu, aliase: [], pv_monat: 8325, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.09_030, name: Räuchertofu, aliase: [ Rauchertofu ], artikel: Tofu, pv_monat: 8325, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.09_031, name: Seidentofu, aliase: [], artikel: Tofu, pv_monat: 8325, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.09_026, name: Jackfruit, aliase: [], artikel: Jackfruchtbaum, pv_monat: 7560, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 09.02.09_069, name: Hefeflocken, aliase: [], artikel: Nährhefe, pv_monat: 3180, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.09_011, name: Haferdrink, aliase: [], artikel: Hafermilch, pv_monat: 3150, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.09_033, name: Hafermilch, aliase: [], pv_monat: 3150, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.09_035, name: Kokosmilch, aliase: [], artikel: Kokospalme, pv_monat: 2850, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.09_068, name: Margarine, aliase: [], pv_monat: 2610, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.09_070, name: Aquafaba, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.09_012, name: Mandeldrink, aliase: [], artikel: Mandelmilch, pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.09_019, name: Veganer Käse, aliase: [ Veganer Kase ], artikel: Käseersatz, pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.09_034, name: Mandelmilch, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.09_005, name: Sojaschnetzel, aliase: [], artikel: Texturiertes Soja, pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.09_010, name: Sojadrink, aliase: [], artikel: Sojamilch, pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.09_032, name: Sojamilch, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.09_074, name: Pflanzendrink, aliase: [], artikel: Pflanzliche Milch, pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.02.09_017, name: Sojajoghurt, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.09_067, name: Mykoprotein, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.09_013, name: Reisdrink, aliase: [], artikel: Reismilch, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.09_036, name: Reismilch, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.09_061, name: Veggie-Burger, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.02.09_077, name: Sojaschnitzel, aliase: [], artikel: Vegetarisches Schnitzel, pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.02.09_072, name: Vegane Wurst, aliase: [], artikel: Wurstersatz, pv_monat: 0, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.02.09_004, name: Sojagranulat, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_006, name: Veganes Hack, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_007, name: Vegane Bratwurst, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_008, name: Vegetarische Bratwurst, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_009, name: Veganes Schnitzel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_014, name: Erbsendrink, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_015, name: Kokosdrink, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_018, name: Haferjoghurt, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_020, name: Veganer Frischkäse, aliase: [ Veganer Frischkase ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_021, name: Lupinenschnitzel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 09.02.09_022, name: Linsenburger, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_023, name: Bohnenburger, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_024, name: Gemüsebratling, aliase: [ Gemusebratling ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_027, name: Erbsenprotein, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_028, name: Vegane Butter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_029, name: Veganer Aufschnitt, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_037, name: Dinkeldrink, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_038, name: Haselnussdrink, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_039, name: Hanfdrink, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_040, name: Lupinendrink, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_041, name: Kartoffeldrink, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_042, name: Kokosjoghurt, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_043, name: Mandeljoghurt, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_044, name: Lupinenjoghurt, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_045, name: Hafersahne, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_046, name: Sojasahne, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_047, name: Kokossahne, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_048, name: Hafer-Cuisine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_049, name: Soja-Cuisine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_050, name: Vegane Salami, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_051, name: Vegane Leberwurst, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_052, name: Vegane Mortadella, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_053, name: Veganes Cordon Bleu, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_054, name: Vegane Nuggets, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_055, name: Vegane Fischstäbchen, aliase: [ Vegane Fischstabchen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_056, name: Veganer Lachs, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_057, name: Veganer Thunfisch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_058, name: Vegane Frikadellen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_059, name: Veganes Geschnetzeltes, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_060, name: Veganes Gyros, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_062, name: Beyond Burger, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_063, name: Grünkernbratling, aliase: [ Grunkernbratling ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_064, name: Haferbratling, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_065, name: Tofuwürstchen, aliase: [ Tofuwurstchen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.02.09_066, name: Quorn, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.02.09_071, name: Veganer Burger, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.02.09_073, name: Pflanzenmilch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 09.02.09_075, name: Veganer Joghurt, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.02.09_076, name: Vegane Sahne, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.02.09_078, name: Veggie-Wurst, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

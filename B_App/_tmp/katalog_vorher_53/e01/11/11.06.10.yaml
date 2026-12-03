@@ -1,0 +1,108 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 11.06.10
+edition: "01"
+gruppe: "11"
+untergruppe: "11.06"
+frage: Nenne eine Hautcreme oder Lotion für verschiedene Körperbereiche.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 11 Gesundheit, Medizin & Körperpflege - prosirena verzija.xlsx#11.06
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne eine Hautcreme oder Lotion für verschiedene Körperbereiche.
+antworten:
+  - { code: 11.06.10_001, name: Gesichtscreme, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_002, name: Tagescreme, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_003, name: Nachtcreme, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_004, name: Augencreme, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_005, name: Handcreme, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_006, name: Fußcreme, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_007, name: Körperlotion, aliase: [ Bodylotion, Korperlotion ], pv_monat: 9120, status: Neaktivno, pv_quelle: rang }
+  - { code: 11.06.10_008, name: Bodylotion, aliase: [ Körperlotion, Korperlotion ], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_009, name: Körpercreme, aliase: [ Korpercreme ], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_010, name: Körperbutter, aliase: [ Korperbutter ], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_011, name: Gesichtslotion, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_012, name: Hautlotion, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_013, name: Feuchtigkeitscreme, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_014, name: Intimcreme, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_015, name: Babycreme, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_016, name: Windelcreme, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_017, name: Wundschutzcreme, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_018, name: Sonnencreme, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_019, name: After-Sun-Lotion, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_020, name: Lippencreme, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_021, name: Lippenbalsam, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_022, name: Lippenpflege, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_023, name: Anti-Aging-Creme, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_024, name: Faltencreme, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_025, name: Halscreme, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_026, name: Dekolleté-Creme, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_027, name: Ellenbogencreme, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 11.06.10_028, name: Hornhautcreme, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_029, name: Fersencreme, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_030, name: Urea-Creme, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_031, name: Panthenolcreme, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_032, name: Calendulacreme, aliase: [], pv_monat: 64, status: Neaktivno, pv_quelle: rang }
+  - { code: 11.06.10_033, name: Ringelblumencreme, aliase: [ Calendulacreme ], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_034, name: Aloe-vera-Creme, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_035, name: Kältecreme, aliase: [ Kaltecreme ], pv_monat: 35, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 11.06.10_036, name: Schutzcreme, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_037, name: Barriereschutzcreme, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_038, name: Pflegelotion, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_039, name: Reinigungslotion, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_040, name: Massagecreme, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_041, name: Körpermilch, aliase: [ Korpermilch ], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_042, name: Handbalsam, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_043, name: Fußbalsam, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_044, name: Nagelhautcreme, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_045, name: Zinksalbe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_046, name: Wundsalbe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_047, name: Heilsalbe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_048, name: Melkfett, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_049, name: Vaseline, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_050, name: Hirschtalgcreme, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_051, name: Pferdesalbe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_052, name: Sportsalbe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_053, name: Wärmecreme, aliase: [ Warmecreme ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_054, name: Kühlcreme, aliase: [ Kuhlcreme ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_055, name: Bein-Lotion, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_056, name: Venencreme, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_057, name: Bauchcreme, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_058, name: Schwangerschaftscreme, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_059, name: Brustwarzensalbe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_060, name: Narbencreme, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_061, name: Tattoo-Creme, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_062, name: Aftershave-Lotion, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_063, name: Aftershave-Balsam, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_064, name: Rasiercreme, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_065, name: Getönte Tagescreme, aliase: [ Getonte Tagescreme ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_066, name: BB-Cream, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_067, name: CC-Cream, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_068, name: Sonnenmilch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_069, name: Sonnenlotion, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_070, name: Bräunungslotion, aliase: [ Braunungslotion ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_071, name: Selbstbräunerlotion, aliase: [ Selbstbraunerlotion ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_072, name: Straffende Lotion, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_073, name: Anti-Cellulite-Creme, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_074, name: Neurodermitis-Creme, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_075, name: Cortisoncreme, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_076, name: Basiscreme, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_077, name: Coldcream, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_078, name: Wind- und Wettercreme, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_079, name: Handbutter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_080, name: Fußbutter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_081, name: Körperbalsam, aliase: [ Korperbalsam ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.06.10_082, name: In-Dusch-Bodylotion, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

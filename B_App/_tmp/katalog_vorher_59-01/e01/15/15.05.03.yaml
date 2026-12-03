@@ -1,0 +1,93 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 15.05.03
+edition: "01"
+gruppe: "15"
+untergruppe: "15.05"
+frage: Was findet man auf einem typischen Schulhof?
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 15 Schule, Spiele & Kindheit - prosirena verzija.xlsx#15.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Was findet man auf einem typischen Schulhof?
+antworten:
+  - { code: 15.05.03_048, name: Basketballfeld, aliase: [], artikel: Basketball, pv_monat: 5775, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.03_004, name: Baum, aliase: [], pv_monat: 5370, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.03_016, name: Fahrrad, aliase: [], pv_monat: 3270, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.03_009, name: Tischtennisplatte, aliase: [], artikel: Tischtennis, pv_monat: 2700, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.03_031, name: Schulkiosk, aliase: [ Kiosk ], artikel: Kiosk, pv_monat: 1350, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 15.05.03_018, name: Lehrer, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.03_046, name: Seilbahn, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.03_058, name: Bank, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.05.03_062, name: Tischkicker, aliase: [], artikel: Tischfußball, pv_monat: 1065, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.05.03_050, name: Lautsprecher, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.03_066, name: Brunnen, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.05.03_033, name: Pavillon, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.03_054, name: Mensa, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.03_017, name: Schüler, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.03_023, name: Rasen, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.03_056, name: Sitzgruppe, aliase: [ Tisch ], artikel: Möbel, pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.03_038, name: Hecke, aliase: [ Strauch ], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.03_052, name: Parkplatz, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.03_059, name: Ball, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.05.03_036, name: Hochbeet, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.03_007, name: Basketballkorb, aliase: [], artikel: Korb (Basketball), pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.03_026, name: Bushaltestelle, aliase: [], artikel: Haltestelle, pv_monat: 525, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.03_008, name: Fußballtor, aliase: [], artikel: Tor (Fußball), pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.03_019, name: Zaun, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.03_035, name: Papierkorb, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.03_060, name: Mülltonne, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.05.03_063, name: Fahne, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.05.03_039, name: Bolzplatz, aliase: [ Fußballfeld ], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.03_047, name: Trampolin, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.03_065, name: Springseil, aliase: [], artikel: Seilspringen, pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.05.03_010, name: Spielplatz, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.03_053, name: Turnhalle, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.03_013, name: Schaukel, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.03_005, name: Mülleimer, aliase: [], artikel: Abfalleimer, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.03_051, name: Schaukasten, aliase: [], artikel: Vitrine, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.03_057, name: Pflastersteine, aliase: [], artikel: Pflasterstein, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.03_061, name: Abfalleimer, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.05.03_045, name: Wippe, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.03_064, name: Fahnenmast, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.05.03_022, name: Grünfläche, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.03_024, name: Schulgebäude, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.03_067, name: Fahrradabstellplatz, aliase: [], artikel: Fahrradabstellanlage, pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.05.03_040, name: Sportplatz, aliase: [], pv_monat: 135, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.03_014, name: Rutsche, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.03_032, name: Unterstand, aliase: [ Überdachung ], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.03_044, name: Kletterwand, aliase: [], artikel: Künstliche Kletteranlage, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.03_001, name: Pausenhof, aliase: [], artikel: Schulhof, pv_monat: 90, pv_quelle: wiki, status: Neaktivno }
+  - { code: 15.05.03_002, name: Schulbank, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Neaktivno }
+  - { code: 15.05.03_011, name: Sandkasten, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.03_015, name: Trinkbrunnen, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 15.05.03_041, name: Laufbahn, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.03_006, name: Fahrradständer, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.03_012, name: Klettergerüst, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.03_025, name: Schulgarten, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.03_003, name: Sitzbank, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.05.03_020, name: Tor, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.05.03_021, name: Asphaltfläche, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.05.03_027, name: Schulhofmarkierung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.05.03_028, name: Bodenhüpfspiel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 15.05.03_029, name: Balancierbalken, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.05.03_030, name: Pausenhalle, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.05.03_034, name: Rollerständer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.05.03_037, name: Blumenbeet, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.05.03_042, name: Weitsprunggrube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.05.03_043, name: Reckstange, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.05.03_049, name: Pausenglocke, aliase: [ Schulklingel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.05.03_055, name: Pausenaufsicht, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }

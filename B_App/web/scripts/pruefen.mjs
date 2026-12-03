@@ -27,6 +27,7 @@ import { hauptSpiele } from "./spiele.mjs";
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const CONTENT = path.resolve(HIER, "../../content");
 const ALLE = process.argv.includes("--alle");
+const AUCH_PRUEFEN = process.argv.includes("--auch-pruefen");
 
 function yamlDateien(dir) {
   const out = [];
@@ -106,10 +107,14 @@ for (const f of yamlDateien(path.join(CONTENT, "kategorien"))) {
 }
 // Katalog (Sprint 09e): provjeravaju se pitanja sa status: bereit (ostala se dovršavaju u editoru)
 // 44-07: Katalog svake glavne igre (de: content/katalog, druga: content/katalog-<igra>)
+const KATALOG = { bereit: [], alle: [] }; // zbroj svih glavnih igara za završni ispis
 for (const h of hauptSpiele(CONTENT)) {
-  const KATALOG = katalogLaden(CONTENT, null, h.id);
-  for (const { datei, k } of KATALOG.bereit) pruefen(datei, k, "katalog");
-  for (const id of KATALOG.ohneBereich) warnungen.push(`${id}: nema područja (gruppen.yaml ili bereich) – ne ulazi u plan`);
+  const kat = katalogLaden(CONTENT, null, h.id);
+  KATALOG.bereit.push(...kat.bereit);
+  KATALOG.alle.push(...kat.alle);
+  // 59-02: --auch-pruefen provjerava i pitanja u radu (status pruefen, npr. novo izdanje prije objave)
+  for (const { datei, k } of AUCH_PRUEFEN ? kat.alle.filter((x) => ["bereit", "pruefen"].includes(x.k.status)) : kat.bereit) pruefen(datei, k, "katalog");
+  for (const id of kat.ohneBereich) warnungen.push(`${id}: nema područja (gruppen.yaml ili bereich) – ne ulazi u plan`);
 }
 for (const f of yamlDateien(path.join(CONTENT, "routenfragen"))) {
   if (f.endsWith(".neu.yaml")) continue;

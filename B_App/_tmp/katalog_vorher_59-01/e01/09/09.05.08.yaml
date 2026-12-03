@@ -1,0 +1,102 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 09.05.08
+edition: "01"
+gruppe: "09"
+untergruppe: "09.05"
+frage: Nenne eine Fruchtsaftsorte oder Schorle.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2027-01-13
+    spiel: de
+    tag: 59
+status_katalog: Spremno
+quelle: 09 Essen, Trinken & Supermarkt - prosirena verzija.xlsx#09.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne eine Fruchtsaftsorte oder Schorle.
+antworten:
+  - { code: 09.05.08_036, name: Mandarinensaft, aliase: [], artikel: Mandarine, pv_monat: 5640, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.08_060, name: Sauerkrautsaft, aliase: [], artikel: Sauerkraut, pv_monat: 5055, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.08_037, name: Zitronensaft, aliase: [], artikel: Zitrone, pv_monat: 3660, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.08_013, name: Pfirsichsaft, aliase: [], artikel: Pfirsich, pv_monat: 1845, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.08_038, name: Limettensaft, aliase: [], artikel: Limette, pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.08_018, name: Apfelschorle, aliase: [], artikel: Schorle, pv_monat: 1245, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.08_022, name: Kirschschorle, aliase: [], artikel: Schorle, pv_monat: 1245, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.08_069, name: Fruchtschorle, aliase: [], artikel: Schorle, pv_monat: 1245, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.05.08_070, name: Grapefruitschorle, aliase: [], artikel: Schorle, pv_monat: 1245, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.05.08_027, name: Bananennektar, aliase: [], artikel: Fruchtsaft, pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.08_056, name: Bananensaft, aliase: [], artikel: Fruchtsaft, pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.08_068, name: Fruchtsaft, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.05.08_001, name: Apfelsaft, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.08_002, name: Orangensaft, aliase: [ O-Saft ], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.08_004, name: Traubensaft, aliase: [], artikel: Traubenmost, pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.08_008, name: Tomatensaft, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 09.05.08_009, name: Karottensaft, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.08_003, name: Multivitaminsaft, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.08_058, name: Gemüsesaft, aliase: [ Gemusesaft ], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.08_005, name: Kirschsaft, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.05.08_006, name: Ananassaft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_007, name: Grapefruitsaft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_010, name: Mangosaft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_011, name: Maracujasaft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_012, name: Birnensaft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_014, name: Rhabarbersaft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_015, name: Johannisbeersaft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_016, name: Cranberrysaft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_017, name: Holundersaft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_019, name: Traubenschorle, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_020, name: Johannisbeerschorle, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_021, name: Rhabarberschorle, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_023, name: Orangenschorle, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_024, name: Holunderschorle, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_025, name: Mangoschorle, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_026, name: Quittennektar, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 09.05.08_028, name: Apfel-Kirsch-Saft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_029, name: Apfel-Mango-Saft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_030, name: Apfel-Birnen-Saft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_031, name: Apfel-Holunder-Saft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_032, name: Naturtrüber Apfelsaft, aliase: [ Naturtruber Apfelsaft ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_033, name: Roter Traubensaft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_034, name: Weißer Traubensaft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_035, name: Blutorangensaft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_039, name: Granatapfelsaft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_040, name: Aroniasaft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_041, name: Heidelbeersaft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_042, name: Blaubeersaft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_043, name: Brombeersaft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_044, name: Himbeersaft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_045, name: Erdbeersaft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_046, name: Sanddornsaft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_047, name: Pflaumensaft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_048, name: Aprikosensaft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_049, name: Aprikosennektar, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_050, name: Guavensaft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_051, name: Lycheesaft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_052, name: Papayasaft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_053, name: Kiwisaft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_054, name: Wassermelonensaft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_055, name: Sauerkirschnektar, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_057, name: KiBa, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.05.08_059, name: Rote-Bete-Saft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_061, name: Selleriesaft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_062, name: Maracujaschorle, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_063, name: Birnenschorle, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_064, name: Pfirsichschorle, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_065, name: Himbeerschorle, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_066, name: Cranberryschorle, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_067, name: Zitronenschorle, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.05.08_071, name: Kirschnektar, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.05.08_072, name: Pfirsichnektar, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

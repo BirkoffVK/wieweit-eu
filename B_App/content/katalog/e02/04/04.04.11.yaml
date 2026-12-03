@@ -1,0 +1,107 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 04.04.11
+edition: "02"
+gruppe: "04"
+untergruppe: "04.04"
+frage: Nenne eine bekannte Höhle oder Tropfsteinhöhle in Europa.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: pruefen
+freigabe: false
+status_katalog: Spremno
+quelle: 04 Seen, Berge & Natur - prosirena verzija.xlsx#04.04
+stand: 2026-12-03
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 3
+frage_quelle: Nenne eine bekannte Höhle oder Tropfsteinhöhle in Europa.
+entstanden:
+  aus: 04.04.07
+  prolaz: s54
+  edition_aus: "01"
+antworten:
+  - { code: 04.04.11_001, name: Riesending-Schachthöhle, aliase: [ Riesending-Schachthohle ], pv_monat: 1815, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_002, name: Saalfelder Feengrotten, aliase: [], artikel: Feengrotten, pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_003, name: Barbarossahöhle, aliase: [ Barbarossahohle ], pv_monat: 945, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_004, name: Hohle Fels, aliase: [], artikel: Hohler Fels, pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_005, name: Blautopfhöhle, aliase: [ Blautopfhohle ], pv_monat: 690, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 04.04.11_006, name: Vogelherdhöhle, aliase: [ Vogelherdhohle ], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_007, name: Atta-Höhle, aliase: [ Atta-Hohle ], pv_monat: 645, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 04.04.11_008, name: Kluterthöhle, aliase: [ Kluterthohle ], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_009, name: Balver Höhle, aliase: [ Balver Hohle ], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_010, name: Wimsener Höhle, aliase: [ Wimsener Hohle ], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_011, name: Baumannshöhle, aliase: [ Baumannshohle ], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_012, name: Marienglashöhle, aliase: [ Marienglashohle ], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_013, name: Nebelhöhle, aliase: [ Nebelhohle ], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_014, name: Dechenhöhle, aliase: [ Dechenhohle ], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_015, name: Heimkehle, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_016, name: Charlottenhöhle, aliase: [ Charlottenhohle ], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_017, name: Sophienhöhle, aliase: [ Sophienhohle ], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_018, name: Schellenberger Eishöhle, aliase: [ Schellenberger Eishohle ], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_019, name: Falkensteiner Höhle, aliase: [ Falkensteiner Hohle ], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.04.11_020, name: Kakushöhle, aliase: [ Kakushohle ], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_021, name: Geißenklösterle, aliase: [ Geissenklosterle ], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_022, name: Kubacher Kristallhöhle, aliase: [ Kubacher Kristallhohle ], pv_monat: 225, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_023, name: Laichinger Tiefenhöhle, aliase: [ Laichinger Tiefenhohle ], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_024, name: Iberger Tropfsteinhöhle, aliase: [ Iberger Tropfsteinhohle ], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_025, name: Eberstadter Tropfsteinhöhle, aliase: [ Eberstadter Tropfsteinhohle ], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_026, name: Binghöhle, aliase: [ Binghohle ], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_027, name: Bilsteinhöhle, aliase: [ Bilsteinhohle ], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_028, name: Schillat-Höhle, aliase: [ Schillat-Hohle ], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_029, name: Goetz-Höhle, aliase: [ Goetz-Hohle ], pv_monat: 135, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_030, name: Altensteiner Höhle, aliase: [ Altensteiner Hohle ], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_031, name: Aggertalhöhle, aliase: [ Aggertalhohle ], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_032, name: Erdmannshöhle, aliase: [ Erdmannshohle ], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_033, name: Schulerloch, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_034, name: Sturmannshöhle, aliase: [ Sturmannshohle ], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_035, name: Drachenhöhle Syrau, aliase: [ Drachenhohle Syrau ], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_036, name: Heinrichshöhle, aliase: [ Heinrichshohle ], pv_monat: 105, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_037, name: König-Otto-Tropfsteinhöhle, aliase: [ Konig-Otto-Tropfsteinhohle ], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_038, name: Maximiliansgrotte, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_039, name: Wiehler Tropfsteinhöhle, aliase: [ Wiehler Tropfsteinhohle ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_040, name: Reckenhöhle, aliase: [ Reckenhohle ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_041, name: Tschamberhöhle, aliase: [ Tschamberhohle ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_042, name: Sontheimer Höhle, aliase: [ Sontheimer Hohle ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_043, name: Olgahöhle, aliase: [ Olgahohle ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_044, name: Bocksteinhöhle, aliase: [ Bocksteinhohle ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_045, name: Wendelsteinhöhle, aliase: [ Wendelsteinhohle ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_046, name: Kittelsthaler Tropfsteinhöhle, aliase: [ Kittelsthaler Tropfsteinhohle ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_047, name: Gutenberger Höhle, aliase: [ Gutenberger Hohle ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_048, name: Gußmannshöhle, aliase: [ Gussmannshohle ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_049, name: Kolbinger Höhle, aliase: [ Kolbinger Hohle ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_050, name: Osterhöhle, aliase: [ Osterhohle ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_051, name: Dienstedter Karsthöhle, aliase: [ Dienstedter Karsthohle ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.04.11_052, name: Hermannshöhle, aliase: [ Hermannshohle ], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.04.11_053, name: Einhornhöhle, aliase: [ Einhornhohle ], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.04.11_054, name: Bärenhöhle, aliase: [ Barenhohle ], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.04.11_055, name: Teufelshöhle Pottenstein, aliase: [ Teufelshohle Pottenstein ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 04.04.11_056, name: Frasdorfer Höhle, aliase: [ Frasdorfer Hohle ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 04.04.11_057, name: Höhle im Kalkberg, aliase: [ Hohle im Kalkberg ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 04.04.11_058, name: Schauhöhle Herbstlabyrinth, aliase: [ Schauhohle Herbstlabyrinth ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 04.04.11_059, name: Höhle von Postojna, aliase: [ Adelsberger Grotte, Postojnska jama, Hohle von Postojna ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.04.11_060, name: Höhlen von Škocjan, aliase: [ Hohlen von Skocjan ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.04.11_061, name: Eisriesenwelt, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.04.11_062, name: Dachstein-Rieseneishöhle, aliase: [ Dachstein-Rieseneishohle ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.04.11_063, name: Cuevas del Drach, aliase: [ Drachenhöhle, Drachenhohle ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.04.11_064, name: Höhle von Altamira, aliase: [ Altamira, Hohle von Altamira ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.04.11_065, name: Grotte Chauvet, aliase: [ Chauvet-Höhle, Chauvet-Hohle ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.04.11_066, name: Höhle von Lascaux, aliase: [ Lascaux, Hohle von Lascaux ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.04.11_067, name: Blaue Grotte, aliase: [ Grotta Azzurra ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.04.11_068, name: Grotta Gigante, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.04.11_069, name: Aggtelek-Höhlen, aliase: [ Baradla-Höhle, Aggtelek-Hohlen ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.04.11_070, name: Fingalshöhle, aliase: [ "Fingal's Cave", Fingals Höhle ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.04.11_071, name: Grotte di Frasassi, aliase: [ Frasassi ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.04.11_072, name: Cueva de Nerja, aliase: [ Höhle von Nerja ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.04.11_073, name: Grotte von Han, aliase: [ Grottes de Han, Han-sur-Lesse ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.04.11_074, name: Hölloch, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.04.11_075, name: Lurgrotte, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.04.11_076, name: Melissani-Höhle, aliase: [ Melissani ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.04.11_077, name: Benagil-Höhle, aliase: [ Benagil ], pv_monat: null, status: Aktivno, neu: s54 }

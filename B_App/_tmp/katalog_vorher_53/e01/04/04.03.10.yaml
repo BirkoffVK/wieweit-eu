@@ -1,0 +1,79 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 04.03.10
+edition: "01"
+gruppe: "04"
+untergruppe: "04.03"
+frage: Nenne einen Fährhafen auf dem Festland für die Nord- oder Ostseeinseln.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 04 Seen, Berge & Natur - prosirena verzija.xlsx#04.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 6
+frage_quelle: Nenne einen Fährhafen auf dem Festland für die Nord- oder Ostseeinseln.
+antworten:
+  - { code: 04.03.10_023, name: Kiel, aliase: [], pv_monat: 17205, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.10_015, name: Rostock, aliase: [], pv_monat: 16890, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.10_017, name: Stralsund, aliase: [], pv_monat: 14535, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.10_012, name: Bremerhaven, aliase: [], pv_monat: 13680, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.10_024, name: Greifswald, aliase: [], pv_monat: 13050, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.10_002, name: Emden, aliase: [], pv_monat: 12915, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.10_013, name: Wilhelmshaven, aliase: [], pv_monat: 12285, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.10_011, name: Cuxhaven, aliase: [], pv_monat: 10140, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.10_009, name: Husum, aliase: [], pv_monat: 7965, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.10_031, name: Eckernförde, aliase: [ Eckernforde ], pv_monat: 6840, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.10_010, name: Büsum, aliase: [ Busum ], pv_monat: 6675, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.10_016, name: Warnemünde, aliase: [ Warnemunde ], pv_monat: 4725, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.10_026, name: Ueckermünde, aliase: [ Ueckermunde ], pv_monat: 4110, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.10_001, name: Norddeich, aliase: [], pv_monat: 3150, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.10_022, name: Travemünde, aliase: [ Travemunde ], artikel: Lübeck-Travemünde, pv_monat: 3045, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.10_020, name: Sassnitz, aliase: [], pv_monat: 2610, pv_quelle: wiki, status: Neaktivno }
+  - { code: 04.03.10_025, name: Peenemünde, aliase: [ Peenemunde ], pv_monat: 2445, pv_quelle: wiki, status: Neaktivno }
+  - { code: 04.03.10_003, name: Neuharlingersiel, aliase: [], pv_monat: 2220, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.10_028, name: Wyk auf Föhr, aliase: [ Wyk auf Fohr ], pv_monat: 1800, pv_quelle: wiki, status: Neaktivno }
+  - { code: 04.03.10_029, name: Friedrichskoog, aliase: [], pv_monat: 1560, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.10_007, name: Dagebüll, aliase: [ Dagebull ], pv_monat: 1470, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 04.03.10_014, name: Puttgarden, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Neaktivno }
+  - { code: 04.03.10_030, name: Horumersiel, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.10_004, name: Bensersiel, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 04.03.10_005, name: Harlesiel, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.10_006, name: Neßmersiel, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.10_027, name: Wittdün, aliase: [ Wittdun ], artikel: Wittdün auf Amrum, pv_monat: 390, pv_quelle: wiki, status: Neaktivno }
+  - { code: 04.03.10_018, name: Schaprode, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Neaktivno }
+  - { code: 04.03.10_008, name: Schlüttsiel, aliase: [ Schluttsiel ], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.10_019, name: Stahlbrode, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.10_021, name: Mukran, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 04.03.10_032, name: Nordstrand (Strucklahnungshörn), aliase: [ Nordstrand (Strucklahnungshorn), Nordstrand ], pv_monat: null, status: Aktivno }
+  - { code: 04.03.10_033, name: Hooksiel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.10_034, name: Dornumersiel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.10_035, name: Greetsiel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.10_036, name: Ditzum, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.10_037, name: Fedderwardersiel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.10_038, name: Tönning, aliase: [ Tonning ], pv_monat: null, status: Aktivno }
+  - { code: 04.03.10_039, name: Glückstadt, aliase: [ Gluckstadt ], pv_monat: null, status: Aktivno }
+  - { code: 04.03.10_040, name: Wischhafen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.10_041, name: Hamburg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.10_042, name: Wismar, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.10_043, name: Barth, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.10_044, name: Zingst, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.10_045, name: Wolgast, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.10_046, name: Freest, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.10_047, name: Kröslin, aliase: [ Kroslin ], pv_monat: null, status: Aktivno }
+  - { code: 04.03.10_048, name: Kamp, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.10_049, name: Anklam, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.10_050, name: Flensburg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.10_051, name: Heiligenhafen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.10_052, name: Großenbrode, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.10_053, name: Neustadt in Holstein, aliase: [], pv_monat: null, status: Aktivno }

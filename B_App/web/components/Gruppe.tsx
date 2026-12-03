@@ -189,7 +189,7 @@ function GruppeNeu({ ligaId, abbrechen, los }: { ligaId: string; abbrechen: () =
           <p className="gruppe-kopfzeile">
             <b>{t("gruppe.themen_waehlen", { n: a.anzahl_themen })}</b>
           </p>
-          <div className="gruppe-themen" role="group" aria-label={t("gruppe.themen_waehlen", { n: a.anzahl_themen })}>
+          <div className="chips gruppe-themen" role="group" aria-label={t("gruppe.themen_waehlen", { n: a.anzahl_themen })}>
             {a.themen.map((x) => (
               <button key={x} className={themen.includes(x) ? "an" : ""} aria-pressed={themen.includes(x)} onClick={() => themaKlick(x)}>
                 {bereichText(x)}
@@ -489,9 +489,9 @@ function GruppenStatistik({ ligaId }: { ligaId: string }) {
   return (
     <div className="dp-statistik">
       <p className="leise klein">{s.premium ? t("gruppe.st_alle") : t("gruppe.st_monat")}</p>
-      <ul className="dp-kacheln">
+      <ul className="kacheln dp-kacheln">
         {kacheln.map(([wert, wer, name, tipp]) => (
-          <li key={name}>
+          <li key={name} className="kachel">
             <b>{wert}</b>
             {wer && <span className="klein ls-wer">{wer}</span>}
             <small className="leise">

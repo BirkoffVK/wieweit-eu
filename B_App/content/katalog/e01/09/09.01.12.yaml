@@ -1,0 +1,164 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 09.01.12
+edition: "01"
+gruppe: "09"
+untergruppe: "09.01"
+frage: Nenne einen Brotaufstrich oder Brotbelag zum Frühstück.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+status_katalog: Spremno
+quelle: 09 Essen, Trinken & Supermarkt - prosirena verzija.xlsx#09.01
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne einen Brotaufstrich oder Brotbelag zum Frühstück.
+entstanden:
+  aus: 09.01.07
+  prolaz: p1
+antworten:
+  - { code: 09.01.12_024, name: Avocadocreme, aliase: [], artikel: Avocado, pv_monat: 11010, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_116, name: Avocado, aliase: [], pv_monat: 11010, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_102, name: Leberkäse, aliase: [], artikel: Fleischkäse, pv_monat: 9975, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_018, name: Obazda, aliase: [], artikel: Obatzter, pv_monat: 8580, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 09.01.12_110, name: Tomate, aliase: [], pv_monat: 7845, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_023, name: Tahini, aliase: [], artikel: Tahina, pv_monat: 5865, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_133, name: Thunfisch, aliase: [], artikel: Thunfische, pv_monat: 5760, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_022, name: Mandelmus, aliase: [], artikel: Mandelbaum, pv_monat: 5475, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_129, name: Zucker, aliase: [], pv_monat: 5265, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_132, name: Matjes, aliase: [], pv_monat: 5100, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_128, name: Senf, aliase: [], pv_monat: 4920, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_059, name: Mascarpone, aliase: [], pv_monat: 4830, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_045, name: Mett, aliase: [], pv_monat: 4710, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_046, name: Zwiebelmett, aliase: [], artikel: Mett, pv_monat: 4710, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_047, name: Hackepeter, aliase: [], artikel: Mett, pv_monat: 4710, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_028, name: Ricotta, aliase: [], pv_monat: 4560, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_118, name: Räucherlachs, aliase: [ Lachs ], artikel: Lachse, pv_monat: 4560, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_027, name: Ajvar, aliase: [], pv_monat: 4290, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_056, name: Hüttenkäse, aliase: [ Huttenkase ], pv_monat: 4260, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_057, name: Körniger Frischkäse, aliase: [ Korniger Frischkase ], artikel: Hüttenkäse, pv_monat: 4260, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_111, name: Gurke, aliase: [], pv_monat: 4215, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_039, name: Ahornsirup, aliase: [], pv_monat: 4065, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_004, name: Honig, aliase: [], pv_monat: 4035, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_105, name: Blutwurst, aliase: [], pv_monat: 4035, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_014, name: Hummus, aliase: [], pv_monat: 3750, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_077, name: Käse, aliase: [], pv_monat: 3420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_104, name: Corned Beef, aliase: [], pv_monat: 3330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_001, name: Butter, aliase: [], pv_monat: 3315, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_060, name: Kräuterbutter, aliase: [ Krauterbutter ], artikel: Butter, pv_monat: 3315, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_080, name: Salami, aliase: [], pv_monat: 3075, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_134, name: Krabben, aliase: [], pv_monat: 3075, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_092, name: Mozzarella, aliase: [], pv_monat: 3000, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_135, name: Sardinen, aliase: [], artikel: Sardine, pv_monat: 2970, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_067, name: Guacamole, aliase: [], pv_monat: 2865, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_097, name: Lyoner, aliase: [ Fleischwurst ], pv_monat: 2790, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_125, name: Ovomaltine Crunchy Cream, aliase: [ Ovomaltine ], artikel: Ovomaltine, pv_monat: 2730, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_006, name: Frischkäse, aliase: [ Frischkase ], pv_monat: 2715, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_085, name: Camembert, aliase: [], pv_monat: 2700, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_002, name: Margarine, aliase: [], pv_monat: 2610, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_029, name: Streichkäse, aliase: [ Streichkase ], artikel: Schmelzkäse, pv_monat: 2550, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_054, name: Schmelzkäse, aliase: [ Schmelzkase ], pv_monat: 2550, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_068, name: Pesto, aliase: [], pv_monat: 2535, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_066, name: Tzatziki, aliase: [], artikel: Tsatsiki, pv_monat: 2520, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_088, name: Tilsiter, aliase: [], pv_monat: 2490, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_017, name: Schmalz, aliase: [], pv_monat: 2460, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_048, name: Griebenschmalz, aliase: [], artikel: Schmalz, pv_monat: 2460, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_049, name: Gänseschmalz, aliase: [ Ganseschmalz ], artikel: Schmalz, pv_monat: 2460, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_007, name: Leberwurst, aliase: [], pv_monat: 2370, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_051, name: Kalbsleberwurst, aliase: [], artikel: Leberwurst, pv_monat: 2370, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_008, name: Teewurst, aliase: [], pv_monat: 2355, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_096, name: Mortadella, aliase: [], pv_monat: 2340, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_037, name: Zuckerrübensirup, aliase: [ Zuckerrubensirup ], pv_monat: 2310, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_038, name: Rübenkraut, aliase: [ Rubenkraut ], artikel: Zuckerrübensirup, pv_monat: 2310, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_083, name: Emmentaler, aliase: [], pv_monat: 2310, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_053, name: Streichmettwurst, aliase: [], artikel: Mettwurst, pv_monat: 2190, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_100, name: Mettwurst, aliase: [], pv_monat: 2190, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_003, name: Marmelade, aliase: [ Konfiture ], pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_034, name: Orangenmarmelade, aliase: [], artikel: Marmelade, pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_112, name: Radieschen, aliase: [], pv_monat: 2100, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_078, name: Wurst, aliase: [], pv_monat: 2040, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_079, name: Schinken, aliase: [], pv_monat: 1890, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_093, name: Kochschinken, aliase: [ Gekochter Schinken ], artikel: Schinken, pv_monat: 1890, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_019, name: Liptauer, aliase: [], pv_monat: 1860, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_113, name: Schnittlauch, aliase: [], pv_monat: 1770, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_108, name: Spiegelei, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_041, name: Karamellcreme, aliase: [], artikel: Flan, pv_monat: 1665, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_101, name: Cervelatwurst, aliase: [], artikel: Zervelatwurst, pv_monat: 1665, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_009, name: Erdnussbutter, aliase: [], pv_monat: 1620, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_044, name: Erdnussmus, aliase: [], artikel: Erdnussbutter, pv_monat: 1620, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_122, name: Lemon Curd, aliase: [], pv_monat: 1605, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_124, name: Nudossi, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_106, name: Speck, aliase: [], pv_monat: 1545, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_123, name: Leberpastete, aliase: [ Pastete ], artikel: Pastete, pv_monat: 1530, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_099, name: Jagdwurst, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_107, name: Ei, aliase: [ Gekochtes Ei ], pv_monat: 1440, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_012, name: Apfelkraut, aliase: [], pv_monat: 1305, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 09.01.12_087, name: Bergkäse, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_095, name: Schwarzwälder Schinken, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_013, name: Gelee, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_011, name: Pflaumenmus, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_126, name: Schokostreusel, aliase: [ Schokoladenstreusel ], artikel: Hagelslag, pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_010, name: Konfitüre, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_089, name: Edamer, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_130, name: Apfelmus, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_098, name: Bierschinken, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_084, name: Butterkäse, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_109, name: Rührei, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_073, name: Sirup, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_063, name: Fleischsalat, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_081, name: Aufschnitt, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_127, name: Tapenade, aliase: [ Olivenpaste ], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_005, name: Nuss-Nougat-Creme, aliase: [ Nutella, Schokocreme ], artikel: Nougatcreme, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_094, name: Rohschinken, aliase: [ Roher Schinken ], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_062, name: Eiersalat, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_075, name: Streichwurst, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_076, name: Fruchtaufstrich, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_030, name: Erdbeermarmelade, aliase: [], artikel: Erdbeerkonfitüre, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.01.12_015, name: Vegetarischer Brotaufstrich, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.12_016, name: Kräuterquark, aliase: [ Krauterquark ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.12_020, name: Pistaziencreme, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.12_021, name: Cashewmus, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.12_025, name: Tomatenaufstrich, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.12_026, name: Paprikaaufstrich, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.12_031, name: Himbeermarmelade, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.12_032, name: Aprikosenmarmelade, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.12_033, name: Kirschmarmelade, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.12_035, name: Quittengelee, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.12_036, name: Johannisbeergelee, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.12_040, name: Spekulatiuscreme, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.12_042, name: Weiße Schokocreme, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.12_043, name: Haselnussmus, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.12_050, name: Zwiebelschmalz, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.12_052, name: Geflügelleberwurst, aliase: [ Geflugelleberwurst ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.12_055, name: Kräuterfrischkäse, aliase: [ Krauterfrischkase ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.12_058, name: Quark, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.01.12_061, name: Knoblauchbutter, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.12_064, name: Thunfischcreme, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.12_065, name: Lachscreme, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.12_069, name: Vegane Leberwurst, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.12_070, name: Bärlauchaufstrich, aliase: [ Barlauchaufstrich ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.01.12_071, name: Pflaumenmarmelade, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_072, name: Heidelbeermarmelade, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_074, name: Nussmus, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_082, name: Gouda, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_086, name: Brie, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_090, name: Appenzeller, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_091, name: Harzer, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_103, name: Putenbrust, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_114, name: Kresse, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_115, name: Salat, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_117, name: Banane, aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_119, name: Brombeermarmelade, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_120, name: Johannisbeermarmelade, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_121, name: Hagebuttenmarmelade, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.01.12_131, name: Hering, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

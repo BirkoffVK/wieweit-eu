@@ -1,0 +1,71 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 02.01.08
+edition: "01"
+gruppe: "02"
+untergruppe: "02.01"
+frage: Nenne eine österreichische Stadt nahe der deutschen Grenze.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-11-27
+    spiel: de
+    tag: 12
+status_katalog: Spremno
+quelle: 02 DACH-Nachbarn & Europa - prosirena verzija.xlsx#02.01
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 5
+frage_quelle: Nenne eine österreichische Stadt nahe der deutschen Grenze.
+antworten:
+  - { code: 02.01.08_001, name: Salzburg, aliase: [], pv_monat: 20205, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.08_011, name: Bregenz, aliase: [], pv_monat: 9465, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.08_003, name: Braunau am Inn, aliase: [ Braunau ], pv_monat: 8850, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.08_037, name: Dornbirn, aliase: [], pv_monat: 5130, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.08_002, name: Kufstein, aliase: [], pv_monat: 4785, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.01.08_027, name: Bergheim (Salzburg), aliase: [ Bergheim ], artikel: Bergheim, pv_monat: 4065, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 02.01.08_005, name: Kitzbühel, aliase: [ Kitzbuhel ], pv_monat: 3540, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.08_004, name: Schärding, aliase: [ Scharding ], pv_monat: 2820, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.08_040, name: Jungholz, aliase: [], pv_monat: 2820, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.08_006, name: Hallein, aliase: [], pv_monat: 2715, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.08_008, name: Sankt Johann in Tirol, aliase: [ St. Johann in Tirol, Sankt Johann ], artikel: St. Johann in Tirol, pv_monat: 2505, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.08_012, name: Reutte, aliase: [], pv_monat: 2190, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.08_010, name: Wörgl, aliase: [ Worgl ], pv_monat: 2130, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.08_015, name: Seefeld in Tirol, aliase: [ Seefeld ], pv_monat: 2040, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.08_023, name: Unken, aliase: [], pv_monat: 2010, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.08_007, name: Oberndorf bei Salzburg, aliase: [ Oberndorf ], pv_monat: 1125, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.01.08_014, name: Ehrwald, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.08_025, name: Wals-Siezenheim, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.08_009, name: Lofer, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.08_021, name: Walchsee, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.08_020, name: Kössen, aliase: [ Kossen ], pv_monat: 885, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.08_026, name: Anif, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.08_016, name: Scharnitz, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.08_024, name: Grödig, aliase: [ Grodig ], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.08_022, name: Waidring, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.08_029, name: Mattighofen, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.08_038, name: Riezlern, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.08_017, name: Achenkirch, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.08_033, name: Rohrbach-Berg, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.08_035, name: Lochau, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.08_018, name: Ebbs, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.08_036, name: Hörbranz, aliase: [ Horbranz ], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.08_034, name: Aigen-Schlägl, aliase: [ Aigen-Schlagl ], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.08_032, name: Engelhartszell, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.08_031, name: Obernberg am Inn, aliase: [ Obernberg ], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.08_028, name: Lamprechtshausen, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.08_013, name: Vils, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.01.08_019, name: Erl, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.01.08_030, name: Altheim, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.01.08_039, name: Mittelberg, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.01.08_041, name: Tannheim, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }

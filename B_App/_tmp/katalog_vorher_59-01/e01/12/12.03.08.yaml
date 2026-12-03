@@ -1,0 +1,76 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 12.03.08
+edition: "01"
+gruppe: "12"
+untergruppe: "12.03"
+frage: Nenne eine elegante Schuhart für festliche Anlässe.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 12 Kleidung, Schuhe & Mode - prosirena verzija.xlsx#12.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne eine elegante Schuhart für festliche Anlässe.
+antworten:
+  - { code: 12.03.08_005, name: Oxford, aliase: [], pv_monat: 4155, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.08_002, name: High Heels, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.08_049, name: Stöckelschuh, aliase: [], artikel: High Heels, pv_monat: 1050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.03.08_007, name: Budapester, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 12.03.08_001, name: Pumps, aliase: [], pv_monat: 915, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.08_015, name: Opernpumps, aliase: [], artikel: Pumps, pv_monat: 915, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 12.03.08_021, name: Peeptoe, aliase: [], artikel: Pumps, pv_monat: 915, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.08_008, name: Loafer, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.08_034, name: Brogue, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.08_035, name: Full-Brogue, aliase: [], artikel: Brogue, pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.08_036, name: Half-Brogue, aliase: [], artikel: Brogue, pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.08_020, name: Spangenschuh, aliase: [], artikel: Mary Jane (Schuh), pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.08_009, name: Ballerina, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.08_018, name: Mokassin, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.08_014, name: Monkstrap, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.08_004, name: Lackschuh, aliase: [], artikel: Lackkleidung, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.08_010, name: Slingback, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.08_028, name: Tanzschuh, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.08_003, name: Stiletto, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.03.08_006, name: Derby, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.03.08_011, name: Mary Jane, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.03.08_012, name: Abendschuh, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.08_013, name: Businessschuh, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.08_016, name: Schnürhalbschuh, aliase: [ Schnurhalbschuh ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.08_017, name: Elegante Sandalette, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.08_019, name: Plateaupumps, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.08_022, name: Riemchenpumps, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.08_023, name: Trichterabsatzpumps, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.08_024, name: Kitten Heels, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.08_025, name: Blockabsatzpumps, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.08_026, name: Keilpumps, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.08_027, name: Brautschuh, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.08_029, name: Slingpumps, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.08_030, name: Mules, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.08_031, name: Stiefelette elegant, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.08_032, name: Chelsea-Boot elegant, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.08_033, name: Wholecut, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.08_037, name: Double-Monk, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.08_038, name: Penny-Loafer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.08_039, name: Tassel-Loafer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.08_040, name: Slipper, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.03.08_041, name: Samtslipper, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.08_042, name: Smoking-Schuh, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.08_043, name: Lederschuh, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.08_044, name: Glattlederschuh, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.08_045, name: Wildlederschuh, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.08_046, name: Glitzerpumps, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.08_047, name: Satinpumps, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.08_048, name: Riemchensandalette, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.08_050, name: Anzugschuh, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

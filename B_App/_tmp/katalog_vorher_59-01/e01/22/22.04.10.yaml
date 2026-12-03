@@ -1,0 +1,102 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 22.04.10
+edition: "01"
+gruppe: "22"
+untergruppe: "22.04"
+frage: Nenne eine moderne Zukunftstechnologie.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-06
+    spiel: de
+    tag: 21
+status_katalog: Spremno
+quelle: 22 Wissenschaft, Forschung & Entdeckungen - prosirena verzija.xlsx#22.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne eine moderne Zukunftstechnologie.
+antworten:
+  - { code: 22.04.10_001, name: Künstliche Intelligenz, aliase: [ KI, AI ], pv_monat: 40200, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_003, name: Quantencomputer, aliase: [], pv_monat: 7290, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_064, name: Chatbot, aliase: [], pv_monat: 4755, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.04.10_014, name: Kernfusion, aliase: [], pv_monat: 4440, pv_quelle: wiki, status: Neaktivno }
+  - { code: 22.04.10_058, name: Elektroauto, aliase: [], pv_monat: 4020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.04.10_002, name: Maschinelles Lernen, aliase: [], pv_monat: 3330, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_029, name: Blockchain, aliase: [], pv_monat: 3000, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_067, name: Brennstoffzelle, aliase: [], pv_monat: 2970, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.04.10_006, name: 3D-Druck, aliase: [ Additive Fertigung ], pv_monat: 2895, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_007, name: Additive Fertigung, aliase: [], artikel: 3D-Druck, pv_monat: 2895, pv_quelle: wiki, status: Neaktivno }
+  - { code: 22.04.10_031, name: Cloud Computing, aliase: [], pv_monat: 2865, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_043, name: 5G, aliase: [], pv_monat: 2790, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_020, name: Graphen, aliase: [], pv_monat: 2580, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_053, name: Deep Learning, aliase: [], pv_monat: 2580, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_057, name: Roboter, aliase: [], pv_monat: 2370, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.04.10_040, name: Hyperloop, aliase: [], pv_monat: 2190, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_027, name: Internet der Dinge, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_017, name: Autonomes Fahren, aliase: [], pv_monat: 1905, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_054, name: Generative KI, aliase: [], artikel: Generatives KI-Modell, pv_monat: 1710, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_028, name: 6G, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_060, name: Hologramm, aliase: [], artikel: Holografie, pv_monat: 1590, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.04.10_026, name: Digitaler Zwilling, aliase: [], pv_monat: 1485, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_045, name: Carbon Capture, aliase: [ CO2-Abscheidung ], artikel: CO2-Abscheidung und -Speicherung, pv_monat: 1440, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 22.04.10_019, name: Festkörperbatterie, aliase: [], artikel: Festkörperakkumulator, pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_041, name: Smart Home, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_066, name: Industrie 4.0, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.04.10_035, name: Bionik, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_005, name: Humanoide Roboter, aliase: [], artikel: Humanoider Roboter, pv_monat: 1320, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_011, name: CRISPR, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_046, name: Synthetische Kraftstoffe, aliase: [ E-Fuels ], artikel: E-Fuel, pv_monat: 1290, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 22.04.10_009, name: Biotechnologie, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_052, name: Metaverse, aliase: [], artikel: Metaversum, pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_070, name: Neuronale Netze, aliase: [], artikel: Neuronales Netz, pv_monat: 1095, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.04.10_013, name: Fusionsenergie, aliase: [ Kernfusion ], pv_monat: 1065, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_004, name: Robotik, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_023, name: Augmented Reality, aliase: [], artikel: Erweiterte Realität, pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_010, name: Gentechnik, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_024, name: Virtual Reality, aliase: [], artikel: Virtuelle Realität, pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_038, name: Brain-Computer-Interface, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_059, name: Virtuelle Realität, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.04.10_061, name: Smartwatch, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.04.10_008, name: Nanotechnologie, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_065, name: Big Data, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.04.10_051, name: Exoskelett, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_018, name: Elektromobilität, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_030, name: Edge Computing, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_048, name: Laborfleisch, aliase: [ In-vitro-Fleisch ], artikel: In-vitro-Fleisch, pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_069, name: Gentherapie, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.04.10_071, name: Smart City, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.04.10_016, name: Grüner Wasserstoff, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_056, name: Satelliteninternet, aliase: [], artikel: Internetzugang über Satellit, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_021, name: Photonik, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_062, name: Gesichtserkennung, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.04.10_068, name: Wasserstoffauto, aliase: [], artikel: Wasserstoffantrieb, pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.04.10_042, name: Smart Grid, aliase: [], artikel: Intelligentes Stromnetz, pv_monat: 345, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_055, name: Weltraumtourismus, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_047, name: Vertikale Landwirtschaft, aliase: [ Vertical Farming ], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_044, name: Quantenkryptographie, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_012, name: Genomeditierung, aliase: [], artikel: Genome Editing, pv_monat: 255, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_072, name: Telemedizin, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.04.10_039, name: Flugtaxi, aliase: [], artikel: Lufttaxi, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_063, name: Sprachassistent, aliase: [], artikel: Intelligenter persönlicher Assistent, pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.04.10_037, name: Bioprinting, aliase: [], artikel: Bioprinter, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_015, name: Wasserstofftechnologie, aliase: [], artikel: Liste der Wasserstofftechnologien, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_050, name: Personalisierte Medizin, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_025, name: Mixed Reality, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_036, name: Organ-on-a-Chip, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 22.04.10_034, name: Mikrorobotik, aliase: [], artikel: Mikrobotik, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.04.10_022, name: Neuromorphes Computing, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 22.04.10_032, name: Drohne, aliase: [ Drohnen ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.04.10_033, name: Lieferdrohnen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 22.04.10_049, name: mRNA-Technologie, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }

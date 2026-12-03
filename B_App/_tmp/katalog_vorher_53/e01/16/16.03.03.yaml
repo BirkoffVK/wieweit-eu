@@ -1,0 +1,114 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 16.03.03
+edition: "01"
+gruppe: "16"
+untergruppe: "16.03"
+frage: Nenne eine berühmte Videospielfigur.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 16 Digitales, Internet & Gaming - prosirena verzija.xlsx#16.03
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Nenne eine berühmte Videospielfigur.
+antworten:
+  - { code: 16.03.03_001, name: Super Mario, aliase: [ Mario ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_002, name: Luigi, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_003, name: Prinzessin Peach, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_004, name: Bowser, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_005, name: Yoshi, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_006, name: Donkey Kong, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_007, name: Link, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_008, name: Prinzessin Zelda, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_009, name: Pikachu, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_010, name: Ash Ketchum, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_011, name: Sonic, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_012, name: Tails, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_013, name: Knuckles, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_014, name: Lara Croft, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_015, name: Master Chief, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_016, name: Kratos, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_017, name: Atreus, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_018, name: Geralt von Riva, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_019, name: Ciri, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_020, name: Nathan Drake, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_021, name: Ellie, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_022, name: Joel, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_023, name: Arthur Morgan, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_024, name: Trevor Philips, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_025, name: Michael De Santa, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_026, name: Franklin Clinton, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_027, name: Pac-Man, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_028, name: Kirby, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_029, name: Samus Aran, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_030, name: Crash Bandicoot, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_031, name: Spyro, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_032, name: Cloud Strife, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_033, name: Sephiroth, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_034, name: Solid Snake, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_035, name: Big Boss, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_036, name: Ryu, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_037, name: Ken, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_038, name: Chun-Li, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_039, name: Sub-Zero, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_040, name: Scorpion, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_041, name: Steve aus Minecraft, aliase: [ Steve ], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_042, name: Alex aus Minecraft, aliase: [ Alex ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_043, name: Agent 47, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_044, name: Doom Slayer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_045, name: Gordon Freeman, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_046, name: Alyx Vance, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_047, name: GLaDOS, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 16.03.03_048, name: Chell, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_049, name: Sackboy, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_050, name: Ratchet, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_051, name: Clank, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_052, name: Ezio Auditore, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_053, name: Altair, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_054, name: Dovahkiin, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_055, name: Vault Boy, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 16.03.03_056, name: Leon S. Kennedy, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_057, name: Jill Valentine, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_058, name: Ada Wong, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_059, name: Toad, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_060, name: Wario, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_061, name: Waluigi, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_062, name: Ganondorf, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_063, name: Dr. Eggman, aliase: [ Robotnik ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_064, name: Mega Man, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_065, name: Rayman, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_066, name: Aloy, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_067, name: John Marston, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_068, name: CJ, aliase: [ Carl Johnson ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_069, name: Niko Bellic, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_070, name: Commander Shepard, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_071, name: Dante, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_072, name: Bayonetta, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_073, name: Sora, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_074, name: Tifa Lockhart, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_075, name: Aerith Gainsborough, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_076, name: Chris Redfield, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_077, name: Albert Wesker, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_078, name: Sam Fisher, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_079, name: Max Payne, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_080, name: Duke Nukem, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_081, name: Guybrush Threepwood, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_082, name: Tracer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_083, name: Jinx, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_084, name: Creeper, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_085, name: Tom Nook, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_086, name: Astro Bot, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_087, name: Astarion, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.03.03_088, name: Malenia, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

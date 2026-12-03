@@ -1,0 +1,109 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 11.06.05
+edition: "01"
+gruppe: "11"
+untergruppe: "11.06"
+frage: Nenne ein Kosmetik- oder Make-up-Produkt.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 11 Gesundheit, Medizin & Körperpflege - prosirena verzija.xlsx#11.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne ein Kosmetik- oder Make-up-Produkt.
+antworten:
+  - { code: 11.06.05_078, name: Spiegel, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.05_074, name: Quaste, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.05_013, name: Kajal, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.05_033, name: Gesichtsmaske, aliase: [], artikel: Maske, pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.05_002, name: Make-up, aliase: [], artikel: Schminke, pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.05_083, name: Schminke, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.05_014, name: Mascara, aliase: [ Wimperntusche ], artikel: Mascara (Kosmetik), pv_monat: 600, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 11.06.05_015, name: Wimperntusche, aliase: [], artikel: Mascara (Kosmetik), pv_monat: 600, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.06.05_035, name: Nagellack, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.05_034, name: Peeling, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.05_080, name: Glitzer, aliase: [], artikel: Glitter, pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.05_019, name: Lippenstift, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.05_040, name: Pinsel, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.05_003, name: Concealer, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.05_004, name: Abdeckstift, aliase: [], artikel: Concealer, pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.05_023, name: Primer, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.05_070, name: Toner, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.05_012, name: Eyeliner, aliase: [], artikel: Lidstrich, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.05_053, name: Lidstrich, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.05_011, name: Lidschatten, aliase: [], pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.05_005, name: Puder, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.05_082, name: Selbstbräuner, aliase: [ Selbstbrauner ], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.05_020, name: Lipgloss, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.05_058, name: Wimpernserum, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.05_061, name: Lippenbalsam, aliase: [], artikel: Lippenpflegestift, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.05_075, name: Puderquaste, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.05_016, name: Wimpernzange, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 11.06.05_017, name: Augenbrauenstift, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.05_021, name: Lipliner, aliase: [], artikel: Lippenkonturenstift, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.05_029, name: Make-up-Entferner, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.05_059, name: Lippenkonturenstift, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.05_079, name: Kosmetikspiegel, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.05_039, name: Beautyblender, aliase: [], artikel: Make-up-Ei, pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.05_041, name: Make-up-Pinsel, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.05_054, name: Augenbrauenpuder, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.05_060, name: Lippenöl, aliase: [ Lippenol ], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.05_001, name: Foundation, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.06.05_006, name: Kompaktpuder, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.05_007, name: Rouge, aliase: [ Blush ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.06.05_008, name: Blush, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 11.06.05_009, name: Bronzer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.05_010, name: Highlighter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.05_018, name: Augenbrauengel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.05_022, name: Lippenpflege, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.05_024, name: Fixierspray, aliase: [ Setting Spray ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.05_025, name: Setting Spray, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 11.06.05_026, name: Getönte Tagescreme, aliase: [ Getonte Tagescreme ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.05_027, name: BB-Cream, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.05_028, name: CC-Cream, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.05_030, name: Mizellenwasser, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.05_031, name: Reinigungsmilch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.05_032, name: Gesichtsserum, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.05_036, name: Künstliche Wimpern, aliase: [ Kunstliche Wimpern ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.05_037, name: Wimpernkleber, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 11.06.05_038, name: Make-up-Schwamm, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.05_042, name: Kosmetiktuch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.05_043, name: Abdeckcreme, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.05_044, name: Konturpuder, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.05_045, name: Konturstift, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.05_046, name: Loses Puder, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.05_047, name: Transparentpuder, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.05_048, name: Fixierpuder, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.05_049, name: Setting Powder, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.05_050, name: Lidschattenpalette, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.05_051, name: Lidschattenprimer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.05_052, name: Flüssig-Eyeliner, aliase: [ Flussig-Eyeliner ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.05_055, name: Augenbrauenpomade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.05_056, name: Augenbrauenbürste, aliase: [ Augenbrauenburste ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.05_057, name: Wimpernprimer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.05_062, name: Lip Stain, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.05_063, name: Lip Tint, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.05_064, name: Liquid Lipstick, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.05_065, name: Lippenpeeling, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.05_066, name: Contouring-Palette, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.05_067, name: Color Corrector, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.05_068, name: Camouflage, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.06.05_069, name: Gesichtsöl, aliase: [ Gesichtsol ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.05_071, name: Puderpinsel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.05_072, name: Rougepinsel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.05_073, name: Lidschattenpinsel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.05_076, name: Abschminkpads, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.05_077, name: Abschminktücher, aliase: [ Abschminktucher ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.05_081, name: Bodyglitter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }

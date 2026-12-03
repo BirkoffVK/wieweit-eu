@@ -1,0 +1,76 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 23.03.07
+edition: "01"
+gruppe: "23"
+untergruppe: "23.03"
+frage: Nenne eine Steuerart in Deutschland.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 23 Politik & Geschichte - prosirena verzija.xlsx#23.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne eine Steuerart in Deutschland.
+antworten:
+  - { code: 23.03.07_032, name: Sektsteuer, aliase: [ Schaumweinsteuer ], artikel: Schaumweinsteuer, pv_monat: 3000, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.07_033, name: Schaumweinsteuer, aliase: [], pv_monat: 3000, pv_quelle: wiki, status: Neaktivno }
+  - { code: 23.03.07_014, name: Solidaritätszuschlag, aliase: [], pv_monat: 2850, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.07_004, name: Mehrwertsteuer, aliase: [ Umsatzsteuer, USt, MwSt ], pv_monat: 2415, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.07_003, name: Umsatzsteuer, aliase: [], pv_monat: 2385, pv_quelle: wiki, status: Neaktivno }
+  - { code: 23.03.07_009, name: Erbschaftsteuer, aliase: [], pv_monat: 2325, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.07_046, name: Vermögensteuer, aliase: [], pv_monat: 1455, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.07_005, name: Gewerbesteuer, aliase: [], artikel: Gewerbesteuer (Deutschland), pv_monat: 1320, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.07_011, name: Kapitalertragsteuer, aliase: [ Abgeltungsteuer ], pv_monat: 1320, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.07_045, name: CO2-Steuer, aliase: [], pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.07_024, name: Hundesteuer, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.07_006, name: Körperschaftsteuer, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.07_013, name: Kirchensteuer, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.07_025, name: Zweitwohnungssteuer, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.07_017, name: Stromsteuer, aliase: [], artikel: Stromsteuergesetz (Deutschland), pv_monat: 855, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.07_012, name: Abgeltungsteuer, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Neaktivno }
+  - { code: 23.03.07_022, name: Kaffeesteuer, aliase: [], artikel: Kaffeesteuergesetz (Deutschland), pv_monat: 810, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 23.03.07_010, name: Schenkungsteuer, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.07_029, name: Luftverkehrsteuer, aliase: [], artikel: Luftverkehrabgabe, pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.07_007, name: Grundsteuer, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.07_021, name: Alkoholsteuer, aliase: [ Branntweinsteuer ], artikel: Alkoholbesteuerung, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.07_016, name: Energiesteuer, aliase: [], artikel: Energiesteuergesetz (Deutschland), pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.07_043, name: Mineralölsteuer, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.07_019, name: Biersteuer, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.07_035, name: Übernachtungsteuer, aliase: [ Bettensteuer ], artikel: Ortstaxe, pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.07_023, name: Versicherungsteuer, aliase: [], artikel: Versicherungsteuer (Deutschland), pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.07_001, name: Einkommensteuer, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.07_020, name: Branntweinsteuer, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Neaktivno }
+  - { code: 23.03.07_047, name: Pferdesteuer, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.07_034, name: Feuerschutzsteuer, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.07_037, name: Alkopopsteuer, aliase: [], artikel: Alkopopsteuergesetz (Deutschland), pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.07_002, name: Lohnsteuer, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.07_015, name: Kraftfahrzeugsteuer, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.07_018, name: Tabaksteuer, aliase: [], pv_monat: 135, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.07_027, name: Lotteriesteuer, aliase: [], artikel: Rennwett- und Lotteriegesetz, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.07_028, name: Rennwettsteuer, aliase: [], artikel: Rennwett- und Lotteriegesetz, pv_monat: 90, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 23.03.07_038, name: Zwischenerzeugnissteuer, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.07_041, name: Spielbankabgabe, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.07_048, name: Verpackungssteuer, aliase: [], artikel: Verpackungssteuer (Tübingen), pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.07_049, name: Wettsteuer, aliase: [], artikel: Rennwett- und Lotteriegesetz, pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.03.07_039, name: Jagdsteuer, aliase: [], artikel: Jagdsteuer (Deutschland), pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.07_040, name: Fischereisteuer, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.07_050, name: Spielautomatensteuer, aliase: [], artikel: Spielvergnügungsteuer, pv_monat: 0, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.03.07_008, name: Grunderwerbsteuer, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.03.07_026, name: Vergnügungsteuer, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.03.07_030, name: Einfuhrumsatzsteuer, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.03.07_031, name: Zoll, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.03.07_036, name: Bettensteuer, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 23.03.07_042, name: Sportwettensteuer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 23.03.07_044, name: Ökosteuer, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }

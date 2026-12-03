@@ -1,0 +1,111 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 19.01.11
+edition: "01"
+gruppe: "19"
+untergruppe: "19.01"
+frage: Nenne eine olympische Sportart.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+status_katalog: Spremno
+quelle: 19 Sportarten, Olympia & Wettkämpfe - prosirena verzija.xlsx#19.01
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne eine olympische Sportart.
+entstanden:
+  aus: 19.01.01
+  prolaz: p1
+antworten:
+  - { code: 19.01.11_019, name: Fußball, aliase: [], pv_monat: 14205, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_053, name: Lacrosse, aliase: [], pv_monat: 5955, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_011, name: Taekwondo, aliase: [], pv_monat: 5790, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_015, name: Basketball, aliase: [], pv_monat: 5775, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_051, name: Cricket, aliase: [], pv_monat: 5130, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_007, name: Judo, aliase: [], pv_monat: 5070, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_061, name: Eishockey, aliase: [], pv_monat: 4725, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.11_014, name: Tennis, aliase: [], pv_monat: 4545, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_027, name: Triathlon, aliase: [], pv_monat: 4515, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_017, name: Volleyball, aliase: [], pv_monat: 4305, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_049, name: Baseball, aliase: [], pv_monat: 4290, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_016, name: Handball, aliase: [], pv_monat: 4230, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_048, name: Karate, aliase: [], pv_monat: 4020, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_008, name: Boxen, aliase: [], pv_monat: 3480, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_001, name: Leichtathletik, aliase: [], pv_monat: 3180, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_057, name: Rugby, aliase: [], pv_monat: 3135, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.11_012, name: Badminton, aliase: [], pv_monat: 3045, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_013, name: Tischtennis, aliase: [], pv_monat: 2700, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_032, name: Moderner Fünfkampf, aliase: [], pv_monat: 2670, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 19.01.11_052, name: Squash, aliase: [], pv_monat: 2475, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_062, name: Biathlon, aliase: [], pv_monat: 2340, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.11_066, name: Curling, aliase: [], pv_monat: 2205, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.11_054, name: Flag Football, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_010, name: Fechten, aliase: [], pv_monat: 2100, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_009, name: Ringen, aliase: [], pv_monat: 2025, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_028, name: Gewichtheben, aliase: [], pv_monat: 1770, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_020, name: Hockey, aliase: [], pv_monat: 1755, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_070, name: Ski Alpin, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.11_003, name: Turnen, aliase: [], pv_monat: 1560, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_081, name: Kunstturnen, aliase: [], artikel: Gerätturnen, pv_monat: 1560, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.11_063, name: Eiskunstlauf, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.11_059, name: Kitesurfen, aliase: [], pv_monat: 1455, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.11_038, name: Breaking, aliase: [ Breakdance ], artikel: Breakdance, pv_monat: 1410, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 19.01.11_067, name: Skispringen, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.11_074, name: Nordische Kombination, aliase: [], pv_monat: 1305, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.11_039, name: Rhythmische Sportgymnastik, aliase: [], pv_monat: 1275, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_021, name: Wasserball, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_036, name: Surfen, aliase: [], artikel: Wellenreiten, pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_050, name: Softball, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_004, name: Rudern, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_026, name: BMX, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_029, name: Bogenschießen, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_025, name: Mountainbike, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_031, name: Reiten, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_041, name: Wasserspringen, aliase: [], pv_monat: 1035, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_060, name: Skifahren, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.11_065, name: Bobfahren, aliase: [], artikel: Bobsport, pv_monat: 960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.11_079, name: Springreiten, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.11_002, name: Schwimmen, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_069, name: Skilanglauf, aliase: [], pv_monat: 915, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.11_078, name: Dressurreiten, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.11_080, name: Vielseitigkeitsreiten, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.11_082, name: Kajak, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.11_023, name: Bahnradfahren, aliase: [], artikel: Bahnradsport, pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_006, name: Segeln, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_005, name: Kanu, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_018, name: Beachvolleyball, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_024, name: Straßenradsport, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_068, name: Snowboard, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.11_022, name: Radsport, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_037, name: Sportklettern, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_058, name: Windsurfen, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.11_044, name: 3x3-Basketball, aliase: [], artikel: 3×3-Basketball, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_071, name: Eisschnelllauf, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.11_077, name: Rennrodeln, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.11_042, name: Synchronschwimmen, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_072, name: Shorttrack, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.11_075, name: Freestyle-Skiing, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.11_076, name: Skibergsteigen, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.11_043, name: Freiwasserschwimmen, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_064, name: Rodeln, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.01.11_034, name: Rugby Sevens, aliase: [], artikel: Siebener-Rugby, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_055, name: Tauziehen, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_035, name: Skateboarding, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_040, name: Trampolinturnen, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_047, name: Kanurennsport, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_046, name: Kanuslalom, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_045, name: BMX-Freestyle, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.01.11_030, name: Schießen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.01.11_033, name: Golf, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.01.11_056, name: Polo, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.01.11_073, name: Skeleton, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

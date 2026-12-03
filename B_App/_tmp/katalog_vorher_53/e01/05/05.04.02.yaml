@@ -1,0 +1,103 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 05.04.02
+edition: "01"
+gruppe: "05"
+untergruppe: "05.04"
+frage: Nenne ein bekanntes Wahrzeichen oder Bauwerk in Deutschland.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-11
+    spiel: de
+    tag: 26
+status_katalog: Spremno
+quelle: 05 Urlaub & Reisen - prosirena verzija.xlsx#05.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 9
+frage_quelle: Nenne ein bekanntes Wahrzeichen oder Bauwerk in Deutschland.
+antworten:
+  - { code: 05.04.02_004, name: Kölner Dom, aliase: [ Kolner Dom, Dom zu Köln, Dom zu Koln ], pv_monat: 21900, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.02_005, name: Schloss Neuschwanstein, aliase: [], pv_monat: 20400, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.02_001, name: Brandenburger Tor, aliase: [], pv_monat: 17445, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.02_013, name: Völkerschlachtdenkmal, aliase: [ Volkerschlachtdenkmal ], pv_monat: 15975, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.02_003, name: Berliner Fernsehturm, aliase: [], pv_monat: 13290, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.02_002, name: Reichstagsgebäude, aliase: [ Reichstagsgebaude ], pv_monat: 12975, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.02_023, name: Ulmer Münster, aliase: [ Ulmer Munster ], pv_monat: 12465, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.02_022, name: Burg Hohenzollern, aliase: [], pv_monat: 10440, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.02_012, name: Wartburg, aliase: [], pv_monat: 9495, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.02_006, name: Frauenkirche Dresden, aliase: [], artikel: Frauenkirche (Dresden), pv_monat: 9405, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.02_015, name: Bremer Stadtmusikanten, aliase: [], artikel: Die Bremer Stadtmusikanten, pv_monat: 8310, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.04.02_026, name: Speyerer Dom, aliase: [], pv_monat: 8220, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.02_014, name: Schloss Sanssouci, aliase: [], pv_monat: 7380, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.02_007, name: Frauenkirche München, aliase: [ Frauenkirche Munchen ], artikel: Frauenkirche (München), pv_monat: 7290, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.02_017, name: Dresdner Zwinger, aliase: [], artikel: Zwinger (Dresden), pv_monat: 7230, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.02_031, name: Aachener Dom, aliase: [], pv_monat: 6945, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.02_018, name: Berliner Dom, aliase: [], pv_monat: 6615, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.02_029, name: Kaiser-Wilhelm-Gedächtniskirche, aliase: [ Kaiser-Wilhelm-Gedachtniskirche ], pv_monat: 6525, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.02_027, name: Schloss Nymphenburg, aliase: [], pv_monat: 6030, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.02_011, name: Heidelberger Schloss, aliase: [], pv_monat: 6000, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.02_020, name: Miniatur Wunderland, aliase: [], pv_monat: 5985, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.04.02_010, name: Porta Nigra, aliase: [], pv_monat: 5910, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.02_025, name: Schweriner Schloss, aliase: [], pv_monat: 5280, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.02_016, name: Semperoper, aliase: [], pv_monat: 4710, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.02_009, name: Holstentor, aliase: [], pv_monat: 3840, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.02_024, name: Nürnberger Burg, aliase: [ Nurnberger Burg ], pv_monat: 3360, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.02_021, name: Frankfurter Römer, aliase: [ Frankfurter Romer ], artikel: Römer (Frankfurt am Main), pv_monat: 2895, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.02_030, name: Oberbaumbrücke, aliase: [ Oberbaumbrucke ], pv_monat: 2445, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.02_019, name: East Side Gallery, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.02_008, name: Hamburger Elbphilharmonie, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.02_028, name: Deutsches Eck, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.04.02_032, name: Siegessäule, aliase: [ Siegessaule ], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_033, name: Checkpoint Charlie, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_034, name: Schloss Charlottenburg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_035, name: Museumsinsel Berlin, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_036, name: Speicherstadt Hamburg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_037, name: Hamburger Michel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_038, name: Landungsbrücken, aliase: [ Landungsbrucken ], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_039, name: Köhlbrandbrücke, aliase: [ Kohlbrandbrucke ], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_040, name: Bremer Roland, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_041, name: Bremer Rathaus, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_042, name: Hermannsdenkmal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_043, name: Externsteine, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_044, name: Zeche Zollverein, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_045, name: Wuppertaler Schwebebahn, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_046, name: Schloss Drachenburg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_047, name: Burg Eltz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_048, name: Loreley, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_049, name: Main Tower, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_050, name: Paulskirche Frankfurt, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_051, name: Freiburger Münster, aliase: [ Freiburger Munster ], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_052, name: Fernsehturm Stuttgart, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_053, name: Schloss Ludwigsburg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_054, name: Schloss Lichtenstein, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_055, name: Residenz Würzburg, aliase: [ Residenz Wurzburg ], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_056, name: Bamberger Dom, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_057, name: Steinerne Brücke Regensburg, aliase: [ Steinerne Brucke Regensburg ], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_058, name: Walhalla, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_059, name: Olympiapark München, aliase: [ Olympiapark Munchen ], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_060, name: Allianz Arena, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_061, name: Marienplatz München, aliase: [ Marienplatz Munchen ], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_062, name: Schloss Herrenchiemsee, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_063, name: Schloss Linderhof, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_064, name: Basteibrücke, aliase: [ Basteibrucke ], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_065, name: Göltzschtalbrücke, aliase: [ Goltzschtalbrucke ], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_066, name: Krämerbrücke Erfurt, aliase: [ Kramerbrucke Erfurt ], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_067, name: Kyffhäuserdenkmal, aliase: [ Kyffhauserdenkmal ], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_068, name: Schloss Moritzburg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_069, name: Schloss Pillnitz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_070, name: Völklinger Hütte, aliase: [ Volklinger Hutte ], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_071, name: Rügenbrücke, aliase: [ Rugenbrucke ], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_072, name: Königsstuhl Rügen, aliase: [ Konigsstuhl Rugen ], pv_monat: null, status: Aktivno }
+  - { code: 05.04.02_073, name: Westerhever Leuchtturm, aliase: [], pv_monat: null, status: Aktivno }

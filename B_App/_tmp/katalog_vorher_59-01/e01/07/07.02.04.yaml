@@ -1,0 +1,80 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 07.02.04
+edition: "01"
+gruppe: "07"
+untergruppe: "07.02"
+frage: Nenne einen Beruf in einer Apotheke oder im Labor.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 07 Berufe & Arbeitswelt - prosirena verzija.xlsx#07.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 6
+frage_quelle: Nenne einen Beruf in einer Apotheke oder im Labor.
+antworten:
+  - { code: 07.02.04_038, name: Forensiker, aliase: [], artikel: Forensik, pv_monat: 4560, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.04_032, name: Genetiker, aliase: [], artikel: Genetik, pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.04_037, name: Histologe, aliase: [], artikel: Histologie, pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.04_014, name: Biochemiker, aliase: [], artikel: Biochemie, pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.04_001, name: Apotheker, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.04_031, name: Molekularbiologe, aliase: [], artikel: Molekularbiologie, pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.04_013, name: Mikrobiologe, aliase: [], artikel: Mikrobiologie, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.04_029, name: Chemiker, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.04_034, name: Immunologe, aliase: [], artikel: Immunologie, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.04_018, name: Toxikologe, aliase: [], artikel: Toxikologie, pv_monat: 360, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 07.02.04_030, name: Biologe, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.04_033, name: Virologe, aliase: [], artikel: Virologie, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.04_004, name: Pharmazeut, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.04_002, name: Pharmazeutisch-technischer Assistent, aliase: [ PTA ], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.04_007, name: Chemielaborant, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.04_015, name: Analytiker, aliase: [], artikel: Analyst, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.04_035, name: Pathologe, aliase: [], artikel: Facharzt für Pathologie, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.04_039, name: Kriminaltechniker, aliase: [], artikel: Kriminaltechnik, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.04_003, name: Pharmazeutisch-kaufmännischer Angestellter, aliase: [ PKA, Pharmazeutisch-kaufmannischer Angestellter ], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.04_012, name: Pharmareferent, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.04_021, name: Apothekenhelfer, aliase: [], artikel: Pharmazeutisch-kaufmännischer Angestellter, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.04_023, name: Pharmazieingenieur, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.04_026, name: Biologisch-technischer Assistent, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.04_005, name: Laborant, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.04_011, name: Pharmakant, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 07.02.04_025, name: Chemisch-technischer Assistent, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.04_028, name: Lebensmittelchemiker, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.04_044, name: Physiklaborant, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.04_027, name: Physikalisch-technischer Assistent, aliase: [], pv_monat: 45, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.04_006, name: Biologielaborant, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.04_024, name: Pharmazeut im Praktikum, aliase: [], artikel: Pharmaziepraktikant, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.04_045, name: Baustoffprüfer, aliase: [ Baustoffprufer ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.04_053, name: Pharmaberater, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.02.04_017, name: Pharmazeutischer Assistent, aliase: [], pv_monat: 15, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.04_043, name: Lacklaborant, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.04_046, name: Textillaborant, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.04_048, name: Agrartechnischer Assistent, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.04_008, name: Medizinischer Technologe für Laboratoriumsanalytik, aliase: [ Medizinischer Technologe fur Laboratoriumsanalytik ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.04_009, name: Laborarzt, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.04_010, name: Laborleiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.04_016, name: Labortechniker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.04_019, name: Krankenhausapotheker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.04_020, name: Filialleiter Apotheke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.04_022, name: Botendienstfahrer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.04_036, name: Zytologe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.04_040, name: Qualitätskontrolleur, aliase: [ Qualitatskontrolleur ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.04_041, name: Qualitätsmanager Labor, aliase: [ Qualitatsmanager Labor ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.04_042, name: Probennehmer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.04_047, name: Milchwirtschaftlicher Laborant, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.04_049, name: Laborhelfer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.04_050, name: Spülkraft Labor, aliase: [ Spulkraft Labor ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.04_051, name: Laborassistent, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 07.02.04_052, name: Apothekeninhaber, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 07.02.04_054, name: Medizinisch-technischer Laboratoriumsassistent, aliase: [ MTLA, MTA ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

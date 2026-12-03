@@ -1,0 +1,158 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 01.03.11
+edition: "01"
+gruppe: "01"
+untergruppe: "01.03"
+frage: Nenne eine Stadt, die auf „-burg“ endet.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 01 Geografie Deutschlands - prosirena verzija.xlsx#01.03
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne eine Stadt, die auf „-burg“ endet.
+entstanden:
+  aus: 01.03.02
+  prolaz: p1
+antworten:
+  - { code: 01.03.11_001, name: Hamburg, aliase: [], pv_monat: 52215, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_002, name: Nürnberg, aliase: [], pv_monat: 34800, pv_quelle: wiki, status: Neaktivno }
+  - { code: 01.03.11_003, name: Freiburg im Breisgau, aliase: [], pv_monat: 33900, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_073, name: Luxemburg, aliase: [], pv_monat: 30720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_004, name: Regensburg, aliase: [], pv_monat: 25035, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_005, name: Magdeburg, aliase: [], pv_monat: 24975, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_006, name: Heidelberg, aliase: [], pv_monat: 23865, pv_quelle: wiki, status: Neaktivno }
+  - { code: 01.03.11_007, name: Augsburg, aliase: [], pv_monat: 23820, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_031, name: Quedlinburg, aliase: [], pv_monat: 22110, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_008, name: Bamberg, aliase: [], pv_monat: 20370, pv_quelle: wiki, status: Neaktivno }
+  - { code: 01.03.11_009, name: Oldenburg (Oldenburg), aliase: [], artikel: Oldenburg (Oldb), pv_monat: 20160, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_010, name: Würzburg, aliase: [], pv_monat: 19755, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_011, name: Marburg, aliase: [], pv_monat: 18915, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_074, name: Straßburg, aliase: [ Strasbourg ], pv_monat: 18180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_072, name: Salzburg, aliase: [], pv_monat: 18135, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_076, name: Sankt Petersburg, aliase: [ St. Petersburg ], pv_monat: 16935, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_012, name: Aschaffenburg, aliase: [], pv_monat: 16785, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_013, name: Lüneburg, aliase: [], pv_monat: 16185, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_025, name: Duisburg, aliase: [], pv_monat: 14850, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_127, name: Pressburg, aliase: [], artikel: Bratislava, pv_monat: 14850, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_014, name: Flensburg, aliase: [], pv_monat: 13995, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_015, name: Coburg, aliase: [], pv_monat: 13530, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_016, name: Wolfsburg, aliase: [], pv_monat: 12300, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.03.11_017, name: Rothenburg ob der Tauber, aliase: [], pv_monat: 11805, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.03.11_018, name: Ravensburg, aliase: [], pv_monat: 10650, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_019, name: Offenburg, aliase: [], pv_monat: 10050, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_020, name: Ludwigsburg, aliase: [], pv_monat: 9675, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_040, name: Limburg an der Lahn, aliase: [ Limburg ], pv_monat: 9180, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_021, name: Brandenburg an der Havel, aliase: [], pv_monat: 9015, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_029, name: Merseburg, aliase: [], pv_monat: 8205, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_042, name: Bad Homburg vor der Höhe, aliase: [ Bad Homburg ], pv_monat: 8190, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_028, name: Naumburg (Saale), aliase: [ Naumburg ], pv_monat: 7620, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_026, name: Neubrandenburg, aliase: [], pv_monat: 7230, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_032, name: Altenburg, aliase: [], pv_monat: 6615, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_050, name: Günzburg, aliase: [], pv_monat: 6015, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_120, name: Jekaterinburg, aliase: [], pv_monat: 5940, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_063, name: Siegburg, aliase: [], pv_monat: 5370, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_060, name: Oranienburg, aliase: [], pv_monat: 5355, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_034, name: Rendsburg, aliase: [], pv_monat: 5310, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_067, name: Bückeburg, aliase: [], pv_monat: 5190, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_075, name: Johannesburg, aliase: [], pv_monat: 5190, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_064, name: Warburg, aliase: [], pv_monat: 5130, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_051, name: Neuburg an der Donau, aliase: [ Neuburg ], pv_monat: 4875, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_033, name: Bad Harzburg, aliase: [], pv_monat: 4725, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_022, name: Rotenburg (Wümme), aliase: [], pv_monat: 4710, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_119, name: Freiburg im Üechtland, aliase: [ Fribourg ], pv_monat: 4695, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_044, name: Papenburg, aliase: [], pv_monat: 4515, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_046, name: Rotenburg an der Fulda, aliase: [ Rotenburg ], pv_monat: 4500, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_045, name: Cloppenburg, aliase: [], pv_monat: 4365, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_035, name: Ratzeburg, aliase: [], pv_monat: 4335, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_023, name: Ahrensburg, aliase: [], pv_monat: 4260, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_052, name: Wasserburg am Inn, aliase: [ Wasserburg ], pv_monat: 4245, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_030, name: Bernburg (Saale), aliase: [ Bernburg ], pv_monat: 4230, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_061, name: Blankenburg (Harz), aliase: [ Blankenburg ], pv_monat: 4215, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_043, name: Nienburg/Weser, aliase: [ Nienburg ], pv_monat: 4080, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_024, name: Homburg (Saar), aliase: [], artikel: Homburg, pv_monat: 4065, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_094, name: Rottenburg am Neckar, aliase: [], pv_monat: 3900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_054, name: Weißenburg in Bayern, aliase: [ Weißenburg ], pv_monat: 3885, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_088, name: Saarburg, aliase: [], pv_monat: 3810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_079, name: Bad Berleburg, aliase: [], pv_monat: 3630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_039, name: Dillenburg, aliase: [], pv_monat: 3390, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_110, name: Klosterneuburg, aliase: [], pv_monat: 3300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_037, name: Glücksburg (Ostsee), aliase: [ Glücksburg ], pv_monat: 3270, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_129, name: Marienburg, aliase: [ Malbork ], artikel: Malbork, pv_monat: 3150, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_078, name: Ladenburg, aliase: [], pv_monat: 3105, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_071, name: Burg (bei Magdeburg), aliase: [ Burg ], pv_monat: 3045, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_086, name: Freyburg (Unstrut), aliase: [], pv_monat: 2985, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_047, name: Bitburg, aliase: [], pv_monat: 2970, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_058, name: Meersburg, aliase: [], pv_monat: 2880, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_036, name: Lauenburg/Elbe, aliase: [ Lauenburg ], pv_monat: 2760, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_113, name: Judenburg, aliase: [], pv_monat: 2760, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_068, name: Oldenburg in Holstein, aliase: [], pv_monat: 2655, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_128, name: Schäßburg, aliase: [], artikel: Sighișoara, pv_monat: 2610, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_041, name: Weilburg, aliase: [], pv_monat: 2520, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_065, name: Tecklenburg, aliase: [], pv_monat: 2520, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_053, name: Moosburg an der Isar, aliase: [ Moosburg ], pv_monat: 2505, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_077, name: Hachenburg, aliase: [], pv_monat: 2220, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_125, name: Middelburg, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_038, name: Dieburg, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_102, name: Mainburg, aliase: [], pv_monat: 2070, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_084, name: Ilsenburg, aliase: [], artikel: Ilsenburg (Harz), pv_monat: 2040, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_103, name: Vilsbiburg, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_115, name: Bad Radkersburg, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_121, name: Orenburg, aliase: [], pv_monat: 1860, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_059, name: Eilenburg, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_091, name: Boizenburg/Elbe, aliase: [ Boizenburg ], pv_monat: 1785, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_095, name: Rottenburg an der Laaber, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_098, name: Bad Iburg, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_055, name: Harburg (Schwaben), aliase: [ Harburg ], pv_monat: 1695, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_087, name: Bad Blankenburg, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_111, name: Korneuburg, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_048, name: Neuenburg am Rhein, aliase: [ Neuenburg ], pv_monat: 1455, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_101, name: Lütjenburg, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_117, name: Lenzburg, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_057, name: Laufenburg (Baden), aliase: [ Laufenburg ], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_081, name: Augustusburg, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_085, name: Osterburg (Altmark), aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_093, name: Nabburg, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_112, name: Hainburg an der Donau, aliase: [ Hainburg ], pv_monat: 1290, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_124, name: Gettysburg, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_092, name: Riedenburg, aliase: [], pv_monat: 1245, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_070, name: Strasburg (Uckermark), aliase: [ Strasburg ], pv_monat: 1230, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_114, name: Mattersburg, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_069, name: Wittenburg, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_097, name: Westerburg, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_116, name: Bleiburg, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_122, name: Pietermaritzburg, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_105, name: Friedeburg, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_118, name: Aarburg, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_099, name: Annaburg, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_056, name: Vohburg an der Donau, aliase: [ Vohburg ], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_089, name: Sulzburg, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_027, name: Freiburg (Elbe), aliase: [ Freiburg ], artikel: Freiburg/Elbe, pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_082, name: Frohburg, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_090, name: Rothenburg/Oberlausitz, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_104, name: Trendelburg, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_108, name: Kyllburg, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_083, name: Arneburg, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_066, name: Wiedenbrück, aliase: [], pv_monat: 525, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.11_100, name: Creuzburg, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_107, name: Neuerburg, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_109, name: Dornburg-Camburg, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_049, name: Waldburg, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 01.03.11_062, name: Sachsenburg, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 01.03.11_080, name: Hornburg, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_096, name: Waldenburg, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_106, name: Moritzburg, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_123, name: Harrisburg, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.03.11_126, name: Valkenburg, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

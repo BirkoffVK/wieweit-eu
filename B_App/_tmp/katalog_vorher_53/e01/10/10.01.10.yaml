@@ -1,0 +1,86 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 10.01.10
+edition: "01"
+gruppe: "10"
+untergruppe: "10.01"
+frage: Nenne eine typische Bauform beim Auto.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 10 Auto, Technik & Elektronik - prosirena verzija.xlsx#10.01
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne eine typische Bauform beim Auto.
+antworten:
+  - { code: 10.01.10_001, name: Limousine, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_002, name: Kombi, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_003, name: SUV, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_004, name: Coupé, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_005, name: Cabriolet, aliase: [ Cabrio ], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_006, name: Roadster, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_007, name: Kleinwagen, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_008, name: Kompaktwagen, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_009, name: Kleinstwagen, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_010, name: Geländewagen, aliase: [ Gelandewagen ], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_011, name: Van, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_012, name: Minivan, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_013, name: Großraumlimousine, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_014, name: Schrägheck, aliase: [ Hatchback, Schragheck ], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_015, name: Stufenheck, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_016, name: Fließheck, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_017, name: Pick-up, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_018, name: Sportwagen, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_019, name: Hatchback, aliase: [], pv_monat: 843, status: Neaktivno, pv_quelle: rang }
+  - { code: 10.01.10_020, name: Shooting Brake, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 10.01.10_021, name: Crossover, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_022, name: Fastback, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_023, name: Targa, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 10.01.10_024, name: Kastenwagen, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_025, name: Hochdachkombi, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_026, name: Mehrzweckfahrzeug, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_027, name: Mikrovan, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_028, name: Kompakt-SUV, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_029, name: Coupé-SUV, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_030, name: Mini-SUV, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_031, name: Steilheck, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_032, name: Vollheck, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_033, name: Notchback, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_034, name: Spider, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_035, name: Spyder, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_036, name: Barchetta, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_037, name: Speedster, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_038, name: Landaulet, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_039, name: Stretchlimousine, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_040, name: Pullman-Limousine, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_041, name: Supersportwagen, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_042, name: Hypercar, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_043, name: Gran Turismo, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_044, name: GT, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_045, name: Hot Hatch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_046, name: Transporter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_047, name: Kleinbus, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_048, name: Bus, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_049, name: Wohnmobil, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_050, name: Campervan, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_051, name: Kasten-Transporter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_052, name: Pritschenwagen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_053, name: Kipper, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_054, name: Offroader, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_055, name: Buggy, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_056, name: Microcar, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_057, name: Leichtkraftfahrzeug, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_058, name: Dreirad, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_059, name: Pony Car, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.01.10_060, name: Muscle Car, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

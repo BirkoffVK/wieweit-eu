@@ -1,0 +1,89 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 19.02.11
+edition: "01"
+gruppe: "19"
+untergruppe: "19.02"
+frage: Nenne eine Wintersportart.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 19 Sportarten, Olympia & Wettkämpfe - prosirena verzija.xlsx#19.02
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne eine Wintersportart.
+entstanden:
+  aus: 19.02.01
+  prolaz: p1
+antworten:
+  - { code: 19.02.11_007, name: Eishockey, aliase: [], pv_monat: 4725, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.11_021, name: Eisstockschießen, aliase: [], artikel: Stockschießen, pv_monat: 4620, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.11_005, name: Biathlon, aliase: [], pv_monat: 2340, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.11_011, name: Curling, aliase: [], pv_monat: 2205, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.11_002, name: Ski Alpin, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.11_008, name: Eiskunstlauf, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.11_004, name: Skispringen, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.11_015, name: Nordische Kombination, aliase: [], pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.11_042, name: Eisbaden, aliase: [], artikel: Winterbaden, pv_monat: 1155, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.11_001, name: Skifahren, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.11_020, name: Telemark, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 19.02.11_013, name: Bobfahren, aliase: [], artikel: Bobsport, pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.11_003, name: Skilanglauf, aliase: [], pv_monat: 915, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.11_044, name: Langlauf, aliase: [], artikel: Skilanglauf, pv_monat: 915, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.02.11_043, name: Ski, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.02.11_006, name: Snowboard, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.11_046, name: Eislaufen, aliase: [], artikel: Schlittschuh, pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.02.11_047, name: Schlittschuhlaufen, aliase: [], artikel: Schlittschuh, pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.02.11_009, name: Eisschnelllauf, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.11_028, name: Rennrodeln, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.11_010, name: Shorttrack, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.11_016, name: Freestyle-Skiing, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.11_057, name: Aerials, aliase: [], artikel: Freestyle-Skiing, pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.02.11_025, name: Skibergsteigen, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.11_060, name: Skitourengehen, aliase: [], artikel: Skibergsteigen, pv_monat: 405, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.02.11_026, name: Skifliegen, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.11_012, name: Rodeln, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.11_048, name: Schlittenfahren, aliase: [], artikel: Rodeln, pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.02.11_039, name: Halfpipe, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.11_050, name: Skijöring, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.02.11_022, name: Schneeschuhwandern, aliase: [], artikel: Schneeschuh, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.11_029, name: Eistanz, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.11_033, name: Eisspeedway, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.11_058, name: Speedski, aliase: [], artikel: Geschwindigkeitsskifahren, pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.02.11_038, name: Slopestyle, aliase: [], pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.11_017, name: Ski Cross, aliase: [], artikel: Skicross, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.11_023, name: Eisklettern, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.11_030, name: Paarlauf, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.11_049, name: Skibob, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.02.11_019, name: Tourenski, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.11_024, name: Wintertriathlon, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 19.02.11_056, name: Broomball, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.02.11_032, name: Eissegeln, aliase: [], pv_monat: 105, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.11_037, name: Buckelpiste, aliase: [], pv_monat: 105, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.11_018, name: Snowboardcross, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.11_027, name: Naturbahnrodeln, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.11_035, name: Snowkiten, aliase: [], artikel: Snowkiting, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.11_040, name: Big Air, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.11_053, name: Para-Eishockey, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.02.11_054, name: Synchroneiskunstlauf, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.02.11_055, name: Ringette, aliase: [], pv_monat: 75, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.02.11_034, name: Schlittenhundesport, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.11_059, name: Snowtubing, aliase: [], artikel: Reifenrodeln, pv_monat: 15, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.02.11_014, name: Skeleton, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.02.11_031, name: Bandy, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.02.11_036, name: Freeride, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.02.11_041, name: Winterwandern, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.02.11_045, name: Bob, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 19.02.11_051, name: Hornschlittenrennen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 19.02.11_052, name: Ice Cross Downhill, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

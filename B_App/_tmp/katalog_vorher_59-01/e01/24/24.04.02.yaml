@@ -1,0 +1,72 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 24.04.02
+edition: "01"
+gruppe: "24"
+untergruppe: "24.04"
+frage: Nenne eine Wortart in der deutschen Grammatik.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 24 Sprache, Literatur & Redewendungen - prosirena verzija.xlsx#24.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne eine Wortart in der deutschen Grammatik.
+antworten:
+  - { code: 24.04.02_006, name: Pronomen, aliase: [ Fürwort ], pv_monat: 3645, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.04.02_029, name: Fürwort, aliase: [], artikel: Pronomen, pv_monat: 3645, pv_quelle: wiki, status: Neaktivno }
+  - { code: 24.04.02_001, name: Substantiv, aliase: [ Nomen, Hauptwort ], pv_monat: 2580, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.04.02_005, name: Adverb, aliase: [ Umstandswort ], pv_monat: 2580, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.04.02_032, name: Hauptwort, aliase: [], artikel: Substantiv, pv_monat: 2580, pv_quelle: wiki, status: Neaktivno }
+  - { code: 24.04.02_033, name: Umstandswort, aliase: [], artikel: Adverb, pv_monat: 2580, pv_quelle: wiki, status: Neaktivno }
+  - { code: 24.04.02_045, name: Namenwort, aliase: [], artikel: Substantiv, pv_monat: 2580, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.04.02_004, name: Adjektiv, aliase: [ Eigenschaftswort, Wiewort ], pv_monat: 2355, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.04.02_030, name: Eigenschaftswort, aliase: [], artikel: Adjektiv, pv_monat: 2355, pv_quelle: wiki, status: Neaktivno }
+  - { code: 24.04.02_027, name: Partizip, aliase: [], pv_monat: 2190, pv_quelle: wiki, status: Neaktivno }
+  - { code: 24.04.02_008, name: Präposition, aliase: [ Verhältniswort ], pv_monat: 2145, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.04.02_034, name: Verhältniswort, aliase: [], artikel: Präposition, pv_monat: 2145, pv_quelle: wiki, status: Neaktivno }
+  - { code: 24.04.02_009, name: Konjunktion, aliase: [ Bindewort ], artikel: Konjunktion (Wortart), pv_monat: 1500, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 24.04.02_028, name: Bindewort, aliase: [], artikel: Konjunktion (Wortart), pv_monat: 1500, pv_quelle: wiki, status: Neaktivno }
+  - { code: 24.04.02_002, name: Nomen, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Neaktivno }
+  - { code: 24.04.02_003, name: Verb, aliase: [ Tätigkeitswort, Tunwort ], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.04.02_031, name: Tätigkeitswort, aliase: [], artikel: Verb, pv_monat: 1290, pv_quelle: wiki, status: Neaktivno, jackpot: true }
+  - { code: 24.04.02_025, name: Modalverb, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.04.02_011, name: Numerale, aliase: [ Zahlwort ], artikel: Zahlwort, pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.04.02_012, name: Zahlwort, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Neaktivno }
+  - { code: 24.04.02_010, name: Interjektion, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.04.02_016, name: Personalpronomen, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.04.02_026, name: Infinitiv, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Neaktivno }
+  - { code: 24.04.02_022, name: Bestimmter Artikel, aliase: [], artikel: Artikel (Wortart), pv_monat: 915, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.04.02_023, name: Unbestimmter Artikel, aliase: [], artikel: Artikel (Wortart), pv_monat: 915, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.04.02_046, name: Geschlechtswort, aliase: [], artikel: Artikel (Wortart), pv_monat: 915, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.04.02_038, name: Fokuspartikel, aliase: [], artikel: Partikel (Wortart), pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.04.02_039, name: Negationspartikel, aliase: [], artikel: Partikel (Wortart), pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.04.02_018, name: Relativpronomen, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.04.02_015, name: Demonstrativpronomen, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.04.02_014, name: Modalpartikel, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 24.04.02_024, name: Hilfsverb, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.04.02_020, name: Indefinitpronomen, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.04.02_017, name: Possessivpronomen, aliase: [], artikel: Possessiv, pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.04.02_036, name: Subjunktion, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.04.02_019, name: Reflexivpronomen, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.04.02_044, name: Pronominaladverb, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.04.02_021, name: Fragepronomen, aliase: [], artikel: Interrogativpronomen, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.04.02_040, name: Temporaladverb, aliase: [], artikel: Temporaladverbial, pv_monat: 135, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.04.02_035, name: Vollverb, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.04.02_042, name: Modaladverb, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.04.02_041, name: Lokaladverb, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.04.02_043, name: Kausaladverb, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.04.02_037, name: Gradpartikel, aliase: [], artikel: Steigerungspartikel, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.04.02_007, name: Artikel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.04.02_013, name: Partikel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }

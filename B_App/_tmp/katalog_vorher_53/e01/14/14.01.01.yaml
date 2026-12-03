@@ -1,0 +1,126 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 14.01.01
+edition: "01"
+gruppe: "14"
+untergruppe: "14.01"
+frage: Nenne eine bekannte deutschsprachige Band oder Musikgruppe.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 14 Musik & Konzerte - prosirena verzija.xlsx#14.01
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Nenne eine bekannte deutschsprachige Band oder Musikgruppe.
+antworten:
+  - { code: 14.01.01_001, name: Rammstein, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_002, name: Die Ärzte, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_003, name: Die Toten Hosen, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_004, name: Silbermond, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_005, name: Juli, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_006, name: Sportfreunde Stiller, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_007, name: Wir sind Helden, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_008, name: Revolverheld, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_009, name: Unheilig, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_010, name: Tokio Hotel, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_011, name: Die Prinzen, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_012, name: Pur, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_013, name: Münchener Freiheit, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_014, name: Söhne Mannheims, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_015, name: Kraftklub, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_016, name: AnnenMayKantereit, aliase: [ AMK ], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_017, name: BAP, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_018, name: Fettes Brot, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_019, name: Die Fantastischen Vier, aliase: [ Fanta 4 ], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_020, name: Sido, aliase: [], pv_monat: 691, status: Neaktivno, pv_quelle: rang }
+  - { code: 14.01.01_021, name: Seeed, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_022, name: Culcha Candela, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_023, name: Jennifer Rostock, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_024, name: Rosenstolz, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_025, name: Ich + Ich, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_026, name: Echt, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_027, name: Madsen, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_028, name: Element of Crime, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_029, name: Santiano, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_030, name: Faun, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_031, name: Eisbrecher, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_032, name: Oomph!, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_033, name: Feuerschwanz, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_034, name: Karat, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_035, name: Puhdys, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_036, name: City, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_037, name: Keimzeit, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_038, name: Laith Al-Deen, aliase: [], pv_monat: 19, status: Neaktivno, pv_quelle: rang }
+  - { code: 14.01.01_039, name: Glasperlenspiel, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_040, name: Bilderbuch, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_041, name: Wanda, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_042, name: Seiler und Speer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_043, name: Erste Allgemeine Verunsicherung, aliase: [ EAV ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_044, name: Die Seer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_045, name: Dschinghis Khan, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 14.01.01_046, name: Trio, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 14.01.01_047, name: Ideal, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_048, name: Nena, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_049, name: Falco, aliase: [], pv_monat: 10, status: Neaktivno, pv_quelle: rang }
+  - { code: 14.01.01_050, name: 2raumwohnung, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_051, name: Kraftwerk, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_052, name: Scorpions, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_053, name: Tocotronic, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_054, name: Blumfeld, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_055, name: Kettcar, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_056, name: Tomte, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_057, name: Beatsteaks, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_058, name: Broilers, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_059, name: Feine Sahne Fischfilet, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_060, name: Die Kassierer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_061, name: WIZO, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_062, name: Slime, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_063, name: Ton Steine Scherben, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_064, name: In Extremo, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_065, name: Subway to Sally, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_066, name: Saltatio Mortis, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_067, name: Schandmaul, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_068, name: ASP, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_069, name: Blutengel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_070, name: Böhse Onkelz, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_071, name: Frei.Wild, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_072, name: K.I.Z, aliase: [ KIZ ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_073, name: Deichkind, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_074, name: Scooter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_075, name: Frida Gold, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_076, name: Mia., aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_077, name: Luxuslärm, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_078, name: Christina Stürmer Band, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_079, name: Silly, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_080, name: Pankow, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_081, name: Renft, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_082, name: Spider Murphy Gang, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_083, name: Brings, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_084, name: Bläck Fööss, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_085, name: Höhner, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_086, name: Kasalla, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_087, name: Querbeat, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_088, name: Wise Guys, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_089, name: Alte Bekannte, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_090, name: Maybebop, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_091, name: Comedian Harmonists, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_092, name: Von Wegen Lisbeth, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_093, name: Giant Rooks, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_094, name: Provinz, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_095, name: Jeremias, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_096, name: Faber, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_097, name: Patent Ochsner, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_098, name: Züri West, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_099, name: STS, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.01.01_100, name: Pizzera & Jaus, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

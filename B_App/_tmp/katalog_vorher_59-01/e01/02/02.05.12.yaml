@@ -1,0 +1,189 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 02.05.12
+edition: "01"
+gruppe: "02"
+untergruppe: "02.05"
+frage: Nenne ein bekanntes Gebirge.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 02 DACH-Nachbarn & Europa - prosirena verzija.xlsx#02.05
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne ein bekanntes Gebirge.
+entstanden:
+  aus: 02.05.02
+  prolaz: p1
+antworten:
+  - { code: 02.05.12_094, name: Sauerland, aliase: [], pv_monat: 16350, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_001, name: Alpen, aliase: [], pv_monat: 14400, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_002, name: Schwarzwald, aliase: [], pv_monat: 14250, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_085, name: Appalachen, aliase: [], pv_monat: 13440, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_003, name: Eifel, aliase: [], pv_monat: 13320, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_030, name: Dolomiten, aliase: [], pv_monat: 12360, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_004, name: Erzgebirge, aliase: [], pv_monat: 11250, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_005, name: Karpaten, aliase: [], pv_monat: 11160, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_006, name: Kaukasus, aliase: [], pv_monat: 10740, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_035, name: Westerwald, aliase: [], pv_monat: 10140, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_007, name: Vogesen, aliase: [], pv_monat: 10110, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_040, name: Schwäbische Alb, aliase: [ Schwabische Alb ], pv_monat: 9570, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_008, name: Olymp, aliase: [], pv_monat: 9510, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_009, name: Apennin, aliase: [], pv_monat: 9015, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_076, name: Teutoburger Wald, aliase: [], pv_monat: 8685, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_038, name: Rhön, aliase: [ Rhon ], pv_monat: 8475, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_036, name: Odenwald, aliase: [], pv_monat: 8175, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_010, name: Ardennen, aliase: [], pv_monat: 8025, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_082, name: Himalaya, aliase: [], pv_monat: 7935, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_011, name: Riesengebirge, aliase: [], pv_monat: 7785, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_034, name: Hunsrück, aliase: [ Hunsruck ], pv_monat: 7770, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_037, name: Spessart, aliase: [], pv_monat: 7605, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_012, name: Pyrenäen, aliase: [ Pyrenaen ], pv_monat: 7365, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_083, name: Anden, aliase: [], pv_monat: 6255, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_033, name: Taunus, aliase: [], pv_monat: 6015, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_032, name: Fichtelgebirge, aliase: [], pv_monat: 6000, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_013, name: Ural, aliase: [], pv_monat: 5760, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.05.12_031, name: Bayerischer Wald, aliase: [], pv_monat: 5730, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_097, name: Kyffhäuser, aliase: [], pv_monat: 5700, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_084, name: Rocky Mountains, aliase: [], pv_monat: 5625, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_014, name: Hohe Tatra, aliase: [], pv_monat: 5385, pv_quelle: wiki, status: Neaktivno }
+  - { code: 02.05.12_086, name: Atlasgebirge, aliase: [ Atlas ], artikel: Atlas (Gebirge), pv_monat: 5295, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_026, name: Tatra, aliase: [ Hohe Tatra ], artikel: Hohe Tatra, pv_monat: 5250, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 02.05.12_064, name: Karwendel, aliase: [], pv_monat: 5130, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_077, name: Pfälzerwald, aliase: [], pv_monat: 4740, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_039, name: Rothaargebirge, aliase: [], pv_monat: 3615, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_015, name: Sudeten, aliase: [], pv_monat: 3570, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_042, name: Elbsandsteingebirge, aliase: [], pv_monat: 3555, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_095, name: Siebengebirge, aliase: [], pv_monat: 3495, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_016, name: Massif Central, aliase: [], artikel: Zentralmassiv, pv_monat: 3405, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_017, name: Schottische Highlands, aliase: [], artikel: Highlands, pv_monat: 3270, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_018, name: Böhmerwald, aliase: [ Bohmerwald ], pv_monat: 3240, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_019, name: Thüringer Wald, aliase: [ Thuringer Wald ], pv_monat: 3240, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_089, name: Altai, aliase: [], pv_monat: 3210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_115, name: Kaisergebirge, aliase: [ Wilder Kaiser ], pv_monat: 2970, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_088, name: Hindukusch, aliase: [], pv_monat: 2880, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_102, name: Vogelsberg, aliase: [], pv_monat: 2745, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_129, name: Cevennen, aliase: [], pv_monat: 2655, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_096, name: Hohes Venn, aliase: [], pv_monat: 2625, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_020, name: Dinarisches Gebirge, aliase: [], pv_monat: 2580, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_126, name: Gran Sasso, aliase: [], artikel: Gran Sasso d’Italia, pv_monat: 2295, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_100, name: Weserbergland, aliase: [], pv_monat: 2265, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_072, name: Allgäuer Alpen, aliase: [], pv_monat: 2220, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_091, name: Tian Shan, aliase: [], pv_monat: 2220, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_081, name: Julische Alpen, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_078, name: Picos de Europa, aliase: [], pv_monat: 1965, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_065, name: Hohe Tauern, aliase: [], pv_monat: 1950, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_147, name: Kaskadenkette, aliase: [], pv_monat: 1950, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_101, name: Wiehengebirge, aliase: [], pv_monat: 1890, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_024, name: Balkan, aliase: [ Balkangebirge ], artikel: Balkangebirge, pv_monat: 1710, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 02.05.12_114, name: Steinernes Meer, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_099, name: Deister, aliase: [], pv_monat: 1680, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_041, name: Fränkische Alb, aliase: [ Frankische Alb ], pv_monat: 1650, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_067, name: Karawanken, aliase: [], pv_monat: 1635, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_105, name: Steigerwald, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_092, name: Drakensberge, aliase: [], pv_monat: 1530, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_112, name: Totes Gebirge, aliase: [], pv_monat: 1530, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_074, name: Berchtesgadener Alpen, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_044, name: Beskiden, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_108, name: Zittauer Gebirge, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_069, name: Ötztaler Alpen, aliase: [], pv_monat: 1395, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_098, name: Solling, aliase: [], pv_monat: 1395, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_145, name: Zagros, aliase: [], pv_monat: 1395, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_043, name: Altvatergebirge, aliase: [], pv_monat: 1275, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_093, name: Kordilleren, aliase: [], artikel: Amerikanische Kordilleren, pv_monat: 1275, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_104, name: Frankenwald, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_131, name: Seealpen, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_021, name: Skandinavisches Gebirge, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_075, name: Silvretta, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_110, name: Ammergauer Alpen, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_079, name: Skanden, aliase: [], artikel: Skandinavisches Gebirge, pv_monat: 1155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_116, name: Rätikon, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_140, name: Parnass, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_047, name: Velebit, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_022, name: Kantabrisches Gebirge, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_111, name: Chiemgauer Alpen, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_050, name: Prokletije, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_103, name: Thüringer Schiefergebirge, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_073, name: Bayerische Alpen, aliase: [], pv_monat: 945, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_070, name: Berner Alpen, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_068, name: Zillertaler Alpen, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_107, name: Oberpfälzer Wald, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_121, name: Hochschwab, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_125, name: Alpstein, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_123, name: Walliser Alpen, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_130, name: Mont-Blanc-Massiv, aliase: [], artikel: Mont-Blanc-Gruppe, pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_153, name: Neuseeländische Alpen, aliase: [ Südalpen ], pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_118, name: Stubaier Alpen, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_154, name: Ruwenzori, aliase: [], artikel: Ruwenzori-Gebirge, pv_monat: 855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_046, name: Transsilvanische Alpen, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_023, name: Pindos, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_117, name: Lechtaler Alpen, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_146, name: Elburs, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_158, name: Westghats, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_058, name: Serra da Estrela, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_138, name: Jotunheimen, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_155, name: Äthiopisches Hochland, aliase: [], artikel: Hochland von Abessinien, pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_156, name: Ahaggar, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_071, name: Kitzbüheler Alpen, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_113, name: Tennengebirge, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_122, name: Glarner Alpen, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_055, name: Sierra Morena, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_159, name: Kunlun, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_059, name: Pennines, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_053, name: Rila, aliase: [], pv_monat: 525, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_109, name: Lausitzer Gebirge, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_144, name: Pontisches Gebirge, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_106, name: Haßberge, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_054, name: Taygetos, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_157, name: Tibesti, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_056, name: Sierra de Guadarrama, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_051, name: Šar Planina, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_151, name: Great Dividing Range, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_128, name: Aspromonte, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_135, name: Wicklow Mountains, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_119, name: Niedere Tauern, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_137, name: Cairngorms, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_052, name: Pirin, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_057, name: Iberisches Gebirge, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_124, name: Urner Alpen, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_149, name: Alaskakette, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_045, name: Niedere Tatra, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_133, name: Morvan, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_049, name: Durmitor, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_120, name: Gurktaler Alpen, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_152, name: Australische Alpen, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_060, name: Grampian Mountains, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_136, name: Brecon Beacons, aliase: [], artikel: Bannau Brycheiniog, pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_048, name: Biokovo, aliase: [], artikel: Biokovo-Gebirge, pv_monat: 225, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_062, name: Krimgebirge, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_139, name: Dovrefjell, aliase: [], artikel: Dovrefjell-Sunndalsfjella-Nationalpark, pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_150, name: Brookskette, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_063, name: Chibinen, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_134, name: Mourne Mountains, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_061, name: Cambrian Mountains, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.12_025, name: Jura, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 02.05.12_027, name: Rhodope-Gebirge, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 02.05.12_028, name: Sierra Nevada, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.05.12_029, name: Harz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.05.12_066, name: Dachstein, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_080, name: Wetterstein, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_087, name: Karakorum, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_090, name: Pamir, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_127, name: Sila, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_132, name: Esterel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_141, name: Weiße Berge, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_142, name: Troodos, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_143, name: Taurus, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_148, name: Sierra Madre, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 02.05.12_160, name: Sajan, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

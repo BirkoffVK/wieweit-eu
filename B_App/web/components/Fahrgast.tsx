@@ -45,7 +45,10 @@ import {
   type Profil,
 } from "@/lib/server";
 
-import { t, tn, tx, aktuelleSprache, aktuelleZone, fmtZahl, sprachName, uiSpracheSetzen } from "@/lib/texte";
+import { t, tn, tx, aktuelleSprache, aktuelleZone, fmtZahl, sprachGruppen, sprachName, uiSprache, uiSpracheSetzen, PSEUDO } from "@/lib/texte";
+import ThemeSchalter from "./ThemeSchalter";
+import { spracheWaehlen, useSprachListe } from "./SprachKnopf";
+import { mutterspracheGesetzt, mutterspracheSetzen } from "@/lib/lernen";
 import { useVersionSperre } from "@/lib/version";
 const text = (e: unknown) => (e instanceof Error ? e.message : String(e));
 // Test 24. 11. 2026: traka skokova (SPRUENGE) maknuta – stranica je kraća; id-ovi fg-… ostaju za bereichZeigen
@@ -109,11 +112,12 @@ export function FahrgastAnsicht({ nav, tagNr, wechsleTag }: { nav: React.ReactNo
             ) : null
           }
         />
+        <EinstellungenZeile />
         {!SERVER_AKTIV ? (
           <>
             <p className="leise">{t("fahrgast.lokal")}</p>
             <StatistikTeil />
-            <h3 className="abstand">{t("fahrgast.hilfe")}</h3>
+            <h2 className="abschnitt-titel">{t("fahrgast.hilfe")}</h2>
             <RegelnKnopf />
           </>
         ) : (
@@ -184,7 +188,7 @@ function NameTeil({ profil, setProfil }: { profil: Profil; setProfil: (p: Profil
   // (Entfernen = opet zadano ime „Gast-…“)
   return (
     <>
-      <div className="konto-box abstand" id="fg-name">
+      <div className="kasten konto-box abstand" id="fg-name">
         <form className="fg-name-form" onSubmit={(e) => speichern(wert.trim() || null, e)}>
           <div className="fg-name-reihe">
           <input
@@ -273,21 +277,91 @@ function PrivatSchalter({ profil, setProfil }: { profil: Profil; setProfil: (p: 
   );
 }
 
+// ---------- 45-03: jezik sučelja i tema na vrhu Fahrgasta (odluka Kresimira 1. 12. 2026: pristupačno; u zaglavlju je samo jezik) ----------
+// Sprint 52 (odluka Kresimira 2. 12. 2026): tri jezika igrača – materinji (s kojeg uči u Lernenu; zadano = sučelje, uvijek promjenjiv),
+// sučelje (gumbi, tekstovi) i jezik pitanja (igra: pitanja + karta – „Meine Spiele“ ispod)
+function EinstellungenZeile() {
+  const liste = useSprachListe();
+  const [laeuft, setLaeuft] = useState(false);
+  const [mutter, setMutter] = useState(() => mutterspracheGesetzt());
+  const ui = uiSprache() === PSEUDO ? "" : uiSprache();
+  return (
+    <div className="kasten konto-box fg-einstellungen" id="fg-einstellungen">
+      {liste.length > 1 && (
+        <label className="fg-feld">
+          <span>
+            {t("fahrgast.muttersprache")}
+            <Tipp text={t("tipp.muttersprache")} label={t("tipp.was_ist", { name: t("fahrgast.muttersprache") })} />
+          </span>
+          <select
+            value={mutter}
+            onChange={(e) => {
+              mutterspracheSetzen(e.target.value);
+              setMutter(e.target.value);
+            }}
+          >
+            <option value="">{t("fahrgast.mutter_wie_ui")}</option>
+            {sprachGruppen(liste).map((g) => (
+              <optgroup key={g.titel} label={g.titel}>
+                {g.sprachen.map((sp) => (
+                  <option key={sp} value={sp}>
+                    {flagge(sp)} {sprachName(sp)}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+        </label>
+      )}
+      {liste.length > 1 && (
+        <label className="fg-feld">
+          <span>
+            {t("fahrgast.ui_sprache")}
+            <Tipp text={t("tipp.ui_sprache")} label={t("tipp.was_ist", { name: t("fahrgast.ui_sprache") })} />
+          </span>
+          <select
+            value={ui}
+            disabled={laeuft}
+            onChange={(e) => {
+              setLaeuft(true);
+              spracheWaehlen(e.target.value);
+            }}
+          >
+            <option value="">{t("fahrgast.ui_wie_spiel")}</option>
+            {sprachGruppen(liste).map((g) => (
+              <optgroup key={g.titel} label={g.titel}>
+                {g.sprachen.map((s) => (
+                  <option key={s} value={s}>
+                    {flagge(s)} {sprachName(s)}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
+          </select>
+        </label>
+      )}
+      <div className="fg-feld">
+        <span>
+          {t("fahrgast.fragen_sprache")}
+          <Tipp text={t("tipp.fragen_sprache")} label={t("tipp.was_ist", { name: t("fahrgast.fragen_sprache") })} />
+        </span>
+        <a className="bahnhof-link" href="#fg-sprache">
+          {flagge(D.spiel?.sprache ?? "de-DE")} {sprachName(D.spiel?.sprache ?? "de-DE")}
+        </a>
+      </div>
+      <ThemeSchalter text />
+    </div>
+  );
+}
+
 // ---------- Heimat ----------
 // ---------- 44-05: jezik sučelja i igre igrača (odluke Kresimira 28. 11. 2026, O2: zadano = jezik igre) ----------
 // Jezik sučelja (gumbi, natpisi) ≠ igra (karta, pitanja, tablica). Do 3 igre; „+ Sprache“ samo kad postoji igra koju igrač još nema
 // (pravilo dodirljivosti), uklanjanje samo kad ima više od jedne. Nazivi jezika na samom tom jeziku (sprachName).
-const BASISPFAD = process.env.NEXT_PUBLIC_WIEWEIT_BASEPATH ?? "";
+// 45-03 (odluka Kresimira 1. 12. 2026): jezik sučelja je u redu ispod naslova (EinstellungenZeile), ovdje ostaju igre.
 function SpracheTeil({ profil, setProfil }: { profil: Profil; setProfil: (p: Profil) => void }) {
-  const [liste, setListe] = useState<string[]>(["de-DE"]);
   const [laeuft, setLaeuft] = useState(false);
   const [meldung, setMeldung] = useState<string | null>(null);
-  useEffect(() => {
-    fetch(`${BASISPFAD}/daten/texte/index.json`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((j) => Array.isArray(j) && j.length && setListe(j))
-      .catch(() => {});
-  }, []);
   const haupt = LIGEN.filter((s) => s.art === "haupt");
   const gewaehlt = (profil.spiele ?? []).map((id) => haupt.find((s) => s.id === id)).filter((s): s is (typeof haupt)[number] => !!s);
   const meine = gewaehlt.length ? gewaehlt : haupt.slice(0, 1);
@@ -310,21 +384,7 @@ function SpracheTeil({ profil, setProfil }: { profil: Profil; setProfil: (p: Pro
   }
 
   return (
-    <div className="konto-box abstand" id="fg-sprache">
-      <label className="fg-feld">
-        <span>
-          {t("fahrgast.ui_sprache")}
-          <Tipp text={t("tipp.ui_sprache")} label={t("tipp.was_ist", { name: t("fahrgast.ui_sprache") })} />
-        </span>
-        <select value={profil.ui_sprache ?? ""} disabled={laeuft} onChange={(e) => speichern(e.target.value || null, meine.map((s) => s.id))}>
-          <option value="">{t("fahrgast.ui_wie_spiel")}</option>
-          {liste.map((s) => (
-            <option key={s} value={s}>
-              {sprachName(s)}
-            </option>
-          ))}
-        </select>
-      </label>
+    <div className="kasten konto-box abstand" id="fg-sprache">
       <div className="fg-feld">
         <span>
           {t("fahrgast.meine_spiele")}
@@ -391,7 +451,7 @@ function HeimatTeil({ profil, setProfil }: { profil: Profil; setProfil: (p: Prof
     <>
       {/* Test 24. 11. 2026 (Kresimir): bez naslova „Heimat“ i bez ponovljenog sažetka – izbor sam pokazuje kolodvor;
           poveznica na stranicu kolodvora ostaje uz polje, spremljeno mjesto stoji uz pretragu */}
-      <div className="konto-box abstand" id="fg-heimat">
+      <div className="kasten konto-box abstand" id="fg-heimat">
         <label className="fg-feld">
           <span>
             {t("fahrgast.heimatbahnhof")}
@@ -647,7 +707,7 @@ function FahrtenTeil({ fahrten, archiv }: { fahrten: MeineFahrt[]; archiv: boole
       {LIGEN.length > 1 && (
         <div className="mehr-raster" id="fg-fahrtenbuch" role="tablist" aria-label={t("fahrgast.liga_aria")}>
           {LIGEN.map((s) => (
-            <button key={s.id} role="tab" aria-selected={s.id === spiel} className={s.id === spiel ? "knopf haupt" : "knopf"} onClick={() => setSpiel(s.id)}>
+            <button key={s.id} role="tab" aria-selected={s.id === spiel} className="knopf" onClick={() => setSpiel(s.id)}>
               {/* Test 24. 11. 2026 (odluka Kresimira): na uskom ekranu kratko („Nord“), „Regio“ se podrazumijeva */}
               <span className="name-lang">{ligaName(s)}</span>
               <span className="name-kurz">{s.art === "regio" ? s.kurz || ligaName(s) : ligaName(s)}</span>
@@ -668,41 +728,41 @@ function BilanzTeil({ fahrten, liga }: { fahrten: MeineFahrt[]; liga: Liga }) {
     <>
       {/* Test 24. 11. 2026: bez naslova „Deine Bilanz · …“ – liga je odabrana gumbom iznad; 9. polje = Deine Karte */}
       {/* Sprint 37-10 (odluka Kresimira 27. 11. 2026): svaka pločica otvara stranicu Statistik na svom odjeljku */}
-      <div className="stat-kacheln" id="fg-bilanz">
-        <button type="button" className="st-kachel" onClick={() => statistikOeffnen("fahrten", liga.id)}>
+      <div className="kacheln breit" id="fg-bilanz">
+        <button type="button" className="kachel" onClick={() => statistikOeffnen("fahrten", liga.id)}>
           <b>{b.fahrten}</b>
           <span>{t("stat.offizielle_fahrten")}</span>
         </button>
-        <button type="button" className="st-kachel" onClick={() => statistikOeffnen("beste", liga.id)}>
+        <button type="button" className="kachel" onClick={() => statistikOeffnen("beste", liga.id)}>
           <b>{t("einheit.km", { n: fmtZahl(Math.round(b.weiteste)) })}</b>
           <span>{t("stat.weiteste_fahrt")}</span>
         </button>
-        <button type="button" className="st-kachel" onClick={() => statistikOeffnen("karte", liga.id)}>
+        <button type="button" className="kachel" onClick={() => statistikOeffnen("karte", liga.id)}>
           <b>{prozText(b.proz)}</b>
           <span>{regio ? t("stat.region_erobert", { region: liga.info.kurz || t("stat.region") }) : t("stat.land_erobert")}</span>
         </button>
-        <button type="button" className="st-kachel" onClick={() => statistikOeffnen("serien", liga.id)}>
+        <button type="button" className="kachel" onClick={() => statistikOeffnen("serien", liga.id)}>
           <b>{b.aktuell}</b>
           <span>{t("stat.serie")}</span>
         </button>
-        <button type="button" className="st-kachel" onClick={() => statistikOeffnen("serien", liga.id)}>
+        <button type="button" className="kachel" onClick={() => statistikOeffnen("serien", liga.id)}>
           <b>{b.best}</b>
           <span>{t("stat.laengste_serie")}</span>
         </button>
-        <button type="button" className="st-kachel" onClick={() => statistikOeffnen("blitz", liga.id)}>
+        <button type="button" className="kachel" onClick={() => statistikOeffnen("blitz", liga.id)}>
           <b>{b.geblitzt}</b>
           <span>{t("stat.geblitzt")}</span>
         </button>
-        <button type="button" className="st-kachel" onClick={() => statistikOeffnen("verlauf", liga.id)}>
+        <button type="button" className="kachel" onClick={() => statistikOeffnen("verlauf", liga.id)}>
           <b>{prozText(b.schnitt)}</b>
           <span>{t("stat.schnitt_tag")}</span>
         </button>
-        <button type="button" className="st-kachel" onClick={() => statistikOeffnen("beste", liga.id)}>
+        <button type="button" className="kachel" onClick={() => statistikOeffnen("beste", liga.id)}>
           <b>{prozText(b.besterTag)}</b>
           <span>{t("stat.bester_tag")}</span>
         </button>
         {/* Sprint 29 (D1): Karte više nije u navigaciji – ovdje (prikazuje kartu lige iz zaglavlja) */}
-        <button type="button" className="stat-karte" onClick={() => window.dispatchEvent(new CustomEvent(ANSICHT_EVENT, { detail: "karte" }))}>
+        <button type="button" className="kachel" onClick={() => window.dispatchEvent(new CustomEvent(ANSICHT_EVENT, { detail: "karte" }))}>
           <b aria-hidden>🗺️</b>
           <span>{t("pfad.deine_karte")}</span>
         </button>
@@ -777,7 +837,7 @@ function DatenTeil({ anonym }: { anonym: boolean }) {
   const was = anonym ? t("daten.meine_daten_loeschen") : t("daten.konto_loeschen");
   return (
     <>
-      <div className="konto-box" id="fg-daten">
+      <div className="kasten konto-box" id="fg-daten">
         <button className="knopf" type="button" disabled={laeuft} onClick={herunterladen}>
           {t("daten.herunterladen")}
         </button>
@@ -801,7 +861,7 @@ function DatenTeil({ anonym }: { anonym: boolean }) {
               <button className="knopf" type="button" disabled={laeuft} onClick={() => setFrage(false)}>
                 {t("allgemein.abbrechen")}
               </button>
-              <button className="knopf fg-rot" type="button" disabled={laeuft} onClick={loeschen}>
+              <button className="knopf gefahr" type="button" disabled={laeuft} onClick={loeschen}>
                 {laeuft ? "…" : t("daten.endgueltig_loeschen")}
               </button>
             </div>

@@ -1,0 +1,100 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 17.06.03
+edition: "01"
+gruppe: "17"
+untergruppe: "17.06"
+frage: Nenne ein typisches Herbstgericht.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-31
+    spiel: de
+    tag: 46
+status_katalog: Spremno
+quelle: 17 Traditionen, Feste & Jahreszeiten - prosirena verzija.xlsx#17.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne ein typisches Herbstgericht.
+antworten:
+  - { code: 17.06.03_019, name: Martinsgans, aliase: [], artikel: Martinstag, pv_monat: 14685, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.03_022, name: Grünkohl, aliase: [], pv_monat: 10410, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.03_062, name: Kürbis, aliase: [], artikel: Kürbisse, pv_monat: 10395, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.06.03_063, name: Pilze, aliase: [], pv_monat: 10200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.06.03_052, name: Himmel und Erde, aliase: [], pv_monat: 7725, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.03_021, name: Rosenkohl, aliase: [], pv_monat: 6705, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.03_044, name: Gulasch, aliase: [], pv_monat: 6585, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.03_070, name: Kaiserschmarrn, aliase: [], pv_monat: 6390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.06.03_030, name: Flammkuchen, aliase: [], pv_monat: 5655, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.03_042, name: Sauerbraten, aliase: [], pv_monat: 5205, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.03_028, name: Sauerkraut, aliase: [], pv_monat: 5055, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.03_054, name: Quiche, aliase: [ Lauchquiche ], pv_monat: 3885, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.03_039, name: Pfifferlinge, aliase: [ Pfifferlingspfanne ], pv_monat: 3540, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.03_029, name: Federweißer, aliase: [], artikel: Teilweise gegorener Traubenmost, pv_monat: 2835, pv_quelle: wiki, status: Neaktivno, jackpot: true }
+  - { code: 17.06.03_020, name: Rotkohl, aliase: [], pv_monat: 2580, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.03_050, name: Kartoffelpuffer, aliase: [ Reibekuchen ], pv_monat: 2565, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.03_065, name: Kohl, aliase: [], pv_monat: 2520, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.06.03_002, name: Zwiebelkuchen, aliase: [], pv_monat: 2460, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.03_025, name: Kartoffelgratin, aliase: [], artikel: Gratin dauphinois, pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.03_024, name: Kohlrouladen, aliase: [], artikel: Kohlroulade, pv_monat: 1830, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.03_023, name: Eintopf, aliase: [], pv_monat: 1770, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.03_008, name: Kürbiskuchen, aliase: [], artikel: Pumpkin Pie, pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.03_053, name: "Birnen, Bohnen und Speck", aliase: [], pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.03_047, name: Steckrübeneintopf, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.03_001, name: Kürbissuppe, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.03_046, name: Erbsensuppe, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.03_003, name: Kartoffelsuppe, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.03_057, name: Apfelstrudel, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.03_055, name: Zwiebelsuppe, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.03_009, name: Apfelkuchen, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.03_027, name: Linsensuppe, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.03_032, name: Apfelkompott, aliase: [], artikel: Apfelmus, pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.03_064, name: Apfelmus, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.06.03_010, name: Zwetschgenkuchen, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Neaktivno }
+  - { code: 17.06.03_011, name: Pflaumenkuchen, aliase: [ Zwetschgenkuchen, Zwetschgendatschi ], artikel: Zwetschgenkuchen, pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.03_018, name: Gänsebraten, aliase: [], artikel: Weihnachtsgans, pv_monat: 525, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.03_012, name: Bratapfel, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.03_060, name: Zwetschgenknödel, aliase: [], artikel: Zwetschkenknödel, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.03_059, name: Nusskuchen, aliase: [], artikel: Sandkuchen, pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.03_067, name: Gemüsesuppe, aliase: [], pv_monat: 135, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.06.03_026, name: Pilzsuppe, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.06.03_004, name: Pilzpfanne, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.03_005, name: Pilzrisotto, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.03_006, name: Kürbisrisotto, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.03_007, name: Kürbisauflauf, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.03_013, name: Maroni, aliase: [ Heiße Maronen, Maronen ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 17.06.03_014, name: Heiße Maronen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 17.06.03_015, name: Wildgulasch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.03_016, name: Hirschbraten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.03_017, name: Rehbraten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.03_031, name: Kürbispüree, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.03_033, name: Ofenkürbis, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.03_034, name: Kürbis-Gnocchi, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.03_035, name: Kürbis-Curry, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.03_036, name: Kürbislasagne, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.03_037, name: Maronensuppe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.03_038, name: Steinpilzrisotto, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.03_040, name: Rahmpilze, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.03_041, name: Wildschweinbraten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.03_043, name: Rinderrouladen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.03_045, name: Rindergulasch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.03_048, name: Wirsingeintopf, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.03_049, name: Weißkohleintopf, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.03_051, name: Ofenkartoffeln, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.03_056, name: Rote-Bete-Suppe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.03_058, name: Birnenkuchen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.06.03_061, name: Weckmann, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.06.03_066, name: Entenbraten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 17.06.03_068, name: Kartoffeleintopf, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 17.06.03_069, name: Apfeltorte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

@@ -1,0 +1,69 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 18.02.03
+edition: "01"
+gruppe: "18"
+untergruppe: "18.02"
+frage: Nenne einen bekannten Fußballverein aus Österreich (Österreichische Bundesliga).
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-19
+    spiel: de
+    tag: 34
+status_katalog: Spremno
+quelle: 18 Fußball – Vereine, Stadien & Legenden - prosirena verzija.xlsx#18.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 6
+frage_quelle: Nenne einen bekannten Fußballverein aus Österreich (Österreichische Bundesliga).
+antworten:
+  - { code: 18.02.03_001, name: SK Rapid Wien, aliase: [ Rapid Wien ], pv_monat: 6345, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.03_005, name: LASK, aliase: [], pv_monat: 4605, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.03_003, name: FC Red Bull Salzburg, aliase: [ Red Bull Salzburg, RB Salzburg ], pv_monat: 4215, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.03_002, name: FK Austria Wien, aliase: [ Austria Wien ], pv_monat: 4170, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.03_004, name: SK Sturm Graz, aliase: [ Sturm Graz ], pv_monat: 3105, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.03_018, name: First Vienna FC, aliase: [], pv_monat: 1755, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 18.02.03_010, name: Grazer AK, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.03_009, name: WSG Tirol, aliase: [], pv_monat: 1635, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.03_008, name: SCR Altach, aliase: [], pv_monat: 1545, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.03_006, name: Wolfsberger AC, aliase: [], pv_monat: 1485, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.03_012, name: FC Blau-Weiß Linz, aliase: [ Blau-Weiß Linz ], pv_monat: 1485, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.03_011, name: SV Ried, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.03_029, name: Wiener Sport-Club, aliase: [], pv_monat: 1335, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.03_013, name: FC Admira Wacker, aliase: [ Admira Wacker ], artikel: Admira Wacker, pv_monat: 1125, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.03_030, name: Floridsdorfer AC, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.03_007, name: TSV Hartberg, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.03_021, name: SC Austria Lustenau, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.03_015, name: FC Wacker Innsbruck, aliase: [ Wacker Innsbruck, FC Tirol Innsbruck, Tirol Innsbruck ], artikel: FC Tirol Innsbruck, pv_monat: 870, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 18.02.03_019, name: FC Tirol Innsbruck, aliase: [ Tirol Innsbruck ], pv_monat: 870, pv_quelle: wiki, status: Neaktivno, jackpot: true }
+  - { code: 18.02.03_014, name: SV Mattersburg, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.03_020, name: SKN St. Pölten, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.03_023, name: Kapfenberger SV, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.03_022, name: SV Grödig, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.03_032, name: FC Linz, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.03_024, name: FC Kärnten, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.03_031, name: SK Vorwärts Steyr, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.03_026, name: DSV Leoben, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.03_017, name: SC Wiener Neustadt, aliase: [], artikel: 1. Wiener Neustädter SC (2008), pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.03_033, name: Kremser SC, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.03_036, name: SC Eisenstadt, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.03_028, name: FC Pasching, aliase: [], artikel: FC Juniors OÖ, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.03_037, name: 1. Simmeringer SC, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.03_039, name: FC Dornbirn, aliase: [], artikel: FC Dornbirn 1913, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.03_034, name: VfB Mödling, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.03_035, name: SV Stockerau, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.03_038, name: SV Spittal/Drau, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.03_016, name: SK Austria Klagenfurt, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 18.02.03_025, name: SV Austria Salzburg, aliase: [ Austria Salzburg ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 18.02.03_027, name: Schwarz-Weiß Bregenz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }

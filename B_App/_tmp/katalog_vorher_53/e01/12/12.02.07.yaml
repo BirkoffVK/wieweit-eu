@@ -1,0 +1,78 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 12.02.07
+edition: "01"
+gruppe: "12"
+untergruppe: "12.02"
+frage: Nenne eine Nachtwäsche- oder Homewear-Art.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 12 Kleidung, Schuhe & Mode - prosirena verzija.xlsx#12.02
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne eine Nachtwäsche- oder Homewear-Art.
+antworten:
+  - { code: 12.02.07_001, name: Schlafanzug, aliase: [ Pyjama ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_002, name: Pyjama, aliase: [], pv_monat: 24600, status: Neaktivno, pv_quelle: rang }
+  - { code: 12.02.07_003, name: Nachthemd, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_004, name: Negligé, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 12.02.07_005, name: Schlafshirt, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_006, name: Schlafhose, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_007, name: Bademantel, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_008, name: Morgenmantel, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_009, name: Hausanzug, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_010, name: Jogginganzug, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_011, name: Loungewear-Set, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_012, name: Homewear, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_013, name: Schlafshorts, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_014, name: Schlafkleid, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_015, name: Kimono, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_016, name: Overall-Pyjama, aliase: [], pv_monat: 1529, status: Neaktivno, pv_quelle: rang }
+  - { code: 12.02.07_017, name: Onesie, aliase: [ Overall-Pyjama ], pv_monat: 1254, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 12.02.07_018, name: Kuschelhose, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_019, name: Hauskleid, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_020, name: Schlafanzugoberteil, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_021, name: Schlafanzughose, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_022, name: Nachtwäsche-Set, aliase: [ Nachtwasche-Set ], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_023, name: Shorty, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_024, name: Sommerpyjama, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_025, name: Flanellpyjama, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_026, name: Seidenpyjama, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_027, name: Babydoll, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_028, name: Nachtkleid, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_029, name: Bigshirt, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_030, name: Oversize-Shirt, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_031, name: Jogginghose, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_032, name: Sweathose, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_033, name: Leggings, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_034, name: Kapuzenpullover, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_035, name: Hoodie, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_036, name: Sweatshirt, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_037, name: Strickjacke, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_038, name: Kuscheljacke, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_039, name: Fleecejacke, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_040, name: Hausmantel, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_041, name: Kaftan, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_042, name: Schlafmaske, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_043, name: Schlafmütze, aliase: [ Schlafmutze ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_044, name: Kuschelsocken, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_045, name: Hausschuhe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_046, name: Pantoffeln, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_047, name: Bettjacke, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_048, name: Nachtjacke, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_049, name: Unterhemd, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_050, name: Boxershorts, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_051, name: Kittelschürze, aliase: [ Kittelschurze ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.07_052, name: Strampler, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

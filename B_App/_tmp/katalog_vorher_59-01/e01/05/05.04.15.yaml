@@ -1,0 +1,214 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 05.04.15
+edition: "01"
+gruppe: "05"
+untergruppe: "05.04"
+frage: Nenne ein antikes Bauwerk oder eine Ausgrabungsstätte.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 05 Urlaub & Reisen - prosirena verzija.xlsx#05.04
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 7
+frage_quelle: Nenne ein antikes Bauwerk oder eine Ausgrabungsstätte.
+entstanden:
+  aus: 05.04.07
+  prolaz: p1
+antworten:
+  - { code: 05.04.15_001, name: Pompeji, aliase: [], pv_monat: 19365, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_002, name: Kolosseum, aliase: [], pv_monat: 17685, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_110, name: Babylon, aliase: [], pv_monat: 16110, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_126, name: Chinesische Mauer, aliase: [], pv_monat: 15915, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_003, name: Troja, aliase: [], pv_monat: 15750, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_078, name: Pyramiden von Gizeh, aliase: [], pv_monat: 14670, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_080, name: Machu Picchu, aliase: [], pv_monat: 14505, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_102, name: Karthago, aliase: [], pv_monat: 14160, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_035, name: Stonehenge, aliase: [], pv_monat: 12570, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_114, name: Göbekli Tepe, aliase: [], pv_monat: 12000, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_004, name: Knossos, aliase: [], pv_monat: 11100, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_050, name: Engelsburg, aliase: [], pv_monat: 9600, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_085, name: Angkor Wat, aliase: [], pv_monat: 7950, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_005, name: Parthenon, aliase: [], pv_monat: 7770, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_006, name: Forum Romanum, aliase: [], pv_monat: 6945, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_125, name: Terrakotta-Armee, aliase: [], artikel: Mausoleum Qin Shihuangdis, pv_monat: 6570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_007, name: Circus Maximus, aliase: [], pv_monat: 6225, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_113, name: Ischtar-Tor, aliase: [], pv_monat: 6075, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_092, name: Große Sphinx von Gizeh, aliase: [], pv_monat: 5970, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_008, name: Porta Nigra, aliase: [], pv_monat: 5910, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_009, name: Mykene, aliase: [], pv_monat: 5895, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_075, name: Pergamonaltar, aliase: [], pv_monat: 5610, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_129, name: Nazca-Linien, aliase: [], pv_monat: 5355, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_161, name: Höhle von Lascaux, aliase: [ Lascaux ], pv_monat: 5085, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_036, name: Hadrianswall, aliase: [], pv_monat: 5010, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_081, name: Chichén Itzá, aliase: [], pv_monat: 4965, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_131, name: Moai, aliase: [ Osterinsel-Statuen ], pv_monat: 4665, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_091, name: Tal der Könige, aliase: [], pv_monat: 4650, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_010, name: Herculaneum, aliase: [], pv_monat: 4605, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_011, name: Delphi, aliase: [], pv_monat: 4440, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_012, name: Pont du Gard, aliase: [], pv_monat: 4215, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_184, name: Mausoleum von Halikarnassos, aliase: [], pv_monat: 4125, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_090, name: Teotihuacán, aliase: [], pv_monat: 3855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_082, name: Karnak-Tempel, aliase: [], pv_monat: 3810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_112, name: Ninive, aliase: [], pv_monat: 3810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_013, name: Tal der Tempel, aliase: [], artikel: Archäologische Stätten von Agrigent, pv_monat: 3720, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_014, name: Pergamon, aliase: [], pv_monat: 3645, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_086, name: Persepolis, aliase: [], pv_monat: 3315, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_015, name: Arena von Verona, aliase: [], pv_monat: 3195, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_016, name: Ostia Antica, aliase: [], pv_monat: 3090, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_108, name: Masada, aliase: [], pv_monat: 3045, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_017, name: Caracalla-Thermen, aliase: [], pv_monat: 3015, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_055, name: Via Appia, aliase: [], pv_monat: 2970, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_140, name: Tyros, aliase: [], pv_monat: 2955, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_018, name: Diokletianpalast, aliase: [], artikel: Diokletianspalast, pv_monat: 2880, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.04.15_019, name: Akropolis, aliase: [], pv_monat: 2595, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_087, name: Palmyra, aliase: [], pv_monat: 2580, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_053, name: Paestum, aliase: [], pv_monat: 2565, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_083, name: Luxor-Tempel, aliase: [], pv_monat: 2565, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_153, name: Domus Aurea, aliase: [], pv_monat: 2565, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_115, name: Çatalhöyük, aliase: [], pv_monat: 2445, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_093, name: Sakkara, aliase: [ Stufenpyramide von Sakkara ], pv_monat: 2235, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_118, name: Milet, aliase: [], pv_monat: 2175, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_052, name: Trajanssäule, aliase: [ Trajanssaule ], pv_monat: 2130, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_058, name: Korinth, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_084, name: Abu Simbel, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_168, name: Heuneburg, aliase: [], pv_monat: 2055, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_054, name: Villa Romana del Casale, aliase: [], pv_monat: 2025, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_096, name: Tempel von Philae, aliase: [], pv_monat: 1950, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_020, name: Phaistos, aliase: [], pv_monat: 1920, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_051, name: Konstantinsbogen, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_077, name: Agrigent, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_146, name: Selinunt, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_088, name: Baalbek, aliase: [], pv_monat: 1785, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_097, name: Tempel von Edfu, aliase: [], pv_monat: 1785, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_021, name: Tempel von Segesta, aliase: [], artikel: Segesta, pv_monat: 1755, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_127, name: Sigiriya, aliase: [], pv_monat: 1755, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_165, name: Alesia, aliase: [], pv_monat: 1620, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_059, name: Delos, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_100, name: Memnonkolosse, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_056, name: Erechtheion, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_089, name: Tikal, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_156, name: Ara Pacis, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_160, name: Höhle von Altamira, aliase: [ Altamira ], pv_monat: 1365, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_143, name: Philippi, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_022, name: Hadriansvilla, aliase: [], artikel: Villa Adriana, pv_monat: 1335, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_116, name: Hattuscha, aliase: [ Hattusa ], artikel: Ḫattuša, pv_monat: 1335, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_155, name: Titusbogen, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_142, name: Akropolis von Lindos, aliase: [ Lindos ], pv_monat: 1275, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_121, name: Hierapolis, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_060, name: Vergina, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_130, name: Tiwanaku, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_095, name: Hatschepsut-Tempel, aliase: [], artikel: Totentempel der Hatschepsut, pv_monat: 1140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_106, name: Volubilis, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_124, name: Mohenjo-Daro, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_023, name: Tempel des Hephaistos, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_137, name: Great Zimbabwe, aliase: [], artikel: Groß-Simbabwe, pv_monat: 1095, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_138, name: Aksum, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_139, name: Byblos, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_044, name: Augusta Raurica, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_067, name: Butrint, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_072, name: Newgrange, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_134, name: Uxmal, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_070, name: Hypogäum von Ħal-Saflieni, aliase: [ Hypogaum von Ħal-Saflieni ], pv_monat: 945, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_071, name: Ggantija, aliase: [], artikel: Ġgantija, pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_150, name: Marcellustheater, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_162, name: Steinreihen von Carnac, aliase: [ Carnac ], artikel: Carnac, pv_monat: 915, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_062, name: Sounion, aliase: [], artikel: Kap Sounion, pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_101, name: Leptis Magna, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_144, name: Tiryns, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_105, name: Amphitheater von El Djem, aliase: [ El Djem ], pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_133, name: Palenque, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_094, name: Pyramiden von Meroe, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_176, name: Antoninuswall, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_024, name: Aquädukt von Segovia, aliase: [ Aquadukt von Segovia ], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_147, name: Etruskische Nekropolen, aliase: [ Tarquinia ], artikel: Tarquinia, pv_monat: 735, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_045, name: Vindonissa, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_120, name: Aphrodisias, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_061, name: Dodona, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_132, name: Monte Albán, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_136, name: Caral, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_073, name: Skara Brae, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_074, name: Archäologischer Park Xanten, aliase: [], artikel: LVR-Archäologischer Park Xanten, pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_107, name: Jerash, aliase: [ Gerasa ], artikel: Gerasa, pv_monat: 630, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_182, name: Ħaġar Qim, aliase: [ Hagar Qim ], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_174, name: Avebury, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_048, name: Maison Carrée, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_123, name: Celsus-Bibliothek, aliase: [], pv_monat: 525, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_171, name: Igeler Säule, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_119, name: Priene, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_145, name: Palast des Nestor, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_159, name: Numantia, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_172, name: Barbarathermen, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_148, name: Cerveteri, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_064, name: Itálica, aliase: [], artikel: Italica, pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_099, name: Dendera, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_164, name: Vaison-la-Romaine, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_135, name: Copán, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_066, name: Salona, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_149, name: Nuraghe Su Nuraxi, aliase: [ Nuraghen ], pv_monat: 405, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_046, name: Aventicum, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_151, name: Trajansmärkte, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_158, name: Empúries, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_065, name: Tarraco, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_141, name: Pasargadae, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_163, name: Glanum, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_175, name: Vindolanda, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_128, name: Chan Chan, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_183, name: Mnajdra, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_104, name: Dougga, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_178, name: Maiden Castle, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_068, name: Stobi, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.15_103, name: Sabratha, aliase: [], artikel: Sabrata, pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_177, name: Fishbourne Roman Palace, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_025, name: Pantheon Rom, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.15_026, name: Agora von Athen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.15_027, name: Olympia, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.04.15_028, name: Epidaurus, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.04.15_029, name: Akrotiri Santorin, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.15_030, name: Theater von Syrakus, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.15_031, name: Antike Stadt Ephesos, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.15_032, name: Amphitheater von Pula, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.15_033, name: Römisches Theater von Orange, aliase: [ Romisches Theater von Orange ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.15_034, name: Römerbrücke Trier, aliase: [ Romerbrucke Trier ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 05.04.15_037, name: Roman Baths Bath, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.15_038, name: Saalburg, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.04.15_039, name: Limes, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.04.15_040, name: Kaiserthermen Trier, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.15_041, name: Amphitheater Trier, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.15_042, name: Konstantinbasilika Trier, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.15_043, name: Carnuntum, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.04.15_047, name: Arena von Nîmes, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.15_049, name: Arena von Arles, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.15_057, name: Zeustempel Athen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.15_063, name: Römisches Theater Mérida, aliase: [ Romisches Theater Merida ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.15_069, name: Sarmizegetusa, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.04.15_076, name: Teatro Greco Taormina, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_079, name: Petra, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_098, name: Tempel von Kom Ombo, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_109, name: Caesarea, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_111, name: Ur, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_117, name: Nemrut Dağı, aliase: [ Nemrut ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_122, name: Xanthos, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_152, name: Palatin, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_154, name: Katakomben von Rom, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_157, name: Stadtmauer von Lugo, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_166, name: Triumphbogen von Orange, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_167, name: Varusschlacht Kalkriese, aliase: [ Kalkriese ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_169, name: Porta Praetoria Regensburg, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_170, name: Römerthermen Badenweiler, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_173, name: Magdalensberg, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_179, name: Viminacium, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_180, name: Römisches Theater Plovdiv, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_181, name: Apollonia, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.15_185, name: Römisches Theater Cartagena, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

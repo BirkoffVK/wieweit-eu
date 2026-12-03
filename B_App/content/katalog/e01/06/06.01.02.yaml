@@ -20,14 +20,16 @@ freigabe: true
 status_katalog: Spremno
 quelle: 06 Handwerk, Bau & Renovierung - prosirena verzija.xlsx#06.01
 stand: 2026-11-27
-pv_zeitraum: 60 dana do 2026-11-19
+pv_zeitraum: 60 dana do 2026-12-02
 leichtigkeit: 7
 frage_quelle: Nenne eine Art von Zange.
 antworten:
   - { code: 06.01.02_002, name: Seitenschneider, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.02_053, name: Kraftseitenschneider, aliase: [], artikel: Seitenschneider, pv_monat: 780, pv_quelle: wiki, status: Aktivno }
   - { code: 06.01.02_011, name: Crimpzange, aliase: [], artikel: Crimpen, pv_monat: 705, pv_quelle: wiki, status: Aktivno }
   - { code: 06.01.02_004, name: Wasserpumpenzange, aliase: [ Wapuza ], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
   - { code: 06.01.02_005, name: Rohrzange, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.02_080, name: Zahnzange, aliase: [], artikel: Extraktion (Zahnmedizin), pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
   - { code: 06.01.02_006, name: Flachzange, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno }
   - { code: 06.01.02_017, name: Gripzange, aliase: [], artikel: Feststellzange, pv_monat: 360, pv_quelle: wiki, status: Aktivno }
   - { code: 06.01.02_018, name: Feststellzange, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
@@ -38,67 +40,70 @@ antworten:
   - { code: 06.01.02_013, name: Bolzenschneider, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
   - { code: 06.01.02_020, name: Telefonzange, aliase: [], artikel: Spitzzange, pv_monat: 240, pv_quelle: wiki, status: Aktivno, jackpot: true }
   - { code: 06.01.02_022, name: Flachrundzange, aliase: [], artikel: Spitzzange, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.02_049, name: Zangenschlüssel, aliase: [ Zangenschlussel ], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.02_051, name: Armaturenzange, aliase: [], artikel: Zangenschlüssel, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
   - { code: 06.01.02_001, name: Kombizange, aliase: [], artikel: Kombinationszange, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
   - { code: 06.01.02_009, name: Monierzange, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
   - { code: 06.01.02_010, name: Abisolierzange, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Aktivno }
   - { code: 06.01.02_014, name: Sicherungsringzange, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
   - { code: 06.01.02_015, name: Sprengringzange, aliase: [], artikel: Sicherungsringzange, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
   - { code: 06.01.02_027, name: Blindnietzange, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.02_082, name: Eiszange, aliase: [], artikel: Barwerkzeug, pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
   - { code: 06.01.02_021, name: Elektronikzange, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
   - { code: 06.01.02_028, name: Lochzange, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
   - { code: 06.01.02_031, name: Papageienzange, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, jackpot: true }
   - { code: 06.01.02_042, name: Vornschneider, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.02_054, name: Mittenschneider, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.02_077, name: Spreizzange, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
   - { code: 06.01.02_007, name: Rundzange, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
   - { code: 06.01.02_012, name: Presszange, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
   - { code: 06.01.02_019, name: Schweißzange, aliase: [], artikel: Schweißgeräte für das Widerstandsschweißen, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
   - { code: 06.01.02_023, name: Kabelschneider, aliase: [], artikel: Kabelschere, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
   - { code: 06.01.02_024, name: Aderendhülsenzange, aliase: [ Aderendhulsenzange ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.02_055, name: Hebelvornschneider, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.02_060, name: Biegezange, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.02_071, name: Kröselzange, aliase: [ Kroselzange ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.02_079, name: Grillzange, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.02_081, name: Nagelzange, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
   - { code: 06.01.02_032, name: Falzzange, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
   - { code: 06.01.02_043, name: Glasbrechzange, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
-  - { code: 06.01.02_016, name: Seegeringzange, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.01.02_026, name: Nietzange, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.01.02_029, name: Revolverlochzange, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.01.02_030, name: Fliesenzange, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.01.02_033, name: Blechfalzzange, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.01.02_034, name: Gehrungszange, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.01.02_035, name: Kabelschuhzange, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.01.02_037, name: Drahtzange, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.01.02_038, name: Drahtschneider, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
-  - { code: 06.01.02_039, name: Schlauchklemmenzange, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.01.02_040, name: Kolbenringzange, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.01.02_041, name: Seitenschneidzange, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.01.02_044, name: Fliesenbrechzange, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.01.02_045, name: Schraubenzange, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.01.02_046, name: Schlitz- und Federzange, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.01.02_047, name: Ringzange, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.01.02_048, name: Kettenzange, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.01.02_049, name: Zangenschlüssel, aliase: [ Zangenschlussel ], pv_monat: null, status: Aktivno }
-  - { code: 06.01.02_050, name: Eckrohrzange, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.01.02_051, name: Armaturenzange, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.01.02_052, name: Siphonzange, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.01.02_053, name: Kraftseitenschneider, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.01.02_054, name: Mittenschneider, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.01.02_055, name: Hebelvornschneider, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.01.02_056, name: Flechterzange, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.01.02_057, name: Rabitzange, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.01.02_058, name: Schmiedezange, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.01.02_059, name: Feuerzange, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.01.02_060, name: Biegezange, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.01.02_061, name: Abkantzange, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.01.02_062, name: Stanzzange, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.01.02_063, name: Ausknabberzange, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.01.02_064, name: Sicken- und Lochzange, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.01.02_065, name: Kettenschlosszange, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.01.02_066, name: Speichenzange, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.01.02_067, name: Ventilschaftzange, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.01.02_068, name: Federbandschellenzange, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.01.02_069, name: Auspuffgummizange, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.01.02_070, name: Zündkerzensteckerzange, aliase: [ Zundkerzensteckerzange ], pv_monat: null, status: Aktivno }
-  - { code: 06.01.02_071, name: Kröselzange, aliase: [ Kroselzange ], pv_monat: null, status: Aktivno }
-  - { code: 06.01.02_072, name: Schusterzange, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.01.02_073, name: Polsterzange, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.01.02_074, name: Bördelzange, aliase: [ Bordelzange ], pv_monat: null, status: Aktivno }
-  - { code: 06.01.02_075, name: Steckverbinderzange, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.01.02_076, name: Hohlraumdübelzange, aliase: [ Hohlraumdubelzange ], pv_monat: null, status: Aktivno }
-  - { code: 06.01.02_077, name: Spreizzange, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.01.02_078, name: Kabelbinderzange, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.01.02_016, name: Seegeringzange, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.02_026, name: Nietzange, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.02_029, name: Revolverlochzange, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.02_030, name: Fliesenzange, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.02_033, name: Blechfalzzange, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.02_034, name: Gehrungszange, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.02_035, name: Kabelschuhzange, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.02_037, name: Drahtzange, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.02_038, name: Drahtschneider, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.01.02_039, name: Schlauchklemmenzange, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.02_040, name: Kolbenringzange, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.02_041, name: Seitenschneidzange, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.02_044, name: Fliesenbrechzange, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.02_045, name: Schraubenzange, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.02_046, name: Schlitz- und Federzange, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.02_047, name: Ringzange, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.02_048, name: Kettenzange, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.02_050, name: Eckrohrzange, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.02_052, name: Siphonzange, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.02_056, name: Flechterzange, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.02_057, name: Rabitzange, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.02_058, name: Schmiedezange, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.02_059, name: Feuerzange, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.01.02_061, name: Abkantzange, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.02_062, name: Stanzzange, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.02_063, name: Ausknabberzange, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.02_064, name: Sicken- und Lochzange, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.02_065, name: Kettenschlosszange, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.02_066, name: Speichenzange, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.02_067, name: Ventilschaftzange, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.02_068, name: Federbandschellenzange, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.02_069, name: Auspuffgummizange, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.02_070, name: Zündkerzensteckerzange, aliase: [ Zundkerzensteckerzange ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.02_072, name: Schusterzange, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.02_073, name: Polsterzange, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.02_074, name: Bördelzange, aliase: [ Bordelzange ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.02_075, name: Steckverbinderzange, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.02_076, name: Hohlraumdübelzange, aliase: [ Hohlraumdubelzange ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.02_078, name: Kabelbinderzange, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.02_083, name: Kuchenzange, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

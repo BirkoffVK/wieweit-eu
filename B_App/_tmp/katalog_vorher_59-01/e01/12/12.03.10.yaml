@@ -1,0 +1,94 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 12.03.10
+edition: "01"
+gruppe: "12"
+untergruppe: "12.03"
+frage: Nenne ein Material, aus dem Schuhe gefertigt werden.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 12 Kleidung, Schuhe & Mode - prosirena verzija.xlsx#12.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne ein Material, aus dem Schuhe gefertigt werden.
+antworten:
+  - { code: 12.03.10_050, name: Hanf, aliase: [], pv_monat: 4995, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_007, name: Baumwolle, aliase: [], pv_monat: 4665, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_014, name: Polyurethan, aliase: [], artikel: Polyurethane, pv_monat: 4650, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_057, name: PVC, aliase: [], artikel: Polyvinylchlorid, pv_monat: 4245, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_065, name: Kunststoff, aliase: [], pv_monat: 3735, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.03.10_058, name: Silikon, aliase: [], artikel: Silikone, pv_monat: 3435, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_012, name: Kautschuk, aliase: [], artikel: Naturkautschuk, pv_monat: 3060, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_055, name: Seide, aliase: [], pv_monat: 3060, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_015, name: Polyester, aliase: [], pv_monat: 2925, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_019, name: Holz, aliase: [], pv_monat: 2640, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 12.03.10_028, name: Denim, aliase: [], pv_monat: 2535, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_005, name: Nubukleder, aliase: [], artikel: Nubuk, pv_monat: 2460, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_067, name: Nubuk, aliase: [], pv_monat: 2460, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.03.10_060, name: Gore-Tex, aliase: [], pv_monat: 2145, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_049, name: Jute, aliase: [], pv_monat: 1995, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_004, name: Veloursleder, aliase: [], pv_monat: 1695, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_040, name: Rauleder, aliase: [], artikel: Veloursleder, pv_monat: 1695, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_018, name: Kork, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 12.03.10_053, name: Satin, aliase: [], pv_monat: 1530, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_054, name: Samt, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_001, name: Leder, aliase: [], pv_monat: 1485, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_024, name: Lackleder, aliase: [], artikel: Leder, pv_monat: 1485, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_029, name: Glattleder, aliase: [], artikel: Leder, pv_monat: 1485, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_030, name: Rindsleder, aliase: [], artikel: Leder, pv_monat: 1485, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_032, name: Ziegenleder, aliase: [], artikel: Leder, pv_monat: 1485, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_034, name: Schweinsleder, aliase: [], artikel: Leder, pv_monat: 1485, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_035, name: Hirschleder, aliase: [], artikel: Leder, pv_monat: 1485, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_036, name: Krokodilleder, aliase: [], artikel: Leder, pv_monat: 1485, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_037, name: Schlangenleder, aliase: [], artikel: Leder, pv_monat: 1485, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_038, name: Straußenleder, aliase: [], artikel: Leder, pv_monat: 1485, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_039, name: Nappaleder, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_009, name: Wolle, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_010, name: Filz, aliase: [], pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_048, name: Wollfilz, aliase: [], artikel: Filz, pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_011, name: Gummi, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_017, name: Neopren, aliase: [], artikel: Chloropren-Kautschuk, pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_006, name: Textil, aliase: [], artikel: Textilie, pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_047, name: Merinowolle, aliase: [], artikel: Schafwolle, pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_002, name: Kunstleder, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_043, name: Apfelleder, aliase: [], artikel: Kunstleder, pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_044, name: Ananasleder, aliase: [], artikel: Kunstleder, pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_045, name: Kaktusleder, aliase: [], artikel: Kunstleder, pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_046, name: Pilzleder, aliase: [], artikel: Kunstleder, pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_052, name: Stroh, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_027, name: Mikrofaser, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_062, name: Plüsch, aliase: [ Plusch ], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_003, name: Wildleder, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_041, name: Spaltleder, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_025, name: Lammfell, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_061, name: Sympatex, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_022, name: Segeltuch, aliase: [ Canvas ], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_026, name: Kunstfell, aliase: [], artikel: Webpelz, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.03.10_008, name: Leinen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.03.10_013, name: EVA, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.03.10_016, name: Nylon, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.03.10_020, name: Synthetik, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.03.10_021, name: Mesh, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.03.10_023, name: Canvas, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 12.03.10_031, name: Kalbsleder, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.10_033, name: Lammleder, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.10_042, name: Veganes Leder, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.03.10_051, name: Bast, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.03.10_056, name: Cord, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.03.10_059, name: TPU, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.03.10_063, name: Fleece, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.03.10_064, name: Stoff, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 12.03.10_066, name: Plastik, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 12.03.10_068, name: Strick, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

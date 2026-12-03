@@ -1,0 +1,90 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 16.06.05
+edition: "01"
+gruppe: "16"
+untergruppe: "16.06"
+frage: Nenne einen Cloud-Dienst zum Speichern von Dateien.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 16 Digitales, Internet & Gaming - prosirena verzija.xlsx#16.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne einen Cloud-Dienst zum Speichern von Dateien.
+antworten:
+  - { code: 16.06.05_011, name: Nextcloud, aliase: [], pv_monat: 6000, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.05_028, name: Wasabi, aliase: [], pv_monat: 5085, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.05_002, name: Dropbox, aliase: [], pv_monat: 3195, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.05_013, name: Amazon S3, aliase: [], artikel: Amazon Web Services, pv_monat: 2340, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.05_058, name: AWS, aliase: [ Amazon Web Services ], artikel: Amazon Web Services, pv_monat: 2340, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 16.06.05_017, name: Microsoft SharePoint, aliase: [], artikel: SharePoint, pv_monat: 1860, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.05_059, name: Microsoft Azure, aliase: [ Azure ], pv_monat: 1815, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.05_020, name: WeTransfer, aliase: [], pv_monat: 1785, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.05_021, name: SwissTransfer, aliase: [], pv_monat: 1635, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 16.06.05_003, name: Microsoft OneDrive, aliase: [ OneDrive ], pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.05_001, name: Google Drive, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.05_056, name: Google One, aliase: [], artikel: Google Drive, pv_monat: 1260, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.05_004, name: Apple iCloud Drive, aliase: [ iCloud, iCloud Drive ], artikel: ICloud, pv_monat: 1215, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 16.06.05_012, name: ownCloud, aliase: [], artikel: OwnCloud, pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.05_007, name: pCloud, aliase: [], artikel: PCloud, pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.05_015, name: Google Fotos, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.05_062, name: Megaupload, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.05_061, name: RapidShare, aliase: [], artikel: Rapidshare, pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.05_031, name: Seafile, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.05_043, name: Adobe Creative Cloud, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.05_026, name: IDrive, aliase: [], artikel: BMW iDrive, pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.05_009, name: Tresorit, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.05_018, name: MediaFire, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.05_047, name: Google Cloud Storage, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.05_032, name: SpiderOak, aliase: [], artikel: SpiderOak One Backup, pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.05_005, name: Box, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.06.05_006, name: MEGA, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.06.05_008, name: Sync.com, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.05_010, name: Proton Drive, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.05_014, name: Amazon Drive, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.05_016, name: iCloud Fotos, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.05_019, name: 4shared, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.05_022, name: Filen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.05_023, name: Internxt, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.05_024, name: Icedrive, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.05_025, name: Koofr, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.05_027, name: Backblaze B2, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.05_029, name: Yandex Disk, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.05_030, name: Baidu Netdisk, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.05_033, name: Jottacloud, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.05_034, name: Infomaniak kDrive, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 16.06.05_035, name: Degoo, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.05_036, name: MagentaCLOUD, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.05_037, name: Strato HiDrive, aliase: [ HiDrive ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.05_038, name: GMX Cloud, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.05_039, name: WEB.DE Online-Speicher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.05_040, name: IONOS HiDrive, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.05_041, name: Hetzner Storage Box, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.05_042, name: Amazon Photos, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.05_044, name: Samsung Cloud, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.05_045, name: Huawei Cloud, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.05_046, name: Xiaomi Cloud, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.05_048, name: Azure Blob Storage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.05_049, name: Cloudflare R2, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.05_050, name: NordLocker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.05_051, name: LuckyCloud, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.05_052, name: Your Secure Cloud, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.05_053, name: Dracoon, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.05_054, name: myCloud, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.05_055, name: Shadow Drive, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.05_057, name: Google Cloud, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 16.06.05_060, name: SkyDrive, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 16.06.05_063, name: Telekom Cloud, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.06.05_064, name: WEB.DE Cloud, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

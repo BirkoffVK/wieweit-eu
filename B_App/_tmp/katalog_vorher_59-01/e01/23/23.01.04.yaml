@@ -1,0 +1,129 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 23.01.04
+edition: "01"
+gruppe: "23"
+untergruppe: "23.01"
+frage: Nenne einen bekannten deutschen Politiker (früher oder heute).
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 23 Politik & Geschichte - prosirena verzija.xlsx#23.01
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne einen bekannten deutschen Politiker (früher oder heute).
+antworten:
+  - { code: 23.01.04_008, name: Friedrich Merz, aliase: [], pv_monat: 84675, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_022, name: Alice Weidel, aliase: [], pv_monat: 54915, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_074, name: Julia Klöckner, aliase: [], pv_monat: 49095, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.01.04_005, name: Angela Merkel, aliase: [], pv_monat: 44070, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_029, name: Frank-Walter Steinmeier, aliase: [], pv_monat: 43305, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_001, name: Konrad Adenauer, aliase: [], pv_monat: 43275, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_060, name: Otto von Bismarck, aliase: [], pv_monat: 40185, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_013, name: Franz Josef Strauß, aliase: [], pv_monat: 38850, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_002, name: Willy Brandt, aliase: [], pv_monat: 37725, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_042, name: Lars Klingbeil, aliase: [], pv_monat: 37005, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_003, name: Helmut Schmidt, aliase: [], pv_monat: 34395, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_027, name: Ursula von der Leyen, aliase: [], pv_monat: 33675, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_097, name: Paul von Hindenburg, aliase: [], pv_monat: 30945, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.01.04_031, name: Markus Söder, aliase: [], pv_monat: 30660, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_033, name: Manuela Schwesig, aliase: [], pv_monat: 30075, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_037, name: Erich Honecker, aliase: [], pv_monat: 29220, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_062, name: Gustav Stresemann, aliase: [], pv_monat: 24345, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_006, name: Gerhard Schröder, aliase: [], pv_monat: 24300, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_039, name: Rosa Luxemburg, aliase: [], pv_monat: 24150, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_083, name: Karl-Theodor zu Guttenberg, aliase: [], pv_monat: 23535, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.01.04_004, name: Helmut Kohl, aliase: [], pv_monat: 22980, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_024, name: Björn Höcke, aliase: [], pv_monat: 22755, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_020, name: Gregor Gysi, aliase: [], pv_monat: 22620, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_010, name: Robert Habeck, aliase: [], pv_monat: 22185, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_021, name: Sahra Wagenknecht, aliase: [], pv_monat: 21360, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_009, name: Annalena Baerbock, aliase: [], pv_monat: 21180, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_041, name: Boris Pistorius, aliase: [], pv_monat: 20925, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_085, name: Joachim Gauck, aliase: [], pv_monat: 19725, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.01.04_095, name: Ernst Thälmann, aliase: [], pv_monat: 19005, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.01.04_049, name: Hendrik Wüst, aliase: [], pv_monat: 18945, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_047, name: Cem Özdemir, aliase: [], pv_monat: 18630, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_011, name: Christian Lindner, aliase: [], pv_monat: 18540, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_059, name: Tino Chrupalla, aliase: [], pv_monat: 17535, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_019, name: Oskar Lafontaine, aliase: [], pv_monat: 17025, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_007, name: Olaf Scholz, aliase: [], pv_monat: 15285, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_079, name: Ricarda Lang, aliase: [], pv_monat: 15150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.01.04_101, name: Theodor Heuss, aliase: [], pv_monat: 15060, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.01.04_084, name: Christian Wulff, aliase: [], pv_monat: 14985, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.01.04_014, name: Ludwig Erhard, aliase: [], pv_monat: 14790, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_015, name: Richard von Weizsäcker, aliase: [], pv_monat: 14610, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_038, name: Walter Ulbricht, aliase: [], pv_monat: 14220, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_091, name: Horst Köhler, aliase: [], pv_monat: 13470, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.01.04_089, name: Kurt Georg Kiesinger, aliase: [], pv_monat: 13125, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.01.04_012, name: Wolfgang Schäuble, aliase: [], pv_monat: 12555, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_050, name: Daniel Günther, aliase: [], pv_monat: 12495, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_093, name: Egon Krenz, aliase: [], pv_monat: 12480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.01.04_056, name: Guido Westerwelle, aliase: [], pv_monat: 12390, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_061, name: Friedrich Ebert, aliase: [], pv_monat: 12165, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_018, name: Joschka Fischer, aliase: [], pv_monat: 12135, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_082, name: Dorothee Bär, aliase: [], pv_monat: 11865, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.01.04_023, name: Alexander Gauland, aliase: [], pv_monat: 11565, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_053, name: Sigmar Gabriel, aliase: [], pv_monat: 11115, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_017, name: Hans-Dietrich Genscher, aliase: [], pv_monat: 9840, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_026, name: Jens Spahn, aliase: [], pv_monat: 9720, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_025, name: Karl Lauterbach, aliase: [], pv_monat: 9675, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_034, name: Bodo Ramelow, aliase: [], pv_monat: 9405, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_045, name: Hubertus Heil, aliase: [], pv_monat: 9255, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_044, name: Kevin Kühnert, aliase: [], pv_monat: 9090, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_090, name: Johannes Rau, aliase: [], pv_monat: 9030, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.01.04_030, name: Horst Seehofer, aliase: [], pv_monat: 8940, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_058, name: Marie-Agnes Strack-Zimmermann, aliase: [], pv_monat: 8655, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_100, name: Annegret Kramp-Karrenbauer, aliase: [], pv_monat: 8460, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.01.04_069, name: Theo Waigel, aliase: [], pv_monat: 8370, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.01.04_040, name: Karl Liebknecht, aliase: [], pv_monat: 7785, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_086, name: Roman Herzog, aliase: [], pv_monat: 7710, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.01.04_051, name: Armin Laschet, aliase: [], pv_monat: 7695, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_016, name: Walter Scheel, aliase: [], pv_monat: 7680, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_094, name: Wilhelm Pieck, aliase: [], pv_monat: 7020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.01.04_087, name: Heinrich Lübke, aliase: [], pv_monat: 6750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.01.04_099, name: Andrea Nahles, aliase: [], pv_monat: 6690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.01.04_054, name: Martin Schulz, aliase: [], pv_monat: 6585, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_028, name: Heiko Maas, aliase: [], pv_monat: 6540, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_063, name: Herbert Wehner, aliase: [], pv_monat: 6375, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_098, name: Peter Altmaier, aliase: [], pv_monat: 6360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.01.04_055, name: Peer Steinbrück, aliase: [], pv_monat: 6255, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_088, name: Gustav Heinemann, aliase: [], pv_monat: 6120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.01.04_057, name: Wolfgang Kubicki, aliase: [], pv_monat: 6090, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_068, name: Kurt Schumacher, aliase: [], pv_monat: 6075, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.01.04_075, name: Thomas de Maizière, aliase: [], pv_monat: 5775, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.01.04_066, name: Norbert Lammert, aliase: [], pv_monat: 5535, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_048, name: Winfried Kretschmann, aliase: [], pv_monat: 5430, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_070, name: Norbert Blüm, aliase: [], pv_monat: 5385, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.01.04_077, name: Franz Müntefering, aliase: [], pv_monat: 5370, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.01.04_065, name: Rita Süssmuth, aliase: [], pv_monat: 5340, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_064, name: Egon Bahr, aliase: [], pv_monat: 5325, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_081, name: Ralf Stegner, aliase: [], pv_monat: 5295, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.01.04_036, name: Lothar de Maizière, aliase: [], pv_monat: 5250, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 23.01.04_078, name: Andreas Scheuer, aliase: [], pv_monat: 4800, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.01.04_080, name: Omid Nouripour, aliase: [], pv_monat: 4710, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.01.04_096, name: Philipp Scheidemann, aliase: [], pv_monat: 4575, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.01.04_043, name: Saskia Esken, aliase: [], pv_monat: 4500, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_046, name: Nancy Faeser, aliase: [], pv_monat: 4335, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_052, name: Norbert Röttgen, aliase: [], pv_monat: 4080, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_032, name: Hannelore Kraft, aliase: [], pv_monat: 3810, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.04_067, name: Hans-Jochen Vogel, aliase: [], pv_monat: 3780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.01.04_092, name: Hans Modrow, aliase: [], pv_monat: 3270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.01.04_071, name: Wolfgang Thierse, aliase: [], pv_monat: 3060, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.01.04_072, name: Katarina Barley, aliase: [], pv_monat: 2850, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.01.04_103, name: Gerhard Stoltenberg, aliase: [], pv_monat: 2580, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.01.04_035, name: Kurt Biedenkopf, aliase: [], pv_monat: 2430, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 23.01.04_076, name: Peter Struck, aliase: [], pv_monat: 2400, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.01.04_102, name: Hans Eichel, aliase: [], pv_monat: 2385, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.01.04_073, name: Svenja Schulze, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno, neu: p1 }

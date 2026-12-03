@@ -1,0 +1,125 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 06.04.01
+edition: "01"
+gruppe: "06"
+untergruppe: "06.04"
+frage: Nenne eine Art von Schraube, Nagel oder Befestigungsmittel.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-05
+    spiel: de
+    tag: 20
+status_katalog: Spremno
+quelle: 06 Handwerk, Bau & Renovierung - prosirena verzija.xlsx#06.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne eine Art von Schraube, Nagel oder Befestigungsmittel.
+antworten:
+  - { code: 06.04.01_095, name: Inbusschraube, aliase: [], artikel: Innensechskant, pv_monat: 3585, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.04.01_001, name: Holzschraube, aliase: [], artikel: Schraube, pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_002, name: Spanplattenschraube, aliase: [], artikel: Schraube, pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_004, name: Maschinenschraube, aliase: [], artikel: Schraube, pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_009, name: Schlossschraube, aliase: [], artikel: Schraube, pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_010, name: Sechskantschraube, aliase: [], artikel: Schraube, pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_011, name: Senkkopfschraube, aliase: [], artikel: Schraube, pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_018, name: Stellschraube, aliase: [], artikel: Schraube, pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_020, name: Rändelschraube, aliase: [ Randelschraube ], artikel: Schraube, pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_028, name: Bohrschraube, aliase: [], artikel: Schraube, pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_056, name: Teilgewindeschraube, aliase: [], artikel: Schraube, pv_monat: 1860, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_062, name: Gewindeschraube, aliase: [], artikel: Schraube, pv_monat: 1860, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_085, name: Schraube, aliase: [], pv_monat: 1860, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.04.01_093, name: Schlitzschraube, aliase: [], artikel: Schraube, pv_monat: 1860, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.04.01_016, name: Gewindestange, aliase: [], artikel: Gewinde, pv_monat: 1605, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_044, name: Blindniete, aliase: [], artikel: Niet, pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_045, name: Vollniete, aliase: [], artikel: Niet, pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_046, name: Hohlniete, aliase: [], artikel: Niet, pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_049, name: Dübel, aliase: [ Dubel ], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_083, name: Mutter, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_092, name: Kreuzschlitzschraube, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.04.01_042, name: Tackerklammer, aliase: [], artikel: Heftklammer, pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_043, name: Heftklammer, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_069, name: Zimmermannsnagel, aliase: [], artikel: Nagel, pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_071, name: Ankernagel, aliase: [], artikel: Nagel, pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_074, name: Polsternagel, aliase: [], artikel: Nagel, pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_034, name: Nagel, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_035, name: Drahtstift, aliase: [], artikel: Nagel, pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_039, name: Kammnagel, aliase: [], artikel: Nagel, pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_041, name: Schraubnagel, aliase: [], artikel: Nagel, pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_084, name: Unterlegscheibe, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_079, name: Kabelbinder, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_090, name: Reißzwecke, aliase: [ Heftzwecke, Reißnagel ], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.04.01_017, name: Madenschraube, aliase: [], artikel: Gewindestift, pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_047, name: Splint, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 06.04.01_015, name: Stockschraube, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_065, name: Sicherheitsschraube, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_060, name: Spenglerschraube, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_005, name: Blechschraube, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_080, name: Schlauchschelle, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_075, name: Hufnagel, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_078, name: Rohrschelle, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_082, name: Stehbolzen, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_057, name: Justierschraube, aliase: [], pv_monat: 75, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_031, name: Ankerschraube, aliase: [], artikel: Ankerschiene, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_077, name: Kabelschelle, aliase: [], artikel: Nagelschelle, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_053, name: Holzbauschraube, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.01_003, name: Universalschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.01_006, name: Betonschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.01_007, name: Trockenbauschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.01_008, name: Schnellbauschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.01_012, name: Linsenkopfschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.01_013, name: Zylinderkopfschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.01_014, name: Flachkopfschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.01_019, name: Flügelschraube, aliase: [ Flugelschraube ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 06.04.01_021, name: Augenschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.01_022, name: Ringschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.01_023, name: Schlüsselschraube, aliase: [ Schlusselschraube ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.01_024, name: Terrassenschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.01_025, name: Fassadenschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.01_026, name: Fensterschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.01_027, name: Dachschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.01_029, name: Selbstbohrschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.01_030, name: Balkenschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.01_032, name: Ankerbolzen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.01_033, name: Bolzenanker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.01_036, name: Stahlnagel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.01_037, name: Betonnagel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.01_038, name: Dachpappnagel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.01_040, name: Ringnagel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.01_048, name: Stift, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.04.01_050, name: Schwerlastanker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.01_051, name: Nageldübel, aliase: [ Nageldubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.01_052, name: Stahldübel, aliase: [ Stahldubel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.01_054, name: Tellerkopfschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.01_055, name: Vollgewindeschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.01_058, name: Rahmenschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.01_059, name: Dielenschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.01_061, name: Hammerkopfschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.01_063, name: Zylinderschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.01_064, name: Halbrundschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.01_066, name: Edelstahlschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.01_067, name: Messingschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.01_068, name: Spaxschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.01_070, name: Sparrennagel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.01_072, name: Senkkopfnagel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.01_073, name: Stauchkopfnagel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.01_076, name: Schellennagel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.01_081, name: Gewindebolzen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.01_086, name: Klammer, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.04.01_087, name: Haken, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.04.01_088, name: Niete, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.04.01_089, name: Bolzen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.04.01_091, name: Krampe, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.04.01_094, name: Torxschraube, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

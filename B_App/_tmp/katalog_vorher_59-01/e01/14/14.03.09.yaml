@@ -1,0 +1,105 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 14.03.09
+edition: "01"
+gruppe: "14"
+untergruppe: "14.03"
+frage: Nenne ein bekanntes Weihnachtslied auf Deutsch oder Englisch.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 14 Musik & Konzerte - prosirena verzija.xlsx#14.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne ein bekanntes Weihnachtslied auf Deutsch oder Englisch.
+antworten:
+  - { code: 14.03.09_001, name: "Stille Nacht, heilige Nacht", aliase: [ Silent Night, Stille Nacht ], pv_monat: 5775, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_013, name: Last Christmas, aliase: [], pv_monat: 3450, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_002, name: O Tannenbaum, aliase: [], pv_monat: 2745, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_048, name: Maria durch ein Dornwald ging, aliase: [], pv_monat: 2265, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_010, name: Es ist ein Ros entsprungen, aliase: [], pv_monat: 2070, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_042, name: Macht hoch die Tür, aliase: [], pv_monat: 1815, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_003, name: O du fröhliche, aliase: [], pv_monat: 1695, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_044, name: Es wird scho glei dumpa, aliase: [], pv_monat: 1620, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_008, name: Süßer die Glocken nie klingen, aliase: [], pv_monat: 1605, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_038, name: Morgen kommt der Weihnachtsmann, aliase: [], pv_monat: 1605, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_028, name: The Little Drummer Boy, aliase: [], artikel: Little Drummer Boy, pv_monat: 1560, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_069, name: "O Come, All Ye Faithful", aliase: [], artikel: Adeste fideles, pv_monat: 1485, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_041, name: "Vom Himmel hoch, da komm ich her", aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_005, name: Leise rieselt der Schnee, aliase: [], pv_monat: 1365, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_067, name: Carol of the Bells, aliase: [], artikel: Schtschedryk, pv_monat: 1365, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_014, name: Jingle Bells, aliase: [], pv_monat: 1335, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_058, name: Fairytale of New York, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_004, name: Alle Jahre wieder, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_018, name: All I Want for Christmas Is You, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_036, name: "Schneeflöckchen, Weißröckchen", aliase: [ Schneefloeckchen, Weissroeckchen ], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_039, name: Lasst uns froh und munter sein, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_006, name: "Ihr Kinderlein, kommet", aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_050, name: "Es kommt ein Schiff, geladen", aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_051, name: Ich steh an deiner Krippen hier, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_011, name: In der Weihnachtsbäckerei, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_027, name: Do They Know It’s Christmas?, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 14.03.09_068, name: "God Rest Ye Merry, Gentlemen", aliase: [], artikel: "God Rest You Merry, Gentlemen", pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_037, name: Fröhliche Weihnacht überall, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_077, name: The Twelve Days of Christmas, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.09_016, name: White Christmas, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_033, name: Deck the Halls, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_055, name: Happy Xmas (War Is Over), aliase: [ Happy Xmas ], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_012, name: Feliz Navidad, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_007, name: "Morgen, Kinder, wird’s was geben", aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_009, name: "Kling, Glöckchen, klingelingeling", aliase: [ Kling, Gloeckchen, klingelingeling ], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_029, name: Joy to the World, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_030, name: Hark! The Herald Angels Sing, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_073, name: Hört der Engel helle Lieder, aliase: [], artikel: Les Anges dans nos campagnes, pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.09_049, name: Am Weihnachtsbaum die Lichter brennen, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_031, name: O Holy Night, aliase: [], artikel: "Minuit, chrétiens", pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_023, name: Winter Wonderland, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_074, name: Wir sagen euch an den lieben Advent, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.09_034, name: The First Noel, aliase: [], artikel: The First Nowell, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_020, name: Rudolph the Red-Nosed Reindeer, aliase: [], artikel: "Rudolph, the Red-Nosed Reindeer", pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_045, name: Sind die Lichter angezündet, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_040, name: "Kommet, ihr Hirten", aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_047, name: Stern über Bethlehem, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_026, name: Driving Home for Christmas, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_046, name: Tausend Sterne sind ein Dom, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_035, name: Mary’s Boy Child, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 14.03.09_052, name: "Still, still, still", aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_019, name: Let It Snow! Let It Snow! Let It Snow!, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_032, name: We Wish You a Merry Christmas, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_066, name: "Baby, It's Cold Outside", aliase: [], artikel: "Baby, It’s Cold Outside", pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_024, name: Have Yourself a Merry Little Christmas, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_015, name: Jingle Bell Rock, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_021, name: Santa Claus Is Coming to Town, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_022, name: Rockin’ Around the Christmas Tree, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_057, name: Merry Christmas Everyone, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_065, name: Sleigh Ride, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_070, name: Away in a Manger, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_072, name: Zu Bethlehem geboren, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.09_075, name: Merry Xmas Everybody, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.09_056, name: Wonderful Christmastime, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_071, name: The Christmas Song, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_079, name: O Little Town of Bethlehem, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.09_025, name: Frosty the Snowman, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_053, name: It's Beginning to Look a Lot Like Christmas, aliase: [], artikel: It’s Beginning to Look Like Christmas, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_060, name: Santa Tell Me, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_054, name: It's the Most Wonderful Time of the Year, aliase: [], artikel: It’s the Most Wonderful Time of the Year, pv_monat: 75, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_061, name: Underneath the Tree, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_063, name: Blue Christmas, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.09_078, name: I Saw Mommy Kissing Santa Claus, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.09_017, name: Silent Night, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 14.03.09_043, name: Tochter Zion, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.03.09_059, name: Santa Baby, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.03.09_062, name: Snowman, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.03.09_064, name: Silver Bells, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 14.03.09_076, name: I'll Be Home for Christmas, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

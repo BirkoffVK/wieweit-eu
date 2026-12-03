@@ -1,0 +1,131 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 13.02.12
+edition: "01"
+gruppe: "13"
+untergruppe: "13.02"
+frage: Nenne einen bekannten Disney-Animationsfilm.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+status_katalog: Spremno
+quelle: 13 Fernsehen, Film & Serien - prosirena verzija.xlsx#13.02
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne einen bekannten Disney-Animationsfilm.
+entstanden:
+  aus: 13.02.03
+  prolaz: p1
+antworten:
+  - { code: 13.02.12_056, name: Dinosaurier, aliase: [], pv_monat: 12330, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_007, name: Alice im Wunderland, aliase: [], pv_monat: 10110, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_014, name: Robin Hood, aliase: [], pv_monat: 9390, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 13.02.12_028, name: Vaiana, aliase: [], pv_monat: 8385, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_019, name: Pocahontas, aliase: [], pv_monat: 7665, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_002, name: Pinocchio, aliase: [], pv_monat: 7245, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_001, name: Schneewittchen und die sieben Zwerge, aliase: [], artikel: Schneewittchen, pv_monat: 6930, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_008, name: Peter Pan, aliase: [], pv_monat: 6780, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_010, name: Dornröschen, aliase: [], pv_monat: 5595, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_069, name: Toy Story, aliase: [], pv_monat: 5325, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_076, name: Ratatouille, aliase: [], pv_monat: 4830, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_073, name: Alles steht Kopf, aliase: [], pv_monat: 4605, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_070, name: Findet Nemo, aliase: [], pv_monat: 4350, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_077, name: WALL-E, aliase: [], artikel: WALL·E – Der Letzte räumt die Erde auf, pv_monat: 3915, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_030, name: Zoomania, aliase: [], pv_monat: 3660, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_079, name: Zoomania 2, aliase: [], pv_monat: 3645, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_012, name: Das Dschungelbuch, aliase: [], pv_monat: 3615, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_080, name: Die Monster AG, aliase: [], pv_monat: 3600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_024, name: Lilo & Stitch, aliase: [], pv_monat: 3180, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_039, name: Ein Königreich für ein Lama, aliase: [], pv_monat: 2910, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_023, name: Tarzan, aliase: [], pv_monat: 2835, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_032, name: Bernard und Bianca, aliase: [], artikel: Bernard und Bianca – Die Mäusepolizei, pv_monat: 2835, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_071, name: Die Unglaublichen, aliase: [], artikel: Die Unglaublichen – The Incredibles, pv_monat: 2820, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_085, name: Toy Story 4, aliase: [], artikel: "A Toy Story: Alles hört auf kein Kommando", pv_monat: 2775, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_054, name: Vaiana 2, aliase: [], pv_monat: 2760, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_017, name: Aladdin, aliase: [], artikel: Aladin, pv_monat: 2715, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_013, name: Aristocats, aliase: [], pv_monat: 2670, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_034, name: Cap und Capper, aliase: [], pv_monat: 2670, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_075, name: Oben, aliase: [], pv_monat: 2640, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_097, name: Alles steht Kopf 2, aliase: [], pv_monat: 2640, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_009, name: Susi und Strolch, aliase: [], pv_monat: 2580, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_026, name: Rapunzel – Neu verföhnt, aliase: [], pv_monat: 2535, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_082, name: Merida – Legende der Highlands, aliase: [ Merida ], pv_monat: 2475, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_084, name: Toy Story 3, aliase: [], pv_monat: 2430, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_053, name: Die Eiskönigin II, aliase: [ Frozen 2 ], pv_monat: 2340, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_025, name: Küss den Frosch, aliase: [], pv_monat: 2055, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_042, name: Bärenbrüder, aliase: [], pv_monat: 2025, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_083, name: Toy Story 2, aliase: [], pv_monat: 2025, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_031, name: Die Hexe und der Zauberer, aliase: [], pv_monat: 1995, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_050, name: Raya und der letzte Drache, aliase: [], pv_monat: 1905, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_003, name: Fantasia, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_093, name: Rot, aliase: [ Turning Red ], pv_monat: 1830, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_040, name: Atlantis – Das Geheimnis der verlorenen Stadt, aliase: [ Atlantis ], pv_monat: 1785, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_081, name: Das große Krabbeln, aliase: [], pv_monat: 1755, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_078, name: Soul, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_041, name: Der Schatzplanet, aliase: [], pv_monat: 1680, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_089, name: Cars 2, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_047, name: Ralph reichts, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_086, name: Findet Dorie, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_035, name: Taran und der Zauberkessel, aliase: [], pv_monat: 1455, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_049, name: Baymax – Riesiges Robowabohu, aliase: [ Baymax ], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_090, name: Cars 3, aliase: [], artikel: "Cars 3: Evolution", pv_monat: 1320, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_062, name: Der König der Löwen 2 – Simbas Königreich, aliase: [], pv_monat: 1305, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_088, name: Die Unglaublichen 2, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_051, name: Strange World, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_087, name: Die Monster Uni, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_036, name: "Basil, der große Mäusedetektiv", aliase: [ Basil, der grosse Maeusedetektiv ], pv_monat: 1005, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_033, name: Bernard und Bianca im Känguruland, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_048, name: Chaos im Netz, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_044, name: Himmel und Huhn, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_091, name: Arlo & Spot, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_037, name: Oliver & Co., aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_060, name: Die Abenteuer von Ichabod und Taddäus Kröte, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_043, name: Die Kühe sind los, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_046, name: Bolt – Ein Hund für alle Fälle, aliase: [ Bolt ], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_101, name: Mulan 2, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_045, name: Triff die Robinsons, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_063, name: Der König der Löwen 3 – Hakuna Matata, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_055, name: Fantasia 2000, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_038, name: Die vielen Abenteuer von Winnie Puuh, aliase: [ Winnie Puuh ], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_061, name: Das Dschungelbuch 2, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_058, name: Drei Caballeros, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_100, name: Bambi 2, aliase: [], artikel: Bambi 2 – Der Herr der Wälder, pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_102, name: Lilo & Stitch 2, aliase: [], artikel: Lilo & Stitch 2 – Stitch völlig abgedreht, pv_monat: 375, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_065, name: Aladdin und der König der Diebe, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_098, name: Elio, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_059, name: "Fröhlich, Frei, Spaß dabei", aliase: [ Froehlich, Frei, Spass dabei ], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.02.12_004, name: Dumbo, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.02.12_005, name: Bambi, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.02.12_006, name: Cinderella, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.02.12_011, name: 101 Dalmatiner, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.02.12_015, name: "Arielle, die Meerjungfrau", aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.02.12_016, name: Die Schöne und das Biest, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.02.12_018, name: Der König der Löwen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.02.12_020, name: Der Glöckner von Notre Dame, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.02.12_021, name: Hercules, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.02.12_022, name: Mulan, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.02.12_027, name: Die Eiskönigin, aliase: [ Frozen ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.02.12_029, name: Encanto, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 13.02.12_052, name: Wish, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.02.12_057, name: Saludos Amigos, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.02.12_064, name: "Arielle, die Meerjungfrau 2", aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_066, name: Lady und der Landstreicher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_067, name: Moana, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_068, name: Tinkerbell, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_072, name: Cars, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_074, name: Coco, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_092, name: Luca, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_094, name: Onward – Keine halben Sachen, aliase: [ Onward ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_095, name: Elemental, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_096, name: Lightyear, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 13.02.12_099, name: Planes, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

@@ -1,0 +1,88 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 21.01.01
+edition: "01"
+gruppe: "21"
+untergruppe: "21.01"
+frage: Nenne eine heimische Baumart im europäischen Wald.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 21 Pflanzen, Blumen & Pilze - prosirena verzija.xlsx#21.01
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne eine heimische Baumart im europäischen Wald.
+antworten:
+  - { code: 21.01.01_032, name: Edelkastanie, aliase: [], pv_monat: 16980, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_020, name: Eberesche, aliase: [ Vogelbeerbaum ], artikel: Vogelbeere, pv_monat: 11790, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_033, name: Eiche, aliase: [], artikel: Eichen, pv_monat: 10815, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_012, name: Gemeine Esche, aliase: [ Esche ], pv_monat: 9450, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_062, name: Robinie, aliase: [], artikel: Gewöhnliche Robinie, pv_monat: 8850, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_001, name: Rotbuche, aliase: [ Buche ], pv_monat: 8340, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_049, name: Zirbelkiefer, aliase: [ Zirbe ], pv_monat: 8040, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_030, name: Europäische Eibe, aliase: [ Eibe ], pv_monat: 8010, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_054, name: Weißdorn, aliase: [], artikel: Weißdorne, pv_monat: 7815, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_021, name: Elsbeere, aliase: [], pv_monat: 7335, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 21.01.01_022, name: Speierling, aliase: [], pv_monat: 7335, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 21.01.01_035, name: Ahorn, aliase: [], artikel: Ahorne, pv_monat: 7125, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_053, name: Hasel, aliase: [ Haselnuss ], artikel: Gemeine Hasel, pv_monat: 7095, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 21.01.01_004, name: Hainbuche, aliase: [], artikel: Gemeine Hainbuche, pv_monat: 6780, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_060, name: Douglasie, aliase: [], artikel: Gewöhnliche Douglasie, pv_monat: 6180, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_002, name: Stieleiche, aliase: [], pv_monat: 6150, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_015, name: Zitterpappel, aliase: [ Espe ], artikel: Espe, pv_monat: 6060, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_052, name: Wacholder, aliase: [], pv_monat: 6015, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_034, name: Birke, aliase: [], artikel: Birken, pv_monat: 5970, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_040, name: Ulme, aliase: [], artikel: Ulmen, pv_monat: 5940, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_007, name: Bergahorn, aliase: [], artikel: Berg-Ahorn, pv_monat: 5865, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_038, name: Pappel, aliase: [], artikel: Pappeln, pv_monat: 5700, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_008, name: Spitzahorn, aliase: [], pv_monat: 5370, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_009, name: Feldahorn, aliase: [], pv_monat: 4695, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_056, name: Holunder, aliase: [], pv_monat: 4620, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_055, name: Faulbaum, aliase: [], pv_monat: 3765, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_028, name: Waldkiefer, aliase: [ Kiefer ], pv_monat: 3495, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_010, name: Winterlinde, aliase: [], pv_monat: 3480, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_018, name: Salweide, aliase: [], artikel: Sal-Weide, pv_monat: 3465, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_027, name: Gemeine Fichte, aliase: [ Fichte ], pv_monat: 3405, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_058, name: Steineiche, aliase: [], pv_monat: 3330, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_013, name: Schwarzerle, aliase: [], artikel: Schwarz-Erle, pv_monat: 3270, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_003, name: Traubeneiche, aliase: [], pv_monat: 3195, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_061, name: Rosskastanie, aliase: [], artikel: Gewöhnliche Rosskastanie, pv_monat: 2985, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_005, name: Sandbirke, aliase: [], artikel: Hänge-Birke, pv_monat: 2910, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_026, name: Weißtanne, aliase: [], artikel: Weiß-Tanne, pv_monat: 2880, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_057, name: Korkeiche, aliase: [], pv_monat: 2850, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_019, name: Vogelkirsche, aliase: [], pv_monat: 2580, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_011, name: Sommerlinde, aliase: [], pv_monat: 2175, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_051, name: Bergkiefer, aliase: [ Latsche ], pv_monat: 2175, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_050, name: Schwarzkiefer, aliase: [], pv_monat: 2085, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_016, name: Schwarzpappel, aliase: [], artikel: Schwarz-Pappel, pv_monat: 1875, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_017, name: Silberweide, aliase: [], artikel: Silber-Weide, pv_monat: 1800, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_029, name: Europäische Lärche, aliase: [ Lärche ], pv_monat: 1800, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_024, name: Flatterulme, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_046, name: Silberpappel, aliase: [], artikel: Silber-Pappel, pv_monat: 1365, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_059, name: Flaumeiche, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_023, name: Bergulme, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_025, name: Feldulme, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_043, name: Wildbirne, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_006, name: Moorbirke, aliase: [], artikel: Moor-Birke, pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_014, name: Grauerle, aliase: [], artikel: Grau-Erle, pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_048, name: Korbweide, aliase: [], artikel: Korb-Weide, pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_047, name: Bruchweide, aliase: [], artikel: Bruch-Weide, pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.01_031, name: Stechpalme, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 21.01.01_036, name: Linde, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 21.01.01_037, name: Erle, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 21.01.01_039, name: Weide, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 21.01.01_041, name: Tanne, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 21.01.01_042, name: Wildapfel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 21.01.01_044, name: Traubenkirsche, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 21.01.01_045, name: Mehlbeere, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }

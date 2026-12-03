@@ -1,0 +1,105 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 11.06.13
+edition: "01"
+gruppe: "11"
+untergruppe: "11.06"
+frage: Nenne eine bekannte Drogeriekette.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 11 Gesundheit, Medizin & Körperpflege - prosirena verzija.xlsx#11.06
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne eine bekannte Drogeriekette.
+entstanden:
+  aus: 11.06.07
+  prolaz: p1
+antworten:
+  - { code: 11.06.13_001, name: dm, aliase: [ dm-drogerie markt, dm Drogerie ], artikel: Dm-drogerie markt, pv_monat: 8910, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 11.06.13_012, name: Schlecker, aliase: [], pv_monat: 4335, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 11.06.13_019, name: TK Maxx, aliase: [], pv_monat: 3180, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.06.13_041, name: Aesop, aliase: [], artikel: Äsop, pv_monat: 3105, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.13_046, name: Alnatura, aliase: [], pv_monat: 2985, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.13_013, name: Ihr Platz, aliase: [], pv_monat: 2220, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.13_014, name: Drospa, aliase: [], artikel: Ihr Platz, pv_monat: 2220, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.13_048, name: DocMorris, aliase: [], pv_monat: 1935, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.13_005, name: Budni, aliase: [ Budnikowsky ], artikel: Budnikowsky, pv_monat: 1860, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.13_006, name: Budnikowsky, aliase: [], pv_monat: 1860, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.06.13_017, name: Mäc-Geiz, aliase: [ Mac-Geiz ], pv_monat: 1785, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.06.13_024, name: Sephora, aliase: [], pv_monat: 1335, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.13_030, name: Flaconi, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.13_043, name: Reformhaus, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.13_040, name: MAC Cosmetics, aliase: [], artikel: Estée Lauder Companies, pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.13_022, name: The Body Shop, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.13_052, name: Sanicare, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.13_076, name: Notino, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.13_015, name: Kloppenburg, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.13_039, name: Kiehl's, aliase: [], artikel: Kiehl’s, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.13_008, name: Vita Nova, aliase: [], artikel: Vita nova, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.13_068, name: Normal, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.13_060, name: Walgreens, aliase: [], artikel: Walgreens Boots Alliance, pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.13_051, name: Apotal, aliase: [], artikel: Heinz-Peter Fichter, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.13_062, name: Kruidvat, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.13_036, name: Parfümerie Akzente, aliase: [ Parfumerie Akzente ], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.13_021, name: Marionnaud, aliase: [], artikel: Marionnaud Parfumeries, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.13_044, name: Reformhaus Bacher, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.13_016, name: Dayli, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.13_037, name: Nägele & Strubell, aliase: [ Nagele & Strubell ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.13_045, name: Vitalia, aliase: [], artikel: Vitalia Reformhaus, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.13_070, name: Teta, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.13_075, name: Ulta Beauty, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.13_042, name: Sabon, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.06.13_063, name: Superdrug, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.13_073, name: Rite Aid, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.13_074, name: Shoppers Drug Mart, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.06.13_003, name: Müller, aliase: [ Drogerie Müller, Drogerie Muller, Muller ], artikel: Muller, pv_monat: 0, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 11.06.13_002, name: Rossmann, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.06.13_004, name: BIPA, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.13_007, name: Drogerie Markt, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 11.06.13_009, name: Prokopp, aliase: [], pv_monat: 150, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.06.13_010, name: Gewußt wie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.13_011, name: DAS FUTTERHAUS, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Neaktivno, jackpot: true }
+  - { code: 11.06.13_018, name: Action, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 11.06.13_020, name: Douglas, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.06.13_023, name: Kiko Milano, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.13_025, name: Lush, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.06.13_026, name: Yves Rocher, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.06.13_027, name: Rituals, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.06.13_028, name: Drogaria, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 11.06.13_029, name: Drogerie Müller, aliase: [ Drogerie Muller ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 11.06.13_031, name: Parfumdreams, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.13_032, name: Pieper, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.06.13_033, name: Stadt-Parfümerie Pieper, aliase: [ Stadt-Parfumerie Pieper ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.13_034, name: Parfümerie Becker, aliase: [ Parfumerie Becker ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.13_035, name: Parfümerie CB, aliase: [ Parfumerie CB ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.13_038, name: L'Occitane, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.06.13_047, name: Denns BioMarkt, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.13_049, name: Shop Apotheke, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.13_050, name: Medpex, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.13_053, name: Zur Rose, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.06.13_054, name: Idea Drogerie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.13_055, name: kd Kaiser's Drugstore, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.13_056, name: dm-drogerie markt Österreich, aliase: [ dm-drogerie markt Osterreich ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.13_057, name: Müller Österreich, aliase: [ Muller Osterreich ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.13_058, name: BIPA Österreich, aliase: [ BIPA Osterreich ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.06.13_059, name: Boots, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.06.13_061, name: CVS, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.06.13_064, name: Watsons, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.06.13_065, name: Etos, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.06.13_066, name: Trekpleister, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.06.13_067, name: Matas, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.06.13_069, name: Hebe, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.06.13_071, name: Super-Pharm, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.06.13_072, name: Duane Reade, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

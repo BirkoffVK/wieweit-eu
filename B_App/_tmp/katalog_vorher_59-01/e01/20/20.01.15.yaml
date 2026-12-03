@@ -1,0 +1,119 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 20.01.15
+edition: "01"
+gruppe: "20"
+untergruppe: "20.01"
+frage: Nenne ein nachtaktives Tier.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 20 Tiere & Tierwelt - prosirena verzija.xlsx#20.01
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne ein nachtaktives Tier.
+entstanden:
+  aus: 20.01.07
+  prolaz: p1
+antworten:
+  - { code: 20.01.15_013, name: Waschbär, aliase: [], pv_monat: 20565, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_060, name: Katze, aliase: [], artikel: Hauskatze, pv_monat: 19395, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.15_015, name: Siebenschläfer, aliase: [], pv_monat: 18690, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_085, name: Silberfischchen, aliase: [], pv_monat: 17850, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.15_014, name: Marder, aliase: [], pv_monat: 17115, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_026, name: Wolf, aliase: [], pv_monat: 14325, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_062, name: Leopard, aliase: [], pv_monat: 13410, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.15_010, name: Dachs, aliase: [], artikel: Europäischer Dachs, pv_monat: 12690, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_011, name: Igel, aliase: [], pv_monat: 12060, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_030, name: Biber, aliase: [], pv_monat: 11700, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_031, name: Marderhund, aliase: [], pv_monat: 11025, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_003, name: Waldkauz, aliase: [], pv_monat: 10995, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_012, name: Wildschwein, aliase: [], pv_monat: 10380, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_002, name: Uhu, aliase: [], pv_monat: 10290, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_069, name: Kakerlake, aliase: [ Schabe ], artikel: Küchenschabe, pv_monat: 9975, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.15_076, name: Wombat, aliase: [], artikel: Wombats, pv_monat: 9600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.15_038, name: Feuersalamander, aliase: [], pv_monat: 9435, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_009, name: Fuchs, aliase: [ Rotfuchs ], artikel: Rotfuchs, pv_monat: 9375, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 20.01.15_061, name: Koala, aliase: [], pv_monat: 9060, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.15_063, name: Hyäne, aliase: [], artikel: Hyänen, pv_monat: 7725, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.15_065, name: Tasmanischer Teufel, aliase: [], artikel: Beutelteufel, pv_monat: 7305, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.15_001, name: Fledermaus, aliase: [], artikel: Fledermäuse, pv_monat: 7095, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_078, name: Ozelot, aliase: [], pv_monat: 6660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.15_089, name: Kakapo, aliase: [], pv_monat: 6555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.15_020, name: Wanderratte, aliase: [], pv_monat: 6285, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_082, name: Flughund, aliase: [], artikel: Flughunde, pv_monat: 5985, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.15_032, name: Waldiltis, aliase: [], artikel: Europäischer Iltis, pv_monat: 5940, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_033, name: Steinmarder, aliase: [], pv_monat: 5820, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_068, name: Skorpion, aliase: [], artikel: Skorpione, pv_monat: 5805, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.15_087, name: Tapir, aliase: [], artikel: Tapire, pv_monat: 5550, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.15_016, name: Haselmaus, aliase: [], pv_monat: 5235, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_070, name: Gürteltier, aliase: [], artikel: Gürteltiere, pv_monat: 5175, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.15_090, name: Vogelspinne, aliase: [], artikel: Vogelspinnen, pv_monat: 4830, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.15_049, name: Hausmaus, aliase: [], pv_monat: 4800, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_079, name: Hamster, aliase: [], pv_monat: 4740, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.15_077, name: Stinktier, aliase: [ Skunk ], artikel: Skunks, pv_monat: 4665, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.15_045, name: Kellerassel, aliase: [], pv_monat: 4500, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_064, name: Opossum, aliase: [], artikel: Opossums, pv_monat: 4305, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.15_067, name: Gecko, aliase: [], artikel: Geckos, pv_monat: 4260, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.15_004, name: Schleiereule, aliase: [], pv_monat: 4230, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_006, name: Waldohreule, aliase: [], pv_monat: 4215, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_029, name: Fischotter, aliase: [], pv_monat: 3825, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_088, name: Fennek, aliase: [ Wüstenfuchs ], pv_monat: 3810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.15_034, name: Baummarder, aliase: [], pv_monat: 3795, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_071, name: Erdferkel, aliase: [], pv_monat: 3675, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.15_059, name: Regenwurm, aliase: [], artikel: Regenwürmer, pv_monat: 3660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.15_017, name: Gartenschläfer, aliase: [], pv_monat: 3585, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_037, name: Waldschnepfe, aliase: [], pv_monat: 3555, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_028, name: Wildkatze, aliase: [], pv_monat: 3525, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_072, name: Plumplori, aliase: [ Lori ], artikel: Plumploris, pv_monat: 3405, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.15_073, name: Koboldmaki, aliase: [], artikel: Koboldmakis, pv_monat: 3345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.15_086, name: Stachelschwein, aliase: [], artikel: Stachelschweine, pv_monat: 3330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.15_081, name: Totenkopfschwärmer, aliase: [], pv_monat: 3255, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.15_048, name: Stechmücke, aliase: [], artikel: Stechmücken, pv_monat: 3225, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_005, name: Steinkauz, aliase: [], pv_monat: 3180, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_075, name: Galago, aliase: [ Buschbaby ], artikel: Galagos, pv_monat: 3180, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 20.01.15_024, name: Nachtigall, aliase: [], pv_monat: 3090, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_022, name: Glühwürmchen, aliase: [], artikel: Leuchtkäfer, pv_monat: 2760, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 20.01.15_039, name: Erdkröte, aliase: [], pv_monat: 2625, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_018, name: Feldhamster, aliase: [], pv_monat: 2580, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_074, name: Fingertier, aliase: [ Aye-Aye ], pv_monat: 2385, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.15_035, name: Zwergohreule, aliase: [], pv_monat: 2370, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_019, name: Waldmaus, aliase: [], pv_monat: 2310, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_046, name: Maikäfer, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_083, name: Vampirfledermaus, aliase: [], artikel: Vampirfledermäuse, pv_monat: 2100, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.15_021, name: Nachtfalter, aliase: [], pv_monat: 2025, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_025, name: Ziegenmelker, aliase: [], artikel: Nachtschwalbe, pv_monat: 1395, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 20.01.15_084, name: Iltis, aliase: [], artikel: Iltisse, pv_monat: 1395, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.15_052, name: Käuzchen, aliase: [], artikel: Käuze, pv_monat: 1380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.15_007, name: Sperlingskauz, aliase: [], pv_monat: 1365, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_043, name: Nacktschnecke, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_036, name: Sumpfohreule, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_047, name: Laufkäfer, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_008, name: Raufußkauz, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_080, name: Nachtreiher, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.15_041, name: Knoblauchkröte, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_040, name: Kreuzkröte, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_044, name: Ohrwurm, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.15_023, name: Grille, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.01.15_027, name: Luchs, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.01.15_042, name: Laubfrosch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.01.15_050, name: Aal, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.01.15_051, name: Eule, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.15_053, name: Kauz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.15_054, name: Maus, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.15_055, name: Ratte, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.15_056, name: Motte, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.15_057, name: Kröte, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.15_058, name: Schnecke, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.15_066, name: Kiwi, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

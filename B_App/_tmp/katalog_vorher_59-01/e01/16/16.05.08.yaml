@@ -1,0 +1,85 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 16.05.08
+edition: "01"
+gruppe: "16"
+untergruppe: "16.05"
+frage: Nenne einen bekannten Sport-Streaming-Dienst.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 16 Digitales, Internet & Gaming - prosirena verzija.xlsx#16.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne einen bekannten Sport-Streaming-Dienst.
+antworten:
+  - { code: 16.05.08_038, name: Netflix, aliase: [], pv_monat: 10905, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.08_012, name: ARD Mediathek, aliase: [], pv_monat: 8610, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.08_026, name: ESPN+, aliase: [], artikel: The Walt Disney Company, pv_monat: 5820, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.08_024, name: Red Bull TV, aliase: [], artikel: Red Bull GmbH, pv_monat: 5385, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.08_022, name: WWE Network, aliase: [], artikel: WWE, pv_monat: 4890, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.08_001, name: DAZN, aliase: [], pv_monat: 3090, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.08_007, name: Sport1, aliase: [], pv_monat: 2955, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.08_013, name: ZDFmediathek, aliase: [], artikel: ZDF (Streamingportal), pv_monat: 2925, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.08_004, name: Amazon Prime Video, aliase: [ Prime Video, Amazon Prime ], artikel: Prime Video, pv_monat: 2610, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.08_056, name: Sportschau, aliase: [], pv_monat: 1860, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.05.08_028, name: Paramount+, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.08_010, name: RTL+, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.08_036, name: Apple TV+, aliase: [], artikel: Apple TV (Streaminganbieter), pv_monat: 885, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.08_008, name: Eurosport, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.08_059, name: ESPN, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.05.08_044, name: beIN Sports, aliase: [], artikel: BeIN Sports, pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.08_058, name: Premiere, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.05.08_032, name: OneFootball, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.08_002, name: Sky Sport, aliase: [], artikel: Sky Sport (Deutschland), pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.08_005, name: MagentaSport, aliase: [], artikel: Magenta Sport, pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.08_057, name: Telekom Sport, aliase: [], artikel: Magenta Sport, pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.05.08_033, name: Sportdeutschland.TV, aliase: [], artikel: Sporteurope.TV, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.08_009, name: Discovery+, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.08_014, name: Tennis TV, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.08_045, name: Viaplay, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.08_034, name: Sporttotal, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.08_039, name: blue Sport, aliase: [], artikel: Blue Sport, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.08_040, name: MySports, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.08_046, name: fuboTV, aliase: [], artikel: FuboTV, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.05.08_003, name: WOW, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.05.08_006, name: Dyn, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.05.08_011, name: Joyn, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.05.08_015, name: NBA League Pass, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.05.08_016, name: NFL Game Pass, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.05.08_017, name: F1 TV, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.05.08_018, name: MotoGP VideoPass, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.05.08_019, name: MLB.TV, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.05.08_020, name: NHL.TV, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.05.08_021, name: UFC Fight Pass, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.05.08_023, name: PGA Tour Live, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.05.08_025, name: FloSports, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.05.08_027, name: Peacock, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.05.08_029, name: ESPN Player, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.05.08_030, name: Olympics.com, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 16.05.08_031, name: FIFA+, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 16.05.08_035, name: SolidSport, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.05.08_037, name: MLS Season Pass, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.05.08_041, name: ORF Sport+, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.05.08_042, name: ServusTV On, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.05.08_043, name: TNT Sports, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.05.08_047, name: TrillerTV, aliase: [ FITE TV ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.05.08_048, name: PDC.TV, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.05.08_049, name: WRC+, aliase: [ Rally.TV ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.05.08_050, name: UEFA.tv, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.05.08_051, name: Sky, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 16.05.08_052, name: Sky Go, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.05.08_053, name: Sky Ticket, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.05.08_054, name: Eurosport Player, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.05.08_055, name: ran, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

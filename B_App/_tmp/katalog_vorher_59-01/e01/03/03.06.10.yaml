@@ -1,0 +1,134 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 03.06.10
+edition: "01"
+gruppe: "03"
+untergruppe: "03.06"
+frage: Nenne ein Teil eines Schiffes oder Hafens.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 03 Verkehr, Bahn & Autobahn - prosirena verzija.xlsx#03.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne ein Teil eines Schiffes oder Hafens.
+antworten:
+  - { code: 03.06.10_005, name: Kiel, aliase: [], pv_monat: 17205, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_003, name: Backbord, aliase: [], artikel: Backbord und Steuerbord, pv_monat: 4080, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_004, name: Steuerbord, aliase: [], artikel: Backbord und Steuerbord, pv_monat: 4080, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_010, name: Brücke, aliase: [ Brucke, Kommandobrücke, Kommandobrucke ], pv_monat: 2625, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_023, name: Takelage, aliase: [], pv_monat: 1935, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_017, name: Propeller, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Neaktivno }
+  - { code: 03.06.10_018, name: Schiffsschraube, aliase: [ Propeller ], artikel: Propeller, pv_monat: 1830, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_104, name: Motor, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.06.10_015, name: Anker, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_046, name: Kran, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_024, name: Rah, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_026, name: Schornstein, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_042, name: Mole, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_048, name: Werft, aliase: [], pv_monat: 1245, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_045, name: Schleuse, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_040, name: Kaimauer, aliase: [], artikel: Kai (Uferbauwerk), pv_monat: 1200, pv_quelle: wiki, status: Neaktivno }
+  - { code: 03.06.10_062, name: Galionsfigur, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_096, name: Silo, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_038, name: Pier, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_099, name: Ponton, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_068, name: Schott, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_091, name: Helling, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_053, name: Dalben, aliase: [], artikel: Dalbe, pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_069, name: Spant, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_019, name: Ruder, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_066, name: Lenzpumpe, aliase: [], artikel: Lenzen (Hydraulik), pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_049, name: Trockendock, aliase: [], artikel: Dock (Schifffahrt), pv_monat: 585, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_085, name: Nebelhorn, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_061, name: Bugspriet, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_022, name: Segel, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_088, name: Bugstrahlruder, aliase: [], artikel: Querstrahlsteueranlage, pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_090, name: Schwimmdock, aliase: [], artikel: Dock (Schifffahrt), pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_041, name: Poller, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 03.06.10_011, name: Kommandobrücke, aliase: [ Kommandobrucke ], pv_monat: 465, pv_quelle: wiki, status: Neaktivno }
+  - { code: 03.06.10_031, name: Gangway, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_047, name: Containerterminal, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_059, name: Ruderhaus, aliase: [], artikel: Kommandobrücke, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_063, name: Kombüse, aliase: [ Kombuse ], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_076, name: Winsch, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_025, name: Reling, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_030, name: Bullauge, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 03.06.10_093, name: Portalkran, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_012, name: Kajüte, aliase: [ Kajute ], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_072, name: Schanzkleid, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_073, name: Plicht, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_079, name: Trosse, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_081, name: Krähennest, aliase: [ Krahennest ], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_082, name: Mastkorb, aliase: [], artikel: Krähennest, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_095, name: Speicher, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_065, name: Koje, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_002, name: Heck, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_027, name: Luke, aliase: [ Ladeluke ], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_067, name: Ballasttank, aliase: [], artikel: Ballast, pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_094, name: Lagerhalle, aliase: [], artikel: Halle (Architektur), pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_077, name: Klampe, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_057, name: Laufsteg, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_092, name: Containerbrücke, aliase: [ Containerbrucke ], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_108, name: Rettungsinsel, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.06.10_016, name: Ankerkette, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_060, name: Schiffsglocke, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_070, name: Planke, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_074, name: Klüse, aliase: [ Kluse ], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_087, name: Suchscheinwerfer, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_013, name: Kabine, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_036, name: Schwimmweste, aliase: [], artikel: Rettungsweste, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_052, name: Festmacherleine, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_056, name: Fahrwasser, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_080, name: Großbaum, aliase: [], artikel: Baum (Segeln), pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_083, name: Flaggenmast, aliase: [], artikel: Fahnenmast, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_098, name: Fähranleger, aliase: [ Fahranleger ], artikel: Schiffsanleger, pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_008, name: Oberdeck, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_035, name: Rettungsring, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_075, name: Ankerwinde, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_014, name: Maschinenraum, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_020, name: Ruderblatt, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_032, name: Niedergang, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_103, name: Schleusentor, aliase: [], pv_monat: 105, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_043, name: Hafenbecken, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_071, name: Bordwand, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_084, name: Radarantenne, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_028, name: Laderaum, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_086, name: Positionslaterne, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_100, name: Schwimmsteg, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_037, name: Anlegestelle, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.06.10_001, name: Bug, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.06.10_006, name: Rumpf, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.06.10_007, name: Deck, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.06.10_009, name: Unterdeck, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.06.10_021, name: Mast, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.06.10_029, name: Ladeluke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 03.06.10_033, name: Steuerrad, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.06.10_034, name: Rettungsboot, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.06.10_039, name: Kai, aliase: [ Kaimauer ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.06.10_044, name: Hafeneinfahrt, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.06.10_050, name: Dock, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.06.10_051, name: Fender, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.06.10_054, name: Terminal, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.06.10_055, name: Lotsenstation, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.06.10_058, name: Steuerhaus, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.06.10_064, name: Messe, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.06.10_078, name: Tau, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.06.10_089, name: Stabilisator, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.06.10_097, name: Hafenbüro, aliase: [ Hafenburo ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.06.10_101, name: Wellenbrecher, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.06.10_102, name: Sperrwerk, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.06.10_105, name: Steg, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 03.06.10_106, name: Landungsbrücke, aliase: [ Landungsbrucke ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 03.06.10_107, name: Boje, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

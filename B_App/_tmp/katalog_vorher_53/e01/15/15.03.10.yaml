@@ -1,0 +1,91 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 15.03.10
+edition: "01"
+gruppe: "15"
+untergruppe: "15.03"
+frage: Nenne ein klassisches Rätsel oder Denkspiel.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2027-01-06
+    spiel: de
+    tag: 52
+status_katalog: Spremno
+quelle: 15 Schule, Spiele & Kindheit - prosirena verzija.xlsx#15.03
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne ein klassisches Rätsel oder Denkspiel.
+antworten:
+  - { code: 15.03.10_001, name: Sudoku, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_002, name: Kreuzworträtsel, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_003, name: Nonogramm, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_004, name: Logikrätsel, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_005, name: Zahlenrätsel, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_006, name: Wortsuche, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_007, name: Buchstabensalat, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_008, name: Labyrinth, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_009, name: Zauberwürfel, aliase: [ Rubik's Cube, Rubiks Cube ], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_010, name: Schiebepuzzle, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_011, name: Tangram, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_012, name: Puzzle, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_013, name: Rebus, aliase: [ Bilderrätsel ], pv_monat: 2773, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 15.03.10_014, name: Bilderrätsel, aliase: [], pv_monat: 2274, status: Neaktivno, pv_quelle: rang }
+  - { code: 15.03.10_015, name: Silbenrätsel, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_016, name: Zahlenpyramide, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_017, name: Kakuro, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_018, name: KenKen, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_019, name: Hitori, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_020, name: Slitherlink, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_021, name: Hashi, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_022, name: Futoshiki, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_023, name: Binairo, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_024, name: Mastermind, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_025, name: Streichholzrätsel, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 15.03.10_026, name: Denkaufgabe, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_027, name: Geheimschrift, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_028, name: Wortgitter, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_029, name: Krypto-Kreuzworträtsel, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_030, name: Schwedenrätsel, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_031, name: Gitterrätsel, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_032, name: Zahlenkreuzworträtsel, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_033, name: Brückenrätsel, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_034, name: Schüttelrätsel, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_035, name: Anagramm, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_036, name: Teekesselchen, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_037, name: Suchbild, aliase: [ Fehlersuchbild ], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_038, name: Wimmelbild, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_039, name: Irrgarten, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_040, name: Einstein-Rätsel, aliase: [ Zebra-Rätsel ], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_041, name: Turm von Hanoi, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_042, name: Solitär, aliase: [ Peg Solitaire ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_043, name: Vier gewinnt, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_044, name: Tic-Tac-Toe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_045, name: Käsekästchen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_046, name: Schiffe versenken, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_047, name: Minesweeper, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_048, name: Wordle, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_049, name: Geduldsspiel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_050, name: Metallpuzzle, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_051, name: Holzpuzzle, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_052, name: 3D-Puzzle, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_053, name: Exit-Spiel, aliase: [ Escape-Room-Spiel ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_054, name: Black Stories, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_055, name: Fangfrage, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_056, name: Scherzfrage, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_057, name: Knobelaufgabe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_058, name: Rechenrätsel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_059, name: Magisches Quadrat, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_060, name: Schachrätsel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.10_061, name: Memory, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

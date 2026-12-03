@@ -1,0 +1,93 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 02.05.06
+edition: "01"
+gruppe: "02"
+untergruppe: "02.05"
+frage: Nenne eine Meerenge oder einen Meeresarm in Europa.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 02 DACH-Nachbarn & Europa - prosirena verzija.xlsx#02.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 6
+frage_quelle: Nenne eine Meerenge oder einen Meeresarm in Europa.
+antworten:
+  - { code: 02.05.06_002, name: Ärmelkanal, aliase: [ Armelkanal ], pv_monat: 8730, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.06_004, name: Bosporus, aliase: [], pv_monat: 6315, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.06_019, name: Adriatisches Meer, aliase: [], pv_monat: 5820, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.06_005, name: Dardanellen, aliase: [], pv_monat: 5655, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.06_020, name: Ägäisches Meer, aliase: [ Agaisches Meer ], pv_monat: 5610, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.06_014, name: Kattegat, aliase: [], pv_monat: 5190, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.06_017, name: Golf von Biskaya, aliase: [], artikel: Biskaya, pv_monat: 4875, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.06_022, name: Tyrrhenisches Meer, aliase: [], pv_monat: 4455, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.06_001, name: Straße von Gibraltar, aliase: [], pv_monat: 4350, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.06_021, name: Ionisches Meer, aliase: [], pv_monat: 3975, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.06_015, name: Skagerrak, aliase: [], pv_monat: 3840, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.06_006, name: Straße von Messina, aliase: [], pv_monat: 2505, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.05.06_012, name: Großer Belt, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.06_011, name: Öresund, aliase: [ Oresund ], pv_monat: 1470, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.05.06_003, name: Straße von Dover, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.06_025, name: Golf von Finnland, aliase: [], artikel: Finnischer Meerbusen, pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.06_026, name: Bottnischer Meerbusen, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.06_016, name: Irische See, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.06_008, name: Straße von Otranto, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.06_013, name: Kleiner Belt, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.06_007, name: Straße von Bonifacio, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.06_024, name: Keltische See, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.06_010, name: Straße von Kertsch, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.06_023, name: Alborán-Meer, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.06_009, name: Straße von Sizilien, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.06_027, name: Golf von Riga, aliase: [], artikel: Rigaischer Meerbusen, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.06_018, name: Golf von Lion, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 02.05.06_028, name: St.-Georgs-Kanal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.06_029, name: Nordkanal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.06_030, name: Bristolkanal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.06_031, name: Pentland Firth, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.06_032, name: Minch, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.06_033, name: Fehmarnbelt, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.06_034, name: Fehmarnsund, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.06_035, name: Kadetrinne, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.06_036, name: Strelasund, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.06_037, name: Kalmar-Sund, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.06_038, name: Ålandsee, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.06_039, name: Limfjord, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.06_040, name: Sognefjord, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.06_041, name: Hardangerfjord, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.06_042, name: Geirangerfjord, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.06_043, name: Oslofjord, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.06_044, name: Trondheimsfjord, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.06_045, name: Lysefjord, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.06_046, name: Kieler Förde, aliase: [ Kieler Forde ], pv_monat: null, status: Aktivno }
+  - { code: 02.05.06_047, name: Flensburger Förde, aliase: [ Flensburger Forde ], pv_monat: null, status: Aktivno }
+  - { code: 02.05.06_048, name: Schlei, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.06_049, name: Golf von Neapel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.06_050, name: Golf von Genua, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.06_051, name: Golf von Venedig, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.06_052, name: Golf von Triest, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.06_053, name: Golf von Tarent, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.06_054, name: Golf von Korinth, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.06_055, name: Saronischer Golf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.06_056, name: Golf von Thessaloniki, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.06_057, name: Marmarameer, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.06_058, name: Ligurisches Meer, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.06_059, name: Balearenmeer, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.06_060, name: Kvarner-Bucht, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.06_061, name: Bucht von Kotor, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.06_062, name: Danziger Bucht, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.06_063, name: Pommersche Bucht, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.06_064, name: Mecklenburger Bucht, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.06_065, name: Lübecker Bucht, aliase: [ Lubecker Bucht ], pv_monat: null, status: Aktivno }
+  - { code: 02.05.06_066, name: Deutsche Bucht, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.06_067, name: Wattenmeer, aliase: [], pv_monat: null, status: Aktivno }

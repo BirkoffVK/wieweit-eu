@@ -1,0 +1,92 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 15.05.08
+edition: "01"
+gruppe: "15"
+untergruppe: "15.05"
+frage: Nenne eine Arbeitsgemeinschaft (AG) an einer Schule.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 15 Schule, Spiele & Kindheit - prosirena verzija.xlsx#15.05
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne eine Arbeitsgemeinschaft (AG) an einer Schule.
+antworten:
+  - { code: 15.05.08_001, name: Schulchor, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_002, name: Theater-AG, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_003, name: Schülerzeitung, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_004, name: Schach-AG, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_005, name: Fußball-AG, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_006, name: Basketball-AG, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_007, name: Volleyball-AG, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_008, name: Tanz-AG, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_009, name: Kunst-AG, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_010, name: Musik-AG, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_011, name: Band-AG, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_012, name: Orchester-AG, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_013, name: Robotik-AG, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_014, name: Informatik-AG, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_015, name: Programmier-AG, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_016, name: Naturwissenschafts-AG, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_017, name: Chemie-AG, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_018, name: Physik-AG, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_019, name: Bio-AG, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_020, name: Garten-AG, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_021, name: Umwelt-AG, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_022, name: Debattierclub, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 15.05.08_023, name: Fotografie-AG, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_024, name: Film-AG, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_025, name: Koch-AG, aliase: [ Kochen-AG ], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_026, name: Back-AG, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_027, name: Lese-AG, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_028, name: Sprach-AG, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_029, name: Erste-Hilfe-AG, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_030, name: Schulsanitätsdienst, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_031, name: Mediations-AG, aliase: [ Streitschlichter-AG, Mediation-AG ], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_032, name: Schulband, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_033, name: Big Band, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_034, name: Bläserklasse, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_035, name: Gitarren-AG, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_036, name: Handball-AG, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_037, name: Tischtennis-AG, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_038, name: Badminton-AG, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_039, name: Schwimm-AG, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_040, name: Kletter-AG, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_041, name: Turn-AG, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_042, name: Leichtathletik-AG, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_043, name: Reit-AG, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_044, name: Yoga-AG, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_045, name: Lauf-AG, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_046, name: Zirkus-AG, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_047, name: Akrobatik-AG, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_048, name: Näh-AG, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_049, name: Strick-AG, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_050, name: Bastel-AG, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_051, name: Töpfer-AG, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_052, name: Werk-AG, aliase: [ Holz-AG ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_053, name: Technik-AG, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_054, name: Astronomie-AG, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_055, name: Mathe-AG, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_056, name: Schreibwerkstatt, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_057, name: Englisch-AG, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_058, name: Spanisch-AG, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_059, name: Japanisch-AG, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_060, name: Imker-AG, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_061, name: Schulradio, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_062, name: Podcast-AG, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_063, name: Medien-AG, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_064, name: Brettspiel-AG, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_065, name: Nachhaltigkeits-AG, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.08_066, name: Politik-AG, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

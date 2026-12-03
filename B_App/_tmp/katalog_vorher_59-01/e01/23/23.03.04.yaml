@@ -1,0 +1,84 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 23.03.04
+edition: "01"
+gruppe: "23"
+untergruppe: "23.03"
+frage: Nenne eine internationale Organisation.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 23 Politik & Geschichte - prosirena verzija.xlsx#23.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne eine internationale Organisation.
+antworten:
+  - { code: 23.03.04_003, name: Europäische Union, aliase: [ EU ], pv_monat: 31170, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_002, name: NATO, aliase: [], pv_monat: 26145, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_001, name: Vereinte Nationen, aliase: [ UNO, UN ], pv_monat: 17295, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_039, name: Commonwealth of Nations, aliase: [ Commonwealth ], pv_monat: 11880, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_038, name: BRICS, aliase: [], pv_monat: 7515, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_044, name: CERN, aliase: [], pv_monat: 7395, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_035, name: Internationaler Strafgerichtshof, aliase: [ IStGH, ICC ], pv_monat: 5730, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_053, name: Warschauer Pakt, aliase: [], pv_monat: 5700, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.03.04_043, name: Internationaler Gerichtshof, aliase: [ IGH ], pv_monat: 5085, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_050, name: UEFA, aliase: [], pv_monat: 4665, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_011, name: OECD, aliase: [], artikel: Organisation für wirtschaftliche Zusammenarbeit und Entwicklung, pv_monat: 4620, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_025, name: FIFA, aliase: [], pv_monat: 4380, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_019, name: G7, aliase: [], pv_monat: 3990, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_005, name: UNESCO, aliase: [], pv_monat: 3855, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_037, name: Europäische Zentralbank, aliase: [ EZB ], pv_monat: 3795, pv_quelle: wiki, status: Neaktivno }
+  - { code: 23.03.04_017, name: Interpol, aliase: [], pv_monat: 3780, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_013, name: Europarat, aliase: [], pv_monat: 3735, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_054, name: UN-Sicherheitsrat, aliase: [ Weltsicherheitsrat ], artikel: Sicherheitsrat der Vereinten Nationen, pv_monat: 3570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.03.04_020, name: G20, aliase: [], pv_monat: 3435, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_036, name: Europäische Weltraumorganisation, aliase: [ ESA ], pv_monat: 3270, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_009, name: Internationaler Währungsfonds, aliase: [ IWF, IMF ], pv_monat: 3225, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_012, name: OSZE, aliase: [], artikel: Organisation für Sicherheit und Zusammenarbeit in Europa, pv_monat: 3150, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_046, name: Amnesty International, aliase: [], pv_monat: 3150, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_024, name: Internationales Rotes Kreuz, aliase: [ IKRK ], artikel: Internationale Rotkreuz- und Rothalbmond-Bewegung, pv_monat: 3075, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_010, name: Weltbank, aliase: [], pv_monat: 2790, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_004, name: Weltgesundheitsorganisation, aliase: [ WHO ], pv_monat: 2595, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_052, name: Bank für Internationalen Zahlungsausgleich, aliase: [ BIZ ], pv_monat: 2475, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_041, name: Mercosur, aliase: [], pv_monat: 2370, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_040, name: EFTA, aliase: [], artikel: Europäische Freihandelsassoziation, pv_monat: 2355, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_021, name: Afrikanische Union, aliase: [], pv_monat: 2295, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_022, name: ASEAN, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_018, name: OPEC, aliase: [], artikel: Organisation erdölexportierender Länder, pv_monat: 2130, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_049, name: WWF, aliase: [], pv_monat: 2085, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_006, name: UNICEF, aliase: [], pv_monat: 1965, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_023, name: Arabische Liga, aliase: [], pv_monat: 1950, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_048, name: Ärzte ohne Grenzen, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_014, name: Europäischer Gerichtshof für Menschenrechte, aliase: [ EGMR ], pv_monat: 1770, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_047, name: Greenpeace, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_026, name: Internationales Olympisches Komitee, aliase: [ IOC, IOK ], pv_monat: 1515, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_045, name: Europol, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_055, name: UN-Generalversammlung, aliase: [], artikel: Generalversammlung der Vereinten Nationen, pv_monat: 1470, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.03.04_008, name: Welthandelsorganisation, aliase: [ WTO ], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_051, name: Weltklimarat, aliase: [ IPCC ], artikel: Intergovernmental Panel on Climate Change, pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_007, name: UNHCR, aliase: [], artikel: Hoher Flüchtlingskommissar der Vereinten Nationen, pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_016, name: Internationale Atomenergie-Organisation, aliase: [ IAEA, IAEO ], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_034, name: Internationale Fernmeldeunion, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 23.03.04_029, name: Internationale Zivilluftfahrtorganisation, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_030, name: Weltpostverein, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 23.03.04_015, name: Internationale Arbeitsorganisation, aliase: [ ILO ], pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_031, name: Organisation Amerikanischer Staaten, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_057, name: Human Rights Watch, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.03.04_033, name: Ernährungs- und Landwirtschaftsorganisation, aliase: [ FAO ], artikel: Ernährungs- und Landwirtschaftsorganisation der Vereinten Nationen, pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_028, name: Internationale Seeschifffahrts-Organisation, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_042, name: Welternährungsprogramm, aliase: [ WFP ], artikel: Welternährungsprogramm der Vereinten Nationen, pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_058, name: Transparency International, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.03.04_032, name: Weltorganisation für geistiges Eigentum, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_027, name: Weltorganisation für Meteorologie, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.03.04_056, name: Rotes Kreuz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

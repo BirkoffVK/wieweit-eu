@@ -1,0 +1,92 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 10.06.04
+edition: "01"
+gruppe: "10"
+untergruppe: "10.06"
+frage: Nenne ein Smart-Home-Gerät im modernen Haushalt.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 10 Auto, Technik & Elektronik - prosirena verzija.xlsx#10.06
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 8
+frage_quelle: Nenne ein Smart-Home-Gerät im modernen Haushalt.
+antworten:
+  - { code: 10.06.04_001, name: Smart-Lautsprecher, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_002, name: Smart-Home-Hub, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_003, name: Smart-Home-Zentrale, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_004, name: Smarte Glühbirne, aliase: [ Smarte Gluhbirne ], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_005, name: Smart-Steckdose, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_006, name: Smart-Thermostat, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_007, name: Smart-Heizkörperthermostat, aliase: [ Smart-Heizkorperthermostat ], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_008, name: Bewegungsmelder, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_009, name: Türsensor, aliase: [ Tursensor ], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_010, name: Fenstersensor, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_011, name: Rauchmelder, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_012, name: Smarte Überwachungskamera, aliase: [ Smarte Uberwachungskamera ], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_013, name: Video-Türklingel, aliase: [ Video-Turklingel ], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_014, name: Smarte Türklingel, aliase: [ Smarte Turklingel ], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_015, name: Smart Lock, aliase: [ Smartes Türschloss, Smartes Turschloss ], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_016, name: Smarte Türschloss, aliase: [ Smarte Turschloss ], pv_monat: 1529, status: Neaktivno, pv_quelle: rang }
+  - { code: 10.06.04_017, name: Smarter Rollladenmotor, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_018, name: Smarte Jalousiesteuerung, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_019, name: Smarte Alarmanlage, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_020, name: Wassersensor, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_021, name: Leckagesensor, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_022, name: Luftqualitätssensor, aliase: [ Luftqualitatssensor ], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_023, name: Smart-Display, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_024, name: Smarte Wetterstation, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 10.06.04_025, name: Smart-Home-Gateway, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_026, name: Smarte Bewässerungssteuerung, aliase: [ Smarte Bewasserungssteuerung ], pv_monat: 210, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 10.06.04_027, name: Smarte Zwischensteckdose, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_028, name: Smarte Lichtleiste, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_029, name: Smarte Außenbeleuchtung, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_030, name: Smarte Steckdosenleiste, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_031, name: Smarter Staubsaugerroboter, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_032, name: Smarter Mähroboter, aliase: [ Smarter Mahroboter ], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_033, name: Smart-TV, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_034, name: Smarte Waschmaschine, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_035, name: Smarter Backofen, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_036, name: Amazon Echo, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_037, name: Alexa, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_038, name: Google Nest, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_039, name: Apple HomePod, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_040, name: Philips Hue, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_041, name: Smarter Lichtschalter, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_042, name: Smarter Dimmer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_043, name: Präsenzmelder, aliase: [ Prasenzmelder ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_044, name: Temperatursensor, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_045, name: Luftfeuchtigkeitssensor, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_046, name: CO2-Sensor, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_047, name: Gasmelder, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_048, name: Smarte Sirene, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_049, name: Smarter Garagentoröffner, aliase: [ Smarter Garagentoroffner ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_050, name: Smarte Wallbox, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_051, name: Smart Meter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_052, name: Smarter Kühlschrank, aliase: [ Smarter Kuhlschrank ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_053, name: Smarte Kaffeemaschine, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_054, name: Smarte Spülmaschine, aliase: [ Smarte Spulmaschine ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_055, name: Smarter Trockner, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_056, name: Smarter Luftreiniger, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_057, name: Smarte Klimaanlage, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_058, name: Smarter Ventilator, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_059, name: Smarter Fensterputzroboter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_060, name: Smarter Futterautomat, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_061, name: Smarte Personenwaage, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_062, name: Smarte Zahnbürste, aliase: [ Smarte Zahnburste ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_063, name: Smartes Babyphone, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_064, name: Smarter Rauchwarnmelder, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_065, name: Smarte Gegensprechanlage, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.06.04_066, name: Smarter Heizlüfter, aliase: [ Smarter Heizlufter ], pv_monat: 10, status: Aktivno, pv_quelle: rang }

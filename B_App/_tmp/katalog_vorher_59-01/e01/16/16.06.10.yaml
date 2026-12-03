@@ -1,0 +1,270 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 16.06.10
+edition: "01"
+gruppe: "16"
+untergruppe: "16.06"
+frage: Nenne eine Top-Level-Domain im Internet (z. B. .de, .com, .at).
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 16 Digitales, Internet & Gaming - prosirena verzija.xlsx#16.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne eine Top-Level-Domain im Internet (z. B. .de, .com, .at).
+antworten:
+  - { code: 16.06.10_001, name: .de, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_162, name: .to, aliase: [], pv_monat: 1455, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_002, name: .com, aliase: [], pv_monat: 1335, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_016, name: .io, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_164, name: .cc, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_005, name: .org, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_017, name: .ai, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_032, name: .me, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_166, name: .su, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_173, name: .xxx, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_118, name: .ee, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_063, name: .is, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_033, name: .co, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_165, name: .nu, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_006, name: .net, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_031, name: .tv, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_044, name: .si, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_004, name: .ch, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_008, name: .eu, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_010, name: .edu, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_013, name: .biz, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_143, name: .lk, aliase: [], pv_monat: 195, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_146, name: .vn, aliase: [], pv_monat: 195, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_009, name: .gov, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_069, name: .ua, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_040, name: .pl, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_048, name: .tr, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_054, name: .cn, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_058, name: .za, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_070, name: .ru, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_078, name: .ae, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_079, name: .xyz, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_003, name: .at, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_034, name: .uk, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_051, name: .au, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_059, name: .se, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_077, name: .il, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_114, name: .lu, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_015, name: .pro, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_043, name: .hu, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_047, name: .rs, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_049, name: .us, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_106, name: .top, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_120, name: .kz, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_124, name: .mk, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_134, name: .dz, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_140, name: .tz, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_141, name: .pk, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_152, name: .uy, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_074, name: .tw, aliase: [], pv_monat: 75, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_167, name: .gl, aliase: [], pv_monat: 75, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_007, name: .info, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_011, name: .mil, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_035, name: .fr, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_037, name: .es, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_038, name: .nl, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_039, name: .be, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_041, name: .cz, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_045, name: .hr, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_050, name: .ca, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_052, name: .nz, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_053, name: .jp, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_055, name: .in, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_057, name: .mx, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_064, name: .ie, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_071, name: .kr, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_073, name: .hk, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_090, name: .berlin, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_092, name: .bayern, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_094, name: .cat, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 16.06.10_115, name: .li, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_117, name: .lv, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_119, name: .by, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_122, name: .cy, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_125, name: .md, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_128, name: .az, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_131, name: .sa, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_136, name: .ng, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_138, name: .gh, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_155, name: .py, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_156, name: .cu, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_161, name: .fm, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_163, name: .ly, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_171, name: .va, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_194, name: .ag, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_012, name: .int, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_014, name: .name, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_018, name: .app, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_020, name: .shop, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_022, name: .online, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_036, name: .it, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_042, name: .sk, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_046, name: .ba, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_056, name: .br, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_060, name: .no, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_061, name: .fi, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_062, name: .dk, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_065, name: .pt, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_066, name: .gr, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_067, name: .ro, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_068, name: .bg, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_072, name: .sg, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_075, name: .ar, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_076, name: .cl, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_081, name: .social, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_082, name: .games, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_084, name: .art, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_086, name: .media, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_088, name: .photography, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_091, name: .hamburg, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 16.06.10_093, name: .swiss, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_099, name: .email, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_101, name: .world, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_102, name: .life, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_103, name: .today, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_104, name: .live, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_110, name: .digital, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_111, name: .solutions, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_112, name: .systems, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_113, name: .network, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_116, name: .lt, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_123, name: .al, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_127, name: .am, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_129, name: .ir, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_130, name: .iq, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_132, name: .eg, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_133, name: .ma, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_139, name: .et, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_145, name: .th, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_147, name: .my, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_148, name: .id, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_149, name: .ph, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_150, name: .pe, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_151, name: .ve, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_153, name: .ec, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_157, name: .cr, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_159, name: .do, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_160, name: .jm, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_172, name: .ad, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_177, name: .pizza, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_178, name: .wine, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_179, name: .coffee, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_181, name: .bike, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_184, name: .taxi, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_186, name: .holiday, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_187, name: .city, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_188, name: .koeln, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_189, name: .wien, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_192, name: .nrw, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_196, name: .ltd, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_197, name: .company, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_198, name: .business, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_199, name: .agency, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_200, name: .marketing, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_201, name: .finance, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_202, name: .money, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_203, name: .group, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_204, name: .team, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_205, name: .software, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_211, name: .chat, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_213, name: .wtf, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_214, name: .ninja, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_215, name: .rocks, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_216, name: .guru, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_217, name: .zone, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_218, name: .center, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_220, name: .pub, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_240, name: .golf, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_241, name: .football, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_242, name: .tennis, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_243, name: .fitness, aliase: [], artikel: Donuts, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_126, name: .ge, aliase: [], pv_monat: 15, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_137, name: .ke, aliase: [], pv_monat: 15, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_027, name: .travel, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_028, name: .museum, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_029, name: .jobs, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_030, name: .mobi, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_095, name: .coop, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_096, name: .aero, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_097, name: .asia, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_098, name: .tel, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_105, name: .wiki, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.06.10_121, name: .mt, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_135, name: .tn, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_142, name: .bd, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_144, name: .np, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_154, name: .bo, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_158, name: .pa, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_168, name: .gi, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_169, name: .mc, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_170, name: .sm, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_019, name: .dev, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.10_021, name: .store, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.10_023, name: .site, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.10_024, name: .tech, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.10_025, name: .blog, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.10_026, name: .news, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.10_080, name: .cloud, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.10_083, name: .game, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.10_085, name: .design, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.10_087, name: .music, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.10_089, name: .photo, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.10_100, name: .website, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.10_107, name: .club, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.10_108, name: .space, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.10_109, name: .fun, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.06.10_174, name: .bank, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_175, name: .law, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_176, name: .health, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_180, name: .fashion, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_182, name: .car, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_183, name: .auto, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_185, name: .hotel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_190, name: .tirol, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_191, name: .zuerich, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_193, name: .gmbh, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_195, name: .inc, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_206, name: .code, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_207, name: .page, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_208, name: .link, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_209, name: .click, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_210, name: .download, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_212, name: .lol, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_219, name: .bar, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_221, name: .one, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_222, name: .vip, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_223, name: .party, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_224, name: .stream, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_225, name: .host, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_226, name: .press, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_227, name: .cam, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_228, name: .scot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_229, name: .wales, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_230, name: .london, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_231, name: .paris, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_232, name: .nyc, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_233, name: .tokyo, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_234, name: .amsterdam, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_235, name: .brussels, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_236, name: .africa, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_237, name: .vegas, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_238, name: .miami, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_239, name: .ski, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 16.06.10_244, name: .yoga, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

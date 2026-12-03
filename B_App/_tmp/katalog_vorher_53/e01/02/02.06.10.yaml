@@ -1,0 +1,99 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 02.06.10
+edition: "01"
+gruppe: "02"
+untergruppe: "02.06"
+frage: Nenne eine dänische oder niederländische Insel.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-26
+    spiel: de
+    tag: 41
+status_katalog: Spremno
+quelle: 02 DACH-Nachbarn & Europa - prosirena verzija.xlsx#02.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 5
+frage_quelle: Nenne eine dänische oder niederländische Insel.
+antworten:
+  - { code: 02.06.10_028, name: Marken, aliase: [], pv_monat: 6270, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.10_016, name: Texel, aliase: [], pv_monat: 5400, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.10_010, name: Rømø, aliase: [ Romo ], pv_monat: 5130, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.10_003, name: Bornholm, aliase: [], pv_monat: 4890, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.10_019, name: Ameland, aliase: [], pv_monat: 3270, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.10_009, name: Fanø, aliase: [ Fano ], pv_monat: 1680, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.10_002, name: Fünen, aliase: [ Funen ], pv_monat: 1665, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.10_020, name: Schiermonnikoog, aliase: [], pv_monat: 1560, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.06.10_018, name: Terschelling, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.10_008, name: Ærø, aliase: [ Aero ], pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.10_021, name: Walcheren, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.10_006, name: Møn, aliase: [ Mon ], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.10_004, name: Lolland, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.10_017, name: Vlieland, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.10_007, name: Langeland, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.10_014, name: Amager, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.10_012, name: Samsø, aliase: [ Samso ], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.10_011, name: Læsø, aliase: [ Laeso ], pv_monat: 525, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.10_024, name: Schouwen-Duiveland, aliase: [], pv_monat: 525, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.10_005, name: Falster, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.10_025, name: Goeree-Overflakkee, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.10_022, name: Noord-Beveland, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.10_023, name: Zuid-Beveland, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.10_026, name: Voorne-Putten, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.10_027, name: IJsselmonde, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.10_001, name: Seeland, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 02.06.10_013, name: Anholt, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.06.10_015, name: Als, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.06.10_029, name: Vendsyssel-Thy, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.10_030, name: Mors, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.10_031, name: Fur, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.10_032, name: Mandø, aliase: [ Mando ], pv_monat: null, status: Aktivno }
+  - { code: 02.06.10_033, name: Endelave, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.10_034, name: Tunø, aliase: [ Tuno ], pv_monat: null, status: Aktivno }
+  - { code: 02.06.10_035, name: Fejø, aliase: [ Fejo ], pv_monat: null, status: Aktivno }
+  - { code: 02.06.10_036, name: Femø, aliase: [ Femo ], pv_monat: null, status: Aktivno }
+  - { code: 02.06.10_037, name: Bogø, aliase: [ Bogo ], pv_monat: null, status: Aktivno }
+  - { code: 02.06.10_038, name: Nyord, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.10_039, name: Tåsinge, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.10_040, name: Thurø, aliase: [ Thuro ], pv_monat: null, status: Aktivno }
+  - { code: 02.06.10_041, name: Strynø, aliase: [ Stryno ], pv_monat: null, status: Aktivno }
+  - { code: 02.06.10_042, name: Drejø, aliase: [ Drejo ], pv_monat: null, status: Aktivno }
+  - { code: 02.06.10_043, name: Lyø, aliase: [ Lyo ], pv_monat: null, status: Aktivno }
+  - { code: 02.06.10_044, name: Avernakø, aliase: [ Avernako ], pv_monat: null, status: Aktivno }
+  - { code: 02.06.10_045, name: Bågø, aliase: [ Bago ], pv_monat: null, status: Aktivno }
+  - { code: 02.06.10_046, name: Brandsø, aliase: [ Brandso ], pv_monat: null, status: Aktivno }
+  - { code: 02.06.10_047, name: Orø, aliase: [ Oro ], pv_monat: null, status: Aktivno }
+  - { code: 02.06.10_048, name: Sejerø, aliase: [ Sejero ], pv_monat: null, status: Aktivno }
+  - { code: 02.06.10_049, name: Nekselø, aliase: [ Nekselo ], pv_monat: null, status: Aktivno }
+  - { code: 02.06.10_050, name: Agersø, aliase: [ Agerso ], pv_monat: null, status: Aktivno }
+  - { code: 02.06.10_051, name: Omø, aliase: [ Omo ], pv_monat: null, status: Aktivno }
+  - { code: 02.06.10_052, name: Christiansø, aliase: [ Christianso ], pv_monat: null, status: Aktivno }
+  - { code: 02.06.10_053, name: Saltholm, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.10_054, name: Rottumerplaat, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.10_055, name: Rottumeroog, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.10_056, name: Tiengemeten, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.10_057, name: Hoeksche Waard, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.10_058, name: Eiland van Dordrecht, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.10_059, name: Rozenburg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.10_060, name: Tholen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.10_061, name: Sint Philipsland, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.10_062, name: Flevopolder, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.10_063, name: Pampus, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.10_064, name: Aruba, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.10_065, name: Curaçao, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.10_066, name: Sint Maarten, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.10_067, name: Bonaire, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.10_068, name: Saba, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.10_069, name: Sint Eustatius, aliase: [], pv_monat: null, status: Aktivno }

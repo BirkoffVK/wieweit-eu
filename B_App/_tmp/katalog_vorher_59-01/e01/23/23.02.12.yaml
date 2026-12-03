@@ -1,0 +1,198 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 23.02.12
+edition: "01"
+gruppe: "23"
+untergruppe: "23.02"
+frage: Nenne ein berühmtes historisches Bauwerk.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+status_katalog: Spremno
+quelle: 23 Politik & Geschichte - prosirena verzija.xlsx#23.02
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne ein berühmtes historisches Bauwerk.
+entstanden:
+  aus: 23.02.10
+  prolaz: p1
+antworten:
+  - { code: 23.02.12_015, name: Sagrada Família, aliase: [], pv_monat: 32565, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_001, name: Eiffelturm, aliase: [], pv_monat: 26370, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_144, name: Berliner Mauer, aliase: [], pv_monat: 23385, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_096, name: Hagia Sophia, aliase: [], pv_monat: 20145, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_007, name: Kölner Dom, aliase: [], pv_monat: 20100, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_017, name: Freiheitsstatue, aliase: [], pv_monat: 18105, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_050, name: Taj Mahal, aliase: [], pv_monat: 17715, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_003, name: Schloss Neuschwanstein, aliase: [], pv_monat: 16665, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_080, name: Kolosseum, aliase: [], pv_monat: 16545, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_002, name: Brandenburger Tor, aliase: [], pv_monat: 16230, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_086, name: Chinesische Mauer, aliase: [], pv_monat: 15915, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_049, name: Petersdom, aliase: [], pv_monat: 15855, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_084, name: Pyramiden von Gizeh, aliase: [], pv_monat: 14670, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_099, name: Machu Picchu, aliase: [], pv_monat: 14505, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_039, name: Völkerschlachtdenkmal, aliase: [], pv_monat: 13905, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_038, name: Walhalla, aliase: [], pv_monat: 13335, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 23.02.12_090, name: Alhambra, aliase: [], pv_monat: 12945, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_087, name: Stonehenge, aliase: [], pv_monat: 12570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_011, name: Schloss Versailles, aliase: [], pv_monat: 12390, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_056, name: Wuppertaler Schwebebahn, aliase: [], pv_monat: 11490, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_004, name: Reichstagsgebäude, aliase: [], pv_monat: 11280, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_106, name: Ulmer Münster, aliase: [], pv_monat: 11265, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_027, name: Schloss Schönbrunn, aliase: [], pv_monat: 10890, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_161, name: Mount Rushmore, aliase: [], artikel: Mount Rushmore National Memorial, pv_monat: 10545, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_040, name: Hermannsdenkmal, aliase: [], pv_monat: 10080, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_028, name: Burg Hohenzollern, aliase: [], pv_monat: 9945, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_133, name: Sixtinische Kapelle, aliase: [], pv_monat: 9930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_118, name: Stephansdom, aliase: [], pv_monat: 9810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_095, name: Burg Eltz, aliase: [], pv_monat: 9765, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_132, name: Engelsburg, aliase: [], pv_monat: 9600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_033, name: Panamakanal, aliase: [], pv_monat: 9435, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_034, name: Suezkanal, aliase: [], pv_monat: 9165, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_042, name: Frauenkirche Dresden, aliase: [], artikel: Frauenkirche (Dresden), pv_monat: 9165, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_098, name: Schiefer Turm von Pisa, aliase: [ Turm von Pisa ], pv_monat: 9165, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_013, name: Big Ben, aliase: [], pv_monat: 9150, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_094, name: Wartburg, aliase: [], pv_monat: 8340, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_101, name: Angkor Wat, aliase: [], pv_monat: 7950, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_053, name: Golden Gate Bridge, aliase: [], pv_monat: 7830, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_124, name: Verbotene Stadt, aliase: [], pv_monat: 7770, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_018, name: Empire State Building, aliase: [], pv_monat: 7515, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_163, name: Alcatraz, aliase: [], pv_monat: 7500, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_082, name: Parthenon, aliase: [], pv_monat: 7350, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_111, name: Speyerer Dom, aliase: [ Kaiserdom Speyer ], pv_monat: 7245, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_012, name: Buckingham Palace, aliase: [], pv_monat: 7170, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_091, name: Aachener Dom, aliase: [], pv_monat: 6975, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_088, name: Tower of London, aliase: [], pv_monat: 6795, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_045, name: Schloss Belvedere, aliase: [], pv_monat: 6735, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_009, name: Dresdner Zwinger, aliase: [], artikel: Zwinger (Dresden), pv_monat: 6705, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_019, name: Brooklyn Bridge, aliase: [], pv_monat: 6585, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_022, name: Weißes Haus, aliase: [ Weiße Haus ], pv_monat: 6555, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_104, name: Forum Romanum, aliase: [], pv_monat: 6510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_014, name: Tower Bridge, aliase: [], pv_monat: 6435, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_105, name: Trevi-Brunnen, aliase: [ Fontana di Trevi ], pv_monat: 6435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_147, name: Kaiser-Wilhelm-Gedächtniskirche, aliase: [ Gedächtniskirche ], pv_monat: 6435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_108, name: Straßburger Münster, aliase: [], pv_monat: 6330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_010, name: Schloss Sanssouci, aliase: [], pv_monat: 6300, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_016, name: Arc de Triomphe, aliase: [], artikel: Arc de Triomphe de l’Étoile, pv_monat: 6240, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_069, name: Hofburg, aliase: [], pv_monat: 6105, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_153, name: Kyffhäuserdenkmal, aliase: [], pv_monat: 6105, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_148, name: Ischtar-Tor, aliase: [], pv_monat: 6075, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_129, name: Grabeskirche, aliase: [], pv_monat: 6000, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_006, name: Berliner Dom, aliase: [], pv_monat: 5955, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_057, name: Schloss Nymphenburg, aliase: [], pv_monat: 5850, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_041, name: Niederwalddenkmal, aliase: [], pv_monat: 5790, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_137, name: Windsor Castle, aliase: [], pv_monat: 5610, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_149, name: Pergamonaltar, aliase: [], pv_monat: 5610, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_089, name: Westminster Abbey, aliase: [], pv_monat: 5550, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_092, name: Porta Nigra, aliase: [], pv_monat: 5535, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_035, name: Basilika Sacré-Cœur, aliase: [ Sacre-Coeur, Basilika Sacre-Coeur ], artikel: Sacré-Cœur de Montmartre, pv_monat: 5520, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_093, name: Heidelberger Schloss, aliase: [], pv_monat: 5340, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_071, name: Schloss Drachenburg, aliase: [], pv_monat: 5280, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_169, name: Atomium, aliase: [], pv_monat: 5220, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_055, name: Göltzschtalbrücke, aliase: [], pv_monat: 5190, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_131, name: Hadrianswall, aliase: [], pv_monat: 5010, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_103, name: Chichén Itzá, aliase: [], pv_monat: 4965, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_122, name: Florentiner Dom, aliase: [], artikel: Dom zu Florenz, pv_monat: 4845, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_097, name: Kreml, aliase: [], artikel: Moskauer Kreml, pv_monat: 4830, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_046, name: Schloss Schwerin, aliase: [], artikel: Schweriner Schloss, pv_monat: 4710, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_150, name: Speicherstadt, aliase: [], pv_monat: 4710, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_152, name: Zeche Zollverein, aliase: [], pv_monat: 4680, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_117, name: Prager Burg, aliase: [], pv_monat: 4605, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_008, name: Semperoper, aliase: [], pv_monat: 4470, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_044, name: Schloss Charlottenburg, aliase: [], pv_monat: 4335, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_073, name: Invalidendom, aliase: [], pv_monat: 4335, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_052, name: Palace of Westminster, aliase: [], pv_monat: 4170, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_127, name: Felsendom, aliase: [], pv_monat: 4140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_160, name: Chrysler Building, aliase: [], pv_monat: 4080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_116, name: Karlsbrücke, aliase: [], pv_monat: 4020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_031, name: Schloss Linderhof, aliase: [], pv_monat: 4005, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_059, name: Würzburger Residenz, aliase: [], pv_monat: 3975, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_078, name: Hambacher Schloss, aliase: [], pv_monat: 3960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_107, name: Freiburger Münster, aliase: [], pv_monat: 3885, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_151, name: Hamburger Michel, aliase: [ Michel ], artikel: Hauptkirche Sankt Michaelis, pv_monat: 3810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_166, name: Karnak-Tempel, aliase: [], pv_monat: 3810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_164, name: Hoover Dam, aliase: [ Hoover-Damm ], pv_monat: 3780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_145, name: Checkpoint Charlie, aliase: [], pv_monat: 3765, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_113, name: Bamberger Dom, aliase: [], pv_monat: 3750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_119, name: Markusdom, aliase: [], pv_monat: 3690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_110, name: Holstentor, aliase: [], pv_monat: 3585, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_130, name: Pont du Gard, aliase: [], pv_monat: 3540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_020, name: Washington Monument, aliase: [], pv_monat: 3495, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_112, name: Mainzer Dom, aliase: [], pv_monat: 3420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_126, name: Topkapı-Palast, aliase: [ Topkapi-Palast ], pv_monat: 3405, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_146, name: Rotes Rathaus, aliase: [], pv_monat: 3375, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_140, name: Kaiserburg Nürnberg, aliase: [ Nürnberger Burg ], artikel: Nürnberger Burg, pv_monat: 3285, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_026, name: Wiener Staatsoper, aliase: [], pv_monat: 3225, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_139, name: Marienburg, aliase: [ Malbork ], artikel: Malbork, pv_monat: 3150, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_114, name: Regensburger Dom, aliase: [], pv_monat: 3120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_141, name: Stift Melk, aliase: [], pv_monat: 3045, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_128, name: Klagemauer, aliase: [], pv_monat: 3030, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_061, name: Schloss Chambord, aliase: [], pv_monat: 3015, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_021, name: Kapitol der Vereinigten Staaten, aliase: [], pv_monat: 3000, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_157, name: Reichsburg Cochem, aliase: [], pv_monat: 3000, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_054, name: Müngstener Brücke, aliase: [], pv_monat: 2955, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_060, name: Schloss Hohenschwangau, aliase: [], pv_monat: 2850, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_024, name: Palais Garnier, aliase: [], artikel: Opéra Garnier, pv_monat: 2805, pv_quelle: wiki, status: Neaktivno }
+  - { code: 23.02.12_068, name: Flatiron Building, aliase: [], pv_monat: 2805, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_120, name: Dogenpalast, aliase: [], pv_monat: 2805, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_047, name: Hamburger Rathaus, aliase: [], pv_monat: 2715, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_066, name: Royal Albert Hall, aliase: [], pv_monat: 2595, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_062, name: Escorial, aliase: [], artikel: Real Sitio de San Lorenzo de El Escorial, pv_monat: 2550, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_155, name: Wieskirche, aliase: [], pv_monat: 2385, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_167, name: Borobudur, aliase: [], pv_monat: 2235, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_134, name: Kapellbrücke, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_165, name: Abu Simbel, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_158, name: Albrechtsburg, aliase: [], pv_monat: 2100, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_142, name: Festung Hohensalzburg, aliase: [], pv_monat: 2055, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_115, name: Steinerne Brücke, aliase: [], pv_monat: 2040, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_081, name: Akropolis, aliase: [], pv_monat: 2010, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_156, name: Kloster Maulbronn, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_075, name: Schloss Wilhelmshöhe, aliase: [], pv_monat: 1920, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_076, name: Schloss Cecilienhof, aliase: [], artikel: Cecilienhof, pv_monat: 1800, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_032, name: Palais du Louvre, aliase: [], pv_monat: 1770, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_121, name: Rialtobrücke, aliase: [], pv_monat: 1740, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_025, name: Mailänder Scala, aliase: [], artikel: Teatro alla Scala, pv_monat: 1725, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_123, name: Ponte Vecchio, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_072, name: Schloss Fontainebleau, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_159, name: Marksburg, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_143, name: Wiener Riesenrad, aliase: [ Riesenrad ], pv_monat: 1635, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_063, name: Winterpalast, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_037, name: Parlamentsgebäude Wien, aliase: [], artikel: Parlamentsgebäude (Wien), pv_monat: 1530, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_136, name: Edinburgh Castle, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_083, name: Pantheon, aliase: [], pv_monat: 1485, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_029, name: Forth Bridge, aliase: [], pv_monat: 1365, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_162, name: Lincoln Memorial, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_135, name: Schloss Chillon, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_023, name: Pariser Oper, aliase: [ Palais Garnier, Opéra Garnier ], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_064, name: Basilius-Kathedrale, aliase: [], artikel: Basiliuskathedrale (Moskau), pv_monat: 855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_005, name: Siegessäule, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.12_065, name: St.-Pauls-Kathedrale, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_030, name: Eiserner Steg, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 23.02.12_036, name: Parlamentsgebäude Budapest, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 23.02.12_043, name: Schloss Herrenchiemsee, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.02.12_048, name: Neues Rathaus München, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 23.02.12_051, name: Kristallpalast, aliase: [ Crystal Palace ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.02.12_058, name: Schloss Ludwigsburg, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_067, name: Neue Synagoge Berlin, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_070, name: Peterhof, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_074, name: Schloss Moritzburg, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_077, name: Neues Palais Potsdam, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_079, name: Kronborg, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_085, name: Notre-Dame, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_100, name: Petra, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_102, name: Sphinx, aliase: [ Sphinx von Gizeh ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_109, name: Mont-Saint-Michel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_125, name: Blaue Moschee, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_138, name: Mezquita von Córdoba, aliase: [ Mezquita ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_154, name: Deutsches Eck, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.02.12_168, name: Christusstatue, aliase: [ Cristo Redentor ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

@@ -1,0 +1,133 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 07.02.11
+edition: "01"
+gruppe: "07"
+untergruppe: "07.02"
+frage: Nenne einen nicht-medizinischen Beruf in einem Krankenhaus.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 07 Berufe & Arbeitswelt - prosirena verzija.xlsx#07.02
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 5
+frage_quelle: Nenne einen nicht-medizinischen Beruf in einem Krankenhaus.
+entstanden:
+  aus: 07.02.10
+  prolaz: p1
+antworten:
+  - { code: 07.02.11_093, name: Ingenieur, aliase: [], pv_monat: 4695, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_041, name: Maler, aliase: [], artikel: Malerei, pv_monat: 2775, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.11_040, name: Klempner, aliase: [], pv_monat: 2310, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.11_100, name: Betriebsrat, aliase: [], pv_monat: 2280, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_033, name: Jurist, aliase: [], pv_monat: 1995, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.11_080, name: Hubschrauberpilot, aliase: [ Pilot ], artikel: Pilot, pv_monat: 1605, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_021, name: Klinikdirektor, aliase: [], artikel: Krankenhaus, pv_monat: 1455, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.11_065, name: Übersetzer, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_012, name: Sozialarbeiter, aliase: [], artikel: Soziale Arbeit, pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.11_060, name: Koch, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_090, name: Friseur, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_091, name: Lehrer, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_092, name: Erzieher, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_054, name: Softwareentwickler, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.11_098, name: Näherin, aliase: [], artikel: Schneider, pv_monat: 885, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_094, name: Fundraiser, aliase: [], artikel: Fundraising, pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_073, name: Gleichstellungsbeauftragte, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_068, name: Bundesfreiwilliger, aliase: [ Bufdi ], artikel: Bundesfreiwilligendienst, pv_monat: 765, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_064, name: Dolmetscher, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_026, name: Sekretär, aliase: [ Sekretar ], pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.11_062, name: Techniker, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_025, name: Telefonist, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.11_072, name: Fachkraft für Arbeitssicherheit, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_088, name: Hauswirtschafter, aliase: [ Hauswirtschaftskraft ], artikel: Hauswirtschaft, pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_039, name: Elektriker, aliase: [], artikel: Elektroinstallateur, pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.11_032, name: Buchhalter, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.11_052, name: Bürokaufmann, aliase: [ Burokaufmann ], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.11_056, name: Bibliothekar, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.11_003, name: Hausmeister, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.11_053, name: IT-Support, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.11_043, name: Gärtner, aliase: [ Gartner ], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.11_070, name: Praktikant, aliase: [], artikel: Praktikum, pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_058, name: Grüne Dame, aliase: [ Grune Dame ], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.11_084, name: Installateur, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_008, name: IT-Administrator, aliase: [ IT Admin, Admin, Sysadmin ], artikel: Systemadministrator, pv_monat: 360, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 07.02.11_055, name: Archivar, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.11_086, name: Netzwerkadministrator, aliase: [], artikel: Systemadministrator, pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_097, name: Kammerjäger, aliase: [ Schädlingsbekämpfer ], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_082, name: Postbote, aliase: [], artikel: Zusteller, pv_monat: 315, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_024, name: Pförtner, aliase: [ Pfortner ], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.11_087, name: Entsorger, aliase: [], artikel: Abfallentsorgung, pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_036, name: Pressesprecher, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.11_057, name: Klinikclown, aliase: [], artikel: Clowndoktor, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.11_104, name: Mechaniker, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_071, name: Brandschutzbeauftragter, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_096, name: Gebäudereiniger, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_004, name: Reinigungskraft, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.11_059, name: Putzfrau, aliase: [], artikel: Reinigungskraft, pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_078, name: Projektmanager, aliase: [], artikel: Projektleiter, pv_monat: 195, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_063, name: Rezeptionist, aliase: [], artikel: Rezeption (Betreuung), pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_002, name: Küchenhilfe, aliase: [ Kuchenhilfe ], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.11_030, name: Kodierfachkraft, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.11_044, name: Lagerist, aliase: [], artikel: Fachlagerist, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.11_083, name: Heizungsbauer, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_035, name: Qualitätsmanager, aliase: [ Qualitatsmanager ], artikel: Qualitätsbeauftragter, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.11_099, name: Kassierer, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_006, name: Kaufmann im Gesundheitswesen, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.11_020, name: Einkäufer, aliase: [ Einkaufer ], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.11_007, name: Medizintechniker, aliase: [], pv_monat: 75, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.11_074, name: Personalleiter, aliase: [], artikel: Personalchef, pv_monat: 75, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_018, name: Fahrer, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.11_038, name: Haustechniker, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.11_050, name: Diätkoch, aliase: [ Diatkoch ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.11_066, name: Patientenfürsprecher, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_029, name: Medizinischer Dokumentar, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.11_047, name: Servicekraft, aliase: [], artikel: Assistent für Ernährung und Versorgung, pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.02.11_001, name: Krankenhauskoch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.11_005, name: Verwaltungsangestellter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.11_009, name: Empfangsmitarbeiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.11_010, name: Sicherheitsmitarbeiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.11_011, name: Krankenhausseelsorger, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 07.02.11_013, name: Patientenmanager, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.11_014, name: Controller, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.02.11_015, name: Personalsachbearbeiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.11_016, name: Logistikmitarbeiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.11_017, name: Wäschereimitarbeiter, aliase: [ Waschereimitarbeiter ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 07.02.11_019, name: Technischer Leiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.11_022, name: Krankenhausmanager, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.11_023, name: Geschäftsführer, aliase: [ Geschaftsfuhrer ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.02.11_027, name: Stationssekretär, aliase: [ Stationssekretar ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.11_028, name: Arztschreiber, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.11_031, name: Abrechnungssachbearbeiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.11_034, name: Datenschutzbeauftragter, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.02.11_037, name: Marketingmanager, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.11_042, name: Schreiner, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.02.11_045, name: Transportdienstmitarbeiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.11_046, name: Hol- und Bringdienst, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.11_048, name: Cafeteria-Mitarbeiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.11_049, name: Kioskverkäufer, aliase: [ Kioskverkaufer ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.11_051, name: Spülkraft, aliase: [ Spulkraft ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.02.11_061, name: Wachmann, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_067, name: Ehrenamtlicher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_069, name: FSJler, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_075, name: Verwaltungsdirektor, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_076, name: Kaufmännischer Direktor, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_077, name: Lohnbuchhalter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_079, name: Schreibkraft, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_081, name: Kurier, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_085, name: Schlosser, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_089, name: Stationshilfe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_095, name: Recruiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_101, name: Assistent der Geschäftsführung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_102, name: Aufnahmekraft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 07.02.11_103, name: Bettenaufbereiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

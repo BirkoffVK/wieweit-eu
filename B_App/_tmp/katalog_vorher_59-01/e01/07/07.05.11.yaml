@@ -1,0 +1,155 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 07.05.11
+edition: "01"
+gruppe: "07"
+untergruppe: "07.05"
+frage: Nenne eine Abteilung in einer Firma.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+status_katalog: Spremno
+quelle: 07 Berufe & Arbeitswelt - prosirena verzija.xlsx#07.05
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne eine Abteilung in einer Firma.
+entstanden:
+  aus: 07.05.05
+  prolaz: p1
+antworten:
+  - { code: 07.05.11_035, name: Social Media, aliase: [], artikel: Soziale Medien, pv_monat: 4305, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_103, name: Rechenzentrum, aliase: [], pv_monat: 3255, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_126, name: Kommunikation, aliase: [], pv_monat: 2940, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_059, name: Nachhaltigkeit, aliase: [], pv_monat: 2310, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_063, name: Betriebsrat, aliase: [], pv_monat: 2280, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_011, name: Controlling, aliase: [], pv_monat: 1935, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_077, name: Technik, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_075, name: Werbung, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_067, name: Marketing, aliase: [], pv_monat: 1635, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_018, name: Projektmanagement, aliase: [], pv_monat: 1620, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_066, name: IT-Sicherheit, aliase: [], artikel: Informationssicherheit, pv_monat: 1575, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_023, name: Datenschutz, aliase: [], pv_monat: 1530, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 07.05.11_012, name: Logistik, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_014, name: Qualitätsmanagement, aliase: [ Qualitatsmanagement ], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_108, name: Vorstand, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_033, name: E-Commerce, aliase: [], artikel: Elektronischer Handel, pv_monat: 1335, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_079, name: Key Account Management, aliase: [], artikel: Key-Account-Management, pv_monat: 1260, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_104, name: Digitalisierung, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_015, name: Öffentlichkeitsarbeit, aliase: [ Offentlichkeitsarbeit ], pv_monat: 1125, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_121, name: Schlosserei, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_020, name: Facility Management, aliase: [], artikel: Facilitymanagement, pv_monat: 1020, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 07.05.11_105, name: Grafikabteilung, aliase: [ Grafik ], artikel: Grafik, pv_monat: 1020, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_111, name: Archiv, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_029, name: Risikomanagement, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_069, name: Rechnungswesen, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_005, name: Vertrieb, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_076, name: Verwaltung, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_101, name: Softwareentwicklung, aliase: [], artikel: Softwaretechnik, pv_monat: 765, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_013, name: Kundenservice, aliase: [], artikel: Kundendienst, pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_055, name: Instandhaltung, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_073, name: Kundendienst, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_093, name: Inkasso, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_008, name: Produktion, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_049, name: Fertigung, aliase: [], artikel: Produktion, pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_009, name: Forschung und Entwicklung, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_062, name: Kantine, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_107, name: Sekretariat, aliase: [], artikel: Sekretär, pv_monat: 645, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_120, name: Gießerei, aliase: [], artikel: Gießen (Metall), pv_monat: 645, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_054, name: Qualitätssicherung, aliase: [ Qualitatssicherung ], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_113, name: Spedition, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_068, name: Personalwesen, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_097, name: Werkfeuerwehr, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_002, name: Buchhaltung, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_030, name: Business Development, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_031, name: Unternehmensentwicklung, aliase: [], artikel: Business Development, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_106, name: Redaktion, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_019, name: Produktmanagement, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_086, name: Haustechnik, aliase: [], artikel: Versorgungstechnik, pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_102, name: IT-Support, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_044, name: Beschaffung, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_085, name: Sicherheitsdienst, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_115, name: Reklamationsabteilung, aliase: [ Reklamation ], artikel: Reklamation, pv_monat: 420, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_070, name: Human Resources, aliase: [], artikel: Humankapital, pv_monat: 405, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_089, name: Organisationsentwicklung, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_056, name: Wartung, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_072, name: Entwicklung, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_080, name: Callcenter, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_098, name: Labor, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_123, name: Werkstatt, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_027, name: Treasury, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_088, name: Weiterbildung, aliase: [], artikel: Erwachsenen- und Weiterbildung, pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_087, name: Personalentwicklung, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_025, name: Finanzbuchhaltung, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_090, name: Kreditorenbuchhaltung, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_095, name: Kalkulation, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_100, name: Produktentwicklung, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_112, name: Kasse, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_124, name: Planung, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_071, name: Finanzen, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_024, name: Unternehmenskommunikation, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_051, name: Arbeitsvorbereitung, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_096, name: Arbeitsmedizin, aliase: [ Betriebsarzt ], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_034, name: Online-Marketing, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_039, name: Außendienst, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_057, name: Arbeitssicherheit, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_082, name: Helpdesk, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_091, name: Debitorenbuchhaltung, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_116, name: Beschwerdemanagement, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_125, name: Datenanalyse, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_006, name: Einkauf, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_028, name: Investor Relations, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_122, name: Schreinerei, aliase: [], artikel: Tischlerei, pv_monat: 165, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_001, name: Personalabteilung, aliase: [], artikel: Personalverwaltung, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_058, name: Umweltmanagement, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_065, name: Recruiting, aliase: [], artikel: Personalbeschaffung, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_084, name: Werkschutz, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_045, name: Materialwirtschaft, aliase: [], pv_monat: 135, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_078, name: Kundenbetreuung, aliase: [], pv_monat: 135, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_048, name: Fuhrparkmanagement, aliase: [], artikel: Flottenmanagement, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_119, name: Werkzeugbau, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_037, name: Eventmanagement, aliase: [], artikel: Eventmarketing, pv_monat: 105, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_094, name: Rechnungsprüfung, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_010, name: Rechtsabteilung, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_017, name: Lohnbuchhaltung, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.11_074, name: Wareneingang, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_110, name: Telefonzentrale, aliase: [], artikel: Abfrageplatz, pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_118, name: Lackiererei, aliase: [], artikel: Lackierstraße, pv_monat: 0, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_003, name: Finanzabteilung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.11_004, name: Marketingabteilung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.11_007, name: IT-Abteilung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.11_016, name: Geschäftsführung, aliase: [ Geschaftsfuhrung ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.05.11_021, name: Revision, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.05.11_022, name: Compliance, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.05.11_026, name: Steuerabteilung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.11_032, name: Strategieabteilung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.11_036, name: Presseabteilung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.11_038, name: Verkauf, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.05.11_040, name: Innendienst, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.05.11_041, name: Exportabteilung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.11_042, name: Importabteilung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.11_043, name: Zollabteilung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.11_046, name: Lager, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.05.11_047, name: Versand, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.05.11_050, name: Montage, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.05.11_052, name: Konstruktion, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.05.11_053, name: Designabteilung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.11_060, name: Empfang, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.05.11_061, name: Poststelle, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.05.11_064, name: Ausbildungsabteilung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.11_081, name: Support, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_083, name: Disposition, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_092, name: Mahnwesen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_099, name: Patentabteilung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_109, name: Zentrale, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_114, name: Auftragsabwicklung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 07.05.11_117, name: Technischer Kundendienst, aliase: [ Service ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

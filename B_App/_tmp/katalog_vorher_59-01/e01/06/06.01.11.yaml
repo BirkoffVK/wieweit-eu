@@ -1,0 +1,183 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 06.01.11
+edition: "01"
+gruppe: "06"
+untergruppe: "06.01"
+frage: Nenne ein Werkzeug.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 06 Handwerk, Bau & Renovierung - prosirena verzija.xlsx#06.01
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne ein Werkzeug.
+entstanden:
+  aus: 06.01.01
+  prolaz: p1
+antworten:
+  - { code: 06.01.11_001, name: Inbusschlüssel, aliase: [ Inbus, Sechskantschlüssel, Sechskantschlussel, Inbusschlussel ], artikel: Innensechskant, pv_monat: 3855, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_062, name: Bleistift, aliase: [], pv_monat: 2820, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_002, name: Taschenlampe, aliase: [], pv_monat: 2250, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_065, name: Messschieber, aliase: [], pv_monat: 2220, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_129, name: Drehmomentschlüssel, aliase: [], pv_monat: 2010, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_003, name: Maulschlüssel, aliase: [ Maulschlussel ], artikel: Schraubenschlüssel, pv_monat: 1905, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_004, name: Ringschlüssel, aliase: [ Ringschlussel ], artikel: Schraubenschlüssel, pv_monat: 1905, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_005, name: Steckschlüssel, aliase: [ Steckschlussel ], artikel: Schraubenschlüssel, pv_monat: 1905, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_006, name: Schraubenschlüssel, aliase: [ Schraubenschlussel ], pv_monat: 1905, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_007, name: Stecknuss, aliase: [], artikel: Schraubenschlüssel, pv_monat: 1905, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_008, name: Ahle, aliase: [], pv_monat: 1845, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_086, name: Gabelschlüssel, aliase: [], artikel: Schraubenschlüssel, pv_monat: 1770, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_094, name: Kettensäge, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_093, name: Winkel, aliase: [], pv_monat: 1485, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_130, name: Radkreuz, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_134, name: Amboss, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_009, name: Schraubendreher, aliase: [ Schraubenzieher ], artikel: Schraubenzieher, pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_010, name: Kreuzschlitzschraubendreher, aliase: [ Kreuzschraubenzieher, Kreuzschlitz ], artikel: Schraubenzieher, pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_011, name: Schlitzschraubendreher, aliase: [ Schlitzschraubenzieher ], artikel: Schraubenzieher, pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_146, name: Multifunktionswerkzeug, aliase: [ Dremel ], pv_monat: 1200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_012, name: Spannungsprüfer, aliase: [ Stromprüfer, Stromprufer, Phasenprufer, Spannungsprufer ], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_013, name: Phasenprüfer, aliase: [], artikel: Spannungsprüfer, pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_063, name: Edding, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_077, name: Bohrer, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_125, name: Vorschlaghammer, aliase: [], pv_monat: 1035, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_152, name: Machete, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_014, name: Hammer, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_015, name: Schleifpapier, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_097, name: Axt, aliase: [], pv_monat: 915, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_112, name: Handtacker, aliase: [ Tacker ], artikel: Heftklammer, pv_monat: 870, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_016, name: Rollgabelschlüssel, aliase: [ Engländer, Englander, Franzose, Rollgabelschlussel ], pv_monat: 855, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_017, name: Wasserwaage, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_018, name: Seitenschneider, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_019, name: Schere, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_084, name: Klebeband, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_020, name: Feile, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_074, name: Japansäge, aliase: [ Japansage ], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_138, name: Laubsäge, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_101, name: Winkelschleifer, aliase: [ Flex ], artikel: Trennschleifer, pv_monat: 750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_124, name: Beil, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_088, name: Hobel, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_089, name: Lineal, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_147, name: Multimeter, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_153, name: Elektrohobel, aliase: [], artikel: Hobel, pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_092, name: Taschenmesser, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_056, name: Crimpzange, aliase: [], artikel: Crimpen, pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_021, name: Stechbeitel, aliase: [], artikel: Beitel, pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_133, name: Reibahle, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_022, name: Maßband, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_154, name: Stemmeisen, aliase: [], artikel: Beitel, pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_023, name: Cuttermesser, aliase: [ Cutter, Teppichmesser ], artikel: Cutter (Messer), pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_106, name: Bohrhammer, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_024, name: Meißel, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_099, name: Kreissäge, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_114, name: Spitzhacke, aliase: [ Pickel ], artikel: Pickel (Werkzeug), pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_025, name: Wasserpumpenzange, aliase: [ Wapuza ], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_026, name: Handsäge, aliase: [ Handsage ], artikel: Säge, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_061, name: Zimmermannsbleistift, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_085, name: Säge, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_090, name: Schraubstock, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_095, name: Schaufel, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_027, name: Zimmermannshammer, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_041, name: Knarrenschlüssel, aliase: [ Ratsche, Knarre, Knarrenschlussel ], artikel: Ratsche, pv_monat: 450, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 06.01.11_087, name: Bohrmaschine, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_096, name: Spaten, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_105, name: Oberfräse, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_028, name: Rohrzange, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_066, name: Senklot, aliase: [], artikel: Lot (Messzeug), pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_109, name: Lötkolben, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_140, name: Kappsäge, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_029, name: Zange, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_107, name: Schlagbohrmaschine, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_071, name: Fäustel, aliase: [ Faustel ], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_073, name: Puksäge, aliase: [ Puksage ], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_144, name: Laser-Entfernungsmesser, aliase: [], artikel: Elektrooptische Entfernungsmessung, pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_030, name: Flachzange, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_031, name: Schlosserhammer, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_057, name: Gripzange, aliase: [], artikel: Feststellzange, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_075, name: Stichsäge, aliase: [ Stichsage ], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_126, name: Maurerkelle, aliase: [ Kelle ], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_032, name: Bügelsäge, aliase: [ Bugelsage ], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_033, name: Schraubzwinge, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_091, name: Pinsel, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_108, name: Heißklebepistole, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_113, name: Nagelpistole, aliase: [], artikel: Bolzensetzgerät, pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_053, name: Kneifzange, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_054, name: Beißzange, aliase: [], artikel: Kneifzange, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_131, name: Wagenheber, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_142, name: Stahlwolle, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_034, name: Spitzzange, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_081, name: Pinzette, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_149, name: Schweißgerät, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_150, name: Bolzenschneider, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_100, name: Bandsäge, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_035, name: Kombizange, aliase: [], artikel: Kombinationszange, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_068, name: Nageleisen, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_083, name: Isolierband, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_103, name: Exzenterschleifer, aliase: [], artikel: Schwingschleifer, pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_135, name: Schmiedehammer, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_076, name: Akkuschrauber, aliase: [], artikel: Bohrschrauber, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_120, name: Grabegabel, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_121, name: Mistgabel, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_139, name: Gehrungssäge, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_055, name: Abisolierzange, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_064, name: Anschlagwinkel, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_067, name: Schlagschnur, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_072, name: Schonhammer, aliase: [], artikel: Kunststoffhammer, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_132, name: Gewindeschneider, aliase: [], artikel: Schneideisen, pv_monat: 135, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_080, name: Splinttreiber, aliase: [], artikel: Durchtreiber, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_102, name: Schleifmaschine, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_110, name: Heißluftföhn, aliase: [ Heißluftpistole ], artikel: Heißluftgebläse, pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_127, name: Glättkelle, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_151, name: Blechschere, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_036, name: Metallsäge, aliase: [ Metallsage ], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_148, name: Abbruchhammer, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_111, name: Kartuschenpresse, aliase: [ Silikonpistole ], artikel: Kartuschenpistole, pv_monat: 75, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_037, name: Gummihammer, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 06.01.11_060, name: Malerrolle, aliase: [], artikel: Farbroller, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_104, name: Bandschleifer, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_117, name: Gartenschere, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_119, name: Heckenschere, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_137, name: Lochzange, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_038, name: Drahtbürste, aliase: [ Drahtburste ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_039, name: Kabelmesser, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_058, name: Rundzange, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_082, name: Ölkanne, aliase: [ Olkanne ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_118, name: Astschere, aliase: [], artikel: Baumschere, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_040, name: Entgrater, aliase: [], artikel: Rohrentgrater, pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.01.11_128, name: Fliesenschneider, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_042, name: Zollstock, aliase: [ Meterstab, Gliedermaßstab ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.01.11_043, name: Universalmesser, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.11_044, name: Fuchsschwanz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 06.01.11_045, name: Holzraspel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.11_046, name: Körner, aliase: [ Korner ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.01.11_047, name: Prüfschraubendreher, aliase: [ Prufschraubendreher ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.11_048, name: Bitsatz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.11_049, name: Bithalter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.11_050, name: Torxschraubendreher, aliase: [ Torx-Schraubenzieher ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.11_051, name: Bit-Schraubendreher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.01.11_052, name: Rohrschneider, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.01.11_059, name: Spachtel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.01.11_069, name: Brecheisen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.01.11_070, name: Kuhfuß, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.01.11_078, name: Senker, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.01.11_079, name: Durchschlag, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.01.11_098, name: Rechen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_115, name: Hacke, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_116, name: Harke, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_122, name: Sense, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_123, name: Sichel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_136, name: Nietzange, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_141, name: Schleifklotz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_143, name: Multitool, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.01.11_145, name: Kreuzlinienlaser, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

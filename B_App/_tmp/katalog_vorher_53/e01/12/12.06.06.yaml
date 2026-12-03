@@ -1,0 +1,106 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 12.06.06
+edition: "01"
+gruppe: "12"
+untergruppe: "12.06"
+frage: Nenne ein Kostüm oder eine Verkleidung zu Karneval oder Halloween.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-21
+    spiel: de
+    tag: 36
+status_katalog: Spremno
+quelle: 12 Kleidung, Schuhe & Mode - prosirena verzija.xlsx#12.06
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Nenne ein Kostüm oder eine Verkleidung zu Karneval oder Halloween.
+antworten:
+  - { code: 12.06.06_001, name: Hexe, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_002, name: Vampir, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_003, name: Geist, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_004, name: Zombie, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_005, name: Piratin, aliase: [], pv_monat: 13564, status: Neaktivno, pv_quelle: rang }
+  - { code: 12.06.06_006, name: Pirat, aliase: [ Piratin, Seeräuber, Seerauber ], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_007, name: Clown, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_008, name: Prinzessin, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_009, name: König, aliase: [ Konig ], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_010, name: Ritter, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_011, name: Zauberer, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_012, name: Fee, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_013, name: Engel, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_014, name: Teufel, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_015, name: Skelett, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_016, name: Superheld, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_017, name: Batman, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_018, name: Spider-Man, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_019, name: Cowboy, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_020, name: Indianer, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_021, name: Polizist, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_022, name: Feuerwehrmann, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_023, name: Astronaut, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 12.06.06_024, name: Alien, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_025, name: Mumie, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_026, name: Werwolf, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_027, name: Kürbis, aliase: [ Kurbis ], pv_monat: 172, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 12.06.06_028, name: Harlekin, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_029, name: Narr, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_030, name: Katze, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_031, name: Rotkäppchen, aliase: [ Rotkappchen ], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_032, name: Superman, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_033, name: Wonder Woman, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_034, name: Iron Man, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_035, name: Hulk, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_036, name: Joker, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_037, name: Harley Quinn, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_038, name: Harry Potter, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_039, name: Darth Vader, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_040, name: Stormtrooper, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_041, name: Prinzessin Leia, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_042, name: Super Mario, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_043, name: Luigi, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_044, name: Pikachu, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_045, name: Minion, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_046, name: Einhorn, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_047, name: Meerjungfrau, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_048, name: Dinosaurier, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_049, name: Löwe, aliase: [ Lowe ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_050, name: Tiger, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_051, name: Bär, aliase: [ Bar ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_052, name: Hase, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_053, name: Biene, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_054, name: Marienkäfer, aliase: [ Marienkafer ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_055, name: Schmetterling, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_056, name: Arzt, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_057, name: Krankenschwester, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_058, name: Pilot, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_059, name: Matrose, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_060, name: Kapitän, aliase: [ Kapitan ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_061, name: Gefangener, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_062, name: Sträfling, aliase: [ Strafling ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_063, name: Hippie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_064, name: Rockstar, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_065, name: Wikinger, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_066, name: Römer, aliase: [ Romer ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_067, name: Kleopatra, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_068, name: Pharao, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_069, name: Ninja, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_070, name: Samurai, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_071, name: Sensenmann, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_072, name: Gespenst, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_073, name: Frankenstein, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_074, name: Dracula, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_075, name: Nonne, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.06_076, name: Mönch, aliase: [ Monch ], pv_monat: 10, status: Aktivno, pv_quelle: rang }

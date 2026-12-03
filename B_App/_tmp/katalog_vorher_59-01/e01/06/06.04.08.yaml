@@ -1,0 +1,128 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 06.04.08
+edition: "01"
+gruppe: "06"
+untergruppe: "06.04"
+frage: Nenne ein Teil aus der Elektroinstallation.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 06 Handwerk, Bau & Renovierung - prosirena verzija.xlsx#06.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 7
+frage_quelle: Nenne ein Teil aus der Elektroinstallation.
+antworten:
+  - { code: 06.04.08_034, name: FI-Schutzschalter, aliase: [ RCD, FI, Fehlerstromschutzschalter ], artikel: Fehlerstrom-Schutzschalter, pv_monat: 10830, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_037, name: Fehlerstromschutzschalter, aliase: [], artikel: Fehlerstrom-Schutzschalter, pv_monat: 10830, pv_quelle: wiki, status: Neaktivno }
+  - { code: 06.04.08_032, name: Leitungsschutzschalter, aliase: [], pv_monat: 7350, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_033, name: Sicherungsautomat, aliase: [], artikel: Leitungsschutzschalter, pv_monat: 7350, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_057, name: Schmelzsicherung, aliase: [], pv_monat: 5625, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_059, name: NH-Sicherung, aliase: [], artikel: Schmelzsicherung, pv_monat: 5625, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_064, name: Relais, aliase: [], pv_monat: 4005, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_025, name: Installationsleitung, aliase: [], artikel: Kennzeichnung von Leitungen und Kabeln, pv_monat: 3420, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_082, name: Koaxialkabel, aliase: [], pv_monat: 2925, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_050, name: CEE-Steckdose, aliase: [], artikel: IEC 60309, pv_monat: 2775, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_061, name: SLS-Schalter, aliase: [], artikel: Selektiver Leitungsschutzschalter, pv_monat: 2190, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_052, name: Antennendose, aliase: [], artikel: Antennensteckdose, pv_monat: 2055, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_013, name: Wago-Klemme, aliase: [], artikel: WAGO, pv_monat: 1635, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 06.04.08_038, name: Zählerschrank, aliase: [ Zahlerschrank ], artikel: Stromzähler, pv_monat: 1545, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_044, name: Schutzleiter, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_083, name: Aderendhülse, aliase: [ Aderendhulse ], pv_monat: 1515, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_062, name: Stromstoßschalter, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_053, name: Stromzähler, aliase: [ Stromzahler ], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_001, name: Steckdose, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_100, name: Steckverbinder, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.04.08_087, name: Erdungsspieß, aliase: [], artikel: Erdung, pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_011, name: Lüsterklemme, aliase: [ Lusterklemme ], pv_monat: 1245, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_039, name: Sicherungskasten, aliase: [ Stromkasten ], artikel: Elektrischer Verteiler, pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_040, name: Verteilerkasten, aliase: [], artikel: Elektrischer Verteiler, pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_041, name: Unterverteilung, aliase: [], artikel: Elektrischer Verteiler, pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_036, name: RCBO, aliase: [], pv_monat: 1215, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_023, name: Kabel, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_056, name: Überspannungsschutz, aliase: [ Uberspannungsschutz ], pv_monat: 1065, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_099, name: Stromkabel, aliase: [], artikel: Kabel, pv_monat: 1050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.04.08_054, name: Hutschiene, aliase: [], artikel: Tragschiene, pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_046, name: Potentialausgleichsschiene, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_071, name: Rauchmelder, aliase: [], artikel: Brandmelder, pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_009, name: Bewegungsmelder, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_010, name: Präsenzmelder, aliase: [ Prasenzmelder ], artikel: Bewegungsmelder, pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_016, name: Reihenklemme, aliase: [], artikel: Klemme (Elektrotechnik), pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_017, name: Abzweigdose, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_018, name: Verteilerdose, aliase: [], artikel: Abzweigdose, pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_005, name: Kreuzschalter, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_031, name: Kabelbinder, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_084, name: Kabelschuh, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_043, name: Sammelschiene, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_006, name: Serienschalter, aliase: [], artikel: Serienschaltung, pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_091, name: Draht, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.04.08_004, name: Wechselschalter, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_008, name: Dimmer, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 06.04.08_079, name: Erdkabel, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_098, name: Schaltkasten, aliase: [], artikel: Schaltschrank, pv_monat: 345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.04.08_003, name: Lichtschalter, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_094, name: Dose, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.04.08_086, name: Zugentlastung, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_097, name: Klingel, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.04.08_027, name: Leerrohr, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_066, name: Zeitschaltuhr, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_067, name: Klingeltrafo, aliase: [], artikel: Klingeltransformator, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_085, name: Kabelverschraubung, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_021, name: Hohlwanddose, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_028, name: Wellrohr, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_029, name: Kabelkanal, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_070, name: Gegensprechanlage, aliase: [], artikel: Sprechanlage, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_076, name: Wippe, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_101, name: Schutzschalter, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.04.08_102, name: Hauptsicherung, aliase: [], artikel: Hauptschalter (Eisenbahn), pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.04.08_042, name: Klemmleiste, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_022, name: Aufputzdose, aliase: [], artikel: Auf Putz, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_019, name: Gerätedose, aliase: [ Geratedose ], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_020, name: Unterputzdose, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_060, name: Hauptschalter, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_030, name: Kabelschelle, aliase: [], artikel: Nagelschelle, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_069, name: Türgong, aliase: [ Turgong ], artikel: Hausrufanlage, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_081, name: Datenkabel, aliase: [], artikel: Datenleitung, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.04.08_002, name: Schuko-Steckdose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.08_007, name: Taster, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.04.08_012, name: Dosenklemme, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.08_014, name: Verbindungsklemme, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.08_015, name: Hebelklemme, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.08_024, name: NYM-Leitung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.08_026, name: Aderleitung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.08_035, name: RCD, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 06.04.08_045, name: Erdungsklemme, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.08_047, name: Deckenanschlussdose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.08_048, name: Leuchtenklemme, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.08_049, name: Drehstromsteckdose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.08_051, name: Netzwerkdose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.08_055, name: Phasenschiene, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.08_058, name: Neozed-Sicherung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.08_063, name: Eltako, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.08_065, name: Schütz, aliase: [ Schutz ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.04.08_068, name: Klingeltaster, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.08_072, name: Herdanschlussdose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.08_073, name: Feuchtraumsteckdose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.08_074, name: USB-Steckdose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.08_075, name: Rahmen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.04.08_077, name: Abdeckrahmen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.08_078, name: Blindabdeckung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.08_080, name: NYY-Kabel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.04.08_088, name: Schalter, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.04.08_089, name: Stecker, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.04.08_090, name: Leitung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.04.08_092, name: Sicherung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.04.08_093, name: Klemme, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.04.08_095, name: Verteiler, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.04.08_096, name: Fassung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

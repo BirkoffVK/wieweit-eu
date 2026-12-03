@@ -1,0 +1,82 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 17.02.09
+edition: "01"
+gruppe: "17"
+untergruppe: "17.02"
+frage: Was isst man typischerweise auf einem Volksfest im Festzelt?
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 17 Traditionen, Feste & Jahreszeiten - prosirena verzija.xlsx#17.02
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Was isst man typischerweise auf einem Volksfest im Festzelt?
+antworten:
+  - { code: 17.02.09_001, name: Brathendl, aliase: [ Hendl, Brathähnchen, Hähnchen ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_002, name: Hendl, aliase: [], pv_monat: 24600, status: Neaktivno, pv_quelle: rang }
+  - { code: 17.02.09_003, name: Schweinshaxe, aliase: [ Haxn ], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_004, name: Bratwurst, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_005, name: Weißwurst, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_006, name: Brezel, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_007, name: Obazda, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_008, name: Leberkäse, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_009, name: Kartoffelsalat, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_010, name: Sauerkraut, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_011, name: Knödel, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_012, name: Käsespätzle, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_013, name: Schupfnudeln, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_014, name: Pommes frites, aliase: [ Pommes, Fritten ], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_015, name: Currywurst, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_016, name: Haxn, aliase: [], pv_monat: 1529, status: Neaktivno, pv_quelle: rang }
+  - { code: 17.02.09_017, name: Wurstsalat, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_018, name: Brotzeitbrett, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_019, name: Schweinebraten, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_020, name: Spare Ribs, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_021, name: Steckerlfisch, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 17.02.09_022, name: Schmalzbrot, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_023, name: Radieschen, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_024, name: Radi, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_025, name: Krautsalat, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_026, name: Bierkäse, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 17.02.09_027, name: Wiener Schnitzel, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_028, name: Flammkuchen, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_029, name: Zwiebelkuchen, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_030, name: Ochsenbraten, aliase: [ Ochs am Spieß ], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_031, name: Entenbraten, aliase: [ Ente ], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_032, name: Gänsebraten, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_033, name: Krustenbraten, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_034, name: Sauerbraten, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_035, name: Gulasch, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_036, name: Maultaschen, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_037, name: Göckele, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_038, name: Bockwurst, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_039, name: Krakauer, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_040, name: Nürnberger Rostbratwürste, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_041, name: Frikadelle, aliase: [ Fleischpflanzerl ], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_042, name: Käsewürfel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_043, name: Emmentaler, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_044, name: Butterbrezel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_045, name: Laugenstange, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_046, name: Bauernbrot, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_047, name: Semmelknödel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_048, name: Kartoffelknödel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_049, name: Blaukraut, aliase: [ Rotkohl ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_050, name: Kaiserschmarrn, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_051, name: Apfelstrudel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_052, name: Dampfnudel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_053, name: Germknödel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_054, name: Ausgezogene, aliase: [ Kiachl ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_055, name: Lebkuchenherz, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.02.09_056, name: Gebrannte Mandeln, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

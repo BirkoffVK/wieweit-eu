@@ -1,0 +1,70 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 07.03.09
+edition: "01"
+gruppe: "07"
+untergruppe: "07.03"
+frage: Nenne eine Stufe oder einen Titel im Handwerk.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 07 Berufe & Arbeitswelt - prosirena verzija.xlsx#07.03
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 8
+frage_quelle: Nenne eine Stufe oder einen Titel im Handwerk.
+antworten:
+  - { code: 07.03.09_001, name: Lehrling, aliase: [ Azubi ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_002, name: Auszubildender, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_003, name: Geselle, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_004, name: Meister, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_005, name: Handwerksmeister, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_006, name: Altgeselle, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 07.03.09_007, name: Junggeselle, aliase: [], pv_monat: 9120, status: Neaktivno, pv_quelle: rang, jackpot: true }
+  - { code: 07.03.09_008, name: Meisterschüler, aliase: [ Meisterschuler ], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_009, name: Ausbildungsmeister, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_010, name: Werkmeister, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_011, name: Obermeister, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_012, name: Lehrmeister, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_013, name: Meisteranwärter, aliase: [ Meisteranwarter ], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_014, name: Inhaber, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_015, name: Betriebsleiter, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_016, name: Vorarbeiter, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_017, name: Praktikant, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_018, name: Helfer, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_019, name: Handwerkshelfer, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_020, name: Facharbeiter, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_021, name: Facharbeiterin, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_022, name: Monteur, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_023, name: Obermonteur, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_024, name: Kolonnenführer, aliase: [ Kolonnenfuhrer ], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_025, name: Polier, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_026, name: Werkpolier, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_027, name: Techniker, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_028, name: Staatlich geprüfter Techniker, aliase: [ Staatlich geprufter Techniker ], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_029, name: Betriebswirt des Handwerks, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_030, name: Bachelor Professional, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_031, name: Master Professional, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_032, name: Innungsmeister, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_033, name: Kreishandwerksmeister, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_034, name: Landesinnungsmeister, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_035, name: Zunftmeister, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_036, name: Wandergeselle, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_037, name: Werkstattleiter, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_038, name: Ausbilder, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_039, name: Geschäftsführer, aliase: [ Geschaftsfuhrer ], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_040, name: Handwerkskammerpräsident, aliase: [ Handwerkskammerprasident ], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_041, name: Prüfungsmeister, aliase: [ Prufungsmeister ], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_042, name: Fremdgeschäftsführer, aliase: [ Fremdgeschaftsfuhrer ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_043, name: Juniorchef, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.09_044, name: Seniorchef, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

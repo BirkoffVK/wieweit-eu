@@ -1,0 +1,76 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 15.05.10
+edition: "01"
+gruppe: "15"
+untergruppe: "15.05"
+frage: Nenne ein Verkehrsmittel für den Schulweg.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 15 Schule, Spiele & Kindheit - prosirena verzija.xlsx#15.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne ein Verkehrsmittel für den Schulweg.
+antworten:
+  - { code: 15.05.10_006, name: Straßenbahn, aliase: [], pv_monat: 4455, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.10_007, name: U-Bahn, aliase: [], pv_monat: 4395, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.10_011, name: Auto, aliase: [], artikel: Automobil, pv_monat: 4380, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.10_008, name: S-Bahn, aliase: [], pv_monat: 3780, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.10_002, name: Fahrrad, aliase: [], pv_monat: 3270, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.10_018, name: Motorrad, aliase: [], pv_monat: 2670, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.10_017, name: Mofa, aliase: [], pv_monat: 2310, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.10_016, name: Moped, aliase: [], pv_monat: 1740, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.10_027, name: E-Bike, aliase: [ Pedelec ], pv_monat: 1710, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.10_036, name: Stadtbahn, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.10_046, name: Schiff, aliase: [ Boot ], pv_monat: 1710, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.10_020, name: Taxi, aliase: [], pv_monat: 1545, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.10_015, name: E-Scooter, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.10_022, name: Fähre, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.10_030, name: BMX, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.10_023, name: Seilbahn, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 15.05.10_029, name: Mountainbike, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.10_044, name: Motorroller, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.10_038, name: Regionalexpress, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.10_009, name: Regionalbahn, aliase: [], pv_monat: 945, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.10_025, name: Skateboard, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.10_045, name: Leichtkraftrad, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.10_021, name: Rikscha, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Neaktivno, jackpot: true }
+  - { code: 15.05.10_039, name: Dreirad, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.10_013, name: Tretroller, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.10_034, name: Kleinbus, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.10_042, name: Rollschuhe, aliase: [], artikel: Rollschuh, pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.10_043, name: Einrad, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.10_003, name: Schulbus, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.10_028, name: Lastenfahrrad, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.10_032, name: Stadtbus, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.10_024, name: Inlineskates, aliase: [], artikel: Inlineskate, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.10_041, name: Waveboard, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.10_005, name: Regionalbus, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.10_047, name: Klapprad, aliase: [], artikel: Faltrad, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.10_033, name: Rufbus, aliase: [], artikel: ÖPNV-Sonderformen, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.10_004, name: Linienbus, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.10_012, name: Elterntaxi, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.10_019, name: Fahrgemeinschaft, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Neaktivno }
+  - { code: 15.05.10_001, name: Zu Fuß, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 15.05.10_010, name: Zug, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.05.10_014, name: Roller, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.05.10_026, name: Laufrad, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.05.10_031, name: Bus, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.05.10_035, name: Tram, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.05.10_037, name: Schwebebahn, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.05.10_040, name: Longboard, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.05.10_048, name: Schulshuttle, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.05.10_049, name: Bahn, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.05.10_050, name: Scooter, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

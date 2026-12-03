@@ -120,6 +120,8 @@ export default function Karte({
     viewBox = rahmen((minX + maxX) / 2, (minY + maxY) / 2, Math.max(maxX - minX, (maxY - minY) * SEITE), K);
   }
 
+  // 2. 12. 2026 (Kresimir): kod bliskog zuma (kamera „folgt“) natpisi manji nego točke i crte – inače su ogromni i odrezani
+  const ls = zoom ? 0.42 : s;
   const beschriften = new Set<string>([...vonIds, ...nachIds, ...naPfadu]);
   const links = (o: { x: number; y: number; id: string }) =>
     netz.orte.some((q) => q.id !== o.id && beschriften.has(q.id) && q.x > o.x && q.x - o.x < 90 && Math.abs(q.y - o.y) < 15);
@@ -213,10 +215,10 @@ export default function Karte({
             <circle cx={o.x} cy={o.y} r={r} style={{ strokeWidth: (auf || istVon || istNach ? 3 : 1.5) * s }} />
             {beschriften.has(o.id) && (
               <text
-                x={l ? o.x - (r + 5 * s) : o.x + r + 5 * s}
-                y={o.y + 5 * s}
+                x={l ? o.x - (r + 5 * ls) : o.x + r + 5 * ls}
+                y={o.y + 5 * ls}
                 textAnchor={l ? "end" : "start"}
-                style={{ fontSize: (gew ? 19 : 16) * s, strokeWidth: 4 * s }}
+                style={{ fontSize: (gew ? 19 : 16) * ls, strokeWidth: 4 * ls }}
               >
                 {o.name}
               </text>

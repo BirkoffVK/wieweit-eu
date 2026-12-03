@@ -1,0 +1,122 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 24.03.10
+edition: "01"
+gruppe: "24"
+untergruppe: "24.03"
+frage: Nenne eine Textsorte im Alltag.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 24 Sprache, Literatur & Redewendungen - prosirena verzija.xlsx#24.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne eine Textsorte im Alltag.
+antworten:
+  - { code: 24.03.10_002, name: E-Mail, aliase: [], pv_monat: 4665, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.10_030, name: Gedicht, aliase: [], artikel: Lyrik, pv_monat: 3090, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.10_075, name: Märchen, aliase: [], pv_monat: 2850, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.10_031, name: Geschichte, aliase: [], pv_monat: 2730, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.10_072, name: Krankmeldung, aliase: [], artikel: Arbeitsunfähigkeitsbescheinigung, pv_monat: 1605, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.10_045, name: Menükarte, aliase: [], artikel: Speisekarte, pv_monat: 1545, pv_quelle: wiki, status: Neaktivno }
+  - { code: 24.03.10_046, name: Speisekarte, aliase: [ Menükarte ], pv_monat: 1545, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.10_003, name: SMS, aliase: [], artikel: Short Message Service, pv_monat: 1365, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.10_032, name: Erzählung, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.10_012, name: Zeitungsartikel, aliase: [], artikel: Zeitung, pv_monat: 1155, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.10_029, name: Rezension, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.10_019, name: Postkarte, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.10_066, name: Gebet, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.10_020, name: Rechnung, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.10_076, name: Witz, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.10_064, name: Urkunde, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.10_094, name: Petition, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.10_093, name: To-do-Liste, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.10_074, name: Tagebuch, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.10_006, name: Bedienungsanleitung, aliase: [ Gebrauchsanweisung ], artikel: Gebrauchsanleitung, pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.10_027, name: Gebrauchsanweisung, aliase: [], artikel: Gebrauchsanleitung, pv_monat: 720, pv_quelle: wiki, status: Neaktivno }
+  - { code: 24.03.10_042, name: Anleitung, aliase: [], artikel: Gebrauchsanleitung, pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.10_034, name: Interview, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.10_001, name: Brief, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.10_022, name: Vertrag, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.10_055, name: Reportage, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.10_080, name: Nachruf, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.10_073, name: Steckbrief, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.10_083, name: Plakat, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.10_071, name: Entschuldigung, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.10_050, name: Quittung, aliase: [ Kassenbon ], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.10_053, name: Nachricht, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.10_067, name: Predigt, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.10_009, name: Notiz, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.10_033, name: Rede, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.10_052, name: Wetterbericht, aliase: [], artikel: Wettervorhersage, pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.10_068, name: Bescheid, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.10_015, name: Bewerbung, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.10_078, name: Slogan, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.10_037, name: Pressemitteilung, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.10_048, name: Fahrplan, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.10_051, name: Lieferschein, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.10_069, name: Kontoauszug, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.10_077, name: Songtext, aliase: [], artikel: Liedtext, pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.10_058, name: Todesanzeige, aliase: [ Traueranzeige ], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.10_087, name: Inhaltsangabe, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.10_088, name: Zusammenfassung, aliase: [], artikel: Inhaltsangabe, pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.10_062, name: Broschüre, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.10_070, name: Anschreiben, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.10_023, name: Kündigung, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.10_026, name: Formular, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.10_079, name: Schlagzeile, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.10_047, name: Stundenplan, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.10_057, name: Leserbrief, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.10_060, name: Stellenanzeige, aliase: [], artikel: Stellenausschreibung, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.10_049, name: Beipackzettel, aliase: [ Packungsbeilage ], artikel: Packungsbeilage, pv_monat: 135, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 24.03.10_007, name: Einkaufsliste, aliase: [], artikel: Einkaufszettel, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.10_038, name: Liebesbrief, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.10_059, name: Kontaktanzeige, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.10_082, name: Weihnachtskarte, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.10_018, name: Glückwunschkarte, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.10_044, name: Warnhinweis, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 24.03.10_081, name: Geburtstagskarte, aliase: [], artikel: Glückwunschkarte, pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.10_085, name: Hausordnung, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 24.03.10_025, name: Antrag, aliase: [], artikel: Antragsrecht, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.10_043, name: Checkliste, aliase: [], artikel: Fragenkatalog, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.10_014, name: Werbetext, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.03.10_004, name: Chatnachricht, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.03.10_005, name: Rezept, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.10_008, name: Tagebucheintrag, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.03.10_010, name: Protokoll, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.10_011, name: Bericht, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.10_013, name: Anzeige, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.10_016, name: Lebenslauf, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.10_017, name: Einladung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.10_021, name: Mahnung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 24.03.10_024, name: Beschwerdebrief, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.03.10_028, name: Kommentar, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.10_035, name: Blogbeitrag, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.03.10_036, name: Social-Media-Post, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.03.10_039, name: Memo, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.10_040, name: Merkblatt, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.10_041, name: Leitfaden, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.10_054, name: Meldung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.10_056, name: Glosse, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.10_061, name: Flyer, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.10_063, name: Zeugnis, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.03.10_065, name: WhatsApp-Nachricht, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 24.03.10_084, name: AGB, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 24.03.10_086, name: Produktbeschreibung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 24.03.10_089, name: Aufsatz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 24.03.10_090, name: Referat, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 24.03.10_091, name: Hausarbeit, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 24.03.10_092, name: Vortrag, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 24.03.10_095, name: Tweet, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 24.03.10_096, name: Bewertung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

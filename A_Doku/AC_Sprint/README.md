@@ -32,6 +32,13 @@ Claude u projektu piše sprint dokumente i vodi stanje. Zatvoreni test (`41_Test
 | 49 | Završna UX korekcija i odluka „ide / ne ide“ (ulaz: dnevnik 42) | `49_Sprint_Zavrsna_UX_korekcija.md` | 34 | – |
 | 50 | SEO, privatnost, sigurnost i operativa (+ Google verifikacija; `auth.wieweit.com` ✅ 28. 11.) | `50_Sprint_SEO_Privatnost_Operativa.md` | 35 | – |
 | 51 | Migracija, QA i lansiranje (+ novi projekt; Supabase Pro ✅ 28. 11.) | `51_Sprint_Migracija_QA_Lansiranje.md` | 36 | – |
+| 52 | Mod za učenje jezika (Lernen): 5.814 pojmova de/hr/en u bazi, linije, Kontrolni kolodvor, Brojevi; metoda novih jezika (Haiku) | `52_Sprint_Mod_Ucenja_Jezika.md` | novo – 1. 12. | modul objavljen 1. 12.; sadržaj de/hr/en u Supabaseu 2. 12.; es-ES čeka odluku |
+| 53 | Nadopuna pitanja za vožnje (Katalog e01; duell-master se ne dira) | `53_Sprint_Nadopuna_pitanja_voznji.md` | novo – 1. 12. | u tijeku (čeka kraj Wikipedia dohvata, `npm run pruefen`) |
+| 54 | Prostorna pripadnost pitanja (svijet / kontinent / regija / zemlja) | `54_Sprint_Prostorna_pripadnost_pitanja.md` | novo – 1. 12. | klasifikacija 1.642 pitanja gotova; 23 nova pitanja nakon Wikipedia dohvata |
+| 56 | Sučelje glavne igre po zlatnim pravilima: temelj (varijable, 44 px), zajednički elementi kao u adminu, ekrani, tekst, vizualni pregled | `56_Sprint_Sucelje_zlatna_pravila.md` | novo – 2. 12. | 56-01/02 izvedeni; 56-03, 56-04 dio 1, 56-05a izvedeni 2. 12.; **56-04 dio 2 (kartica, odjeljak, pločice) i 56-05 Lernen/Erfolge izvedeni 3. 12.** – čeka build + deploy; Statistik/Freunde/Duell nakon objave po snimkama |
+| 57 | Karte za Hrvatsku (5 regija, otoci kao pruge, ~81 kolodvor) pa UK – nove glavne igre `hr` i `gb` | `57_Sprint_Karte_Hrvatska_UK.md` | novo – 2. 12. | dokument 2. 12.; nakon 56 |
+| 59 | Katalog pitanja u bazi: ed_01 (pv: fehlt = 1, mehrdeutig – Claudeova procjena) + ed_02 (23 nova pitanja S54), njemački master; rijetkost, odabir i sastavljanje dana u bazi; igra čita bazu | `59_Sprint_Katalog_u_bazi.md` | novo – 3. 12. | plan 3. 12.; **59-01 ✅ 59-02 ✅ 3. 12.** – čeka `pageviews --edition 02`; otvorena pitanja odj. 4 prije 59-03 |
+| 58 | Kraj vožnje otvara Fahrtenbuch (otvoren + pomak na njega) | `58_Sprint_Kraj_voznje_Fahrtenbuch.md` | novo – 2. 12. | ✅ izvedeno 2. 12. (lokalno provjereno; čeka build + deploy) |
 
 Strateške odluke 28. 11.: `../AA_Strategija/odluke_2026-11-28_jezici_abo_domene_prijava.md`. Stari dokumenti 33–36 i stari 43 (Weiche) su u `_tmp/vor_2026-11-28/`.
 U tablicama niže brojevi 25-0, 33–36, 43 su **stari** (zapis).

@@ -1,0 +1,113 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 17.01.01
+edition: "01"
+gruppe: "17"
+untergruppe: "17.01"
+frage: Was isst, trinkt oder kauft man auf einem deutschen Weihnachtsmarkt?
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 17 Traditionen, Feste & Jahreszeiten - prosirena verzija.xlsx#17.01
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Was isst, trinkt oder kauft man auf einem deutschen Weihnachtsmarkt?
+antworten:
+  - { code: 17.01.01_010, name: Maroni, aliase: [ Heiße Maronen, Maronen, Esskastanien ], artikel: Edelkastanie, pv_monat: 16980, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 17.01.01_039, name: Grünkohl, aliase: [], pv_monat: 10410, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_009, name: Spekulatius, aliase: [], pv_monat: 8640, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_005, name: Lebkuchen, aliase: [], pv_monat: 8175, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_049, name: Lebkuchenherz, aliase: [], artikel: Lebkuchen, pv_monat: 8175, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_086, name: Lebkuchenmann, aliase: [], artikel: Lebkuchen, pv_monat: 8175, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.01.01_072, name: Tee, aliase: [], pv_monat: 7080, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_076, name: Magenbrot, aliase: [], pv_monat: 6360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.01.01_043, name: Schupfnudeln, aliase: [], artikel: Schupfnudel, pv_monat: 5970, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_040, name: Flammkuchen, aliase: [], pv_monat: 5655, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_021, name: Feuerzangenbowle, aliase: [], pv_monat: 5625, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_006, name: Stollen, aliase: [ Christstollen, Weihnachtsstollen ], artikel: Stollen (Gebäck), pv_monat: 5490, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 17.01.01_007, name: Christstollen, aliase: [], artikel: Stollen (Gebäck), pv_monat: 5490, pv_quelle: wiki, status: Neaktivno }
+  - { code: 17.01.01_017, name: Churros, aliase: [], artikel: Churro, pv_monat: 5295, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_035, name: Currywurst, aliase: [], pv_monat: 5025, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_050, name: Printen, aliase: [], artikel: Aachener Printen, pv_monat: 4395, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_038, name: Champignons, aliase: [ Knoblauchchampignons ], pv_monat: 4185, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_031, name: Honig, aliase: [], pv_monat: 4035, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 17.01.01_067, name: Herrnhuter Stern, aliase: [], pv_monat: 3960, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_051, name: Baumstriezel, aliase: [], pv_monat: 3735, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_075, name: Pommes, aliase: [], artikel: Pommes frites, pv_monat: 3735, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.01.01_059, name: Met, aliase: [ Honigwein ], pv_monat: 3690, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_002, name: Glühwein, aliase: [], pv_monat: 3105, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_001, name: Bratwurst, aliase: [], pv_monat: 3030, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_058, name: Jagertee, aliase: [], pv_monat: 2925, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_083, name: Kakao, aliase: [], pv_monat: 2820, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.01.01_070, name: Seife, aliase: [], pv_monat: 2715, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_012, name: Reibekuchen, aliase: [ Kartoffelpuffer, Reiberdatschi ], artikel: Kartoffelpuffer, pv_monat: 2565, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_013, name: Kartoffelpuffer, aliase: [], pv_monat: 2565, pv_quelle: wiki, status: Neaktivno }
+  - { code: 17.01.01_044, name: Käsespätzle, aliase: [], pv_monat: 2505, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_073, name: Marmelade, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_023, name: Kerzen, aliase: [], artikel: Kerze, pv_monat: 1845, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_055, name: Popcorn, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_003, name: Kinderpunsch, aliase: [], artikel: Punsch, pv_monat: 1590, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_020, name: Punsch, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_028, name: Weihnachtskrippe, aliase: [], pv_monat: 1560, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_071, name: Gewürze, aliase: [], artikel: Gewürz, pv_monat: 1425, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_027, name: Nussknacker, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_015, name: Crêpes, aliase: [], artikel: Crêpe, pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_066, name: Weihnachtspyramide, aliase: [], pv_monat: 1245, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_025, name: Räuchermännchen, aliase: [], artikel: Räuchermann, pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_008, name: Plätzchen, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_046, name: Erbsensuppe, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_014, name: Waffeln, aliase: [], artikel: Waffel, pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_053, name: Mutzenmandeln, aliase: [], artikel: Mutzenmandel, pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_087, name: Süßigkeiten, aliase: [], artikel: Süßware, pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.01.01_082, name: Schmuck, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.01.01_016, name: Schmalzkuchen, aliase: [], artikel: Schmalzgreben, pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_054, name: Zuckerwatte, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_019, name: Heiße Schokolade, aliase: [], artikel: Kakao (Getränk), pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_045, name: Gulaschsuppe, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_081, name: Spielzeug, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.01.01_079, name: Fischbrötchen, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.01.01_056, name: Eierpunsch, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_004, name: Gebrannte Mandeln, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_029, name: Handschuhe, aliase: [], artikel: Handschuh, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_030, name: Mütze, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_062, name: Schal, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_047, name: Bratapfel, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_078, name: Zimtsterne, aliase: [], artikel: Zimtstern, pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.01.01_052, name: Quarkbällchen, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_061, name: Glühbier, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_024, name: Weihnachtsdekoration, aliase: [], pv_monat: 105, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_033, name: Holzspielzeug, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.01_011, name: Heiße Maronen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 17.01.01_018, name: Schokofrüchte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.01.01_022, name: Baumschmuck, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.01.01_026, name: Schwibbogen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 17.01.01_032, name: Weihnachtssterne, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.01.01_034, name: Christbaumkugeln, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.01.01_036, name: Krakauer, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.01.01_037, name: Flammlachs, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.01.01_041, name: Langos, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.01.01_042, name: Raclettebrot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.01.01_048, name: Liebesapfel, aliase: [ Kandierter Apfel ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.01.01_057, name: Lumumba, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.01.01_060, name: Heißer Apfelsaft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.01.01_063, name: Wollsocken, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.01.01_064, name: Lammfellhausschuhe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.01.01_065, name: Bienenwachskerzen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.01.01_068, name: Strohsterne, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.01.01_069, name: Räucherkerzen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.01.01_074, name: Glühweintasse, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.01.01_077, name: Dominosteine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 17.01.01_080, name: Steak im Brötchen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 17.01.01_084, name: Strickwaren, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 17.01.01_085, name: Töpferwaren, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

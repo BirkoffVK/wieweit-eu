@@ -1,0 +1,86 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 18.06.01
+edition: "01"
+gruppe: "18"
+untergruppe: "18.06"
+frage: Nenne einen Begriff aus den Fußballregeln.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 18 Fußball – Vereine, Stadien & Legenden - prosirena verzija.xlsx#18.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne einen Begriff aus den Fußballregeln.
+antworten:
+  - { code: 18.06.01_001, name: Abseits, aliase: [], artikel: Abseitsregel, pv_monat: 3060, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.01_040, name: Passives Abseits, aliase: [], artikel: Abseitsregel, pv_monat: 3060, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.01_060, name: Spielfeld, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.06.01_057, name: Seitenaus, aliase: [], artikel: Fußballregeln, pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.01_058, name: Toraus, aliase: [], artikel: Fußballregeln, pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.01_010, name: Rote Karte, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.01_017, name: Elfmeterschießen, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.01_023, name: Strafraum, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.01_039, name: Mauer, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.01_059, name: Schiedsrichter, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.06.01_002, name: Elfmeter, aliase: [ Strafstoß ], artikel: Strafstoß, pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.01_008, name: Strafstoß, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Neaktivno }
+  - { code: 18.06.01_011, name: Gelb-Rote Karte, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.01_051, name: Auswärtstorregel, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.01_009, name: Gelbe Karte, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.01_027, name: Auswechslung, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.01_029, name: Platzverweis, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.01_003, name: Freistoß, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.01_020, name: Indirekter Freistoß, aliase: [], artikel: Freistoß, pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.01_021, name: Direkter Freistoß, aliase: [], artikel: Freistoß, pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.01_033, name: Notbremse, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 18.06.01_032, name: Rückpassregel, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 18.06.01_022, name: Torraum, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.01_007, name: Abstoß, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.01_015, name: Nachspielzeit, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.01_004, name: Eckstoß, aliase: [ Ecke, Eckball ], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.01_034, name: Eigentor, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.01_053, name: Schiedsrichterassistent, aliase: [ Linienrichter ], artikel: Linienrichter, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.01_006, name: Anstoß, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.01_012, name: Handspiel, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.01_013, name: Foulspiel, aliase: [], artikel: Foul, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.01_019, name: Schiedsrichterball, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.01_031, name: Torlinientechnik, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.01_037, name: Halbzeit, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.01_042, name: Taktisches Foul, aliase: [], artikel: Foul, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.01_050, name: Spielabbruch, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.01_054, name: Vierter Offizieller, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.01_030, name: VAR, aliase: [ Videobeweis, Video Assistant Referee ], artikel: Videobeweis, pv_monat: 75, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 18.06.01_036, name: Abpfiff, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.01_055, name: Coachingzone, aliase: [], artikel: Technische Zone, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.01_024, name: Torlinie, aliase: [], artikel: Liste der Torspielarten, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.01_035, name: Anpfiff, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.01_005, name: Einwurf, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 18.06.01_014, name: Vorteil, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 18.06.01_016, name: Verlängerung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 18.06.01_018, name: Abseitspfiff, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.06.01_025, name: Torauslinie, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.06.01_026, name: Seitenlinie, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 18.06.01_028, name: Verwarnung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 18.06.01_038, name: Seitenwechsel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 18.06.01_041, name: Aktives Abseits, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.06.01_043, name: Tätlichkeit, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 18.06.01_044, name: Grobes Foulspiel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.06.01_045, name: Schwalbe, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 18.06.01_046, name: Zeitspiel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 18.06.01_047, name: Dreifachbestrafung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.06.01_048, name: Sechs-Sekunden-Regel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.06.01_049, name: Doppelberührung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.06.01_052, name: Fairplay, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 18.06.01_056, name: Tor, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }

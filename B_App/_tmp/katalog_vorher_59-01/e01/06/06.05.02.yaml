@@ -1,0 +1,145 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 06.05.02
+edition: "01"
+gruppe: "06"
+untergruppe: "06.05"
+frage: Was sieht man auf einer abgesperrten Baustelle im Freien?
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-11-29
+    spiel: de
+    tag: 14
+status_katalog: Spremno
+quelle: 06 Handwerk, Bau & Renovierung - prosirena verzija.xlsx#06.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Was sieht man auf einer abgesperrten Baustelle im Freien?
+antworten:
+  - { code: 06.05.02_103, name: Erde, aliase: [], pv_monat: 23790, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.02_100, name: Stahl, aliase: [], pv_monat: 6225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.02_106, name: Zement, aliase: [], pv_monat: 5295, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.02_043, name: Beton, aliase: [], pv_monat: 3885, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_010, name: Lkw, aliase: [], artikel: Lastkraftwagen, pv_monat: 3330, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_099, name: Holz, aliase: [], pv_monat: 2640, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.02_085, name: Spundwand, aliase: [], pv_monat: 1860, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_087, name: Sand, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.02_112, name: Polier, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.02_005, name: Bagger, aliase: [], pv_monat: 1605, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_044, name: Mörtel, aliase: [ Mortel ], pv_monat: 1485, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_006, name: Kran, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_008, name: Radlader, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_113, name: Kranführer, aliase: [], artikel: Kran, pv_monat: 1350, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.02_080, name: Kompressor, aliase: [], artikel: Verdichter, pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_012, name: Muldenkipper, aliase: [], pv_monat: 1275, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_114, name: Verkehrsschild, aliase: [], artikel: Verkehrszeichen, pv_monat: 1260, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.02_009, name: Planierraupe, aliase: [ Bulldozer, Raupe ], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_104, name: Kies, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.02_078, name: Gabelstapler, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_042, name: Werkzeug, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_039, name: Dachziegel, aliase: [ Dachpfanne ], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_108, name: Hammer, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.02_035, name: Baustahl, aliase: [], pv_monat: 945, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_066, name: Silo, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_023, name: Bauhelm, aliase: [], artikel: Helm, pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_017, name: Container, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_052, name: Betonschalung, aliase: [], artikel: Schalung (Beton), pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_089, name: Helm, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.02_034, name: Bewehrung, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_007, name: Turmdrehkran, aliase: [ Baukran ], artikel: Turmkran, pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_020, name: Toilettencontainer, aliase: [], artikel: Mobile Toilettenkabine, pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_021, name: Dixi-Klo, aliase: [ Dixi, Baustellenklo, Baustellentoilette ], artikel: Mobile Toilettenkabine, pv_monat: 660, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 06.05.02_045, name: Schubkarre, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_095, name: Maurer, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.02_059, name: Leitkegel, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_105, name: Schotter, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.02_004, name: Baustellenschild, aliase: [], artikel: Baustellenschild (Deutschland), pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_069, name: Bautafel, aliase: [], artikel: Baustellenschild (Deutschland), pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_070, name: Bauschild, aliase: [], artikel: Baustellenschild (Deutschland), pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_032, name: Fundament, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_110, name: Arbeiter, aliase: [], pv_monat: 525, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.02_079, name: Stromaggregat, aliase: [], artikel: Stromerzeugungsaggregat, pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_090, name: Zaun, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.02_091, name: Schaufel, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.02_107, name: Spaten, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.02_064, name: Müllcontainer, aliase: [ Mullcontainer ], artikel: Mülltonne, pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_015, name: Gerüst, aliase: [ Gerust ], pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_016, name: Baugerüst, aliase: [ Baugerust ], artikel: Gerüst, pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_041, name: Baumaterial, aliase: [], artikel: Baustoff, pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_013, name: Betonmischer, aliase: [ Mischer ], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_115, name: Mauer, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.02_036, name: Baustahlmatte, aliase: [], artikel: Betonstahlmatte, pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_047, name: Rüttelplatte, aliase: [ Vibrationsplatte, Ruttelplatte ], pv_monat: 345, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_111, name: Bauleiter, aliase: [], artikel: Bauleitung, pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.02_071, name: Baustütze, aliase: [ Baustutze ], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_073, name: Holzbalken, aliase: [], artikel: Balken, pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_086, name: Verbau, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_014, name: Betonpumpe, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_025, name: Bauschutt, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_065, name: Schuttcontainer, aliase: [], artikel: Absetzmulde, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_068, name: Bauwagen, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_031, name: Baugrube, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_097, name: Eimer, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.02_024, name: Warnweste, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_058, name: Warnbake, aliase: [], artikel: Leitbake, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_063, name: Schuttrutsche, aliase: [], artikel: Bauschutt, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_022, name: Bauarbeiter, aliase: [], artikel: Bauberuf, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_018, name: Baucontainer, aliase: [], artikel: Containergebäude, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_002, name: Absperrband, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_050, name: Kabeltrommel, aliase: [], artikel: Spule (Rolle), pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_093, name: Schutt, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.02_030, name: Erdaushub, aliase: [], pv_monat: 105, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_001, name: Bauzaun, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 06.05.02_003, name: Warnschild, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_051, name: Kranhaken, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_081, name: Baustrahler, aliase: [], artikel: Halogenstrahler, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_027, name: Sandhaufen, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_061, name: Schutznetz, aliase: [], artikel: Personenauffangnetz, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.02_098, name: Bretter, aliase: [], artikel: Gusti Bretter, pv_monat: 0, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.02_011, name: Kipper, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.05.02_019, name: Bürocontainer, aliase: [ Burocontainer ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.05.02_026, name: Schutthaufen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.02_028, name: Kieshaufen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.02_029, name: Schotterhaufen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.02_033, name: Schalung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.05.02_037, name: Ziegelstapel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.02_038, name: Paletten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.02_040, name: Rohbau, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.05.02_046, name: Leiter, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.05.02_048, name: Tiefbaugraben, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.02_049, name: Rohrleitungen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.02_053, name: Baustellenbeleuchtung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.02_054, name: Absperrgitter, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.05.02_055, name: Baustromkasten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.02_056, name: Bauwasseranschluss, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.02_057, name: Baustellenampel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.02_060, name: Pylone, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.05.02_062, name: Gerüstplane, aliase: [ Gerustplane ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.02_067, name: Mörtelsilo, aliase: [ Mortelsilo ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.02_072, name: Doka-Schalung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.02_074, name: Dachlatten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.02_075, name: Dämmplatten, aliase: [ Dammplatten ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.02_076, name: Zementsäcke, aliase: [ Zementsacke ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.02_077, name: Big-Bag, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.02_082, name: Baustellenradio, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.02_083, name: Pfützen, aliase: [ Pfutzen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.02_084, name: Matsch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.05.02_088, name: Ziegel, aliase: [ Ziegelsteine ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.05.02_092, name: Hacke, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.05.02_094, name: Zementmischer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 06.05.02_096, name: Kelle, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.05.02_101, name: Rohre, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 06.05.02_102, name: Absperrung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.05.02_109, name: Plane, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

@@ -1,0 +1,177 @@
+"use client";
+// Sprint 52 (razrada 1. 12. 2026, odjeljak 10): mod učenja jezika – prototip (lokalno, de ↔ hr ↔ en, linija 06 A1).
+// „Lernstrecke“: linija = područje, stanica = 20 riječi; vožnja = ~10 ABCD pitanja (prepoznavanje, obrnuto, pravopis, cloze).
+// Napredak u pregledniku (lib/lernen.ts); prve PROBE_STATIONEN stanice bez Aboa, ostale uz Abo / probu.
+// U navigaciji glavne igre (odluka Kresimira 1. 12. 2026; NEXT_PUBLIC_WIEWEIT_LERNEN=0 skriva); izravno: ?ansicht=lernen.
+// 56-01: dijelovi modula su u components/lernen/ (pregled, vožnja, dolazak, kontrola, riječi, brojevi, karta, konstante).
+import { useEffect, useState } from "react";
+import { Fuss, Kopf } from "./Teile";
+import { PfadZeile } from "./Pfad";
+import { ZAHLEN_LINIE, ZAHLEN_STATIONEN, zahlenFahrt } from "@/lib/zahlen";
+import { klang } from "@/lib/klang";
+import { aktuelleSprache, t } from "@/lib/texte";
+import { LERN_SPRACHEN, PROBE_STATIONEN, antworten, fahrtBauen, mutterAus, mutterspracheGesetzt, standLaden, standSpeichern, kontrolleBauen, kontrolleSpeichern, fahrtAbschliessen, zugPosition, type LernDaten, type LernFrage, type LernStand, type LernStation, type Sprache } from "@/lib/lernen";
+import { ZIEL_KLJUC, LINIE_KLJUC, ORT_NAME, zahlAntwort, linienFarbe, zahlFertig, useAbo, vorFahrtAus, type VorFahrt } from "./lernen/konstanten";
+import { Uebersicht } from "./lernen/Uebersicht";
+import { LernAnkunft } from "./lernen/LernAnkunft";
+import { KontrolleErgebnis } from "./lernen/KontrolleErgebnis";
+import { LinienKarte } from "./lernen/LinienKarte";
+import { RegioFahrtKarte } from "./lernen/RegioFahrtKarte";
+import { KartenFeld } from "./ui/KartenFeld";
+import { lernDatenLaden } from "@/lib/lernenDaten";
+import { LernFahrt } from "./lernen/LernFahrt";
+
+export function LernenAnsicht({ nav }: { nav: React.ReactNode }) {
+  const mutter = mutterAus(mutterspracheGesetzt() || aktuelleSprache()); // materinji jezik iz Fahrgasta (zadano: jezik sučelja)
+  const [daten, setDaten] = useState<LernDaten | null>(null);
+  const [fehler, setFehler] = useState(false);
+  const [ziel, setZiel] = useState<Sprache>(() => {
+    try {
+      const z = localStorage.getItem(ZIEL_KLJUC) as Sprache | null;
+      if (z && LERN_SPRACHEN.includes(z) && z !== mutter) return z;
+    } catch {}
+    return mutter === "de" ? "en" : "de";
+  });
+  const [stand, setStand] = useState<LernStand>(() => standLaden(ziel));
+  const [fahrt, setFahrt] = useState<LernFrage[] | null>(null);
+  const [vorFahrt, setVorFahrt] = useState<VorFahrt | null>(null); // stanje prije vožnje (za dolazak: što je novo osvojeno)
+  const [fahrtRichtig, setFahrtRichtig] = useState(0); // položaj vlaka na Regio karti u ovoj vožnji (točno +1, krivo −1)
+  const [ankunft, setAnkunft] = useState<{ richtig: number; von: number } | null>(null);
+  const [kontrolle, setKontrolle] = useState<{ linie: string; zone: string } | null>(null); // vožnja je Kontrolni kolodvor
+  const [kErgebnis, setKErgebnis] = useState<{ linie: string; zone: string; richtig: number; von: number } | null>(null);
+  const abo = useAbo();
+
+  // sadržaj iz baze: samo materinji i ciljni jezik (promjena jezika učita novi paket, stari se briše s uređaja)
+  useEffect(() => {
+    let aktiv = true;
+    setDaten(null);
+    setFehler(false);
+    lernDatenLaden([mutter, ziel]).then(
+      (d) => aktiv && setDaten(d),
+      () => aktiv && setFehler(true)
+    );
+    return () => {
+      aktiv = false;
+    };
+  }, [mutter, ziel]);
+  const zielSetzen = (z: Sprache) => {
+    setZiel(z);
+    setStand(standLaden(z));
+    try {
+      localStorage.setItem(ZIEL_KLJUC, z);
+    } catch {}
+  };
+  const offen = (s: LernStation) => s.nr <= PROBE_STATIONEN || !!abo;
+  const [linieWahl, setLinieWahl] = useState<string | null>(() => {
+    try {
+      return localStorage.getItem(LINIE_KLJUC);
+    } catch {
+      return null;
+    }
+  });
+  const linie = linieWahl === ZAHLEN_LINIE || daten?.linien.some((l) => l.id === linieWahl) ? linieWahl! : (daten?.linien[0]?.id ?? "06");
+  const linieSetzen = (l: string) => {
+    setLinieWahl(l);
+    try {
+      localStorage.setItem(LINIE_KLJUC, l);
+    } catch {}
+  };
+
+  let inhalt: React.ReactNode;
+  if (fehler) inhalt = <p className="meldung">{t("lernen.laden_fehler")}</p>;
+  else if (!daten) inhalt = <p className="leise">{t("allgemein.laedt")}</p>;
+  else if (fahrt)
+    inhalt = (
+      <LernFahrt
+        fragen={fahrt}
+        stand={stand}
+        onRichtig={setFahrtRichtig}
+        onAntwort={(kod, richtig) => {
+          if (kod.startsWith("K:")) return; // Kontrolni kolodvor ne mijenja stupnjeve riječi – rezultat se sprema na kraju
+          setStand((st) => {
+            const neu = kod.startsWith(`${ZAHLEN_LINIE}:`) ? zahlAntwort(st, kod.slice(ZAHLEN_LINIE.length + 1), richtig) : antworten(st, kod, richtig);
+            standSpeichern(ziel, neu);
+            return neu;
+          });
+        }}
+        onEnde={(richtig) => {
+          if (kontrolle) {
+            setStand((st) => {
+              const neu = kontrolleSpeichern(st, kontrolle.linie, kontrolle.zone, richtig, fahrt.length);
+              standSpeichern(ziel, neu);
+              return neu;
+            });
+            setKErgebnis({ ...kontrolle, richtig, von: fahrt.length });
+            setKontrolle(null);
+          } else {
+            // vlak na liniji (dekoracija): uspješna vožnja (≥ 70 %) = stanica naprijed; brojač vožnji za statistiku
+            const anzahl = linie === ZAHLEN_LINIE ? ZAHLEN_STATIONEN.length : daten.stationen.filter((s) => s.linie === linie).length;
+            setStand((st) => {
+              const neu = fahrtAbschliessen(st, linie, richtig, fahrt.length, anzahl);
+              standSpeichern(ziel, neu);
+              return neu;
+            });
+            setAnkunft({ richtig, von: fahrt.length });
+          }
+          setFahrt(null);
+          setFahrtRichtig(0);
+        }}
+      />
+    );
+  else if (kErgebnis) inhalt = <KontrolleErgebnis {...kErgebnis} weiter={() => setKErgebnis(null)} />;
+  else if (ankunft && vorFahrt)
+    inhalt = <LernAnkunft daten={daten} stand={stand} ziel={ziel} vor={vorFahrt} ergebnis={ankunft} weiter={() => setAnkunft(null)} />;
+  else
+    inhalt = (
+      <Uebersicht
+        daten={daten}
+        stand={stand}
+        linie={linie}
+        linieSetzen={linieSetzen}
+        mutter={mutter}
+        ziel={ziel}
+        zielSetzen={zielSetzen}
+        offen={offen}
+        abo={abo}
+        starten={() => {
+          klang("signal"); // polazak
+          setVorFahrt(vorFahrtAus(daten, stand, linie));
+          if (linie !== ZAHLEN_LINIE) return setFahrt(fahrtBauen(daten, stand, linie, mutter, ziel, offen));
+          const s = ZAHLEN_STATIONEN.find((x) => !zahlFertig(stand, x.id)) ?? ZAHLEN_STATIONEN[ZAHLEN_STATIONEN.length - 1];
+          setFahrt(zahlenFahrt(s, ziel));
+        }}
+        kontrolleStarten={(zone) => {
+          klang("signal");
+          setKontrolle({ linie, zone });
+          setFahrt(kontrolleBauen(daten, linie, zone, mutter, ziel));
+        }}
+      />
+    );
+  // raspored kao vožnja u glavnoj igri (1. 12. 2026, Kresimir): karta lijevo / sadržaj desno, na mobitelu mala karta gore;
+  // karta zemlje ciljnog jezika – danas samo Njemačka, zato samo kad učiš njemački i linija ima gradove
+  const kartenStationen = daten && ziel === "de" && linie !== ZAHLEN_LINIE ? daten.stationen.filter((s) => s.linie === linie) : [];
+  // kolodvor igrača na velikoj karti (aktualna stanica linije) – odatle kreće vožnja na Regio karti
+  const fahrtStart = daten && linie !== ZAHLEN_LINIE ? kartenStationen[Math.min(zugPosition(stand, linie), kartenStationen.length - 1)]?.ort.de : undefined;
+  // tijekom vožnje (i na liniji Brojevi) uvijek mala Regio karta kad se uči njemački (karta zemlje ciljnog jezika)
+  const mitKarte = (!!fahrt && ziel === "de") || (kartenStationen.length > 0 && kartenStationen.every((s) => s.ort.de && ORT_NAME[s.ort.de]));
+  return (
+    <main className={`${mitKarte ? "seite lernen-seite" : "seite ohne-karte lernen-seite"}${fahrt ? " lernen-faehrt" : ""}`}>
+      <Kopf nav={nav} />
+      {mitKarte && daten && (
+        <KartenFeld mini klasse="lernen-karte">
+          {/* tijekom vožnje: Regio karta, vlak ide stanicu naprijed za svaki točan odgovor (odluka Kresimira 2. 12. 2026); inače linija na glavnoj karti */}
+          {fahrt ? (
+            <RegioFahrtKarte startOrt={fahrtStart} schritte={fahrt.length} position={fahrtRichtig} />
+          ) : (
+            <LinienKarte stationen={kartenStationen} stand={stand} akt={kartenStationen[Math.min(zugPosition(stand, linie), kartenStationen.length - 1)] ?? null} farbe={linienFarbe(linie)} />
+          )}
+        </KartenFeld>
+      )}
+      <section className="karte-text lernen">
+        <PfadZeile titel={t("lernen.titel")} />
+        {inhalt}
+      </section>
+      <Fuss />
+    </main>
+  );
+}

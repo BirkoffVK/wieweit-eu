@@ -1,0 +1,70 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 07.03.06
+edition: "01"
+gruppe: "07"
+untergruppe: "07.03"
+frage: Nenne einen Handwerksberuf rund um Körperpflege und Gesundheit.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-04
+    spiel: de
+    tag: 19
+status_katalog: Spremno
+quelle: 07 Berufe & Arbeitswelt - prosirena verzija.xlsx#07.03
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 8
+frage_quelle: Nenne einen Handwerksberuf rund um Körperpflege und Gesundheit.
+antworten:
+  - { code: 07.03.06_001, name: Friseur, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.06_002, name: Barbier, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.06_003, name: Kosmetiker, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.06_004, name: Podologe, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.06_005, name: Augenoptiker, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.06_006, name: Hörakustiker, aliase: [ Horakustiker ], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.06_007, name: Orthopädieschuhmacher, aliase: [ Orthopadieschuhmacher ], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.06_008, name: Zahntechniker, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.06_009, name: Orthopädietechnik-Mechaniker, aliase: [ Orthopadietechnik-Mechaniker ], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.06_010, name: Masseur, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.06_011, name: Tätowierer, aliase: [ Tatowierer ], pv_monat: 4123, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 07.03.06_012, name: Nageldesigner, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.06_013, name: Fußpfleger, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.06_014, name: Perückenmacher, aliase: [ Peruckenmacher ], pv_monat: 2274, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 07.03.06_015, name: Maskenbildner, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.06_016, name: Wellnessmasseur, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.06_017, name: Friseurmeister, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.06_018, name: Hairstylist, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.06_019, name: Colorist, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.06_020, name: Visagist, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.06_021, name: Make-up-Artist, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.06_022, name: Piercer, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.06_023, name: Wimpernstylist, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.06_024, name: Permanent-Make-up-Artist, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.06_025, name: Medizinischer Bademeister, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.06_026, name: Bader, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.06_027, name: Bandagist, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.06_028, name: Sanitätshausfachverkäufer, aliase: [ Sanitatshausfachverkaufer ], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.06_029, name: Chirurgiemechaniker, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.06_030, name: Medizinproduktetechniker, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.06_031, name: Augenoptikermeister, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.06_032, name: Hörgeräteakustiker, aliase: [ Horgerateakustiker ], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.06_033, name: Seifensieder, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.06_034, name: Parfümeur, aliase: [ Parfumeur ], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.06_035, name: Aromatherapeut, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.06_036, name: Saunameister, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.06_037, name: Physiotherapeut, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.06_038, name: Ergotherapeut, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.06_039, name: Heilpraktiker, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 07.03.06_040, name: Epilationstherapeut, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }

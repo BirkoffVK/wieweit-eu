@@ -1,0 +1,97 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 10.05.04
+edition: "01"
+gruppe: "10"
+untergruppe: "10.05"
+frage: Nenne ein Speichermedium.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 10 Auto, Technik & Elektronik - prosirena verzija.xlsx#10.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne ein Speichermedium.
+antworten:
+  - { code: 10.05.04_012, name: Blu-ray, aliase: [], artikel: Blu-ray Disc, pv_monat: 5730, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_013, name: Diskette, aliase: [], pv_monat: 4860, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 10.05.04_070, name: Floppy Disk, aliase: [ Floppy ], artikel: Diskette, pv_monat: 4860, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.05.04_042, name: Schallplatte, aliase: [], pv_monat: 4500, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_011, name: DVD, aliase: [], pv_monat: 3795, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_038, name: DVD-RW, aliase: [], artikel: DVD, pv_monat: 3795, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_009, name: CD, aliase: [], artikel: Compact Disc, pv_monat: 3765, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_066, name: RFID-Chip, aliase: [], artikel: RFID, pv_monat: 3435, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_064, name: Rechenzentrum, aliase: [], pv_monat: 3255, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_033, name: SIM-Karte, aliase: [], pv_monat: 3135, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_044, name: Musikkassette, aliase: [], artikel: Kompaktkassette, pv_monat: 2940, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_002, name: SD-Karte, aliase: [], pv_monat: 2640, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_047, name: Lochkarte, aliase: [], pv_monat: 2490, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_050, name: Arbeitsspeicher, aliase: [], pv_monat: 2325, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_063, name: Server, aliase: [], pv_monat: 2235, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_045, name: VHS-Kassette, aliase: [], artikel: Video Home System, pv_monat: 1965, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_039, name: MiniDisc, aliase: [], pv_monat: 1635, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_053, name: Flash-Speicher, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_041, name: LaserDisc, aliase: [], artikel: Laserdisc, pv_monat: 1335, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_065, name: Chipkarte, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_001, name: USB-Stick, aliase: [ USB-Speicher ], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_054, name: NAND-Flash, aliase: [], pv_monat: 1035, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_003, name: MicroSD-Karte, aliase: [], artikel: MicroSD, pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_010, name: CD-ROM, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_005, name: Festplatte, aliase: [ HDD, Harddisk ], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_014, name: Magnetband, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_040, name: HD-DVD, aliase: [], artikel: HD DVD, pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_019, name: CF-Karte, aliase: [ CompactFlash ], artikel: CompactFlash, pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_020, name: CompactFlash, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Neaktivno }
+  - { code: 10.05.04_029, name: Zip-Diskette, aliase: [], artikel: Iomega Zip, pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_046, name: Tonband, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_048, name: Lochstreifen, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_051, name: ROM, aliase: [], artikel: Festwertspeicher, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_071, name: Videokassette, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.05.04_035, name: CD-R, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_052, name: EEPROM, aliase: [], artikel: Electrically Erasable Programmable Read-Only Memory, pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_024, name: eMMC, aliase: [], artikel: Multimedia Card, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_032, name: Speicherkarte, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_036, name: CD-RW, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_037, name: DVD-R, aliase: [], artikel: DVD±R, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_023, name: Memory Stick, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_030, name: MO-Disk, aliase: [], artikel: Magneto Optical Disk, pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_007, name: Externe Festplatte, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_059, name: xD-Picture Card, aliase: [], artikel: XD-Picture Card, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_060, name: SmartMedia, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.05.04_004, name: SSD, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.05.04_006, name: HDD, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 10.05.04_008, name: Externe SSD, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.05.04_015, name: DAT-Kassette, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 10.05.04_016, name: USB-Festplatte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.05.04_017, name: NAS, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.05.04_018, name: Cloud-Speicher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.05.04_021, name: CFexpress-Karte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.05.04_022, name: XQD-Karte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.05.04_025, name: NVMe-SSD, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.05.04_026, name: M.2-SSD, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.05.04_027, name: SATA-SSD, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.05.04_028, name: Optische Disc, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.05.04_031, name: LTO-Band, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.05.04_034, name: USB-Speicher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 10.05.04_043, name: Vinyl, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.05.04_049, name: RAM, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.05.04_055, name: SDHC-Karte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.05.04_056, name: SDXC-Karte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.05.04_057, name: MiniSD-Karte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.05.04_058, name: MMC-Karte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.05.04_061, name: UFS-Speicher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.05.04_062, name: RAID-System, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.05.04_067, name: Stick, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.05.04_068, name: Cloud, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.05.04_069, name: Kassette, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

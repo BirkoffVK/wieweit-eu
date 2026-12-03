@@ -1,0 +1,116 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 15.01.12
+edition: "01"
+gruppe: "15"
+untergruppe: "15.01"
+frage: Nenne eine Schulform.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 15 Schule, Spiele & Kindheit - prosirena verzija.xlsx#15.01
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne eine Schulform.
+entstanden:
+  aus: 15.01.02
+  prolaz: p1
+antworten:
+  - { code: 15.01.12_014, name: Waldorfschule, aliase: [], pv_monat: 6495, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 15.01.12_015, name: Montessorischule, aliase: [], artikel: Montessoripädagogik, pv_monat: 6360, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_002, name: Gymnasium, aliase: [], pv_monat: 3210, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_070, name: Mittelstufenschule, aliase: [], artikel: Sekundarstufe I, pv_monat: 1860, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.12_076, name: Polytechnische Oberschule, aliase: [ POS ], pv_monat: 1695, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.12_003, name: Realschule, aliase: [], pv_monat: 1680, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_005, name: Gesamtschule, aliase: [], pv_monat: 1575, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_001, name: Grundschule, aliase: [], pv_monat: 1485, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_052, name: Förderzentrum, aliase: [], artikel: Förderschule (Deutschland), pv_monat: 1470, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.12_025, name: Grund- und Mittelschule, aliase: [], artikel: Volksschule, pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_053, name: Volksschule, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.12_004, name: Hauptschule, aliase: [], pv_monat: 1365, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_023, name: Internat, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 15.01.12_010, name: Fachoberschule, aliase: [ FOS ], pv_monat: 1035, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_016, name: Sekundarschule, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_055, name: Allgemeinbildende höhere Schule, aliase: [ AHS ], artikel: Bildungssystem in Österreich, pv_monat: 1020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.12_056, name: Berufsbildende höhere Schule, aliase: [ BHS ], artikel: Bildungssystem in Österreich, pv_monat: 1020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.12_077, name: Erweiterte Oberschule, aliase: [ EOS ], pv_monat: 855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.12_061, name: Realgymnasium, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.12_006, name: Gemeinschaftsschule, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_082, name: Jenaplan-Schule, aliase: [], artikel: Jenaplan, pv_monat: 750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.12_057, name: HTL, aliase: [ Höhere Technische Lehranstalt ], artikel: Höhere technische Lehranstalt, pv_monat: 720, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 15.01.12_017, name: Mittelschule, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_029, name: Integrierte Gesamtschule, aliase: [ IGS ], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_008, name: Berufsschule, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_018, name: Oberschule, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_046, name: Privatschule, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_048, name: Vorschule, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_051, name: Berufsbildende Schule, aliase: [ BBS ], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_009, name: Berufskolleg, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_020, name: Werkrealschule, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_083, name: Dorfschule, aliase: [], artikel: Einklassenschule, pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.12_084, name: Zwergschule, aliase: [], artikel: Einklassenschule, pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.12_085, name: Lateinschule, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.12_045, name: Ganztagsschule, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_012, name: Berufliches Gymnasium, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_024, name: Kolleg, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_036, name: Fachgymnasium, aliase: [], artikel: Berufliches Gymnasium, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_072, name: Bekenntnisschule, aliase: [ Konfessionsschule ], artikel: Konfessionsschule, pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.12_027, name: Realschule plus, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_042, name: Höhere Handelsschule, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_043, name: Handelsschule, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_058, name: Handelsakademie, aliase: [ HAK ], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.12_054, name: Neue Mittelschule, aliase: [ NMS ], artikel: Mittelschule (Österreich), pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.12_063, name: Primarschule, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.12_068, name: Progymnasium, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.12_069, name: Orientierungsstufe, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.12_086, name: Klosterschule, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.12_034, name: Wirtschaftsgymnasium, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_065, name: Kantonsschule, aliase: [ Kanti ], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.12_028, name: Stadtteilschule, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_030, name: Kooperative Gesamtschule, aliase: [ KGS ], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_031, name: Integrierte Sekundarschule, aliase: [ ISS ], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_062, name: Oberstufenrealgymnasium, aliase: [ ORG ], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.12_067, name: Fachmittelschule, aliase: [ FMS ], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.12_032, name: Regelschule, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_011, name: Berufsoberschule, aliase: [ BOS ], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_013, name: Abendgymnasium, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_038, name: Sportgymnasium, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_044, name: Oberstufenzentrum, aliase: [ OSZ ], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_074, name: Internationale Schule, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.12_019, name: Regionalschule, aliase: [], artikel: Regionale Schule, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_022, name: Fachschule, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_033, name: Regionale Schule, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_040, name: Abendrealschule, aliase: [], artikel: Abendschule, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_064, name: Bezirksschule, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.12_066, name: Berufsmaturitätsschule, aliase: [ BMS ], artikel: Berufsmaturität, pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.12_078, name: Fachakademie, aliase: [], artikel: Fachschule, pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.12_035, name: Technisches Gymnasium, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_037, name: Musikgymnasium, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_075, name: Fernschule, aliase: [], artikel: Fernunterricht, pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.12_049, name: Sprachheilschule, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_060, name: Polytechnische Schule, aliase: [ Poly ], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.12_050, name: Klinikschule, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_071, name: Erweiterte Realschule, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.12_079, name: Berufsaufbauschule, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.12_080, name: Krankenpflegeschule, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.12_039, name: Abendhauptschule, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.12_007, name: Förderschule, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.01.12_021, name: Berufsfachschule, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.01.12_026, name: Sonderschule, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.01.12_041, name: Wirtschaftsschule, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.01.12_047, name: Freie Schule, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.01.12_059, name: HLW, aliase: [], pv_monat: 150, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.01.12_073, name: Europaschule, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.01.12_081, name: Meisterschule, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.01.12_087, name: Hochbegabtenschule, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

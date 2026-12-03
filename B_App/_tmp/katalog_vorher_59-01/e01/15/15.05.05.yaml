@@ -1,0 +1,109 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 15.05.05
+edition: "01"
+gruppe: "15"
+untergruppe: "15.05"
+frage: Nenne eine Sportart oder ein Spiel im Sportunterricht (Schulsport).
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 15 Schule, Spiele & Kindheit - prosirena verzija.xlsx#15.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne eine Sportart oder ein Spiel im Sportunterricht (Schulsport).
+antworten:
+  - { code: 15.05.05_001, name: Fußball, aliase: [], pv_monat: 14205, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_021, name: Yoga, aliase: [], pv_monat: 8715, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_002, name: Basketball, aliase: [], pv_monat: 5775, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_055, name: Judo, aliase: [], pv_monat: 5070, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_039, name: Tennis, aliase: [], pv_monat: 4545, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_004, name: Volleyball, aliase: [], pv_monat: 4305, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_035, name: Baseball, aliase: [], pv_monat: 4290, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_003, name: Handball, aliase: [], pv_monat: 4230, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_057, name: Bouldern, aliase: [], pv_monat: 3975, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_011, name: Leichtathletik, aliase: [], pv_monat: 3180, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_037, name: Rugby, aliase: [], pv_monat: 3135, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_007, name: Badminton, aliase: [], pv_monat: 3045, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_048, name: Cooper-Test, aliase: [], pv_monat: 2940, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_008, name: Tischtennis, aliase: [], pv_monat: 2700, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_038, name: Flag Football, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_054, name: Ringen, aliase: [], pv_monat: 2025, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_034, name: Unihockey, aliase: [ Floorball ], pv_monat: 1995, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_019, name: Tanzen, aliase: [], artikel: Tanz, pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_033, name: Hockey, aliase: [ Hallenhockey ], pv_monat: 1755, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_056, name: Parkour, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_031, name: Boccia, aliase: [], pv_monat: 1635, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 15.05.05_040, name: Faustball, aliase: [], pv_monat: 1605, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_005, name: Völkerball, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_043, name: Zweifelderball, aliase: [], artikel: Völkerball, pv_monat: 1590, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_009, name: Turnen, aliase: [], pv_monat: 1560, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_010, name: Geräteturnen, aliase: [], artikel: Gerätturnen, pv_monat: 1560, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_015, name: Hochsprung, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_014, name: Weitsprung, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_077, name: Krafttraining, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.05.05_032, name: Ultimate Frisbee, aliase: [], artikel: Ultimate, pv_monat: 1200, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 15.05.05_036, name: Softball, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_063, name: Rudern, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_016, name: Kugelstoßen, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_006, name: Brennball, aliase: [], pv_monat: 1035, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_062, name: Skifahren, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_026, name: Klettern, aliase: [], pv_monat: 945, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_067, name: Zirkeltraining, aliase: [], pv_monat: 945, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_017, name: Schwimmen, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_020, name: Aerobic, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_074, name: Orientierungslauf, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.05.05_042, name: Indiaca, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_059, name: Slackline, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_050, name: Speerwurf, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_018, name: Gymnastik, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_064, name: Akrobatik, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_051, name: Diskuswurf, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_078, name: Beachvolleyball, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.05.05_024, name: Dauerlauf, aliase: [], artikel: Jogging, pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_069, name: Joggen, aliase: [], artikel: Jogging, pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.05.05_061, name: Eislaufen, aliase: [], artikel: Schlittschuh, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_075, name: Schlittschuhlaufen, aliase: [], artikel: Schlittschuh, pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.05.05_080, name: Spikeball, aliase: [], artikel: Roundnet, pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.05.05_065, name: Jonglieren, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_053, name: Dreisprung, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_013, name: Staffellauf, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_012, name: Sprint, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_073, name: Schlagball, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.05.05_076, name: Selbstverteidigung, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.05.05_022, name: Seilspringen, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_025, name: Fangen, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_082, name: Rope Skipping, aliase: [], artikel: Seilspringen, pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.05.05_023, name: Hindernislauf, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_027, name: Bodenturnen, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_052, name: Hürdenlauf, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_081, name: Tauziehen, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.05.05_041, name: Prellball, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_060, name: Inlineskaten, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_079, name: Streetball, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.05.05_030, name: Trampolinspringen, aliase: [], artikel: Trampolinturnen, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_049, name: Weitwurf, aliase: [ Schlagballwurf ], artikel: Ballwurf, pv_monat: 180, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 15.05.05_045, name: Zombieball, aliase: [], artikel: Merkball, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_046, name: Merkball, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_066, name: Balancieren, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_044, name: Jägerball, aliase: [], artikel: Verein Grünes Kreuz, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_058, name: Seilklettern, aliase: [], pv_monat: 45, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.05_028, name: Reckturnen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.05.05_029, name: Barren, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 15.05.05_047, name: Ball über die Schnur, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.05.05_068, name: Laufen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.05.05_070, name: Rennen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.05.05_071, name: Kastenspringen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 15.05.05_072, name: Rhythmische Gymnastik, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.05.05_083, name: Staffel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

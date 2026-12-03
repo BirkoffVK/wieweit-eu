@@ -1,0 +1,79 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 22.04.07
+edition: "01"
+gruppe: "22"
+untergruppe: "22.04"
+frage: Nenne ein Antriebsprinzip aus der Technikgeschichte.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-07
+    spiel: de
+    tag: 22
+status_katalog: Spremno
+quelle: 22 Wissenschaft, Forschung & Entdeckungen - prosirena verzija.xlsx#22.04
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne ein Antriebsprinzip aus der Technikgeschichte.
+antworten:
+  - { code: 22.04.07_001, name: Dampfmaschine, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_002, name: Elektromotor, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_003, name: Verbrennungsmotor, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_004, name: Ottomotor, aliase: [ Benzinmotor ], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_005, name: Dieselmotor, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_006, name: Benzinmotor, aliase: [], pv_monat: 11122, status: Neaktivno, pv_quelle: rang }
+  - { code: 22.04.07_007, name: Gasmotor, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_008, name: Gasturbine, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_009, name: Dampfturbine, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_010, name: Wasserturbine, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_011, name: Windrad, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_012, name: Windmühle, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_013, name: Wasserrad, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_014, name: Muskelkraft, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_015, name: Pferdeantrieb, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 22.04.07_016, name: Segelantrieb, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_017, name: Ruderantrieb, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_018, name: Raketenantrieb, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_019, name: Strahltriebwerk, aliase: [ Düsentriebwerk ], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_020, name: Düsentriebwerk, aliase: [], pv_monat: 691, status: Neaktivno, pv_quelle: rang }
+  - { code: 22.04.07_021, name: Propellerantrieb, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_022, name: Schraubenantrieb, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_023, name: Hybridantrieb, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_024, name: Brennstoffzellenantrieb, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_025, name: Hydraulikantrieb, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_026, name: Pneumatikantrieb, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_027, name: Federantrieb, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_028, name: Uhrwerksantrieb, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_029, name: Elektromagnetischer Antrieb, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_030, name: Kettenantrieb, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_031, name: Riemenantrieb, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_032, name: Zahnradantrieb, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_033, name: Wankelmotor, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_034, name: Stirlingmotor, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 22.04.07_035, name: Turbopropantrieb, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_036, name: Kernantrieb, aliase: [ Atomantrieb ], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_037, name: Ionenantrieb, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_038, name: Solarantrieb, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_039, name: Magnetschwebebahn, aliase: [ Linearmotor ], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_040, name: Wasserstrahlantrieb, aliase: [ Jetantrieb ], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_041, name: Schaufelradantrieb, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_042, name: Kardanantrieb, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_043, name: Seilantrieb, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_044, name: Zweitaktmotor, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_045, name: Viertaktmotor, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_046, name: Boxermotor, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_047, name: Wasserstoffmotor, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_048, name: Pedalantrieb, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 22.04.07_049, name: Göpel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

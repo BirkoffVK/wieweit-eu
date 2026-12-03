@@ -1,0 +1,74 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 18.05.08
+edition: "01"
+gruppe: "18"
+untergruppe: "18.05"
+frage: Nenne einen Spieler aus der deutschen Weltmeister-Mannschaft von 1990 oder 1974.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-18
+    spiel: de
+    tag: 33
+status_katalog: Spremno
+quelle: 18 Fußball – Vereine, Stadien & Legenden - prosirena verzija.xlsx#18.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 7
+frage_quelle: Nenne einen Spieler aus der deutschen Weltmeister-Mannschaft von 1990 oder 1974.
+antworten:
+  - { code: 18.05.08_013, name: Lothar Matthäus, aliase: [], pv_monat: 26415, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_001, name: Franz Beckenbauer, aliase: [], pv_monat: 17475, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_006, name: Uli Hoeneß, aliase: [], pv_monat: 16695, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_016, name: Rudi Völler, aliase: [], pv_monat: 12390, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_003, name: Gerd Müller, aliase: [], pv_monat: 11430, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_014, name: Andreas Brehme, aliase: [], pv_monat: 10560, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_028, name: Günter Netzer, aliase: [], pv_monat: 9195, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_002, name: Sepp Maier, aliase: [], pv_monat: 9075, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_015, name: Jürgen Klinsmann, aliase: [], pv_monat: 8385, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_004, name: Paul Breitner, aliase: [], pv_monat: 8100, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_020, name: Pierre Littbarski, aliase: [], pv_monat: 7665, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_031, name: Jupp Heynckes, aliase: [], pv_monat: 6795, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_005, name: Berti Vogts, aliase: [], pv_monat: 6495, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_017, name: Thomas Häßler, aliase: [], pv_monat: 5130, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_039, name: Andreas Möller, aliase: [], pv_monat: 4935, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_021, name: Jürgen Kohler, aliase: [], pv_monat: 4545, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_024, name: Klaus Augenthaler, aliase: [], pv_monat: 4350, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_007, name: Rainer Bonhof, aliase: [], pv_monat: 3855, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_026, name: Bodo Illgner, aliase: [], pv_monat: 3645, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 18.05.08_019, name: Karl-Heinz Riedle, aliase: [], pv_monat: 3570, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_038, name: Andreas Köpke, aliase: [], pv_monat: 3360, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_008, name: Wolfgang Overath, aliase: [], pv_monat: 3255, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_023, name: Stefan Reuter, aliase: [], pv_monat: 3090, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_027, name: Olaf Thon, aliase: [], pv_monat: 2670, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 18.05.08_041, name: Frank Mill, aliase: [], pv_monat: 2595, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_018, name: Guido Buchwald, aliase: [], pv_monat: 2505, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_009, name: Jürgen Grabowski, aliase: [], pv_monat: 2385, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_037, name: Wolfgang Kleff, aliase: [], pv_monat: 2370, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_011, name: Hans-Georg Schwarzenbeck, aliase: [], artikel: Georg Schwarzenbeck, pv_monat: 2265, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_022, name: Thomas Berthold, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_040, name: Uwe Bein, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_010, name: Bernd Hölzenbein, aliase: [], pv_monat: 1920, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_025, name: Raimond Aumann, aliase: [], pv_monat: 1695, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_036, name: Norbert Nigbur, aliase: [], pv_monat: 1695, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_032, name: Heinz Flohe, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_034, name: Jupp Kapellmann, aliase: [], pv_monat: 1455, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_012, name: Horst-Dieter Höttges, aliase: [], pv_monat: 1215, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_029, name: Herbert Wimmer, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_043, name: Hans Pflügler, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_030, name: Bernhard Cullmann, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_035, name: Helmut Kremers, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_044, name: Günter Hermann, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_033, name: Dieter Herzog, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.08_042, name: Paul Steiner, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }

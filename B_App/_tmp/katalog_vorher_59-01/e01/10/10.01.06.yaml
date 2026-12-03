@@ -1,0 +1,102 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 10.01.06
+edition: "01"
+gruppe: "10"
+untergruppe: "10.01"
+frage: Nenne ein Komfort-Extra im Auto.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 10 Auto, Technik & Elektronik - prosirena verzija.xlsx#10.01
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne ein Komfort-Extra im Auto.
+antworten:
+  - { code: 10.01.06_074, name: Automatikgetriebe, aliase: [], artikel: Fahrzeuggetriebe, pv_monat: 3180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.06_033, name: Android Auto, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.06_068, name: Radio, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.06_032, name: Apple CarPlay, aliase: [], artikel: CarPlay, pv_monat: 1545, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.06_005, name: Klimaanlage, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.06_015, name: Head-up-Display, aliase: [], pv_monat: 1275, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.06_075, name: Servolenkung, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.06_020, name: Navigationssystem, aliase: [ Navi, Navigationsgerät, Navigationsgerat ], pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.06_040, name: Luftfederung, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.06_006, name: Standheizung, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.06_014, name: Keyless Go, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.06_036, name: Lordosenstütze, aliase: [ Lordosenstutze ], pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.06_024, name: Abstandsregeltempomat, aliase: [ ACC ], artikel: Automatische Distanzregelung, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.06_058, name: Ionisator, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.06_069, name: Tempomat, aliase: [], artikel: Geschwindigkeitsregelanlage, pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.06_031, name: WLAN-Hotspot, aliase: [], artikel: Hot Spot (WLAN), pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.06_071, name: Einparkhilfe, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.06_001, name: Sitzheizung, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.06_004, name: Klimaautomatik, aliase: [], artikel: Klimatisierung von Fahrzeugen, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.06_047, name: Regensensor, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.06_048, name: Lichtsensor, aliase: [], artikel: Photodetektor, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.06_070, name: Zentralverriegelung, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.06_002, name: Sitzbelüftung, aliase: [ Sitzbeluftung ], artikel: Autositz, pv_monat: 105, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.06_027, name: Elektrische Fensterheber, aliase: [], artikel: Fensterheber, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.06_072, name: Freisprechanlage, aliase: [], artikel: Freisprecheinrichtung, pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.06_007, name: Lenkradheizung, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.06_009, name: Schiebedach, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.06_016, name: Sprachsteuerung, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.06_041, name: Adaptives Fahrwerk, aliase: [], artikel: Continuous Damping Control, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.06_018, name: Rückfahrkamera, aliase: [ Ruckfahrkamera ], artikel: Rückfahrsystem, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.06_064, name: Gestensteuerung, aliase: [], artikel: Gestenerkennung, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.06_029, name: Armlehne, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.06_003, name: Sitzmassage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 10.01.06_008, name: Panoramadach, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.06_010, name: Elektrische Sitzverstellung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.06_011, name: Memory-Sitze, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.06_012, name: Lederpolster, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.06_013, name: Ambientebeleuchtung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.06_017, name: Kabelloses Laden, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.06_019, name: 360-Grad-Kamera, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.06_021, name: Soundsystem, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.01.06_022, name: Elektrische Heckklappe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.06_023, name: Automatischer Parkassistent, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.06_025, name: Beheizbare Windschutzscheibe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.06_026, name: Beheizbare Außenspiegel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.06_028, name: Getränkehalter, aliase: [ Getrankehalter ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.06_030, name: Kühlfach, aliase: [ Kuhlfach ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 10.01.06_034, name: Bluetooth-Freisprecheinrichtung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.06_035, name: Induktives Laden, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.06_037, name: Lendenwirbelstütze, aliase: [ Lendenwirbelstutze ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.06_038, name: Sportsitze, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.06_039, name: Alcantara-Sitze, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.06_042, name: Soft-Close-Türen, aliase: [ Soft-Close-Turen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.06_043, name: Servoschließung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.06_044, name: Elektrische Schiebetür, aliase: [ Elektrische Schiebetur ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.06_045, name: Elektrisch anklappbare Außenspiegel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.06_046, name: Automatisch abblendender Innenspiegel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.06_049, name: Sonnenschutzrollo, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.06_050, name: Getönte Scheiben, aliase: [ Getonte Scheiben ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.06_051, name: Privacy-Verglasung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.06_052, name: Akustikverglasung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.06_053, name: Standklimatisierung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.06_054, name: Mehrzonen-Klimaautomatik, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.06_055, name: Zwei-Zonen-Klimaautomatik, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.06_056, name: Drei-Zonen-Klimaautomatik, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.06_057, name: Duftspender, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.06_059, name: Beheizbare Rücksitze, aliase: [ Beheizbare Rucksitze ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.06_060, name: Beheizbare Waschdüsen, aliase: [ Beheizbare Waschdusen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.06_061, name: Garagentoröffner, aliase: [ Garagentoroffner ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.06_062, name: Digitales Cockpit, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.06_063, name: Virtuelles Cockpit, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.06_065, name: Fernstart, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.06_066, name: App-Steuerung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.06_067, name: Schlüsselloser Zugang, aliase: [ Schlusselloser Zugang ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.06_073, name: USB-Anschluss, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 10.01.06_076, name: Verstellbares Lenkrad, aliase: [ Lenkradverstellung ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

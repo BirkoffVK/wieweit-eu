@@ -1,0 +1,95 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 08.01.13
+edition: "01"
+gruppe: "08"
+untergruppe: "08.01"
+frage: Nenne ein großes Gerät in der Küche.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+status_katalog: Spremno
+quelle: 08 Küche, Haushalt & Garten - prosirena verzija.xlsx#08.01
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 7
+frage_quelle: Nenne ein großes Gerät in der Küche.
+entstanden:
+  aus: 08.01.06
+  prolaz: p1
+antworten:
+  - { code: 08.01.13_064, name: Thermomix, aliase: [], pv_monat: 4350, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.13_047, name: Kühlschrank, aliase: [], pv_monat: 2625, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.13_050, name: Gefrierschrank, aliase: [], artikel: Kühlschrank, pv_monat: 2625, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.13_055, name: Tiefkühltruhe, aliase: [ Gefriertruhe, Kühltruhe ], artikel: Kühlschrank, pv_monat: 2625, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.13_004, name: Induktionskochfeld, aliase: [], pv_monat: 2385, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.13_060, name: Induktionsherd, aliase: [], artikel: Induktionskochfeld, pv_monat: 2385, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.13_057, name: Waschmaschine, aliase: [], pv_monat: 1890, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.13_048, name: Geschirrspüler, aliase: [], artikel: Geschirrspülmaschine, pv_monat: 1215, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.13_051, name: Herd, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.13_046, name: Backofen, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.13_059, name: Kaffeevollautomat, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.13_054, name: Gasherd, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.13_005, name: Elektrokochfeld, aliase: [], artikel: Kochfeld, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.13_010, name: Dampfgarer, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.13_053, name: Kochfeld, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.13_011, name: Kombidämpfer, aliase: [ Kombidampfer ], artikel: Heißluftdämpfer, pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.13_063, name: Küchenmaschine, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.13_061, name: Elektroherd, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.13_022, name: Dampfbackofen, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.13_049, name: Spülmaschine, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.13_012, name: Wärmeschublade, aliase: [ Warmeschublade ], pv_monat: 60, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 08.01.13_058, name: Trockner, aliase: [ Wäschetrockner ], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.01.13_008, name: Dunstabzugshaube, aliase: [ Abzugshaube ], artikel: Dunstabzug, pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.13_031, name: Inselhaube, aliase: [], artikel: Dunstabzug, pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.01.13_001, name: Einbaubackofen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.13_002, name: Einbaukühlschrank, aliase: [ Einbaukuhlschrank ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.13_003, name: Einbaugeschirrspüler, aliase: [ Einbauspülmaschine, Einbauspulmaschine, Einbaugeschirrspuler ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.13_006, name: Einbauherd, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.13_007, name: Einbaugefrierschrank, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.13_009, name: Einbaumikrowelle, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.13_013, name: Einbaukaffeevollautomat, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.13_014, name: Weinkühlschrank, aliase: [ Weinkuhlschrank ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.13_015, name: Kühl-Gefrier-Kombination, aliase: [ Kuhl-Gefrier-Kombination ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.13_016, name: Muldenlüfter, aliase: [ Muldenlufter ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 08.01.13_017, name: Gas-Kochfeld, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.13_018, name: Einbau-Weinkühler, aliase: [ Einbau-Weinkuhler ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.13_019, name: Cerankochfeld, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.13_020, name: Glaskeramikkochfeld, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.13_021, name: Flächeninduktionskochfeld, aliase: [ Flacheninduktionskochfeld ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.13_023, name: Einbau-Dampfgarer, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.13_024, name: Vakuumierschublade, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.13_025, name: Einbau-Waschmaschine, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.13_026, name: Einbau-Waschtrockner, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.13_027, name: Einbau-Allesschneider, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.13_028, name: Einbau-Fritteuse, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.13_029, name: Teppanyaki-Einbaugrill, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.13_030, name: Wok-Kochfeld, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.13_032, name: Kopffreihaube, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.13_033, name: Deckenlüfter, aliase: [ Deckenlufter ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.13_034, name: Tischlüfter, aliase: [ Tischlufter ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.13_035, name: Unterbauhaube, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.13_036, name: Flachschirmhaube, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.13_037, name: Unterbau-Gefrierschrank, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.13_038, name: Unterbau-Kühlschrank, aliase: [ Unterbau-Kuhlschrank ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.13_039, name: Kochendwasserhahn, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.13_040, name: Quooker, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.13_041, name: Einbau-Mülltrennsystem, aliase: [ Einbau-Mulltrennsystem ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.13_042, name: Einbau-Wasserfilter, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.13_043, name: Einbau-Eiswürfelbereiter, aliase: [ Einbau-Eiswurfelbereiter ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.13_044, name: Einbau-Bierkühler, aliase: [ Einbau-Bierkuhler ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.13_045, name: Einbau-Herdset, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.01.13_052, name: Mikrowelle, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 08.01.13_056, name: Side-by-Side-Kühlschrank, aliase: [ Amerikanischer Kühlschrank ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 08.01.13_062, name: Standherd, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 08.01.13_065, name: Getränkekühlschrank, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 08.01.13_066, name: Holzherd, aliase: [ Kohleherd ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

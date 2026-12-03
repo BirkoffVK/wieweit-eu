@@ -1,0 +1,77 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 19.03.05
+edition: "01"
+gruppe: "19"
+untergruppe: "19.03"
+frage: Nenne eine Art von Ball.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 19 Sportarten, Olympia & Wettkämpfe - prosirena verzija.xlsx#19.03
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Nenne eine Art von Ball.
+antworten:
+  - { code: 19.03.05_001, name: Fußball, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_002, name: Basketball, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_003, name: Handball, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_004, name: Volleyball, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_005, name: Tennisball, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_006, name: Tischtennisball, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_007, name: Golfball, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_008, name: Baseball, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_009, name: Softball, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_010, name: Cricketball, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_011, name: Rugbyball, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_012, name: American-Football-Ball, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_013, name: Wasserball, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_014, name: Beachvolleyball, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_015, name: Medizinball, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_016, name: Gymnastikball, aliase: [ Pezziball ], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_017, name: Pilatesball, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_018, name: Pezziball, aliase: [], pv_monat: 1028, status: Neaktivno, pv_quelle: rang }
+  - { code: 19.03.05_019, name: Squashball, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_020, name: Badminton-Federball, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_021, name: Floorball, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_022, name: Hockeyball, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_023, name: Boccia-Kugel, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_024, name: Bowlingkugel, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_025, name: Billardkugel, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_026, name: Kegelball, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_027, name: Dodgeball, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 19.03.05_028, name: Futsalball, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_029, name: Netzball, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 19.03.05_030, name: Lacrosseball, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_031, name: Paddelball, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_032, name: Strandball, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_033, name: Flummi, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_034, name: Hüpfball, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_035, name: Schaumstoffball, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_036, name: Lederball, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_037, name: Gummiball, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_038, name: Schlagball, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_039, name: Faustball, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_040, name: Korbball, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_041, name: Völkerball, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_042, name: Pickleball, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_043, name: Poloball, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_044, name: Krocketball, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_045, name: Snookerball, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_046, name: Faszienball, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_047, name: Igelball, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_048, name: Jonglierball, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_049, name: Kickerball, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_050, name: Minigolfball, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.05_051, name: Rhythmusball, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

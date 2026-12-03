@@ -1,0 +1,110 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 03.02.11
+edition: "02"
+gruppe: "03"
+untergruppe: "03.02"
+frage: Nenne eine berühmte Bergbahn oder Schmalspurbahn in Europa.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: pruefen
+freigabe: false
+status_katalog: Spremno
+quelle: 03 Verkehr, Bahn & Autobahn - prosirena verzija.xlsx#03.02
+stand: 2026-12-03
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 4
+frage_quelle: Nenne eine berühmte Bergbahn oder Schmalspurbahn in Europa.
+entstanden:
+  aus: 03.02.06
+  prolaz: s54
+  edition_aus: "01"
+antworten:
+  - { code: 03.02.11_001, name: Rhätische Bahn, aliase: [ Rhatische Bahn ], pv_monat: 3330, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_002, name: Zugspitzbahn, aliase: [ Bayerische Zugspitzbahn ], artikel: Bayerische Zugspitzbahn, pv_monat: 3045, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 03.02.11_003, name: Semmeringbahn, aliase: [], pv_monat: 2760, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_004, name: Harzer Schmalspurbahnen, aliase: [], pv_monat: 2460, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_005, name: Rügensche Bäderbahn, aliase: [ Rugensche Baderbahn, Rasender Roland ], artikel: Rügensche Kleinbahn, pv_monat: 2115, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_006, name: Jungfraubahn, aliase: [], pv_monat: 2115, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_007, name: Mariazellerbahn, aliase: [], pv_monat: 1920, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_008, name: Berninabahn, aliase: [], pv_monat: 1875, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_009, name: Gotthardbahn, aliase: [], pv_monat: 1740, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_010, name: Sauschwänzlebahn, aliase: [ Sauschwanzlebahn ], artikel: Wutachtalbahn, pv_monat: 1665, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_011, name: Brockenbahn, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_012, name: Glacier Express, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_013, name: Stuttgarter Zahnradbahn, aliase: [ Zacke ], artikel: Zahnradbahn Stuttgart, pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_014, name: Tauernbahn, aliase: [], pv_monat: 1245, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_015, name: Zillertalbahn, aliase: [], pv_monat: 1215, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_016, name: Arlbergbahn, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_017, name: Pilatusbahn, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_018, name: Brohltalbahn, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.02.11_019, name: Kirnitzschtalbahn, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_020, name: Centovallibahn, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_021, name: Wendelsteinbahn, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_022, name: Matterhorn-Gotthard-Bahn, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_023, name: Pöstlingbergbahn, aliase: [ Postlingbergbahn ], pv_monat: 1005, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_024, name: Bernina Express, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_025, name: Harzquerbahn, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_026, name: Gornergratbahn, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_027, name: Drachenfelsbahn, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 03.02.11_028, name: Schafbergbahn, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_029, name: Pinzgauer Lokalbahn, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_030, name: Nerobergbahn, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_031, name: Zentralbahn, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_032, name: Stubaitalbahn, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_033, name: Wengernalpbahn, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_034, name: Dampfbahn Furka-Bergstrecke, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_035, name: Waldenburgerbahn, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_036, name: Murtalbahn, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_037, name: Bregenzerwaldbahn, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_038, name: Achenseebahn, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_039, name: Waldviertelbahn, aliase: [], artikel: Waldviertler Schmalspurbahnen, pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_040, name: Selketalbahn, aliase: [], artikel: Schmalspurbahn Gernrode–Hasselfelde, pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_041, name: Ybbstalbahn, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_042, name: Montreux-Berner Oberland-Bahn, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_043, name: Brienz-Rothorn-Bahn, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_044, name: Wachaubahn, aliase: [], artikel: Donauuferbahn (Wachau), pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_045, name: Weißeritztalbahn, aliase: [], artikel: Schmalspurbahn Freital-Hainsberg–Kurort Kipsdorf, pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_046, name: Lößnitzgrundbahn, aliase: [ Lossnitzgrundbahn ], artikel: Schmalspurbahn Radebeul Ost–Radeburg, pv_monat: 525, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_047, name: Heidelberger Bergbahn, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_048, name: Berner Oberland-Bahn, aliase: [], artikel: Berner-Oberland-Bahn, pv_monat: 465, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_049, name: Rigi-Bahn, aliase: [], artikel: Vitznau-Rigi-Bahn, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_050, name: Chiemsee-Bahn, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_051, name: Feistritztalbahn, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_052, name: Steyrtalbahn, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_053, name: Schynige Platte-Bahn, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_054, name: Schneebergbahn, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_055, name: Kandertalbahn, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_056, name: Döllnitzbahn, aliase: [ Dollnitzbahn ], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_057, name: Stainzer Flascherlzug, aliase: [], artikel: Stainzerbahn, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_058, name: Zittauer Schmalspurbahn, aliase: [], artikel: Sächsisch-Oberlausitzer Eisenbahngesellschaft, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.11_059, name: Molli, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 03.02.11_060, name: Fichtelbergbahn, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.02.11_061, name: Preßnitztalbahn, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.02.11_062, name: Öchsle, aliase: [ Ochsle ], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.02.11_063, name: Höllentalbahn, aliase: [ Hollentalbahn ], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.02.11_064, name: Schwarzwaldbahn, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.02.11_065, name: Karwendelbahn, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.02.11_066, name: GoldenPass Express, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.02.11_067, name: Appenzeller Bahnen, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.02.11_068, name: Lötschbergbahn, aliase: [ Lotschbergbahn ], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.02.11_069, name: Rochers-de-Naye-Bahn, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.02.11_070, name: Snowdon Mountain Railway, aliase: [ Snowdon-Bahn ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 03.02.11_071, name: Train Jaune, aliase: [ Gelber Zug ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 03.02.11_072, name: Ferrocarril de Sóller, aliase: [ Sóller-Bahn, Soller-Bahn ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 03.02.11_073, name: Flåmsbana, aliase: [ Flåmbahn, Flamsbana ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 03.02.11_074, name: Ffestiniog Railway, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 03.02.11_075, name: Tramway du Mont-Blanc, aliase: [ Mont-Blanc-Bahn ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 03.02.11_076, name: Montenvers-Bahn, aliase: [ Chemin de fer du Montenvers ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 03.02.11_077, name: Šarganska osmica, aliase: [ Šargan-Acht, Sargan-Acht ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 03.02.11_078, name: Cremallera de Montserrat, aliase: [ Montserrat-Zahnradbahn ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 03.02.11_079, name: Welsh Highland Railway, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 03.02.11_080, name: Ferrocarril de Núria, aliase: [ Zahnradbahn Núria, Nuria-Bahn ], pv_monat: null, status: Aktivno, neu: s54 }

@@ -1,0 +1,109 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 15.04.05
+edition: "01"
+gruppe: "15"
+untergruppe: "15.04"
+frage: Nenne eine weltbekannte Spielzeugmarke.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-28
+    spiel: de
+    tag: 43
+status_katalog: Spremno
+quelle: 15 Schule, Spiele & Kindheit - prosirena verzija.xlsx#15.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne eine weltbekannte Spielzeugmarke.
+antworten:
+  - { code: 15.04.05_001, name: LEGO, aliase: [], artikel: Lego, pv_monat: 9750, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_051, name: Nintendo, aliase: [], pv_monat: 7620, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_025, name: Paw Patrol, aliase: [], artikel: PAW Patrol, pv_monat: 7290, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_061, name: Tonies, aliase: [], pv_monat: 6135, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_002, name: Playmobil, aliase: [], pv_monat: 6015, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_026, name: Tamagotchi, aliase: [], pv_monat: 4455, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 15.04.05_034, name: Märklin, aliase: [], pv_monat: 3915, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_003, name: Barbie, aliase: [], pv_monat: 3540, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_011, name: Steiff, aliase: [], pv_monat: 2670, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_012, name: Ravensburger, aliase: [], pv_monat: 2400, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_008, name: Matchbox, aliase: [], pv_monat: 2340, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_004, name: Mattel, aliase: [], pv_monat: 2295, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_005, name: Hasbro, aliase: [], pv_monat: 1920, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_029, name: Käthe Kruse, aliase: [], pv_monat: 1890, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 15.04.05_059, name: Beyblade, aliase: [], pv_monat: 1815, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_057, name: Furby, aliase: [], pv_monat: 1680, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_062, name: tiptoi, aliase: [], artikel: Tiptoi, pv_monat: 1425, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_035, name: Revell, aliase: [], pv_monat: 1335, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_018, name: Dickie Toys, aliase: [], artikel: Simba-Dickie-Group, pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_041, name: Simba, aliase: [ Simba Toys ], artikel: Simba-Dickie-Group, pv_monat: 1290, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 15.04.05_027, name: My Little Pony, aliase: [], pv_monat: 1275, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_075, name: Fischertechnik, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.04.05_007, name: Hot Wheels, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_060, name: Transformers, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_055, name: Monster High, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_019, name: VTech, aliase: [], artikel: Vtech Holdings, pv_monat: 915, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_063, name: Kapla, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_037, name: Schmidt Spiele, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_009, name: Nerf, aliase: [], artikel: NERF, pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_006, name: Fisher-Price, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_021, name: Baby Born, aliase: [], artikel: MGA Zapf Creation, pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_022, name: Zapf Creation, aliase: [], artikel: MGA Zapf Creation, pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_028, name: Polly Pocket, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_079, name: Schuco, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.04.05_023, name: Sylvanian Families, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_064, name: GraviTrax, aliase: [], artikel: Gravitrax, pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_049, name: Bandai, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_031, name: Meccano, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_048, name: Funko, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_068, name: Selecta, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_052, name: Spin Master, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_044, name: Sigikid, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_010, name: Schleich, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_050, name: Takara Tomy, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_056, name: Littlest Pet Shop, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_042, name: Smoby, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.05_013, name: Haba, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.04.05_014, name: Brio, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.04.05_015, name: Duplo, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.04.05_016, name: Siku, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.04.05_017, name: Carrera, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.04.05_020, name: Chicco, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.04.05_024, name: Play-Doh, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.04.05_030, name: K'NEX, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.04.05_032, name: Geomag, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.04.05_033, name: Bruder, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.04.05_036, name: Kosmos, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.04.05_038, name: Puky, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.04.05_039, name: BIG, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.04.05_040, name: Kettler, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.04.05_043, name: Eichhorn, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.04.05_045, name: Nici, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.04.05_046, name: Ty, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.04.05_047, name: Squishmallows, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.04.05_053, name: L.O.L. Surprise!, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.04.05_054, name: Bratz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.04.05_058, name: Hatchimals, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.04.05_065, name: Magformers, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.04.05_066, name: Ostheimer, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.04.05_067, name: Grimm's, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.04.05_069, name: Theo Klein, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.04.05_070, name: Tonka, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.04.05_071, name: Little Tikes, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 15.04.05_072, name: Hape, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.04.05_073, name: Mega Bloks, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 15.04.05_074, name: Hama, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.04.05_076, name: Majorette, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.04.05_077, name: Wiking, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.04.05_078, name: Rubik's, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

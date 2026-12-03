@@ -1,0 +1,77 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 16.05.05
+edition: "01"
+gruppe: "16"
+untergruppe: "16.05"
+frage: Nenne ein Gerät, auf dem man Streaming-Dienste schauen kann.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-02
+    spiel: de
+    tag: 17
+status_katalog: Spremno
+quelle: 16 Digitales, Internet & Gaming - prosirena verzija.xlsx#16.05
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Nenne ein Gerät, auf dem man Streaming-Dienste schauen kann.
+antworten:
+  - { code: 16.05.05_001, name: Smart-TV, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_002, name: Fernseher, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_003, name: Smartphone, aliase: [ Handy ], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_004, name: Tablet, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_005, name: Laptop, aliase: [ Notebook ], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_006, name: Desktop-PC, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_007, name: Computer, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_008, name: Spielkonsole, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_009, name: PlayStation, aliase: [ PS1, PSX ], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_010, name: Xbox, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_011, name: Nintendo Switch, aliase: [ Switch ], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_012, name: Streaming-Stick, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_013, name: Amazon Fire TV Stick, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_014, name: Google Chromecast, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_015, name: Apple TV, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_016, name: Android-TV-Box, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_017, name: Set-Top-Box, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_018, name: Beamer, aliase: [ Projektor ], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_019, name: Projektor, aliase: [], pv_monat: 843, status: Neaktivno, pv_quelle: rang }
+  - { code: 16.05.05_020, name: Smart-Display, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_021, name: VR-Brille, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_022, name: Auto-Infotainmentsystem, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 16.05.05_023, name: Smartwatch, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 16.05.05_024, name: Steam Deck, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_025, name: iPad, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_026, name: Handy, aliase: [], pv_monat: 210, status: Neaktivno, pv_quelle: rang }
+  - { code: 16.05.05_027, name: Notebook, aliase: [], pv_monat: 172, status: Neaktivno, pv_quelle: rang }
+  - { code: 16.05.05_028, name: iPhone, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_029, name: MacBook, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_030, name: iMac, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_031, name: Chromebook, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_032, name: Surface, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_033, name: PlayStation 5, aliase: [ PS5 ], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_034, name: PlayStation 4, aliase: [ PS4 ], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_035, name: Xbox Series X, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_036, name: Xbox One, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_037, name: Nvidia Shield, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_038, name: Roku, aliase: [ Roku Stick ], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_039, name: MagentaTV Box, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_040, name: Sky Q Receiver, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_041, name: Blu-ray-Player, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_042, name: Monitor, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_043, name: Meta Quest, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_044, name: Apple Vision Pro, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_045, name: Echo Show, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_046, name: Google Nest Hub, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.05.05_047, name: ROG Ally, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

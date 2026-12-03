@@ -1,0 +1,159 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 02.05.14
+edition: "01"
+gruppe: "02"
+untergruppe: "02.05"
+frage: Nenne eine bekannte Meerenge oder einen Meeresarm.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 02 DACH-Nachbarn & Europa - prosirena verzija.xlsx#02.05
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 6
+frage_quelle: Nenne eine bekannte Meerenge oder einen Meeresarm.
+entstanden:
+  aus: 02.05.06
+  prolaz: p1
+antworten:
+  - { code: 02.05.14_001, name: Ärmelkanal, aliase: [ Armelkanal ], pv_monat: 8730, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_077, name: Rotes Meer, aliase: [], pv_monat: 8445, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_069, name: Straße von Hormus, aliase: [ Straße von Hormuz ], pv_monat: 7380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_002, name: Bosporus, aliase: [], pv_monat: 6315, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_003, name: Adriatisches Meer, aliase: [], pv_monat: 5820, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_004, name: Dardanellen, aliase: [], pv_monat: 5655, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_005, name: Ägäisches Meer, aliase: [ Agaisches Meer ], pv_monat: 5610, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_072, name: Magellanstraße, aliase: [], pv_monat: 5400, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_006, name: Kattegat, aliase: [], pv_monat: 5190, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_007, name: Golf von Biskaya, aliase: [], artikel: Biskaya, pv_monat: 4875, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_076, name: Golf von Mexiko, aliase: [], pv_monat: 4545, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_008, name: Tyrrhenisches Meer, aliase: [], pv_monat: 4455, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_071, name: Beringstraße, aliase: [], pv_monat: 4425, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_009, name: Straße von Gibraltar, aliase: [], pv_monat: 4350, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_010, name: Ionisches Meer, aliase: [], pv_monat: 3975, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_011, name: Skagerrak, aliase: [], pv_monat: 3840, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_048, name: Schlei, aliase: [], pv_monat: 3495, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_081, name: Weißes Meer, aliase: [], pv_monat: 3240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_117, name: Drakestraße, aliase: [ Drake-Passage ], pv_monat: 3195, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_080, name: Asowsches Meer, aliase: [], pv_monat: 2850, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_057, name: Marmarameer, aliase: [], pv_monat: 2790, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_068, name: Jadebusen, aliase: [], pv_monat: 2640, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_012, name: Straße von Messina, aliase: [], pv_monat: 2505, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.05.14_075, name: Persischer Golf, aliase: [], pv_monat: 2505, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_042, name: Geirangerfjord, aliase: [], pv_monat: 2340, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_073, name: Bab al-Mandab, aliase: [], pv_monat: 2325, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_070, name: Straße von Malakka, aliase: [ Malakkastraße ], pv_monat: 2145, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_113, name: Hudson Bay, aliase: [ Hudsonbucht, Hudsonbai ], pv_monat: 2055, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_013, name: Großer Belt, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_047, name: Flensburger Förde, aliase: [ Flensburger Forde ], pv_monat: 1590, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_040, name: Sognefjord, aliase: [], pv_monat: 1545, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_014, name: Öresund, aliase: [ Oresund ], pv_monat: 1470, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.05.14_061, name: Bucht von Kotor, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_096, name: Dollart, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_082, name: Firth of Forth, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_066, name: Deutsche Bucht, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_039, name: Limfjord, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_060, name: Kvarner-Bucht, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_015, name: Straße von Dover, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_016, name: Golf von Finnland, aliase: [], artikel: Finnischer Meerbusen, pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_017, name: Bottnischer Meerbusen, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_046, name: Kieler Förde, aliase: [ Kieler Forde ], pv_monat: 1035, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_018, name: Irische See, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_050, name: Golf von Genua, aliase: [], artikel: Ligurisches Meer, pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_058, name: Ligurisches Meer, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_130, name: Straße von Tiran, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_107, name: Golf von Akaba, aliase: [], pv_monat: 915, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_078, name: Golf von Aden, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_079, name: Golf von Bengalen, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_102, name: Golf von Thailand, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_033, name: Fehmarnbelt, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_104, name: Golf von Guinea, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_049, name: Golf von Neapel, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_067, name: Wattenmeer, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_035, name: Kadetrinne, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_097, name: Oosterschelde, aliase: [ Osterschelde ], pv_monat: 705, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_019, name: Straße von Otranto, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_020, name: Kleiner Belt, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_065, name: Lübecker Bucht, aliase: [ Lubecker Bucht ], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_101, name: Golf von Kalifornien, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_121, name: Torres-Straße, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_043, name: Oslofjord, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_021, name: Straße von Bonifacio, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_041, name: Hardangerfjord, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_054, name: Golf von Korinth, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_022, name: Keltische See, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_062, name: Danziger Bucht, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_036, name: Strelasund, aliase: [], pv_monat: 525, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_119, name: Cookstraße, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_086, name: The Wash, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_023, name: Straße von Kertsch, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_114, name: Baffin Bay, aliase: [ Baffinbucht, Baffin-Bai ], pv_monat: 435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_045, name: Lysefjord, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_120, name: Bass-Straße, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_088, name: Golf von Morbihan, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_055, name: Saronischer Golf, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_024, name: Alborán-Meer, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_029, name: Nordkanal, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_109, name: Golf von Tonkin, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_095, name: Kieler Bucht, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_103, name: Golf von Oman, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_074, name: Straße von Taiwan, aliase: [], artikel: Taiwanstraße, pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_098, name: Westerschelde, aliase: [ Westschelde ], pv_monat: 315, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_031, name: Pentland Firth, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_083, name: Moray Firth, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_106, name: Sankt-Lorenz-Golf, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_030, name: Bristolkanal, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_052, name: Golf von Triest, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_053, name: Golf von Tarent, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_084, name: Firth of Clyde, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_091, name: Golf von Salerno, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_093, name: Golf von Patras, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_129, name: Straße von Mosambik, aliase: [ Kanal von Mosambik ], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_025, name: Straße von Sizilien, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_034, name: Fehmarnsund, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_064, name: Mecklenburger Bucht, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_085, name: Solent, aliase: [], artikel: The Solent, pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_115, name: Davisstraße, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_122, name: Sundastraße, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_026, name: Golf von Riga, aliase: [], artikel: Rigaischer Meerbusen, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_063, name: Pommersche Bucht, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_100, name: Eckernförder Bucht, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_111, name: Golf von Carpentaria, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_124, name: Koreastraße, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_127, name: Tatarensund, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_099, name: Nordfjord, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_123, name: Lombokstraße, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_044, name: Trondheimsfjord, aliase: [], artikel: Trondheimfjord, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_059, name: Balearenmeer, aliase: [], artikel: Balearen-Meer, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_108, name: Golf von Suez, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_118, name: Floridastraße, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_028, name: St.-Georgs-Kanal, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_112, name: Große Australische Bucht, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_116, name: Hudsonstraße, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_126, name: La-Pérouse-Straße, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_087, name: Golf von Saint-Malo, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_105, name: Golf von Alaska, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_128, name: Palkstraße, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_090, name: Golf von Cádiz, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_110, name: Golf von Panama, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_038, name: Ålandsee, aliase: [], pv_monat: 45, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_051, name: Golf von Venedig, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.14_089, name: Golf von Valencia, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_094, name: Golf von Antalya, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_027, name: Golf von Lion, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 02.05.14_032, name: Minch, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.05.14_037, name: Kalmar-Sund, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 02.05.14_056, name: Golf von Thessaloniki, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 02.05.14_092, name: Golf von Gaeta, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 02.05.14_125, name: Straße von Tsushima, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

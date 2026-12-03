@@ -54,10 +54,11 @@ B_App/
   supabase/       baza: migrations/ (SQL), functions/ (Edge Functions) – vidi supabase/README.md
   worker/         Cloudflare Worker (Sprint 04f): statična igra (web/out) + stranice Reisen iz baze (/de/reisen/…, sitemap) – vidi worker/README.md
   editor/         urednik sadržaja (Sprint 09; zasad lokalno – odluka Kresimira 29. 11. 2026: u Sprintu 46 na web, pitanja u posebnom gitu): uvoz Excel → content/katalog – vidi editor/README.md
-  admin/          zasebna admin stranica (moderacija odgovora, Sprint 03c): statična, bez builda, admin.wieweit.com – vidi admin/README.md
+  (admin/)        STARI admin (Sprint 03c, statičan) – 1. 12. 2026 premješten u `_tmp/admin_stari_45-04`, ne koristi se (zamijenio ga admin-app)
   admin-app/      NOVA admin aplikacija (Sprint 45, makete odobrene 29. 11. 2026): Next.js kao igra, statični export za admin.wieweit.com;
-                  izgled i tekstovi iz web/ (kopf.css, globals.css, texte.ts – ključevi admin.app_*), nikad u paketu igre; stari admin/ radi usporedno
-                  dok novi ne pokrije sve. `npm run dev` → localhost:3001; uputa admin-app/ANLEITUNG.md
+                  izgled i tekstovi iz web/ (kopf.css, globals.css, texte.ts – ključevi admin.app_*), nikad u paketu igre. **Od 1. 12. 2026 na
+                  admin.wieweit.com iza Cloudflare Accessa (45-04)**; deploy `npm run build` + `npx wrangler@4 deploy` (`wrangler.jsonc`: workers.dev
+                  isključen – ne mijenjati). `npm run dev` → localhost:3001; uputa admin-app/ANLEITUNG.md
   tools/          skripte za prikupljanje i provjeru sadržaja (Python, samo stdlib)
                   orte_plz.py: popis mjesta s PLZ-om (GeoNames DE/AT/CH, `tools/.cache/geonames/`) za Fahrgast → Ort
                   bahnhof_medien.py: slike (Commons) i činjenice (Wikidata) za stranice kolodvora → content/routen/

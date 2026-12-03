@@ -1,0 +1,143 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 09.03.11
+edition: "01"
+gruppe: "09"
+untergruppe: "09.03"
+frage: Nenne ein klassisches Fast-Food- oder Imbissgericht.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 09 Essen, Trinken & Supermarkt - prosirena verzija.xlsx#09.03
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne ein klassisches Fast-Food- oder Imbissgericht.
+entstanden:
+  aus: 09.03.06
+  prolaz: p1
+antworten:
+  - { code: 09.03.11_078, name: Ramen, aliase: [], pv_monat: 11670, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_007, name: Pizza, aliase: [], pv_monat: 11160, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.11_084, name: Calzone, aliase: [], artikel: Pizza, pv_monat: 11160, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_002, name: Döner Kebab, aliase: [ Döner, Doner, Doner Kebab ], pv_monat: 10380, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.11_010, name: Lahmacun, aliase: [], pv_monat: 9990, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.11_014, name: Leberkässemmel, aliase: [ Leberkäsebrötchen, Leberkasebrotchen, Fleischkäsebrötchen, Fleischkasebrotchen, Leberkassemmel ], artikel: Fleischkäse, pv_monat: 9975, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 09.03.11_009, name: Falafel, aliase: [], pv_monat: 9750, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.11_063, name: Sushi, aliase: [], pv_monat: 8580, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.11_101, name: Çiğ Köfte, aliase: [], pv_monat: 7170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_081, name: Pad Thai, aliase: [], artikel: Phat Thai, pv_monat: 7080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_109, name: Bitterballen, aliase: [], pv_monat: 6945, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_022, name: Brezel, aliase: [ Breze, Brezn, Laugenbrezel ], pv_monat: 6570, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.11_020, name: Gyros Pita, aliase: [], artikel: Gyros, pv_monat: 6405, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.11_069, name: Gyros, aliase: [], pv_monat: 6405, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_102, name: Ćevapčići, aliase: [], pv_monat: 6405, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_005, name: Hamburger, aliase: [ Burger ], pv_monat: 5700, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.11_034, name: Chickenburger, aliase: [], artikel: Hamburger, pv_monat: 5700, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.11_098, name: Fischburger, aliase: [], artikel: Hamburger, pv_monat: 5700, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_066, name: Flammkuchen, aliase: [], pv_monat: 5655, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.11_026, name: Börek, aliase: [ Borek ], pv_monat: 5325, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.11_090, name: Churros, aliase: [], artikel: Churro, pv_monat: 5295, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_001, name: Currywurst, aliase: [], pv_monat: 5025, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.11_083, name: Arancini, aliase: [], artikel: Arancino, pv_monat: 4740, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_074, name: Kumpir, aliase: [], pv_monat: 4635, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_106, name: Poutine, aliase: [], pv_monat: 4590, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_082, name: Samosa, aliase: [], pv_monat: 4275, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_059, name: Quesadilla, aliase: [], pv_monat: 4155, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.11_079, name: Bánh mì, aliase: [], pv_monat: 4140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_087, name: Croque Monsieur, aliase: [], artikel: Croque, pv_monat: 4125, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_107, name: Frikandel, aliase: [], pv_monat: 3840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_104, name: Souvlaki, aliase: [], pv_monat: 3780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_004, name: Pommes frites, aliase: [ Pommes, Fritten ], pv_monat: 3735, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.11_044, name: Pommes Schranke, aliase: [], artikel: Pommes frites, pv_monat: 3735, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.11_070, name: Pommes rot-weiß, aliase: [], artikel: Pommes frites, pv_monat: 3735, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_057, name: Bagel, aliase: [], pv_monat: 3690, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.11_103, name: Pljeskavica, aliase: [], pv_monat: 3660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_011, name: Dürüm, aliase: [ Durum ], artikel: Yufka, pv_monat: 3510, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.11_091, name: Wiener Würstchen, aliase: [ Würstel ], pv_monat: 3300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_024, name: Burrito, aliase: [], pv_monat: 3240, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.11_049, name: Frikadelle, aliase: [], pv_monat: 3240, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.11_008, name: Hotdog, aliase: [], pv_monat: 3105, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.11_058, name: Taco, aliase: [], pv_monat: 3060, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.11_003, name: Bratwurst, aliase: [], pv_monat: 3030, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.11_073, name: Fish and Chips, aliase: [], pv_monat: 2715, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_113, name: Pulled Pork Burger, aliase: [ Pulled Pork ], artikel: Pulled Pork, pv_monat: 2625, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_065, name: Kartoffelpuffer, aliase: [], pv_monat: 2565, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.11_080, name: Onigiri, aliase: [], pv_monat: 2490, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_046, name: Schaschlik, aliase: [], pv_monat: 2415, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.11_021, name: Bockwurst, aliase: [], pv_monat: 2280, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.11_055, name: Sandwich, aliase: [], pv_monat: 2100, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.11_033, name: Pide, aliase: [], artikel: Pita, pv_monat: 1890, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.11_110, name: Calamari, aliase: [ Tintenfischringe ], artikel: Tintenfisch (Lebensmittel), pv_monat: 1755, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_088, name: Belegtes Baguette, aliase: [ Baguette ], artikel: Baguette, pv_monat: 1725, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_108, name: Krokette, aliase: [], artikel: Kroketten, pv_monat: 1650, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_075, name: Corn Dog, aliase: [], pv_monat: 1545, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_076, name: Nachos, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_042, name: Krabbenbrötchen, aliase: [ Krabbenbrotchen ], artikel: Nordseekrabbe (Lebensmittel), pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.11_032, name: Gözleme, aliase: [ Gozleme ], pv_monat: 1275, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.11_085, name: Piadina, aliase: [], pv_monat: 1275, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_086, name: Crêpe, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_099, name: Big Mac, aliase: [], pv_monat: 1245, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_048, name: Hähnchenschenkel, aliase: [ Hahnchenschenkel ], artikel: Geflügel, pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.11_060, name: Frühlingsrolle, aliase: [ Fruhlingsrolle ], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.11_094, name: Burenwurst, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_092, name: Käsekrainer, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_035, name: Chicken Wings, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.11_100, name: Whopper, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_016, name: Chicken Nuggets, aliase: [], artikel: Chicken-Nuggets, pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.11_023, name: Brathähnchen, aliase: [ Grillhähnchen, Grillhahnchen, Broiler, Hendl, Brathahnchen ], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.11_013, name: Fischbrötchen, aliase: [ Fischbrotchen ], pv_monat: 720, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 09.03.11_006, name: Cheeseburger, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.11_054, name: Wrap, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.11_111, name: Gebratener Reis, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_019, name: Veggie-Burger, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.11_067, name: Zwiebelringe, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.11_068, name: Mozzarella-Sticks, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.11_012, name: Schnitzelbrötchen, aliase: [ Schnitzelbrotchen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.11_015, name: Frikadellenbrötchen, aliase: [ Frikadellenbrotchen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.11_017, name: Backfisch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.03.11_018, name: Currywurst mit Pommes, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.11_025, name: Pizzastück, aliase: [ Pizzastuck ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.11_027, name: Wurst im Brötchen, aliase: [ Wurst im Brotchen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.11_028, name: Dönerbox, aliase: [ Donerbox ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.11_029, name: Dönerteller, aliase: [ Donerteller ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.11_030, name: Pommdöner, aliase: [ Pommdoner ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.11_031, name: Köfte im Brot, aliase: [ Kofte im Brot ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.11_036, name: Krakauer im Brötchen, aliase: [ Krakauer im Brotchen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.11_037, name: Nürnberger im Brötchen, aliase: [ Nurnberger im Brotchen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.11_038, name: Thüringer im Brötchen, aliase: [ Thuringer im Brotchen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.11_039, name: Kasselerbrötchen, aliase: [ Kasselerbrotchen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.11_040, name: Mettbrötchen, aliase: [ Mettbrotchen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.11_041, name: Matjesbrötchen, aliase: [ Matjesbrotchen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.11_043, name: Lachsbrötchen, aliase: [ Lachsbrotchen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.11_045, name: Pommes Spezial, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.11_047, name: Schaschlikspieß, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.11_050, name: Boulette, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.03.11_051, name: Kebab, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.03.11_052, name: Shawarma, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.11_053, name: Falafel-Tasche, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.11_056, name: Panini, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.03.11_061, name: Gebratene Nudeln, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.03.11_062, name: Asia-Nudelbox, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.11_064, name: Langos, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.03.11_071, name: Gyrosteller, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_072, name: Kebabteller, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_077, name: Poké Bowl, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_089, name: Club Sandwich, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_093, name: Bosna, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_095, name: Kartoffelecken, aliase: [ Wedges ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_096, name: Süßkartoffelpommes, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_097, name: Chili-Cheese-Fries, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_105, name: Sausage Roll, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_112, name: Ente süß-sauer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.03.11_114, name: Hähnchen-Döner, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

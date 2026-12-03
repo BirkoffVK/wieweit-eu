@@ -1,0 +1,154 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 20.01.17
+edition: "01"
+gruppe: "20"
+untergruppe: "20.01"
+frage: Nenne einen Begriff rund um die Jagd.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 20 Tiere & Tierwelt - prosirena verzija.xlsx#20.01
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne einen Begriff rund um die Jagd.
+entstanden:
+  aus: 20.01.10
+  prolaz: p1
+antworten:
+  - { code: 20.01.17_031, name: Frischling, aliase: [], artikel: Wildschwein, pv_monat: 10380, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.17_034, name: Hirschkuh, aliase: [], artikel: Hirsche, pv_monat: 7335, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.17_103, name: Kugel, aliase: [], pv_monat: 3405, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_074, name: Flinte, aliase: [], pv_monat: 2670, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_102, name: Erlegen, aliase: [], artikel: Jägersprache, pv_monat: 2625, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_068, name: Jagd, aliase: [], pv_monat: 2115, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_042, name: Drückjagd, aliase: [], pv_monat: 1755, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.17_055, name: Spiegel, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.17_001, name: Geweih, aliase: [], pv_monat: 1620, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.17_047, name: Jagdhund, aliase: [], pv_monat: 1620, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.17_088, name: Büchse, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_071, name: Wildbret, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_073, name: Gewehr, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_115, name: Jagdgewehr, aliase: [], artikel: Gewehr, pv_monat: 1380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_061, name: Spießer, aliase: [], artikel: Spießbürger, pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.17_094, name: Parforcejagd, aliase: [], pv_monat: 1275, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_095, name: Beizjagd, aliase: [ Falknerei ], artikel: Falknerei, pv_monat: 1260, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_021, name: Raubwild, aliase: [], artikel: Wild, pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.17_022, name: Schalenwild, aliase: [], artikel: Wild, pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.17_023, name: Federwild, aliase: [], artikel: Wild, pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.17_024, name: Niederwild, aliase: [], artikel: Wild, pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.17_025, name: Hochwild, aliase: [], artikel: Wild, pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.17_066, name: Wild, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_116, name: Hirschfänger, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_097, name: Wilderer, aliase: [], artikel: Wilderei, pv_monat: 1080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_098, name: Wilderei, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_065, name: Horrido, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.17_085, name: Förster, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_067, name: Jäger, aliase: [], pv_monat: 945, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_069, name: Waidmann, aliase: [], artikel: Jäger, pv_monat: 945, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_048, name: Kanzel, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.17_056, name: Schweiß, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.17_086, name: Fernglas, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_119, name: Gamsbart, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_121, name: Jagdschloss, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_008, name: Brunft, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.17_046, name: Jagdhorn, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.17_087, name: Zielfernrohr, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_090, name: Munition, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_125, name: Tarnkleidung, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_009, name: Balz, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.17_045, name: Jagdschein, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.17_039, name: Jungtier, aliase: [], artikel: Juvenil, pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.17_079, name: Blattschuss, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_030, name: Kitz, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.17_044, name: Nachsuche, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.17_108, name: Waidmannsdank, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_049, name: Kirrung, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.17_092, name: Fuchsjagd, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_113, name: Jagdprüfung, aliase: [ Jägerprüfung, Grünes Abitur ], artikel: Jägerprüfung, pv_monat: 360, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_118, name: Hetzjagd, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_015, name: Ansitz, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.17_026, name: Trophäe, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.17_063, name: Hege, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.17_112, name: Wildhüter, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_006, name: Wildwechsel, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.17_016, name: Hochsitz, aliase: [], artikel: Ansitzeinrichtung, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.17_053, name: Lichter, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.17_083, name: Köder, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_107, name: Jagdmesser, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_081, name: Hubertus, aliase: [ Heiliger Hubertus ], pv_monat: 225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_111, name: Jagdaufseher, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_028, name: Waidgerechtigkeit, aliase: [], artikel: Weidgerechtigkeit, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.17_051, name: Suhle, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.17_078, name: Jägerlatein, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_029, name: Wildkamera, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.17_060, name: Überläufer, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.17_003, name: Fährte, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.17_007, name: Äsung, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.17_036, name: Schmalreh, aliase: [], artikel: Schmaltier, pv_monat: 135, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 20.01.17_072, name: Wildschaden, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_076, name: Jagdrevier, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_084, name: Jagdpächter, aliase: [], artikel: Jagdrecht, pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_106, name: Jagdhütte, aliase: [], artikel: Pellingen, pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_110, name: Wildfütterung, aliase: [ Fütterung ], artikel: Winterfütterung, pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_120, name: Lockvogel, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_123, name: Dickung, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_040, name: Setzzeit, aliase: [], artikel: Brut- und Setzzeit, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.17_041, name: Schonzeit, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.17_100, name: Abschussplan, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_124, name: Jagdpacht, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_052, name: Lauscher, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.17_075, name: Jagdsaison, aliase: [], artikel: Jagdzeit (Jagdrecht), pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_105, name: Jagdgesellschaft, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_114, name: Jungjäger, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_002, name: Gehörn, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.01.17_004, name: Spur, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.01.17_005, name: Losung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.01.17_010, name: Rudel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.01.17_011, name: Rotte, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.01.17_012, name: Sprung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.01.17_013, name: Bau, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.01.17_014, name: Horst, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.01.17_017, name: Revier, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.01.17_018, name: Pirsch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.01.17_019, name: Fang, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.01.17_020, name: Beute, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.01.17_027, name: Waidmannsheil, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 20.01.17_032, name: Keiler, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.01.17_033, name: Bache, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.01.17_035, name: Alttier, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 20.01.17_037, name: Bock, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.01.17_038, name: Ricke, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.01.17_043, name: Treibjagd, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.01.17_050, name: Salzlecke, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.01.17_054, name: Läufe, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.01.17_057, name: Decke, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.01.17_058, name: Schwarte, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.01.17_059, name: Balg, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.01.17_062, name: Zwölfender, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.01.17_064, name: Strecke, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.01.17_070, name: Treiber, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_077, name: Patrone, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_080, name: Halali, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_082, name: Falle, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_089, name: Schrot, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_091, name: Lockruf, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_093, name: Hasenjagd, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_096, name: Falkner, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_099, name: Abschuss, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_101, name: Aufbrechen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_104, name: Schuss, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_109, name: Bruch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_117, name: Rehbock, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.17_122, name: Einstand, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

@@ -48,21 +48,21 @@ function NochLust({ aktiv }: { aktiv: boolean }) {
       <div className="zeile duell-zeile">
         <DuellStartenKnopf aktiv={aktiv} />
       </div>
-      <div className="noch-lust zwei">
-        <button className="knopf" onClick={() => ansicht("ligen")}>
-          {t("bilanz.freunde_einladen")}
-        </button>
+      {/* 56-05a (odluka Kresimira 2. 12. 2026): ostale lige i „Pozovi“ u jednom redu čipova umjesto 4 velika gumba */}
+      <div className="chips noch-lust-chips" role="group" aria-label={t("bilanz.regio_heute")}>
+        {offene.length > 0 && <span className="leise klein">{t("bilanz.regio_heute")}</span>}
         {/* Sprint 37-05 (dopune, odluke Kresimira 26. 11. 2026): po gumb za svaku ligu koja je danas otvorena; odvežena ostaje kao
             „✓ …“ i otvara Tagesbilanz te lige; kad drugih otvorenih liga nema – samo „Freunde einladen“ (izbornik liga otpao 26. 11.) */}
         {offene.map(({ liga: s, fertig }) => (
           <button
             key={s.id}
-            className={fertig ? "knopf liga-erledigt" : "knopf"}
+            className={fertig ? "liga-erledigt" : ""}
             onClick={() => window.dispatchEvent(new CustomEvent(LIGA_EVENT, { detail: s.id }))}
           >
-            {t(fertig ? "bilanz.liga_erledigt" : "bilanz.liga_fahren", { liga: ligaName(s) })}
+            {fertig ? t("bilanz.liga_erledigt", { liga: s.kurz || ligaName(s) }) : s.kurz || ligaName(s)}
           </button>
         ))}
+        <button onClick={() => ansicht("ligen")}>{t("bilanz.freunde_einladen")}</button>
       </div>
     </>
   );
@@ -111,12 +111,26 @@ export default function Tagesbilanz(props: {
   kandidat?: (richtung: Modus, position: number, nr: number) => Promise<void>; // 04a
   // Test 24. 11. 2026 (odluka Kresimira, transparentnost): rezultat pri dolasku i je li dan zatvoren
   start?: { start: { km: number | null; proz: number | null; station: string | null; radar: boolean } | null | undefined; endgueltig: boolean } | null;
+  frisch?: boolean; // Sprint 58: vožnja je upravo završena (ne pri ponovnom otvaranju)
 }) {
   const TESTMODUS = useTestmodus(); // Sprint 39: samo testeri
   const { tagNr, tag, von, nach, pfad, hinFolge, erg, hinEnde, strecken, zustand, klein, nochmal, wechsleTag, nav, aktiv, hinweis } = props;
   const R = D.regeln;
   const [kamera, setKamera] = useState<Kamera>("ganz");
   const esRef = useRef<HTMLDivElement>(null);
+  // Sprint 58 (odluka Kresimira 2. 12. 2026): odmah nakon vožnje Fahrtenbuch otvoren i u vidu; inače (povratak, stari dan) zatvoren kao prije
+  const buchRef = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    if (!props.frisch || !buchRef.current) return;
+    const el = buchRef.current;
+    el.open = true;
+    const tm = window.setTimeout(() => {
+      const ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollIntoView({ behavior: ruhig ? "auto" : "smooth", block: "start" });
+      el.querySelector("summary")?.focus({ preventScroll: true });
+    }, 150);
+    return () => window.clearTimeout(tm);
+  }, [props.frisch]);
   useEinZeilig(esRef);
   const [kopiert, setKopiert] = useState<string | null>(null);
   const [abgKopiert, setAbgKopiert] = useState(false);
@@ -157,6 +171,11 @@ export default function Tagesbilanz(props: {
   // Fahrtenbuch: nakon svakog odgovora mjesto do kojeg se stiglo, vozilo, km i nova polja (km²)
   type Zeile = { nr: number; emoji: string; fz: Fahrzeug | null; fahrzeug: string; fzId: string | null; ort: string; km: number; max: number; km2: number | null; antwort: string; f: Frage; e: Ergebnis | undefined };
   const buch: Zeile[] = [];
+  const maxKm = (f: Frage) => {
+    const liste = f.antworten.filter(Boolean);
+    const kand = f.bestes ? [...liste, { n: "", a: [], s: f.bestes.s }, ...(f.bestes.j ? [{ n: "", a: [], s: 1, j: 1 }] : [])] : liste;
+    return kand.reduce((m, a) => Math.max(m, kmFuer(a, R, faktor).km), 0);
+  };
   {
     let pos = 0;
     const radar = !!hinEnde?.radar;
@@ -173,7 +192,8 @@ export default function Tagesbilanz(props: {
         ort: ortBei(pfad, klein, neu),
         km: x?.km || 0,
         // Test 24. 11. 2026 (zahtjev Kresimira): najviše mogućih km na tom pitanju (najrjeđi odgovor, Rakete uključena)
-        max: f.antworten.reduce((m, a) => Math.max(m, kmFuer(a, R, faktor).km), 0),
+        // 2. 12. 2026 (Kresimir: uvijek oba broja): do ponoći popis ima samo igračev odgovor (nur_eigene) – najjači odgovor šalje server u `bestes`
+        max: maxKm(f),
         km2: radar ? null : flaeche(neueFelder(hinFolge, pos, neu, LEER), FM),
         antwort: x?.antwort != null ? f.antworten[x.antwort]?.n ?? "–" : "–",
         f,
@@ -279,6 +299,8 @@ export default function Tagesbilanz(props: {
         klasse="bilanz-karte"
       />
       <section className="karte-text">
+        {/* 56-05a (odluka Kresimira 2. 12. 2026): partneri odmah ispod karte – važni su (doseg, Sprint 37-09) */}
+        <SponsorFrei d={sponsoren} fahrzeuge={buch.filter((z) => z.e?.antwort != null).map((z) => z.fzId)} datum={fahrtDatum} />
         {/* Odluke Kresimira 26. 11. 2026: naziv lige (5 Regio liga + Bundesliga, kao i karta) i odbrojavanje; riječ „Tagesbilanz“ otpada */}
         <div className="ende-kopf">
           {/* odluka Kresimira 26. 11. 2026 (19:13): na Tagesbilanzu bez reda tipki liga – ostale lige su gumbi dolje („… fahren“ / „✓ …“) */}
@@ -323,76 +345,33 @@ export default function Tagesbilanz(props: {
               </div>
             );
           })()}
-          <strong className="es-proz">
-            {prozText(tagProz)}
-            <Tipp text={t("tipp.prozent")} label={t("tipp.prozent_label")} />
-          </strong>
+          <div className="es-rechts">
+            <strong className="es-proz">
+              {prozText(tagProz)}
+              <Tipp text={t("tipp.prozent")} label={t("tipp.prozent_label")} />
+            </strong>
+            {/* 56-05a (odluka Kresimira 2. 12. 2026): „Podijeli“ kao mali gumb u kartici rezultata – jedina žuta radnja je duel */}
+            <button className="knopf klein es-teilen" onClick={teilenKlick}>
+              {kopiert ?? t("bilanz.ergebnis_teilen")}
+            </button>
+          </div>
         </div>
         {hinweis}
-        {/* Sprint 28 (C3/C4, odluke Kresimira 24. 11. 2026): rezultat → Teilen → tri sljedeća koraka → Bahnpunkte, usporedba → Fahrtenbuch → ostalo */}
-        <div className="zeile">
-          <button className="knopf haupt gross" onClick={teilenKlick}>
-            {kopiert ?? t("bilanz.ergebnis_teilen")}
-          </button>
-        </div>
+        {/* 56-05a (odluka Kresimira 2. 12. 2026, umjesto rasporeda iz Sprinta 28): rezultat (s Podijeli) → Pokreni duel → red čipova liga →
+            Fahrtenbuch → „Više o danu“ (Bahnpunkte, usporedba, pruga, karta zemlje, ponovna vožnja, statistika) zatvoreno */}
         <NochLust aktiv={aktiv} />
-        {/* Sprint 20: Bahnpunkte službene vožnje dana i novi Erfolge */}
-        {/* Sprint 25 (C1/C2/M2): dok server ne potvrdi vožnju, ništa; nakon potvrde novo učitavanje (key) */}
-        {props.speicher !== "sendet" && props.speicher !== "pruefe" && (
-          <>
-            <FahrtPunkte key={`bp|${props.speicher}`} spiel={SPIEL_ID} datum={datumFuerTag(tagNr)} />
-            <Vergleich key={`vg|${props.speicher}`} datum={datumFuerTag(tagNr)} hin={hinEnde} rueck={null} />
-          </>
-        )}
         {/* Sprint 25 (M3): samo gost vidi gumb „Fahrten sichern“; prijavljeni ništa */}
         <KontoBox kompakt />
-        <details className="strecke-heute">
-          <summary>{t("bilanz.entdecke_strecke")}</summary>
-          <p>
-            {t("bilanz.tagesdreieck")}{" "}
-            <b>
-              <BahnhofListe ids={tag.stationen} name={(x) => ST[x].name} trenner=" · " />
-            </b>
-          </p>
-          <ul>
-            {[0, 1, 2].flatMap((x) =>
-              [0, 1, 2]
-                .filter((y) => y > x)
-                .map((y) => {
-                  const [a, b] = [tag.stationen[x], tag.stationen[y]];
-                  const tr = tag.trassen[`${a}>${b}`];
-                  const deine = (a === von && b === nach) || (a === nach && b === von);
-                  return (
-                    <li key={a + b}>
-                      {ST[a].name} – {ST[b].name}: {kmText(tr?.km ?? 0)}
-                      {tr?.ueber.length ? (
-                        <>
-                          {` ${t("bilanz.ueber")} `}
-                          <BahnhofListe ids={tr.ueber} name={(u) => ST[u].name} trenner=", " />
-                        </>
-                      ) : null}
-                      {deine ? t("bilanz.deine_strecke") : ""}
-                    </li>
-                  );
-                })
-            )}
-          </ul>
-          <p>
-            {t("bilanz.durchfahren")}{" "}
-            <BahnhofListe
-              ids={pfad.filter((p) => p.km <= (hinEnde?.radar ? 0 : hinEnde?.km ?? 0) + 0.01).map((p) => p.id)}
-              name={(id) => ST[id]?.name ?? id}
-              trenner=" → "
-            />
-          </p>
-          <p className="leise klein">
-            {tx("bilanz.alle_fahrten_reisen", { link: <a key="r" href={reisenUrl()}>{t("navi.reisen")}</a> })}
-          </p>
-        </details>
-
+        {tagNr !== heutigerTag() && (
+          <div className="bilanz-nochmal">
+            <button className="knopf" onClick={() => window.dispatchEvent(new CustomEvent(TAG_EVENT, { detail: heutigerTag() }))}>
+              {t("spiel.zu_heute")}
+            </button>
+          </div>
+        )}
         {/* Test 24. 11. 2026 (zahtjev Kresimira): Fahrtenbuch se može zatvoriti i otvoriti; od 25. 11. pri učitavanju uvijek zatvoren */}
         {/* Test 24. 11. 2026 (Kresimir): isti izgled kao „Entdecke deine heutige Strecke“ */}
-        <details className="strecke-heute fb-buch">
+        <details className="strecke-heute fb-buch" ref={buchRef}>
         <summary>{t("bilanz.fahrtenbuch")}</summary>
         {/* Sprint 25 (zahtjev Kresimira 24. 11. 2026): vidljivo gdje se nepriznati odgovor može poslati na provjeru – po pitanju samo jedan */}
         {(() => {
@@ -454,25 +433,71 @@ export default function Tagesbilanz(props: {
           ))}
         </ol>
         </details>
+        <details className="strecke-heute mehr-zum-tag">
+        <summary>{t("bilanz.mehr_zum_tag")}</summary>
+        {/* Sprint 20 / 25: Bahnpunkte i usporedba tek kad server potvrdi vožnju (key = novo učitavanje) */}
+        {props.speicher !== "sendet" && props.speicher !== "pruefe" && (
+          <>
+            <FahrtPunkte key={`bp|${props.speicher}`} spiel={SPIEL_ID} datum={datumFuerTag(tagNr)} />
+            <Vergleich key={`vg|${props.speicher}`} datum={datumFuerTag(tagNr)} hin={hinEnde} rueck={null} />
+          </>
+        )}
+        <details className="strecke-heute">
+          <summary>{t("bilanz.entdecke_strecke")}</summary>
+          <p>
+            {t("bilanz.tagesdreieck")}{" "}
+            <b>
+              <BahnhofListe ids={tag.stationen} name={(x) => ST[x].name} trenner=" · " />
+            </b>
+          </p>
+          <ul>
+            {[0, 1, 2].flatMap((x) =>
+              [0, 1, 2]
+                .filter((y) => y > x)
+                .map((y) => {
+                  const [a, b] = [tag.stationen[x], tag.stationen[y]];
+                  const tr = tag.trassen[`${a}>${b}`];
+                  const deine = (a === von && b === nach) || (a === nach && b === von);
+                  return (
+                    <li key={a + b}>
+                      {ST[a].name} – {ST[b].name}: {kmText(tr?.km ?? 0)}
+                      {tr?.ueber.length ? (
+                        <>
+                          {` ${t("bilanz.ueber")} `}
+                          <BahnhofListe ids={tr.ueber} name={(u) => ST[u].name} trenner=", " />
+                        </>
+                      ) : null}
+                      {deine ? t("bilanz.deine_strecke") : ""}
+                    </li>
+                  );
+                })
+            )}
+          </ul>
+          <p>
+            {t("bilanz.durchfahren")}{" "}
+            <BahnhofListe
+              ids={pfad.filter((p) => p.km <= (hinEnde?.radar ? 0 : hinEnde?.km ?? 0) + 0.01).map((p) => p.id)}
+              name={(id) => ST[id]?.name ?? id}
+              trenner=" → "
+            />
+          </p>
+          <p className="leise klein">
+            {tx("bilanz.alle_fahrten_reisen", { link: <a key="r" href={reisenUrl()}>{t("navi.reisen")}</a> })}
+          </p>
+        </details>
+
         <p className="gesamt-de">
           {tx("bilanz.deine_karte", { n: <b key="n">{gesamt.n}</b>, von: D.felder.length, proz: <b key="p">{t("allgemein.prozent", { n: fmtZahl(gesamt.proz, { maximumFractionDigits: 1 }) })}</b> })}{" "}
           {REGIO ? tn("bilanz.region_erobert", frueher.tage, { region: D.spiel?.kurz ?? "" }) : tn("bilanz.land_erobert", frueher.tage)}
         </p>
 
-        <SponsorFrei d={sponsoren} fahrzeuge={buch.filter((z) => z.e?.antwort != null).map((z) => z.fzId)} datum={fahrtDatum} />
-
-        {/* 37-13 (odluka Kresimira 27. 11. 2026): ponovna vožnja istog dana – samo za zabavu (bez zapisa); s drugog dana natrag na danas */}
+        {/* 37-13 (odluka Kresimira 27. 11. 2026): ponovna vožnja istog dana – samo za zabavu (bez zapisa); „natrag na danas“ je gore */}
         <div className="bilanz-nochmal">
           <button className="knopf" onClick={nochmal}>
             {t("bilanz.nochmal")}
           </button>
-          {tagNr !== heutigerTag() && (
-            <button className="knopf" onClick={() => window.dispatchEvent(new CustomEvent(TAG_EVENT, { detail: heutigerTag() }))}>
-              {t("spiel.zu_heute")}
-            </button>
-          )}
         </div>
-        {/* Kresimir 27. 11. 2026: na kraju Tagesbilanza poveznica na stranicu Statistik (liga ove vožnje) */}
+        {/* Kresimir 27. 11. 2026: poveznica na stranicu Statistik (liga ove vožnje) */}
         {SERVER_AKTIV && (
           <p className="bilanz-statistik">
             <button className="link-knopf" onClick={() => statistikOeffnen(undefined, SPIEL_ID)}>
@@ -480,6 +505,8 @@ export default function Tagesbilanz(props: {
             </button>
           </p>
         )}
+        </details>
+
 
         {!SERVER_AKTIV && abgelehnt.length > 0 && (
           <button

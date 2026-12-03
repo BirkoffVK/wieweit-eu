@@ -1,0 +1,55 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 01.03.17
+edition: "01"
+gruppe: "01"
+untergruppe: "01.03"
+frage: Nenne eine Landeshauptstadt.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 01 Geografie Deutschlands - prosirena verzija.xlsx#01.03
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne eine Landeshauptstadt.
+entstanden:
+  aus: 01.03.10
+  prolaz: p1
+antworten:
+  - { code: 01.03.17_001, name: Berlin, aliase: [], pv_monat: 88080, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.17_002, name: Hamburg, aliase: [], pv_monat: 52215, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.17_003, name: München, aliase: [], pv_monat: 51645, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.17_017, name: Wien, aliase: [], pv_monat: 43755, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.17_004, name: Dresden, aliase: [], pv_monat: 29370, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.17_005, name: Stuttgart, aliase: [], pv_monat: 29100, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.17_006, name: Hannover, aliase: [], pv_monat: 28935, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.17_007, name: Düsseldorf, aliase: [], pv_monat: 28875, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.17_008, name: Bremen, aliase: [], pv_monat: 25365, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.17_009, name: Magdeburg, aliase: [], pv_monat: 24975, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.17_010, name: Mainz, aliase: [], pv_monat: 21075, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.17_011, name: Erfurt, aliase: [], pv_monat: 19905, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.17_012, name: Schwerin, aliase: [], pv_monat: 18975, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.17_020, name: Salzburg, aliase: [], pv_monat: 18135, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.17_013, name: Potsdam, aliase: [], pv_monat: 17670, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.17_014, name: Wiesbaden, aliase: [], pv_monat: 17325, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.03.17_018, name: Graz, aliase: [], pv_monat: 17280, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.17_021, name: Innsbruck, aliase: [], pv_monat: 17235, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.17_015, name: Kiel, aliase: [], pv_monat: 17205, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.17_019, name: Linz, aliase: [], pv_monat: 14895, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.17_016, name: Saarbrücken, aliase: [], pv_monat: 13500, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.03.17_026, name: Bozen, aliase: [ Bolzano ], pv_monat: 11880, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.17_023, name: Bregenz, aliase: [], pv_monat: 8370, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.17_022, name: Klagenfurt, aliase: [], artikel: Klagenfurt am Wörthersee, pv_monat: 7470, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.17_025, name: St. Pölten, aliase: [ Sankt Pölten ], pv_monat: 6525, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.17_024, name: Eisenstadt, aliase: [], pv_monat: 4800, pv_quelle: wiki, status: Aktivno, neu: p1 }

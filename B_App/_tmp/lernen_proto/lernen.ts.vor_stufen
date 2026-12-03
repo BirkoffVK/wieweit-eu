@@ -1,0 +1,177 @@
+// Sprint 52 (razrada 1. 12. 2026, odjeljak 10): mod učenja jezika – logika bez DOM-a (kao fahrt.ts).
+// Podaci: public/daten/lernen.json (npm run lernen ← content/lernen). Napredak u pregledniku: wieweit:lernen:<ciljni jezik>.
+// Riječ prolazi stupnjeve = kutije (Leitner): 0 prepoznavanje (cilj → materinji), 1 obrnuto (materinji → cilj), 2 pravopis,
+// 3 cloze, ≥ 4 savladano (ponavlja se mješovito). Točno = kutija gore, krivo = natrag u kutiju 1 (iz 0 ostaje 0).
+
+export type Sprache = "de" | "hr" | "en";
+export const LERN_SPRACHEN: Sprache[] = ["de", "hr", "en"];
+
+export type LernWort = { anzeige: string; lemma: string; falsch: string[] };
+export type LernSatz = { satz: string; loesung: string; ablenker: string[] };
+export type LernBegriff = {
+  kod: string;
+  vrsta: string;
+  meaning: string;
+  gleich: string[]; // šifre s istim značenjem / vidski par – nikad zajedno u istom pitanju
+  w: Partial<Record<Sprache, LernWort>>;
+  s: Partial<Record<Sprache, LernSatz[]>>;
+};
+export type LernStation = { id: string; linie: string; zone: string; nr: number; kods: string[]; ort: Partial<Record<Sprache, string>> }; // ort: id grada u zemlji ciljnog jezika
+export type LernDaten = { linien: { id: string }[]; stationen: LernStation[]; begriffe: LernBegriff[] }; // ime linije: lernen.linie_<id>
+
+export type WortStand = { k: number; f: string; r: number; x: number }; // kutija, na redu (YYYY-MM-DD), točno, krivo
+export type LernStand = { w: Record<string, WortStand>; tage: Record<string, number>; z?: Record<string, { r: number; x: number }> }; // tage: datum → broj odgovora; z: linija „Brojevi“ po stanici
+
+export const INTERVALL = [0, 1, 3, 7, 16, 35]; // dana do ponavljanja po kutiji
+export const SAVLADANO = 4;
+export const PROBE_STATIONEN = 3; // prve stanice bez Aboa (odluka Kresimira 1. 12. 2026)
+const FAHRT_LAENGE = 10;
+const NEU_PRO_FAHRT = 6; // nova riječ dolazi dvaput u istoj vožnji: prepoznavanje, a pri kraju obrnuto
+
+export const heute = (d = new Date()) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const plusTage = (iso: string, n: number) => {
+  const d = new Date(`${iso}T12:00:00`);
+  d.setDate(d.getDate() + n);
+  return heute(d);
+};
+
+// ---------- pohrana (try/catch: privatni prozor, blokirana pohrana) ----------
+const KLJUC = (ziel: Sprache) => `wieweit:lernen:${ziel}`;
+export function standLaden(ziel: Sprache): LernStand {
+  try {
+    const roh = localStorage.getItem(KLJUC(ziel));
+    if (roh) return JSON.parse(roh) as LernStand;
+  } catch {}
+  return { w: {}, tage: {} };
+}
+export function standSpeichern(ziel: Sprache, st: LernStand) {
+  try {
+    localStorage.setItem(KLJUC(ziel), JSON.stringify(st));
+  } catch {}
+}
+
+// ---------- napredak ----------
+export function antworten(st: LernStand, kod: string, richtig: boolean, tag = heute()): LernStand {
+  const alt = st.w[kod] ?? { k: 0, f: tag, r: 0, x: 0 };
+  const k = richtig ? Math.min(alt.k + 1, INTERVALL.length - 1) : Math.min(alt.k, 1);
+  const neu: WortStand = { k, f: plusTage(tag, richtig ? INTERVALL[k] : 0), r: alt.r + (richtig ? 1 : 0), x: alt.x + (richtig ? 0 : 1) };
+  return { w: { ...st.w, [kod]: neu }, tage: { ...st.tage, [tag]: (st.tage[tag] ?? 0) + 1 } };
+}
+
+export const savladano = (st: LernStand, kod: string) => (st.w[kod]?.k ?? 0) >= SAVLADANO;
+export const stationFertig = (st: LernStand, s: LernStation) => s.kods.every((k) => savladano(st, k));
+/** prva stanica koja još nije osvojena (redom po liniji) */
+export function aktuelleStation(d: LernDaten, st: LernStand, linie: string): LernStation | null {
+  return d.stationen.find((s) => s.linie === linie && !stationFertig(st, s)) ?? null;
+}
+/** dnevni niz: uzastopni dani s barem jednim odgovorom, zaključno s danas ili jučer */
+export function serie(st: LernStand, tag = heute()): number {
+  let n = 0;
+  let d = st.tage[tag] ? tag : plusTage(tag, -1);
+  while (st.tage[d]) {
+    n++;
+    d = plusTage(d, -1);
+  }
+  return n;
+}
+
+// ---------- pitanja ----------
+export type LernFrage = {
+  kod: string;
+  typ: "erkennen" | "umgekehrt" | "schreibweise" | "luecke" | "zahlwort" | "wortzahl" | "rechnen" | "zahlschreib" | "ordinal" | "uhr" | "preis"; // zadnjih 7: linija „Brojevi“ (lib/zahlen.ts)
+  frage: string; // tekst pitanja (riječ, značenje ili rečenica s ___)
+  hinweis?: string; // kod clozea: riječ na materinjem jeziku (ⓘ)
+  optionen: string[];
+  richtige: number;
+};
+
+function mischen<T>(a: T[], zufall: () => number): T[] {
+  const b = [...a];
+  for (let i = b.length - 1; i > 0; i--) {
+    const j = Math.floor(zufall() * (i + 1));
+    [b[i], b[j]] = [b[j], b[i]];
+  }
+  return b;
+}
+
+/** tri kriva izbora za značenje/riječ: iste vrste, iz iste linije, nikad isto značenje ni isti zapis */
+function ablenker(d: LernDaten, b: LernBegriff, sp: Sprache, zufall: () => number): string[] {
+  const linie = d.stationen.find((s) => s.kods.includes(b.kod))?.linie;
+  const kodsLinie = new Set(d.stationen.filter((s) => s.linie === linie).flatMap((s) => s.kods));
+  const richtig = b.w[sp]?.anzeige;
+  const kandidaten = d.begriffe.filter(
+    (x) => x.kod !== b.kod && !b.gleich.includes(x.kod) && !x.gleich.includes(b.kod) && x.w[sp] && x.w[sp]!.anzeige !== richtig
+  );
+  const gut = kandidaten.filter((x) => kodsLinie.has(x.kod) && x.vrsta === b.vrsta);
+  const izbor = mischen(gut.length >= 3 ? gut : kandidaten, zufall);
+  const out: string[] = [];
+  for (const x of izbor) {
+    const a = x.w[sp]!.anzeige;
+    if (!out.includes(a)) out.push(a);
+    if (out.length === 3) break;
+  }
+  return out;
+}
+
+export function frageBauen(d: LernDaten, b: LernBegriff, k: number, mutter: Sprache, ziel: Sprache, zufall: () => number = Math.random): LernFrage | null {
+  const wz = b.w[ziel];
+  const wm = b.w[mutter];
+  if (!wz || !wm) return null;
+  // savladane riječi (kutija ≥ 4) ponavljaju se mješovito obrnutim, pravopisom ili clozeom
+  let stufe = k >= SAVLADANO ? 1 + Math.floor(zufall() * 3) : k;
+  const saetze = b.s[ziel] ?? [];
+  if (stufe === 3 && !saetze.length) stufe = 2;
+  if (stufe === 2 && wz.falsch.length < 3) stufe = 1;
+  const fertig = (typ: LernFrage["typ"], frage: string, richtig: string, falsch: string[], hinweis?: string): LernFrage | null => {
+    if (falsch.length < 3) return null;
+    const optionen = mischen([richtig, ...falsch.slice(0, 3)], zufall);
+    return { kod: b.kod, typ, frage, hinweis, optionen, richtige: optionen.indexOf(richtig) };
+  };
+  if (stufe === 0) return fertig("erkennen", wz.anzeige, wm.anzeige, ablenker(d, b, mutter, zufall));
+  if (stufe === 1) return fertig("umgekehrt", wm.anzeige, wz.anzeige, ablenker(d, b, ziel, zufall));
+  if (stufe === 2) return fertig("schreibweise", wm.anzeige, wz.lemma, wz.falsch);
+  const s = saetze[Math.floor(zufall() * saetze.length)];
+  return fertig("luecke", s.satz.replace(/\{[^}]*\}/, "___"), s.loesung, s.ablenker, wm.anzeige);
+}
+
+/** vožnja: riječi na redu (već viđene, f ≤ danas) iz otključanih stanica, pa nove iz aktualne stanice */
+export function fahrtBauen(
+  d: LernDaten,
+  st: LernStand,
+  linie: string,
+  mutter: Sprache,
+  ziel: Sprache,
+  offen: (s: LernStation) => boolean,
+  zufall: () => number = Math.random,
+  tag = heute()
+): LernFrage[] {
+  const stationen = d.stationen.filter((s) => s.linie === linie && offen(s));
+  const kods = stationen.flatMap((s) => s.kods);
+  const faellig = mischen(
+    kods.filter((k) => st.w[k] && st.w[k].f <= tag),
+    zufall
+  ).sort((a, b) => st.w[a].k - st.w[b].k);
+  const akt = stationen.find((s) => !stationFertig(st, s));
+  // nove riječi iz aktualne stanice; ako je ona pri kraju, i iz sljedećih otključanih
+  const neu = kods.filter((k) => !st.w[k]).sort((a, b) => Number(!akt?.kods.includes(a)) - Number(!akt?.kods.includes(b)));
+  const nNeu = Math.min(NEU_PRO_FAHRT, neu.length, Math.max(0, Math.ceil((FAHRT_LAENGE - Math.min(faellig.length, FAHRT_LAENGE)) / 2)));
+  const neuJetzt = neu.slice(0, nNeu);
+  const wiederholen = faellig.slice(0, FAHRT_LAENGE - 2 * neuJetzt.length);
+  const nachKod = new Map(d.begriffe.map((b) => [b.kod, b]));
+  const bau = (k: string, kiste: number) => {
+    const b = nachKod.get(k);
+    return b ? frageBauen(d, b, kiste, mutter, ziel, zufall) : null;
+  };
+  const vorne = mischen([...wiederholen.map((k) => bau(k, st.w[k].k)), ...neuJetzt.map((k) => bau(k, 0))], zufall);
+  const hinten = mischen(neuJetzt.map((k) => bau(k, 1)), zufall); // ista nova riječ još jednom, obrnuto
+  return [...vorne, ...hinten].filter((f): f is LernFrage => !!f);
+}
+
+/** materinji jezik iz jezika sučelja (de-AT → de, hr-HR → hr, bs-BA → hr); ostalo → en */
+export function mutterAus(ui: string): Sprache {
+  const s = ui.slice(0, 2).toLowerCase();
+  if (s === "de") return "de";
+  if (s === "hr" || s === "bs" || s === "sr") return "hr";
+  return "en";
+}

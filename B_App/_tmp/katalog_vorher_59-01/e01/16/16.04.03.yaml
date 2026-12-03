@@ -1,0 +1,99 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 16.04.03
+edition: "01"
+gruppe: "16"
+untergruppe: "16.04"
+frage: Nenne ein bekanntes Betriebssystem für Computer oder Smartphones.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 16 Digitales, Internet & Gaming - prosirena verzija.xlsx#16.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne ein bekanntes Betriebssystem für Computer oder Smartphones.
+antworten:
+  - { code: 16.04.03_034, name: Raspberry Pi OS, aliase: [], artikel: Raspberry Pi, pv_monat: 10560, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_003, name: Linux, aliase: [], pv_monat: 10440, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_002, name: macOS, aliase: [], artikel: MacOS, pv_monat: 9045, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_050, name: Mac OS X, aliase: [ OS X ], artikel: MacOS, pv_monat: 9045, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_068, name: Mac OS, aliase: [], artikel: MacOS, pv_monat: 9045, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.03_036, name: Linux Mint, aliase: [], pv_monat: 7530, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_022, name: Windows 11, aliase: [], pv_monat: 6990, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_005, name: Debian, aliase: [], pv_monat: 6930, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_001, name: Windows, aliase: [], artikel: Microsoft Windows, pv_monat: 6450, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_049, name: Windows Server, aliase: [], artikel: Microsoft Windows, pv_monat: 6450, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_061, name: GrapheneOS, aliase: [], pv_monat: 5640, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_044, name: Haiku, aliase: [], pv_monat: 4950, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 16.04.03_021, name: Windows 10, aliase: [], artikel: Microsoft Windows 10, pv_monat: 4110, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_019, name: Windows XP, aliase: [], artikel: Microsoft Windows XP, pv_monat: 3720, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_016, name: Unix, aliase: [], pv_monat: 3315, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_057, name: NixOS, aliase: [], pv_monat: 2970, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_017, name: MS-DOS, aliase: [ DOS ], pv_monat: 2700, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_056, name: Zorin OS, aliase: [], pv_monat: 2565, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_020, name: Windows 7, aliase: [], artikel: Microsoft Windows 7, pv_monat: 2505, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_060, name: LineageOS, aliase: [], pv_monat: 2490, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_023, name: Windows Vista, aliase: [], artikel: Microsoft Windows Vista, pv_monat: 1950, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_041, name: openSUSE, aliase: [], artikel: OpenSUSE, pv_monat: 1875, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_037, name: Arch Linux, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_013, name: FreeBSD, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_025, name: Windows 95, aliase: [], artikel: Microsoft Windows 95, pv_monat: 1470, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_009, name: iPadOS, aliase: [], artikel: IPadOS, pv_monat: 1395, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_027, name: Windows 8, aliase: [], artikel: Microsoft Windows 8, pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_071, name: Windows 8.1, aliase: [], artikel: Microsoft Windows 8, pv_monat: 1350, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.03_046, name: Windows 3.1, aliase: [], artikel: Microsoft Windows 3.1, pv_monat: 1275, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_067, name: OS/2, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_038, name: Kali Linux, aliase: [], pv_monat: 1245, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_026, name: Windows 2000, aliase: [], artikel: Microsoft Windows 2000, pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_043, name: SteamOS, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_035, name: Red Hat Enterprise Linux, aliase: [], pv_monat: 1035, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_010, name: ChromeOS, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_024, name: Windows 98, aliase: [], artikel: Microsoft Windows 98, pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_047, name: Windows NT, aliase: [], artikel: Microsoft Windows NT, pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_069, name: Chrome OS, aliase: [], artikel: ChromeOS, pv_monat: 1020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.03_039, name: Pop!_OS, aliase: [], artikel: Pop! OS, pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_031, name: HarmonyOS, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_040, name: Manjaro, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_014, name: OpenBSD, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_048, name: Windows ME, aliase: [], artikel: Microsoft Windows Millennium Edition, pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_063, name: Ubuntu Touch, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_058, name: Tails, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_064, name: webOS, aliase: [], artikel: WebOS, pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_032, name: Tizen, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_053, name: Rocky Linux, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_052, name: CentOS, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_055, name: Slackware, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_059, name: Qubes OS, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_028, name: Windows Phone, aliase: [], artikel: Microsoft Windows Phone, pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_062, name: Sailfish OS, aliase: [], artikel: Jolla, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_066, name: AmigaOS, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_015, name: NetBSD, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_042, name: elementary OS, aliase: [], artikel: Elementary OS, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_033, name: KaiOS, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_051, name: visionOS, aliase: [], artikel: Apple Vision, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_072, name: Wear OS, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.03_011, name: watchOS, aliase: [], artikel: WatchOS, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_012, name: tvOS, aliase: [], artikel: TvOS, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_070, name: Windows Mobile, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.03_073, name: Mac OS 9, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.04.03_065, name: Palm OS, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_030, name: BlackBerry OS, aliase: [], artikel: Blackberry OS, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.04.03_004, name: Ubuntu, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.04.03_006, name: Fedora, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.04.03_007, name: Android, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.04.03_008, name: iOS, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.04.03_018, name: DOS, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 16.04.03_029, name: Symbian, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 16.04.03_045, name: Solaris, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.04.03_054, name: Gentoo, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }

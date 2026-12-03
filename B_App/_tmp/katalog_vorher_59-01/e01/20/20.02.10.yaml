@@ -1,0 +1,86 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 20.02.10
+edition: "01"
+gruppe: "20"
+untergruppe: "20.02"
+frage: Nenne einen berühmten Hund oder eine berühmte Katze aus Film und Fernsehen.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 20 Tiere & Tierwelt - prosirena verzija.xlsx#20.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne einen berühmten Hund oder eine berühmte Katze aus Film und Fernsehen.
+antworten:
+  - { code: 20.02.10_004, name: Beethoven, aliase: [], artikel: Ludwig van Beethoven, pv_monat: 29070, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.10_003, name: Kommissar Rex, aliase: [], pv_monat: 12045, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.10_008, name: Pluto, aliase: [], pv_monat: 11265, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.10_011, name: Struppi, aliase: [], artikel: Tim und Struppi, pv_monat: 10005, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.10_054, name: Bluey, aliase: [], pv_monat: 5790, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.10_006, name: Scooby-Doo, aliase: [], pv_monat: 5445, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.10_040, name: Knecht Ruprecht, aliase: [], pv_monat: 5370, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.10_042, name: Gromit, aliase: [], artikel: Wallace & Gromit, pv_monat: 4020, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.10_033, name: Der gestiefelte Kater, aliase: [], pv_monat: 3240, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.10_029, name: Kater Karlo, aliase: [], artikel: Liste der Bewohner Entenhausens, pv_monat: 3090, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.10_027, name: Hello Kitty, aliase: [], pv_monat: 2970, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.10_050, name: Krummbein, aliase: [], artikel: Tiere der Harry-Potter-Romane, pv_monat: 2580, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.10_051, name: Mrs. Norris, aliase: [], artikel: Tiere der Harry-Potter-Romane, pv_monat: 2580, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.10_001, name: Lassie, aliase: [], pv_monat: 2520, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.10_038, name: Azrael, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.10_022, name: Odie, aliase: [], artikel: Garfield (Comic), pv_monat: 1575, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.10_034, name: Grinsekatze, aliase: [], artikel: Cheshire Cat, pv_monat: 1545, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.10_002, name: Rin Tin Tin, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.10_009, name: Goofy, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.10_028, name: Grumpy Cat, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 20.02.10_020, name: Balto, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.10_043, name: Rantanplan, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.10_055, name: Doraemon, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.10_048, name: Cujo, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.10_059, name: Lady, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.10_026, name: Felix the Cat, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.10_056, name: Nyan Cat, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.10_058, name: Mauzi, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.10_032, name: Simon’s Cat, aliase: [ Simons Cat ], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.10_018, name: Strolch, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.10_036, name: Thomas O'Malley, aliase: [], artikel: Thomas O’Malley, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.10_005, name: Hachiko, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.10_007, name: Snoopy, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.10_010, name: Idefix, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.10_012, name: Fiffi, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 20.02.10_013, name: Clifford, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.10_014, name: Pongo, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.10_015, name: Perdita, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.10_016, name: Toto, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.10_017, name: Susi, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.10_019, name: Bolt, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.10_021, name: Dug, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.10_023, name: Garfield, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.10_024, name: Tom, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.10_025, name: Sylvester, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.10_030, name: Salem, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 20.02.10_031, name: Pusheen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 20.02.10_035, name: Marie, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.10_037, name: Duchess, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.10_039, name: Snowball, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.10_041, name: Brian Griffin, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.10_044, name: Bello, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.10_045, name: Marley, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.10_046, name: Benji, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.10_047, name: Hooch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.10_049, name: Fang, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.10_052, name: Chase, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.10_053, name: Marshall, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.10_057, name: Findus, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.10_060, name: Rex, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

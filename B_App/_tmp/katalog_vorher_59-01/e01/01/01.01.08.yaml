@@ -1,0 +1,69 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 01.01.08
+edition: "01"
+gruppe: "01"
+untergruppe: "01.01"
+frage: Nenne eine Stadt an der Spree oder Havel.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 01 Geografie Deutschlands - prosirena verzija.xlsx#01.01
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 7
+frage_quelle: Nenne eine Stadt an der Spree oder Havel.
+antworten:
+  - { code: 01.01.08_001, name: Berlin, aliase: [], pv_monat: 88080, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.08_002, name: Potsdam, aliase: [], pv_monat: 17670, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.08_003, name: Cottbus, aliase: [], pv_monat: 14520, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.08_006, name: Bautzen, aliase: [], pv_monat: 9435, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.01.08_004, name: Brandenburg an der Havel, aliase: [ Brandenburg ], pv_monat: 9015, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.08_016, name: Havelberg, aliase: [], pv_monat: 5970, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.08_005, name: Oranienburg, aliase: [], pv_monat: 5790, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.08_020, name: Neustrelitz, aliase: [], pv_monat: 5685, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.08_009, name: Hennigsdorf, aliase: [], pv_monat: 4365, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.08_008, name: Fürstenwalde/Spree, aliase: [ Fuerstenwalde ], pv_monat: 3960, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.08_014, name: Zehdenick, aliase: [], pv_monat: 3630, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.08_010, name: Lübbenau/Spreewald, aliase: [ Luebbenau ], pv_monat: 3555, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.01.08_007, name: Rathenow, aliase: [], pv_monat: 3255, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.08_012, name: Werder (Havel), aliase: [ Werder ], pv_monat: 2910, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.08_013, name: Spremberg, aliase: [], pv_monat: 2850, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.08_011, name: Lübben (Spreewald), aliase: [ Luebben ], pv_monat: 2625, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.08_025, name: Hohen Neuendorf, aliase: [], pv_monat: 2340, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.08_021, name: Fürstenberg/Havel, aliase: [ Fuerstenberg ], pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.08_017, name: Beeskow, aliase: [], pv_monat: 1920, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.08_018, name: Erkner, aliase: [], pv_monat: 1620, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.08_029, name: Caputh, aliase: [], pv_monat: 1545, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.08_040, name: Storkow (Mark), aliase: [ Storkow ], pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.08_041, name: Grünheide (Mark), aliase: [ Grünheide ], pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.08_019, name: Ketzin/Havel, aliase: [ Ketzin ], pv_monat: 1365, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.08_038, name: Burg (Spreewald), aliase: [ Burg ], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.08_028, name: Velten, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.08_026, name: Birkenwerder, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.08_024, name: Ebersbach-Neugersdorf, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.08_037, name: Vetschau/Spreewald, aliase: [ Vetschau ], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.08_015, name: Premnitz, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.08_039, name: Peitz, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.08_022, name: Liebenwalde, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.08_035, name: Wilthen, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.08_036, name: Sohland an der Spree, aliase: [ Sohland ], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.08_023, name: Neusalza-Spremberg, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.08_030, name: Schwielowsee, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.08_034, name: Schirgiswalde-Kirschau, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.08_027, name: Borgsdorf, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.08_032, name: Milower Land, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.08_031, name: Pritzerbe, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.08_033, name: Wesenberg, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 01.01.08_042, name: Spandau, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.01.08_043, name: Köpenick, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

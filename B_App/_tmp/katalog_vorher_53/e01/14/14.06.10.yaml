@@ -1,0 +1,114 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 14.06.10
+edition: "01"
+gruppe: "14"
+untergruppe: "14.06"
+frage: Nenne eine bekannte Plattenfirma (Musiklabel).
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 14 Musik & Konzerte - prosirena verzija.xlsx#14.06
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 7
+frage_quelle: Nenne eine bekannte Plattenfirma (Musiklabel).
+antworten:
+  - { code: 14.06.10_001, name: Universal Music Group, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_002, name: Sony Music, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_003, name: Warner Music Group, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_004, name: EMI, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_005, name: Columbia Records, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_006, name: Atlantic Records, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_007, name: Capitol Records, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_008, name: Republic Records, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_009, name: Interscope Records, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_010, name: Def Jam Recordings, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_011, name: RCA Records, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_012, name: Motown Records, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_013, name: Island Records, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_014, name: Virgin Records, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_015, name: Polydor Records, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_016, name: Deutsche Grammophon, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 14.06.10_017, name: Blue Note Records, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_018, name: Verve Records, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_019, name: Parlophone, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_020, name: Geffen Records, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_021, name: Epic Records, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_022, name: Arista Records, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_023, name: BMG, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_024, name: Nuclear Blast, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_025, name: Roadrunner Records, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_026, name: Sub Pop, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_027, name: Domino Recording Co., aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_028, name: XL Recordings, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_029, name: 4AD, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_030, name: Mute Records, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_031, name: Kompakt, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_032, name: ECM Records, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_033, name: Napalm Records, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_034, name: Century Media Records, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_035, name: Spinnin’ Records, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_036, name: Armada Music, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_037, name: Monstercat, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_038, name: Ninja Tune, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_039, name: Warp Records, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_040, name: Factory Records, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_041, name: Creation Records, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_042, name: Stax Records, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_043, name: Chess Records, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_044, name: Sire Records, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_045, name: Elektra Records, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_046, name: A&M Records, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_047, name: Mercury Records, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_048, name: Sun Records, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_049, name: Death Row Records, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 14.06.10_050, name: Aftermath Entertainment, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_051, name: Young Money Entertainment, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_052, name: Cash Money Records, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_053, name: Decca Records, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_054, name: Vertigo Records, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_055, name: Apple Records, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_056, name: Ariola, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_057, name: Hansa, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_058, name: Electrola, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_059, name: Amiga, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_060, name: Four Music, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_061, name: Aggro Berlin, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_062, name: Selfmade Records, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_063, name: ersguterjunge, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_064, name: Chimperator, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_065, name: Alles oder Nix Records, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_066, name: Banger Musik, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_067, name: Life is Pain, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_068, name: Kontor Records, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_069, name: Ostgut Ton, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_070, name: Cocoon Recordings, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_071, name: Tresor Records, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_072, name: BPitch Control, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_073, name: Motor Music, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_074, name: Vertigo Berlin, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_075, name: Rough Trade Records, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_076, name: Matador Records, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_077, name: Epitaph Records, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_078, name: Fat Wreck Chords, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_079, name: Metal Blade Records, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_080, name: Earache Records, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_081, name: Roc-A-Fella Records, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_082, name: Bad Boy Records, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_083, name: Shady Records, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_084, name: Top Dawg Entertainment, aliase: [ TDE ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_085, name: HYBE, aliase: [ Big Hit Music ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_086, name: YG Entertainment, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_087, name: SM Entertainment, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 14.06.10_088, name: JYP Entertainment, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

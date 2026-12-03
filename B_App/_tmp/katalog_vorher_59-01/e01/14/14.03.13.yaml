@@ -1,0 +1,186 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 14.03.13
+edition: "01"
+gruppe: "14"
+untergruppe: "14.03"
+frage: Nenne einen bekannten Radiosender aus dem deutschsprachigen Raum.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 14 Musik & Konzerte - prosirena verzija.xlsx#14.03
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne einen bekannten Radiosender aus dem deutschsprachigen Raum.
+entstanden:
+  aus: 14.03.08
+  prolaz: p1
+antworten:
+  - { code: 14.03.13_097, name: Deutsche Welle, aliase: [], pv_monat: 11865, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_001, name: Deutschlandfunk, aliase: [ DLF ], pv_monat: 4485, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_013, name: 1LIVE, aliase: [ Eins Live ], artikel: 1 Live, pv_monat: 1875, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_014, name: WDR 2, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_011, name: SWR3, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_002, name: Deutschlandfunk Kultur, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_051, name: Puls, aliase: [], pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_101, name: Ö3, aliase: [ Hitradio Ö3 ], pv_monat: 1290, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_004, name: Bayern 1, aliase: [], pv_monat: 1275, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_138, name: Radio Bremen, aliase: [], pv_monat: 1275, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_008, name: Antenne Bayern, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_052, name: DASDING, aliase: [], artikel: Dasding, pv_monat: 1155, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_100, name: RTL Radio, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_016, name: WDR 4, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_027, name: Radio Eins, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_036, name: Klassik Radio, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_073, name: bigFM, aliase: [], artikel: BigFM, pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_042, name: Sunshine Live, aliase: [], artikel: Sunshine live, pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_033, name: Hit Radio FFH, aliase: [ FFH ], pv_monat: 1005, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_075, name: ffn, aliase: [ radio ffn ], artikel: Radio FFN, pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_082, name: 80s80s, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_102, name: FM4, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_006, name: Bayern 3, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_032, name: YOU FM, aliase: [], artikel: You FM, pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_009, name: SWR1, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_012, name: SWR4, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_050, name: BR Schlager, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_003, name: Deutschlandfunk Nova, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_020, name: NDR 2, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_084, name: Schlagerparadies, aliase: [], artikel: Radio Schlagerparadies, pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_039, name: Radio Regenbogen, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_104, name: SRF 1, aliase: [ Radio SRF 1 ], pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_017, name: WDR 5, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_098, name: BR Heimat, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_005, name: Bayern 2, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_093, name: Radio Teddy, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_018, name: N-JOY, aliase: [], artikel: N-Joy, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_029, name: hr1, aliase: [], artikel: Hr1, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_057, name: hr4, aliase: [], artikel: Hr4, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_076, name: R.SH, aliase: [], artikel: Radio Schleswig-Holstein, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_022, name: MDR Jump, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_049, name: BR24, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_083, name: 90s90s, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_031, name: hr3, aliase: [], artikel: Hr3, pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_038, name: Rock Antenne, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_040, name: Radio Paloma, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 14.03.13_048, name: Radio SAW, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_061, name: MDR Sputnik, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_157, name: MDR Klassik, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_045, name: Antenne Brandenburg, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_028, name: Fritz, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_055, name: NDR Info, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_106, name: Ö1, aliase: [], artikel: Österreich 1, pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_155, name: R.SA, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_078, name: Radio PSR, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_010, name: SWR2, aliase: [], artikel: SWR Kultur, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_044, name: Antenne Niedersachsen, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_054, name: SWR Kultur, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_074, name: RPR1, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_103, name: SRF 3, aliase: [ Radio SRF 3 ], artikel: Radio SRF 3, pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_072, name: rbbKultur, aliase: [], artikel: Radio 3 (rbb), pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_079, name: Hitradio RTL Sachsen, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_107, name: Radio Wien, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_118, name: Radio 88.6, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_139, name: "NDR 90,3", aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_015, name: WDR 3, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_026, name: rbb 88.8, aliase: [], artikel: Rbb 88.8, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_034, name: Radio Hamburg, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_056, name: NDR Blue, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_087, name: Star FM, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_105, name: Kronehit, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_146, name: Rockland Radio, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_035, name: 104.6 RTL, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_046, name: Antenne Thüringen, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_047, name: Radio Brocken, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_085, name: Absolut Relax, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_108, name: Radio Niederösterreich, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_060, name: MDR Kultur, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_140, name: Berliner Rundfunk 91.4, aliase: [ Berliner Rundfunk ], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_023, name: MDR Sachsen, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_065, name: Bremen Vier, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_086, name: FluxFM, aliase: [], artikel: Flux FM, pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_063, name: Bremen Eins, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_064, name: Bremen Zwei, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_145, name: egoFM, aliase: [], artikel: Ego FM, pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_066, name: Bremen Next, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_089, name: Jam FM, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_053, name: SWR Aktuell, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_070, name: UnserDing, aliase: [], artikel: Unserding, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_081, name: Ostseewelle, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_130, name: Radio 24, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_142, name: Radio Paradiso, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_021, name: NDR Kultur, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_024, name: MDR Thüringen, aliase: [], artikel: MDR Thüringen – Das Radio, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_058, name: hr-iNFO, aliase: [], artikel: Hr-info, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_080, name: Antenne MV, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_099, name: Radio Köln, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_109, name: Radio Oberösterreich, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_141, name: Spreeradio, aliase: [], artikel: 105’5 Spreeradio, pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_149, name: Radio Salü, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_025, name: MDR Sachsen-Anhalt, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_069, name: SR 3 Saarlandwelle, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_071, name: rbb24 Inforadio, aliase: [], artikel: Rbb24 Inforadio, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_111, name: Radio Tirol, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_127, name: Radio Swiss Classic, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_128, name: Radio Swiss Jazz, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_144, name: Radio Galaxy, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_030, name: hr2-kultur, aliase: [], artikel: Hr2-Kultur, pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_059, name: MDR Aktuell, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_077, name: delta radio, aliase: [], artikel: Delta Radio, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_116, name: Antenne Steiermark, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_129, name: Energy Zürich, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_152, name: Radio Essen, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_092, name: Hitradio Ohr, aliase: [], pv_monat: 135, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_068, name: SR 2 KulturRadio, aliase: [], artikel: SR Kultur, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_091, name: Antenne 1, aliase: [], artikel: Hitradio Antenne 1, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_110, name: Radio Salzburg, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_114, name: Radio Steiermark, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_115, name: Radio Burgenland, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_120, name: Life Radio, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_121, name: Radio Klassik Stephansdom, aliase: [], artikel: Radio klassik Stephansdom, pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_123, name: SRF 4 News, aliase: [], artikel: Radio SRF 4 News, pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_124, name: SRF Virus, aliase: [], artikel: Radio SRF Virus, pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_126, name: Radio Swiss Pop, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_135, name: Radio FM1, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_136, name: Radio Zürisee, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_151, name: Radio Dresden, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_153, name: Antenne Düsseldorf, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_154, name: Landeswelle Thüringen, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_156, name: Hit Radio N1, aliase: [], pv_monat: 105, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_019, name: NDR 1, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_041, name: Energy Berlin, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_112, name: Radio Vorarlberg, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_131, name: Radio Pilatus, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_133, name: Radio Basilisk, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_134, name: Radio Central, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_137, name: Radio Top, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_119, name: Energy Wien, aliase: [], artikel: Energy Österreich, pv_monat: 75, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_132, name: Radio Argovia, aliase: [], pv_monat: 75, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_113, name: Radio Kärnten, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_117, name: Antenne Kärnten, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_007, name: BR-Klassik, aliase: [], artikel: BR Klassik, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.03.13_037, name: Radio Bob!, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 14.03.13_043, name: Radio 7, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.03.13_062, name: COSMO, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.03.13_067, name: SR 1, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.03.13_088, name: Kiss FM, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.03.13_090, name: Radio Gong, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.03.13_094, name: Radio Arabella, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_095, name: Charivari, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_096, name: Radio 21, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_122, name: SRF 2 Kultur, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_125, name: SRF Musikwelle, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_143, name: rs2, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_147, name: planet radio, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_148, name: harmony fm, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 14.03.13_150, name: Radio Leipzig, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

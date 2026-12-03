@@ -1,0 +1,207 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 05.04.13
+edition: "01"
+gruppe: "05"
+untergruppe: "05.04"
+frage: Nenne ein weltbekanntes Museum.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 05 Urlaub & Reisen - prosirena verzija.xlsx#05.04
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne ein weltbekanntes Museum.
+entstanden:
+  aus: 05.04.05
+  prolaz: p1
+antworten:
+  - { code: 05.04.13_150, name: Sisi Museum, aliase: [], artikel: Elisabeth von Österreich, pv_monat: 61005, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_001, name: Louvre, aliase: [], pv_monat: 6975, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_053, name: Miniatur Wunderland, aliase: [], pv_monat: 6735, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_002, name: Guggenheim-Museum Bilbao, aliase: [], pv_monat: 5430, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_003, name: Uffizien, aliase: [], pv_monat: 4680, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_004, name: Pergamonmuseum, aliase: [], pv_monat: 3690, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_005, name: Deutsches Museum München, aliase: [ Deutsches Museum Munchen ], artikel: Deutsches Museum, pv_monat: 3690, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.04.13_105, name: Yad Vashem, aliase: [], pv_monat: 3630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_167, name: Topkapı-Palast, aliase: [ Topkapi-Palast ], pv_monat: 3405, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_174, name: Humboldt Forum, aliase: [], pv_monat: 3315, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_104, name: Großes Ägyptisches Museum, aliase: [ Grand Egyptian Museum ], artikel: Grand Egyptian Museum, pv_monat: 3285, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_066, name: Fondation Beyeler, aliase: [], pv_monat: 3060, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_043, name: Galleria Borghese, aliase: [], artikel: Villa Borghese (Rom), pv_monat: 2835, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_112, name: Rock and Roll Hall of Fame, aliase: [], pv_monat: 2760, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_062, name: Germanisches Nationalmuseum, aliase: [], pv_monat: 2745, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_006, name: British Museum, aliase: [], pv_monat: 2715, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_007, name: Musée d'Orsay, aliase: [], artikel: Musée d’Orsay, pv_monat: 2670, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_008, name: Kunsthistorisches Museum Wien, aliase: [], pv_monat: 2550, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_076, name: Neue Nationalgalerie, aliase: [], pv_monat: 2505, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_009, name: Bode-Museum, aliase: [], pv_monat: 2490, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_010, name: Alte Pinakothek, aliase: [], pv_monat: 2430, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_050, name: Topographie des Terrors, aliase: [], pv_monat: 2370, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_011, name: Vatikanische Museen, aliase: [], pv_monat: 2355, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_012, name: Neues Museum Berlin, aliase: [], artikel: Neues Museum (Berlin), pv_monat: 2175, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_013, name: Centre Pompidou, aliase: [], artikel: Centre Georges-Pompidou, pv_monat: 1995, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_086, name: Smithsonian, aliase: [], artikel: Smithsonian Institution, pv_monat: 1830, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_014, name: Alte Nationalgalerie, aliase: [], pv_monat: 1815, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_109, name: 9/11 Memorial Museum, aliase: [], artikel: National September 11 Memorial and Museum, pv_monat: 1785, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_042, name: Grand Palais, aliase: [], pv_monat: 1770, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_015, name: Naturhistorisches Museum Wien, aliase: [], pv_monat: 1755, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_144, name: Haus der Kunst, aliase: [], pv_monat: 1755, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_149, name: Heeresgeschichtliches Museum, aliase: [], pv_monat: 1740, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_084, name: Museum of Modern Art, aliase: [ MoMA ], pv_monat: 1725, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_083, name: Metropolitan Museum of Art, aliase: [ Met ], pv_monat: 1650, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_061, name: Gemäldegalerie Alte Meister, aliase: [ Gemaldegalerie Alte Meister ], pv_monat: 1560, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_079, name: Haus der Geschichte Bonn, aliase: [], artikel: Haus der Geschichte, pv_monat: 1560, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_131, name: Ozeaneum Stralsund, aliase: [ Ozeaneum ], pv_monat: 1485, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_059, name: Senckenberg Naturmuseum, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_049, name: Jüdisches Museum Berlin, aliase: [ Judisches Museum Berlin ], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_052, name: Hamburger Kunsthalle, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_127, name: Museum Folkwang, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_016, name: Tate Modern, aliase: [], artikel: Tate Gallery of Modern Art, pv_monat: 1365, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_017, name: Städel Museum, aliase: [ Stadel Museum ], artikel: Städelsches Kunstinstitut, pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_087, name: Ägyptisches Museum Kairo, aliase: [], artikel: Ägyptisches Museum (Kairo), pv_monat: 1335, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_077, name: Gemäldegalerie Berlin, aliase: [], artikel: Gemäldegalerie (Berlin), pv_monat: 1320, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_078, name: Deutsches Historisches Museum, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_065, name: Kunsthaus Zürich, aliase: [ Kunsthaus Zurich ], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_123, name: Kunstmuseum Basel, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_037, name: Anne-Frank-Haus, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_080, name: Lenbachhaus, aliase: [], artikel: Städtische Galerie im Lenbachhaus, pv_monat: 1230, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_018, name: Pinakothek der Moderne, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_075, name: Museum für Naturkunde Berlin, aliase: [], artikel: Museum für Naturkunde (Berlin), pv_monat: 1185, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_069, name: Vasa-Museum, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_094, name: National Air and Space Museum, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_056, name: Neue Pinakothek, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_019, name: Victoria and Albert Museum, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_020, name: Museo Thyssen-Bornemisza, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_143, name: Deutsches Hygiene-Museum, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_045, name: Kapitolinische Museen, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_039, name: Mauritshuis, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_133, name: Deutsches Technikmuseum Berlin, aliase: [], artikel: Deutsches Technikmuseum, pv_monat: 960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_055, name: Schokoladenmuseum Köln, aliase: [ Schokoladenmuseum Koln ], pv_monat: 945, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_074, name: Nationalmuseum Prag, aliase: [], artikel: Nationalmuseum (Prag), pv_monat: 945, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_147, name: Haus des Meeres, aliase: [], pv_monat: 915, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_142, name: Buddenbrookhaus, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_021, name: Museo Reina Sofía, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_152, name: Archäologisches Nationalmuseum Neapel, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_169, name: Deutsches Bergbau-Museum, aliase: [], artikel: Deutsches Bergbau-Museum Bochum, pv_monat: 840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_176, name: Museum der bildenden Künste Leipzig, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_128, name: Kunstsammlung NRW, aliase: [], artikel: Kunstsammlung Nordrhein-Westfalen, pv_monat: 795, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_022, name: Van Gogh Museum, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.04.13_071, name: Munch-Museum, aliase: [], artikel: Munch-Museum Oslo, pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_023, name: Archäologisches Nationalmuseum Athen, aliase: [ Archaologisches Nationalmuseum Athen ], artikel: Archäologisches Nationalmuseum (Athen), pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_067, name: Verkehrshaus der Schweiz, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_117, name: Imperial War Museum, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_132, name: Deutsches Schifffahrtsmuseum, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_138, name: Museum Frieder Burda, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_136, name: Römisch-Germanisches Museum, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_140, name: Beethoven-Haus, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_137, name: Wallraf-Richartz-Museum, aliase: [], artikel: Wallraf-Richartz-Museum & Fondation Corboud, pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_148, name: Technisches Museum Wien, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_124, name: Landesmuseum Zürich, aliase: [ Schweizerisches Nationalmuseum ], pv_monat: 675, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_064, name: Leopold Museum, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_072, name: Louisiana Museum of Modern Art, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_173, name: Ägyptisches Museum Berlin, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_129, name: Museum Brandhorst, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_130, name: BMW Museum, aliase: [ BMW Welt ], pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_145, name: Bayerisches Nationalmuseum, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_177, name: Sprengel Museum, aliase: [], artikel: Sprengel Museum Hannover, pv_monat: 615, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_024, name: Musée de l'Orangerie, aliase: [], artikel: Musée de l’Orangerie, pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_096, name: LACMA, aliase: [], artikel: Los Angeles County Museum of Art, pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_057, name: Mercedes-Benz Museum, aliase: [], artikel: Mercedes-Benz Welt, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_046, name: Peggy Guggenheim Collection, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_038, name: Stedelijk Museum, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_139, name: Kunsthalle Bremen, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_157, name: Fram-Museum, aliase: [], artikel: Frammuseum, pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_088, name: Getty Center, aliase: [], pv_monat: 525, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_155, name: Ny Carlsberg Glyptotek, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_166, name: Haus des Terrors, aliase: [], artikel: Haus des Terrors (Budapest), pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_168, name: Museo Ferrari, aliase: [ Ferrari-Museum ], artikel: Flugplatz Bitburg, pv_monat: 510, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_058, name: Porsche Museum, aliase: [], artikel: Porsche-Museum, pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_081, name: Museo Egizio, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_102, name: Louvre Abu Dhabi, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_172, name: Bauhaus-Museum, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_073, name: Tretjakow-Galerie, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_125, name: Zentrum Paul Klee, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_113, name: Musée du quai Branly, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_134, name: Zeppelin Museum, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_135, name: Gutenberg-Museum, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_154, name: Museu Calouste Gulbenkian, aliase: [ Gulbenkian-Museum ], pv_monat: 345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_161, name: Puschkin-Museum, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_040, name: Musée Rodin, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_146, name: Mumok, aliase: [], artikel: Museum Moderner Kunst Stiftung Ludwig Wien, pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_035, name: Tate Britain, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_099, name: Nationales Palastmuseum Taipeh, aliase: [], artikel: Nationales Palastmuseum, pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_034, name: Science Museum London, aliase: [], artikel: Science Museum, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_093, name: Whitney Museum, aliase: [], artikel: Whitney Museum of American Art, pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_110, name: Friedensmuseum Hiroshima, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_116, name: Wallace Collection, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_118, name: Churchill War Rooms, aliase: [], artikel: Cabinet War Rooms, pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_158, name: Kon-Tiki-Museum, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_171, name: Mauermuseum, aliase: [ Mauermuseum Checkpoint Charlie ], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_175, name: Kunstmuseum Bern, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_091, name: Art Institute of Chicago, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_126, name: Chaplin's World, aliase: [], artikel: Chaplin’s World, pv_monat: 255, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_025, name: Schwedisches Nationalmuseum, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_100, name: Palastmuseum Peking, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_107, name: Te Papa, aliase: [], artikel: Museum of New Zealand Te Papa Tongarewa, pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_120, name: Ashmolean Museum, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_101, name: Nationalmuseum Tokio, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_121, name: Musée Magritte, aliase: [], artikel: Magritte Museum, pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_151, name: Mozarts Geburtshaus, aliase: [], artikel: Hagenauerhaus (Getreidegasse 9), pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_162, name: Russisches Museum, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_111, name: Field Museum, aliase: [], artikel: Field Museum of Natural History, pv_monat: 195, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_106, name: Israel-Museum, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_070, name: ABBA The Museum, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_026, name: Rijksmuseum, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.13_108, name: Royal Ontario Museum, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_115, name: Musée Grévin, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_160, name: Ateneum, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_027, name: Prado, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.04.13_028, name: Albertina, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.04.13_029, name: Belvedere Wien, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.13_030, name: National Gallery London, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.13_031, name: Acropolis Museum, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.13_032, name: Eremitage, aliase: [], pv_monat: 6000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.04.13_033, name: Natural History Museum London, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.13_036, name: Madame Tussauds London, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.13_041, name: Musée Picasso Paris, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.13_044, name: Galleria dell'Accademia Florenz, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.13_047, name: Museu Picasso Barcelona, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.13_048, name: Dalí-Museum Figueres, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.13_051, name: DDR Museum, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.04.13_054, name: Museum Ludwig Köln, aliase: [ Museum Ludwig Koln ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.13_060, name: Grünes Gewölbe Dresden, aliase: [ Grunes Gewolbe Dresden ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.13_063, name: MuseumsQuartier Wien, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.13_068, name: Olympisches Museum Lausanne, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.13_082, name: Altes Museum Berlin, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_085, name: Guggenheim-Museum New York, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_089, name: Museum of Natural History New York, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_090, name: Museum of Fine Arts Boston, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_092, name: National Gallery of Art Washington, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_095, name: Holocaust Memorial Museum Washington, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_097, name: Nationalmuseum für Anthropologie Mexiko, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_098, name: Frida-Kahlo-Museum, aliase: [ Casa Azul ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_103, name: Museum für Islamische Kunst Doha, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_114, name: Cité des Sciences, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_119, name: National Portrait Gallery, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_122, name: Königliche Museen der Schönen Künste Brüssel, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_141, name: Goethe-Haus Frankfurt, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_153, name: Gallerie dell'Accademia Venedig, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_156, name: Wikingerschiffsmuseum Oslo, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_159, name: Skansen, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_163, name: Polin-Museum, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_164, name: Museum des Warschauer Aufstands, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_165, name: Schindlers Fabrik, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_170, name: Stasi-Museum, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.13_178, name: Kunstpalast Düsseldorf, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

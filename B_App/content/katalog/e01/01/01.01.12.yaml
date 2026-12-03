@@ -1,0 +1,120 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 01.01.12
+edition: "01"
+gruppe: "01"
+untergruppe: "01.01"
+frage: Nenne eine Stadt an der Elbe.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+status_katalog: Spremno
+quelle: 01 Geografie Deutschlands - prosirena verzija.xlsx#01.01
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne eine Stadt an der Elbe.
+entstanden:
+  aus: 01.01.02
+  prolaz: p1
+antworten:
+  - { code: 01.01.12_001, name: Hamburg, aliase: [ Freie und Hansestadt Hamburg ], pv_monat: 52215, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_002, name: Dresden, aliase: [], pv_monat: 29370, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_003, name: Magdeburg, aliase: [], pv_monat: 24975, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_004, name: Lutherstadt Wittenberg, aliase: [ Wittenberg ], pv_monat: 12705, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_005, name: Cuxhaven, aliase: [], pv_monat: 10140, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.01.12_006, name: Tangermünde, aliase: [], pv_monat: 10050, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_007, name: Stade, aliase: [], pv_monat: 9915, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_038, name: Buxtehude, aliase: [], pv_monat: 7230, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_008, name: Meißen, aliase: [], pv_monat: 7020, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.01.12_009, name: Pirna, aliase: [], pv_monat: 7020, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_010, name: Wittenberge, aliase: [], pv_monat: 6615, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_011, name: Havelberg, aliase: [], pv_monat: 5970, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_041, name: Elmshorn, aliase: [], pv_monat: 5715, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_012, name: Dessau-Roßlau, aliase: [ Dessau ], pv_monat: 5670, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_061, name: Aussig, aliase: [ Ústí nad Labem ], artikel: Ústí nad Labem, pv_monat: 4995, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.12_013, name: Riesa, aliase: [], pv_monat: 4920, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_014, name: Wedel, aliase: [], pv_monat: 4845, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_015, name: Torgau, aliase: [], pv_monat: 4650, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_016, name: Radebeul, aliase: [], pv_monat: 4035, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_017, name: Geesthacht, aliase: [], pv_monat: 3960, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_018, name: Bad Schandau, aliase: [], pv_monat: 3825, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_063, name: Hradec Králové, aliase: [ Königgrätz ], pv_monat: 3690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.12_019, name: Glückstadt, aliase: [], pv_monat: 3480, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_020, name: Winsen (Luhe), aliase: [ Winsen ], pv_monat: 3465, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_021, name: Lauenburg/Elbe, aliase: [ Lauenburg ], pv_monat: 3120, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_049, name: Burg (bei Magdeburg), aliase: [ Burg ], pv_monat: 3045, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_064, name: Děčín, aliase: [ Tetschen ], pv_monat: 3015, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.12_022, name: Schönebeck (Elbe), aliase: [ Schoenebeck ], pv_monat: 2835, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_023, name: Brunsbüttel, aliase: [], pv_monat: 2730, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_024, name: Coswig (Sachsen), aliase: [ Coswig ], pv_monat: 2460, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_025, name: Hitzacker (Elbe), aliase: [ Hitzacker ], pv_monat: 2415, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_037, name: Otterndorf, aliase: [], pv_monat: 2400, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_026, name: Heidenau (Sachsen), aliase: [ Heidenau ], pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_027, name: Boizenburg/Elbe, aliase: [ Boizenburg ], pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_039, name: Jork, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_028, name: Königstein (Sächsische Schweiz), aliase: [ Königstein ], pv_monat: 1800, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_062, name: Pardubice, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.12_087, name: Spindlermühle, aliase: [ Špindlerův Mlýn ], artikel: Špindlerův Mlýn, pv_monat: 1710, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.12_048, name: Jerichow, aliase: [], pv_monat: 1680, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_069, name: Drochtersen, aliase: [], pv_monat: 1680, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.12_040, name: Uetersen, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_079, name: Leitmeritz, aliase: [ Litoměřice ], artikel: Litoměřice, pv_monat: 1635, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.12_029, name: Barby, aliase: [], pv_monat: 1620, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_045, name: Bad Wilsnack, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_030, name: Bleckede, aliase: [], pv_monat: 1530, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_053, name: Jessen (Elster), aliase: [ Jessen ], pv_monat: 1485, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_031, name: Dömitz, aliase: [], pv_monat: 1365, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_032, name: Coswig (Anhalt), aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_070, name: Gorleben, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.12_044, name: Lenzen (Elbe), aliase: [ Lenzen ], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_033, name: Aken (Elbe), aliase: [ Aken ], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_058, name: Rathen, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_050, name: Gommern, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_074, name: Werben (Elbe), aliase: [], pv_monat: 945, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.12_081, name: Kolin, aliase: [], artikel: Kolín, pv_monat: 945, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.12_034, name: Mühlberg/Elbe, aliase: [ Muehlberg ], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_042, name: Wilster, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_065, name: Freiburg (Elbe), aliase: [], artikel: Freiburg/Elbe, pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.12_052, name: Kemberg, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_078, name: Herrnskretschen, aliase: [ Hřensko ], artikel: Hřensko, pv_monat: 690, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 01.01.12_086, name: Hohenelbe, aliase: [ Vrchlabí ], artikel: Vrchlabí, pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.12_057, name: Stadt Wehlen, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_043, name: Schnackenburg, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_055, name: Strehla, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_046, name: Arneburg, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_056, name: Nünchritz, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_067, name: Wischhafen, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.12_051, name: Oranienbaum-Wörlitz, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_060, name: Zahna-Elster, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_083, name: Podiebrad, aliase: [ Poděbrady ], artikel: Poděbrady, pv_monat: 420, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 01.01.12_035, name: Belgern-Schildau, aliase: [ Belgern ], pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_066, name: Brokdorf, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.12_085, name: Raudnitz, aliase: [ Roudnice nad Labem ], artikel: Roudnice nad Labem, pv_monat: 390, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 01.01.12_059, name: Prettin, aliase: [], artikel: Stadt Prettin, pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_077, name: Rogätz, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.12_082, name: Nimburg, aliase: [ Nymburk ], artikel: Nymburk, pv_monat: 360, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 01.01.12_047, name: Sandau (Elbe), aliase: [ Sandau ], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_068, name: Kollmar, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.12_090, name: Brandýs nad Labem, aliase: [], artikel: Brandýs nad Labem-Stará Boleslav, pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.12_054, name: Dommitzsch, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_084, name: Lobositz, aliase: [ Lovosice ], artikel: Lovosice, pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.12_073, name: Artlenburg, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.12_089, name: Königinhof, aliase: [ Dvůr Králové nad Labem ], artikel: Dvůr Králové nad Labem, pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.12_072, name: Hohnstorf (Elbe), aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.12_076, name: Rühstädt, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.12_036, name: Elster (Elbe), aliase: [ Elster ], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.12_088, name: Jaroměř, aliase: [ Jermer ], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.12_071, name: Neu Darchau, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.12_075, name: Cumlosen, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.12_091, name: Čelákovice, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.12_080, name: Melnik, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

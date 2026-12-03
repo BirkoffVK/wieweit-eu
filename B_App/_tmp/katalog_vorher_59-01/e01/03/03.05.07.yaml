@@ -1,0 +1,95 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 03.05.07
+edition: "01"
+gruppe: "03"
+untergruppe: "03.05"
+frage: Nenne ein besonderes Nahverkehrsmittel in einer Stadt.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2027-01-07
+    spiel: de
+    tag: 53
+status_katalog: Spremno
+quelle: 03 Verkehr, Bahn & Autobahn - prosirena verzija.xlsx#03.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 5
+frage_quelle: Nenne ein besonderes Nahverkehrsmittel in einer Stadt.
+antworten:
+  - { code: 03.05.07_001, name: Wuppertaler Schwebebahn, aliase: [ Schwebebahn ], pv_monat: 12000, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.05.07_019, name: Wiener U-Bahn, aliase: [], artikel: U-Bahn Wien, pv_monat: 5130, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.05.07_057, name: Wiener Straßenbahn, aliase: [], artikel: Straßenbahn Wien, pv_monat: 3420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.05.07_062, name: New Yorker U-Bahn, aliase: [], artikel: New York City Subway, pv_monat: 3135, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.05.07_061, name: Pariser Metro, aliase: [], artikel: Métro Paris, pv_monat: 3075, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.05.07_016, name: Seilbahn Zugspitze, aliase: [], pv_monat: 2220, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.05.07_015, name: Wiener Riesenrad, aliase: [], pv_monat: 2010, pv_quelle: wiki, status: Neaktivno }
+  - { code: 03.05.07_013, name: H-Bahn Dortmund, aliase: [ H-Bahn ], artikel: H-Bahn, pv_monat: 1485, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 03.05.07_004, name: Stuttgarter Zahnradbahn, aliase: [ Zacke ], artikel: Zahnradbahn Stuttgart, pv_monat: 1470, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 03.05.07_002, name: Dresdner Schwebebahn, aliase: [], artikel: Schwebebahn Dresden, pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.05.07_063, name: Tuk-Tuk, aliase: [], artikel: Autorikscha, pv_monat: 1170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.05.07_010, name: Seilbahn Koblenz, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.05.07_051, name: Kirnitzschtalbahn, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.05.07_056, name: Oberweißbacher Bergbahn, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.05.07_040, name: Elevador de Santa Justa, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.05.07_014, name: SkyLine Frankfurt Flughafen, aliase: [ SkyLine ], artikel: SkyLine, pv_monat: 825, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 03.05.07_064, name: Rikscha, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.05.07_065, name: Mi Teleférico, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.05.07_021, name: Gmundner Straßenbahn, aliase: [], artikel: Straßenbahn Gmunden, pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.05.07_055, name: O-Bus Salzburg, aliase: [], artikel: Oberleitungsbus Salzburg, pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.05.07_009, name: Kölner Seilbahn, aliase: [ Kolner Seilbahn ], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.05.07_043, name: Tünel Istanbul, aliase: [ Tunel Istanbul ], artikel: Tünel, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.05.07_053, name: O-Bus Esslingen, aliase: [], artikel: Oberleitungsbus Esslingen am Neckar, pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.05.07_029, name: Heidelberger Bergbahn, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.05.07_034, name: Malbergbahn Bad Ems, aliase: [], artikel: Malbergbahn, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.05.07_027, name: Tramway du Mont-Blanc, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.05.07_041, name: Elevador da Bica, aliase: [], artikel: Ascensor da Bica, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.05.07_044, name: Budavári Sikló, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.05.07_050, name: Basler Rheinfähren, aliase: [ Basler Rheinfahren ], artikel: Basler Fähren, pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.05.07_038, name: Alsterdampfer, aliase: [], pv_monat: 135, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.05.07_032, name: Sommerbergbahn Bad Wildbad, aliase: [], artikel: Sommerbergbahn, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.05.07_003, name: Dresdner Standseilbahn, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.07_005, name: Stuttgarter Standseilbahn, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.07_006, name: Hamburger Hafenfähren, aliase: [ Hamburger Hafenfahren ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.07_007, name: Berliner Fähren, aliase: [ Berliner Fahren ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.07_008, name: Rheinfähre Köln, aliase: [ Rheinfahre Koln ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.07_011, name: Rüdesheimer Seilbahn, aliase: [ Rudesheimer Seilbahn ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.07_012, name: Düsseldorfer SkyTrain, aliase: [ Dusseldorfer SkyTrain ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.07_017, name: Rochusbergbahn, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.07_018, name: Hungerburgbahn Innsbruck, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.07_020, name: Linz Pöstlingbergbahn, aliase: [ Linz Postlingbergbahn ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.07_022, name: Salzburg Festungsbahn, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.07_023, name: Zürich Polybahn, aliase: [ Zurich Polybahn ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.07_024, name: Zürich Dolderbahn, aliase: [ Zurich Dolderbahn ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.07_025, name: Lausanne Métro M2, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.07_026, name: Montmartre-Standseilbahn, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.07_028, name: FuniCulaire de Lyon, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.07_030, name: Merkurbergbahn Baden-Baden, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.07_031, name: Nerobergbahn Wiesbaden, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.07_033, name: Turmbergbahn Karlsruhe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.07_035, name: Schlossbergbahn Graz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.07_036, name: Schlossbergbahn Freiburg, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.07_037, name: Seilbahn Berlin, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.07_039, name: Vaporetti Venedig, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.07_042, name: Tram 28 Lissabon, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.07_045, name: Fløibanen Bergen, aliase: [ Floibanen Bergen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.07_046, name: Standseilbahn Petřín, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.07_047, name: Marzilibahn Bern, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.07_048, name: Gurtenbahn Bern, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.07_049, name: Rigiblick-Seilbahn Zürich, aliase: [ Rigiblick-Seilbahn Zurich ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.07_052, name: O-Bus Solingen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.07_054, name: O-Bus Eberswalde, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.05.07_058, name: Cable Car San Francisco, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 03.05.07_059, name: Londoner Doppeldeckerbus, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 03.05.07_060, name: Londoner Underground, aliase: [ Tube ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

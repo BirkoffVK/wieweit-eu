@@ -80,7 +80,7 @@ export function DuellKarte({ aktiv }: { aktiv: boolean }) {
   const dran = d?.duelle.filter((x) => x.dran) ?? [];
   const voll = !!d && d.grenzen.aktiv >= d.grenzen.gleichzeitig;
   return (
-    <section className="heute-duell-karte" aria-labelledby="hdk-titel">
+    <section className="kasten betont heute-duell-karte" aria-labelledby="hdk-titel">
       <h2 id="hdk-titel">
         <span aria-hidden>⚔️</span> {t("heute.jetzt_duell")}
       </h2>

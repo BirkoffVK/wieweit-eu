@@ -1,0 +1,124 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 15.05.01
+edition: "01"
+gruppe: "15"
+untergruppe: "15.05"
+frage: Was kommt typischerweise in die Pausenbrotdose für die Schule?
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 15 Schule, Spiele & Kindheit - prosirena verzija.xlsx#15.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Was kommt typischerweise in die Pausenbrotdose für die Schule?
+antworten:
+  - { code: 15.05.01_013, name: Tomate, aliase: [], pv_monat: 7845, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_029, name: Brezel, aliase: [], pv_monat: 6570, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_012, name: Paprika, aliase: [], pv_monat: 5685, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_008, name: Mandarine, aliase: [], pv_monat: 5640, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_016, name: Erdbeeren, aliase: [], pv_monat: 5370, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_057, name: Kohlrabi, aliase: [], pv_monat: 5220, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_072, name: Brot, aliase: [], pv_monat: 4980, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.05.01_010, name: Gurke, aliase: [], pv_monat: 4215, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_018, name: Joghurt, aliase: [], pv_monat: 3915, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_011, name: Karotte, aliase: [], pv_monat: 3900, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_044, name: Croissant, aliase: [], pv_monat: 3735, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_065, name: Rosinen, aliase: [], artikel: Rosine, pv_monat: 3525, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_074, name: Käse, aliase: [], pv_monat: 3420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.05.01_059, name: Wiener Würstchen, aliase: [], pv_monat: 3300, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_060, name: Frikadelle, aliase: [], pv_monat: 3240, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_053, name: Brombeeren, aliase: [], pv_monat: 3105, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_068, name: Zwieback, aliase: [], pv_monat: 3045, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_005, name: Brötchen, aliase: [], pv_monat: 2895, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_045, name: Rosinenbrötchen, aliase: [], artikel: Brötchen, pv_monat: 2895, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_046, name: Milchbrötchen, aliase: [], artikel: Brötchen, pv_monat: 2895, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_052, name: Himbeeren, aliase: [], artikel: Himbeere, pv_monat: 2880, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_071, name: Pfannkuchen, aliase: [], pv_monat: 2880, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_078, name: Weintrauben, aliase: [], artikel: Weintraube, pv_monat: 2820, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.05.01_087, name: Frischkäse, aliase: [], pv_monat: 2715, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.05.01_041, name: Laugenbrötchen, aliase: [], artikel: Laugengebäck, pv_monat: 2700, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_042, name: Laugenstange, aliase: [], artikel: Laugengebäck, pv_monat: 2700, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_098, name: Laugengebäck, aliase: [], pv_monat: 2700, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.05.01_047, name: Birne, aliase: [], artikel: Birnen, pv_monat: 2385, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_015, name: Radieschen, aliase: [], pv_monat: 2100, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_027, name: Sandwich, aliase: [], pv_monat: 2100, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_075, name: Wurst, aliase: [], pv_monat: 2040, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.05.01_061, name: Babybel, aliase: [], pv_monat: 1950, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_076, name: Schinken, aliase: [], pv_monat: 1890, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.05.01_077, name: Obst, aliase: [], pv_monat: 1860, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.05.01_055, name: Pfirsich, aliase: [], pv_monat: 1845, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_025, name: Knäckebrot, aliase: [], pv_monat: 1740, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 15.05.01_051, name: Melone, aliase: [ Wassermelone ], pv_monat: 1560, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_083, name: Kuchen, aliase: [], pv_monat: 1485, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.05.01_090, name: Ei, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.05.01_024, name: Keks, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_084, name: Butterkeks, aliase: [], artikel: Keks, pv_monat: 1380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.05.01_040, name: Toastbrot, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_064, name: Studentenfutter, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_070, name: Waffel, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_001, name: Butterbrot, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_017, name: Heidelbeeren, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_020, name: Reiswaffel, aliase: [], artikel: Puffreis, pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_069, name: Muffin, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_004, name: Vollkornbrot, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_056, name: Nektarine, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_023, name: Salzstangen, aliase: [], artikel: Salzstange, pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_030, name: Hartgekochtes Ei, aliase: [], artikel: Gekochtes Ei, pv_monat: 630, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 15.05.01_091, name: Gekochtes Ei, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.05.01_028, name: Wrap, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_086, name: Rohkost, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.05.01_066, name: Trockenobst, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_092, name: Nudelsalat, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.05.01_073, name: Pausenbrot, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.05.01_002, name: Käsebrot, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_003, name: Wurstbrot, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_032, name: Obstsalat, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_019, name: Müsliriegel, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_034, name: Schinkenbrot, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_063, name: Quetschie, aliase: [], artikel: Quetschbeutel, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.05.01_085, name: Fruchtschnitte, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.05.01_006, name: Apfel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.05.01_007, name: Banane, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.05.01_009, name: Trauben, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.05.01_014, name: Kirschtomaten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.05.01_021, name: Cracker, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.05.01_022, name: Nüsse, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.05.01_026, name: Frischkäsebrot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.05.01_031, name: Käsewürfel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.05.01_033, name: Gemüsesticks, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.05.01_035, name: Salamibrot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.05.01_036, name: Leberwurstbrot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.05.01_037, name: Nutellabrot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.05.01_038, name: Marmeladenbrot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.05.01_039, name: Honigbrot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.05.01_043, name: Käsebrötchen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.05.01_048, name: Orange, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.05.01_049, name: Clementine, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.05.01_050, name: Kiwi, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.05.01_054, name: Kirschen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.05.01_058, name: Mini-Salami, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.05.01_062, name: Quark, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.05.01_067, name: Salzbrezeln, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.05.01_079, name: Paprikastreifen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 15.05.01_080, name: Gurkenscheiben, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 15.05.01_081, name: Apfelschnitze, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 15.05.01_082, name: Möhrensticks, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 15.05.01_088, name: Fleischwurst, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.05.01_089, name: Käsescheibe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 15.05.01_093, name: Pizzaschnecke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 15.05.01_094, name: Würstchen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.05.01_095, name: Stulle, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.05.01_096, name: Belegtes Brot, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 15.05.01_097, name: Toast, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

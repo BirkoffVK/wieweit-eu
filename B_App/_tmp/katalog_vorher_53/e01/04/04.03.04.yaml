@@ -1,0 +1,49 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 04.03.04
+edition: "01"
+gruppe: "04"
+untergruppe: "04.03"
+frage: Nenne eine Nordfriesische Insel oder Hallig.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 04 Seen, Berge & Natur - prosirena verzija.xlsx#04.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 6
+frage_quelle: Nenne eine Nordfriesische Insel oder Hallig.
+antworten:
+  - { code: 04.03.04_001, name: Sylt, aliase: [], pv_monat: 10860, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.04_003, name: Amrum, aliase: [], pv_monat: 8205, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.04_002, name: Föhr, aliase: [ Fohr ], pv_monat: 7050, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.04_006, name: Hooge, aliase: [], pv_monat: 2370, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.04_004, name: Pellworm, aliase: [], pv_monat: 2175, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 04.03.04_015, name: Nordstrand, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.04_007, name: Langeneß, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.04_008, name: Gröde, aliase: [ Grode ], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.04_009, name: Oland, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.04_013, name: Hamburger Hallig, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 04.03.04_010, name: Süderoog, aliase: [ Suderoog ], pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.04_011, name: Südfall, aliase: [ Sudfall ], pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.04_005, name: Nordstrandischmoor, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.04_012, name: Norderoog, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.04_014, name: Habel, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.04_016, name: Uthörn, aliase: [ Uthorn ], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.04_017, name: Rømø, aliase: [ Romo ], pv_monat: null, status: Aktivno }
+  - { code: 04.03.04_018, name: Fanø, aliase: [ Fano ], pv_monat: null, status: Aktivno }
+  - { code: 04.03.04_019, name: Mandø, aliase: [ Mando ], pv_monat: null, status: Aktivno }
+  - { code: 04.03.04_020, name: Koresand, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.04_021, name: Japsand, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.04_022, name: Norderoogsand, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.03.04_023, name: Süderoogsand, aliase: [ Suderoogsand ], pv_monat: null, status: Aktivno }

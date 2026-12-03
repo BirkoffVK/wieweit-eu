@@ -1,0 +1,116 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 11.03.02
+edition: "01"
+gruppe: "11"
+untergruppe: "11.03"
+frage: Nenne eine Untersuchungsmethode beim Arzt oder im Krankenhaus.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 11 Gesundheit, Medizin & Körperpflege - prosirena verzija.xlsx#11.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne eine Untersuchungsmethode beim Arzt oder im Krankenhaus.
+antworten:
+  - { code: 11.03.02_004, name: MRT, aliase: [ Magnetresonanztomografie, Kernspin ], artikel: Magnetresonanztomographie, pv_monat: 10125, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 11.03.02_005, name: Magnetresonanztomografie, aliase: [], artikel: Magnetresonanztomographie, pv_monat: 10125, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.03.02_078, name: Krebsvorsorge, aliase: [], artikel: Krebs (Medizin), pv_monat: 7500, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_006, name: CT, aliase: [ Computertomografie ], artikel: Computertomografie, pv_monat: 4125, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 11.03.02_007, name: Computertomografie, aliase: [], pv_monat: 4125, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.03.02_027, name: Koloskopie, aliase: [], pv_monat: 3870, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.03.02_028, name: Darmspiegelung, aliase: [ Koloskopie ], artikel: Koloskopie, pv_monat: 3870, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_008, name: EKG, aliase: [ Elektrokardiogramm ], artikel: Elektrokardiogramm, pv_monat: 3405, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_009, name: Elektrokardiogramm, aliase: [], pv_monat: 3405, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.03.02_001, name: Röntgen, aliase: [ Rontgen ], pv_monat: 3330, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_003, name: Sonografie, aliase: [], pv_monat: 2745, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.03.02_061, name: Doppler-Sonografie, aliase: [], artikel: Sonografie, pv_monat: 2745, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_062, name: Duplexsonografie, aliase: [], artikel: Sonografie, pv_monat: 2745, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_042, name: Szintigrafie, aliase: [], pv_monat: 2670, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_010, name: EEG, aliase: [ Elektroenzephalografie ], artikel: Elektroenzephalografie, pv_monat: 2400, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 11.03.02_011, name: Elektroenzephalografie, aliase: [], pv_monat: 2400, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.03.02_044, name: PET-CT, aliase: [], artikel: Positronen-Emissions-Tomographie, pv_monat: 2340, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_086, name: Urintest, aliase: [], artikel: Urin, pv_monat: 2295, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.02_047, name: Anamnese, aliase: [], pv_monat: 2205, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_053, name: Blutzuckermessung, aliase: [], artikel: Blutzucker, pv_monat: 2190, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_002, name: Ultraschall, aliase: [ Sonografie, Sonographie ], pv_monat: 1875, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_070, name: Lumbalpunktion, aliase: [], pv_monat: 1785, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_039, name: Biopsie, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_084, name: Gewebeprobe, aliase: [], artikel: Biopsie, pv_monat: 1650, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_058, name: Herzkatheteruntersuchung, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_040, name: Mammografie, aliase: [], artikel: Mammographie, pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_019, name: Pulsmessung, aliase: [], artikel: Puls, pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_063, name: Gelenkspiegelung, aliase: [], artikel: Arthroskopie, pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_064, name: Arthroskopie, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_041, name: Knochendichtemessung, aliase: [], pv_monat: 1275, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_024, name: Endoskopie, aliase: [], artikel: Endoskop, pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_060, name: Angiografie, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_025, name: Gastroskopie, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.03.02_026, name: Magenspiegelung, aliase: [ Gastroskopie ], artikel: Gastroskopie, pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_065, name: Bauchspiegelung, aliase: [], artikel: Laparoskopische Chirurgie, pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_066, name: Laparoskopie, aliase: [], artikel: Laparoskopische Chirurgie, pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_018, name: Blutdruckmessung, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_031, name: Spirometrie, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.03.02_056, name: Echokardiografie, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_057, name: Herzultraschall, aliase: [], artikel: Echokardiografie, pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_015, name: Blutbild, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_012, name: EMG, aliase: [ Elektromyografie ], artikel: Elektromyografie, pv_monat: 540, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 11.03.02_013, name: Elektromyografie, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.03.02_022, name: Abtasten, aliase: [ Palpation ], artikel: Palpation, pv_monat: 540, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 11.03.02_023, name: Palpation, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.03.02_033, name: Langzeit-EKG, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_059, name: Koronarangiografie, aliase: [], artikel: Koronarangiographie, pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_080, name: Polysomnografie, aliase: [], artikel: Polysomnographie, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_067, name: Blasenspiegelung, aliase: [], artikel: Zystoskopie, pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_068, name: Zystoskopie, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_032, name: Belastungs-EKG, aliase: [], artikel: Ergometrie, pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_021, name: Auskultation, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.03.02_014, name: Blutuntersuchung, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_074, name: Augenhintergrundspiegelung, aliase: [], artikel: Ophthalmoskopie, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_029, name: Bronchoskopie, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_052, name: Blutabnahme, aliase: [], artikel: Blutentnahme, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_081, name: Glukosetoleranztest, aliase: [], artikel: Oraler Glukosetoleranztest, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_085, name: Blutentnahme, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.02_088, name: Blutprobe, aliase: [], artikel: Blutentnahme, pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.02_036, name: Sehtest, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_030, name: Lungenfunktionstest, aliase: [ Spirometrie ], artikel: Lungenfunktion, pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_083, name: Schnelltest, aliase: [], artikel: Point-of-Care-Testing, pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_072, name: Fruchtwasseruntersuchung, aliase: [], artikel: Amniozentese, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_071, name: Knochenmarkpunktion, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_016, name: Urinuntersuchung, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_087, name: Urinprobe, aliase: [], artikel: Urinuntersuchung, pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.02_020, name: Abhören, aliase: [ Auskultation, Abhoren ], pv_monat: 180, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 11.03.02_035, name: Hörtest, aliase: [ Hortest ], artikel: Audiometrie, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_069, name: Gebärmutterspiegelung, aliase: [ Gebarmutterspiegelung ], artikel: Hysteroskopie, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_037, name: Allergietest, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_038, name: Pricktest, aliase: [], artikel: Allergietest, pv_monat: 150, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 11.03.02_048, name: Körperliche Untersuchung, aliase: [ Korperliche Untersuchung ], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_049, name: Abklopfen, aliase: [], artikel: Perkussion (Medizin), pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_090, name: Rachenabstrich, aliase: [], artikel: Abstrich (Medizin), pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.02_082, name: Atemtest, aliase: [], artikel: Atemgastest, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.02_017, name: Stuhluntersuchung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.02_034, name: Langzeit-Blutdruckmessung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.02_043, name: PET, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.03.02_045, name: Abstrich, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.03.02_046, name: PCR-Test, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.03.02_050, name: Perkussion, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.03.02_051, name: Reflexprüfung, aliase: [ Reflexprufung ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.02_054, name: Sauerstoffsättigungsmessung, aliase: [ Sauerstoffsattigungsmessung ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.02_055, name: Fiebermessen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.02_073, name: CTG, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.03.02_075, name: Augendruckmessung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.02_076, name: Spaltlampenuntersuchung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.02_077, name: Hautkrebsscreening, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.02_079, name: Schlaflaboruntersuchung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.02_089, name: Stuhlprobe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

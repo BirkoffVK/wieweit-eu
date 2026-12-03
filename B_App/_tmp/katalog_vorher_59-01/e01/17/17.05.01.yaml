@@ -1,0 +1,93 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 17.05.01
+edition: "01"
+gruppe: "17"
+untergruppe: "17.05"
+frage: Was gehört zu einer typischen Silvesterfeier um Mitternacht?
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-11-30
+    spiel: de
+    tag: 15
+status_katalog: Spremno
+quelle: 17 Traditionen, Feste & Jahreszeiten - prosirena verzija.xlsx#17.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Was gehört zu einer typischen Silvesterfeier um Mitternacht?
+antworten:
+  - { code: 17.05.01_027, name: Musik, aliase: [], pv_monat: 7095, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.01_047, name: Feuerzangenbowle, aliase: [], pv_monat: 5625, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.01_024, name: Dinner for One, aliase: [], pv_monat: 5430, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 17.05.01_015, name: Raclette, aliase: [], pv_monat: 4290, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.01_033, name: Champagner, aliase: [], pv_monat: 3555, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.01_034, name: Prosecco, aliase: [], pv_monat: 2940, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.01_030, name: Familie, aliase: [], pv_monat: 2715, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.01_016, name: Fondue, aliase: [], pv_monat: 2535, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.01_028, name: Tanzen, aliase: [], artikel: Tanz, pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.01_041, name: Donauwalzer, aliase: [ Walzer ], artikel: An der schönen blauen Donau, pv_monat: 1890, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.01_002, name: Sekt, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.01_009, name: Rakete, aliase: [], pv_monat: 1740, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.01_057, name: Straße, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.01_040, name: Bengalo, aliase: [], artikel: Bengalisches Feuer, pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.01_001, name: Feuerwerk, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.01_020, name: Glücksbringer, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.01_045, name: Glückskeks, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.01_056, name: Balkon, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.01_010, name: Wunderkerze, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.01_059, name: Sternwerfer, aliase: [], artikel: Wunderkerze, pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.05.01_003, name: Anstoßen, aliase: [], artikel: Trinkkultur in Europa, pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.01_038, name: Knallerbsen, aliase: [], artikel: Knallerbse, pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.01_021, name: Glücksklee, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.01_022, name: Bleigießen, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 17.05.01_046, name: Bowle, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.01_005, name: Mitternacht, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Neaktivno }
+  - { code: 17.05.01_004, name: Countdown, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.01_012, name: Konfetti, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.01_060, name: Feuerwerkskörper, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.05.01_019, name: Umarmung, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.01_037, name: Knallbonbon, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.01_062, name: Zwölf Trauben, aliase: [], artikel: Zwölf Weintrauben, pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.05.01_035, name: Sektglas, aliase: [], artikel: Schaumweinglas, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.01_042, name: Guter Rutsch, aliase: [], artikel: Guten Rutsch, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.01_051, name: Tröte, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.01_053, name: Silvesterlauf, aliase: [], artikel: Volkslauf, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.01_055, name: Neujahrsansprache, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.01_011, name: Tischfeuerwerk, aliase: [], artikel: Kleinstfeuerwerk, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.01_014, name: Luftschlange, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.01_036, name: Feuerwerksbatterie, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.01_052, name: Partyspiele, aliase: [], artikel: Partyspiel, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.05.01_006, name: Prosit Neujahr, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.01_007, name: Neujahrswünsche, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.01_008, name: Böller, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.05.01_013, name: Partyhut, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.01_017, name: Berliner, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.05.01_018, name: Mitternachtskuss, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.01_023, name: Wachsgießen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.01_025, name: Neujahrslied, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.01_026, name: Lichtershow, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.01_029, name: Freunde, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.05.01_031, name: Silvesterglocken, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.01_032, name: Kirchenglocken, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.01_039, name: Fontäne, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.05.01_043, name: Frohes neues Jahr, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.01_044, name: Neujahrsvorsätze, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.01_048, name: Mitternachtssnack, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.01_049, name: Sektkorken knallen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.01_050, name: Luftballons, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.01_054, name: Silvesterkonzert, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.01_058, name: Jubel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.05.01_061, name: Gute Vorsätze, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 17.05.01_063, name: Knaller, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

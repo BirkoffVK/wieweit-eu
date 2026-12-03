@@ -67,7 +67,7 @@ function Verlauf({ werte }: { werte: number[] }) {
 
 export function ProfilKarte({ p, rating, s, r, n }: { p: DuellProfil | null; rating: number; s: number; r: number; n: number }) {
   return (
-    <div className="duell-profil">
+    <div className="kasten duell-profil">
       <div className="dp-oben">
         <span className="dp-rang">
           <b>{rating}</b>
@@ -158,9 +158,9 @@ export function StatistikTab({ p, themaText }: { p: DuellProfil | null; themaTex
   ];
   return (
     <div className="dp-statistik">
-      <ul className="dp-kacheln">
+      <ul className="kacheln dp-kacheln">
         {kacheln.map(([wert, name, tipp]) => (
-          <li key={name}>
+          <li key={name} className="kachel">
             <b>{wert}</b>
             <small className="leise">
               {name}

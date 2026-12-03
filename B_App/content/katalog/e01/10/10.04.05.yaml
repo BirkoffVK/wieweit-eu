@@ -20,73 +20,87 @@ freigabe: true
 status_katalog: Spremno
 quelle: 10 Auto, Technik & Elektronik - prosirena verzija.xlsx#10.04
 stand: 2026-11-27
-pv_zeitraum: null
+pv_zeitraum: 60 dana do 2026-12-02
 leichtigkeit: 10
 frage_quelle: Was findet man an einer Tankstelle oder Raststätte?
 antworten:
-  - { code: 10.04.05_001, name: Zapfsäule, aliase: [ Zapfsaule ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_002, name: Tankautomat, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_003, name: Kasse, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_004, name: Shop, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_005, name: Autowaschanlage, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_006, name: Waschbox, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_007, name: Staubsauger, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_008, name: Luftdruckprüfer, aliase: [ Luftdruckprufer ], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_009, name: Reifenfüllgerät, aliase: [ Reifenfullgerat ], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_010, name: Ladesäule, aliase: [ Ladesaule ], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_011, name: Schnellladesäule, aliase: [ Schnellladesaule ], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_012, name: Parkplatz, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_013, name: Toilette, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_014, name: Restaurant, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_015, name: Café, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_016, name: Bistro, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_017, name: Snackautomat, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_018, name: Geldautomat, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_019, name: Rastplatz, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_020, name: Spielplatz, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang, jackpot: true }
-  - { code: 10.04.05_021, name: Dusche, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang, jackpot: true }
-  - { code: 10.04.05_022, name: Wickelraum, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_023, name: Picknicktisch, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_024, name: WLAN, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_025, name: Diesel, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_026, name: Benzin, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_027, name: AdBlue-Zapfsäule, aliase: [ AdBlue-Zapfsaule ], pv_monat: 172, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_028, name: Motoröl, aliase: [ Motorol ], pv_monat: 141, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_029, name: Scheibenreiniger, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_030, name: Scheibenwischer, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_031, name: Getränkeautomat, aliase: [ Getrankeautomat ], pv_monat: 78, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_032, name: Mülleimer, aliase: [ Mulleimer ], pv_monat: 64, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_033, name: Sitzbank, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_034, name: Preistafel, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_035, name: Preismast, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_036, name: Zapfpistole, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_037, name: Einweghandschuhe, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_038, name: Papiertücher, aliase: [ Papiertucher ], pv_monat: 19, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_039, name: Wassereimer, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_040, name: Scheibenabzieher, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_041, name: Kaffeeautomat, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_042, name: Backshop, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_043, name: Bäckerei, aliase: [ Backerei ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_044, name: Fast-Food-Restaurant, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_045, name: Imbiss, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_046, name: Zeitschriften, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_047, name: Zigaretten, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_048, name: Kühlregal, aliase: [ Kuhlregal ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_049, name: Getränke, aliase: [ Getranke ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_050, name: Snacks, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_051, name: Süßigkeiten, aliase: [ Sussigkeiten ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_052, name: Vignetten, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_053, name: Mautbox, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_054, name: Lkw-Parkplatz, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_055, name: Lkw-Zapfsäule, aliase: [ Lkw-Zapfsaule ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_056, name: Autogas-Zapfsäule, aliase: [ Autogas-Zapfsaule ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_057, name: Erdgas-Zapfsäule, aliase: [ Erdgas-Zapfsaule ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_058, name: Wasserhahn, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_059, name: Fußmattenreiniger, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_060, name: Duftsprüher, aliase: [ Duftspruher ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_061, name: Paketstation, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_062, name: Packstation, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_063, name: Motel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_064, name: Hotel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_065, name: Sanifair-Anlage, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.05_066, name: Notrufsäule, aliase: [ Notrufsaule ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.05_068, name: Kaffee, aliase: [], pv_monat: 12315, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.04.05_073, name: Schokolade, aliase: [], pv_monat: 4695, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.04.05_013, name: Toilette, aliase: [], pv_monat: 3630, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.05_024, name: WLAN, aliase: [], artikel: Wireless Local Area Network, pv_monat: 3405, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.05_047, name: Zigaretten, aliase: [], artikel: Zigarette, pv_monat: 3195, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.05_076, name: Lotto, aliase: [], pv_monat: 3150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.04.05_075, name: Bratwurst, aliase: [], pv_monat: 3030, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.04.05_074, name: Brötchen, aliase: [], pv_monat: 2895, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.04.05_048, name: Kühlregal, aliase: [ Kuhlregal ], artikel: Kühlschrank, pv_monat: 2625, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.05_078, name: Kaugummi, aliase: [], pv_monat: 2250, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.04.05_079, name: Sandwich, aliase: [], pv_monat: 2100, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.04.05_077, name: Eis, aliase: [], pv_monat: 1680, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.04.05_018, name: Geldautomat, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.05_014, name: Restaurant, aliase: [], pv_monat: 1485, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.05_064, name: Hotel, aliase: [], pv_monat: 1335, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.05_028, name: Motoröl, aliase: [ Motorol ], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.05_015, name: Café, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.05_010, name: Ladesäule, aliase: [ Ladesaule ], artikel: Ladestation (Elektrofahrzeug), pv_monat: 1155, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.05_072, name: Zeitung, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.04.05_063, name: Motel, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.05_007, name: Staubsauger, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.05_051, name: Süßigkeiten, aliase: [ Sussigkeiten ], artikel: Süßware, pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.05_016, name: Bistro, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.05_021, name: Dusche, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 10.04.05_058, name: Wasserhahn, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.05_062, name: Packstation, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.05_012, name: Parkplatz, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.05_030, name: Scheibenwischer, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.05_043, name: Bäckerei, aliase: [ Backerei ], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.05_041, name: Kaffeeautomat, aliase: [], artikel: Kaffeevollautomat, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.05_001, name: Zapfsäule, aliase: [ Zapfsaule ], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.05_036, name: Zapfpistole, aliase: [], artikel: Zapfsäule, pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.05_066, name: Notrufsäule, aliase: [ Notrufsaule ], artikel: Notruftelefon, pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.05_003, name: Kasse, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.05_020, name: Spielplatz, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 10.04.05_005, name: Autowaschanlage, aliase: [], artikel: Waschanlage, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.05_067, name: Waschstraße, aliase: [], artikel: Waschanlage, pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.04.05_032, name: Mülleimer, aliase: [ Mulleimer ], artikel: Abfalleimer, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.05_071, name: Luftpumpe, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.04.05_019, name: Rastplatz, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.05_002, name: Tankautomat, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.05_017, name: Snackautomat, aliase: [], pv_monat: 75, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.05_061, name: Paketstation, aliase: [], artikel: Paketautomat, pv_monat: 75, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.05_022, name: Wickelraum, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.05_035, name: Preismast, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.05_042, name: Backshop, aliase: [], artikel: Backstation, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.05_031, name: Getränkeautomat, aliase: [ Getrankeautomat ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.05_070, name: Ladestation, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.04.05_004, name: Shop, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.04.05_006, name: Waschbox, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.05_008, name: Luftdruckprüfer, aliase: [ Luftdruckprufer ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.05_009, name: Reifenfüllgerät, aliase: [ Reifenfullgerat ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.05_011, name: Schnellladesäule, aliase: [ Schnellladesaule ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.05_023, name: Picknicktisch, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.05_025, name: Diesel, aliase: [], pv_monat: 6000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.04.05_026, name: Benzin, aliase: [], pv_monat: 6000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.04.05_027, name: AdBlue-Zapfsäule, aliase: [ AdBlue-Zapfsaule ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.05_029, name: Scheibenreiniger, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.05_033, name: Sitzbank, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.04.05_034, name: Preistafel, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.05_037, name: Einweghandschuhe, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.05_038, name: Papiertücher, aliase: [ Papiertucher ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.05_039, name: Wassereimer, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.05_040, name: Scheibenabzieher, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.05_044, name: Fast-Food-Restaurant, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.05_045, name: Imbiss, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.04.05_046, name: Zeitschriften, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.05_049, name: Getränke, aliase: [ Getranke ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.05_050, name: Snacks, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.05_052, name: Vignetten, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.05_053, name: Mautbox, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.05_054, name: Lkw-Parkplatz, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.05_055, name: Lkw-Zapfsäule, aliase: [ Lkw-Zapfsaule ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.05_056, name: Autogas-Zapfsäule, aliase: [ Autogas-Zapfsaule ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.05_057, name: Erdgas-Zapfsäule, aliase: [ Erdgas-Zapfsaule ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.05_059, name: Fußmattenreiniger, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.05_060, name: Duftsprüher, aliase: [ Duftspruher ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.05_065, name: Sanifair-Anlage, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.05_069, name: WC, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.04.05_080, name: Chips, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

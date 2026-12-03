@@ -20,25 +20,28 @@ freigabe: true
 status_katalog: Spremno
 quelle: 20 Tiere & Tierwelt - prosirena verzija.xlsx#20.05
 stand: 2026-11-27
-pv_zeitraum: null
+pv_zeitraum: 60 dana do 2026-12-02
 leichtigkeit: 8
 frage_quelle: Nenne ein Entwicklungsstadium eines Insekts.
 antworten:
-  - { code: 20.05.08_001, name: Ei, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
-  - { code: 20.05.08_002, name: Larve, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
-  - { code: 20.05.08_003, name: Raupe, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
-  - { code: 20.05.08_004, name: Puppe, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
-  - { code: 20.05.08_005, name: Imago, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
-  - { code: 20.05.08_006, name: Nymphe, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
-  - { code: 20.05.08_007, name: Made, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
-  - { code: 20.05.08_008, name: Engerling, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
-  - { code: 20.05.08_009, name: Präpuppe, aliase: [ Vorpuppenstadium, Vorpuppe ], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
-  - { code: 20.05.08_010, name: Vorpuppenstadium, aliase: [], pv_monat: 5029, status: Neaktivno, pv_quelle: rang, jackpot: true }
-  - { code: 20.05.08_011, name: Embryo, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
-  - { code: 20.05.08_012, name: Juvenilstadium, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
-  - { code: 20.05.08_013, name: Jungtier, aliase: [], pv_monat: 2773, status: Neaktivno, pv_quelle: rang }
-  - { code: 20.05.08_014, name: Subimago, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang, jackpot: true }
-  - { code: 20.05.08_015, name: Vollinsekt, aliase: [ Adult ], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
-  - { code: 20.05.08_016, name: Kokon, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
-  - { code: 20.05.08_017, name: Chrysalis, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
-  - { code: 20.05.08_018, name: Drahtwurm, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 20.05.08_006, name: Nymphe, aliase: [], pv_monat: 4965, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.08_008, name: Engerling, aliase: [], pv_monat: 4875, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.08_020, name: Mehlwurm, aliase: [], artikel: Mehlkäfer, pv_monat: 3255, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.05.08_021, name: Holzwurm, aliase: [], artikel: Gemeiner Nagekäfer, pv_monat: 2970, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.05.08_015, name: Vollinsekt, aliase: [ Adult ], artikel: Imago (Zoologie), pv_monat: 2250, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.08_011, name: Embryo, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.08_001, name: Ei, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.08_007, name: Made, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.08_018, name: Drahtwurm, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.08_016, name: Kokon, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.08_002, name: Larve, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.08_004, name: Puppe, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.08_012, name: Juvenilstadium, aliase: [], artikel: Juvenil, pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.05.08_013, name: Jungtier, aliase: [], artikel: Juvenil, pv_monat: 540, pv_quelle: wiki, status: Neaktivno }
+  - { code: 20.05.08_003, name: Raupe, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.05.08_005, name: Imago, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.05.08_009, name: Präpuppe, aliase: [ Vorpuppenstadium, Vorpuppe ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 20.05.08_010, name: Vorpuppenstadium, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Neaktivno, jackpot: true }
+  - { code: 20.05.08_014, name: Subimago, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 20.05.08_017, name: Chrysalis, aliase: [], pv_monat: 150, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.05.08_019, name: Schmetterling, aliase: [], pv_monat: 6000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

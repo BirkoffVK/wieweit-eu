@@ -1,0 +1,111 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 11.03.05
+edition: "01"
+gruppe: "11"
+untergruppe: "11.03"
+frage: Nenne ein medizinisches Gerät in einer Arztpraxis oder Klinik.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 11 Gesundheit, Medizin & Körperpflege - prosirena verzija.xlsx#11.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne ein medizinisches Gerät in einer Arztpraxis oder Klinik.
+antworten:
+  - { code: 11.03.05_064, name: Laser, aliase: [], pv_monat: 5625, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_008, name: Computertomograf, aliase: [], artikel: Computertomografie, pv_monat: 4125, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_012, name: Defibrillator, aliase: [], pv_monat: 4080, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_007, name: Röntgengerät, aliase: [ Rontgengerat ], artikel: Röntgen, pv_monat: 3330, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_030, name: Autoklav, aliase: [], pv_monat: 2580, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.03.05_068, name: Kanüle, aliase: [ Kanule ], pv_monat: 1590, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_001, name: Stethoskop, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_004, name: Pulsoximeter, aliase: [], artikel: Pulsoxymetrie, pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_027, name: Mikroskop, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_023, name: Endoskop, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_041, name: Herz-Lungen-Maschine, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 11.03.05_059, name: Linearbeschleuniger, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_028, name: Zentrifuge, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_035, name: Rollator, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_056, name: Brutkasten, aliase: [], artikel: Inkubator (Medizin), pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_066, name: Skalpell, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_002, name: Blutdruckmessgerät, aliase: [ Blutdruckmessgerat ], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_051, name: Stimmgabel, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_082, name: Blutdruckmesser, aliase: [], artikel: Blutdruckmessgerät, pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.03.05_011, name: Spritzenpumpe, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_034, name: Rollstuhl, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_048, name: Spaltlampe, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_065, name: Elektrokauter, aliase: [], artikel: Hochfrequenz-Chirurgie, pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_075, name: Ergometer, aliase: [], artikel: Ergometrie, pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_020, name: Ophthalmoskop, aliase: [], artikel: Ophthalmoskopie, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_022, name: Laryngoskop, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_013, name: Beatmungsgerät, aliase: [ Beatmungsgerat ], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_024, name: Bronchoskop, aliase: [], artikel: Bronchoskopie, pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_003, name: Fieberthermometer, aliase: [ Thermometer ], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_049, name: Tonometer, aliase: [], artikel: Tonometrie, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_079, name: Sauerstoffflasche, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_016, name: Blutzuckermessgerät, aliase: [ Blutzuckermessgerat ], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_047, name: Zahnarztbohrer, aliase: [], artikel: Rotierende zahnärztliche Instrumente, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_069, name: Stauschlauch, aliase: [], artikel: Venenstauer, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_080, name: Notfallkoffer, aliase: [], pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_019, name: Otoskop, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_033, name: Krankenhausbett, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_053, name: Inhalator, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_017, name: Sauerstoffgerät, aliase: [ Sauerstoffgerat ], artikel: Sauerstoff-Langzeittherapie, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_037, name: Spirometer, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_040, name: Dialysegerät, aliase: [ Dialysegerat ], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_077, name: Messlatte, aliase: [], pv_monat: 105, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_010, name: Infusionspumpe, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_014, name: Narkosegerät, aliase: [ Narkosegerat ], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_025, name: Koloskop, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_029, name: Sterilisator, aliase: [ Autoklav ], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_032, name: OP-Tisch, aliase: [], artikel: Operationstisch, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_018, name: Absauggerät, aliase: [ Absauggerat ], artikel: Absauganlage, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_021, name: Reflexhammer, aliase: [], artikel: Perkussionshammer, pv_monat: 60, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 11.03.05_026, name: Gastroskop, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_031, name: OP-Leuchte, aliase: [], artikel: Operationsleuchte, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.03.05_005, name: EKG-Gerät, aliase: [ EKG-Gerat ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.05_006, name: Ultraschallgerät, aliase: [ Ultraschallgerat ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.03.05_009, name: MRT-Gerät, aliase: [ MRT-Gerat ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.05_015, name: Patientenmonitor, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.05_036, name: Hörtestgerät, aliase: [ Hortestgerat ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.05_038, name: EEG-Gerät, aliase: [ EEG-Gerat ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.05_039, name: CTG-Gerät, aliase: [ CTG-Gerat ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.05_042, name: Infusionsständer, aliase: [ Infusionsstander ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.05_043, name: Körperwaage, aliase: [ Korperwaage ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.05_044, name: Gynäkologischer Untersuchungsstuhl, aliase: [ Gynakologischer Untersuchungsstuhl ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.05_045, name: Untersuchungsliege, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.05_046, name: Zahnarztstuhl, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.05_050, name: Dermatoskop, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.05_052, name: Inhalationsgerät, aliase: [ Inhalationsgerat ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.05_054, name: Vernebler, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.05_055, name: Inkubator, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.03.05_057, name: Wärmebett, aliase: [ Warmebett ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.05_058, name: Bestrahlungsgerät, aliase: [ Bestrahlungsgerat ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.05_060, name: Mammografiegerät, aliase: [ Mammografiegerat ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.05_061, name: C-Bogen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.03.05_062, name: OP-Roboter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.05_063, name: Da-Vinci-Roboter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.05_067, name: Spritze, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.03.05_070, name: Blutgasanalysegerät, aliase: [ Blutgasanalysegerat ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.05_071, name: Laborautomat, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.05_072, name: Reizstromgerät, aliase: [ Reizstromgerat ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.05_073, name: Stoßwellengerät, aliase: [ Stosswellengerat ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.05_074, name: Rotlichtlampe, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.03.05_076, name: Laufbandergometer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.05_078, name: Größenmesser, aliase: [ Grossenmesser ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.03.05_081, name: CT-Gerät, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.03.05_083, name: Tropf, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.03.05_084, name: Operationslampe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.03.05_085, name: Krankenbett, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

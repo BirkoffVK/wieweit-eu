@@ -1,0 +1,95 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 01.04.05
+edition: "01"
+gruppe: "01"
+untergruppe: "01.04"
+frage: Nenne einen Ort oder eine Stadt im Allgäu.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-29
+    spiel: de
+    tag: 44
+status_katalog: Spremno
+quelle: 01 Geografie Deutschlands - prosirena verzija.xlsx#01.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 6
+frage_quelle: Nenne einen Ort oder eine Stadt im Allgäu.
+antworten:
+  - { code: 01.04.05_001, name: Kempten (Allgäu), aliase: [ Kempten ], pv_monat: 12930, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_005, name: Memmingen, aliase: [], pv_monat: 12195, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_002, name: Oberstdorf, aliase: [], pv_monat: 9585, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_004, name: Lindau (Bodensee), aliase: [ Lindau ], pv_monat: 8580, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_003, name: Füssen, aliase: [], pv_monat: 7215, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_010, name: Wangen im Allgäu, aliase: [ Wangen ], pv_monat: 6225, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_009, name: Sonthofen, aliase: [], pv_monat: 6090, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_006, name: Kaufbeuren, aliase: [], pv_monat: 5910, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_015, name: Isny im Allgäu, aliase: [ Isny ], pv_monat: 4800, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_008, name: Bad Wörishofen, aliase: [], pv_monat: 4575, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.04.05_011, name: Oberstaufen, aliase: [], pv_monat: 4425, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_017, name: Marktoberdorf, aliase: [], pv_monat: 4110, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_012, name: Immenstadt im Allgäu, aliase: [ Immenstadt ], pv_monat: 3735, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_016, name: Mindelheim, aliase: [], pv_monat: 3375, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_014, name: Leutkirch im Allgäu, aliase: [ Leutkirch ], pv_monat: 3045, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_019, name: Pfronten, aliase: [], pv_monat: 2985, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_018, name: Hindelang, aliase: [ Bad Hindelang ], artikel: Bad Hindelang, pv_monat: 2745, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 01.04.05_023, name: Lindenberg im Allgäu, aliase: [ Lindenberg ], pv_monat: 2565, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_022, name: Buchloe, aliase: [], pv_monat: 2400, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_024, name: Balderschwang, aliase: [], pv_monat: 2205, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_007, name: Schwangau, aliase: [], pv_monat: 2010, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.04.05_020, name: Ottobeuren, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_031, name: Bad Wurzach, aliase: [], pv_monat: 1950, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_025, name: Scheidegg, aliase: [], pv_monat: 1935, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_021, name: Nesselwang, aliase: [], pv_monat: 1770, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_027, name: Fischen im Allgäu, aliase: [ Fischen ], pv_monat: 1680, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_026, name: Bad Grönenbach, aliase: [], pv_monat: 1605, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_032, name: Kißlegg, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_056, name: Türkheim, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_033, name: Altusried, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_034, name: Dietmannsried, aliase: [], pv_monat: 915, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_045, name: Wiggensbach, aliase: [], pv_monat: 915, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_040, name: Wertach, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_028, name: Weiler-Simmerberg, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_041, name: Oy-Mittelberg, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_038, name: Obermaiselstein, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_042, name: Rettenberg, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_050, name: Hopfen am See, aliase: [ Hopfen ], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_054, name: Lechbruck am See, aliase: [ Lechbruck ], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_029, name: Obergünzburg, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_013, name: Kleinwalsertal / Riezlern, aliase: [ Riezlern, Kleinwalsertal ], artikel: Riezlern, pv_monat: 660, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 01.04.05_035, name: Waltenhofen, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_036, name: Blaichach, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_059, name: Legau, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_039, name: Ofterschwang, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_046, name: Buchenberg, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_064, name: Heimenkirch, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.05_049, name: Seeg, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_030, name: Bolsterlang, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_047, name: Halblech, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_048, name: Roßhaupten, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_044, name: Durach, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_037, name: Burgberg im Allgäu, aliase: [ Burgberg ], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_063, name: Wildpoldsried, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.05_055, name: Biessenhofen, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_060, name: Oberreute, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_058, name: Erkheim, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_065, name: Stiefenhofen, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.05_053, name: Rieden am Forggensee, aliase: [ Rieden ], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_057, name: Dirlewang, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_052, name: Eisenberg (Allgäu), aliase: [ Eisenberg ], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_061, name: Betzigau, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.05_051, name: Hopferau, aliase: [], pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.05_043, name: Sulzberg (Allgäu), aliase: [ Sulzberg ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 01.04.05_062, name: Haldenwang, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

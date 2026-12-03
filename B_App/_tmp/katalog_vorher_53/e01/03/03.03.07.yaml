@@ -1,0 +1,143 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 03.03.07
+edition: "01"
+gruppe: "03"
+untergruppe: "03.03"
+frage: Nenne ein wiedereingeführtes Altkennzeichen in Deutschland (z. B. WAT, CHA).
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 03 Verkehr, Bahn & Autobahn - prosirena verzija.xlsx#03.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 2
+frage_quelle: Nenne ein wiedereingeführtes Altkennzeichen in Deutschland (z. B. WAT, CHA).
+antworten:
+  - { code: 03.03.07_027, name: LÜN, aliase: [ LUN ], artikel: Kreis Unna, pv_monat: 2295, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.03.07_040, name: SÜW, aliase: [ SUW ], artikel: Landkreis Südliche Weinstraße, pv_monat: 2295, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.03.07_007, name: DIN, aliase: [], artikel: Deutsches Institut für Normung, pv_monat: 2115, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.03.07_036, name: SFB, aliase: [], artikel: Sender Freies Berlin, pv_monat: 2040, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.03.07_010, name: BÜD, aliase: [ BUD ], artikel: Landkreis Büdingen, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.03.07_026, name: JÜL, aliase: [ JUL ], artikel: Kreis Jülich, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.03.07_013, name: HÖS, aliase: [ HOS ], artikel: Landkreis Höchstadt an der Aisch, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.03.07_034, name: PRÜ, aliase: [ PRU ], artikel: Landkreis Prüm, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.03.07_001, name: WAT, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.07_002, name: CHA, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.07_003, name: CAS, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.07_004, name: WAN, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.07_005, name: BOT, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 03.03.07_006, name: WIT, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.07_008, name: MO, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.07_009, name: GEL, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.07_011, name: BÜS, aliase: [ BUS ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.07_012, name: HOG, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.07_014, name: NAB, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.07_015, name: PEG, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.07_016, name: VIT, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.07_017, name: AE, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.07_018, name: BLB, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.07_019, name: BID, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.07_020, name: BRV, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.07_021, name: DIL, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.07_022, name: GEO, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.07_023, name: GUB, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.07_024, name: HBS, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.07_025, name: JE, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.07_028, name: MEL, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.07_029, name: MON, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.07_030, name: OHA, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.07_031, name: OPR, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.07_032, name: OVP, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.07_033, name: PIR, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 03.03.07_035, name: RSL, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.07_037, name: SLF, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.07_038, name: SM, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.07_039, name: SPB, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.07_041, name: TET, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.07_042, name: UEM, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.07_043, name: WEL, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.07_044, name: WIS, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.07_045, name: WOL, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.07_046, name: ZEL, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.07_047, name: ZS, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.03.07_048, name: AH, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_049, name: ALF, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_050, name: ALZ, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_051, name: ANA, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_052, name: ANG, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_053, name: ANK, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_054, name: APD, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_055, name: ARN, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_056, name: ART, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_057, name: ASL, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_058, name: AT, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_059, name: AU, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_060, name: AZE, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_061, name: BBG, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_062, name: BCH, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_063, name: BEI, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_064, name: BEL, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_065, name: BER, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_066, name: BF, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_067, name: BGD, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_068, name: BH, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_069, name: BK, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_070, name: BKS, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_071, name: BNA, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_072, name: BRI, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_073, name: BRK, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_074, name: BRL, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_075, name: BRG, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_076, name: BSK, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_077, name: BTF, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_078, name: BÜZ, aliase: [ BUZ ], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_079, name: CA, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_080, name: CLZ, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_081, name: CR, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_082, name: DBR, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_083, name: DKB, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_084, name: DL, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_085, name: DM, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_086, name: DUD, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_087, name: DW, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_088, name: DZ, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_089, name: EBN, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_090, name: ECK, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_091, name: EG, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_092, name: EH, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_093, name: EIL, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_094, name: EIN, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_095, name: EIS, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_096, name: EW, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_097, name: FEU, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_098, name: FKB, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_099, name: FOR, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_100, name: FRW, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_101, name: FTL, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_102, name: FÜS, aliase: [ FUS ], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_103, name: FZ, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_104, name: GAN, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_105, name: GC, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_106, name: GD, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_107, name: GK, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_108, name: GLA, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_109, name: GN, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_110, name: GOA, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_111, name: GRH, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_112, name: GRI, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_113, name: GRM, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_114, name: GRZ, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_115, name: GÜ, aliase: [ GU ], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_116, name: GUN, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.03.07_117, name: GVM, aliase: [], pv_monat: null, status: Aktivno }

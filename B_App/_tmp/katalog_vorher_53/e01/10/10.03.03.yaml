@@ -1,0 +1,90 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 10.03.03
+edition: "01"
+gruppe: "10"
+untergruppe: "10.03"
+frage: Nenne ein Teil der Bremsanlage oder des Fahrwerks.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 10 Auto, Technik & Elektronik - prosirena verzija.xlsx#10.03
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 7
+frage_quelle: Nenne ein Teil der Bremsanlage oder des Fahrwerks.
+antworten:
+  - { code: 10.03.03_001, name: Bremsscheibe, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_002, name: Bremsbelag, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_003, name: Bremssattel, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_004, name: Bremstrommel, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_005, name: Bremsbacke, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_006, name: Bremsschlauch, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_007, name: Bremsleitung, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_008, name: Hauptbremszylinder, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_009, name: Radbremszylinder, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_010, name: Bremskraftverstärker, aliase: [ Bremskraftverstarker ], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_011, name: ABS-Sensor, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_012, name: Stoßdämpfer, aliase: [ Stossdampfer ], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_013, name: Feder, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_014, name: Schraubenfeder, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_015, name: Blattfeder, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 10.03.03_016, name: Querlenker, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_017, name: Spurstange, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_018, name: Spurstangenkopf, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_019, name: Traggelenk, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_020, name: Stabilisator, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_021, name: Koppelstange, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_022, name: Radlager, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_023, name: Achsschenkel, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_024, name: Domlager, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_025, name: Gummilager, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_026, name: Lenkgetriebe, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_027, name: Lenksäule, aliase: [ Lenksaule ], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_028, name: Achsträger, aliase: [ Achstrager ], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_029, name: Luftfeder, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 10.03.03_030, name: Federbein, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_031, name: Handbremsseil, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_032, name: Bremspedal, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_033, name: Bremsklotz, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_034, name: Bremskolben, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_035, name: Bremsflüssigkeitsbehälter, aliase: [ Bremsflussigkeitsbehalter ], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_036, name: Bremskraftregler, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_037, name: ABS-Steuergerät, aliase: [ ABS-Steuergerat ], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_038, name: ABS-Ring, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_039, name: Verschleißsensor, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_040, name: Handbremshebel, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_041, name: Feststellbremse, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_042, name: Ankerblech, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_043, name: Spritzblech, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_044, name: Längslenker, aliase: [ Langslenker ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_045, name: Dreieckslenker, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_046, name: Führungsgelenk, aliase: [ Fuhrungsgelenk ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_047, name: Achsmanschette, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_048, name: Lenkmanschette, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_049, name: Antriebswelle, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_050, name: Gelenkwelle, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_051, name: Radnabe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_052, name: Vorderachse, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_053, name: Hinterachse, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_054, name: Starrachse, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_055, name: Verbundlenkerachse, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_056, name: Mehrlenkerachse, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_057, name: Drehstabfeder, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_058, name: Luftkompressor, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_059, name: Staubschutzmanschette, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_060, name: Anschlagpuffer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_061, name: Federteller, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_062, name: Spurverbreiterung, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_063, name: Gewindefahrwerk, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.03_064, name: Tieferlegungsfeder, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

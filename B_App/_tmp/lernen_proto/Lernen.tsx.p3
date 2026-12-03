@@ -1,0 +1,479 @@
+"use client";
+// Sprint 52 (razrada 1. 12. 2026, odjeljak 10): mod učenja jezika – prototip (lokalno, de ↔ hr ↔ en, linija 06 A1).
+// „Lernstrecke“: linija = područje, stanica = 20 riječi; vožnja = ~10 ABCD pitanja (prepoznavanje, obrnuto, pravopis, cloze).
+// Napredak u pregledniku (lib/lernen.ts); prve PROBE_STATIONEN stanice bez Aboa, ostale uz Abo / probu.
+// Ulaz u navigaciji samo uz NEXT_PUBLIC_WIEWEIT_LERNEN=1 (prototip); izravno: ?ansicht=lernen.
+import { useEffect, useMemo, useState } from "react";
+import { Fuss, Kopf } from "./Teile";
+import { PfadZeile } from "./Pfad";
+import { Tipp } from "./Tipp";
+import Karte from "./Karte";
+import { BahnhofLink } from "./BahnhofLink";
+import { HAUPT } from "@/lib/liga";
+import { pfadAusIds } from "@/lib/netz";
+import { ZAHLEN_LINIE, ZAHLEN_STATIONEN, ZAHL_FERTIG, zahlenFahrt, type ZahlStation } from "@/lib/zahlen";
+import { klang } from "@/lib/klang";
+import { meinStatus, SERVER_AKTIV } from "@/lib/server";
+import { aktuelleSprache, t, tn, type TextKey } from "@/lib/texte";
+import {
+  LERN_SPRACHEN,
+  PROBE_STATIONEN,
+  SAVLADANO,
+  aktuelleStation,
+  antworten,
+  fahrtBauen,
+  heute,
+  mutterAus,
+  savladano,
+  serie,
+  standLaden,
+  standSpeichern,
+  stationFertig,
+  type LernDaten,
+  type LernFrage,
+  type LernStand,
+  type LernStation,
+  type Sprache,
+} from "@/lib/lernen";
+
+const ZIEL_KLJUC = "wieweit:lernen:ziel";
+const LINIE_KLJUC = "wieweit:lernen:linie";
+const ORT_NAME: Record<string, string> = Object.fromEntries(HAUPT.D.netz.orte.map((o) => [o.id, o.name]));
+// boje linija kao na planu S-Bahna (linija = tema)
+const FARBEN = ["#e2001a", "#0072bc", "#00a651", "#f39200", "#7b2c83", "#c8102e", "#00968f", "#8a6d3b", "#e5007d", "#4d5d6b"];
+const ZAHLEN_FARBE = "#1d1d1b";
+const zahlAntwort = (st: LernStand, id: string, richtig: boolean): LernStand => {
+  const alt = st.z?.[id] ?? { r: 0, x: 0 };
+  const tag = heute();
+  return {
+    ...st,
+    z: { ...st.z, [id]: { r: alt.r + (richtig ? 1 : 0), x: alt.x + (richtig ? 0 : 1) } },
+    tage: { ...st.tage, [tag]: (st.tage[tag] ?? 0) + 1 },
+  };
+};
+const linienFarbe = (id: string) => FARBEN[(Number(id) - 1 + FARBEN.length) % FARBEN.length];
+const SPRACH_NAME: Record<Sprache, TextKey> = { de: "lernen.sprache_de", hr: "lernen.sprache_hr", en: "lernen.sprache_en" };
+// ime linije (područja); nova linija = novi ključ ovdje i u de-DE.json
+const LINIE_NAME: Record<string, TextKey> = {
+  "01": "lernen.linie_01",
+  "02": "lernen.linie_02",
+  "03": "lernen.linie_03",
+  "04": "lernen.linie_04",
+  "05": "lernen.linie_05",
+  "06": "lernen.linie_06",
+  "07": "lernen.linie_07",
+  "08": "lernen.linie_08",
+  "09": "lernen.linie_09",
+  "10": "lernen.linie_10",
+};
+const TYP_TEXT: Record<LernFrage["typ"], TextKey> = {
+  erkennen: "lernen.typ_erkennen",
+  umgekehrt: "lernen.typ_umgekehrt",
+  schreibweise: "lernen.typ_schreibweise",
+  luecke: "lernen.typ_luecke",
+  zahlwort: "lernen.typ_zahlwort",
+  wortzahl: "lernen.typ_wortzahl",
+  rechnen: "lernen.typ_rechnen",
+  zahlschreib: "lernen.typ_schreibweise",
+  ordinal: "lernen.typ_ordinal",
+  uhr: "lernen.typ_uhr",
+  preis: "lernen.typ_preis",
+};
+// linija „Brojevi“ (generator, lib/zahlen.ts): naziv stanice po rasponu
+const ZAHL_NAME: Record<string, TextKey> = {
+  "Z-1": "lernen.z_1",
+  "Z-2": "lernen.z_2",
+  "Z-3": "lernen.z_3",
+  "Z-4": "lernen.z_4",
+  "Z-5": "lernen.z_5",
+  "Z-6": "lernen.z_6",
+  "Z-7": "lernen.z_7",
+  "Z-8": "lernen.z_8",
+  "Z-9": "lernen.z_9",
+  "Z-10": "lernen.z_10",
+  "Z-11": "lernen.z_11",
+  "Z-12": "lernen.z_12",
+  "Z-13": "lernen.z_13",
+  "Z-14": "lernen.z_14",
+};
+const zahlFertig = (st: LernStand, id: string) => {
+  const z = st.z?.[id];
+  return !!z && z.r >= ZAHL_FERTIG.richtig && z.r / Math.max(1, z.r + z.x) >= ZAHL_FERTIG.quote;
+};
+
+let datenPromise: Promise<LernDaten> | null = null;
+const datenLaden = () =>
+  (datenPromise ??= fetch("/daten/lernen.json").then((r) => {
+    if (!r.ok) throw new Error(String(r.status));
+    return r.json() as Promise<LernDaten>;
+  }));
+
+function useAbo(): boolean | null {
+  const [abo, setAbo] = useState<boolean | null>(SERVER_AKTIV ? null : true); // lokalni prototip: sve otvoreno
+  useEffect(() => {
+    if (!SERVER_AKTIV) return;
+    meinStatus()
+      .then((st) => setAbo(!!st && (st.premium || !!st.abo?.aktiv || !!st.probe?.aktiv)))
+      .catch(() => setAbo(false));
+  }, []);
+  return abo;
+}
+
+export function LernenAnsicht({ nav }: { nav: React.ReactNode }) {
+  const mutter = mutterAus(aktuelleSprache());
+  const [daten, setDaten] = useState<LernDaten | null>(null);
+  const [fehler, setFehler] = useState(false);
+  const [ziel, setZiel] = useState<Sprache>(() => {
+    try {
+      const z = localStorage.getItem(ZIEL_KLJUC) as Sprache | null;
+      if (z && LERN_SPRACHEN.includes(z) && z !== mutter) return z;
+    } catch {}
+    return mutter === "de" ? "en" : "de";
+  });
+  const [stand, setStand] = useState<LernStand>(() => standLaden(ziel));
+  const [fahrt, setFahrt] = useState<LernFrage[] | null>(null);
+  const abo = useAbo();
+
+  useEffect(() => {
+    datenLaden().then(setDaten, () => setFehler(true));
+  }, []);
+  const zielSetzen = (z: Sprache) => {
+    setZiel(z);
+    setStand(standLaden(z));
+    try {
+      localStorage.setItem(ZIEL_KLJUC, z);
+    } catch {}
+  };
+  const offen = (s: LernStation) => s.nr <= PROBE_STATIONEN || !!abo;
+  const [linieWahl, setLinieWahl] = useState<string | null>(() => {
+    try {
+      return localStorage.getItem(LINIE_KLJUC);
+    } catch {
+      return null;
+    }
+  });
+  const linie = linieWahl === ZAHLEN_LINIE || daten?.linien.some((l) => l.id === linieWahl) ? linieWahl! : (daten?.linien[0]?.id ?? "06");
+  const linieSetzen = (l: string) => {
+    setLinieWahl(l);
+    try {
+      localStorage.setItem(LINIE_KLJUC, l);
+    } catch {}
+  };
+
+  let inhalt: React.ReactNode;
+  if (fehler) inhalt = <p className="meldung">{t("lernen.laden_fehler")}</p>;
+  else if (!daten) inhalt = <p className="leise">{t("allgemein.laedt")}</p>;
+  else if (fahrt)
+    inhalt = (
+      <LernFahrt
+        fragen={fahrt}
+        stand={stand}
+        onAntwort={(kod, richtig) =>
+          setStand((st) => {
+            const neu = kod.startsWith(`${ZAHLEN_LINIE}:`) ? zahlAntwort(st, kod.slice(ZAHLEN_LINIE.length + 1), richtig) : antworten(st, kod, richtig);
+            standSpeichern(ziel, neu);
+            return neu;
+          })
+        }
+        onEnde={() => setFahrt(null)}
+      />
+    );
+  else
+    inhalt = (
+      <Uebersicht
+        daten={daten}
+        stand={stand}
+        linie={linie}
+        linieSetzen={linieSetzen}
+        mutter={mutter}
+        ziel={ziel}
+        zielSetzen={zielSetzen}
+        offen={offen}
+        abo={abo}
+        starten={() => {
+          if (linie !== ZAHLEN_LINIE) return setFahrt(fahrtBauen(daten, stand, linie, mutter, ziel, offen));
+          const s = ZAHLEN_STATIONEN.find((x) => !zahlFertig(stand, x.id)) ?? ZAHLEN_STATIONEN[ZAHLEN_STATIONEN.length - 1];
+          setFahrt(zahlenFahrt(s, ziel));
+        }}
+      />
+    );
+  return (
+    <main className="seite ohne-karte">
+      <Kopf nav={nav} />
+      <section className="karte-text lernen">
+        <PfadZeile titel={t("lernen.titel")} />
+        {inhalt}
+      </section>
+      <Fuss />
+    </main>
+  );
+}
+
+function Uebersicht({
+  daten,
+  stand,
+  linie,
+  linieSetzen,
+  mutter,
+  ziel,
+  zielSetzen,
+  offen,
+  abo,
+  starten,
+}: {
+  daten: LernDaten;
+  stand: LernStand;
+  linie: string;
+  linieSetzen: (l: string) => void;
+  mutter: Sprache;
+  ziel: Sprache;
+  zielSetzen: (z: Sprache) => void;
+  offen: (s: LernStation) => boolean;
+  abo: boolean | null;
+  starten: () => void;
+}) {
+  const istZahlen = linie === ZAHLEN_LINIE;
+  const stationen = daten.stationen.filter((s) => s.linie === linie);
+  const alle = daten.stationen.flatMap((s) => s.kods);
+  const fertig = alle.filter((k) => savladano(stand, k)).length;
+  const akt = aktuelleStation(daten, stand, linie);
+  const zAkt = ZAHLEN_STATIONEN.find((x) => !zahlFertig(stand, x.id)) ?? null;
+  const gesperrt = istZahlen ? !!zAkt && zAkt.nr > PROBE_STATIONEN && !abo : !!akt && !offen(akt);
+  // karta zemlje ciljnog jezika – danas samo Njemačka (glavna igra); ostali jezici: shematski plan (popis ispod)
+  const ortName = (s: LernStation) => (ziel === "de" && s.ort.de ? ORT_NAME[s.ort.de] : undefined);
+  const mitKarte = stationen.length > 0 && stationen.every((s) => ortName(s));
+  const zonen = [...new Set(stationen.map((s) => s.zone))];
+  const aktName = akt ? ortName(akt) : undefined;
+  return (
+    <>
+      <p className="leise">{t("lernen.intro")}</p>
+      <div className="lernen-sprachen" role="group" aria-label={t("lernen.ziel_aria")}>
+        <span className="leise klein">{t("lernen.ich_lerne")}</span>
+        {LERN_SPRACHEN.filter((s) => s !== mutter).map((s) => (
+          <button key={s} className={s === ziel ? "an" : ""} aria-pressed={s === ziel} onClick={() => zielSetzen(s)}>
+            {t(SPRACH_NAME[s])}
+          </button>
+        ))}
+      </div>
+      <div className="lernen-zahlen">
+        <div>
+          <b>
+            {fertig} / {alle.length}
+          </b>
+          <span className="leise klein">
+            {t("lernen.savladano")} <Tipp text={t("lernen.savladano_tipp", { n: SAVLADANO })} label={t("lernen.savladano")} />
+          </span>
+        </div>
+        <div>
+          <b>{serie(stand)}</b>
+          <span className="leise klein">{t("lernen.serie")}</span>
+        </div>
+        <div>
+          <b>{stand.tage[heute()] ?? 0}</b>
+          <span className="leise klein">{t("lernen.heute")}</span>
+        </div>
+      </div>
+      <div className="lernen-linien" role="group" aria-label={t("lernen.linie_aria")}>
+        <button className={istZahlen ? "an" : ""} aria-pressed={istZahlen} onClick={() => linieSetzen(ZAHLEN_LINIE)}>
+          <span className="lernen-linie-marke" style={{ background: ZAHLEN_FARBE }}>
+            123
+          </span>
+          <span>{t("lernen.linie_zahlen")}</span>
+          <span className="leise klein">
+            {ZAHLEN_STATIONEN.filter((x) => zahlFertig(stand, x.id)).length}/{ZAHLEN_STATIONEN.length}
+          </span>
+        </button>
+        {daten.linien.map((l) => {
+          const sl = daten.stationen.filter((s) => s.linie === l.id);
+          const n = sl.filter((s) => stationFertig(stand, s)).length;
+          return (
+            <button key={l.id} className={l.id === linie ? "an" : ""} aria-pressed={l.id === linie} onClick={() => linieSetzen(l.id)}>
+              <span className="lernen-linie-marke" style={{ background: linienFarbe(l.id) }}>
+                {Number(l.id)}
+              </span>
+              <span>{LINIE_NAME[l.id] ? t(LINIE_NAME[l.id]) : l.id}</span>
+              <span className="leise klein">
+                {n}/{sl.length}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      {istZahlen && <ZahlenStrecke stand={stand} akt={zAkt} abo={abo} />}
+      {!istZahlen && mitKarte && <LinienKarte stationen={stationen} stand={stand} akt={akt} />}
+      {!istZahlen && zonen.map((zone) => (
+        <div key={zone}>
+          <h2 className="lernen-zone">{t("lernen.zone", { zone })}</h2>
+          <ol className="lernen-strecke" style={{ ["--lernen-farbe" as string]: linienFarbe(linie) }}>
+            {stationen
+              .filter((s) => s.zone === zone)
+              .map((s) => {
+                const n = s.kods.filter((k) => savladano(stand, k)).length;
+                const zu = !offen(s);
+                const status = stationFertig(stand, s) ? "fertig" : s.id === akt?.id ? "aktuell" : zu ? "zu" : "";
+                const name = ortName(s);
+                return (
+                  <li key={s.id} className={status}>
+                    <span className="lernen-punkt" aria-hidden>
+                      {status === "fertig" ? "✓" : status === "aktuell" ? "🚆" : zu ? "🔒" : ""}
+                    </span>
+                    <span>
+                      {name && s.ort.de ? <BahnhofLink id={s.ort.de} name={name} /> : t("lernen.station", { n: s.nr })}{" "}
+                      <span className="leise klein">{t("lernen.station_stand", { n, von: s.kods.length })}</span>
+                    </span>
+                  </li>
+                );
+              })}
+          </ol>
+        </div>
+      ))}
+      {gesperrt ? (
+        <p className="meldung">{abo === null ? t("allgemein.laedt") : t("lernen.abo_noetig", { n: PROBE_STATIONEN })}</p>
+      ) : (
+        <button className="knopf haupt gross" onClick={starten}>
+          {!istZahlen && aktName ? t("lernen.fahrt_nach", { ort: aktName }) : t("lernen.fahrt_starten")}
+        </button>
+      )}
+    </>
+  );
+}
+
+function ZahlenStrecke({ stand, akt, abo }: { stand: LernStand; akt: ZahlStation | null; abo: boolean | null }) {
+  return (
+    <ol className="lernen-strecke" style={{ ["--lernen-farbe" as string]: ZAHLEN_FARBE }}>
+      {ZAHLEN_STATIONEN.map((s) => {
+        const z = stand.z?.[s.id] ?? { r: 0, x: 0 };
+        const zu = s.nr > PROBE_STATIONEN && !abo;
+        const status = zahlFertig(stand, s.id) ? "fertig" : s.id === akt?.id ? "aktuell" : zu ? "zu" : "";
+        return (
+          <li key={s.id} className={status}>
+            <span className="lernen-punkt" aria-hidden>
+              {status === "fertig" ? "✓" : status === "aktuell" ? "🚆" : zu ? "🔒" : ""}
+            </span>
+            <span>
+              {t(ZAHL_NAME[s.id])} <span className="leise klein">{t("lernen.z_stand", { n: Math.min(z.r, ZAHL_FERTIG.richtig), von: ZAHL_FERTIG.richtig })}</span>
+            </span>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+// linija na karti Njemačke: osvojene stanice = obojena polja, ostale stanice linije svijetlo, vlak na aktualnoj stanici
+function LinienKarte({ stationen, stand, akt }: { stationen: LernStation[]; stand: LernStand; akt: LernStation | null }) {
+  const D = HAUPT.D;
+  const ids = stationen.map((s) => s.ort.de!);
+  const schluessel = ids.join(",");
+  const pfad = useMemo(() => pfadAusIds(D.netz, schluessel.split(",")), [D.netz, schluessel]);
+  const i = akt ? stationen.indexOf(akt) : stationen.length - 1;
+  const erobert = stationen.filter((s) => stationFertig(stand, s)).map((s) => s.ort.de!);
+  return (
+    <div className="lernen-karte">
+      <Karte
+        netz={D.netz}
+        felder={D.felder}
+        karte={HAUPT.karte}
+        zustand={{ hin: erobert, moeglich: ids }}
+        pfad={pfad}
+        km={pfad[Math.max(0, i)]?.km ?? 0}
+        ich="🚆"
+        kamera="ganz"
+      />
+    </div>
+  );
+}
+
+function LernFahrt({
+  fragen,
+  stand,
+  onAntwort,
+  onEnde,
+}: {
+  fragen: LernFrage[];
+  stand: LernStand;
+  onAntwort: (kod: string, richtig: boolean) => void;
+  onEnde: () => void;
+}) {
+  const [i, setI] = useState(0);
+  const [gewaehlt, setGewaehlt] = useState<number | null>(null);
+  const [richtigZahl, setRichtigZahl] = useState(0);
+  const vorher = useMemo(() => Object.fromEntries(fragen.map((f) => [f.kod, stand.w[f.kod]?.k ?? 0])), [fragen]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!fragen.length) return <p className="leise">{t("lernen.nichts_faellig")}</p>;
+  if (i >= fragen.length) {
+    const aufgestiegen = fragen.filter((f) => (stand.w[f.kod]?.k ?? 0) > vorher[f.kod]).length;
+    return (
+      <div className="lernen-ende">
+        <h2>{t("lernen.angekommen")}</h2>
+        <p>{tn("lernen.ergebnis", richtigZahl, { von: fragen.length })}</p>
+        <p className="leise">{tn("lernen.aufgestiegen", aufgestiegen)}</p>
+        <button className="knopf haupt gross" onClick={onEnde}>
+          {t("lernen.zur_strecke")}
+        </button>
+      </div>
+    );
+  }
+  const f = fragen[i];
+  const beantwortet = gewaehlt !== null;
+  const waehlen = (k: number) => {
+    if (beantwortet) return;
+    const ok = k === f.richtige;
+    setGewaehlt(k);
+    if (ok) setRichtigZahl((n) => n + 1);
+    klang(ok ? "duell_richtig" : "duell_falsch");
+    onAntwort(f.kod, ok);
+  };
+  return (
+    <div className="duell-frage lernen-frage">
+      <div className="lernen-fortschritt" role="progressbar" aria-valuemin={0} aria-valuemax={fragen.length} aria-valuenow={i}>
+        <span style={{ width: `${(i / fragen.length) * 100}%` }} />
+      </div>
+      <p className="leise klein">
+        {t("lernen.frage_nr", { n: i + 1, von: fragen.length })} · {t(TYP_TEXT[f.typ])}
+      </p>
+      <h3 className="duell-frage-text">
+        {f.frage}
+        {f.hinweis && (
+          <>
+            {" "}
+            <Tipp text={f.hinweis} label={t("lernen.hinweis_aria")} />
+          </>
+        )}
+      </h3>
+      <ol className={beantwortet ? "duell-antworten beantwortet" : "duell-antworten"}>
+        {f.optionen.map((o, k) => {
+          const richtig = beantwortet && k === f.richtige;
+          const falsch = beantwortet && k === gewaehlt && !richtig;
+          return (
+            <li key={k}>
+              <button className={richtig ? "richtig" : falsch ? "falsch" : ""} disabled={beantwortet} onClick={() => waehlen(k)}>
+                <span className="duell-marke" aria-hidden>
+                  {richtig ? "✓" : falsch ? "✗" : ""}
+                </span>
+                <span>{o}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+      <div aria-live="assertive">
+        {beantwortet && (
+          <p className={`duell-urteil ${gewaehlt === f.richtige ? "ok" : "meldung"}`}>
+            {gewaehlt === f.richtige ? t("lernen.richtig") : t("lernen.falsch", { richtig: f.optionen[f.richtige] })}
+          </p>
+        )}
+      </div>
+      {beantwortet && (
+        <button
+          className="knopf haupt gross"
+          onClick={() => {
+            setGewaehlt(null);
+            setI((n) => n + 1);
+          }}
+        >
+          {i + 1 < fragen.length ? t("lernen.weiter") : t("lernen.ankommen")}
+        </button>
+      )}
+    </div>
+  );
+}

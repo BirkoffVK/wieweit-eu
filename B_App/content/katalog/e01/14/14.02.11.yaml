@@ -1,0 +1,168 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 14.02.11
+edition: "01"
+gruppe: "14"
+untergruppe: "14.02"
+frage: Nenne ein Musikinstrument.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 14 Musik & Konzerte - prosirena verzija.xlsx#14.02
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne ein Musikinstrument.
+entstanden:
+  aus: 14.02.01
+  prolaz: p1
+antworten:
+  - { code: 14.02.11_101, name: Theremin, aliase: [], pv_monat: 6630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_011, name: Schlagzeug, aliase: [ Drums ], pv_monat: 5730, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_007, name: Gitarre, aliase: [], pv_monat: 5685, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_049, name: Cembalo, aliase: [], pv_monat: 5400, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_005, name: Klavier, aliase: [ Piano ], pv_monat: 5265, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_025, name: Saxophon, aliase: [ Saxofon ], pv_monat: 5130, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_036, name: Akkordeon, aliase: [], pv_monat: 4935, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 14.02.11_021, name: Klarinette, aliase: [], pv_monat: 4905, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_023, name: Fagott, aliase: [], pv_monat: 4725, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_019, name: Oboe, aliase: [], pv_monat: 4230, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_003, name: Violoncello, aliase: [ Cello ], pv_monat: 4095, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_035, name: Orgel, aliase: [], pv_monat: 4005, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_001, name: Violine, aliase: [ Geige ], pv_monat: 3990, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_002, name: Viola, aliase: [ Bratsche ], artikel: Bratsche, pv_monat: 3735, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 14.02.11_088, name: Okarina, aliase: [], pv_monat: 3720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_012, name: Trompete, aliase: [], pv_monat: 3615, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_040, name: Ukulele, aliase: [], pv_monat: 3510, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_099, name: Handpan, aliase: [], pv_monat: 3465, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_004, name: Kontrabass, aliase: [], pv_monat: 3450, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_013, name: Posaune, aliase: [], pv_monat: 3435, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_063, name: Bassposaune, aliase: [], artikel: Posaune, pv_monat: 3435, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_010, name: E-Bass, aliase: [ Bassgitarre, Bass ], pv_monat: 3045, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_017, name: Querflöte, aliase: [], pv_monat: 3030, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_038, name: Synthesizer, aliase: [], pv_monat: 2955, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_015, name: Tuba, aliase: [], pv_monat: 2775, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_089, name: Bandoneon, aliase: [], pv_monat: 2730, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_103, name: Schalmei, aliase: [], pv_monat: 2730, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_008, name: E-Gitarre, aliase: [], pv_monat: 2685, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_026, name: Harfe, aliase: [], pv_monat: 2595, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_081, name: Zither, aliase: [], pv_monat: 2595, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_042, name: Blockflöte, aliase: [], pv_monat: 2550, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_039, name: Mandoline, aliase: [], pv_monat: 2535, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_043, name: Didgeridoo, aliase: [], pv_monat: 2370, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 14.02.11_051, name: Hammondorgel, aliase: [], pv_monat: 2355, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_080, name: Drehleier, aliase: [], pv_monat: 2355, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_135, name: Oud, aliase: [], pv_monat: 2280, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_083, name: Laute, aliase: [], pv_monat: 2265, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_105, name: Gambe, aliase: [ Viola da Gamba ], artikel: Viola da gamba, pv_monat: 2250, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_079, name: Dudelsack, aliase: [], artikel: Sackpfeife, pv_monat: 2190, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_048, name: Celesta, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_041, name: Banjo, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_058, name: Euphonium, aliase: [], pv_monat: 2100, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_044, name: Cajón, aliase: [], pv_monat: 2070, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_056, name: Flügelhorn, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_111, name: Steirische Harmonika, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_037, name: Keyboard, aliase: [], pv_monat: 1920, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_094, name: Harmonium, aliase: [], pv_monat: 1785, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_055, name: Mundharmonika, aliase: [], pv_monat: 1770, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_028, name: Xylophon, aliase: [], pv_monat: 1755, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_090, name: Maultrommel, aliase: [], pv_monat: 1695, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_082, name: Hackbrett, aliase: [], pv_monat: 1680, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_137, name: Saz, aliase: [ Baglama ], pv_monat: 1680, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_020, name: Englischhorn, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_029, name: Marimba, aliase: [], pv_monat: 1620, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_138, name: Mellotron, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_136, name: Bouzouki, aliase: [], pv_monat: 1455, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_092, name: Sitar, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_027, name: Pauke, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_087, name: Alphorn, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_061, name: Sousaphon, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_016, name: Flöte, aliase: [], pv_monat: 1365, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_086, name: Panflöte, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_093, name: Balalaika, aliase: [], pv_monat: 1305, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_110, name: Tin Whistle, aliase: [], pv_monat: 1275, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_034, name: Tamburin, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_096, name: Clavichord, aliase: [], pv_monat: 1245, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_030, name: Vibraphon, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_059, name: Tenorhorn, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_097, name: Melodica, aliase: [ Melodika ], pv_monat: 1170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_109, name: Kazoo, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_116, name: Glocke, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_033, name: Triangel, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_072, name: Kleine Trommel, aliase: [ Snaredrum ], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_060, name: Baritonhorn, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_073, name: Djembe, aliase: [], artikel: Djembé, pv_monat: 945, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_064, name: Altsaxophon, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_095, name: Spinett, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_112, name: Konzertina, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_113, name: Resonatorgitarre, aliase: [ Dobro ], pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_123, name: Hi-Hat, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_052, name: Westerngitarre, aliase: [], artikel: Akustische Gitarre, pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_053, name: Konzertgitarre, aliase: [], artikel: Akustische Gitarre, pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_054, name: Akustikgitarre, aliase: [], artikel: Akustische Gitarre, pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_084, name: Fiedel, aliase: [], artikel: Fidel, pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_126, name: Tabla, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_024, name: Kontrafagott, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_131, name: Shamisen, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_009, name: Bassgitarre, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Neaktivno }
+  - { code: 14.02.11_108, name: Posthorn, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_114, name: Hawaiigitarre, aliase: [], artikel: Lap-Steel-Gitarre, pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_022, name: Bassklarinette, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_062, name: Wagnertuba, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_065, name: Tenorsaxophon, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_085, name: Trommel, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_098, name: Steeldrum, aliase: [ Steelpan ], artikel: Steelpan, pv_monat: 660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_130, name: Koto, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_075, name: Maracas, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_047, name: Kastagnetten, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_069, name: Tamtam, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_132, name: Shakuhachi, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_133, name: Erhu, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_014, name: Horn, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_018, name: Piccoloflöte, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_066, name: Sopransaxophon, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_071, name: Große Trommel, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_107, name: Jagdhorn, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_124, name: Bodhrán, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_046, name: Congas, aliase: [], artikel: Conga (Trommel), pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_118, name: Regenmacher, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_120, name: Guiro, aliase: [], artikel: Güiro, pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_067, name: Baritonsaxophon, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_115, name: Waschbrett, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_117, name: Klangschale, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_139, name: Drumcomputer, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_045, name: Bongos, aliase: [], artikel: Bongo (Trommel), pv_monat: 465, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_070, name: Gong, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_134, name: Charango, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_068, name: Röhrenglocken, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_125, name: Darbuka, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_104, name: Krummhorn, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_129, name: Balafon, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_091, name: Rassel, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_050, name: E-Piano, aliase: [], artikel: Elektronisches Piano, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_119, name: Claves, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_074, name: Timbales, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_078, name: Schellenkranz, aliase: [], artikel: Schellenring, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_127, name: Berimbau, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_076, name: Cowbell, aliase: [], artikel: Kuhglocke (Schlaginstrument), pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.11_121, name: Holzblock, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_006, name: Flügel, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.02.11_031, name: Glockenspiel, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.02.11_032, name: Becken, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.02.11_057, name: Kornett, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.02.11_077, name: Shaker, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.02.11_100, name: Kalimba, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_102, name: Lyra, aliase: [ Leier ], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_106, name: Fanfare, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_122, name: Tom-Tom, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 14.02.11_128, name: Kora, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

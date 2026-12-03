@@ -1,0 +1,101 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 11.05.06
+edition: "01"
+gruppe: "11"
+untergruppe: "11.05"
+frage: Nenne eine häufige Volkskrankheit.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 11 Gesundheit, Medizin & Körperpflege - prosirena verzija.xlsx#11.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne eine häufige Volkskrankheit.
+antworten:
+  - { code: 11.05.06_070, name: Multiple Sklerose, aliase: [], pv_monat: 15360, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_020, name: Depression, aliase: [], pv_monat: 8835, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_012, name: COPD, aliase: [], artikel: Chronisch obstruktive Lungenerkrankung, pv_monat: 8790, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_063, name: Hämorrhoiden, aliase: [ Hamorrhoiden ], pv_monat: 8430, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_003, name: Diabetes mellitus, aliase: [ Diabetes, Zuckerkrankheit ], pv_monat: 8190, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_004, name: Typ-2-Diabetes, aliase: [], artikel: Diabetes mellitus, pv_monat: 8190, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_075, name: Altersdiabetes, aliase: [], artikel: Diabetes mellitus, pv_monat: 8190, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.06_071, name: Epilepsie, aliase: [], pv_monat: 7905, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_051, name: Grüner Star, aliase: [ Gruner Star ], artikel: Glaukom, pv_monat: 7845, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_005, name: Adipositas, aliase: [], pv_monat: 7485, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.05.06_046, name: Gicht, aliase: [], pv_monat: 6390, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_010, name: Schlaganfall, aliase: [], pv_monat: 6270, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_024, name: Alzheimer-Krankheit, aliase: [], pv_monat: 6180, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_055, name: Alkoholismus, aliase: [], artikel: Alkoholkrankheit, pv_monat: 5925, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_050, name: Grauer Star, aliase: [], artikel: Katarakt (Medizin), pv_monat: 5760, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_041, name: Herzinsuffizienz, aliase: [], pv_monat: 5625, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_042, name: Herzschwäche, aliase: [ Herzschwache ], artikel: Herzinsuffizienz, pv_monat: 5625, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_009, name: Herzinfarkt, aliase: [], pv_monat: 5250, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_045, name: Rheuma, aliase: [], pv_monat: 5205, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_016, name: Arthrose, aliase: [], pv_monat: 4755, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_066, name: Schuppenflechte, aliase: [], pv_monat: 4650, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_023, name: Demenz, aliase: [], pv_monat: 4620, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_015, name: Neurodermitis, aliase: [], artikel: Atopisches Ekzem, pv_monat: 4455, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_074, name: Herzkrankheit, aliase: [], artikel: Herz, pv_monat: 3990, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.06_043, name: Vorhofflimmern, aliase: [], pv_monat: 3945, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_022, name: Migräne, aliase: [ Migrane ], pv_monat: 3840, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_047, name: Bandscheibenvorfall, aliase: [], pv_monat: 3825, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_065, name: Thrombose, aliase: [], pv_monat: 3540, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_038, name: Lungenkrebs, aliase: [], artikel: Bronchialkarzinom, pv_monat: 3420, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_039, name: Prostatakrebs, aliase: [], pv_monat: 3420, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_001, name: Bluthochdruck, aliase: [ Hypertonie ], artikel: Arterielle Hypertonie, pv_monat: 3180, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_030, name: Schlafapnoe, aliase: [], artikel: Schlafapnoe-Syndrom, pv_monat: 3120, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 11.05.06_021, name: Angststörung, aliase: [ Angststorung ], pv_monat: 3075, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_007, name: Arteriosklerose, aliase: [], artikel: Atherosklerose, pv_monat: 3060, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_059, name: Gastritis, aliase: [], pv_monat: 3060, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_037, name: Darmkrebs, aliase: [], artikel: Kolorektales Karzinom, pv_monat: 2895, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_017, name: Arthritis, aliase: [], pv_monat: 2850, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_018, name: Osteoporose, aliase: [], pv_monat: 2760, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_036, name: Brustkrebs, aliase: [], pv_monat: 2670, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_011, name: Asthma, aliase: [], artikel: Asthma bronchiale, pv_monat: 2475, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_008, name: Koronare Herzkrankheit, aliase: [], pv_monat: 2445, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_048, name: Tinnitus, aliase: [], pv_monat: 2430, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_025, name: Schilddrüsenunterfunktion, aliase: [ Schilddrusenunterfunktion ], artikel: Hypothyreose, pv_monat: 2355, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_057, name: Reizdarmsyndrom, aliase: [], pv_monat: 2340, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_034, name: Parodontitis, aliase: [], pv_monat: 2325, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_027, name: Fettleber, aliase: [], pv_monat: 2175, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_026, name: Schilddrüsenüberfunktion, aliase: [ Schilddrusenuberfunktion ], artikel: Hyperthyreose, pv_monat: 1995, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_062, name: Nierensteine, aliase: [], artikel: Nierenstein, pv_monat: 1875, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_061, name: Gallensteine, aliase: [], artikel: Gallenstein, pv_monat: 1860, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_053, name: Schlafstörungen, aliase: [ Schlafstorungen ], artikel: Schlafstörung, pv_monat: 1815, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_029, name: Refluxkrankheit, aliase: [], artikel: Refluxösophagitis, pv_monat: 1800, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_033, name: Karies, aliase: [], artikel: Zahnkaries, pv_monat: 1740, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 11.05.06_060, name: Sodbrennen, aliase: [], pv_monat: 1740, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_044, name: Herzrhythmusstörungen, aliase: [ Herzrhythmusstorungen ], artikel: Herzrhythmusstörung, pv_monat: 1530, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_058, name: Magengeschwür, aliase: [ Magengeschwur ], pv_monat: 1485, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_040, name: Hautkrebs, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_013, name: Allergie, aliase: [], pv_monat: 1335, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_032, name: Hypercholesterinämie, aliase: [ Hypercholesterinamie ], pv_monat: 1305, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.05.06_064, name: Krampfadern, aliase: [], artikel: Krampfader, pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_006, name: Übergewicht, aliase: [ Adipositas, Fettleibigkeit, Ubergewicht ], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_054, name: Sucht, aliase: [], artikel: Abhängigkeit (Medizin), pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_002, name: Hypertonie, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.05.06_028, name: Chronische Nierenerkrankung, aliase: [], artikel: Chronisches Nierenversagen, pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_072, name: Kopfschmerzen, aliase: [], artikel: Kopfschmerz, pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_014, name: Heuschnupfen, aliase: [], artikel: Allergische Rhinitis, pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_073, name: Herz-Kreislauf-Erkrankung, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.06_049, name: Schwerhörigkeit, aliase: [ Schwerhorigkeit ], artikel: Hörverlust, pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_019, name: Rückenschmerzen, aliase: [ Ruckenschmerzen ], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_031, name: Fettstoffwechselstörung, aliase: [ Hypercholesterinämie, Hypercholesterinamie, Hohes Cholesterin, Fettstoffwechselstorung ], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_056, name: Nikotinabhängigkeit, aliase: [ Nikotinabhangigkeit ], artikel: Tabakabhängigkeit, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.06_035, name: Krebs, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.05.06_052, name: Burnout, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.05.06_067, name: Venenschwäche, aliase: [ Venenschwache ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.06_068, name: Inkontinenz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.05.06_069, name: Parkinson, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }

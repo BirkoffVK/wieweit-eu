@@ -1,0 +1,76 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 22.06.03
+edition: "01"
+gruppe: "22"
+untergruppe: "22.06"
+frage: Nenne eine Grundrechenart oder mathematische Operation.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 22 Wissenschaft, Forschung & Entdeckungen - prosirena verzija.xlsx#22.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne eine Grundrechenart oder mathematische Operation.
+antworten:
+  - { code: 22.06.03_009, name: Logarithmieren, aliase: [ Logarithmus bilden ], artikel: Logarithmus, pv_monat: 8655, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 22.06.03_039, name: Skalarprodukt, aliase: [], pv_monat: 6960, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.03_040, name: Kreuzprodukt, aliase: [], pv_monat: 5820, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.03_041, name: Matrizenmultiplikation, aliase: [], pv_monat: 4230, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.03_032, name: Dividieren, aliase: [], artikel: Division (Mathematik), pv_monat: 3615, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.03_005, name: Potenzieren, aliase: [ Exponentiation ], artikel: Potenz (Mathematik), pv_monat: 3045, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 22.06.03_026, name: Exponentiation, aliase: [], artikel: Potenz (Mathematik), pv_monat: 3045, pv_quelle: wiki, status: Neaktivno }
+  - { code: 22.06.03_034, name: Ausklammern, aliase: [], artikel: Distributivgesetz, pv_monat: 3000, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.03_035, name: Ausmultiplizieren, aliase: [], artikel: Distributivgesetz, pv_monat: 3000, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.03_038, name: Dreisatz, aliase: [], pv_monat: 2730, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.03_006, name: Wurzelziehen, aliase: [], artikel: Wurzel (Mathematik), pv_monat: 1995, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.03_021, name: Bruchrechnung, aliase: [], pv_monat: 1995, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.03_017, name: Modulo, aliase: [ Restdivision ], artikel: Division mit Rest, pv_monat: 1905, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 22.06.03_002, name: Subtraktion, aliase: [], pv_monat: 1815, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.03_015, name: Runden, aliase: [], artikel: Rundung, pv_monat: 1815, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.03_030, name: Subtrahieren, aliase: [], artikel: Subtraktion, pv_monat: 1815, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.03_044, name: Aufrunden, aliase: [], artikel: Rundung, pv_monat: 1815, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.03_003, name: Multiplikation, aliase: [], pv_monat: 1635, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.03_031, name: Multiplizieren, aliase: [], artikel: Multiplikation, pv_monat: 1635, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.03_049, name: Malnehmen, aliase: [], artikel: Multiplikation, pv_monat: 1635, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.06.03_020, name: Prozentrechnung, aliase: [], artikel: Prozent, pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.03_001, name: Addition, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.03_029, name: Addieren, aliase: [], artikel: Addition, pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.03_046, name: Zusammenzählen, aliase: [], artikel: Addition, pv_monat: 1050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.06.03_022, name: Negieren, aliase: [], artikel: Negation, pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.03_012, name: Faktorisieren, aliase: [], artikel: Faktorisierungsverfahren, pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.03_007, name: Quadrieren, aliase: [], artikel: Quadrat (Mathematik), pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.03_048, name: Teilen, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.06.03_013, name: Kürzen, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.03_037, name: Auflösen, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.03_014, name: Erweitern, aliase: [], pv_monat: 45, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.03_004, name: Division, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.03_008, name: Kubieren, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 22.06.03_010, name: Differenzieren, aliase: [ Ableiten ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.03_011, name: Integrieren, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.03_016, name: Betrag bilden, aliase: [ Absolutwert ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 22.06.03_018, name: Restdivision, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 22.06.03_019, name: Mittelwert berechnen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 22.06.03_023, name: Absolutwert, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 22.06.03_024, name: Summieren, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 22.06.03_025, name: Produkt bilden, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 22.06.03_027, name: Ableiten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 22.06.03_028, name: Logarithmus bilden, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 22.06.03_033, name: Fakultät bilden, aliase: [ Fakultät ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.03_036, name: Umstellen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 22.06.03_042, name: Transponieren, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.03_043, name: Invertieren, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.03_045, name: Abrunden, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.03_047, name: Abziehen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 22.06.03_050, name: Wurzel ziehen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

@@ -215,7 +215,7 @@ function EinladungKarte({ code, fertig }: { code: string; fertig: (ligaId: strin
   if (!info) return <p className="leise">{t("einladung.wird_geprueft")}</p>;
   if ("fehler" in info)
     return (
-      <div className="einladung fehler">
+      <div className="kasten betont einladung fehler">
         <p>{info.fehler}</p>
         <button className="knopf klein" onClick={() => fertig(null)}>
           {t("allgemein.ok")}
@@ -225,7 +225,7 @@ function EinladungKarte({ code, fertig }: { code: string; fertig: (ligaId: strin
   if (info.art !== "liga") return null; // dvoboj: sljedeći sprint
   if (info.schon_dabei)
     return (
-      <div className="einladung">
+      <div className="kasten betont einladung">
         <p>
           {tx("einladung.schon_dabei", { name: <b key="n">{info.name}</b> })}
         </p>
@@ -248,7 +248,7 @@ function EinladungKarte({ code, fertig }: { code: string; fertig: (ligaId: strin
     }
   }
   return (
-    <div className="einladung">
+    <div className="kasten betont einladung">
       <p>
         {/* Sprint 25 (L6, tekst): kratko; „Kostenlos, ohne Anmeldung“ ostaje – uklanja strah pred prvim dodirom */}
         {tx("einladung.laedt_dich", { von: <b key="v">{info.von}</b>, liga: <b key="l">{t("antwort.zitat", { text: info.name })}</b> })}
@@ -311,7 +311,7 @@ function DirektEinladungen({ fertig }: { fertig: (ligaId: string | null) => void
   return (
     <>
       {liste.map((e) => (
-        <div key={e.id} className="einladung">
+        <div key={e.id} className="kasten betont einladung">
           <p>
             {tx(e.aus_duell ? "einladung.direkt_duell" : "einladung.direkt", { von: <b key="v">{e.von}</b>, liga: <b key="l">{t("antwort.zitat", { text: e.liga })}</b>, n: e.mitglieder })}
           </p>
@@ -527,7 +527,7 @@ function MitspielerTeil({ daten, ohneTitel }: { daten: MeineLigen; ohneTitel?: b
   }
   return (
     <>
-      {!ohneTitel && <h3 className="abstand">{t("mitspieler.titel")}</h3>}
+      {!ohneTitel && <h2 className="abschnitt-titel">{t("mitspieler.titel")}</h2>}
       {aktiv.length ? (
         <ul className="mitspieler-liste">
           {aktiv.map((m) => (
@@ -764,7 +764,7 @@ function LigaDetail({ liga, angemeldet, zurueck, geaendert }: { liga: MeineLiga;
                       <button className="knopf haupt" onClick={() => setFrage(null)}>
                         {t("allgemein.abbrechen")}
                       </button>
-                      <button className="knopf fg-rot" onClick={() => aktion(() => ligaVerwalten(liga.id, "entfernen", z.user))}>
+                      <button className="knopf gefahr" onClick={() => aktion(() => ligaVerwalten(liga.id, "entfernen", z.user))}>
                         {t("fahrgast.entfernen")}
                       </button>
                     </div>
@@ -839,7 +839,7 @@ function LigaDetail({ liga, angemeldet, zurueck, geaendert }: { liga: MeineLiga;
         </div>
       )}
 
-      <h3 className="abstand">{t("fahrgast.liga_aria")}</h3>
+      <h2 className="abschnitt-titel">{t("fahrgast.liga_aria")}</h2>
       {besitzer && (
         <>
           {umbenennen === null ? (

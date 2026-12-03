@@ -1,0 +1,79 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 24.02.05
+edition: "01"
+gruppe: "24"
+untergruppe: "24.02"
+frage: Nenne ein typisches Wort aus dem Schweizer Hochdeutsch (Helvetismus, z. B. Velo, Natel).
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 24 Sprache, Literatur & Redewendungen - prosirena verzija.xlsx#24.02
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 8
+frage_quelle: Nenne ein typisches Wort aus dem Schweizer Hochdeutsch (Helvetismus, z. B. Velo, Natel).
+antworten:
+  - { code: 24.02.05_001, name: Velo, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_002, name: Natel, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_003, name: Trottoir, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_004, name: Billett, aliase: [ Billet ], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_005, name: Perron, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_006, name: Spital, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_007, name: Znüni, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_008, name: Zvieri, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_009, name: Rüebli, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_010, name: Glacé, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_011, name: Rahm, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_012, name: Poulet, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_013, name: Beiz, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_014, name: Schoggi, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_015, name: Büezer, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_016, name: Grüezi, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_017, name: Götti, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_018, name: Gotte, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_019, name: Postauto, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_020, name: Kehricht, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_021, name: Abwart, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_022, name: Badi, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_023, name: Grillieren, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_024, name: Wähe, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_025, name: Weggli, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_026, name: Finken, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_027, name: Kafi, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_028, name: Brocki, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 24.02.05_029, name: Bünzli, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 24.02.05_030, name: Sackgeld, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_031, name: Töff, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_032, name: Töffli, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_033, name: Vignette, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_034, name: Parkieren, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_035, name: Tram, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_036, name: Billettautomat, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_037, name: Pöstler, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_038, name: Gipfeli, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_039, name: Müesli, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_040, name: Zmittag, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_041, name: Znacht, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_042, name: Zmorge, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_043, name: Cervelat, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_044, name: Rösti, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_045, name: Raclette, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_046, name: Fondue, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_047, name: Büsi, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_048, name: Chuchichäschtli, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_049, name: Gspänli, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_050, name: Fasnacht, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_051, name: Kanton, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_052, name: Matura, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 24.02.05_053, name: Apero, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

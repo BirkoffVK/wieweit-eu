@@ -1,0 +1,93 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 09.06.07
+edition: "01"
+gruppe: "09"
+untergruppe: "09.06"
+frage: Nenne eine Schokoladensorte.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 09 Essen, Trinken & Supermarkt - prosirena verzija.xlsx#09.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne eine Schokoladensorte.
+antworten:
+  - { code: 09.06.07_004, name: Weiße Schokolade, aliase: [], pv_monat: 2280, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.06.07_063, name: Dubai-Schokolade, aliase: [], pv_monat: 1770, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.06.07_031, name: Kuvertüre, aliase: [ Kuverture ], pv_monat: 1395, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.06.07_002, name: Zartbitterschokolade, aliase: [ Zartbitter, Dunkle Schokolade ], artikel: Bitterschokolade, pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.06.07_003, name: Bitterschokolade, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.06.07_023, name: Edelbitterschokolade, aliase: [], artikel: Bitterschokolade, pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.06.07_028, name: Halbbitterschokolade, aliase: [], artikel: Bitterschokolade, pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.06.07_032, name: Blockschokolade, aliase: [], pv_monat: 1245, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.06.07_001, name: Vollmilchschokolade, aliase: [ Milchschokolade, Vollmilch ], artikel: Milchschokolade, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.06.07_005, name: Milchschokolade, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Neaktivno }
+  - { code: 09.06.07_022, name: Luftschokolade, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.06.07_006, name: Nussschokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_007, name: Haselnussschokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_008, name: Mandelschokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_009, name: Traube-Nuss-Schokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_010, name: Nougatschokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_011, name: Marzipanschokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_012, name: Karamellschokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_013, name: Knusperschokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_014, name: Erdbeerschokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_015, name: Himbeerschokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_016, name: Pistazienschokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_017, name: Joghurt-Schokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_018, name: Kaffeeschokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_019, name: Orangenschokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_020, name: Chilischokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 09.06.07_021, name: Meersalzschokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_024, name: Ruby-Schokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 09.06.07_025, name: Reismilchschokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_026, name: Alpenmilchschokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_027, name: Edelvollmilchschokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_029, name: Herbe Schokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_030, name: Hochprozentige Schokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_033, name: Schmelzschokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_034, name: Blonde Schokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_035, name: Goldschokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_036, name: Dulce-Schokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_037, name: Hafermilchschokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_038, name: Mandelmilchschokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_039, name: Kokosmilchschokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_040, name: Vegane Schokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_041, name: Zuckerfreie Schokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_042, name: Pfefferminzschokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_043, name: Minzschokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_044, name: Kokosschokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_045, name: Keks-Schokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_046, name: Oreo-Schokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_047, name: Cornflakes-Schokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_048, name: Puffreisschokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_049, name: Krokantschokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_050, name: Salzkaramellschokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_051, name: Walnussschokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_052, name: Macadamiaschokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_053, name: Cashewschokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_054, name: Erdnussschokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_055, name: Rum-Traube-Nuss, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_056, name: Eierlikörschokolade, aliase: [ Eierlikorschokolade ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_057, name: Kirschschokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_058, name: Zitronenschokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_059, name: Ingwerschokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_060, name: Zimtschokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_061, name: Spekulatiusschokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_062, name: Lebkuchenschokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_064, name: Trüffelschokolade, aliase: [ Truffelschokolade ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_065, name: Pralinenschokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.06.07_066, name: Rum-Rosinen-Schokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.06.07_067, name: Erdbeer-Joghurt-Schokolade, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

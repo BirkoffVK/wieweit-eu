@@ -1,0 +1,119 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 08.03.04
+edition: "01"
+gruppe: "08"
+untergruppe: "08.03"
+frage: Was findet man im Sommer auf einer Terrasse oder im Garten?
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 08 Küche, Haushalt & Garten - prosirena verzija.xlsx#08.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Was findet man im Sommer auf einer Terrasse oder im Garten?
+antworten:
+  - { code: 08.03.04_089, name: Igel, aliase: [], pv_monat: 12060, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.03.04_083, name: Baum, aliase: [], pv_monat: 5370, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.03.04_086, name: Biene, aliase: [], artikel: Bienen, pv_monat: 3780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.03.04_058, name: Kerze, aliase: [], pv_monat: 1845, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_036, name: Pergola, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_082, name: Blume, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.03.04_075, name: Bank, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.03.04_084, name: Strauch, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.03.04_071, name: Gartenzwerg, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_047, name: Komposter, aliase: [], artikel: Kompostierung, pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_016, name: Pavillon, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_046, name: Gewächshaus, aliase: [ Gewachshaus ], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_066, name: Rasen, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_085, name: Hecke, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.03.04_024, name: Hochbeet, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_029, name: Gartenteich, aliase: [], artikel: Teich, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_039, name: Strandkorb, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_042, name: Klapptisch, aliase: [], artikel: Tisch, pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_074, name: Tisch, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.03.04_090, name: Zaun, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.03.04_057, name: Windlicht, aliase: [], artikel: Laterne, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_055, name: Fackel, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_070, name: Insektenhotel, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_022, name: Sonnencreme, aliase: [], artikel: Sonnenschutzmittel, pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_045, name: Geräteschuppen, aliase: [ Gerateschuppen ], artikel: Schuppen (Gebäude), pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_049, name: Trampolin, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_015, name: Markise, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_040, name: Biertischgarnitur, aliase: [], artikel: Biergarnitur, pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_009, name: Hängematte, aliase: [ Hangematte ], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_037, name: Hollywoodschaukel, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_026, name: Schaukel, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_031, name: Beistelltisch, aliase: [], artikel: Guéridon, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_003, name: Sonnenschirm, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_006, name: Blumentopf, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_020, name: Gartenschlauch, aliase: [], artikel: Schlauch, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_064, name: Blumenkasten, aliase: [], artikel: Blumentopf, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_065, name: Balkonkasten, aliase: [], artikel: Blumentopf, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_068, name: Mähroboter, aliase: [ Mahroboter ], artikel: Rasenmähroboter, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_021, name: Gießkanne, aliase: [ Kanne ], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_034, name: Wasserspiel, aliase: [], artikel: Wasserspiele, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_018, name: Gartenhaus, aliase: [], pv_monat: 135, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_011, name: Gartenbank, aliase: [], artikel: Bank (Möbel), pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_017, name: Feuerschale, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_050, name: Rutsche, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_092, name: Feuerstelle, aliase: [], pv_monat: 105, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.03.04_027, name: Sandkasten, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_067, name: Rasensprenger, aliase: [], artikel: Sprinkler (Beregnung), pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_072, name: Wäschespinne, aliase: [ Waschespinne ], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_091, name: Kübelpflanze, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.03.04_004, name: Liegestuhl, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_012, name: Sonnenliege, aliase: [], artikel: Liegestuhl, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_041, name: Klappstuhl, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_048, name: Regentonne, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_060, name: Feuerkorb, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_002, name: Gartentisch, aliase: [], artikel: Gartenmöbel, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_007, name: Pflanzkübel, aliase: [ Pflanzkubel ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_008, name: Planschbecken, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 08.03.04_033, name: Vogeltränke, aliase: [ Vogeltranke ], pv_monat: 30, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 08.03.04_061, name: Terrassenofen, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_076, name: Gartenmöbel, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.03.04_080, name: Holzkohlegrill, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.03.04_081, name: Gasgrill, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.03.04_038, name: Hängesessel, aliase: [ Hangesessel ], artikel: Hängesitz, pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_054, name: Solarleuchte, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.04_001, name: Gartenstuhl, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.04_005, name: Grill, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.03.04_010, name: Sitzbank, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.03.04_013, name: Terrassenmöbel, aliase: [ Terrassenmobel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.04_014, name: Gartenlounge, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.04_019, name: Lichterkette, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.03.04_023, name: Blumenbeet, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.04_025, name: Kräuterbeet, aliase: [ Krauterbeet ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.04_028, name: Pool, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.03.04_030, name: Außenkissen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.04_032, name: Gartenlaterne, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.04_035, name: Sonnensegel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.03.04_043, name: Auflagenbox, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.04_044, name: Kissenbox, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.04_051, name: Spielhaus, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.03.04_052, name: Gartendusche, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.04_053, name: Whirlpool, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.03.04_056, name: Gartenfackel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.04_059, name: Citronellakerze, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.04_062, name: Heizpilz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.03.04_063, name: Outdoorteppich, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.04_069, name: Vogelhaus, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.03.04_073, name: Stuhl, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 08.03.04_077, name: Gartenliege, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 08.03.04_078, name: Liege, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 08.03.04_079, name: Schirm, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 08.03.04_087, name: Schmetterling, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 08.03.04_088, name: Vogel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 08.03.04_093, name: Terrassenüberdachung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

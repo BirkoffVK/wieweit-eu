@@ -20,82 +20,90 @@ freigabe: true
 status_katalog: Spremno
 quelle: 10 Auto, Technik & Elektronik - prosirena verzija.xlsx#10.04
 stand: 2026-11-27
-pv_zeitraum: null
+pv_zeitraum: 60 dana do 2026-12-02
 leichtigkeit: 10
 frage_quelle: Nenne ein Verkehrszeichen im Straßenverkehr.
 antworten:
-  - { code: 10.04.08_001, name: Stoppschild, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_002, name: Vorfahrt gewähren, aliase: [ Vorfahrt gewahren ], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_003, name: Vorfahrtstraße, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_004, name: Ende der Vorfahrtstraße, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_005, name: Verbot der Einfahrt, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_006, name: Durchfahrt verboten, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_007, name: Haltverbot, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_008, name: Eingeschränktes Haltverbot, aliase: [ Eingeschranktes Haltverbot ], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_009, name: Parkplatz, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_010, name: Fußgängerüberweg, aliase: [ Fussgangeruberweg ], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_011, name: Fußgängerzone, aliase: [ Fussgangerzone ], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_012, name: Spielstraße, aliase: [], pv_monat: 3381, status: Neaktivno, pv_quelle: rang }
-  - { code: 10.04.08_013, name: Verkehrsberuhigter Bereich, aliase: [ Spielstraße ], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_014, name: Kreisverkehr, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_015, name: Einbahnstraße, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_016, name: Sackgasse, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang, jackpot: true }
-  - { code: 10.04.08_017, name: Baustelle, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_018, name: Achtung Kinder, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_019, name: Achtung Wildwechsel, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_020, name: Kurve, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_021, name: Gegenverkehr, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_022, name: Überholverbot, aliase: [ Uberholverbot ], pv_monat: 465, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_023, name: Ende des Überholverbots, aliase: [ Ende des Uberholverbots ], pv_monat: 381, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_024, name: Geschwindigkeitsbegrenzung, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_025, name: Ende der Geschwindigkeitsbegrenzung, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_026, name: Autobahn, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_027, name: Ende der Autobahn, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_028, name: Kraftfahrstraße, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_029, name: Radweg, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_030, name: Fußweg, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_031, name: Getrennter Geh- und Radweg, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_032, name: Gemeinsamer Geh- und Radweg, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_033, name: Umweltzone, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_034, name: Schleudergefahr, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang, jackpot: true }
-  - { code: 10.04.08_035, name: Bahnübergang, aliase: [ Bahnubergang ], pv_monat: 35, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_036, name: Vorgeschriebene Fahrtrichtung, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_037, name: Absolutes Haltverbot, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_038, name: Parkverbot, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_039, name: Tempo-30-Zone, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_040, name: Ende der Tempo-30-Zone, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_041, name: Ortstafel, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_042, name: Ortsschild, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_043, name: Ortsausgangsschild, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_044, name: Andreaskreuz, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_045, name: Gefahrenstelle, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_046, name: Achtung Gefahr, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_047, name: Vorfahrt an der nächsten Kreuzung, aliase: [ Vorfahrt an der nachsten Kreuzung ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_048, name: Verengte Fahrbahn, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_049, name: Steigung, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_050, name: Gefälle, aliase: [ Gefalle ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_051, name: Unebene Fahrbahn, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_052, name: Splitt, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_053, name: Steinschlag, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_054, name: Seitenwind, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_055, name: Staugefahr, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_056, name: Ampel voraus, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_057, name: Flugbetrieb, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_058, name: Viehtrieb, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_059, name: Steinschlaggefahr, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_060, name: Unfallschwerpunkt, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_061, name: Fahrradstraße, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_062, name: Reitweg, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_063, name: Busspur, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_064, name: Anlieger frei, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_065, name: Umleitung, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_066, name: Richtgeschwindigkeit, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_067, name: Parkscheinautomat, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_068, name: Parkscheibe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_069, name: Behindertenparkplatz, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_070, name: E-Auto-Ladestation, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_071, name: Tankstelle, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_072, name: Raststätte, aliase: [ Raststatte ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_073, name: Krankenhaus, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_074, name: Notrufsäule, aliase: [ Notrufsaule ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.04.08_075, name: Tunnel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.04.08_044, name: Andreaskreuz, aliase: [], pv_monat: 3330, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_026, name: Autobahn, aliase: [], pv_monat: 2925, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_007, name: Haltverbot, aliase: [], pv_monat: 2400, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_008, name: Eingeschränktes Haltverbot, aliase: [ Eingeschranktes Haltverbot ], artikel: Haltverbot, pv_monat: 2400, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_079, name: Halteverbot, aliase: [], artikel: Haltverbot, pv_monat: 2400, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.04.08_028, name: Kraftfahrstraße, aliase: [], pv_monat: 1875, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_014, name: Kreisverkehr, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_073, name: Krankenhaus, aliase: [], pv_monat: 1455, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_049, name: Steigung, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_013, name: Verkehrsberuhigter Bereich, aliase: [ Spielstraße ], pv_monat: 1275, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_061, name: Fahrradstraße, aliase: [], pv_monat: 1275, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_001, name: Stoppschild, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_075, name: Tunnel, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_010, name: Fußgängerüberweg, aliase: [ Fussgangeruberweg ], pv_monat: 1005, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_035, name: Bahnübergang, aliase: [ Bahnubergang ], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_071, name: Tankstelle, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_012, name: Spielstraße, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Neaktivno }
+  - { code: 10.04.08_029, name: Radweg, aliase: [], artikel: Radverkehrsanlage, pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_068, name: Parkscheibe, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_016, name: Sackgasse, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 10.04.08_024, name: Geschwindigkeitsbegrenzung, aliase: [], artikel: Zulässige Höchstgeschwindigkeit, pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_009, name: Parkplatz, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_017, name: Baustelle, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_011, name: Fußgängerzone, aliase: [ Fussgangerzone ], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_039, name: Tempo-30-Zone, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_069, name: Behindertenparkplatz, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_003, name: Vorfahrtstraße, aliase: [], artikel: Vorfahrt, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_032, name: Gemeinsamer Geh- und Radweg, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_064, name: Anlieger frei, aliase: [], artikel: Anlieger, pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_038, name: Parkverbot, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_015, name: Einbahnstraße, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_074, name: Notrufsäule, aliase: [ Notrufsaule ], artikel: Notruftelefon, pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_077, name: Tempolimit, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.04.08_033, name: Umweltzone, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_030, name: Fußweg, aliase: [], artikel: Weg, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_053, name: Steinschlag, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_066, name: Richtgeschwindigkeit, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_067, name: Parkscheinautomat, aliase: [], artikel: Parkraumbewirtschaftung, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_081, name: Wildwechsel, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.04.08_041, name: Ortstafel, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_042, name: Ortsschild, aliase: [], artikel: Ortstafel, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_063, name: Busspur, aliase: [], artikel: Busfahrstreifen, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_065, name: Umleitung, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_022, name: Überholverbot, aliase: [ Uberholverbot ], artikel: Überholvorgang, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_060, name: Unfallschwerpunkt, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_062, name: Reitweg, aliase: [], artikel: Reitrecht, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_021, name: Gegenverkehr, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_058, name: Viehtrieb, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_054, name: Seitenwind, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_057, name: Flugbetrieb, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.08_002, name: Vorfahrt gewähren, aliase: [ Vorfahrt gewahren ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.08_004, name: Ende der Vorfahrtstraße, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.08_005, name: Verbot der Einfahrt, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.08_006, name: Durchfahrt verboten, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.08_018, name: Achtung Kinder, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.08_019, name: Achtung Wildwechsel, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.08_020, name: Kurve, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.04.08_023, name: Ende des Überholverbots, aliase: [ Ende des Uberholverbots ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.08_025, name: Ende der Geschwindigkeitsbegrenzung, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.08_027, name: Ende der Autobahn, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.08_031, name: Getrennter Geh- und Radweg, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.08_034, name: Schleudergefahr, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 10.04.08_036, name: Vorgeschriebene Fahrtrichtung, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.08_037, name: Absolutes Haltverbot, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.08_040, name: Ende der Tempo-30-Zone, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.08_043, name: Ortsausgangsschild, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.08_045, name: Gefahrenstelle, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.08_046, name: Achtung Gefahr, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.08_047, name: Vorfahrt an der nächsten Kreuzung, aliase: [ Vorfahrt an der nachsten Kreuzung ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.08_048, name: Verengte Fahrbahn, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.08_050, name: Gefälle, aliase: [ Gefalle ], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.04.08_051, name: Unebene Fahrbahn, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.08_052, name: Splitt, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.04.08_055, name: Staugefahr, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.08_056, name: Ampel voraus, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.08_059, name: Steinschlaggefahr, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.08_070, name: E-Auto-Ladestation, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.08_072, name: Raststätte, aliase: [ Raststatte ], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.04.08_076, name: Vorfahrt achten, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 10.04.08_078, name: Tempo 30, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 10.04.08_080, name: Zebrastreifen, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.04.08_082, name: Einfahrt verboten, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 10.04.08_083, name: Lkw-Verbot, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

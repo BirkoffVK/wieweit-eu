@@ -1,0 +1,78 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 21.01.05
+edition: "01"
+gruppe: "21"
+untergruppe: "21.01"
+frage: Nenne einen Teil eines Baumes.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 21 Pflanzen, Blumen & Pilze - prosirena verzija.xlsx#21.01
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Nenne einen Teil eines Baumes.
+antworten:
+  - { code: 21.01.05_001, name: Wurzel, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_002, name: Hauptwurzel, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_003, name: Feinwurzel, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_004, name: Wurzelhaar, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 21.01.05_005, name: Stamm, aliase: [ Baumstamm ], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_006, name: Baumstamm, aliase: [], pv_monat: 11122, status: Neaktivno, pv_quelle: rang }
+  - { code: 21.01.05_007, name: Rinde, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_008, name: Borke, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_009, name: Bast, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_010, name: Splintholz, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_011, name: Kernholz, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_012, name: Kambium, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 21.01.05_013, name: Jahresring, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_014, name: Ast, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_015, name: Zweig, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_016, name: Trieb, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_017, name: Knospe, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_018, name: Blatt, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_019, name: Blattstiel, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_020, name: Blattspreite, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_021, name: Nadel, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_022, name: Baumkrone, aliase: [ Krone ], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_023, name: Krone, aliase: [], pv_monat: 381, status: Neaktivno, pv_quelle: rang }
+  - { code: 21.01.05_024, name: Blüte, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_025, name: Blütenstand, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_026, name: Frucht, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_027, name: Samen, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_028, name: Zapfen, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_029, name: Baumscheibe, aliase: [], pv_monat: 116, status: Neaktivno, pv_quelle: rang }
+  - { code: 21.01.05_030, name: Astgabel, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_031, name: Leittrieb, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_032, name: Stammfuß, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_033, name: Wipfel, aliase: [ Baumwipfel ], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_034, name: Gipfel, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_035, name: Geäst, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_036, name: Laub, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_037, name: Mark, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_038, name: Holz, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_039, name: Harz, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_040, name: Harzkanal, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_041, name: Wurzelwerk, aliase: [ Wurzelballen ], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_042, name: Pfahlwurzel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_043, name: Seitenwurzel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_044, name: Wurzelanlauf, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_045, name: Wurzelhals, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_046, name: Baumstumpf, aliase: [ Stubben ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_047, name: Astloch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_048, name: Blattader, aliase: [ Blattrippe ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_049, name: Kätzchen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_050, name: Blütenknospe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_051, name: Laubblatt, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.01.05_052, name: Seitentrieb, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

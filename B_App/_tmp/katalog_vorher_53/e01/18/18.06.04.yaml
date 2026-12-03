@@ -1,0 +1,73 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 18.06.04
+edition: "01"
+gruppe: "18"
+untergruppe: "18.06"
+frage: Was gehört zur Ausrüstung eines Fußballspielers?
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 18 Fußball – Vereine, Stadien & Legenden - prosirena verzija.xlsx#18.06
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Was gehört zur Ausrüstung eines Fußballspielers?
+umbenannt:
+  Kapitäntsbinde: Kapitänsbinde
+antworten:
+  - { code: 18.06.04_001, name: Fußballschuhe, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.04_002, name: Stollenschuhe, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.04_003, name: Schienbeinschoner, aliase: [ Fußballschoner ], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.04_004, name: Stutzen, aliase: [ Fußballsocken ], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.04_005, name: Trikot, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.04_006, name: Shorts, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.04_007, name: Torwarthandschuhe, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.04_008, name: Torwarttrikot, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.04_009, name: Fußballsocken, aliase: [], pv_monat: 6132, status: Neaktivno, pv_quelle: rang }
+  - { code: 18.06.04_010, name: Kapitänsbinde, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.04_011, name: Unterziehshirt, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.04_012, name: Thermounterwäsche, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.04_013, name: Funktionsshirt, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.04_014, name: Sport-BH, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.04_015, name: Mundschutz, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 18.06.04_016, name: Tape, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.04_017, name: Bandage, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.04_018, name: Knöchelschoner, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.04_019, name: Fußballschoner, aliase: [], pv_monat: 843, status: Neaktivno, pv_quelle: rang }
+  - { code: 18.06.04_020, name: Trainingsanzug, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.04_021, name: Trainingsjacke, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.04_022, name: Schweißband, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.04_023, name: Fußballtasche, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.04_024, name: Ersatzschuhe, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.04_025, name: Flasche Wasser, aliase: [], pv_monat: 256, status: Neaktivno, pv_quelle: rang, jackpot: true }
+  - { code: 18.06.04_026, name: Stollen, aliase: [ Schraubstollen ], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.04_027, name: Nockenschuhe, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.04_028, name: Hallenschuhe, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.04_029, name: Kunstrasenschuhe, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.04_030, name: Trainingshose, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.04_031, name: Regenjacke, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.04_032, name: Handschuhe, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.04_033, name: Mütze, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.04_034, name: Halswärmer, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.04_035, name: Stirnband, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.04_036, name: Grip-Socken, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.04_037, name: Kompressionshose, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.04_038, name: Gesichtsmaske, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.04_039, name: Sportbrille, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.04_040, name: GPS-Weste, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.04_041, name: Pulsgurt, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.04_042, name: Schuhbeutel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.04_043, name: Stutzenhalter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.04_044, name: Torwarthose, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.04_045, name: Stadionjacke, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

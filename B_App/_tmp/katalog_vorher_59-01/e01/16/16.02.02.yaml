@@ -1,0 +1,83 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 16.02.02
+edition: "01"
+gruppe: "16"
+untergruppe: "16.02"
+frage: Nenne einen bekannten Messenger-Dienst zum Chatten.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 16 Digitales, Internet & Gaming - prosirena verzija.xlsx#16.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne einen bekannten Messenger-Dienst zum Chatten.
+antworten:
+  - { code: 16.02.02_004, name: Facebook Messenger, aliase: [], artikel: Facebook, pv_monat: 28875, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.02_001, name: WhatsApp, aliase: [], pv_monat: 13950, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.02_002, name: Telegram, aliase: [], pv_monat: 7125, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.02_016, name: Snapchat, aliase: [], pv_monat: 6120, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.02_045, name: Nextcloud Talk, aliase: [], artikel: Nextcloud, pv_monat: 6000, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.02_012, name: Discord, aliase: [], pv_monat: 5040, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.02_015, name: Skype, aliase: [], pv_monat: 3150, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.02_022, name: ICQ, aliase: [], pv_monat: 2835, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 16.02.02_007, name: Threema, aliase: [], pv_monat: 2190, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.02_014, name: Microsoft Teams, aliase: [ Teams ], pv_monat: 1845, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.02_055, name: SMS, aliase: [], artikel: Short Message Service, pv_monat: 1365, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.02.02_005, name: iMessage, aliase: [], artikel: IMessage, pv_monat: 1320, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.02_008, name: Viber, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.02_009, name: WeChat, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.02_028, name: Mattermost, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.02_057, name: Nachrichten, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 16.02.02_041, name: TeamSpeak, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.02_003, name: Signal, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.02_038, name: Delta Chat, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.02_039, name: Jabber, aliase: [ XMPP ], artikel: Extensible Messaging and Presence Protocol, pv_monat: 510, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 16.02.02_031, name: MSN Messenger, aliase: [ Windows Live Messenger ], artikel: Windows Live Messenger, pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.02_006, name: Google Messages, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.02_021, name: SimpleX Chat, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.02_011, name: KakaoTalk, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.02_029, name: Rocket.Chat, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.02_042, name: Mumble, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.02_044, name: Zulip, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.02_032, name: Google Hangouts, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.02_047, name: Stashcat, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.02_054, name: imo, aliase: [], artikel: Imo, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.02_025, name: Google Chat, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.02_023, name: Yahoo Messenger, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.02_033, name: BlackBerry Messenger, aliase: [ BBM ], artikel: Blackberry Messenger, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.02_046, name: Ginlo, aliase: [], artikel: SIMSme, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.02_052, name: Beeper, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.02_035, name: Zalo, aliase: [], artikel: Sebastian Zalo, pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.02_051, name: Tox, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 16.02.02_010, name: LINE, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.02.02_013, name: Slack, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.02.02_017, name: Element, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.02.02_018, name: Wire, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.02.02_019, name: Session, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.02.02_020, name: Briar, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.02.02_024, name: AIM, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 16.02.02_026, name: Instagram Direct, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.02_027, name: Zoom Team Chat, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.02_030, name: Guilded, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.02_034, name: QQ, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.02.02_036, name: Kik, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.02.02_037, name: Wickr, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.02_040, name: IRC, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.02.02_043, name: Cisco Webex, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.02_048, name: SchoolFox, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.02_049, name: Sdui, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 16.02.02_050, name: Jami, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.02.02_053, name: Matrix, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 16.02.02_056, name: Messenger, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

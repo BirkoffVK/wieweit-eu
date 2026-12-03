@@ -1,0 +1,170 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 11.01.11
+edition: "01"
+gruppe: "11"
+untergruppe: "11.01"
+frage: Nenne ein Medikament.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 11 Gesundheit, Medizin & Körperpflege - prosirena verzija.xlsx#11.01
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne ein Medikament.
+entstanden:
+  aus: 11.01.05
+  prolaz: p1
+antworten:
+  - { code: 11.01.11_123, name: Ritalin, aliase: [], artikel: Methylphenidat, pv_monat: 14490, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_001, name: Ibuprofen, aliase: [ Ibu ], pv_monat: 8775, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.11_008, name: Nurofen, aliase: [], artikel: Ibuprofen, pv_monat: 8775, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.11_002, name: Paracetamol, aliase: [], pv_monat: 8295, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.11_043, name: Ben-u-ron, aliase: [], artikel: Paracetamol, pv_monat: 8295, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.11_085, name: Penicillin, aliase: [], artikel: Penicilline, pv_monat: 7650, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_003, name: Acetylsalicylsäure, aliase: [ ASS, Acetylsalicylsaure ], pv_monat: 7560, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.11_119, name: Tavor, aliase: [ Lorazepam ], artikel: Lorazepam, pv_monat: 7530, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_111, name: Novalgin, aliase: [ Metamizol ], artikel: Metamizol-Natrium, pv_monat: 7470, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_124, name: Sertralin, aliase: [], pv_monat: 7290, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_108, name: Iberogast, aliase: [], artikel: Bayer AG, pv_monat: 6870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_091, name: Valium, aliase: [], artikel: Diazepam, pv_monat: 6570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_127, name: Viagra, aliase: [], artikel: Sildenafil, pv_monat: 6225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_114, name: Morphin, aliase: [ Morphium ], pv_monat: 6135, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_120, name: Melatonin, aliase: [], pv_monat: 5460, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_113, name: Tilidin, aliase: [], pv_monat: 5415, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_042, name: Diclofenac, aliase: [], pv_monat: 5400, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.11_083, name: Voltaren, aliase: [], artikel: Diclofenac, pv_monat: 5400, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_084, name: Antibiotikum, aliase: [], pv_monat: 4710, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_126, name: Prozac, aliase: [ Fluoxetin ], artikel: Fluoxetin, pv_monat: 4605, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_092, name: Metformin, aliase: [], pv_monat: 4590, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_115, name: Codein, aliase: [], pv_monat: 4545, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_087, name: Kortison, aliase: [], artikel: Cortison, pv_monat: 4440, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_116, name: Amoxicillin, aliase: [], pv_monat: 4245, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_112, name: Tramadol, aliase: [], pv_monat: 4125, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_129, name: Ozempic, aliase: [], artikel: Semaglutid, pv_monat: 4110, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_134, name: Beruhigungsmittel, aliase: [], artikel: Sedierung, pv_monat: 3855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_086, name: Insulin, aliase: [], pv_monat: 3360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_131, name: Adrenalin, aliase: [], pv_monat: 3135, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_118, name: Prednisolon, aliase: [], pv_monat: 3090, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_041, name: Naproxen, aliase: [], pv_monat: 2865, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.11_098, name: Atorvastatin, aliase: [], pv_monat: 2805, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_139, name: Betablocker, aliase: [], pv_monat: 2730, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_027, name: Sinupret, aliase: [], pv_monat: 2625, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.11_088, name: Antibabypille, aliase: [], pv_monat: 2520, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_100, name: Pantoprazol, aliase: [], pv_monat: 2520, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_017, name: Bepanthen, aliase: [], artikel: Dexpanthenol, pv_monat: 2475, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.01.11_125, name: Citalopram, aliase: [], pv_monat: 2430, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_103, name: Heparin, aliase: [], pv_monat: 2100, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_104, name: Xarelto, aliase: [], artikel: Rivaroxaban, pv_monat: 2070, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_132, name: Antidepressivum, aliase: [], pv_monat: 2040, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_096, name: Amlodipin, aliase: [], pv_monat: 2025, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_135, name: Schmerzmittel, aliase: [ Schmerztablette ], artikel: Analgetikum, pv_monat: 1995, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_121, name: Baldrian, aliase: [], artikel: Baldriane, pv_monat: 1920, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_133, name: Antihistaminikum, aliase: [], pv_monat: 1920, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_117, name: Doxycyclin, aliase: [], pv_monat: 1755, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_107, name: Imodium, aliase: [ Loperamid ], artikel: Loperamid, pv_monat: 1620, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_094, name: Bisoprolol, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_106, name: Vomex, aliase: [], artikel: Dimenhydrinat, pv_monat: 1575, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_013, name: Wick VapoRub, aliase: [], artikel: Vicks, pv_monat: 1545, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 11.01.11_093, name: Ramipril, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_099, name: L-Thyroxin, aliase: [], artikel: Thyroxin, pv_monat: 1335, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_109, name: Lefax, aliase: [], artikel: Simeticon, pv_monat: 1260, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_063, name: Otriven, aliase: [], artikel: Xylometazolin, pv_monat: 1245, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.11_095, name: Metoprolol, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_136, name: Abführmittel, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_033, name: Cetirizin, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.01.11_101, name: Omeprazol, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_025, name: Mucosolvan, aliase: [], artikel: Ambroxol, pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.11_057, name: Ambroxol, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.11_140, name: Magenschutz, aliase: [ Säureblocker ], artikel: Protonenpumpenhemmer, pv_monat: 1110, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_060, name: Soledum, aliase: [], artikel: "1,8-Cineol", pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.11_032, name: Meerwassernasenspray, aliase: [], artikel: Meerwasser, pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.11_137, name: Blutverdünner, aliase: [], artikel: Antikoagulation, pv_monat: 990, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_046, name: Spalt, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.11_090, name: Schlaftablette, aliase: [], artikel: Schlafmittel, pv_monat: 885, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_122, name: Johanniskraut, aliase: [], artikel: Johanniskräuter, pv_monat: 855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_044, name: Buscopan, aliase: [], artikel: Butylscopolaminiumbromid, pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.11_128, name: Pille danach, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_102, name: Marcumar, aliase: [], artikel: Phenprocoumon, pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_020, name: Lemocin, aliase: [], artikel: Tyrothricin, pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.11_022, name: Tantum Verde, aliase: [], artikel: Benzydamin, pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.11_056, name: Silomat, aliase: [], artikel: Pentoxyverin, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.11_034, name: Loratadin, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.01.11_029, name: Umckaloabo, aliase: [], artikel: Pelargonium-sidoides-Wurzeln-Auszug, pv_monat: 450, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 11.01.11_053, name: Emser Pastillen, aliase: [], artikel: Emser Salz, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.11_097, name: Simvastatin, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_130, name: Tamiflu, aliase: [], artikel: Oseltamivir, pv_monat: 435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_009, name: Thomapyrin, aliase: [], artikel: Nichtopioid-Analgetikum, pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.11_049, name: Togal, aliase: [], artikel: Togal-Werk, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.11_058, name: Bromhexin, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.11_078, name: Nasenspray, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_105, name: Fenistil, aliase: [], artikel: Dimetinden, pv_monat: 315, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_026, name: Prospan, aliase: [], artikel: Engelhard Arzneimittel, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.11_089, name: Blutdrucksenker, aliase: [], artikel: Antihypertensivum, pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_138, name: Cholesterinsenker, aliase: [], artikel: Lipidsenker, pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_015, name: Olynth, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.01.11_141, name: Augentropfen, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_077, name: Hustensaft, aliase: [], artikel: Hustenmittel, pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_079, name: Nasentropfen, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_004, name: Aspirin, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.01.11_005, name: ASS, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 11.01.11_006, name: Dolormin, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_007, name: Ibu-ratiopharm, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_010, name: Grippostad C, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_011, name: Wick DayMed, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_012, name: Wick MediNait, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_014, name: Nasivin, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_016, name: Nasic, aliase: [], pv_monat: 150, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.01.11_018, name: Dolo-Dobendan, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_019, name: Dobendan, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_021, name: Neo-Angin, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_023, name: ACC akut, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_024, name: NAC, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.01.11_028, name: Bronchipret, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_030, name: Gelomyrtol, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_031, name: Emser Nasenspray, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_035, name: Voltaren Schmerzgel, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_036, name: Diclofenac-Gel, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_037, name: Wick Husten-Sirup, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_038, name: BoxaGrippal, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_039, name: Aspirin Complex, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_040, name: Aspirin Plus C, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_045, name: Buscopan Plus, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_047, name: Neuralgin, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_048, name: Vivimed, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_050, name: Ipalat, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_051, name: Isla Moos, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_052, name: GeloRevoice, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_054, name: Dorithricin, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_055, name: Strepsils, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_059, name: Aspecton, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_061, name: Transpulmin, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_062, name: Pinimenthol, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_064, name: Snup, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_065, name: Algovir, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_066, name: Hysan, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_067, name: Rhinomer, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_068, name: Esberitox, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_069, name: Contramutan, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_070, name: Meditonsin, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_071, name: Imupret, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_072, name: Angocin, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_073, name: Tonsipret, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_074, name: Sinusitis Hevert, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_075, name: Kytta Schmerzsalbe, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_076, name: Traumeel, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.01.11_080, name: Halstabletten, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_081, name: Lutschtabletten, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_082, name: Wick, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.01.11_110, name: Rennie, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

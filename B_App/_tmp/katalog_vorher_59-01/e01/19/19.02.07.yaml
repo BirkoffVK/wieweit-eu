@@ -1,0 +1,94 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 19.02.07
+edition: "01"
+gruppe: "19"
+untergruppe: "19.02"
+frage: Nenne einen Begriff aus dem Biathlon oder Skilanglauf.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-17
+    spiel: de
+    tag: 32
+status_katalog: Spremno
+quelle: 19 Sportarten, Olympia & Wettkämpfe - prosirena verzija.xlsx#19.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 7
+frage_quelle: Nenne einen Begriff aus dem Biathlon oder Skilanglauf.
+antworten:
+  - { code: 19.02.07_001, name: Biathlon, aliase: [], pv_monat: 2340, pv_quelle: wiki, status: Neaktivno }
+  - { code: 19.02.07_005, name: Strafrunde, aliase: [], artikel: Biathlon, pv_monat: 2340, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.07_032, name: Kleinkalibergewehr, aliase: [ Gewehr ], artikel: Gewehr, pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.07_057, name: Langlauf, aliase: [], artikel: Skilanglauf, pv_monat: 915, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.02.07_059, name: Skilanglauf, aliase: [], pv_monat: 915, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.02.07_047, name: Diopter, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.07_042, name: Wasalauf, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.07_053, name: Abfahrt, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.07_009, name: Sprint, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.07_046, name: Windfahne, aliase: [], artikel: Windrichtungsgeber, pv_monat: 465, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.07_062, name: Zielscheibe, aliase: [], artikel: Schießscheibe, pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.02.07_002, name: Schießstand, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.07_021, name: Langlaufski, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.07_027, name: Loipe, aliase: [ Loipenspur ], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.07_043, name: Gelbes Trikot, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.07_033, name: Scheibe, aliase: [ Klappscheibe ], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.07_026, name: Skiroller, aliase: [], artikel: Rollski, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.07_031, name: Anschlag, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 19.02.07_041, name: Tour de Ski, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.07_013, name: Weltcup, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.07_022, name: Skiwachs, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.07_040, name: Teamsprint, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.07_045, name: Startnummer, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.07_039, name: Skiathlon, aliase: [], pv_monat: 75, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.07_006, name: Nachlader, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.07_011, name: Massenstart, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.07_044, name: Rotes Trikot, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.02.07_003, name: Liegendschießen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.02.07_004, name: Stehendschießen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.02.07_007, name: Staffel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.02.07_008, name: Mixed-Staffel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.02.07_010, name: Verfolgung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.02.07_012, name: Einzelrennen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.02.07_014, name: Schießfehler, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.02.07_015, name: Null-Fehler-Schießen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.02.07_016, name: Skating, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.02.07_017, name: Klassischer Stil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.02.07_018, name: Doppelstockschub, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.02.07_019, name: Diagonalschritt, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 19.02.07_020, name: Loipenspur, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 19.02.07_023, name: Gleitwachs, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.02.07_024, name: Steigwachs, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.02.07_025, name: Bindung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.02.07_028, name: Langlaufstock, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.02.07_029, name: Zielsprint, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.02.07_030, name: Zwischenzeit, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.02.07_034, name: Schießmatte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.02.07_035, name: Schießzeit, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.02.07_036, name: Laufzeit, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.02.07_037, name: Strafminute, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.02.07_038, name: Single-Mixed-Staffel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.02.07_048, name: Magazin, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.02.07_049, name: Patrone, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.02.07_050, name: Trageriemen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.02.07_051, name: Schlussrunde, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.02.07_052, name: Anstieg, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.02.07_054, name: Stockbruch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.02.07_055, name: Fellski, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.02.07_056, name: Wachstruck, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.02.07_058, name: Schießen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 19.02.07_060, name: Skistöcke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 19.02.07_061, name: Skischuhe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 19.02.07_063, name: Strafschleife, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 19.02.07_064, name: Klassik, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

@@ -1,0 +1,80 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 18.02.05
+edition: "01"
+gruppe: "18"
+untergruppe: "18.02"
+frage: Nenne einen berühmten Fußballverein aus England (Premier League).
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2027-01-10
+    spiel: de
+    tag: 56
+status_katalog: Spremno
+quelle: 18 Fußball – Vereine, Stadien & Legenden - prosirena verzija.xlsx#18.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne einen berühmten Fußballverein aus England (Premier League).
+antworten:
+  - { code: 18.02.05_002, name: Manchester City, aliase: [ Man City ], pv_monat: 11610, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_001, name: Manchester United, aliase: [ Man United, Man Utd ], pv_monat: 10230, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_003, name: Liverpool FC, aliase: [ FC Liverpool, Liverpool ], artikel: FC Liverpool, pv_monat: 9180, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_008, name: Aston Villa, aliase: [], pv_monat: 8805, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_004, name: Arsenal FC, aliase: [ FC Arsenal, Arsenal ], artikel: FC Arsenal, pv_monat: 7680, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_005, name: Chelsea FC, aliase: [ FC Chelsea, Chelsea ], artikel: FC Chelsea, pv_monat: 7140, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_015, name: Brighton & Hove Albion, aliase: [], pv_monat: 6885, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_006, name: Tottenham Hotspur, aliase: [ Tottenham, Spurs ], pv_monat: 5190, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_010, name: West Ham United, aliase: [], pv_monat: 4485, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_011, name: Leicester City, aliase: [], pv_monat: 4320, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_024, name: AFC Bournemouth, aliase: [ Bournemouth, Bournemouth AFC ], pv_monat: 3930, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_012, name: Nottingham Forest, aliase: [], pv_monat: 3810, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_009, name: Everton FC, aliase: [], artikel: FC Everton, pv_monat: 3105, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_013, name: Leeds United, aliase: [], pv_monat: 2940, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_007, name: Newcastle United, aliase: [], pv_monat: 2520, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_023, name: Burnley FC, aliase: [], artikel: FC Burnley, pv_monat: 2490, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_019, name: Sunderland AFC, aliase: [], artikel: AFC Sunderland, pv_monat: 2475, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_017, name: Fulham FC, aliase: [], artikel: FC Fulham, pv_monat: 2415, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_025, name: Brentford FC, aliase: [ Brentford ], artikel: FC Brentford, pv_monat: 2400, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_040, name: Hull City, aliase: [], pv_monat: 2205, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_045, name: Birmingham City, aliase: [], pv_monat: 1965, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_038, name: Queens Park Rangers, aliase: [ QPR ], pv_monat: 1935, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_018, name: Southampton FC, aliase: [], artikel: FC Southampton, pv_monat: 1650, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_021, name: Blackburn Rovers, aliase: [], pv_monat: 1605, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 18.02.05_044, name: Coventry City, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_020, name: Ipswich Town, aliase: [], pv_monat: 1365, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 18.02.05_031, name: Watford FC, aliase: [], artikel: FC Watford, pv_monat: 1335, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_027, name: Stoke City, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_014, name: Wolverhampton Wanderers, aliase: [], pv_monat: 1275, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_037, name: Derby County, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_043, name: Sheffield Wednesday, aliase: [], pv_monat: 1245, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_047, name: Wimbledon FC, aliase: [], artikel: FC Wimbledon, pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_026, name: West Bromwich Albion, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_033, name: Bolton Wanderers, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_030, name: Norwich City, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_036, name: Charlton Athletic, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_039, name: Reading FC, aliase: [], artikel: FC Reading, pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_032, name: Middlesbrough FC, aliase: [], artikel: FC Middlesbrough, pv_monat: 915, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_028, name: Swansea City, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_042, name: Huddersfield Town, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_041, name: Luton Town, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_022, name: Sheffield United, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_034, name: Wigan Athletic, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_035, name: Portsmouth FC, aliase: [], artikel: FC Portsmouth, pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_050, name: Barnsley FC, aliase: [], artikel: FC Barnsley, pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_029, name: Cardiff City, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_048, name: Bradford City, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_049, name: Oldham Athletic, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.02.05_016, name: Crystal Palace, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 18.02.05_046, name: Blackpool FC, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }

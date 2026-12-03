@@ -1,0 +1,86 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 15.05.07
+edition: "01"
+gruppe: "15"
+untergruppe: "15.05"
+frage: Nenne einen Grund für eine Entschuldigung oder ein Zuspätkommen in der Schule.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 15 Schule, Spiele & Kindheit - prosirena verzija.xlsx#15.05
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Nenne einen Grund für eine Entschuldigung oder ein Zuspätkommen in der Schule.
+antworten:
+  - { code: 15.05.07_001, name: Krankheit, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_002, name: Erkältung, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_003, name: Fieber, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_004, name: Arzttermin, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_005, name: Zahnarzttermin, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_006, name: Bauchschmerzen, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_007, name: Kopfschmerzen, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_008, name: Unfall, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_009, name: Stau, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_010, name: Zugverspätung, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_011, name: Busverspätung, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_012, name: Busausfall, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_013, name: Zugausfall, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_014, name: Verschlafen, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_015, name: Wecker nicht gehört, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 15.05.07_016, name: Fahrradpanne, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_017, name: Platter Reifen, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_018, name: Autopanne, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_019, name: Schlechtes Wetter, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_020, name: Schnee, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_021, name: Glatteis, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_022, name: Sturm, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 15.05.07_023, name: Behördentermin, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_024, name: Familiärer Notfall, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_025, name: Beerdigung, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_026, name: Hochzeit, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_027, name: Umzug, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_028, name: Fehlender Anschlussbus, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_029, name: Straßensperrung, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_030, name: Grippe, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_031, name: Magen-Darm, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_032, name: Übelkeit, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_033, name: Migräne, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_034, name: Halsschmerzen, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_035, name: Ohrenschmerzen, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_036, name: Zahnschmerzen, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_037, name: Verletzung, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_038, name: Krankenhausaufenthalt, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_039, name: Operation, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_040, name: Impfung, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_041, name: Kieferorthopäde, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_042, name: Augenarzt, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_043, name: Physiotherapie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_044, name: Führerscheinprüfung, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_045, name: Vorstellungsgespräch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_046, name: Sportwettkampf, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_047, name: Religiöser Feiertag, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_048, name: Familienfeier, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_049, name: Taufe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_050, name: Trauerfall, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_051, name: Bus verpasst, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_052, name: Zug verpasst, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_053, name: Streik, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_054, name: Baustelle, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_055, name: Umleitung, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_056, name: Hochwasser, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_057, name: Unwetter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_058, name: Stromausfall, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_059, name: Schlüssel vergessen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.07_060, name: Durchfall, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

@@ -1,0 +1,80 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 17.01.04
+edition: "01"
+gruppe: "17"
+untergruppe: "17.01"
+frage: Womit schmückt man traditionell einen Weihnachtsbaum?
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 17 Traditionen, Feste & Jahreszeiten - prosirena verzija.xlsx#17.01
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Womit schmückt man traditionell einen Weihnachtsbaum?
+antworten:
+  - { code: 17.01.04_001, name: Christbaumkugel, aliase: [ Weihnachtskugel, Christbaumkugeln ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_002, name: Lametta, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_003, name: Lichterkette, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_004, name: Christbaumkerze, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_005, name: Baumspitze, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_006, name: Weihnachtsstern, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_007, name: Strohstern, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_008, name: Holzstern, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_009, name: Glaskugel, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_010, name: Engel, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_011, name: Weihnachtsanhänger, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_012, name: Zuckerstange, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_013, name: Schleife, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_014, name: Geschenkband, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_015, name: Tannenzapfen, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_016, name: Glöckchen, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_017, name: Holzfigur, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_018, name: Lebkuchenanhänger, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_019, name: Papierstern, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_020, name: Filzfigur, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_021, name: Schneeflocke, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_022, name: Baumschmuck, aliase: [], pv_monat: 465, status: Neaktivno, pv_quelle: rang }
+  - { code: 17.01.04_023, name: Weihnachtskugel, aliase: [], pv_monat: 381, status: Neaktivno, pv_quelle: rang }
+  - { code: 17.01.04_024, name: Kunstschnee, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 17.01.04_025, name: Stoffanhänger, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_026, name: Rauschgoldengel, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 17.01.04_027, name: Weihnachtsherz, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_028, name: Engelshaar, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_029, name: Perlenkette, aliase: [ Girlande ], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_030, name: Wunderkerze, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_031, name: Echte Kerzen, aliase: [ Wachskerzen ], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_032, name: LED-Kerzen, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_033, name: Äpfel, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_034, name: Walnüsse, aliase: [ Nüsse ], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_035, name: Getrocknete Orangenscheiben, aliase: [ Orangenscheiben ], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_036, name: Zimtstange, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_037, name: Plätzchen, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_038, name: Schokoladenkringel, aliase: [ Fondant ], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_039, name: Schokoladenfigur, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_040, name: Weihnachtsgurke, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_041, name: Vogel, aliase: [ Glasvogel ], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_042, name: Eiszapfen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_043, name: Nussknacker, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_044, name: Schaukelpferd, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_045, name: Schlitten, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_046, name: Rentier, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_047, name: Schneemann, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_048, name: Weihnachtsmann, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_049, name: Kiefernzapfen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_050, name: Mistelzweig, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_051, name: Kerzenhalter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_052, name: Kugelaufhänger, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_053, name: Baumdecke, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 17.01.04_054, name: Salzteiganhänger, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

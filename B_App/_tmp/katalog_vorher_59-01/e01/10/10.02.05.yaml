@@ -1,0 +1,85 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 10.02.05
+edition: "01"
+gruppe: "10"
+untergruppe: "10.02"
+frage: Nenne eine französische oder italienische Automarke.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 10 Auto, Technik & Elektronik - prosirena verzija.xlsx#10.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne eine französische oder italienische Automarke.
+antworten:
+  - { code: 10.02.05_009, name: Ferrari, aliase: [], pv_monat: 10890, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.05_010, name: Lamborghini, aliase: [], pv_monat: 9765, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.05_006, name: Bugatti, aliase: [], pv_monat: 8700, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 10.02.05_001, name: Renault, aliase: [], pv_monat: 8160, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.05_004, name: DS Automobiles, aliase: [], pv_monat: 6570, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.05_008, name: Alfa Romeo, aliase: [], pv_monat: 5445, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.05_002, name: Peugeot, aliase: [], pv_monat: 5235, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.05_011, name: Maserati, aliase: [], pv_monat: 5220, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.05_040, name: Iveco, aliase: [], pv_monat: 5025, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.05_003, name: Citroën, aliase: [], pv_monat: 4695, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.05_012, name: Lancia, aliase: [], pv_monat: 4065, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.05_019, name: Simca, aliase: [], pv_monat: 3150, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 10.02.05_013, name: Abarth, aliase: [], pv_monat: 2610, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.05_058, name: Piaggio, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.05_042, name: Pininfarina, aliase: [], pv_monat: 2055, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.05_017, name: De Tomaso, aliase: [], pv_monat: 1920, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.05_047, name: Iso Rivolta, aliase: [], pv_monat: 1845, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.05_041, name: DR Automobiles, aliase: [], pv_monat: 1740, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.05_015, name: Autobianchi, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.05_024, name: Matra, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.05_034, name: Aixam, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.05_023, name: Panhard, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.05_054, name: Dallara, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.05_044, name: Bertone, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.05_045, name: Italdesign, aliase: [], artikel: Italdesign Giugiaro, pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.05_016, name: Innocenti, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.05_028, name: Facel Vega, aliase: [], artikel: Facel, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.05_053, name: Cizeta, aliase: [], artikel: Cizeta V16T, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.05_046, name: Zagato, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.05_048, name: Bizzarrini, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.05_039, name: Gordini, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.05_025, name: Delage, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.05_033, name: Amilcar, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.05_049, name: Cisitalia, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.05_030, name: Salmson, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.05_051, name: Siata, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.05_037, name: Secma, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.05_057, name: Tazzari, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.05_032, name: Chenard & Walcker, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.05_036, name: Bellier, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.05_035, name: Chatenet, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.05_005, name: Alpine, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.05_007, name: Fiat, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.05_014, name: Pagani, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.05_018, name: Dacia, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 10.02.05_020, name: Talbot, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.05_021, name: Ligier, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.05_022, name: Microcar, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.05_026, name: Delahaye, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.05_027, name: Venturi, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.05_029, name: Hotchkiss, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.05_031, name: Voisin, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.05_038, name: PGO, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.05_043, name: Automobili Pininfarina, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.02.05_050, name: Osca, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.05_052, name: Moretti, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.05_055, name: Kimera, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.02.05_056, name: XEV, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.05_059, name: Alfa, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

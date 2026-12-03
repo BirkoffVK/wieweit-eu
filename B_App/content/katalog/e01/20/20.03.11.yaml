@@ -1,0 +1,177 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 20.03.11
+edition: "01"
+gruppe: "20"
+untergruppe: "20.03"
+frage: Nenne einen Vogel.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 20 Tiere & Tierwelt - prosirena verzija.xlsx#20.03
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne einen Vogel.
+entstanden:
+  aus: 20.03.01
+  prolaz: p1
+antworten:
+  - { code: 20.03.11_018, name: Eichelhäher, aliase: [], pv_monat: 22485, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_004, name: Rotkehlchen, aliase: [], pv_monat: 17115, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_009, name: Stieglitz, aliase: [ Distelfink ], pv_monat: 12795, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_021, name: Buntspecht, aliase: [], pv_monat: 11130, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_090, name: Waldkauz, aliase: [ Kauz ], pv_monat: 10995, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_089, name: Uhu, aliase: [], pv_monat: 10290, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_109, name: Eisvogel, aliase: [], pv_monat: 10290, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_128, name: Kolkrabe, aliase: [], pv_monat: 9300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_093, name: Rotmilan, aliase: [ Milan ], pv_monat: 9180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_015, name: Elster, aliase: [], pv_monat: 8625, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_087, name: Kranich, aliase: [], pv_monat: 8580, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_001, name: Amsel, aliase: [], pv_monat: 8190, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_058, name: Halsbandsittich, aliase: [], pv_monat: 8175, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_068, name: Fasan, aliase: [], pv_monat: 8070, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_092, name: Mäusebussard, aliase: [ Bussard ], pv_monat: 8040, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_022, name: Grünspecht, aliase: [], pv_monat: 7905, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_002, name: Kohlmeise, aliase: [], pv_monat: 7650, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_079, name: Pinguin, aliase: [], artikel: Pinguine, pv_monat: 7365, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_012, name: Zaunkönig, aliase: [], pv_monat: 7155, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_033, name: Wintergoldhähnchen, aliase: [], pv_monat: 6795, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 20.03.11_097, name: Steinadler, aliase: [], pv_monat: 6480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_017, name: Dohle, aliase: [], pv_monat: 6210, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_005, name: Haussperling, aliase: [ Spatz, Hausspatz ], pv_monat: 6075, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_110, name: Wiedehopf, aliase: [], pv_monat: 5895, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_053, name: Turmfalke, aliase: [], pv_monat: 5850, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_095, name: Wanderfalke, aliase: [], pv_monat: 5850, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_144, name: Tannenhäher, aliase: [], pv_monat: 5835, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_003, name: Blaumeise, aliase: [], pv_monat: 5640, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_094, name: Habicht, aliase: [], pv_monat: 5625, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_081, name: Huhn, aliase: [], artikel: Haushuhn, pv_monat: 5595, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_054, name: Nebelkrähe, aliase: [], pv_monat: 5565, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_137, name: Papageitaucher, aliase: [], pv_monat: 5295, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_104, name: Graureiher, aliase: [], pv_monat: 5265, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_084, name: Kolibri, aliase: [], artikel: Kolibris, pv_monat: 5145, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_032, name: Schwanzmeise, aliase: [], pv_monat: 4980, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_016, name: Rabenkrähe, aliase: [ Krähe ], pv_monat: 4875, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_078, name: Papagei, aliase: [], artikel: Papageien, pv_monat: 4815, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_085, name: Wellensittich, aliase: [], pv_monat: 4560, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_105, name: Stockente, aliase: [], pv_monat: 4515, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_116, name: Auerhahn, aliase: [ Auerhuhn ], artikel: Auerhuhn, pv_monat: 4500, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_143, name: Neuntöter, aliase: [], pv_monat: 4335, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_091, name: Schleiereule, aliase: [], pv_monat: 4230, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_114, name: Rebhuhn, aliase: [], pv_monat: 4230, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_088, name: Pute, aliase: [], pv_monat: 4200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_098, name: Weißkopfseeadler, aliase: [], pv_monat: 4170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_007, name: Buchfink, aliase: [], pv_monat: 4035, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_065, name: Kuckuck, aliase: [], pv_monat: 3915, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_120, name: Kakadu, aliase: [], artikel: Kakadus, pv_monat: 3915, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_117, name: Emu, aliase: [], artikel: Großer Emu, pv_monat: 3900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_025, name: Mauersegler, aliase: [], pv_monat: 3840, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_083, name: Flamingo, aliase: [], artikel: Flamingos, pv_monat: 3825, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_059, name: Meise, aliase: [], artikel: Meisen, pv_monat: 3780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_134, name: Graugans, aliase: [], pv_monat: 3765, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_111, name: Pirol, aliase: [], pv_monat: 3645, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_119, name: Nandu, aliase: [], pv_monat: 3570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_130, name: Schwarzspecht, aliase: [], pv_monat: 3570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_010, name: Gimpel, aliase: [ Dompfaff ], artikel: Gimpel (Art), pv_monat: 3555, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 20.03.11_086, name: Reiher, aliase: [], pv_monat: 3450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_107, name: Blässhuhn, aliase: [ Blesshuhn ], pv_monat: 3315, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_055, name: Saatkrähe, aliase: [], pv_monat: 3180, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_020, name: Türkentaube, aliase: [], pv_monat: 3165, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_051, name: Nachtigall, aliase: [], pv_monat: 3090, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_099, name: Fischadler, aliase: [], pv_monat: 3015, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_029, name: Mönchsgrasmücke, aliase: [], pv_monat: 2985, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_028, name: Zilpzalp, aliase: [], pv_monat: 2970, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_123, name: Kanarienvogel, aliase: [], pv_monat: 2940, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_019, name: Ringeltaube, aliase: [], pv_monat: 2880, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_122, name: Nymphensittich, aliase: [], pv_monat: 2850, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_024, name: Hausrotschwanz, aliase: [], pv_monat: 2820, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_133, name: Perlhuhn, aliase: [], artikel: Perlhühner, pv_monat: 2565, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_113, name: Schnepfe, aliase: [], artikel: Schnepfenvögel, pv_monat: 2535, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_056, name: Stadttaube, aliase: [], pv_monat: 2430, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_008, name: Grünfink, aliase: [], pv_monat: 2400, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_074, name: Gans, aliase: [], artikel: Gänse, pv_monat: 2370, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_038, name: Wacholderdrossel, aliase: [], pv_monat: 2325, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_037, name: Singdrossel, aliase: [], pv_monat: 2235, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_013, name: Heckenbraunelle, aliase: [], pv_monat: 2205, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_147, name: Wasseramsel, aliase: [], pv_monat: 2190, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_069, name: Lerche, aliase: [], artikel: Lerchen, pv_monat: 2175, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_124, name: Beo, aliase: [], artikel: Bergbeo, pv_monat: 2145, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_057, name: Sommergoldhähnchen, aliase: [], pv_monat: 2100, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_106, name: Höckerschwan, aliase: [], pv_monat: 2085, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_034, name: Tannenmeise, aliase: [], pv_monat: 2025, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_035, name: Sumpfmeise, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_045, name: Bachstelze, aliase: [], pv_monat: 1905, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_108, name: Haubentaucher, aliase: [], pv_monat: 1860, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_138, name: Basstölpel, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_100, name: Kondor, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_036, name: Haubenmeise, aliase: [], pv_monat: 1755, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_041, name: Erlenzeisig, aliase: [], pv_monat: 1755, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_040, name: Kernbeißer, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_135, name: Lachmöwe, aliase: [], pv_monat: 1620, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_030, name: Goldammer, aliase: [], pv_monat: 1605, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 20.03.11_026, name: Rauchschwalbe, aliase: [], pv_monat: 1560, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_027, name: Mehlschwalbe, aliase: [], pv_monat: 1530, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_132, name: Rohrdommel, aliase: [], pv_monat: 1530, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_044, name: Gartenbaumläufer, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_126, name: Nashornvogel, aliase: [], artikel: Nashornvögel, pv_monat: 1515, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_006, name: Feldsperling, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_023, name: Gartenrotschwanz, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_043, name: Bluthänfling, aliase: [], pv_monat: 1215, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_146, name: Blaukehlchen, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_039, name: Misteldrossel, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_050, name: Fitis, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_031, name: Girlitz, aliase: [], pv_monat: 1035, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_042, name: Bergfink, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_047, name: Trauerschnäpper, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_139, name: Schwarzstorch, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_046, name: Grauschnäpper, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_048, name: Gartengrasmücke, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_148, name: Uferschwalbe, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_049, name: Klappergrasmücke, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.03.11_129, name: Zebrafink, aliase: [], artikel: Zebraamadine, pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_011, name: Kleiber, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.03.11_014, name: Star, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.03.11_052, name: Sperber, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.03.11_060, name: Taube, aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_061, name: Fink, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_062, name: Drossel, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_063, name: Specht, aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_064, name: Schwalbe, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_066, name: Eule, aliase: [], pv_monat: 6000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_067, name: Falke, aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_070, name: Rabe, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_071, name: Storch, aliase: [], pv_monat: 6000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_072, name: Schwan, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_073, name: Ente, aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_075, name: Möwe, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_076, name: Adler, aliase: [], pv_monat: 6000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_077, name: Geier, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_080, name: Strauß, aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_082, name: Pfau, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_096, name: Seeadler, aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_101, name: Kormoran, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_102, name: Pelikan, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_103, name: Albatros, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_112, name: Kiebitz, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_115, name: Wachtel, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_118, name: Kiwi, aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_121, name: Ara, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_125, name: Tukan, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_127, name: Paradiesvogel, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_131, name: Wendehals, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_136, name: Seeschwalbe, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_140, name: Ibis, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_141, name: Hahn, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_142, name: Seidenschwanz, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.03.11_145, name: Bienenfresser, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

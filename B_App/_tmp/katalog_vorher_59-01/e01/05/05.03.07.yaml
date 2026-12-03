@@ -1,0 +1,104 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 05.03.07
+edition: "01"
+gruppe: "05"
+untergruppe: "05.03"
+frage: Nenne ein nützliches Werkzeug oder Hilfsmittel beim Zelten.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 05 Urlaub & Reisen - prosirena verzija.xlsx#05.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne ein nützliches Werkzeug oder Hilfsmittel beim Zelten.
+antworten:
+  - { code: 05.03.07_035, name: Inbusschlüssel, aliase: [ Inbusschlussel ], artikel: Innensechskant, pv_monat: 3585, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_018, name: Kompass, aliase: [], pv_monat: 3285, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_011, name: Karabiner, aliase: [], pv_monat: 2355, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_016, name: Taschenlampe, aliase: [], pv_monat: 2250, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_020, name: Streichhölzer, aliase: [ Streichholzer ], artikel: Streichholz, pv_monat: 2250, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_038, name: Solarpanel, aliase: [], artikel: Solarmodul, pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_063, name: Rettungsdecke, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_034, name: Schraubendreher, aliase: [], artikel: Schraubenzieher, pv_monat: 1215, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_066, name: Thermometer, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_019, name: Feuerzeug, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_068, name: Messer, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_023, name: Axt, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_003, name: Hammer, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_012, name: Klebeband, aliase: [ Panzertape, Gaffa-Tape ], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_013, name: Panzertape, aliase: [], artikel: Klebeband, pv_monat: 870, pv_quelle: wiki, status: Neaktivno, jackpot: true }
+  - { code: 05.03.07_015, name: Schere, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_032, name: Feuerstahl, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_074, name: Pumpe, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.03.07_024, name: Beil, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_037, name: Powerbank, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_009, name: Seil, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_001, name: Taschenmesser, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_014, name: Kabelbinder, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.03.07_052, name: Tarp, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_070, name: Lampe, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.03.07_008, name: Klappspaten, aliase: [], artikel: Feldspaten, pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_022, name: Säge, aliase: [ Sage ], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_071, name: Schaufel, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.03.07_007, name: Spaten, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_043, name: Besen, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_033, name: Zange, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_061, name: Zeckenzange, aliase: [], artikel: Zeckenstich, pv_monat: 345, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_064, name: Blasebalg, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_048, name: Spanngurt, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_059, name: Sicherheitsnadel, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_021, name: Wasserfilter, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_060, name: Pinzette, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_046, name: Eimer, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_067, name: Trillerpfeife, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_028, name: Luftpumpe, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_045, name: Trichter, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_050, name: Vorhängeschloss, aliase: [ Vorhangeschloss ], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_044, name: Gießkanne, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_030, name: Verlängerungskabel, aliase: [ Verlangerungskabel ], artikel: Verlängerungsleitung, pv_monat: 105, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_036, name: Kabeltrommel, aliase: [], artikel: Spule (Rolle), pv_monat: 105, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_039, name: Wäscheleine, aliase: [ Wascheleine ], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_041, name: Handfeger, aliase: [], artikel: Handbesen, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_042, name: Kehrblech, aliase: [], artikel: Kehrschaufel, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_076, name: Arbeitshandschuhe, aliase: [], artikel: Schutzhandschuh, pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.03.07_004, name: Gummihammer, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_017, name: Stirnlampe, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_026, name: Reparaturset, aliase: [ Flickzeug ], artikel: Flickzeug, pv_monat: 30, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 05.03.07_027, name: Flickzeug, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Neaktivno }
+  - { code: 05.03.07_062, name: Signalpfeife, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.07_002, name: Multitool, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.03.07_005, name: Zeltheringe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.07_006, name: Heringzieher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.07_010, name: Abspannleine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.07_025, name: Campinglaterne, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.07_029, name: Stromadapter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.07_031, name: Zeltstangen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.07_040, name: Wäscheklammern, aliase: [ Wascheklammern ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.07_047, name: Faltschüssel, aliase: [ Faltschussel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.07_049, name: Expander, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.03.07_051, name: Zeltunterlage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.07_053, name: Regenplane, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.07_054, name: Imprägnierspray, aliase: [ Impragnierspray ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.07_055, name: Nahtdichter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.07_056, name: Ersatzheringe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.07_057, name: Ersatzleine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.07_058, name: Nähset, aliase: [ Nahset ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.07_065, name: Akku-Pumpe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.07_069, name: Klappsäge, aliase: [ Klappsage ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.07_072, name: Nadel und Faden, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.03.07_073, name: Gewebeband, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.03.07_075, name: Holzhammer, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.03.07_077, name: Zeltnägel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.03.07_078, name: Zeltpflöcke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

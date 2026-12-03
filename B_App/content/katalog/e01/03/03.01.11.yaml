@@ -1,0 +1,233 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 03.01.11
+edition: "01"
+gruppe: "03"
+untergruppe: "03.01"
+frage: Nenne eine Stadt an einer deutschen Autobahn.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 03 Verkehr, Bahn & Autobahn - prosirena verzija.xlsx#03.01
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 6
+frage_quelle: Nenne eine Stadt an einer deutschen Autobahn.
+entstanden:
+  aus: 03.01.01
+  prolaz: p1
+antworten:
+  - { code: 03.01.11_073, name: Berlin, aliase: [], pv_monat: 85395, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_001, name: Hamburg, aliase: [], pv_monat: 52215, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_074, name: München, aliase: [], pv_monat: 47925, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_076, name: Frankfurt am Main, aliase: [ Frankfurt ], pv_monat: 39015, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_075, name: Köln, aliase: [], pv_monat: 34410, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_084, name: Nürnberg, aliase: [], pv_monat: 33075, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_081, name: Leipzig, aliase: [], pv_monat: 32340, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_103, name: Freiburg im Breisgau, aliase: [ Freiburg ], pv_monat: 31470, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_002, name: Hannover, aliase: [], pv_monat: 28935, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_083, name: Dresden, aliase: [], pv_monat: 28200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_077, name: Stuttgart, aliase: [], pv_monat: 27615, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_078, name: Düsseldorf, aliase: [], pv_monat: 25725, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_090, name: Münster, aliase: [], pv_monat: 25080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_097, name: Aachen, aliase: [], pv_monat: 24345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_091, name: Mannheim, aliase: [], pv_monat: 24315, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_082, name: Bremen, aliase: [], pv_monat: 23955, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_003, name: Kassel, aliase: [], pv_monat: 23295, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_101, name: Halle (Saale), aliase: [ Halle ], pv_monat: 23235, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_102, name: Magdeburg, aliase: [], pv_monat: 23220, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_004, name: Göttingen, aliase: [ Gottingen ], pv_monat: 23175, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_118, name: Regensburg, aliase: [], pv_monat: 22845, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_116, name: Heidelberg, aliase: [], pv_monat: 22275, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_093, name: Augsburg, aliase: [], pv_monat: 22245, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_106, name: Lübeck, aliase: [], pv_monat: 21465, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_100, name: Chemnitz, aliase: [], pv_monat: 20640, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_129, name: Trier, aliase: [], pv_monat: 20505, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_092, name: Karlsruhe, aliase: [], pv_monat: 20295, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_005, name: Fulda, aliase: [], pv_monat: 19950, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_105, name: Mainz, aliase: [], pv_monat: 19845, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_006, name: Würzburg, aliase: [ Wurzburg ], pv_monat: 19755, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_007, name: Ulm, aliase: [], pv_monat: 19215, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_089, name: Bonn, aliase: [], pv_monat: 18660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_139, name: Bamberg, aliase: [], pv_monat: 18600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_107, name: Erfurt, aliase: [], pv_monat: 18405, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_114, name: Osnabrück, aliase: [], pv_monat: 18045, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_080, name: Essen, aliase: [], pv_monat: 17970, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_079, name: Dortmund, aliase: [], pv_monat: 17820, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_087, name: Wuppertal, aliase: [], pv_monat: 16875, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_098, name: Braunschweig, aliase: [], pv_monat: 16485, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_094, name: Wiesbaden, aliase: [], pv_monat: 16305, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_172, name: Aschaffenburg, aliase: [], pv_monat: 16035, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_088, name: Bielefeld, aliase: [], pv_monat: 15960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_183, name: Schwerin, aliase: [], pv_monat: 15885, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_181, name: Potsdam, aliase: [], pv_monat: 15810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_127, name: Koblenz, aliase: [], pv_monat: 15615, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_109, name: Rostock, aliase: [], pv_monat: 15525, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_095, name: Mönchengladbach, aliase: [], pv_monat: 15450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_141, name: Rosenheim, aliase: [], pv_monat: 15375, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_195, name: Lüneburg, aliase: [], pv_monat: 14970, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_099, name: Kiel, aliase: [], pv_monat: 14940, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_085, name: Duisburg, aliase: [], pv_monat: 14850, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_128, name: Jena, aliase: [], pv_monat: 14820, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_178, name: Görlitz, aliase: [], pv_monat: 14295, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_120, name: Paderborn, aliase: [], pv_monat: 14205, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_008, name: Hildesheim, aliase: [], pv_monat: 14115, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_184, name: Wismar, aliase: [], pv_monat: 14040, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_009, name: Flensburg, aliase: [], pv_monat: 13995, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 03.01.11_133, name: Cottbus, aliase: [], pv_monat: 13980, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_176, name: Weimar, aliase: [], pv_monat: 13920, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_117, name: Darmstadt, aliase: [], pv_monat: 13860, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_152, name: Speyer, aliase: [], pv_monat: 13410, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_174, name: Eisenach, aliase: [], pv_monat: 13305, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_010, name: Kempten (Allgäu), aliase: [ Kempten (Allgau), Kempten ], pv_monat: 12930, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_150, name: Worms, aliase: [], pv_monat: 12855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_112, name: Ludwigshafen am Rhein, aliase: [ Ludwigshafen ], pv_monat: 12675, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_125, name: Bremerhaven, aliase: [], pv_monat: 12675, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_130, name: Erlangen, aliase: [], pv_monat: 12660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_096, name: Gelsenkirchen, aliase: [], pv_monat: 12630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_110, name: Saarbrücken, aliase: [], pv_monat: 12630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_122, name: Heilbronn, aliase: [], pv_monat: 12555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_119, name: Ingolstadt, aliase: [], pv_monat: 12480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_011, name: Memmingen, aliase: [], pv_monat: 12195, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_185, name: Greifswald, aliase: [], pv_monat: 12165, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_104, name: Krefeld, aliase: [], pv_monat: 12150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_086, name: Bochum, aliase: [], pv_monat: 11910, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_140, name: Passau, aliase: [], pv_monat: 11745, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_147, name: Kaiserslautern, aliase: [], pv_monat: 11745, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_187, name: Emden, aliase: [], pv_monat: 11640, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_121, name: Wolfsburg, aliase: [], pv_monat: 11370, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_043, name: Rothenburg ob der Tauber, aliase: [], pv_monat: 11220, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_131, name: Siegen, aliase: [], pv_monat: 11175, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_186, name: Wilhelmshaven, aliase: [], pv_monat: 11100, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_154, name: Baden-Baden, aliase: [], pv_monat: 10650, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_012, name: Dinkelsbühl, aliase: [ Dinkelsbuhl ], pv_monat: 10410, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_013, name: Nördlingen, aliase: [ Nordlingen ], pv_monat: 10140, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_182, name: Frankfurt (Oder), aliase: [], pv_monat: 9915, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_111, name: Hamm, aliase: [], pv_monat: 9840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_161, name: Rottweil, aliase: [], pv_monat: 9825, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_014, name: Aalen, aliase: [], pv_monat: 9630, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_167, name: Gießen, aliase: [], pv_monat: 9630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_138, name: Bayreuth, aliase: [], pv_monat: 9570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_160, name: Villingen-Schwenningen, aliase: [], pv_monat: 9540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_108, name: Oberhausen, aliase: [], pv_monat: 9450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_197, name: Stade, aliase: [], pv_monat: 9345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_171, name: Hanau, aliase: [], pv_monat: 9300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_164, name: Ludwigsburg, aliase: [], pv_monat: 9255, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_155, name: Offenburg, aliase: [], pv_monat: 9225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_015, name: Schweinfurt, aliase: [], pv_monat: 9210, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_136, name: Plauen, aliase: [], pv_monat: 9210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_168, name: Limburg an der Lahn, aliase: [ Limburg ], pv_monat: 9180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_016, name: Heidenheim an der Brenz, aliase: [ Heidenheim ], pv_monat: 9165, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_135, name: Zwickau, aliase: [], pv_monat: 9030, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_177, name: Bautzen, aliase: [], pv_monat: 9030, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_123, name: Pforzheim, aliase: [], pv_monat: 8955, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_189, name: Gütersloh, aliase: [], pv_monat: 8940, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_157, name: Lörrach, aliase: [], pv_monat: 8820, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_132, name: Salzgitter, aliase: [], pv_monat: 8745, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_115, name: Leverkusen, aliase: [], pv_monat: 8685, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_134, name: Gera, aliase: [], pv_monat: 8580, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_166, name: Wetzlar, aliase: [], pv_monat: 8580, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_180, name: Brandenburg an der Havel, aliase: [], pv_monat: 8580, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_175, name: Gotha, aliase: [], pv_monat: 8325, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_173, name: Bad Homburg, aliase: [], artikel: Bad Homburg vor der Höhe, pv_monat: 8190, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_146, name: Ansbach, aliase: [], pv_monat: 8085, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_038, name: Hann. Münden, aliase: [ Hann. Munden ], pv_monat: 8070, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_126, name: Recklinghausen, aliase: [], pv_monat: 7965, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_145, name: Amberg, aliase: [], pv_monat: 7830, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_190, name: Herford, aliase: [], pv_monat: 7800, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_124, name: Offenbach am Main, aliase: [ Offenbach ], pv_monat: 7710, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_153, name: Landau in der Pfalz, aliase: [ Landau ], pv_monat: 7380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_017, name: Bad Hersfeld, aliase: [], pv_monat: 7275, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_198, name: Buxtehude, aliase: [], pv_monat: 7230, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_018, name: Füssen, aliase: [ Fussen ], pv_monat: 7215, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 03.01.11_019, name: Neumünster, aliase: [ Neumunster ], pv_monat: 7095, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_143, name: Straubing, aliase: [], pv_monat: 6615, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_144, name: Weiden in der Oberpfalz, aliase: [ Weiden ], pv_monat: 6555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_192, name: Rheine, aliase: [], pv_monat: 6555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_020, name: Schleswig, aliase: [], pv_monat: 6510, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_045, name: Crailsheim, aliase: [], pv_monat: 6345, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_191, name: Bad Oeynhausen, aliase: [], pv_monat: 6060, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_193, name: Lingen, aliase: [], artikel: Lingen (Ems), pv_monat: 6000, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_204, name: Meppen, aliase: [], pv_monat: 5985, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_169, name: Montabaur, aliase: [], pv_monat: 5850, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_142, name: Deggendorf, aliase: [], pv_monat: 5775, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_049, name: Neu-Ulm, aliase: [], pv_monat: 5760, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_201, name: Elmshorn, aliase: [], pv_monat: 5715, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_021, name: Rendsburg, aliase: [], pv_monat: 5640, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_022, name: Soltau, aliase: [], pv_monat: 5580, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_062, name: Norderstedt, aliase: [], pv_monat: 5505, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_170, name: Siegburg, aliase: [], pv_monat: 5370, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_156, name: Lahr, aliase: [], artikel: Lahr/Schwarzwald, pv_monat: 5205, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_037, name: Einbeck, aliase: [], pv_monat: 5130, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_199, name: Itzehoe, aliase: [], pv_monat: 5040, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_179, name: Dessau-Roßlau, aliase: [ Dessau ], pv_monat: 4920, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_194, name: Verden, aliase: [], artikel: Verden (Aller), pv_monat: 4650, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_023, name: Kitzingen, aliase: [], pv_monat: 4410, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_158, name: Weil am Rhein, aliase: [], pv_monat: 4410, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_024, name: Northeim, aliase: [], pv_monat: 4290, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_069, name: Duderstadt, aliase: [], pv_monat: 4275, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_202, name: Pinneberg, aliase: [], pv_monat: 4260, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_196, name: Peine, aliase: [], pv_monat: 4215, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_149, name: Zweibrücken, aliase: [], pv_monat: 4185, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_163, name: Leonberg, aliase: [], pv_monat: 3945, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_203, name: Bad Segeberg, aliase: [], pv_monat: 3945, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_064, name: Langenhagen, aliase: [], pv_monat: 3915, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_162, name: Sindelfingen, aliase: [], pv_monat: 3840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_151, name: Frankenthal, aliase: [], artikel: Frankenthal (Pfalz), pv_monat: 3795, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_148, name: Homburg, aliase: [], pv_monat: 3780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_046, name: Ellwangen (Jagst), aliase: [ Ellwangen ], pv_monat: 3705, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_042, name: Hammelburg, aliase: [], pv_monat: 3525, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_039, name: Melsungen, aliase: [], pv_monat: 3345, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_067, name: Bad Gandersheim, aliase: [], pv_monat: 3255, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_032, name: Walsrode, aliase: [], pv_monat: 3165, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_041, name: Bad Brückenau, aliase: [ Bad Bruckenau ], pv_monat: 3090, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_063, name: Garbsen, aliase: [], pv_monat: 3075, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_068, name: Osterode am Harz, aliase: [ Osterode ], pv_monat: 2985, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_052, name: Illertissen, aliase: [], pv_monat: 2805, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_056, name: Pfronten, aliase: [], pv_monat: 2790, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_031, name: Seevetal, aliase: [], pv_monat: 2565, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_040, name: Homberg (Efze), aliase: [ Homberg ], pv_monat: 2490, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_061, name: Henstedt-Ulzburg, aliase: [], pv_monat: 2460, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_044, name: Feuchtwangen, aliase: [], pv_monat: 2400, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_025, name: Hünfeld, aliase: [ Hunfeld ], pv_monat: 2370, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_034, name: Burgwedel, aliase: [], pv_monat: 2325, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_047, name: Giengen an der Brenz, aliase: [ Giengen ], pv_monat: 2295, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_066, name: Alfeld (Leine), aliase: [ Alfeld ], pv_monat: 2190, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_028, name: Quickborn, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_030, name: Bad Bramstedt, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_029, name: Kaltenkirchen, aliase: [], pv_monat: 1950, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_065, name: Sarstedt, aliase: [], pv_monat: 1935, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_026, name: Seesen, aliase: [], pv_monat: 1890, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_070, name: Baunatal, aliase: [], pv_monat: 1875, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_027, name: Bispingen, aliase: [], pv_monat: 1680, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_033, name: Bad Fallingbostel, aliase: [], pv_monat: 1635, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_055, name: Nesselwang, aliase: [], pv_monat: 1530, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_035, name: Laatzen, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_048, name: Langenau, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_060, name: Bordesholm, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_072, name: Werneck, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_057, name: Harrislee, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_050, name: Senden (Bayern), aliase: [ Senden ], pv_monat: 1185, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_058, name: Handewitt, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_053, name: Dietmannsried, aliase: [], pv_monat: 915, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_036, name: Bockenem, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_054, name: Oy-Mittelberg, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_059, name: Tarp, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.11_051, name: Vöhringen, aliase: [ Vohringen ], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.01.11_071, name: Schlitz, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.01.11_113, name: Oldenburg, aliase: [], pv_monat: 9000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_137, name: Hof, aliase: [], pv_monat: 6000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_159, name: Singen, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_165, name: Lindau, aliase: [], pv_monat: 6000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_188, name: Leer, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 03.01.11_200, name: Heide, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

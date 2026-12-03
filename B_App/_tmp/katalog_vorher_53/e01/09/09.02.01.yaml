@@ -1,0 +1,96 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 09.02.01
+edition: "01"
+gruppe: "09"
+untergruppe: "09.02"
+frage: Nenne eine bekannte Käsesorte aus der Käsetheke.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 09 Essen, Trinken & Supermarkt - prosirena verzija.xlsx#09.02
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Nenne eine bekannte Käsesorte aus der Käsetheke.
+antworten:
+  - { code: 09.02.01_001, name: Gouda, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_002, name: Emmentaler, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_003, name: Edamer, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_004, name: Butterkäse, aliase: [ Butterkase ], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_005, name: Bergkäse, aliase: [ Bergkase ], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_006, name: Camembert, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_007, name: Brie, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_008, name: Mozzarella, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_009, name: Feta, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_010, name: Parmesan, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_011, name: Cheddar, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_012, name: Tilsiter, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_013, name: Maasdamer, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_014, name: Gruyère, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_015, name: Appenzeller, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_016, name: Raclettekäse, aliase: [ Raclettekase ], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_017, name: Gorgonzola, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_018, name: Roquefort, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_019, name: Manchego, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_020, name: Pecorino, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_021, name: Ziegenkäse, aliase: [ Ziegenkase ], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_022, name: Schafskäse, aliase: [ Schafskase ], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_023, name: Frischkäse, aliase: [ Frischkase ], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_024, name: Limburger, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 09.02.01_025, name: Harzer Käse, aliase: [ Harzer Kase ], pv_monat: 256, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 09.02.01_026, name: Blauschimmelkäse, aliase: [ Blauschimmelkase ], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_027, name: Rotschmierkäse, aliase: [ Rotschmierkase ], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_028, name: Leerdammer, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_029, name: Havarti, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_030, name: Comté, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_031, name: Allgäuer Bergkäse, aliase: [ Allgauer Bergkase ], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_032, name: Allgäuer Emmentaler, aliase: [ Allgauer Emmentaler ], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_033, name: Alpkäse, aliase: [ Alpkase ], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_034, name: Schnittkäse, aliase: [ Schnittkase ], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_035, name: Hartkäse, aliase: [ Hartkase ], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_036, name: Weichkäse, aliase: [ Weichkase ], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_037, name: Schmelzkäse, aliase: [ Schmelzkase ], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_038, name: Räucherkäse, aliase: [ Raucherkase ], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_039, name: Pfefferkäse, aliase: [ Pfefferkase ], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_040, name: Kräuterkäse, aliase: [ Krauterkase ], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_041, name: Bärlauchkäse, aliase: [ Barlauchkase ], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_042, name: Bockshornkleekäse, aliase: [ Bockshornkleekase ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_043, name: Grana Padano, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_044, name: Provolone, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_045, name: Burrata, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_046, name: Ricotta, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_047, name: Mascarpone, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_048, name: Halloumi, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_049, name: Hirtenkäse, aliase: [ Hirtenkase ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_050, name: Scamorza, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_051, name: Taleggio, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_052, name: Fontina, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_053, name: Asiago, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_054, name: Munster, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_055, name: Reblochon, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_056, name: Chèvre, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_057, name: Saint Albray, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_058, name: Chaumes, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_059, name: Bavaria blu, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_060, name: Cambozola, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_061, name: Stilton, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_062, name: Danablu, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_063, name: Esrom, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_064, name: Romadur, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_065, name: Handkäse, aliase: [ Handkase ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_066, name: Kochkäse, aliase: [ Kochkase ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_067, name: Tête de Moine, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_068, name: Sbrinz, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_069, name: Old Amsterdam, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.02.01_070, name: Mimolette, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

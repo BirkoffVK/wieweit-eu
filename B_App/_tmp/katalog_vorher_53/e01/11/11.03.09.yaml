@@ -1,0 +1,92 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 11.03.09
+edition: "01"
+gruppe: "11"
+untergruppe: "11.03"
+frage: Nenne eine häufige Allergie beim Menschen.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 11 Gesundheit, Medizin & Körperpflege - prosirena verzija.xlsx#11.03
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne eine häufige Allergie beim Menschen.
+antworten:
+  - { code: 11.03.09_001, name: Heuschnupfen, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_002, name: Pollenallergie, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_003, name: Hausstauballergie, aliase: [ Hausstaubmilbenallergie, Milbenallergie ], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_004, name: Hausstaubmilbenallergie, aliase: [], pv_monat: 16541, status: Neaktivno, pv_quelle: rang }
+  - { code: 11.03.09_005, name: Tierhaarallergie, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_006, name: Katzenallergie, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_007, name: Hundeallergie, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_008, name: Nussallergie, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_009, name: Erdnussallergie, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_010, name: Milchallergie, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_011, name: Hühnereiallergie, aliase: [ Huhnereiallergie ], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_012, name: Fischallergie, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_013, name: Schalentierallergie, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_014, name: Sojaallergie, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_015, name: Weizenallergie, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_016, name: Sesamallergie, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_017, name: Insektengiftallergie, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_018, name: Bienengiftallergie, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_019, name: Wespengiftallergie, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_020, name: Latexallergie, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_021, name: Nickelallergie, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 11.03.09_022, name: Kontaktallergie, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_023, name: Schimmelpilzallergie, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_024, name: Penicillinallergie, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_025, name: Arzneimittelallergie, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_026, name: Duftstoffallergie, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 11.03.09_027, name: Gräserallergie, aliase: [ Graserallergie ], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_028, name: Birkenpollenallergie, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_029, name: Beifußpollenallergie, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_030, name: Kreuzallergie, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_031, name: Lebensmittelallergie, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_032, name: Nahrungsmittelallergie, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_033, name: Haselnussallergie, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_034, name: Walnussallergie, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_035, name: Mandelallergie, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_036, name: Apfelallergie, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_037, name: Erdbeerallergie, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_038, name: Kiwiallergie, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_039, name: Sellerieallergie, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_040, name: Senfallergie, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_041, name: Lupinenallergie, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_042, name: Glutenallergie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_043, name: Kuhmilchallergie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_044, name: Pferdehaarallergie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_045, name: Meerschweinchenallergie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_046, name: Vogelfederallergie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_047, name: Haselpollenallergie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_048, name: Erlenpollenallergie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_049, name: Ambrosiaallergie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_050, name: Roggenpollenallergie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_051, name: Sonnenallergie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_052, name: Kälteallergie, aliase: [ Kalteallergie ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_053, name: Kälteurtikaria, aliase: [ Kalteurtikaria ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_054, name: Wärmeallergie, aliase: [ Warmeallergie ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_055, name: Wasserallergie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_056, name: Pflasterallergie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_057, name: Chromallergie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_058, name: Kobaltallergie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_059, name: Haarfärbemittelallergie, aliase: [ Haarfarbemittelallergie ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_060, name: Kosmetikallergie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_061, name: Waschmittelallergie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_062, name: Schmerzmittelallergie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_063, name: Antibiotikaallergie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_064, name: Kontrastmittelallergie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_065, name: Hornissengiftallergie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.09_066, name: Mückenstichallergie, aliase: [ Muckenstichallergie ], pv_monat: 10, status: Aktivno, pv_quelle: rang }

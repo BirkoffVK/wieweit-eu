@@ -1,0 +1,100 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 21.03.12
+edition: "01"
+gruppe: "21"
+untergruppe: "21.03"
+frage: Nenne einen Pilz.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+status_katalog: Spremno
+quelle: 21 Pflanzen, Blumen & Pilze - prosirena verzija.xlsx#21.03
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 7
+frage_quelle: Nenne einen Pilz.
+entstanden:
+  aus: 21.03.05
+  prolaz: p1
+antworten:
+  - { code: 21.03.12_041, name: Fliegenpilz, aliase: [], pv_monat: 16815, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.03.12_030, name: Parasol, aliase: [], artikel: Gemeiner Riesenschirmling, pv_monat: 13800, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.12_029, name: Maronenröhrling, aliase: [], artikel: Maronen-Röhrling, pv_monat: 12330, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.12_022, name: Krause Glucke, aliase: [], pv_monat: 11700, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.12_046, name: Hallimasch, aliase: [], artikel: Hallimasche, pv_monat: 11700, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.03.12_050, name: Schopftintling, aliase: [], artikel: Schopf-Tintling, pv_monat: 10275, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.03.12_045, name: Butterpilz, aliase: [], pv_monat: 7755, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.03.12_024, name: Trüffel, aliase: [], pv_monat: 7110, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.12_020, name: Igelstachelbart, aliase: [ Löwenmähne, Pom-Pom ], artikel: Igel-Stachelbart, pv_monat: 6390, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.12_048, name: Pantherpilz, aliase: [], pv_monat: 6330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.03.12_058, name: Rotfußröhrling, aliase: [], artikel: Gemeiner Rotfußröhrling, pv_monat: 6315, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.03.12_018, name: Austernseitling, aliase: [], artikel: Austern-Seitling, pv_monat: 6015, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.12_051, name: Riesenbovist, aliase: [], pv_monat: 5445, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.03.12_028, name: Edelreizker, aliase: [], artikel: Edel-Reizker, pv_monat: 5085, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.12_012, name: Steinpilz, aliase: [], artikel: Gemeiner Steinpilz, pv_monat: 5040, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.12_043, name: Birkenpilz, aliase: [], artikel: Gemeiner Birkenpilz, pv_monat: 4860, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.03.12_056, name: Birkenporling, aliase: [], pv_monat: 4395, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.03.12_066, name: Wiesenchampignon, aliase: [], artikel: Wiesen-Champignon, pv_monat: 4350, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.03.12_055, name: Zunderschwamm, aliase: [], pv_monat: 4335, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.03.12_067, name: Satansröhrling, aliase: [], artikel: Satans-Röhrling, pv_monat: 4260, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.03.12_042, name: Champignon, aliase: [], artikel: Champignons, pv_monat: 4185, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.03.12_013, name: Pfifferling, aliase: [], artikel: Echter Pfifferling, pv_monat: 3960, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.12_014, name: Totentrompete, aliase: [], pv_monat: 3600, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.12_016, name: Shiitake, aliase: [], pv_monat: 3375, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.12_054, name: Schwefelporling, aliase: [], artikel: Gemeiner Schwefelporling, pv_monat: 3375, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.03.12_053, name: Judasohr, aliase: [ Mu-Err ], pv_monat: 3105, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.03.12_068, name: Gallenröhrling, aliase: [], artikel: Gemeiner Gallenröhrling, pv_monat: 3090, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.03.12_017, name: Kräuterseitling, aliase: [], artikel: Brauner Kräuter-Seitling, pv_monat: 3045, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.12_059, name: Ziegenlippe, aliase: [], pv_monat: 3030, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.03.12_027, name: Trompetenpfifferling, aliase: [], pv_monat: 3015, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.12_011, name: Kaiserling, aliase: [], pv_monat: 2895, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 21.03.12_026, name: Cordyceps, aliase: [ Raupenpilz ], pv_monat: 2670, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.12_008, name: Morchel, aliase: [], artikel: Morcheln, pv_monat: 2400, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.12_052, name: Bovist, aliase: [], pv_monat: 2325, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.03.12_063, name: Stinkmorchel, aliase: [], artikel: Gemeine Stinkmorchel, pv_monat: 2310, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.03.12_047, name: Knollenblätterpilz, aliase: [], artikel: Wulstlinge, pv_monat: 2235, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.03.12_023, name: Semmelstoppelpilz, aliase: [], artikel: Semmel-Stoppelpilz, pv_monat: 2100, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.12_071, name: Schimmelpilz, aliase: [ Schimmel ], artikel: Schimmelpilze, pv_monat: 1950, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.03.12_025, name: Maitake, aliase: [ Klapperschwamm ], artikel: Gemeiner Klapperschwamm, pv_monat: 1770, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.12_021, name: Enoki, aliase: [], artikel: Gemeiner Samtfußrübling, pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.12_060, name: Täubling, aliase: [], artikel: Täublinge, pv_monat: 1380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.03.12_064, name: Erdstern, aliase: [], artikel: Erdsterne, pv_monat: 1290, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.03.12_001, name: Weißer Trüffel, aliase: [ Alba-Trüffel ], artikel: Weiße Trüffel, pv_monat: 1245, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.12_004, name: Alba-Trüffel, aliase: [], artikel: Weiße Trüffel, pv_monat: 1245, pv_quelle: wiki, status: Neaktivno }
+  - { code: 21.03.12_062, name: Reizker, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.03.12_057, name: Hexenröhrling, aliase: [], artikel: Hexen-Röhrlinge, pv_monat: 1125, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.03.12_038, name: Bronzeröhrling, aliase: [], artikel: Bronze-Röhrling, pv_monat: 1065, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.12_005, name: Sommertrüffel, aliase: [], artikel: Sommer-Trüffel, pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.12_006, name: Burgundertrüffel, aliase: [], artikel: Sommer-Trüffel, pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.12_015, name: Matsutake, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.12_009, name: Speisemorchel, aliase: [], artikel: Speise-Morchel, pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.12_032, name: Shimeji, aliase: [], artikel: Holzraslinge, pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.12_065, name: Lorchel, aliase: [], artikel: Lorcheln, pv_monat: 735, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.03.12_037, name: Sommersteinpilz, aliase: [], artikel: Sommer-Steinpilz, pv_monat: 585, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.12_034, name: Pioppino, aliase: [], artikel: Südlicher Ackerling, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.12_033, name: Nameko, aliase: [], artikel: Japanisches Stockschwämmchen, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.12_007, name: Wintertrüffel, aliase: [], artikel: Winter-Trüffel, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.12_010, name: Spitzmorchel, aliase: [], pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.03.12_069, name: Schwefelkopf, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.03.12_002, name: Schwarzer Trüffel, aliase: [ Périgord-Trüffel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.03.12_003, name: Périgord-Trüffel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 21.03.12_019, name: Löwenmähne, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno, jackpot: true }
+  - { code: 21.03.12_031, name: Portobello, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 21.03.12_035, name: Schwarzer Knoblauch-Trüffel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.03.12_036, name: Bianchetto-Trüffel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.03.12_039, name: Weißtrüffel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 21.03.12_040, name: Schwarztrüffel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 21.03.12_044, name: Rotkappe, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 21.03.12_049, name: Stockschwamm, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 21.03.12_061, name: Ritterling, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 21.03.12_070, name: Hefe, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

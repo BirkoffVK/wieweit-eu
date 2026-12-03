@@ -1,0 +1,89 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 07.05.09
+edition: "01"
+gruppe: "07"
+untergruppe: "07.05"
+frage: Nenne einen Beruf in der Logistik oder Spedition.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 07 Berufe & Arbeitswelt - prosirena verzija.xlsx#07.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 7
+frage_quelle: Nenne einen Beruf in der Logistik oder Spedition.
+antworten:
+  - { code: 07.05.09_031, name: Kranführer, aliase: [ Kranfuhrer ], artikel: Kran, pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.09_013, name: Kommissionierer, aliase: [], artikel: Kommissionierung, pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.09_008, name: Disponent, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.09_057, name: Spediteur, aliase: [], artikel: Spedition, pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.09_006, name: Berufskraftfahrer, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.09_007, name: Lkw-Fahrer, aliase: [ Trucker, Brummifahrer ], artikel: Fernfahrer, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.09_050, name: Fernfahrer, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.09_048, name: Paketzusteller, aliase: [], artikel: Zusteller, pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.09_001, name: Speditionskaufmann, aliase: [ Kaufmann für Spedition und Logistikdienstleistung, Kaufmann fur Spedition und Logistikdienstleistung ], artikel: Kaufmann für Spedition und Logistikdienstleistung, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.09_002, name: Kaufmann für Spedition und Logistikdienstleistung, aliase: [ Kaufmann fur Spedition und Logistikdienstleistung ], pv_monat: 210, pv_quelle: wiki, status: Neaktivno }
+  - { code: 07.05.09_005, name: Fachkraft für Lagerlogistik, aliase: [ Fachkraft fur Lagerlogistik ], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.09_003, name: Logistiker, aliase: [], artikel: Logistikdienstleister, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.09_004, name: Lagerist, aliase: [], artikel: Fachlagerist, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.09_017, name: Frachtführer, aliase: [ Frachtfuhrer ], pv_monat: 150, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 07.05.09_021, name: Fachlagerist, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.09_052, name: Gefahrgutbeauftragter, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.09_033, name: Hafenarbeiter, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.09_034, name: Schiffsmakler, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.09_035, name: Schifffahrtskaufmann, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.09_040, name: Zollagent, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.09_059, name: Fahrer, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.09_036, name: Luftverkehrskaufmann, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.09_009, name: Fuhrparkmanager, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.09_010, name: Transportmanager, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.09_011, name: Zolldeklarant, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 07.05.09_012, name: Lagerleiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.09_014, name: Staplerfahrer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.09_015, name: Supply-Chain-Manager, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.09_016, name: Versandmitarbeiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.09_018, name: Kurierfahrer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.09_019, name: Logistikplaner, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.09_020, name: Tourenplaner, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.09_022, name: Lagerhelfer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.09_023, name: Lagerverwalter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.09_024, name: Lagermitarbeiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.09_025, name: Verpacker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.09_026, name: Warenannehmer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.09_027, name: Wareneingangsprüfer, aliase: [ Wareneingangsprufer ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.09_028, name: Warenausgangsmitarbeiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.09_029, name: Gabelstaplerfahrer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.09_030, name: Schubmaststaplerfahrer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.09_032, name: Containerkranführer, aliase: [ Containerkranfuhrer ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.09_037, name: Luftfrachtabfertiger, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.09_038, name: Seefrachtabfertiger, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.09_039, name: Zollsachbearbeiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.09_041, name: Import-Export-Sachbearbeiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.09_042, name: Logistikleiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.09_043, name: Logistikingenieur, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.09_044, name: Logistikcontroller, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.09_045, name: Materialdisponent, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.09_046, name: Bestandsmanager, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.09_047, name: Inventurhelfer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.09_049, name: Auslieferungsfahrer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.09_051, name: Gefahrgutfahrer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.09_053, name: Schwertransportfahrer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.09_054, name: Möbelpacker, aliase: [ Mobelpacker ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.05.09_055, name: Umzugshelfer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.09_056, name: Speditionsleiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.09_058, name: Lagerarbeiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 07.05.09_060, name: Lieferfahrer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 07.05.09_061, name: Transporteur, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 07.05.09_062, name: Packer, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 07.05.09_063, name: Kurier, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

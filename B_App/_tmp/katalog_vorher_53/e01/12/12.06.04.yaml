@@ -1,0 +1,84 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 12.06.04
+edition: "01"
+gruppe: "12"
+untergruppe: "12.06"
+frage: Nenne ein typisches Stück Arbeitskleidung im Handwerk oder in der Industrie.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 12 Kleidung, Schuhe & Mode - prosirena verzija.xlsx#12.06
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne ein typisches Stück Arbeitskleidung im Handwerk oder in der Industrie.
+antworten:
+  - { code: 12.06.04_001, name: Arbeitshose, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_002, name: Latzhose, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_003, name: Blaumann, aliase: [ Arbeitsanzug ], pv_monat: 20172, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 12.06.04_004, name: Arbeitsjacke, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_005, name: Warnweste, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_006, name: Sicherheitsschuhe, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_007, name: Schutzhelm, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_008, name: Arbeitshandschuhe, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_009, name: Schutzbrille, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_010, name: Gehörschutz, aliase: [ Gehorschutz ], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_011, name: Schnittschutzhose, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_012, name: Schweißerschürze, aliase: [ Schweisserschurze ], pv_monat: 3381, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 12.06.04_013, name: Schutzanzug, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_014, name: Arbeitskittel, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_015, name: Overall, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_016, name: Warnschutzjacke, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_017, name: Knieschoner, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_018, name: Schutzstiefel, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_019, name: Einwegoverall, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_020, name: Regenarbeitskleidung, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_021, name: Arbeitsweste, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_022, name: Werkzeugweste, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_023, name: Schürze, aliase: [ Schurze ], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_024, name: Sicherheitsweste, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_025, name: Bundhose, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_026, name: Zunfthose, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_027, name: Zunftweste, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_028, name: Zunftjacke, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_029, name: Malerhose, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_030, name: Maleranzug, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_031, name: Warnschutzhose, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_032, name: Warnschutzkleidung, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_033, name: Schnittschutzjacke, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_034, name: Schnittschutzstiefel, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_035, name: Stahlkappenschuhe, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_036, name: Sicherheitsstiefel, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_037, name: Gummistiefel, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_038, name: Bauhelm, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_039, name: Gesichtsschutz, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_040, name: Visier, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_041, name: Schweißerhelm, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_042, name: Atemschutzmaske, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_043, name: Feinstaubmaske, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_044, name: FFP2-Maske, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_045, name: Ohrstöpsel, aliase: [ Ohrstopsel ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_046, name: Kapselgehörschutz, aliase: [ Kapselgehorschutz ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_047, name: Werkzeuggürtel, aliase: [ Werkzeuggurtel ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_048, name: Nageltasche, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_049, name: Kniepolster, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_050, name: Funktionsshirt, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_051, name: Arbeitspullover, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_052, name: Arbeitsshorts, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_053, name: Softshelljacke Arbeit, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_054, name: Fleecejacke Arbeit, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_055, name: Thermohose Arbeit, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_056, name: Chemikalienschutzanzug, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_057, name: Hitzeschutzanzug, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.04_058, name: Kälteschutzanzug, aliase: [ Kalteschutzanzug ], pv_monat: 10, status: Aktivno, pv_quelle: rang }

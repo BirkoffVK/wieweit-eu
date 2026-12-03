@@ -20,33 +20,34 @@ freigabe: true
 status_katalog: Spremno
 quelle: 18 Fußball – Vereine, Stadien & Legenden - prosirena verzija.xlsx#18.06
 stand: 2026-11-27
-pv_zeitraum: null
+pv_zeitraum: 60 dana do 2026-12-02
 leichtigkeit: 8
 frage_quelle: Nenne eine Markierung oder Linie auf dem Fußballspielfeld.
 antworten:
-  - { code: 18.06.05_001, name: Mittellinie, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
-  - { code: 18.06.05_002, name: Mittelkreis, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
-  - { code: 18.06.05_003, name: Anstoßpunkt, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
-  - { code: 18.06.05_004, name: Seitenlinie, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
-  - { code: 18.06.05_005, name: Torlinie, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
-  - { code: 18.06.05_006, name: Grundlinie, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
-  - { code: 18.06.05_007, name: Torauslinie, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
-  - { code: 18.06.05_008, name: Strafraum, aliase: [ Sechzehnmeterraum, Sechzehner ], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
-  - { code: 18.06.05_009, name: Strafraumlinie, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
-  - { code: 18.06.05_010, name: Torraum, aliase: [ Fünfmeterraum, Fünfer ], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
-  - { code: 18.06.05_011, name: Torraumlinie, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
-  - { code: 18.06.05_012, name: Elfmeterpunkt, aliase: [ Strafstoßmarke ], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
-  - { code: 18.06.05_013, name: Strafstoßmarke, aliase: [], pv_monat: 2773, status: Neaktivno, pv_quelle: rang }
-  - { code: 18.06.05_014, name: Elfmeterbogen, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang, jackpot: true }
-  - { code: 18.06.05_015, name: Eckviertelkreis, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
-  - { code: 18.06.05_016, name: Eckfahne, aliase: [], pv_monat: 1529, status: Neaktivno, pv_quelle: rang }
-  - { code: 18.06.05_017, name: Strafraumecke, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang, jackpot: true }
-  - { code: 18.06.05_018, name: Torpfosten, aliase: [], pv_monat: 1028, status: Neaktivno, pv_quelle: rang }
-  - { code: 18.06.05_019, name: Fünfmeterraum, aliase: [], pv_monat: 843, status: Neaktivno, pv_quelle: rang }
-  - { code: 18.06.05_020, name: Sechzehnmeterraum, aliase: [], pv_monat: 691, status: Neaktivno, pv_quelle: rang }
-  - { code: 18.06.05_021, name: Seitenauslinie, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
-  - { code: 18.06.05_022, name: Coachingzone, aliase: [ Technischer Bereich ], pv_monat: 465, status: Aktivno, pv_quelle: rang }
-  - { code: 18.06.05_023, name: Eckmarkierung, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
-  - { code: 18.06.05_024, name: Außenlinie, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
-  - { code: 18.06.05_025, name: Teilkreis, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
-  - { code: 18.06.05_026, name: "9,15-Meter-Markierung", aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 18.06.05_008, name: Strafraum, aliase: [ Sechzehnmeterraum, Sechzehner ], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.05_012, name: Elfmeterpunkt, aliase: [ Strafstoßmarke ], artikel: Strafstoß, pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.05_010, name: Torraum, aliase: [ Fünfmeterraum, Fünfer ], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.05_019, name: Fünfmeterraum, aliase: [], artikel: Torraum, pv_monat: 210, pv_quelle: wiki, status: Neaktivno }
+  - { code: 18.06.05_027, name: Mittelpunkt, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.06.05_016, name: Eckfahne, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Neaktivno }
+  - { code: 18.06.05_022, name: Coachingzone, aliase: [ Technischer Bereich ], artikel: Technische Zone, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.05_025, name: Teilkreis, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.05_005, name: Torlinie, aliase: [], artikel: Liste der Torspielarten, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.06.05_001, name: Mittellinie, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 18.06.05_002, name: Mittelkreis, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.06.05_003, name: Anstoßpunkt, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.06.05_004, name: Seitenlinie, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 18.06.05_006, name: Grundlinie, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 18.06.05_007, name: Torauslinie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.06.05_009, name: Strafraumlinie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.06.05_011, name: Torraumlinie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.06.05_013, name: Strafstoßmarke, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 18.06.05_014, name: Elfmeterbogen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 18.06.05_015, name: Eckviertelkreis, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.06.05_017, name: Strafraumecke, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 18.06.05_018, name: Torpfosten, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 18.06.05_020, name: Sechzehnmeterraum, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 18.06.05_021, name: Seitenauslinie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.06.05_023, name: Eckmarkierung, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.06.05_024, name: Außenlinie, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.06.05_026, name: "9,15-Meter-Markierung", aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }

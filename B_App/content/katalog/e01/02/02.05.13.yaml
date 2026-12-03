@@ -1,0 +1,223 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 02.05.13
+edition: "01"
+gruppe: "02"
+untergruppe: "02.05"
+frage: Nenne einen See in Europa.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 02 DACH-Nachbarn & Europa - prosirena verzija.xlsx#02.05
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne einen See in Europa.
+entstanden:
+  aus: 02.05.05
+  prolaz: p1
+antworten:
+  - { code: 02.05.13_001, name: Bodensee, aliase: [], pv_monat: 27675, pv_quelle: wiki, status: Neaktivno }
+  - { code: 02.05.13_002, name: Gardasee, aliase: [], pv_monat: 17565, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_003, name: Lago Maggiore, aliase: [], pv_monat: 11805, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_004, name: Comer See, aliase: [], pv_monat: 7515, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_005, name: Balaton, aliase: [ Plattensee ], pv_monat: 7215, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.05.13_092, name: Starnberger See, aliase: [], pv_monat: 7050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_034, name: Neusiedler See, aliase: [], pv_monat: 6855, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_096, name: Königssee, aliase: [], pv_monat: 6450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_108, name: Edersee, aliase: [], pv_monat: 5715, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_098, name: Steinhuder Meer, aliase: [], pv_monat: 5580, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_006, name: Loch Ness, aliase: [], pv_monat: 5445, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.05.13_007, name: Vierwaldstättersee, aliase: [ Vierwaldstattersee ], pv_monat: 5370, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_140, name: Scharmützelsee, aliase: [], pv_monat: 5340, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_008, name: Genfersee, aliase: [], pv_monat: 4965, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_148, name: Laacher See, aliase: [], pv_monat: 4635, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_091, name: Chiemsee, aliase: [], pv_monat: 4455, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_043, name: Achensee, aliase: [], pv_monat: 4380, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_094, name: Ammersee, aliase: [], pv_monat: 4365, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_101, name: Walchensee, aliase: [], pv_monat: 4275, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_009, name: Ladogasee, aliase: [], pv_monat: 4245, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_010, name: Ohridsee, aliase: [], pv_monat: 4215, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_085, name: Reschensee, aliase: [], pv_monat: 4140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_086, name: Pragser Wildsee, aliase: [], pv_monat: 3915, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_011, name: Lago d'Iseo, aliase: [], artikel: Iseosee, pv_monat: 3825, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_103, name: Eibsee, aliase: [], pv_monat: 3645, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_093, name: Müritz, aliase: [], pv_monat: 3570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_012, name: Zürichsee, aliase: [ Zurichsee ], pv_monat: 3375, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_095, name: Tegernsee, aliase: [], pv_monat: 3300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_035, name: Attersee, aliase: [], pv_monat: 3165, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_037, name: Wörthersee, aliase: [ Worthersee ], pv_monat: 2925, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_039, name: Wolfgangsee, aliase: [], pv_monat: 2895, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_153, name: Forggensee, aliase: [], pv_monat: 2670, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_013, name: Lago Trasimeno, aliase: [], artikel: Trasimenischer See, pv_monat: 2625, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_038, name: Mondsee, aliase: [], pv_monat: 2430, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_014, name: Vänern, aliase: [ Vanern ], pv_monat: 2415, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_015, name: Skutarisee, aliase: [], pv_monat: 2385, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_016, name: Luganersee, aliase: [], pv_monat: 2355, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_143, name: Dümmer, aliase: [ Dümmer See ], pv_monat: 2310, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_142, name: Geiseltalsee, aliase: [], pv_monat: 2265, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_099, name: Titisee, aliase: [], pv_monat: 2250, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_063, name: Lipno-Stausee, aliase: [], artikel: Stausee Lipno, pv_monat: 2205, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_036, name: Traunsee, aliase: [], pv_monat: 2085, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_118, name: Oeschinensee, aliase: [], pv_monat: 2085, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_055, name: Lago d'Orta, aliase: [], artikel: Ortasee, pv_monat: 2025, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_062, name: Plitvicer Seen, aliase: [], artikel: Nationalpark Plitvicer Seen, pv_monat: 1860, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_017, name: Lago di Bolsena, aliase: [], artikel: Bolsenasee, pv_monat: 1755, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_149, name: Bostalsee, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_060, name: Bleder See, aliase: [], pv_monat: 1635, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_144, name: Zwischenahner Meer, aliase: [], pv_monat: 1620, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_047, name: Walensee, aliase: [], pv_monat: 1605, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_018, name: Thunersee, aliase: [], pv_monat: 1575, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_019, name: Loch Lomond, aliase: [], pv_monat: 1545, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_102, name: Schluchsee, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_040, name: Millstätter See, aliase: [ Millstatter See ], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_147, name: Rursee, aliase: [], artikel: Rurtalsperre, pv_monat: 1395, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_089, name: Kalterer See, aliase: [], pv_monat: 1275, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_020, name: Neuenburgersee, aliase: [], pv_monat: 1245, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_114, name: Misurinasee, aliase: [ Lago di Misurina ], pv_monat: 1245, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_088, name: Toplitzsee, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_021, name: Brienzersee, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_042, name: Hallstätter See, aliase: [ Hallstatter See ], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_105, name: Müggelsee, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_135, name: Schaalsee, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_138, name: Tollensesee, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_175, name: Hévízer See, aliase: [ Hévíz ], artikel: Hévíz, pv_monat: 1140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_146, name: Biggesee, aliase: [], artikel: Biggetalsperre, pv_monat: 1110, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_022, name: Onegasee, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_023, name: Vättern, aliase: [ Vattern ], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_107, name: Staffelsee, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_125, name: Lünersee, aliase: [], pv_monat: 1035, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_024, name: Lac d'Annecy, aliase: [], artikel: Lac d’Annecy, pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_041, name: Ossiacher See, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_154, name: Schliersee, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_025, name: Peipussee, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_097, name: Schweriner See, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_113, name: Lago di Molveno, aliase: [], pv_monat: 945, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_026, name: Mälaren, aliase: [ Malaren ], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_106, name: Kochelsee, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_151, name: Werbellinsee, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_141, name: Senftenberger See, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_150, name: Stechlinsee, aliase: [ Großer Stechlinsee ], artikel: Großer Stechlinsee, pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_139, name: Fleesensee, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_100, name: Plöner See, aliase: [], artikel: Großer Plöner See, pv_monat: 825, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_083, name: Klopeiner See, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_084, name: Fuschlsee, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_123, name: Caumasee, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_075, name: Ilmensee, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_027, name: Lago di Bracciano, aliase: [], artikel: Braccianosee, pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_046, name: Zugersee, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_028, name: Prespasee, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_082, name: Faaker See, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_056, name: Lago di Ledro, aliase: [], artikel: Ledrosee, pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_045, name: Bielersee, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_029, name: Saimaa, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_050, name: Hallwilersee, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_185, name: Lac du Der, aliase: [], artikel: Lac du Der-Chantecoq, pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_030, name: Lough Neagh, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_090, name: Karersee, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_111, name: Albaner See, aliase: [ Lago Albano ], pv_monat: 615, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_128, name: Altausseer See, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_130, name: Wallersee, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_134, name: Haldensee, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_057, name: Lago di Caldonazzo, aliase: [], artikel: Caldonazzosee, pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_049, name: Sempachersee, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_136, name: Kummerower See, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_054, name: Lac de Sainte-Croix, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_115, name: Silsersee, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_129, name: Irrsee, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_194, name: Jökulsárlón, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_132, name: Erlaufsee, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_031, name: Inarijärvi, aliase: [ Inarijarvi ], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_079, name: Windermere, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_126, name: Heiterwanger See, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_152, name: Tegeler See, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_052, name: Lac du Bourget, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_183, name: Alqueva-Stausee, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_193, name: Mývatn, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_069, name: Mjøsa, aliase: [ Mjosa ], pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_048, name: Murtensee, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_116, name: Silvaplanersee, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_121, name: Ägerisee, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_064, name: Śniardwy, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_068, name: Siljan, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_109, name: Lago di Varese, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_133, name: Lunzer See, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_184, name: Lac de Gérardmer, aliase: [ Gérardmer ], pv_monat: 285, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_053, name: Lac de Serre-Ponçon, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_112, name: Lago di Nemi, aliase: [], artikel: Nemisee, pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_117, name: St. Moritzersee, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_119, name: Lauerzersee, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_120, name: Sarnersee, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_122, name: Lac de Joux, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_169, name: Seligersee, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_032, name: Lough Corrib, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_131, name: Obertrumer See, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_059, name: Theiß-See, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_177, name: Kerkini-See, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_033, name: Päijänne, aliase: [ Paijanne ], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_110, name: Lago di Vico, aliase: [], artikel: Vicosee, pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_163, name: Torneträsk, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_181, name: See von Banyoles, aliase: [ Banyoles ], artikel: Banyoles, pv_monat: 150, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_065, name: Mamry, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_067, name: Storsjön, aliase: [ Storsjon ], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_080, name: Þingvallavatn, aliase: [ Thingvallavatn ], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_159, name: Loch Awe, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_160, name: Lough Erne, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_168, name: Narotsch, aliase: [], artikel: Naratsch, pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_171, name: Dojransee, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_176, name: Trichonida-See, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_188, name: Lac d'Aiguebelette, aliase: [], artikel: Lac d’Aiguebelette, pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_190, name: Lac de Grand-Lieu, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_066, name: Hjälmaren, aliase: [ Hjalmaren ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_071, name: Femund, aliase: [], artikel: Femundsee, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_072, name: Oulujärvi, aliase: [ Oulujarvi ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_073, name: Pielinen, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_156, name: Derwentwater, aliase: [], artikel: Derwent Water, pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_158, name: Loch Tay, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_161, name: Lough Ree, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_170, name: Vransko jezero, aliase: [], artikel: Naturpark Vraner See, pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_070, name: Røssvatnet, aliase: [ Rossvatnet ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_074, name: Kallavesi, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_077, name: Wygosero, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.13_155, name: Ullswater, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_157, name: Coniston Water, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_162, name: Lough Mask, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_164, name: Randsfjorden, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_165, name: Tyrifjorden, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_167, name: Wigry, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_178, name: Vegoritida-See, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_179, name: Kastoria-See, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_186, name: Lac de Vassivière, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_191, name: Näsijärvi, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_166, name: Lubāns, aliase: [], artikel: Lubān-See, pv_monat: 0, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_044, name: Zeller See, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.05.13_051, name: Greifensee, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.05.13_058, name: Velencesee, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 02.05.13_061, name: Bohinjer See, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 02.05.13_076, name: Weißer See, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.05.13_078, name: Lough Derg, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.05.13_081, name: Weißensee, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_087, name: Plansee, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_104, name: Wannsee, aliase: [], pv_monat: 6000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_124, name: Blausee, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_127, name: Grundlsee, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_137, name: Plauer See, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_145, name: Möhnesee, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_172, name: Snagov-See, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_173, name: Roter See, aliase: [ Lacul Roșu ], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_174, name: Sankt-Anna-See, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_180, name: Sanabria-See, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_182, name: Albufera, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_187, name: Lac de Paladru, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_189, name: Lac de Guerlédan, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 02.05.13_192, name: Pyhäjärvi, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

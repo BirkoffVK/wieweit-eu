@@ -1,0 +1,76 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 19.06.05
+edition: "01"
+gruppe: "19"
+untergruppe: "19.06"
+frage: Nenne ein berühmtes Radrennen.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 19 Sportarten, Olympia & Wettkämpfe - prosirena verzija.xlsx#19.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 7
+frage_quelle: Nenne ein berühmtes Radrennen.
+antworten:
+  - { code: 19.06.05_001, name: Tour de France, aliase: [], pv_monat: 3390, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_046, name: Race Across America, aliase: [ RAAM ], pv_monat: 2625, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_004, name: Paris–Roubaix, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_045, name: Sechstagerennen, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_005, name: Flandern-Rundfahrt, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_044, name: Friedensfahrt, aliase: [], artikel: Internationale Friedensfahrt, pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_007, name: Lüttich–Bastogne–Lüttich, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_002, name: Giro d’Italia, aliase: [ Giro ], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_006, name: Mailand–Sanremo, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_008, name: Il Lombardia, aliase: [], artikel: Lombardei-Rundfahrt, pv_monat: 525, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_013, name: Strade Bianche, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_003, name: Vuelta a España, aliase: [ Vuelta ], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_049, name: L'Eroica, aliase: [], artikel: L’Eroica, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_033, name: Tour de France Femmes, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_009, name: Amstel Gold Race, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_047, name: Ötztaler Radmarathon, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_027, name: Eschborn–Frankfurt, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_010, name: La Flèche Wallonne, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_015, name: Tour de Suisse, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_017, name: Deutschland Tour, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_026, name: Rund um Köln, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_012, name: Gent–Wevelgem, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_018, name: Paris–Nizza, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_024, name: Omloop Het Nieuwsblad, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_028, name: Cyclassics Hamburg, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_039, name: Münsterland Giro, aliase: [], artikel: Sparkassen Münsterland GIRO, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_032, name: Cape Epic, aliase: [], pv_monat: 105, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 19.06.05_019, name: Tirreno–Adriatico, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_020, name: Tour Down Under, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_048, name: Rad am Ring, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_016, name: Tour de Romandie, aliase: [], pv_monat: 75, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_014, name: Critérium du Dauphiné, aliase: [], artikel: Tour Auvergne-Rhône-Alpes, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_025, name: Dwars door Vlaanderen, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_031, name: Unbound Gravel, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 19.06.05_035, name: Paris–Tours, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_040, name: Österreich-Rundfahrt, aliase: [ Tour of Austria ], artikel: Tour of Austria, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_043, name: Tour of the Alps, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_023, name: Tour de Pologne, aliase: [], artikel: Polen-Rundfahrt, pv_monat: 45, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_021, name: Volta a Catalunya, aliase: [], artikel: Katalonien-Rundfahrt, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_022, name: Baskenland-Rundfahrt, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_034, name: Clásica San Sebastián, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_036, name: Scheldeprijs, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_037, name: Kuurne–Brüssel–Kuurne, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_038, name: Pfeil von Brabant, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_041, name: Tour of Britain, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_042, name: UAE Tour, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.05_011, name: E3 Saxo Classic, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.06.05_029, name: UCI-Straßen-Weltmeisterschaft, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.06.05_030, name: Olympisches Straßenrennen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.06.05_050, name: Bretagne Classic, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }

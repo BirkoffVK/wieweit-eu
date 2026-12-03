@@ -1,0 +1,88 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 16.01.05
+edition: "01"
+gruppe: "16"
+untergruppe: "16.01"
+frage: Nenne eine App zum Bezahlen oder für Online-Banking.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 16 Digitales, Internet & Gaming - prosirena verzija.xlsx#16.01
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne eine App zum Bezahlen oder für Online-Banking.
+antworten:
+  - { code: 16.01.05_001, name: PayPal, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_002, name: Google Wallet, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_003, name: Apple Wallet, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_004, name: Apple Pay, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_005, name: Google Pay, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_006, name: Samsung Wallet, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_007, name: Revolut, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_008, name: N26, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_009, name: Wise, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_010, name: Sparkasse, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_011, name: S-pushTAN, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_012, name: VR Banking App, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_013, name: ING Banking to go, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_014, name: DKB, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_015, name: comdirect, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_016, name: Postbank, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_017, name: Deutsche Bank Mobile, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_018, name: Commerzbank, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_019, name: Consorsbank, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_020, name: Trade Republic, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_021, name: bunq, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_022, name: Tomorrow, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_023, name: C24 Bank, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_024, name: Monese, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_025, name: Klarna, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_026, name: Curve, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_027, name: Twint, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 16.01.05_028, name: George, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 16.01.05_029, name: Raiffeisen ELBA, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_030, name: UBS Mobile Banking, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_031, name: ZKB Mobile Banking, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_032, name: Banking4, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_033, name: Wero, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_034, name: Bluecode, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_035, name: Payback Pay, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_036, name: Samsung Pay, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_037, name: Garmin Pay, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_038, name: Scalable Capital, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_039, name: Targobank, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_040, name: Santander, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_041, name: HypoVereinsbank, aliase: [ HVB ], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_042, name: SpardaBanking, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_043, name: Norisbank, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_044, name: 1822direkt, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_045, name: GLS Bank, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_046, name: Triodos Bank, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_047, name: Vivid Money, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_048, name: SumUp, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_049, name: Skrill, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_050, name: Neteller, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_051, name: Paysafecard, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_052, name: Venmo, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_053, name: Cash App, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_054, name: Alipay, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_055, name: WeChat Pay, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_056, name: Finanzguru, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_057, name: Outbank, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_058, name: StarMoney, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_059, name: PostFinance, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_060, name: Neon, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_061, name: Yuh, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.05_062, name: BAWAG, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

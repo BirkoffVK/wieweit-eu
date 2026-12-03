@@ -1,0 +1,81 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 04.06.08
+edition: "01"
+gruppe: "04"
+untergruppe: "04.06"
+frage: Nenne einen bekannten Schifffahrtskanal in Deutschland.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 04 Seen, Berge & Natur - prosirena verzija.xlsx#04.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 4
+frage_quelle: Nenne einen bekannten Schifffahrtskanal in Deutschland.
+antworten:
+  - { code: 04.06.08_001, name: Nord-Ostsee-Kanal, aliase: [ NOK, Kiel-Kanal ], pv_monat: 11535, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_002, name: Mittellandkanal, aliase: [], pv_monat: 7875, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_003, name: Main-Donau-Kanal, aliase: [ Rhein-Main-Donau-Kanal ], pv_monat: 7410, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_004, name: Dortmund-Ems-Kanal, aliase: [], pv_monat: 3030, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_042, name: Ludwig-Donau-Main-Kanal, aliase: [], pv_monat: 2010, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_014, name: Landwehrkanal, aliase: [], pv_monat: 1560, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 04.06.08_008, name: Elbe-Seitenkanal, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_013, name: Teltowkanal, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_005, name: Rhein-Herne-Kanal, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_009, name: Elbe-Lübeck-Kanal, aliase: [ Elbe-Lubeck-Kanal ], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_020, name: Ems-Jade-Kanal, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_055, name: Müritz-Elde-Wasserstraße, aliase: [ Muritz-Elde-Wasserstrasse ], artikel: Elde, pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_012, name: Küstenkanal, aliase: [ Kustenkanal ], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_007, name: Datteln-Hamm-Kanal, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_027, name: Elbe-Havel-Kanal, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_010, name: Oder-Havel-Kanal, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_006, name: Wesel-Datteln-Kanal, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_021, name: Finowkanal, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 04.06.08_015, name: Berlin-Spandauer Schifffahrtskanal, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_011, name: Oder-Spree-Kanal, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_016, name: Havelkanal, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_043, name: Saarkanal, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_025, name: Stör-Wasserstraße, aliase: [ Stor-Wasserstrasse ], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_049, name: Bederkesa-Geeste-Kanal, aliase: [], artikel: Elbe-Weser-Schifffahrtsweg, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_018, name: Stichkanal Salzgitter, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_029, name: Stichkanal Osnabrück, aliase: [ Stichkanal Osnabruck ], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_047, name: Elisabethfehnkanal, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_050, name: Hadler Kanal, aliase: [], artikel: Hadelner Kanal, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_026, name: Spree-Oder-Wasserstraße, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_031, name: Sacrow-Paretzer Kanal, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_032, name: Neuköllner Schifffahrtskanal, aliase: [ Neukollner Schifffahrtskanal ], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_033, name: Britzer Verbindungskanal, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_044, name: Ems-Vechte-Kanal, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_052, name: Gieselaukanal, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_019, name: Stichkanal Hannover-Linden, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_023, name: Müritz-Havel-Wasserstraße, aliase: [ Muritz-Havel-Wasserstrasse ], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_028, name: Stichkanal Hildesheim, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_045, name: Nordhorn-Almelo-Kanal, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_048, name: Hunte-Ems-Kanal, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_022, name: Dahme-Umflutkanal, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_024, name: Obere Havel-Wasserstraße, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_034, name: Westhafenkanal, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_036, name: Griebnitzkanal, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_037, name: Silokanal, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_046, name: Süd-Nord-Kanal, aliase: [ Sud-Nord-Kanal ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_051, name: Oste-Hamme-Kanal, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_035, name: Charlottenburger Verbindungskanal, aliase: [], pv_monat: 45, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_017, name: Rothenseer Verbindungskanal, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_030, name: Stichkanal Misburg, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_038, name: Werbellinkanal, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_039, name: Vosskanal, aliase: [], artikel: Voßkanal, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_040, name: Malzer Kanal, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_041, name: Ruppiner Kanal, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_053, name: Achterwehrer Schifffahrtskanal, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.08_054, name: Peenekanal, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }

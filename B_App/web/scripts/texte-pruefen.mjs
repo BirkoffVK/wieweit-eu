@@ -90,12 +90,22 @@ if (fs.existsSync(ADMIN)) {
 }
 
 const texteDir = path.join(WEB, "texte");
-const de = JSON.parse(fs.readFileSync(path.join(texteDir, "de-DE.json"), "utf8"));
+const adminDir = path.join(WEB, "texte-admin"); // 45-03j: ključevi admin.* odvojeni od igre
+const deIgra = JSON.parse(fs.readFileSync(path.join(texteDir, "de-DE.json"), "utf8"));
+const deAdmin = JSON.parse(fs.readFileSync(path.join(adminDir, "de-DE.json"), "utf8"));
+const de = { ...deIgra, ...deAdmin };
 const nekoristeni = Object.keys(de).filter((k) => !koristeni.has(k) && !DINAMICKI.some((p) => k.startsWith(p)));
 const visak = [];
 for (const f of fs.readdirSync(texteDir).filter((f) => f.endsWith(".json") && f !== "de-DE.json")) {
   const j = JSON.parse(fs.readFileSync(path.join(texteDir, f), "utf8"));
-  for (const k of Object.keys(j)) if (!(k in de) && !k.startsWith("_")) visak.push(`${f}: ${k}`); // _basis (44-01): osnova datoteke „samo razlike“
+  for (const k of Object.keys(j)) if (!(k in deIgra) && !k.startsWith("_")) visak.push(`${f}: ${k}`); // _basis (44-01): osnova datoteke „samo razlike“
+}
+// 45-03j: datoteke igre bez admin.*, datoteke admina samo admin.* (i samo ključevi iz texte-admin/de-DE.json)
+for (const k of Object.keys(deIgra)) if (k.startsWith("admin.")) visak.push(`de-DE.json: ${k} – pripada u texte-admin/`);
+for (const k of Object.keys(deAdmin)) if (!k.startsWith("admin.")) visak.push(`texte-admin/de-DE.json: ${k} – pripada u texte/`);
+for (const f of fs.readdirSync(adminDir).filter((f) => f.endsWith(".json") && f !== "de-DE.json")) {
+  const j = JSON.parse(fs.readFileSync(path.join(adminDir, f), "utf8"));
+  for (const k of Object.keys(j)) if (!(k in deAdmin) && !k.startsWith("_")) visak.push(`texte-admin/${f}: ${k}`);
 }
 
 // 4) sadržaj: svako vozilo (regeln.yaml) mora imati tekst u de-DE (tekst po id-u)
@@ -107,7 +117,7 @@ for (const red of fs.readFileSync(path.join(CONTENT, "regeln.yaml"), "utf8").spl
 }
 // Erfolge (37-06): nazivi i tekstovi žive u bazi (admin → Erfolge), ne u datoteci jezika
 
-console.log(`Tekstova u de-DE.json: ${Object.keys(de).length}`);
+console.log(`Tekstova u de-DE.json: ${Object.keys(deIgra).length} igra + ${Object.keys(deAdmin).length} admin`);
 if (nalazi.length) console.log(`\nMoguć tekst u kodu (${nalazi.length}):\n  ` + nalazi.join("\n  "));
 if (nekoristeni.length) console.log(`\nNekorišteni ključevi (${nekoristeni.length}):\n  ` + nekoristeni.join("\n  "));
 if (sadrzaj.length) console.log(`\nSadržaj bez teksta u de-DE (${sadrzaj.length}) – dodati u texte/de-DE.json:\n  ` + sadrzaj.join("\n  "));

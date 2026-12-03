@@ -1,0 +1,111 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 04.06.07
+edition: "01"
+gruppe: "04"
+untergruppe: "04.06"
+frage: Nenne einen Fluss in Baden-Württemberg.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 04 Seen, Berge & Natur - prosirena verzija.xlsx#04.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 6
+frage_quelle: Nenne einen Fluss in Baden-Württemberg.
+antworten:
+  - { code: 04.06.07_003, name: Donau, aliase: [], pv_monat: 30030, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.07_001, name: Rhein, aliase: [], pv_monat: 29325, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.07_004, name: Main, aliase: [], pv_monat: 8370, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.07_002, name: Neckar, aliase: [], pv_monat: 6600, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.07_043, name: Aare, aliase: [], pv_monat: 4965, pv_quelle: wiki, status: Neaktivno }
+  - { code: 04.06.07_016, name: Nagold, aliase: [], pv_monat: 3765, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.07_025, name: Breg, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 04.06.07_027, name: Tauber, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.07_007, name: Jagst, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.07_012, name: Dreisam, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.07_005, name: Enz, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.07_019, name: Rems, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.07_026, name: Brigach, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 04.06.07_042, name: Wutach, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.07_022, name: Aitrach, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.07_037, name: Seckach, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.07_021, name: Argen, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.07_023, name: Riß, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.07_020, name: Schussen, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.07_031, name: Erms, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.07_015, name: Pfinz, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.07_030, name: Echaz, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.07_024, name: Lauchert, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.07_032, name: Körsch, aliase: [ Korsch ], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.07_010, name: Acher, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.07_040, name: Kraichbach, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.07_038, name: Zaber, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.06.07_006, name: Kocher, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.06.07_008, name: Murg, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.06.07_009, name: Kinzig, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.06.07_011, name: Elz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.06.07_013, name: Wiese, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.06.07_014, name: Alb, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.06.07_017, name: Würm, aliase: [ Wurm ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.06.07_018, name: Fils, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.06.07_028, name: Bühler, aliase: [ Buhler ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.06.07_029, name: Lauter, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.06.07_033, name: Glems, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.06.07_034, name: Eyach, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.06.07_035, name: Glatt, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.06.07_036, name: Ablach, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.06.07_039, name: Sulm, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.06.07_041, name: Kander, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.06.07_044, name: Iller, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_045, name: Blau, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_046, name: Brenz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_047, name: Lone, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_048, name: Schmiech, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_049, name: Ostrach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_050, name: Rot, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_051, name: Rotach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_052, name: Seefelder Aach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_053, name: Radolfzeller Aach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_054, name: Stockacher Aach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_055, name: Rench, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_056, name: Schutter, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_057, name: Gutach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_058, name: Wolf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_059, name: Kleine Kinzig, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_060, name: Bleichbach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_061, name: Glotter, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_062, name: Neumagen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_063, name: Möhlin, aliase: [ Mohlin ], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_064, name: Wehra, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_065, name: Murg (Südschwarzwald), aliase: [ Murg (Sudschwarzwald) ], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_066, name: Schlücht, aliase: [ Schlucht ], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_067, name: Steina, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_068, name: Mettma, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_069, name: Eschach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_070, name: Prim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_071, name: Schlichem, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_072, name: Starzel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_073, name: Steinlach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_074, name: Ammer, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_075, name: Aich, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_076, name: Murr, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_077, name: Bottwar, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_078, name: Schozach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_079, name: Lein, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_080, name: Brettach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_081, name: Ohrn, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_082, name: Elsenz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_083, name: Schwarzbach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_084, name: Weschnitz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 04.06.07_085, name: Gersprenz, aliase: [], pv_monat: null, status: Aktivno }

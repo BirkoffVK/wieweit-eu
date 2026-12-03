@@ -1,0 +1,92 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 23.02.01
+edition: "01"
+gruppe: "23"
+untergruppe: "23.02"
+frage: Nenne eine historische Epoche der Menschheitsgeschichte.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 23 Politik & Geschichte - prosirena verzija.xlsx#23.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne eine historische Epoche der Menschheitsgeschichte.
+antworten:
+  - { code: 23.02.01_053, name: Napoleonische Zeit, aliase: [], artikel: Napoleon Bonaparte, pv_monat: 61725, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.01_051, name: Römerzeit, aliase: [], artikel: Römisches Reich, pv_monat: 29400, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.01_029, name: Weimarer Republik, aliase: [], pv_monat: 27675, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_012, name: Mittelalter, aliase: [], pv_monat: 15405, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_013, name: Renaissance, aliase: [], pv_monat: 14040, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_015, name: Barock, aliase: [], pv_monat: 11580, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_047, name: Nationalsozialismus, aliase: [ NS-Zeit ], pv_monat: 11310, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_016, name: Aufklärung, aliase: [], pv_monat: 11235, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_030, name: Kalter Krieg, aliase: [], pv_monat: 10620, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_024, name: Romantik, aliase: [], pv_monat: 9660, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_060, name: Stauferzeit, aliase: [], artikel: Staufer, pv_monat: 8460, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.01_004, name: Bronzezeit, aliase: [], pv_monat: 8190, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_038, name: Gotik, aliase: [], pv_monat: 8190, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_014, name: Reformation, aliase: [], pv_monat: 7875, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_032, name: Steinzeit, aliase: [], pv_monat: 7695, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_003, name: Jungsteinzeit, aliase: [], pv_monat: 7515, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_025, name: Biedermeier, aliase: [], pv_monat: 7170, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_006, name: Antike, aliase: [], pv_monat: 6690, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_007, name: Klassische Antike, aliase: [], artikel: Antike, pv_monat: 6690, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_005, name: Eisenzeit, aliase: [], pv_monat: 5910, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_026, name: Gründerzeit, aliase: [], pv_monat: 5775, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_066, name: Römische Republik, aliase: [], pv_monat: 5700, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.01_039, name: Romanik, aliase: [], pv_monat: 5610, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_043, name: Sturm und Drang, aliase: [], pv_monat: 5550, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_040, name: Humanismus, aliase: [], pv_monat: 5520, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_042, name: Klassizismus, aliase: [], pv_monat: 5400, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_041, name: Rokoko, aliase: [], pv_monat: 5235, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_020, name: Industrielle Revolution, aliase: [], pv_monat: 5190, pv_quelle: wiki, status: Neaktivno }
+  - { code: 23.02.01_045, name: Kolonialzeit, aliase: [], artikel: Kolonialismus, pv_monat: 5175, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_028, name: Vormärz, aliase: [], pv_monat: 5070, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 23.02.01_017, name: Absolutismus, aliase: [], pv_monat: 4905, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_057, name: Kaiserreich, aliase: [], artikel: Kaiser, pv_monat: 4770, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.01_034, name: Hellenismus, aliase: [], pv_monat: 4710, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_019, name: Neuzeit, aliase: [], pv_monat: 4590, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_046, name: Viktorianisches Zeitalter, aliase: [], pv_monat: 4365, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_035, name: Römische Kaiserzeit, aliase: [], pv_monat: 4335, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_027, name: Belle Époque, aliase: [], pv_monat: 4320, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 23.02.01_058, name: Drittes Reich, aliase: [], pv_monat: 4275, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.01_022, name: Moderne, aliase: [], pv_monat: 4140, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_044, name: Imperialismus, aliase: [], pv_monat: 3840, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_018, name: Frühe Neuzeit, aliase: [], pv_monat: 3750, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_008, name: Spätantike, aliase: [], pv_monat: 3735, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_011, name: Spätmittelalter, aliase: [], pv_monat: 3645, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_009, name: Frühmittelalter, aliase: [], pv_monat: 3540, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_001, name: Altsteinzeit, aliase: [], pv_monat: 3420, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_033, name: Kupferzeit, aliase: [], artikel: Kupfersteinzeit, pv_monat: 2985, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_023, name: Postmoderne, aliase: [], pv_monat: 2835, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_037, name: Wikingerzeit, aliase: [], pv_monat: 2820, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_063, name: Urgeschichte, aliase: [], pv_monat: 2445, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.01_010, name: Hochmittelalter, aliase: [], pv_monat: 2205, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_002, name: Mittelsteinzeit, aliase: [], pv_monat: 2040, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_062, name: Frühgeschichte, aliase: [], pv_monat: 1560, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.01_059, name: Zwischenkriegszeit, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.01_031, name: Zeitgeschichte, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_036, name: Völkerwanderungszeit, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_065, name: Merowingerzeit, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.01_054, name: Entdeckungszeitalter, aliase: [], artikel: Zeitalter der Entdeckungen, pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.01_052, name: Karolingerzeit, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.02.01_049, name: Digitales Zeitalter, aliase: [ Informationszeitalter ], artikel: Informationszeitalter, pv_monat: 270, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 23.02.01_021, name: Industriezeitalter, aliase: [ Industrielle Revolution ], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.01_048, name: Nachkriegszeit, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.02.01_050, name: Eiszeit, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.02.01_055, name: Pharaonenzeit, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 23.02.01_056, name: Kaiserzeit, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.02.01_061, name: Vorgeschichte, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.02.01_064, name: Restauration, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

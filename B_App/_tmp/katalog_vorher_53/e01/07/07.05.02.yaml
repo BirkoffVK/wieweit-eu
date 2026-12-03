@@ -1,0 +1,81 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 07.05.02
+edition: "01"
+gruppe: "07"
+untergruppe: "07.05"
+frage: Nenne einen Beruf in einer Bank oder Versicherung.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 07 Berufe & Arbeitswelt - prosirena verzija.xlsx#07.05
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 8
+frage_quelle: Nenne einen Beruf in einer Bank oder Versicherung.
+antworten:
+  - { code: 07.05.02_001, name: Bankkaufmann, aliase: [ Bankkauffrau ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_002, name: Bankberater, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_003, name: Kundenberater, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_004, name: Anlageberater, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_005, name: Kreditsachbearbeiter, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_006, name: Kreditanalyst, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_007, name: Finanzberater, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_008, name: Versicherungskaufmann, aliase: [ Kaufmann für Versicherungen und Finanzanlagen, Kaufmann fur Versicherungen und Finanzanlagen ], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_009, name: Kaufmann für Versicherungen und Finanzanlagen, aliase: [ Kaufmann fur Versicherungen und Finanzanlagen ], pv_monat: 6132, status: Neaktivno, pv_quelle: rang }
+  - { code: 07.05.02_010, name: Versicherungsberater, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_011, name: Versicherungsvertreter, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_012, name: Versicherungsmakler, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_013, name: Schadensachbearbeiter, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_014, name: Aktuar, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 07.05.02_015, name: Underwriter, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 07.05.02_016, name: Risikomanager, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_017, name: Filialleiter, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_018, name: Wertpapierhändler, aliase: [ Wertpapierhandler ], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_019, name: Bausparkassenberater, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_020, name: Immobilienfinanzierer, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_021, name: Investmentbanker, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_022, name: Vermögensberater, aliase: [ Vermogensberater ], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_023, name: Vermögensverwalter, aliase: [ Vermogensverwalter ], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_024, name: Portfolio-Manager, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_025, name: Fondsmanager, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_026, name: Private-Banking-Berater, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_027, name: Firmenkundenberater, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_028, name: Privatkundenberater, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_029, name: Baufinanzierungsberater, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_030, name: Kreditspezialist, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_031, name: Finanzanalyst, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_032, name: Börsenmakler, aliase: [ Borsenmakler ], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_033, name: Börsenhändler, aliase: [ Borsenhandler ], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_034, name: Devisenhändler, aliase: [ Devisenhandler ], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_035, name: Treasury-Manager, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_036, name: Compliance-Officer, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_037, name: Geldwäschebeauftragter, aliase: [ Geldwaschebeauftragter ], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_038, name: Innenrevisor, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_039, name: Bankprüfer, aliase: [ Bankprufer ], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_040, name: Kassierer Bank, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_041, name: Schaltermitarbeiter, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_042, name: Schadensregulierer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_043, name: Schadensgutachter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_044, name: Versicherungsmathematiker, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_045, name: Versicherungsfachwirt, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_046, name: Bankfachwirt, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_047, name: Bankbetriebswirt, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_048, name: Bankdirektor, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_049, name: Vorstand, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_050, name: Regionalleiter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_051, name: Bezirksleiter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_052, name: Generalagent, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_053, name: Finanzmakler, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_054, name: Honorarberater, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.05.02_055, name: Inkassomitarbeiter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

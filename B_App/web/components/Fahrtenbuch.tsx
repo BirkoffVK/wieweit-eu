@@ -170,7 +170,7 @@ export default function Fahrtenbuch({ liste, archiv, spiel = L.id }: { liste: Fa
       </div>
       {/* 37-13: favoriti ove lige – skok na dan */}
       {meineFav.length > 0 && (
-        <div className="fb-favoriten">
+        <div className="chips fb-favoriten">
           <span className="leise klein">★ {t("fahrtenbuch.favoriten")}</span>
           {meineFav.map((f) => (
             <button

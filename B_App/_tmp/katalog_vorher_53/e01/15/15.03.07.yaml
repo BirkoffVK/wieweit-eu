@@ -1,0 +1,79 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 15.03.07
+edition: "01"
+gruppe: "15"
+untergruppe: "15.03"
+frage: Nenne ein bekanntes Würfelspiel.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 15 Schule, Spiele & Kindheit - prosirena verzija.xlsx#15.03
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 8
+frage_quelle: Nenne ein bekanntes Würfelspiel.
+antworten:
+  - { code: 15.03.07_001, name: Kniffel, aliase: [ Yahtzee, Yatzy ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_002, name: Yahtzee, aliase: [], pv_monat: 24600, status: Neaktivno, pv_quelle: rang }
+  - { code: 15.03.07_003, name: Mäxchen, aliase: [ Lügenmäxchen, Mäxle, Meier ], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_004, name: Lügenmäxchen, aliase: [], pv_monat: 16541, status: Neaktivno, pv_quelle: rang }
+  - { code: 15.03.07_005, name: Chicago, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_006, name: Pasch, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_007, name: Schocken, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 15.03.07_008, name: Generala, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_009, name: Zehntausend, aliase: [ Farkle, "10.000" ], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_010, name: Farkle, aliase: [], pv_monat: 5029, status: Neaktivno, pv_quelle: rang }
+  - { code: 15.03.07_011, name: Qwixx, aliase: [ Quixx ], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_012, name: Ganz schön clever, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_013, name: Noch mal!, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_014, name: Noch mal so gut!, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_015, name: Würfel-Bingo, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_016, name: Würfelpoker, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_017, name: Shut the Box, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_018, name: Liar’s Dice, aliase: [ Perudo, Bluff ], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_019, name: Perudo, aliase: [], pv_monat: 843, status: Neaktivno, pv_quelle: rang }
+  - { code: 15.03.07_020, name: King of Tokyo, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_021, name: Heckmeck am Bratwurmeck, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 15.03.07_022, name: Sagrada, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_023, name: Quixx, aliase: [], pv_monat: 381, status: Neaktivno, pv_quelle: rang }
+  - { code: 15.03.07_024, name: Doppelt so clever, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_025, name: Würfelkönig, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_026, name: Craps, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_027, name: Sic Bo, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_028, name: Chuck-a-Luck, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_029, name: Balut, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_030, name: Escalero, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_031, name: Yacht, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_032, name: Hausnummer, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_033, name: Can't Stop, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_034, name: Las Vegas, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_035, name: Roll for the Galaxy, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_036, name: Catan – Das Würfelspiel, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_037, name: Clever hoch drei, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_038, name: Clever 4Ever, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_039, name: Qwinto, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_040, name: Strike, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_041, name: Zombie Dice, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_042, name: Bang! – Das Würfelspiel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_043, name: Railroad Ink, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_044, name: Roll Player, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_045, name: Super Six, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_046, name: Böse Eins, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_047, name: Kniffel Extrem, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_048, name: Kniffel Kids, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_049, name: Würfel-Ligretto, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_050, name: Bohnanza – Das Würfelspiel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_051, name: Verflixxt!, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_052, name: Knobeln, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.03.07_053, name: Dreizehn, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

@@ -1,0 +1,111 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 02.06.07
+edition: "01"
+gruppe: "02"
+untergruppe: "02.06"
+frage: Nenne eine bekannte Stadt in Belgien oder Luxemburg.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-31
+    spiel: de
+    tag: 46
+status_katalog: Spremno
+quelle: 02 DACH-Nachbarn & Europa - prosirena verzija.xlsx#02.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 7
+frage_quelle: Nenne eine bekannte Stadt in Belgien oder Luxemburg.
+antworten:
+  - { code: 02.06.07_026, name: Luxemburg, aliase: [], pv_monat: 33360, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.07_002, name: Antwerpen, aliase: [], pv_monat: 14010, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.07_004, name: Brügge, aliase: [ Brugge ], pv_monat: 10560, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.07_003, name: Gent, aliase: [], pv_monat: 8100, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.07_005, name: Lüttich, aliase: [ Luttich, Liège ], pv_monat: 8100, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.07_001, name: Brüssel, aliase: [ Brussel, Bruxelles ], pv_monat: 6450, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.07_008, name: Löwen, aliase: [ Lowen, Leuven ], pv_monat: 4530, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.07_022, name: Eupen, aliase: [], pv_monat: 4155, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.07_013, name: Ostende, aliase: [], pv_monat: 3870, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.06.07_007, name: Namur, aliase: [], pv_monat: 2535, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.07_006, name: Charleroi, aliase: [], pv_monat: 2355, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.07_027, name: Esch an der Alzette, aliase: [ Esch ], pv_monat: 2280, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.07_010, name: Mons, aliase: [ Bergen ], pv_monat: 2115, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.07_009, name: Mechelen, aliase: [], pv_monat: 1935, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.07_024, name: Dinant, aliase: [], pv_monat: 1920, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.07_036, name: Echternach, aliase: [], pv_monat: 1875, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.07_023, name: Sankt Vith, aliase: [ St. Vith ], pv_monat: 1560, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.07_017, name: Verviers, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.07_011, name: Tournai, aliase: [ Doornik ], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.07_033, name: Vianden, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.07_015, name: Genk, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.07_014, name: Kortrijk, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.07_021, name: Arlon, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.07_018, name: Aalst, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.07_031, name: Diekirch, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.07_035, name: Remich, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.07_029, name: Düdelingen, aliase: [ Dudelingen ], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.07_034, name: Grevenmacher, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.07_030, name: Ettelbrück, aliase: [ Ettelbruck ], pv_monat: 525, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.07_028, name: Differdingen, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.07_032, name: Wiltz, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.07_016, name: Sint-Niklaas, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.07_019, name: Dendermonde, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.07_037, name: Bettemburg, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.07_020, name: Roeselare, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.07_038, name: Schifflingen, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.06.07_012, name: Hasselt, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.06.07_025, name: Waterloo, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 02.06.07_039, name: Ypern, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_040, name: Knokke-Heist, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_041, name: Blankenberge, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_042, name: Nieuwpoort, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_043, name: De Panne, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_044, name: Veurne, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_045, name: Diksmuide, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_046, name: Turnhout, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_047, name: Lier, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_048, name: Vilvoorde, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_049, name: Halle (Belgien), aliase: [ Halle ], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_050, name: Tienen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_051, name: Diest, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_052, name: Sint-Truiden, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_053, name: Tongeren, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_054, name: Maaseik, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_055, name: Wavre, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_056, name: Nivelles, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_057, name: Louvain-la-Neuve, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_058, name: La Louvière, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_059, name: Binche, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_060, name: Ath, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_061, name: Huy, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_062, name: Spa, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_063, name: Malmedy, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_064, name: Stavelot, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_065, name: Bastogne, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_066, name: Bouillon, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_067, name: Durbuy, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_068, name: Marche-en-Famenne, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_069, name: Rochefort (Belgien), aliase: [ Rochefort ], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_070, name: Petingen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_071, name: Sanem, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_072, name: Hesperingen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_073, name: Mersch, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_074, name: Strassen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_075, name: Bertrange, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_076, name: Walferdingen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_077, name: Clerf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_078, name: Bad Mondorf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_079, name: Wasserbillig, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_080, name: Schengen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.06.07_081, name: Larochette, aliase: [], pv_monat: null, status: Aktivno }

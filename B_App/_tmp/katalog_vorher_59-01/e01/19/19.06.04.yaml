@@ -1,0 +1,92 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 19.06.04
+edition: "01"
+gruppe: "19"
+untergruppe: "19.06"
+frage: Nenne eine Art von Fahrrad.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-06
+    spiel: de
+    tag: 21
+status_katalog: Spremno
+quelle: 19 Sportarten, Olympia & Wettkämpfe - prosirena verzija.xlsx#19.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne eine Art von Fahrrad.
+antworten:
+  - { code: 19.06.04_007, name: Gravelbike, aliase: [], pv_monat: 3870, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.04_042, name: Damenrad, aliase: [], artikel: Fahrrad, pv_monat: 3270, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.04_003, name: E-Bike, aliase: [ Pedelec ], pv_monat: 1710, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.04_037, name: Pedelec, aliase: [], artikel: E-Bike, pv_monat: 1710, pv_quelle: wiki, status: Neaktivno }
+  - { code: 19.06.04_038, name: S-Pedelec, aliase: [], artikel: E-Bike, pv_monat: 1710, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.04_058, name: Elektrofahrrad, aliase: [], artikel: E-Bike, pv_monat: 1710, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.06.04_045, name: Hochrad, aliase: [], pv_monat: 1545, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.04_046, name: Bonanzarad, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.04_010, name: BMX, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.04_039, name: Velomobil, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 19.06.04_002, name: Mountainbike, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.04_016, name: Fatbike, aliase: [], artikel: Mountainbike, pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.04_059, name: Geländerad, aliase: [], artikel: Mountainbike, pv_monat: 1080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.06.04_052, name: Rikscha, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.04_024, name: Dreirad, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.04_001, name: Rennrad, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.04_047, name: Waffenrad, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.04_027, name: Hollandrad, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.04_009, name: Cyclocross-Rad, aliase: [], artikel: Cyclocrossrad, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.04_011, name: Dirtbike, aliase: [], artikel: Dirt Bike, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.04_023, name: Einrad, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.04_021, name: Liegerad, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.04_019, name: Lastenrad, aliase: [ Transportrad ], artikel: Lastenfahrrad, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.04_020, name: Transportrad, aliase: [], artikel: Lastenfahrrad, pv_monat: 330, pv_quelle: wiki, status: Neaktivno }
+  - { code: 19.06.04_028, name: Fixie, aliase: [], artikel: Starrer Gang, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.04_062, name: Cargobike, aliase: [], artikel: Lastenfahrrad, pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.06.04_030, name: Bahnrad, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.04_005, name: Trekkingrad, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.04_017, name: Faltrad, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Neaktivno }
+  - { code: 19.06.04_018, name: Klapprad, aliase: [ Faltrad ], artikel: Faltrad, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.04_029, name: Singlespeed, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.04_041, name: Reiserad, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.04_040, name: Handbike, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 19.06.04_015, name: Fully, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.04_014, name: Hardtail, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.04_006, name: Tourenrad, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.04_032, name: Triathlonrad, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.04_051, name: E-Lastenrad, aliase: [], artikel: Elektro-Lastenfahrrad, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.04_025, name: Kinderfahrrad, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.04_050, name: E-Mountainbike, aliase: [ E-MTB ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.04_053, name: Kunstrad, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.06.04_004, name: Citybike, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.06.04_008, name: Crossrad, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.06.04_012, name: Downhillbike, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.06.04_013, name: Endurobike, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.06.04_022, name: Tandem, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.06.04_026, name: Jugendrad, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.06.04_031, name: Zeitfahrrad, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.06.04_033, name: Cruiser, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.06.04_034, name: Chopper-Fahrrad, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.06.04_035, name: Kompaktrad, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.06.04_036, name: Klapp-E-Bike, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.06.04_043, name: Herrenrad, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.06.04_044, name: Laufrad, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.06.04_048, name: Fitnessbike, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.06.04_049, name: Urban Bike, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.06.04_054, name: Radballrad, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.06.04_055, name: Trialbike, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.06.04_056, name: Bikepacking-Rad, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.06.04_057, name: Stadtrad, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 19.06.04_060, name: Kinderrad, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 19.06.04_061, name: Trike, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

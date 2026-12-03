@@ -1,0 +1,81 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 22.02.05
+edition: "01"
+gruppe: "22"
+untergruppe: "22.02"
+frage: Nenne einen berühmten Astronauten oder Weltraumpionier.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 22 Wissenschaft, Forschung & Entdeckungen - prosirena verzija.xlsx#22.02
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 7
+frage_quelle: Nenne einen berühmten Astronauten oder Weltraumpionier.
+antworten:
+  - { code: 22.02.05_001, name: Neil Armstrong, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_002, name: Buzz Aldrin, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_003, name: Juri Gagarin, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_004, name: Walentina Tereschkowa, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_005, name: Alan Shepard, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_006, name: John Glenn, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_007, name: Sally Ride, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_008, name: Mae Jemison, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_009, name: Alexander Gerst, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_010, name: Thomas Reiter, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_011, name: Sigmund Jähn, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_012, name: Ulf Merbold, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_013, name: Reinhold Ewald, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 22.02.05_014, name: Matthias Maurer, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_015, name: Samantha Cristoforetti, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_016, name: Chris Hadfield, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_017, name: Scott Kelly, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_018, name: Peggy Whitson, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_019, name: Michael Collins, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_020, name: Jim Lovell, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_021, name: Alexei Leonow, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_022, name: German Titow, aliase: [ Gherman Titow ], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_023, name: Wally Schirra, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_024, name: Gordon Cooper, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_025, name: Ed White, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_026, name: Eileen Collins, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_027, name: Guion Bluford, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_028, name: Kalpana Chawla, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_029, name: Yang Liwei, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_030, name: Liu Yang, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_031, name: Rakesh Sharma, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 22.02.05_032, name: Sunita Williams, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_033, name: Gus Grissom, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_034, name: Wernher von Braun, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_035, name: Sergei Koroljow, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_036, name: Hermann Oberth, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_037, name: Konstantin Ziolkowski, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_038, name: Robert Goddard, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_039, name: Eugene Cernan, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_040, name: John Young, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_041, name: Pete Conrad, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_042, name: Charlie Duke, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_043, name: Harrison Schmitt, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_044, name: Mark Kelly, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_045, name: Thomas Pesquet, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_046, name: Tim Peake, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_047, name: Claude Nicollier, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_048, name: Franz Viehböck, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_049, name: Hans Schlegel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_050, name: Gerhard Thiele, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_051, name: Ernst Messerschmid, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_052, name: Reinhard Furrer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_053, name: Klaus-Dietrich Flade, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_054, name: Christina Koch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.05_055, name: Jessica Meir, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

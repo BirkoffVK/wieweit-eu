@@ -1,0 +1,70 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 23.02.04
+edition: "01"
+gruppe: "23"
+untergruppe: "23.02"
+frage: Nenne ein bekanntes deutsches Adels- oder Herrschergeschlecht.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 23 Politik & Geschichte - prosirena verzija.xlsx#23.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 6
+frage_quelle: Nenne ein bekanntes deutsches Adels- oder Herrschergeschlecht.
+antworten:
+  - { code: 23.02.04_043, name: Liechtenstein, aliase: [], pv_monat: 40410, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.04_036, name: Bismarck, aliase: [], artikel: Otto von Bismarck, pv_monat: 40185, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.04_015, name: Hessen, aliase: [], pv_monat: 31140, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.04_033, name: Hannover, aliase: [ Haus Hannover ], pv_monat: 28410, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.04_001, name: Habsburger, aliase: [], artikel: Habsburg, pv_monat: 22230, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.04_037, name: Stauffenberg, aliase: [], artikel: Claus Schenk Graf von Stauffenberg, pv_monat: 20250, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.04_002, name: Hohenzollern, aliase: [], pv_monat: 15945, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.04_003, name: Wittelsbacher, aliase: [], artikel: Wittelsbach, pv_monat: 10545, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.04_010, name: Merowinger, aliase: [], pv_monat: 9795, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.04_006, name: Staufer, aliase: [], pv_monat: 8460, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.04_020, name: Thurn und Taxis, aliase: [], pv_monat: 8385, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.04_005, name: Welfen, aliase: [], pv_monat: 8205, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.04_009, name: Karolinger, aliase: [], pv_monat: 7605, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.04_034, name: Fugger, aliase: [], pv_monat: 6390, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.04_011, name: Askanier, aliase: [], pv_monat: 6120, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.04_008, name: Ottonen, aliase: [], artikel: Liudolfinger, pv_monat: 4695, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.04_031, name: Liudolfinger, aliase: [], pv_monat: 4695, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.04_007, name: Salier, aliase: [], pv_monat: 4575, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.04_004, name: Wettiner, aliase: [], artikel: Haus Wettin, pv_monat: 4230, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.04_017, name: Babenberger, aliase: [], pv_monat: 3060, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.04_014, name: Mecklenburg, aliase: [], pv_monat: 2985, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.04_016, name: Zähringer, aliase: [], pv_monat: 2730, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.04_041, name: Anhalt, aliase: [], pv_monat: 2640, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.04_029, name: Württemberger, aliase: [ Haus Württemberg ], artikel: Haus Württemberg, pv_monat: 2565, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 23.02.04_040, name: Waldeck, aliase: [], pv_monat: 2520, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.04_026, name: Hohenzollern-Sigmaringen, aliase: [], pv_monat: 1950, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.04_019, name: Hohenlohe, aliase: [], pv_monat: 1485, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.04_042, name: Baden, aliase: [ Haus Baden ], artikel: Haus Baden, pv_monat: 1395, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 23.02.04_035, name: Welser, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.04_021, name: Lippe, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.04_013, name: Oldenburger, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.04_012, name: Nassauer, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.02.04_023, name: Schwarzburg, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 23.02.04_018, name: Sachsen-Coburg und Gotha, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.02.04_022, name: Reuß, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 23.02.04_024, name: Leiningen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.02.04_025, name: Fürstenberg, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.02.04_027, name: Schönburg, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.02.04_028, name: Hardenberg, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.02.04_030, name: Luxemburger, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.02.04_032, name: Battenberg, aliase: [ Mountbatten ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.02.04_038, name: Moltke, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.02.04_039, name: Bülow, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.02.04_044, name: Öttingen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }

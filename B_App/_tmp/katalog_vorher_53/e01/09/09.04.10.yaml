@@ -1,0 +1,85 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 09.04.10
+edition: "01"
+gruppe: "09"
+untergruppe: "09.04"
+frage: Nenne ein typisches Sommergemüse oder Grillgemüse.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 09 Essen, Trinken & Supermarkt - prosirena verzija.xlsx#09.04
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne ein typisches Sommergemüse oder Grillgemüse.
+antworten:
+  - { code: 09.04.10_001, name: Zucchini, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_002, name: Aubergine, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_003, name: Paprika, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_004, name: Mais, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_005, name: Tomate, aliase: [ Paradeiser ], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_006, name: Champignon, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_007, name: Zwiebel, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_008, name: Spargel, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_009, name: Kürbis, aliase: [ Kurbis ], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_010, name: Süßkartoffel, aliase: [ Susskartoffel ], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_011, name: Kartoffel, aliase: [ Erdapfel ], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_012, name: Fenchel, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_013, name: Brokkoli, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_014, name: Blumenkohl, aliase: [ Karfiol ], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_015, name: Karotte, aliase: [ Möhre, Mohre, Mohrrübe, Mohrrube, Wurzel ], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_016, name: Lauch, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_017, name: Frühlingszwiebel, aliase: [ Fruhlingszwiebel ], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_018, name: Grüne Bohne, aliase: [ Grune Bohne ], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_019, name: Kohlrabi, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_020, name: Chili, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_021, name: Spitzpaprika, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_022, name: Portobello, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_023, name: Artischocke, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 09.04.10_024, name: Mini-Mais, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_025, name: Rote Bete, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 09.04.10_026, name: Maiskolben, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_027, name: Zuckermais, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_028, name: Cherrytomate, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_029, name: Kirschtomate, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_030, name: Rispen-Tomate, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_031, name: Fleischtomate, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_032, name: Rote Zwiebel, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_033, name: Gemüsezwiebel, aliase: [ Gemusezwiebel ], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_034, name: Knoblauch, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_035, name: Pimientos de Padrón, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_036, name: Bratpaprika, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_037, name: Peperoni, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_038, name: Jalapeño, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_039, name: Kräuterseitling, aliase: [ Krauterseitling ], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_040, name: Austernpilz, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_041, name: Shiitake, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_042, name: Pfifferling, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_043, name: Steinpilz, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_044, name: Gurke, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_045, name: Salatgurke, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_046, name: Radieschen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_047, name: Erbse, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_048, name: Zuckerschote, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_049, name: Staudensellerie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_050, name: Mangold, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_051, name: Spinat, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_052, name: Pak Choi, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_053, name: Spitzkohl, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_054, name: Romanesco, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_055, name: Grüner Spargel, aliase: [ Gruner Spargel ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_056, name: Rhabarber, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_057, name: Avocado, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_058, name: Okra, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.04.10_059, name: Patisson, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

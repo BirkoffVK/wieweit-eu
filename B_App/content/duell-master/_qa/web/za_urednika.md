@@ -1,0 +1,264 @@
+# Ispravak uz web – bilješke za urednika
+
+Skupljeno iz završnih izvještaja agenata (ispravak primjedbi prvog prolaza uz web). Ishodi po stavci su u `ishod_NN.tsv`;
+ovdje je samo ono što agent NIJE mogao riješiti ili što vrijedi pogledati.
+
+## Sporan sam točan odgovor (`richtig` je zaključan – ostalo `otvoreno`)
+
+- DE-22-04-05-029 – „Museum für Wissenschaft und Technik Mannheim“ ne postoji pod tim imenom (Technoseum = Landesmuseum für Technik und Arbeit)
+- DE-22-04-08-033 – „Grand-Dixence“ umjesto „Grande Dixence“; godina dovršetka 1961 / 1965 sporna
+- DE-22-04-05-013 – „Carl-Zeiss-Museum“, službeno „ZEISS Museum der Optik“
+- DE-03-01-08-049 – „Kreuz Allgäu“, službeno Dreieck Allgäu
+- DE-03-01-08-051 – „Kreuz Karlsruhe“ ne postoji; ispravni Dreieck Karlsruhe ondje je netočna opcija
+- DE-03-01-08-072 – „Kreuz Wittstock/Dosse“, službeno Dreieck
+- nepostojeći nazivi „Kreuz Karlsruhe / Allgäu / Wittstock“ stoje i kao netočne opcije u DE-03-01-08-011, -020, -048, -050, -053, -071, -073
+- DE-01-05-10-055 – Borken graniči s nizozemskom općinom Winterswijk, pa „grenzt NICHT an die Niederlande“ ne stoji
+- DE-02-02-01-011 – kanton Solothurn graniči s Francuskom preko eksklava, pitanje nema točan odgovor
+- 02-0030 / DE-02-01-07-066 – tekst o Heeresgeschichtliches Museum stoji uz opciju MuseumsQuartier; ručno napisati objašnjenje za MuseumsQuartier i ispraviti „Das Heeresgeschichtliches“
+
+## Pitanje sporno, a stavka je bila vrste `objasnjenje` (pitanje nije dirano)
+
+- DE-01-05-10-047 (Aventoft „ganz im Nordwesten des Festlands“ – Rodenäs je zapadnije), DE-01-05-10-035 (Schirnding „an der Eger“ – neprovjereno), DE-01-05-09-009 (Waldshut „genau gegenüber“ ušća Aare – približno)
+- DE-02-01-01-032 – Leonding „vom Donauufer“ nije potvrđeno; DE-02-01-03-060 – objašnjenje za Hard i dalje spominje „Rheinspitz“
+- DE-01-04-08-021 – pravopis „Wasserschlosser“ u pitanju; sporno „Hage … hat keine Wasserburg“ (Burg Berum)
+- DE-02-02-03-057 – uz opciju Binningen stoji tekst o Prattelnu; DE-02-02-02-046 – Binningen „ebenfalls im Leimental“; DE-02-01-07-050 – „nur Eingeweide“ u Herzogsgruftu neprovjereno
+
+- DE-22-02-10-011 – „Astronom aus Königsberg“: Bessel je rođen u Mindenu
+- DE-02-03-02-026 – Valletta kao „südlichste Hauptstadt eines EU-Mitgliedstaates“: Nikozija leži južnije
+- DE-01-03-06-009 – „hat ein Schloss“: dvorac je izgorio 1757.
+- DE-02-02-04-056 – „Westufer“: La Neuveville je na sjeverozapadnoj obali
+- DE-02-06-04-060 – nadimak „Stadt der Speicher“ (Grudziądz) nije potvrđen
+- DE-02-06-04-030 – Wałbrzych kao „Dorf im Vorland des Eulengebirges“ nije provjeravan
+- DE-02-05-01-088 – objašnjenje netočne opcije Wolga kaže „nach Osten“
+- DE-01-04-05-044 – „Wiggensbach … auf den Höhen des Kürnachtals“
+- DE-01-04-06-059 – „Lohr ist die einwohnerstärkste Stadt“ (promjenjivo, tijesno pred Karlstadtom)
+- DE-22-05-06-010 – granica „sedam mjeseci“ dodiruje obje savane
+
+## Veći zahvati i ispravci bez izravne web-potvrde (pogledati)
+
+- 22-0036 (Flade) – izbačeno „erster Raumfahrer des wiedervereinigten Deutschlands“ iz sjećanja
+- DE-22-04-01-053 (Zahnpasta / Chlorodont 1907.), DE-22-02-07-038 (Maxar 2017.–2025.), DE-22-04-03-056 (Auguste Lumière)
+- DE-22-05-01-047 (Windhose), DE-22-05-10-057 (CO2-Steuer) – pitanje preformulirano
+- DE-03-01-08-052 – pitanje preokrenuto na A5/A8; opcija „Dreieck Hockenheim“ (A6/A61) iz općeg znanja
+- DE-03-01-08-092 – pitanje prepravljeno na Kreuz Saarbrücken (A1/A8)
+- DE-03-01-01-057 (Harrislee), DE-03-01-03-056 (Holzwickede), DE-03-01-05-063 (Rottendorf) – pitanje preusmjereno na valjan opis
+- 03-0015 (Magdeburg južno od A2), 03-0003 (Aalen sjeverno od Heidenheima) – smjer iz općeg znanja
+- DE-01-03-08-067 (01-0016) – pitanje prebačeno na „NICHT im Landkreis Stendal“, okruzi iz općeg znanja
+- 01-0010, -0018, -0019, -0020, -0021 – uklonjeno „Hansestadt“ (Waren, Ueckermünde, Barth, Malchin, Teterow), iako pitanja stoje u skupini hanzeatskih gradova
+- 01-0025 – „Witten … westlich von Hagen“, točnije „nordwestlich“
+- 01-0106 (Dachau) – utrke izbačene; „günstige Bierpreise“ i „Feuerwerk über dem Schloss“ slabo potvrđeni
+- 01-0097 – Landsberg / Schongau: razlika u očuvanosti zidina tanka
+- 01-0147, 01-0154, 01-0159, 01-0161 – opće znanje bez izravne potvrde; 01-0150 – „Schokoladenmuseum“ zamijenjen muzejem Sophie La Roche
+- DE-01-04-05-018 – `richtig` „Hindelang“ (od 2002. Bad Hindelang): pitanje sada traži naziv prije 2002.
+- DE-01-04-02-024 (Stromberg), -025 (Zabergäu) – nisu službeni Bereiche; pitanja sada pitaju za Großlage / vinski krajolik
+- 02-0117…0145: Koper, Moldau, Vardar, Ladogasee, Sempachersee, Riviera di Ponente – ispravljeno iz općeg znanja (URL nije otvaran)
+- 02-0180 (Glostrup), 02-0185 (Roeselare) – pitanje preoblikovano na provjerene činjenice; 02-0179 – smjer iz koordinata
+- 02-0067, 02-0072 (Minusio), 02-0075 (Visp), 02-0083 (Nidau), 02-0086 (Münsingen) – dijelom iz općeg znanja / koordinata
+- 02-0151 (Sava–Ljubljana), 02-0175 (Špindlerův Mlýn) – sporni dio zamijenjen sigurnom formulacijom
+- DE-01-06-10-046 (Wettin-Loebejuen), DE-01-06-10-047 (Zoerbig) - zamijenjeni odgovori; pitanja prepisana prema `richtig`, 046 je prakticki novo pitanje
+- DE-01-06-05-047 (opcija Ludwigslust -> Parchim), DE-01-06-10-041 (obala jug, ublazeno "groesster kuenstlicher See"); nova pitanja za Michendorf, Leegebruch, Heideck; iz opceg znanja: Leegebruch "zwischen Oranienburg und Velten", Delitzsch "bis 2008 Kreisstadt"
+- DE-02-01-06-023 (Aggsbach), DE-02-01-06-038 (Obermuehl) - pitanje preoblikovano; DE-02-01-03-060 (Lauterach) slabije poduprto
+- DE-01-04-07-051 (Hohenzollern / Bisingen), DE-01-04-07-040 (aerodrom Stuttgart), DE-01-04-07-066 (Piccard / Gersthofen) - pitanje preoblikovano; DE-01-04-09-058 - opcija Ulmen -> Adenau (bez autoceste: opce znanje)
+- 02-0042 (Warmbad "Ostfuss"), 02-0051 / 02-0055 (Zofingen-Olten) - smjerovi iz koordinata
+- 01-0123 - "staerkste Radonquelle der Welt" sada "wird ... beworben"
+- 03-0171...0198 (Altkennzeichen): godine iz tablice de.wikipedia Kennzeichenliberalisierung; ZS i BEL (2013 -> 2025) vrijedi rucno provjeriti; DE-03-03-07-072 (BRI) pitanje preoblikovano ("frueheres Kennzeichen des Kreises Brilon")
+- 03-0119 (Metronom), 03-0125 (uklonjen "SJ"), 03-0141 (Odenwald), 03-0140 (STO 2021.) - pogledati
+- izvan stavki, nedirnuto: DE-03-02-10-063 (MTR Express, sadasnje vrijeme), Metronom u DE-03-02-10-049 / -051 / -056 / -057
+- 03 jezik: portugalske "Die Ponte 25 de Abril" / "Die Ponte Dom Luis I" ostale u zenskom rodu; 03-0233 objasnjenje 161 znak
+- DE-03-01-09-026 - "Aubergtunnel" nije kod Altenahra nego na B 304 u Altenmarktu an der Alz; pitanje i objasnjenje prepisani
+- 03-0076...0083 (ICE-stajalista) preformulirano trajno, izvor `logika`; pitanja uz 03-0062 (Weserauentunnel) i 03-0082 (Naumburg, "einzelne ICE-Zuege") i dalje s neprovjerenom tvrdnjom
+- DE-03-01-09-070 (Vispertaltunnel) - potvrdjen, ali sadasnje vrijeme moze zastarjeti (uklopljen u A9 tunel Visp)
+- OTVORENO (tocan odgovor): DE-03-03-06-059 - Heidekreis od 2011. nosi HK, SFA nije ponovno uveden, HK nije ponudjen
+- DE-03-03-07-045 - WOL je Wolfach, ne Wolgast (WLG): pitanje preusmjereno na Wolfach
+- DE-03-03-06-074 - objasnjenje tocnog tvrdi da se SOL u Heidekreisu "vergeben" (nije ponovno uveden) - nedirnuto
+- preformulirano: DE-03-03-07-002 (CHA), -032 (OVP), -037 (SLF), -044 (WIS), DE-03-03-06-078 (MKK nakon izlaska Hanaua 2026.)
+- DE-03-02-06-049 - "steilste Adhaesions-Bergstrecke Europas" u pitanju sporno (Lisabon), nedirnuto; DE-03-02-01-101 (Neustadt) opcija Kaiserslautern -> Ludwigshafen, "ICE-Zuege" neprovjereno
+- DE-03-02-06-056 (GoldenPass Express) - pitanje prilagodjeno na Montreux-Interlaken; 03-0091 Kempten "groesste Stadt des Allgaeus" opce znanje
+- DE-03-04-09-076 - Tu-154 nije bio u floti Interfluga; pitanje preoblikovano ("Regierungsmaschine in Interflug-Farben")
+- nedirnuto pitanje: DE-03-04-05-013 (Sion "zivil und militaerisch genutzt" - vojska se povukla), DE-03-04-05-020 (St. Johann in Tirol "Name eines Apostels" - Ivan Krstitelj)
+- 03-0199...0226: nepotvrdjeno pa zamijenjeno sigurnim tekstom: Dortmund "seit 1992", Birrfeld, Oerlinghausen "Segelflugmuseum", Bochum "Herz aus Kohle"
+- OTVORENO: DE-03-06-09-059 (Leuchtturm Olpenitz - nema pouzdanog izvora); DE-03-06-10-083 (richtig "Flaggenmast", uobicajeno Flaggenstock)
+- 03-0321 (Krautsand 1907. / 1908. -> "fruehes 20. Jahrhundert"), 03-0313 (Alter Leuchtturm Borkum - uklonjeno "Aussichtsturm und Trauzimmer"), 03-0315 (Buelk - pojas formuliran trajno)
+- OTVORENO (tocan odgovor): DE-03-06-06-041 - trajekt Rostock-Roenne ne postoji, stvarna linija Sassnitz-Roenne je netocna opcija
+- OTVORENO (pojam nije potvrdjen kao prometni savez): DE-03-05-04-029 (VSH), -035 (VOF), -037 (VVN), -072 (VNS)
+- tocan odgovor nije "Verbund" kako pitanje kaze: VGG, VBP (prijevoznici), VNO (Aufgabentraeger), VTV (tarif); VLD i VGB vise ne postoje (proslo vrijeme); 03-0228 (Coswig) pitanje preoblikovano
+- DE-03-06-06-008 (Rostock-Nynaeshamn) - proslo vrijeme "von 2021 bis 2022"; DE-03-05-08-058 - opcija Kyjiw "tiefste Station" (Hongyancun od 2022. dublja) nedirnuto
+- 03-0252 (Teltower Ruebchen) - g.g.A. nije potvrdjen, zamijenjeno zigom pro agro 1993.
+- OTVORENO: 04-0151 (Knuellgebirge "Hessisches Sibirien", 2 pitanja - nadimak nepotvrdjen); 04-0053 / DE-04-01-07-050 (Guettingen - toranj u vodi / hotel nepotvrdjeni, upitno i pitanje)
+- DE-04-01-08-008 - pitanje i dalje "mit Regattabahn" (ne pripada Sechs-Seen-Platte), nedirnuto
+- DE-04-01-05-004 (Wallis), DE-04-01-05-048 (Tessin) - zamijenjene sve tri netocne opcije; DE-04-03-05-012 (Sassnitz), DE-04-03-05-056 (Benz) - pitanje preformulirano; Fyn - poredak zamijenjen povrsinom
+- OTVORENO: DE-04-04-03-033 (Hegekopf - "medju visim vrhovima" Kellerwalda nepotvrdjeno); DE-04-04-04-046 (richtig "Fichtelgebirgsvorland" - podrucje se zove Selb-Wunsiedler Hochflaeche)
+- pitanje spaseno preoblikovanjem: DE-04-04-01-055, DE-04-04-05-024 (Idarwald), DE-04-04-03-034 (Ettelsberg / Hochheideturm); vece preinake: DE-04-04-02-043 (Forstenrieder Park), DE-04-04-02-053 (Tegeler Forst), DE-04-04-03-026 (Wurmbergschanze)
+- slabiji izvori: 04-0023 (Rahmersee), 04-0009 (Schnackensee, pitanje neodredjeno), 04-0007/0008 (Murnauer Moos); 04-0005 (Salzkammergut) bez weba
+- OTVORENO: DE-04-01-02-057 - richtig "Wagenbruchsee" vs objasnjenje "Wagenbruechsee"; isti kao Geroldsee iz 058? (vjerojatno sporan tocan odgovor)
+- nedirnuto: DE-04-06-04-038 (Loecknitz "muendet bei Lenzen" - od 1973. kod Wehningena), DE-04-06-04-002 ("bei Havelberg" - usce Havela kod Gnevsdorfa)
+- pitanje preoblikovano: DE-04-02-02-032 (Schneefernerhaus), -055 (Hochgern), -040 (Hochplatte), -033 (Wetterspitze); DE-04-06-02-021 (Schwarzbach), DE-04-06-03-033 (Kleine Laber), -045 (Kelsbach), -040 (Egau), DE-04-06-02-056 (Angerbach)
+- DE-04-02-03-029 "Dorpat" opce znanje; Presanella 3.556 m; 04-0085 "Binerplatte" samo zermatt.swiss; 04-0248 "Alfterer Bach" (sluzbeno Alfterer-Bornheimer Bach); 04-0316 Pritzwalk -> Putlitz
+- 05-0037 (High Peak - sjediste izbaceno), 05-0055 (Koenigsstuhl - pitanje preusmjereno), 05-0063 (Vaduz - godina izostavljena, 1938/1939); 05 web 30-59: vecina potvrda iz sazetaka pretrage
+- OTVORENO (tocan odgovor): DE-04-04-08-018 ("Felsenmeer Wunsiedel" - pravi naziv Luisenburg-Felsenlabyrinth); DE-04-02-08-022 ("Saas-Fee-Tal" - dolina je Saastal); DE-04-04-09-065 ("X1" Luebeck-Wuerzburg nije nadjen); DE-04-05-04-051 ("Masai-Mara-Nationalpark" - sluzbeno National Reserve)
+- OTVORENO (jednoznacnost): DE-04-05-05-006 - bizoni u Rothaargebirgeu 2024. vraceni u ogradjeni prostor, opcija "Wisent" sada takodjer tocna; zamijeniti opciju
+- nedirnuto: DE-05-02-02-063 ("aelteste Universitaet Europas" - Bologna), DE-05-02-05-038 ("im Tal Hallingdal" - Hemsedal je bocna dolina), DE-04-04-08-011 / -029 ("unterhalb der Olympia-Skisprungschanze"), DE-04-04-07-018 (Bilsteinhoehle sismisi)
+- pitanje preoblikovano: DE-04-02-06-038 (Olperer -> Lizumer Reckner; `wiki` mozda na stari pojam), DE-04-02-07-068 (Paluegletscher), DE-04-02-06-046, DE-04-02-07-039 (Schladminger Gletscher), DE-04-04-09-045 (GrimmSteig, sada blisko -042), DE-05-01-03-008 (Deodorant)
+- slabiji izvori: 04-0182, 04-0206, 04-0207, 04-0198, 04-0108, 04-0229 (Durmitor 18 jezera), 04-0118 (Groede); 04-0210 (Main-Wanderweg duljina izbacena), 04-0223 (Wappentier NP Schwarzwald); 05-0001, 05-0004, 05-0006 bez weba
+- OTVORENO (pravopis u `richtig`): DE-06-01-02-057 "Rabitzange" -> Rabitzzange; DE-06-01-06-056 "Bosseierhammer" -> Bossierhammer (i u objasnjenju); DE-06-01-06-067 "Denglerhammer" -> Dengelhammer
+- OTVORENO: 05-0082 (Karl Johans gate, duljina 1,3 km nepotvrdjena)
+- DE-06-05-06-081 (Kostenanschlag) - ispravljen samo rod; cinjenicna sumnja (HOAI 2013, faza 7) NIJE provjerena
+- 05-0071 (Koelner Dom), 05-0083 (Heldenplatz), 05-0081 (Montenapoleone), BT Tower ("1964 fertiggestellt") - opcenitije / slabiji izvor; preoblikovano trajno: DE-05-04-05-008, -05-056, -05-065, -06-044, -08-041, -08-052, -09-042
+- DE-06-05-08-037 - pitanje skraceno (jezicna stavka)
+- OTVORENO (naziv / namjena alata nepotvrdjeni, upitan tocan odgovor): DE-06-01-02-046 (Schlitz- und Federzange), -047 (Ringzange), DE-06-01-05-054 (Stichling), -066 (Schattenfugensaege), DE-06-01-06-012 (Dachdeckerhammer), -028 (Faserhammer)
+- OTVORENO: 05-0126 (Maritim proArte Berlin / Maritim Koeln - jos u lancu?)
+- sporna tvrdnja ostaje u pitanju: DE-06-01-04-003 (Phillips "absichtlich"), DE-06-01-05-058 (Gratsaege), -067 (Alligatorsaege "Abbrucharbeiten"), DE-06-01-02-054 (Mittenschneider "stumpf"); DE-06-01-02-022 opcija Speichenzange sa starim opisom
+- DE-06-01-06-003 (Latthammer) - pitanje preoblikovano (DIN 7239)
+- DE-07-02-01-037 - ispravljen samo jezik; cinjenicni dio (Kinderkrankenpfleger "bis 2019") NIJE provjeren
+- DE-05-05-10-006 (zarezi oko umetka), DE-05-04-03-059 (godina 1860. neprovjerena)
+- DE-07-04-09-006, DE-07-04-09-020 - ispravljena samo gramatika; novi naziv zanimanja od 2024. ("Umwelttechnologe fuer ...") NIJE provjeren, `richtig` zakljucan
+- 07 jezik: zamjenica uskladjena s rodom pojma (Controlling -> Es, Kundenservice -> Er, Compliance -> Sie, Social Media -> "Das Team ...")
+- DE-08-03-08-028 ("die hohe Spannung" -> "den hohen Druck"); DE-08-05-04-038 ("Maisstoff" -> "Maisstaerke": pitanje sada sadrzi "-staerke", dio tocnog odgovora "Spruehstaerke"; tvrdnja o krumpirovom brasnu neprovjerena)
+- OTVORENO (tocan odgovor nije potvrdjen kao ustaljen naziv): DE-06-01-06-034 (Rueckschlaghammer), -040 (Ratschhammer), -041 (Gipserhammer), -058 (Kesselhammer / Kesselsteinhammer), -065 (Englischer Hammer), -066 (Amerikanischer Hammer), DE-06-01-10-058 (Plattenspanner)
+- OTVORENO: DE-06-04-03-025 Kreuzloch (DIN 404: poprecni provrti - pogresan); naziv nepotvrdjen: DE-06-04-02-040 Sockelduebel, -043 Rohrduebel, DE-06-04-03-050 Halbrundsenkkopf, -054 Ziersenkkopf, -055 Kappenkopf, DE-06-04-06-041 Schweissband, DE-06-04-07-024 Kammplatte, DE-06-04-04-011 Beilagscheibe
+- 06 web 26-51: 9 pitanja prepisano na stvarni alat / marku (Setzhammer, Meisselhammer, Furnierschabhobel, Stabschleifer, Grathobel, Fliesenbrechzange, SATA - vrlo tesko, Cimco, Projahn) - pregledati
+- preoblikovano: DE-06-02-08-064 (Schlagschere), DE-06-03-05-058 (Zementstein), DE-06-04-03-045 (Dreifluegel / Tri-Wing); opcije zamijenjene bez weba: DE-06-03-03-021, DE-06-03-09-047, DE-06-04-04-036
+- OTVORENO: DE-06-04-10-063 ("Beton-EuroGewindebolzen" nije pronadjen); DE-06-06-03-076 (Mineralboden "unbrennbar, ohne Kunststoff" vjerojatno pogresno)
+- DE-06-05-10-014 - pitanje opisuje Oberbau, richtig je "Unterbau herstellen" (nedirnuto); DE-06-04-10-028 (Ofterdingen izbacen); slabije: 06-0121 (Berner / Wuerth), 06-0296 (toom)
+- OTVORENO (tocan odgovor nepotvrdjen): DE-06-02-03-076 (Duebelhilfe), -077 (Kuehlpaste), DE-06-02-04-022 (Bandbohrmaschine), DE-06-01-10-070 (Spannbock), DE-06-02-04-055 (Langbandschleifmaschine)
+- prepisano na stvarni pojam: DE-06-02-05-037 Bauker (Sodimac, Cile / Peru - upitna prikladnost), -041 Graphite, -071 Pattfield, -066 BDS Maschinen, DE-06-02-04-053 Zylinderschleifmaschine, DE-06-02-05-010 Ryobi, -019 Skil, -016 Proxxon; 06-0062 "Kunstbohrer" (svrdlo za drvo)
+- Weller (tekst u 22 pitanja) -> "1945 von Carl Weller in Easton in den USA" (Besigheim izostavljen); TOTAL / Total Tools potvrdjen kao marka (vidi i sporno.tsv)
+- OTVORENO (pojam nije nadjen): DE-06-06-04-025 "Baufreund", DE-06-06-07-073 "Fliesenhexe"
+- preformulirano: DE-06-06-04-026 (Weko - kuca namjestaja), DE-06-06-07-072 (Papageienzange), DE-06-06-06-073 (Scheibenputz); DE-06-06-04-017 - `richtig` "Lets-Doit" krivo napisan (marka "LET'S DOIT")
+- nedirnuto pitanje: DE-06-06-04-020 ("Zusammenschluss von Haendlern" - Baustoff Union je jedno poduzece), DE-06-06-04-044 (Quester "Baumarktkette")
+- NAPOMENA: Hellweg i BayWa Bau & Garten su 2026. u stecaju - moguce i druge tvrdnje u sadasnjem vremenu u bazi
+- OTVORENO (tocan odgovor): DE-07-01-05-016 - "Fachkraft fuer Dach-, Wand- und Abdichtungstechnik" nije zasebno dvogodisnje zanimanje nego smjer zanimanja Dachdecker (BIBB)
+- 07-0007 (Rohrleitungsbauer - proslo vrijeme, preuredjeno 1. 8. 2026.), 07-0009 ("Fachkraft fuer Garten- und Landschaftsbau" nije sluzbeni naziv), 07-0024 / 07-0025 (izmjena pitanja, `logika`); 07 web 0-22: vecina izvora samo sazetak pretrage
+- OTVORENO (tocan odgovor): DE-07-05-01-014 - richtig "Kaufmann im Gross- und Aussenhandelsmanagement", sluzbeno od 2020. "Kaufmann fuer ..."
+- 07-0162 (Literaturkritiker), 07-0129 (Disponent) - `logika` bez weba; 07-0116 bez novog punog naziva zanimanja; Landgericht: od 1. 1. 2026. granica 10.000 EUR (pitanje "seit 2026")
+- OTVORENO ZBOG LIMITA PRETRAGA (ponoviti provjeru): 08-0050 (Duengerschaufel "tocno jedna saka / oznaka bojom", tekst u 5 pitanja), 08-0099 (Handseife "milder als Duschseife")
+- DE-08-05-08-012 i 08-0114 (Vernel) - medvjedic nepotvrdjen (maskota Snugglea); pitanje preoblikovano na "Henkel, 1969." - pogledati
+- OTVORENO: DE-07-03-09-041 "Pruefungsmeister" (pojam nije nadjen); 08-0018 (materijal Brennerdeckela - LIMIT pretraga, ponoviti)
+- DE-07-04-07-053 "Panzerjaeger" - pitanje ga i dalje u sadasnjem vremenu navodi kao cin (u Anordnung 2021. ga nema); 07-0107 (EKHK A 13 po analogiji); 07-0094 "Innungsmeister" potvrdjen (vidi sporno.tsv)
+- 08-0001 (Bauknecht - mjesto osnutka izostavljeno), 08-0003 (Beko "Mitte der 1950er-Jahre"), 08-0020 (brojke neprovjerene), 08-0016 (NutriBullet 2012. po zigu)
+- neprovjereno cinjenicno (jezicne stavke): DE-10-01-07-002 ("Kofferraumklappe ... hinten angeschlagen"), DE-10-02-03-022 / -027 ("Arteon ... lief 2024 aus")
+- OTVORENO ZBOG LIMITA PRETRAGA (ponoviti): 08-0091 (Hygienespueler), 08-0093 ("Schneidereibuegel"), 08-0094 (Buegeleisenreiniger), 09-0012 (Truemmertorte)
+- OTVORENO (tocan odgovor): DE-09-01-02-029 "Knackweck" (09-0001, 09-0003 - nema traga), DE-09-01-03-054 "Berliner Bollen" (Wikipedia: Berliner Ballen; isti naziv netocna opcija u DE-09-01-03-027, -037, -053, -057), DE-09-01-09-030 "Broedl"; DE-09-01-09-033 "Leibla" nepotvrdjen
+- DE-08-04-07-061 - Micasa od 1. 9. 2025. vise ne pripada Migrosu; pitanje ("gehoert zur Migros") zastarjelo, nedirnuto
+- Hino / Fuso (10-0110, -0111, -0127, -0128) "bis 2026" (Archion od 1. 4. 2026.); DE-10-03-04-003 (Pirelli "fuer seine" -> "ihre", nedirnuto); 10-0131 Renault 4 (kraj 1992 -> 1994); slabije: Tesla "in Kalifornien gegruendet" (10-0120...0123), Faymonville (10-0129)
+- Gravis (zatvoren 6/2024) - 21 tekst u proslom vremenu; DE-10-06-10-043 (Atelco "1988 in Essen", "rund 22 Filialen" nepotvrdjeno, nedirnuto); DE-10-06-10-046 (Jacob Elektronik) i -056 (Mobilcom-Debitel) preformulirano; nedirnuto: DE-10-06-10-048 (Saturn "Schallplattenladen"), -051 (Bose Store sadasnje vrijeme)
+- OTVORENO ZBOG LIMITA PRETRAGA (ponoviti): 09-0189, 09-0190 (Frucht-Tiger), 09-0193 (Rachengold), 09-0194 (Gletschereis), 09-0195 (Euka-Menthol), 09-0196 ("Edel"), 09-0197 (Dulce), 09-0200, 09-0201 (Nougat Bits), 09-0116 (Wilder Brokkoli)
+- OTVORENO: DE-09-06-06-026 (Frucht-Tiger kao Storckov bombon - nepotvrdjen); DE-09-01-05-044 (rod u zakljucanom `richtig` "Rheinischer Mutzenmandel")
+- OTVORENO 09-0124: isto prazno objasnjenje u DE-09-04-07-009 (Bergamotte) i -010 (Blutorange) - urednik pise dva zasebna teksta (prijedlog u ishod_09.tsv)
+- DE-09-06-06-009 (Knusperreis -> Ahoj-Brause / Brause-Puffreis), DE-09-04-05-031 ("Werkzeug" / "Sense"), DE-09-03-10-026 (Diska - pitanje u proslom vremenu, marka postoji), DE-09-03-10-010 (tegut - gasenje 2026., preformulirano), DE-09-04-04-043 ("Persimone" vs zasticeni "Persimon")
+- 10 jezik 78-154: vise pitanja presloženo (DE-10-05-06-016/-030/-034/-040/-056, "Welches Geraet ist gemeint" u 6 pitanja, DE-10-04-09-019, DE-10-03-10-011, DE-10-04-08-057); 10-0091 / 10-0094 mjesto proizvodnje iz baze; 10-0004 (Versicherungskarte -> Zelena karta)
+- OTVORENO: 10-0298 / DE-10-06-10-025 (Technikdirekt - Saturn marketplace nepotvrdjen); 09-0060 (Schwaebische Oberlaender), 09-0071 (Lammfilet tezina), 09-0073 (Miesmuscheln) - neuspjela provjera
+- Gravis u sadasnjem vremenu i dalje u pitanjima DE-10-06-10-015, -013, -023; DE-10-06-10-007 Saturn "Schallplattenladen" u objasnjenju; 10-0282 "gehoert wie MediaMarkt zu Ceconomy" (promjenjivo)
+- DE-09-05-06-063 - navodi Weissburgunder kao roditelja Faberrebe (DNK 2009.: Chardonnay x Mueller-Thurgau) - izvan stavki, nedirnuto
+- slabije: 09-0153 (Karamalz), 09-0164 (Blue Lagoon), 09-0165 (Kirschsaft, 54 znaka), 09-0168 (Gluehbier), 09-0083 (Buendner Bergkaese), 09-0081 (Tilsiter); vece preinake: Binding / Schoefferhofer, Berliner Kindl, Paulaner Spezi, Vitamalz, Lillet Wild Berry, Cabernet Dorsa
+- OTVORENO: 10-0235 - tekst o Schallpegelmessgeraet stoji uz opciju Batterietester u DE-10-05-10-040; napisati objasnjenje za Batterietester (ostalih 6 pitanja ispravno)
+- DE-10-04-10-033 (Jetbag - tvrda krovna kutija; opcija Dachbox -> Dachtasche) - veci zahvat; slabiji izvori: 10-0231, 10-0201, 10-0190, 10-0238
+- broj u zakljucanom `richtig` (pitanje mnozina, odgovor jednina): DE-11-02-05-027 (Bogengang), -066 (Schmerzrezeptor), -067 (Waermerezeptor), DE-11-02-06-068 (Sommersprosse), DE-11-02-07-004 (Speicheldruese), -025 (Darmzotte)
+- 11-0114 (Koerperpuder Es -> Er), 11-0096...0104 ("ruhigt" -> "stellt ... ruhig"), 11-0029, 11-0074 presložene recenice
+- 11-0075 / 11-0077 ("Stallallergie" uklonjena), 11-0085 ("Knochenheil" -> "Wallwurz"), 11-0088 (Grapefruit "vor allem in der Darmwand"), 11-0073 ("2D-Barcode")
+- OTVORENO: DE-11-02-03-020 ("Oberschenkelgelenk" - pojam nije u upotrebi, samo Hueftgelenk); DE-11-03-03-045 (Saeuglingsstation - neprovjerivo)
+- DE-11-01-09-020 - pitanje "steckt in der Kleinkinder-Impfung" (STIKO 2025. ukinuo MenC za malu djecu), nedirnuto; 11-0062 (TK 2014. po naslovu clanka)
+- 10-0147 (Advan 1978.), 10-0164 (pcwelt), 10-0163 (TUeV Thueringen); znakovi provjereni slikama s Commonsa; DE-10-04-08-060 ("Unfallschwerpunkt" - preoblikovano), DE-10-04-02-022, DE-10-04-05-050 (opcije)
+- OTVORENO (tocan odgovor): DE-11-05-10-029 "Zweijaehriges Rueckfallfieber" (naziv ne postoji), DE-11-06-07-054 "Idea Drogerie" (lanac nije nadjen)
+- pitanje preokrenuto prema pojmu: DE-11-06-07-008 (Vita Nova), -044 (Bacher), DE-11-06-08-016 (Duschdas), -091 (Dermasence), DE-11-06-09-032 (Wundwatte); DE-11-06-08-023 (Biotherm "aus Monaco" - marka iz Francuske), nedirnuto
+- OTVORENO: 12-0024 (Flatcap gumb na vrhu - nepotvrdjen); DE-12-02-03-052 (richtig "V-Neck-Shirt", opis je Peplum-Top; Fleecejacke "Kunstfaservlies"); DE-12-02-07-048 (richtig "Nachtjacke" zastarjelo, uobicajeno Schlafanzugjacke)
+- DE-12-01-04-018 (Zip-Pullover), DE-12-01-02-045 (Doppeljacke) - slobodno preformulirano, izvori trgovine; Esprit (5 stavki) "hatte ... lange in Ratingen"
+- 12 web 116-140: velicine 68-80 preracunate (Otto: 62 = 150-155 cm, korak 6 cm), Rains (Lisbjerg), Marmot (bez logotipa); 12-0126 Eisenhut (uklonjeno "auch Kesselhaube genannt", bez weba), 12-0169 Wellensteyn
+- DE-13-01-09-008 - pitanje "frueher an der Donau spielte" ne stoji (SOKO Donau / SOKO Wien su dva naslova iste serije), nedirnuto; 13-0046 (Gerd Baltus) preformulirano
+- OTVORENO: DE-12-06-08-029 ("Tictac-Spange" - naziv i podrijetlo imena nepotvrdjeni); 12-0139...0144 velicine "je nach Tabelle"
+- OTVORENO (tocan odgovor): DE-12-05-05-053 "Korsage" (cvjetni ukras uglavnom "Corsage"), DE-12-05-09-021 "Plattenschliesse" (nije ustaljen naziv)
+- OTVORENO (jednoznacnost): DE-12-05-09-028 - opcija Korsettguertel od umjetne koze cesta, zamijeniti opciju; DE-12-05-09-019 - Dornschnalle "hat keine Walze" (Rollschnalle je vrsta trnaste kopce), nedirnuto
+- 13-0027 (Derrick sluzbeno Oberinspektor - "Kommissar" u richtig kolokvijalno); nedirnuto pitanje u sadasnjem vremenu: 13-0015 (Balko "zeigt seit 1995", 1995.-2006.), 13-0028 (Gaertner "spielt", Matula do 2013.); 13-0059 (Gevatter Tod - pitanje "am Fussende")
+- DE-13-06-03-035 (St. Angela) - pitanje navodi Hamburg, Wikipedia grad radnje ne navodi; nedirnuto
+- OTVORENO (tocan odgovor): DE-12-04-01-004 - pitanje opisuje poliester, richtig "Seide"; OTVORENO: 12-0073 (skakacka cipela - neprovjerivo)
+- DE-13-03-06-011 - pitanje "wird von Georg Restle moderiert" (Monitor 2012.-2026.), nedirnuto; DE-13-03-07-030 ("Wege zum Glueck" - pitanje prilagodjeno na nasljednicu 2005.); 12-0054 (Wadlstruempfe)
+- DE-13-03-10-062 - objasnjenje tocnog "Tarik Rose stammt aus Libyen" netocno (rodjen u Kielu u libijskoj obitelji), nedirnuto
+- nedirnuto pitanje (greska ostaje): DE-14-01-01-061 ("Uuuaargh!" umjesto "UUAARRGH!"; "Kraut & Rueben" nepotvrdjen), DE-14-01-02-011 (Wincent Weiss "aus Eutin" - rodjen u Bad Oldesloeu; "Feuerwerk" nije prvi hit), DE-14-01-02-017 ("1000 und 1 Nacht", "Monopoli")
+- 14-0011 ("aus der Steiermark"), 14-0020 / 14-0026 (Querbeat, Nico Santos) preformulirano
+- OTVORENO (naslov serije = tocan odgovor nije nadjen): 13-0345 "Die Geschichte des Lebens", 13-0346 "Die Welt der Dinosaurier", 13-0354 "Unsere Nationalparks", 13-0355 "Geheimnisse der Tiere", 13-0356 "Tierische Nachbarn"
+- pitanje prilagodjeno tocnom odgovoru: 13-0340 ("Die Erde bei Nacht" - Netflix), 13-0347 ("Giraffe, Erdmaennchen & Co." - hr / Frankfurt); 13 web 116-144: 0126, 0127, 0129, 0133 (Anixe Muenchen), 0136, 0150 preformulirano
+- 13-0268 (cin "Majorin" izostavljen), 13-0250 (Froebe, 145 znakova)
+- OTVORENO: DE-14-01-03-057 ("Nessi" - umjetnicko ime / veza s "Nessie" nepotvrdjeni); 14-0071 (Anna F. - pravo ime Anna Wappel, premisa pitanja pogresna)
+- DE-14-01-02-087 - `richtig` "Stefan Remmler", ispravno "Stephan Remmler"; DE-14-01-03-043 - pitanje i opcija Nina Chuba u prezentu ("sitzt in der DSDS-Jury"; Shirin David samo 2017.), nedirnuto; 14-0043 nespretan kraj objasnjenja
+- 14-0061 (Kim Petras rodjena u Bonnu), 14-0069 (Mia Julia - pitanje prebaceno na "Mallorca (da bin ich daheim)")
+- nedirnuto pitanje: 13-0234 (DC Studios "gehoert zu Warner" - danas Skydance), 13-0236 (Top Gun / Bad Boys pod Simpson/Bruckheimer), 13-0220 (Golden Globe "Preis der Auslandspresse" - HFPA raspustena)
+- nedirnuto: DE-14-01-04-043 ("sitzt in der DSDS-Jury" - Shirin David samo 2017.; opcija Juju "aus Koeln" - iz Berlina), DE-14-01-04-081 (Thomas D "Kennzeichen D" 2000. - tocno 2008.), DE-14-01-05-078 (Zarrella "ist Deutscher" - samo talijansko drzavljanstvo), DE-14-01-05-079 (pitanje 1999., "Flugzeuge im Bauch" 1998.)
+- 14-0087 ("Support" nije nadjena - preformulirano), 14-0118 ("Rotz & Wasser" je Alligatoahov - pitanje na "Klassenkampf & Kitsch")
+- OTVORENO (tocan odgovor): DE-14-01-09-058 (Loco Dice rodjen u Duesseldorfu, pitanje "NICHT in Deutschland"), DE-14-01-10-021 (Die Prinzen nemaju singl "Maedchen")
+- OTVORENO (jednoznacnost): DE-14-01-09-072 - Booka Shade iz Frankfurta, pa je i ta opcija tocna za "stammt NICHT aus Berlin"; zamijeniti opciju
+- OTVORENO: 14-0205 (Pan-Pot - podrijetlo imena nepotvrdjeno); DE-14-01-10-027 (Sonne "zaehlt von eins bis zehn herunter" nepotvrdjeno, nedirnuto)
+- OTVORENO: 14-0252 (Helikon - lijevak bocni; pitanje "nach oben gerichtetem Schalltrichter" i objasnjenje ispraviti zajedno)
+- OTVORENO (tocan odgovor): DE-13-03-01-049 (ZDF kviz "Risiko" bez usklicnika), DE-14-06-03-078 ("Lilly Allen" -> Lily Allen), 14-0273 (Discoswing - samo regionalni naziv za Discofox)
+- OTVORENO: 13-0096 / DE-13-02-08-035 ("Pepe die Riesengarnele"), 13-0097 / DE-13-02-08-042 ("Verrueckter Harry" nije nadjen), 14-0269 (Slap House "vor allem aus Russland")
+- nedirnuto pitanje: DE-14-03-04-055 (ritam slow-slow-quick-quick - tocno quick-quick-slow), DE-14-03-09-003 ("Strophen von Falk" - samo prva), DE-14-01-07-034 (Anna F. "F." kao kratica prezimena)
+- DE-14-01-09-011 ("Drop That Kick" ne postoji - pitanje na "Delirious (Boneless)"), 08-007 Klaus Hoffmann ("Blaue Nacht" -> filmska uloga 1976.)
+- OTVORENO (tocan odgovor): DE-14-01-06-047 ("Piefke & Pafke" - NDW-duo nije nadjen)
+- 14-0147 / 14-0150 (Remmler "Keine Sorgen" ne postoji -> "Keine Sterne in Athen"), S.Y.P.H. iz Solingena (14-0149, -0159, -0160, -0161; opcija -> DAF), "Jugendliebe" 1980.
+- OTVORENO (jezik): 14-0264 (rod imenice Bajan), 14-0265 (rod Duduk / Kaval)
+- DE-14-06-10-073 - Motor Music "1995" (de.wikipedia 1994.), nedirnuto; 14-0447 (Island Records - ime od "Island in the Sun")
+- OTVORENO: 14-0340 (Wellenbrecher - definicija nepotvrdjena)
+- nedirnuto: DE-14-04-06-017 (Deutscher Jazzpreis "seit 2022" - tocno 2021.), DE-14-04-03-040 (dvorana "Stadtteil Alsterdorf" - lezi u Winterhudeu)
+- OTVORENO (pojam nije nadjen): DE-14-04-10-048 ("Saechsische Ticket"), -028 (KulturKarte), -046 (Westticket), -006 (Tickets.de - istekao certifikat)
+- 16-0100...0121 - 22 objasnjenja premjestena s drugih zanrova, nova objasnjenja napisana (izvor `logika`); DE-16-03-04-053 ("runden Kaempfen" -> "rundenbasierten"), nedirnuto
+- OTVORENO (zastario tocan odgovor): DE-16-01-08-021 "Asphalt Legends Unite" (od 7/2025 opet "Asphalt Legends")
+- DE-16-01-02-065 - pitanje "Sitz in Duesseldorf" (formalno sjediste Eurowingsa Koeln), nedirnuto; 16-0021 (Jameda)
+- OTVORENO (tocan odgovor): DE-14-03-10-054 ("Guckuck, Guckuck" - vjerojatno "Kuckuck, Kuckuck, ruft's aus dem Wald"), DE-15-02-09-041 (Heftschiene - trgovine: Klemmschiene), DE-15-03-07-053 (igra kockama "Dreizehn" nije nadjena)
+- DE-15-04-05-060 - tekst opcije "Jolly Mah" treba "Jolly Maeh" (objasnjenje ispravljeno, opciju alat ne moze)
+- Fliegerlied (14-0304/0306/0308/0309) - nema pilota; festivali trajno (Melt 1999.-2024., Rheinkultur 1983.-2011.); 15-0048 (Palette -> lat. "pala"), 15-0085 (Wuerfelkoenig preformulirano)
+- OTVORENO (tocan odgovor): DE-15-01-07-037 ("Hauptschulpruefung" nije bavarski pojam - prebaciti npr. na Baden-Wuerttemberg), DE-16-02-01-061 ("Localisten" -> Lokalisten), DE-17-03-08-019 ("Vaterstagskarte" -> Vatertagskarte), DE-17-06-07-012 ("Bauherr feiern" -> smisleno "Richtfest feiern"), 15-0156 / DE-15-06-03-034 (casopis "Twist" nije nadjen)
+- OTVORENO: 16-0043 / DE-16-02-01-039 (Digital Republic - samo aplikacija nepotvrdjeno)
+- nedirnuto: 15-0111 (Filly "aus Deutschland" - Dracco, Hongkong), 15-0124 (Zwieback "es hat" -> "er hat"), 15-0117 ("Schrippe im Norden" - berlinski naziv), DE-15-06-02-056 (Flip ne postoji u Bonselsovu romanu), DE-15-06-03-002 (Bravo Girl! "seit den 90ern" - 1988.-2023.)
+- preformulirano: 16-0041 (Swisscom Ittigen), 16-0044 (Netto / Edeka), 16-0063 (markt.de 2005.); Merkball / Zombieball (15-0109, -0110, -0137, -0138); 17 jezik: 19 objasnjenja "Beim ..." dopunjena subjektom
+- OTVORENO (tocan odgovor): 16-0083 Shirizzle (samo merch-linija Shirin David), 16-0086 Kaan (ime nije jednoznacno)
+- OTVORENO (premisa pitanja pogresna): 16-0078 Marti Fischer (streamanje), 16-0081 Staiy (Twitch, ne YouTube igre), 16-0082 Nooreax (Twitch / Minecraft, ne kratki videi)
+- DE-16-03-10-049 (Kingdoms and Castles - pitanje opisivalo Kerbal Space Program, prilagodjeno); Piranha Bytes, Prime Gaming, Gamesload, CDKeys, Astragon trajno; Instant Gaming "aus Frankreich" uklonjeno; Popfilter "Zischlaute" -> "Plopplaute / Ploppgeraeusche" (vise stavki)
+- OTVORENO (tocan odgovor): DE-16-06-02-046 ("Bildcode" nije ustaljen naziv, opis vodi na QR-Code)
+- DE-16-06-02-023 (Spracherkennung - pitanje preformulirano); nedirnuto: 16-0039 (mobilcom-debitel zastarjelo), 16-0169 (IndieGala godina osnutka)
+- nedirnuto: 16-0238 ("Plattform des DOSB" - ProSiebenSat.1 vecinski vlasnik od 2015.), DE-17-02-01-005 (Cranger Kirmes "15. Jahrhundert" upitno)
+- 16 web 196-223: zastarjeli nazivi (Apple TV+, Max, ZDFmediathek x3, My5, ALDI life Musik, Wynk, NHL.TV) trajno s godinom; JOOX samo Tencent
+- 17-0108 (Ruebengeistern -> Schwaben), 17-0110 (Wolfauslassen -> Bayerischer Wald), 17-0111 (Klausentreiben -> Allgaeu) - regija u pitanju promijenjena
+- OTVORENO (tocan odgovor): DE-17-02-07-009 ("Mosel-Weinfest" nije nadjeno), DE-16-04-02-056 (Strg+B u njemackom Wordu - izvori proturjece)
+- OTVORENO (jednoznacnost): 16-0196 - Midori od v11 na Floorpu / Firefoxu, opcija nije jasno netocna u pitanjima o LibreWolfu i Zen Browseru; zamijeniti opciju
+- 16-0189, -0191, -0192 (Strg+B preformulirano), 16-0194 (podcrtavanje Strg+Umschalt+U, opcije A/H), 16-0186 (Endzone 2020./2021.), Lexware 1993.
+- OTVORENO (tocan odgovor): DE-17-02-10-016 ("Bonna Alaaf" - poklic je "Bonn Alaaf"); vjerojatno izmisljeni: DE-17-02-10-006 ("Helaaf"), -030 ("Buehler Hoorig"), -032 ("Kikiri"), -033 ("Wasi-Wasi"); 17-0071 ("Maipaar" - par vrijedi godinu), 17-0072 ("Kranztanz")
+- "Ho Narro" je poklic Konstanza (17-0057, -0060, -0061 objasnjenja; 17-0058 pitanje na Konstanz)
+- DE-18-05-02-026 - pitanje "Rechtsverteidiger aus Bergisch Gladbach" (Henrichs rodjen u Bocholtu), nedirnuto; DE-18-04-09-030 (FIFA-Interkontinental-Pokal od 2024. - pitanje preformulirano)
+- 18-0186 (Kerner - pitanje "startete bei Sat.1 mit ran", poceo na SFB-u), nedirnuto; 18-0168 (Endemann trajno "wechselte 2023 nach Wolfsburg")
+- DE-18-02-02-013 (Turbine Halle - pitanje suzeno "nach 1960"), DE-18-02-06-036 (Nayim "aus der Mittellinie" neprovjereno, nedirnuto)
+- OTVORENO: 18-0025 / DE-18-01-10-038 (Holli plavi mis nepotvrdjen; Benteler-Arena samo 2012.-2022.)
+- nedirnuto / upitno: DE-18-03-08-005 (Merkur Arena 2016.-2/2026., pitanje u sadasnjem vremenu), DE-18-03-02-053 ("Arena Erfurt" - ime operatera, stadion se nije tako zvao), DE-18-01-04-005 (Ludwigsbahn obrnut smjer - vozila Nuernberg -> Fuerth), DE-18-01-09-021 (zene Gladbacha u Bundesligi?)
+- 20 jezik: rod po sjecanju na Duden bez weba - "das Quokka" (20-0068...0071, -0073), "der Fuchskusu", "der Moa" (20-0093, -0094, -0098...0100)
+- 18-0098...0105 trajno (SP 2026. polufinale: Spanjolska, Francuska, Argentina, Engleska)
+- OTVORENO (tocan odgovor): DE-19-02-07-044 (vodeci u Svjetskom kupu nosi zuti dres, ne "Rotes Trikot"), DE-19-03-05-051 ("Rhythmusball" nije ustaljen naziv)
+- RUCNO: 19-0077 (Kornelia Ender) - upisano nespretno "bei einem Olympia"; prijedlog "...die erste Schwimmerin mit vier Siegen bei denselben Spielen."
+- nedirnuto: DE-19-02-09-023 (EV Landshut "Beiname Cavaliers" - bio "Cannibals", ukinut 2013.), DE-19-03-03-023 (Hallenhockeyschlaeger "kuerzere" nepotvrdjeno)
+- 19-0074 (Lurz - pitanje na London 2012., srebro); 18-0146 (Nagelsmann "juengster hauptamtlicher"), 18-0156 (Popp vise nije "Torschuetzenkoenigin"); HEBC / Borussia-Park pitanja preinacena
+- OTVORENO: 18-0219 / DE-18-06-07-035 ("Pike" - nogometna uporaba nepotvrdjena); nedirnuto: DE-18-05-10-026 (Wontorra "fuehrt durch Ninja Warrior" - vodila 2016.-2025.)
+- nedirnuto: DE-20-04-09-019 ("Planetarium" uz Allwetterzoo Muenster - nije dio zooloskog vrta)
+- OTVORENO (jednoznacnost / opcija): 20-0132 / DE-20-06-07-037 - netocna opcija "Austernfisch" (naziv ne postoji, objasnjenje opisuje pticu Austernfischer); zamijeniti opciju
+- OTVORENO (tocan odgovor): DE-20-03-04-026 ("Gartenlaubsaenger" nije vazeci naziv), DE-20-03-09-016 ("Tristan-Ralle" - de.wikipedia Tristanteichhuhn)
+- DE-20-02-07-035 (German Rex uz Istocnu Prusku - pasmina od macke iz Berlina), DE-20-02-10-037 (`richtig` "Duchess", njemacki "Duchesse")
+- nedirnuto: DE-19-05-02-039 ("groesstes technisches Freilichtmuseum Deutschlands" nepotvrdjeno), DE-19-05-08-016 ("Druckball" upitno), DE-19-06-01-041 ("vor allem fuer Williams"), DE-19-01-01-032 (jahanje zamijenjeno nakon 2024.)
+- DE-19-06-05-014 (Criterium du Dauphine), DE-19-06-10-047 (Xfinity Series) - trajno preformulirano; 19-0141 Sauber "mehrere"
+- OTVORENO (tocan odgovor): DE-21-04-10-018 (Pistaziengruen - veze se uz Pistacia, ne Pittosporum), DE-21-03-02-021 ("Violettbrauner Risspilz" ne postoji), DE-21-03-05-035 ("Schwarzer Knoblauch-Trueffel" - samo "Knoblauchtrueffel"), DE-21-03-07-018 ("Buchenschuppling" - samo trgovacko ime), DE-21-04-02-032 ("Balkonlavendel" - prijedlog Schopflavendel)
+- DE-21-04-09-008 (toom u REWE) - najavljeno spajanje OBI / toom 11/2026, moze postati dvosmisleno; Do it + Garden (Migros 2025. zatvorio) proslo vrijeme; OBI osnivaci 1970.; 21-0094 Bellandris -> Elmshorn
+- 23 web 0-29: politicari trajno s godinom (Schwesig, Guenther, Wuest, Soeder, Pistorius, Klingbeil, Chrupalla, Hoecke, Wagenknecht, Weidel); Kretschmann do 2026., Habeck kandidat 2025.
+- OTVORENO (tocan odgovor): DE-21-06-01-051 ("Zuckerbeere" nije ustaljen naziv), DE-21-04-03-054 (pravopis u `richtig` "Stapele" -> Stapelie)
+- nedirnuto: DE-21-06-10-008 ("roten Feldblume" - mak za pecivo je Schlafmohn)
+- OTVORENO (tocan odgovor): DE-21-02-05-022 ("Glanzstern" - za Chionodoxa potvrdjeni samo Schneeglanz / Schneestolz)
+- nedirnuto: DE-21-01-07-050 (pitanje "Suessstoff", "aus finnischen Laubbaeumen" netocno)
+- OTVORENO (tocan odgovor): DE-24-02-05-010 (`richtig` "Glacé" - svicarski "die Glace" bez akcenta)
+- OTVORENO (dijalektalni pojam nepotvrdjen): Gschmarri (DE-24-02-06-005), Laelle (DE-24-02-06-032), Lumpeseggel (DE-24-02-06-034); kraj kruha Kaeppele, Knerzel, Knieft, Knurtz, Scherf, Kruscht (DE-24-02-09-008 / -010 / -022 / -025 / -026 / -027) - nema ih na de.wikipedia "Kanten"
+- 23 web 30-59 - agent javlja zastarjele tekstove i upisao trajne formulacije prema webu (PROVJERITI, recentni dogadjaji): Orban (odstupio 2026.), Haseloff (odstupio 2026.), Schoof (PVV izasao 2025.), De Wever (N-VA 2004.-2025.), Starmer (premijer do 7/2026; isti tekst u drugim pitanjima NIJE diran), Kristersson (nova vlada 2026.), Hollande odustao 2016.
+- OTVORENO (tocan odgovor): DE-23-03-09-030 ("Robert-Schuman-Haus" - nema takve zgrade Bundestaga u Berlinu)
+- 23-0085, 23-0087 - opcija s nazivom ministarstva iz razdoblja do 2025. (ostaje); 23-0088 / -0089 / -0090 - tocni odgovori sa starim nazivima ministarstava, pitanja vezana uz razdoblje ("2013-2025", "bis 2025", "2021-2025"); 23-0080 Nansen "Jahrhunderte spaeter"; 23-0075 Mainz -> Bamberg
+- nedirnuto: DE-23-05-05-031 - opcija "Echnaton ... trug keinen falschen Bart" netocna (ceremonijalnu bradu nosili i muski faraoni)
+- OTVORENO (tocan odgovor): DE-24-02-01-033 ("Badenserisch" nepotvrdjen), DE-24-02-03-033 ("Adéle" - potvrdjeno samo svapsko "Adele"); OTVORENO: DE-24-02-02-028 ("Morje" - sjevernonjemacka uporaba nepotvrdjena, Koeln; preformulirati)
+- PONOVNA PROVJERA 06/08 (nakon limita): 6 ispravljeno; OTVORENO 08-0093 ("Schneidereibuegel" nije ustaljen pojam - tocan odgovor; isti pojam i kao netocna opcija u DE-08-05-04-017)
+- OTVORENO (tocan odgovor): DE-24-03-07-005 ("Buchmesse Zuerich" - postoji samo "Zuerich liest"), DE-24-03-07-026 ("Buchfestival Baden" nije nadjen), DE-24-03-07-024 (Luzerner Literaturfest "im Spaetherbst" / jos se odrzava?)
+- nedirnuto: 24-0084 ("Hornnasen" - Olchiji imaju "Hoerhoerner"), 24-0087 (Focus "erscheint in Muenchen" - redakcija od 2015. u Berlinu), 24-0112 (Dobermann "Steuereintreiber" nepotvrdjen)
+- OTVORENO (tocan odgovor): DE-24-06-09-034 (slogan "Die Wahrheit ist irgendwo da draussen", ne "liegt"), DE-24-06-09-038 (sinkronizacija "Ich schau dir in die Augen, Kleines"; "Schau mir..." krivi citat); nepotvrdjeni: DE-24-06-07-058 (Verdori), DE-24-06-08-045 (Kringelig), DE-24-05-10-033 ("Bi-Sprache" - nadjena samo "BB-Sprache")
+- 24-0031 - ispravljen samo jezik; sadrzajna primjedba (Ibikove ubojice izdaje usklik jednog od njih) neprovjerena
+- PONOVNA PROVJERA 09 (nakon limita): 10 ispravljeno, 1 potvrdjeno; 09-0190 (FruchtTiger - Eckes-Granini), 09-0201 (Nougat Bits - Nestle izbacen) pitanja prepravljena; OTVORENO (moguce sporan tocan odgovor): 09-0012 (Truemmertorte), 09-0043 (Broedl), 09-0193 (Rachengold - samo tvrtka), 09-0197 ("Dulce-Schokolade" - nadjeni Dulcey / "blonde Schokolade")
+- OTVORENO (tocan odgovor): DE-23-06-04-018 ("Grenzuebergang Hoetensleben" - prijelaz nije postojao, samo Grenzdenkmal)
+- nedirnuto: DE-23-06-02-053 (kobasice u limenci "seit 1883" - od 1896.), DE-23-06-04-011 ("zwischen Spandau und Falkensee")

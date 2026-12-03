@@ -1,0 +1,288 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 02.04.12
+edition: "01"
+gruppe: "02"
+untergruppe: "02.04"
+frage: Nenne eine bekannte Hafenstadt.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 02 DACH-Nachbarn & Europa - prosirena verzija.xlsx#02.04
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 6
+frage_quelle: Nenne eine bekannte Hafenstadt.
+entstanden:
+  aus: 02.04.07
+  prolaz: p1
+antworten:
+  - { code: 02.04.12_094, name: Hamburg, aliase: [], pv_monat: 50355, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_109, name: Singapur, aliase: [ Singapore ], pv_monat: 40980, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_111, name: Hongkong, aliase: [ Hong Kong ], pv_monat: 28965, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_132, name: London, aliase: [], pv_monat: 27480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_001, name: Málaga, aliase: [], pv_monat: 24360, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_098, name: Bremen, aliase: [], pv_monat: 23955, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_184, name: Kaliningrad, aliase: [ Königsberg ], pv_monat: 22755, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_192, name: Istanbul, aliase: [], pv_monat: 21990, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_101, name: Lübeck, aliase: [], pv_monat: 21465, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_002, name: Barcelona, aliase: [], pv_monat: 20985, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_003, name: Venedig, aliase: [], pv_monat: 20655, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_196, name: Los Angeles, aliase: [], pv_monat: 19560, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_004, name: Valencia, aliase: [], pv_monat: 18930, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_250, name: Tokio, aliase: [], pv_monat: 18840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_235, name: Ho-Chi-Minh-Stadt, aliase: [ Saigon ], pv_monat: 17205, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_185, name: Sankt Petersburg, aliase: [], pv_monat: 16935, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_005, name: Neapel, aliase: [], pv_monat: 16830, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_006, name: Triest, aliase: [], pv_monat: 15525, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_100, name: Rostock, aliase: [], pv_monat: 15525, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_165, name: Kopenhagen, aliase: [], pv_monat: 15090, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_099, name: Kiel, aliase: [], pv_monat: 14940, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_110, name: Shanghai, aliase: [], pv_monat: 14880, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_128, name: Duisburg, aliase: [], pv_monat: 14850, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_106, name: Danzig, aliase: [ Gdańsk ], pv_monat: 14430, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_124, name: Wismar, aliase: [], pv_monat: 14040, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_234, name: Bangkok, aliase: [], pv_monat: 13815, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_007, name: Gibraltar, aliase: [], pv_monat: 13665, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.04.12_108, name: Lissabon, aliase: [ Lisboa ], pv_monat: 13575, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_120, name: Amsterdam, aliase: [], pv_monat: 13575, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_008, name: Palermo, aliase: [], pv_monat: 12795, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_107, name: Stettin, aliase: [ Szczecin ], pv_monat: 12735, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_127, name: Flensburg, aliase: [], pv_monat: 12720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_097, name: Bremerhaven, aliase: [], pv_monat: 12675, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_009, name: Thessaloniki, aliase: [], pv_monat: 12645, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_125, name: Stralsund, aliase: [], pv_monat: 12555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_096, name: Antwerpen, aliase: [], pv_monat: 12210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_174, name: Stockholm, aliase: [], pv_monat: 12165, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_180, name: Tallinn, aliase: [], pv_monat: 12165, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_010, name: Marseille, aliase: [], pv_monat: 12000, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_122, name: Emden, aliase: [], pv_monat: 11640, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_121, name: Wilhelmshaven, aliase: [], pv_monat: 11100, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_168, name: Oslo, aliase: [], pv_monat: 10980, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_238, name: Jakarta, aliase: [], pv_monat: 10890, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_141, name: Dublin, aliase: [], pv_monat: 10455, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_114, name: Dubai, aliase: [], pv_monat: 10125, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_158, name: Porto, aliase: [], pv_monat: 10095, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_011, name: Genua, aliase: [], pv_monat: 10035, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_181, name: Riga, aliase: [], pv_monat: 9795, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_204, name: Boston, aliase: [], pv_monat: 9780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_212, name: Buenos Aires, aliase: [], pv_monat: 9705, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_243, name: Shenzhen, aliase: [], pv_monat: 9660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_198, name: San Francisco, aliase: [], pv_monat: 9315, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_151, name: Bilbao, aliase: [], pv_monat: 9105, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_123, name: Cuxhaven, aliase: [], pv_monat: 8985, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_172, name: Tromsø, aliase: [ Tromsö ], pv_monat: 8850, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_012, name: Alexandria, aliase: [], pv_monat: 8745, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_013, name: Nizza, aliase: [ Nice ], pv_monat: 8715, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_178, name: Helsinki, aliase: [], pv_monat: 8715, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_201, name: Vancouver, aliase: [], pv_monat: 8580, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_014, name: Tel Aviv, aliase: [], artikel: Tel Aviv-Jaffa, pv_monat: 8550, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_229, name: Mumbai, aliase: [ Bombay ], pv_monat: 8550, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_208, name: Miami, aliase: [], pv_monat: 8490, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_244, name: Guangzhou, aliase: [ Kanton ], pv_monat: 8475, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_117, name: Rio de Janeiro, aliase: [], pv_monat: 8460, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_067, name: Syrakus, aliase: [], pv_monat: 8400, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_015, name: Bari, aliase: [], pv_monat: 8355, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_115, name: Sydney, aliase: [], pv_monat: 8085, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_200, name: Seattle, aliase: [], pv_monat: 7920, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_016, name: Alicante, aliase: [], pv_monat: 7755, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_203, name: Montreal, aliase: [], pv_monat: 7725, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_116, name: Kapstadt, aliase: [ Cape Town ], pv_monat: 7605, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_221, name: Dschibuti, aliase: [], pv_monat: 7485, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_017, name: Ravenna, aliase: [], pv_monat: 7470, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_018, name: Split, aliase: [], pv_monat: 7305, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_104, name: Liverpool, aliase: [], pv_monat: 7260, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_156, name: Cádiz, aliase: [], pv_monat: 7155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_206, name: New Orleans, aliase: [], pv_monat: 7065, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_188, name: Odessa, aliase: [], pv_monat: 6825, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_105, name: Göteborg, aliase: [ Gothenburg ], pv_monat: 6780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_019, name: Dubrovnik, aliase: [], pv_monat: 6660, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_020, name: Antalya, aliase: [], pv_monat: 6630, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_091, name: Ceuta, aliase: [], pv_monat: 6615, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_224, name: Casablanca, aliase: [], pv_monat: 6570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_217, name: Lagos, aliase: [], pv_monat: 6555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_021, name: Catania, aliase: [], pv_monat: 6435, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_252, name: Wladiwostok, aliase: [], pv_monat: 6435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_148, name: Bordeaux, aliase: [], pv_monat: 6420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_022, name: Valletta, aliase: [], pv_monat: 6345, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_095, name: Rotterdam, aliase: [], pv_monat: 6330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_056, name: Palma, aliase: [], pv_monat: 6315, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_249, name: Osaka, aliase: [], pv_monat: 6315, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_139, name: Glasgow, aliase: [], pv_monat: 6135, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_164, name: Aarhus, aliase: [], pv_monat: 5580, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_175, name: Malmö, aliase: [], pv_monat: 5460, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_076, name: Izmir, aliase: [], pv_monat: 5445, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_144, name: Dünkirchen, aliase: [ Dunkerque ], artikel: Dunkerque, pv_monat: 5445, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_023, name: Rijeka, aliase: [], pv_monat: 5400, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_253, name: Melbourne, aliase: [], pv_monat: 5385, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_086, name: Tanger, aliase: [], pv_monat: 5370, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_259, name: Anchorage, aliase: [], pv_monat: 5340, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_024, name: Zadar, aliase: [], pv_monat: 5325, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_182, name: Klaipėda, aliase: [ Memel ], pv_monat: 5235, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_025, name: Pula, aliase: [], pv_monat: 5160, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_205, name: Baltimore, aliase: [], pv_monat: 5070, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_171, name: Trondheim, aliase: [], pv_monat: 4800, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_137, name: Bristol, aliase: [], pv_monat: 4710, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_256, name: Auckland, aliase: [], pv_monat: 4710, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_237, name: Manila, aliase: [], pv_monat: 4620, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_241, name: Qingdao, aliase: [], pv_monat: 4545, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_026, name: Beirut, aliase: [], pv_monat: 4425, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_254, name: Brisbane, aliase: [], pv_monat: 4425, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_138, name: Belfast, aliase: [], pv_monat: 4395, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_231, name: Kolkata, aliase: [], pv_monat: 4245, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_183, name: Gdingen, aliase: [ Gdynia ], artikel: Gdynia, pv_monat: 4230, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_186, name: Murmansk, aliase: [], pv_monat: 4215, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_213, name: Montevideo, aliase: [], pv_monat: 4215, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_147, name: Nantes, aliase: [], pv_monat: 4125, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_222, name: Dakar, aliase: [], pv_monat: 4125, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_257, name: Wellington, aliase: [], pv_monat: 4095, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_258, name: Honolulu, aliase: [], pv_monat: 4035, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_207, name: Houston, aliase: [], pv_monat: 3990, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_027, name: Tarent, aliase: [], pv_monat: 3915, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_090, name: Melilla, aliase: [], pv_monat: 3780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_063, name: Cagliari, aliase: [], pv_monat: 3765, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_154, name: Santander, aliase: [], pv_monat: 3705, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_055, name: Almería, aliase: [], pv_monat: 3690, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_170, name: Stavanger, aliase: [], pv_monat: 3690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_195, name: Batumi, aliase: [], pv_monat: 3675, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_193, name: Sewastopol, aliase: [], pv_monat: 3630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_220, name: Daressalam, aliase: [], pv_monat: 3615, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_163, name: Esbjerg, aliase: [], pv_monat: 3555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_028, name: Brindisi, aliase: [], pv_monat: 3525, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_230, name: Chennai, aliase: [], pv_monat: 3510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_228, name: Karatschi, aliase: [], pv_monat: 3450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_103, name: Le Havre, aliase: [], pv_monat: 3435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_153, name: A Coruña, aliase: [ La Coruña ], pv_monat: 3420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_113, name: Busan, aliase: [], pv_monat: 3405, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_029, name: Rhodos-Stadt, aliase: [], artikel: Rhodos (Stadt), pv_monat: 3375, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_149, name: La Rochelle, aliase: [], pv_monat: 3360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_030, name: Tarragona, aliase: [], pv_monat: 3270, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_232, name: Colombo, aliase: [], pv_monat: 3135, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_161, name: Ostende, aliase: [ Oostende ], pv_monat: 3120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_218, name: Durban, aliase: [], pv_monat: 3105, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_062, name: Messina, aliase: [], pv_monat: 3090, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_031, name: Algier, aliase: [], pv_monat: 3075, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_032, name: Piräus, aliase: [ Piraus ], pv_monat: 3060, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.04.12_119, name: Yokohama, aliase: [], pv_monat: 3045, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_142, name: Cork, aliase: [], pv_monat: 3030, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_033, name: Livorno, aliase: [], pv_monat: 3015, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_061, name: La Spezia, aliase: [], pv_monat: 2955, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_190, name: Varna, aliase: [ Warna ], artikel: Warna, pv_monat: 2955, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_225, name: Dschidda, aliase: [ Jeddah ], pv_monat: 2955, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_034, name: Ancona, aliase: [], pv_monat: 2910, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_102, name: Southampton, aliase: [], pv_monat: 2910, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_251, name: Nagasaki, aliase: [], pv_monat: 2910, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_173, name: Narvik, aliase: [], pv_monat: 2850, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_065, name: Salerno, aliase: [], pv_monat: 2835, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_035, name: Haifa, aliase: [], pv_monat: 2820, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_179, name: Turku, aliase: [ Åbo ], pv_monat: 2820, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_219, name: Mombasa, aliase: [], pv_monat: 2775, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_036, name: Tripolis, aliase: [], pv_monat: 2670, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_037, name: Tunis, aliase: [], pv_monat: 2655, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_226, name: Aden, aliase: [], pv_monat: 2565, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_038, name: Toulon, aliase: [], pv_monat: 2550, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_058, name: Ajaccio, aliase: [], pv_monat: 2550, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_227, name: Maskat, aliase: [], pv_monat: 2550, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_039, name: Civitavecchia, aliase: [], pv_monat: 2535, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_152, name: Vigo, aliase: [], pv_monat: 2520, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_131, name: Travemünde, aliase: [], artikel: Lübeck-Travemünde, pv_monat: 2505, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_140, name: Aberdeen, aliase: [], pv_monat: 2460, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_187, name: Archangelsk, aliase: [], pv_monat: 2445, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_240, name: Tianjin, aliase: [], pv_monat: 2445, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_040, name: Limassol, aliase: [], pv_monat: 2415, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_129, name: Brunsbüttel, aliase: [], pv_monat: 2385, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_041, name: Durrës, aliase: [ Drač ], pv_monat: 2340, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_042, name: Larnaka, aliase: [], pv_monat: 2340, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_093, name: Paphos, aliase: [], pv_monat: 2340, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_215, name: Havanna, aliase: [], pv_monat: 2310, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_223, name: Abidjan, aliase: [], pv_monat: 2280, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_189, name: Konstanza, aliase: [ Constanța ], artikel: Constanța, pv_monat: 2235, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_043, name: Koper, aliase: [], pv_monat: 2205, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_126, name: Sassnitz, aliase: [], pv_monat: 2175, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_072, name: Patras, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_210, name: Valparaíso, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_057, name: Sète, aliase: [], pv_monat: 2070, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_136, name: Plymouth, aliase: [], pv_monat: 2055, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_199, name: Oakland, aliase: [], pv_monat: 2010, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_248, name: Kobe, aliase: [], artikel: Kōbe, pv_monat: 1980, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_044, name: Iskenderun, aliase: [], artikel: İskenderun, pv_monat: 1920, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_066, name: Reggio Calabria, aliase: [], pv_monat: 1920, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_045, name: Oran, aliase: [], pv_monat: 1890, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_191, name: Burgas, aliase: [], pv_monat: 1890, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_146, name: Saint-Nazaire, aliase: [], pv_monat: 1845, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_078, name: Bodrum, aliase: [], pv_monat: 1815, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_088, name: Famagusta, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_135, name: Portsmouth, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_143, name: Calais, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_162, name: Vlissingen, aliase: [], pv_monat: 1740, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_046, name: Mersin, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_074, name: Kavala, aliase: [], pv_monat: 1695, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_073, name: Volos, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_176, name: Helsingborg, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_155, name: Gijón, aliase: [], pv_monat: 1575, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_247, name: Kaohsiung, aliase: [], pv_monat: 1560, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_060, name: Savona, aliase: [], pv_monat: 1485, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_092, name: Trapani, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_177, name: Trelleborg, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_068, name: Šibenik, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_245, name: Dalian, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_081, name: Bengasi, aliase: [], pv_monat: 1335, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_071, name: Vlora, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_157, name: Huelva, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_159, name: Setúbal, aliase: [], pv_monat: 1245, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_054, name: Algeciras, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_083, name: Sousse, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_242, name: Ningbo, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_047, name: Port Said, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_130, name: Puttgarden, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_079, name: Latakia, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_246, name: Xiamen, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_087, name: Tobruk, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_236, name: Haiphong, aliase: [], artikel: Hải Phòng, pv_monat: 1005, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_160, name: Zeebrugge, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_133, name: Dover, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_150, name: Cherbourg, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_166, name: Frederikshavn, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_255, name: Fremantle, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_059, name: Bastia, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_194, name: Noworossijsk, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_239, name: Surabaya, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_048, name: Sfax, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_167, name: Hirtshals, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_233, name: Chittagong, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_118, name: Santos, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_089, name: Marmaris, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_075, name: Igoumenitsa, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_077, name: Fethiye, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_085, name: Annaba, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_211, name: Callao, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_049, name: Ashdod, aliase: [], artikel: Aschdod, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_080, name: Tartus, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_084, name: Bizerte, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_134, name: Felixstowe, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_050, name: Bejaia, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_082, name: Misrata, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_069, name: Ploče, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.12_051, name: Cartagena, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.04.12_052, name: Drač, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 02.04.12_053, name: Heraklion, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.04.12_064, name: Olbia, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.04.12_070, name: Bar, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.04.12_112, name: New York, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_145, name: Brest, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_169, name: Bergen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_197, name: Long Beach, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_202, name: Halifax, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_209, name: Charleston, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_214, name: Veracruz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 02.04.12_216, name: Colón, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

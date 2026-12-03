@@ -1,0 +1,87 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 12.01.04
+edition: "01"
+gruppe: "12"
+untergruppe: "12.01"
+frage: Nenne eine Pullover- oder Strickwarenart.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 12 Kleidung, Schuhe & Mode - prosirena verzija.xlsx#12.01
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne eine Pullover- oder Strickwarenart.
+antworten:
+  - { code: 12.01.04_013, name: Troyer, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 12.01.04_015, name: Pullunder, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 12.01.04_014, name: Sweater, aliase: [], artikel: Pullover, pv_monat: 1215, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.04_058, name: Pullover, aliase: [ Pulli ], pv_monat: 1215, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.01.04_004, name: Strickjacke, aliase: [ Cardigan ], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.04_017, name: Kapuzenpullover, aliase: [ Hoodie ], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.04_024, name: Sweatshirt, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.04_006, name: Norwegerpullover, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.04_019, name: Poncho, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.04_039, name: Islandpullover, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.04_040, name: Lopapeysa, aliase: [], artikel: Islandpullover, pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.04_001, name: Rollkragenpullover, aliase: [ Rolli ], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.04_044, name: Weihnachtspullover, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.04_037, name: Twinset, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.01.04_002, name: Rundhalspullover, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_003, name: V-Ausschnitt-Pullover, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_005, name: Cardigan, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 12.01.04_007, name: Wollpullover, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_008, name: Kaschmirpullover, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_009, name: Zopfmusterpullover, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_010, name: Oversize-Pullover, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_011, name: Feinstrickpullover, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_012, name: Grobstrickpullover, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_016, name: Strickweste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_018, name: Zip-Pullover, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_020, name: Strickkleid, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_021, name: Mohairpullover, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_022, name: Alpakapullover, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_023, name: Strickpullover, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_025, name: Crewneck, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_026, name: Half-Zip-Pullover, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_027, name: Stehkragenpullover, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_028, name: U-Boot-Pullover, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_029, name: Carmenpullover, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_030, name: Cropped-Pullover, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_031, name: Longpullover, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_032, name: Strickmantel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_033, name: Strickcape, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_034, name: Strickponcho, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_035, name: Strickrock, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_036, name: Strickhose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_038, name: Bolero, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.01.04_041, name: Aran-Pullover, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_042, name: Fischerpullover, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_043, name: Ringelpullover, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_045, name: Ugly Christmas Sweater, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_046, name: Merinopullover, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_047, name: Baumwollpullover, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_048, name: Lammwollpullover, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_049, name: Fleecepullover, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_050, name: Polopullover, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_051, name: Rippenstrickpullover, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_052, name: Patentstrickpullover, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_053, name: Lochstrickpullover, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_054, name: Ärmelloser Pullover, aliase: [ Armelloser Pullover ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_055, name: Stricktop, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_056, name: Schlupfpullover, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_057, name: Strickbolero, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.01.04_059, name: Strickmütze, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 12.01.04_060, name: Strickschal, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 12.01.04_061, name: Stricksocken, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

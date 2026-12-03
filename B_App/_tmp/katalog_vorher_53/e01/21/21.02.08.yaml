@@ -1,0 +1,76 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 21.02.08
+edition: "01"
+gruppe: "21"
+untergruppe: "21.02"
+frage: Nenne eine Wasser- oder Teichpflanze.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2027-01-01
+    spiel: de
+    tag: 47
+status_katalog: Spremno
+quelle: 21 Pflanzen, Blumen & Pilze - prosirena verzija.xlsx#21.02
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 8
+frage_quelle: Nenne eine Wasser- oder Teichpflanze.
+antworten:
+  - { code: 21.02.08_001, name: Seerose, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_002, name: Teichrose, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_003, name: Schilf, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_004, name: Rohrkolben, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_005, name: Wasserlinse, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_006, name: Wasserpest, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_007, name: Hornblatt, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_008, name: Tausendblatt, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_009, name: Wasserschwertlilie, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_010, name: Sumpfdotterblume, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_011, name: Froschlöffel, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_012, name: Hechtkraut, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 21.02.08_013, name: Kalmus, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_014, name: Schwanenblume, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 21.02.08_015, name: Wasserhyazinthe, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_016, name: Wassernuss, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_017, name: Wasserfeder, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_018, name: Wasserminze, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_019, name: Sumpfvergissmeinnicht, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_020, name: Wasserkresse, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_021, name: Sumpfsegge, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_022, name: Binse, aliase: [ Binsen ], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_023, name: Papyrus, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_024, name: Zyperngras, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_025, name: Wasserknöterich, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_026, name: Seekanne, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_027, name: Sumpfcalla, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_028, name: Lotusblume, aliase: [ Lotus ], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_029, name: Muschelblume, aliase: [ Wassersalat ], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_030, name: Froschbiss, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_031, name: Krebsschere, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_032, name: Pfeilkraut, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_033, name: Laichkraut, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_034, name: Blutweiderich, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_035, name: Fieberklee, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_036, name: Gauklerblume, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_037, name: Brunnenkresse, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_038, name: Schachtelhalm, aliase: [ Teichschachtelhalm ], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_039, name: Riesenseerose, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_040, name: Schwimmfarn, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_041, name: Quellmoos, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_042, name: Seegras, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_043, name: Alge, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_044, name: Sumpf-Schwertlilie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_045, name: Mädesüß, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.08_046, name: Tannenwedel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

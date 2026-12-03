@@ -1,0 +1,87 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 23.01.03
+edition: "01"
+gruppe: "23"
+untergruppe: "23.01"
+frage: Nenne eine politische Partei in Deutschland, Österreich oder der Schweiz.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2027-01-11
+    spiel: de
+    tag: 57
+status_katalog: Spremno
+quelle: 23 Politik & Geschichte - prosirena verzija.xlsx#23.01
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+entfernt:
+  - code: 23.01.03_014
+    name: NPD
+frage_quelle: Nenne eine politische Partei in Deutschland, Österreich oder der Schweiz.
+antworten:
+  - { code: 23.01.03_007, name: AfD, aliase: [], artikel: Alternative für Deutschland, pv_monat: 34590, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.03_006, name: Die Linke, aliase: [], pv_monat: 28800, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.03_003, name: SPD, aliase: [], artikel: Sozialdemokratische Partei Deutschlands, pv_monat: 20940, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.03_001, name: CDU, aliase: [], artikel: Christlich Demokratische Union Deutschlands, pv_monat: 16635, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.03_008, name: BSW, aliase: [], artikel: Bündnis Soziale Gerechtigkeit und Wirtschaftliche Vernunft, pv_monat: 15615, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.03_005, name: Bündnis 90/Die Grünen, aliase: [ Die Grünen, Grüne ], pv_monat: 14325, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.03_026, name: FPÖ, aliase: [], artikel: Freiheitliche Partei Österreichs, pv_monat: 10740, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.03_015, name: Die Heimat, aliase: [ NPD ], pv_monat: 10605, pv_quelle: wiki, status: Neaktivno }
+  - { code: 23.01.03_050, name: SED, aliase: [], artikel: Sozialistische Einheitspartei Deutschlands, pv_monat: 10605, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.01.03_052, name: KPD, aliase: [], artikel: Kommunistische Partei Deutschlands, pv_monat: 8910, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.01.03_002, name: CSU, aliase: [], artikel: Christlich-Soziale Union in Bayern, pv_monat: 8265, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.03_024, name: ÖVP, aliase: [], artikel: Österreichische Volkspartei, pv_monat: 8025, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.03_011, name: Die PARTEI, aliase: [], pv_monat: 7515, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 23.01.03_029, name: KPÖ, aliase: [], artikel: Kommunistische Partei Österreichs, pv_monat: 6540, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.03_040, name: Bündnis Deutschland, aliase: [], pv_monat: 5985, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.03_025, name: SPÖ, aliase: [], artikel: Sozialdemokratische Partei Österreichs, pv_monat: 5655, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.03_051, name: PDS, aliase: [], artikel: Partei des Demokratischen Sozialismus, pv_monat: 5385, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.01.03_039, name: WerteUnion, aliase: [], artikel: Werteunion, pv_monat: 4920, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.03_027, name: NEOS, aliase: [], artikel: NEOS – Das Neue Österreich und Liberales Forum, pv_monat: 4680, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.03_032, name: SSW, aliase: [ Südschleswigscher Wählerverband ], artikel: Südschleswigscher Wählerverband, pv_monat: 4335, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.03_013, name: Volt Deutschland, aliase: [], pv_monat: 4275, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.03_036, name: MLPD, aliase: [], artikel: Marxistisch-Leninistische Partei Deutschlands, pv_monat: 3705, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.03_012, name: Piratenpartei Deutschland, aliase: [], pv_monat: 3600, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.03_018, name: FDP.Die Liberalen, aliase: [], pv_monat: 3510, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.03_017, name: SP Schweiz, aliase: [], artikel: Sozialdemokratische Partei der Schweiz, pv_monat: 3225, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.03_035, name: Bayernpartei, aliase: [], pv_monat: 2610, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.03_054, name: DVU, aliase: [], artikel: Deutsche Volksunion, pv_monat: 2550, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.01.03_010, name: ÖDP, aliase: [], artikel: Ökologisch-Demokratische Partei, pv_monat: 2460, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.03_019, name: Die Mitte, aliase: [], pv_monat: 2415, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.03_028, name: Die Grünen – Die Grüne Alternative, aliase: [ Die Grünen Österreich, Grüne Österreich ], pv_monat: 2325, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.03_021, name: Grünliberale Partei, aliase: [ GLP ], pv_monat: 1725, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.03_031, name: BZÖ, aliase: [], artikel: Bündnis Zukunft Österreich, pv_monat: 1575, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.03_033, name: Tierschutzpartei, aliase: [], artikel: Partei Mensch Klima Tierschutz, pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.03_041, name: Partei der Humanisten, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.03_020, name: Grüne Schweiz, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.03_034, name: Familien-Partei, aliase: [], artikel: Familien-Partei Deutschlands, pv_monat: 885, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.03_048, name: Lega dei Ticinesi, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.03_030, name: Team Stronach, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 23.01.03_043, name: Liste Pilz, aliase: [ JETZT ], artikel: Jetzt – Liste Pilz, pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.03_042, name: Bierpartei, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.01.03_004, name: FDP, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.01.03_009, name: Freie Wähler, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.01.03_016, name: SVP, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.01.03_022, name: EVP, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.01.03_023, name: EDU, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.01.03_037, name: DKP, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.01.03_038, name: Die Basis, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.01.03_044, name: MFG, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.01.03_045, name: BDP, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.01.03_046, name: CVP, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.01.03_047, name: PdA, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.01.03_049, name: MCG, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.01.03_053, name: Republikaner, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.01.03_055, name: Zentrum, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

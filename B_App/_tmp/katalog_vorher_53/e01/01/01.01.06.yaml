@@ -1,0 +1,81 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 01.01.06
+edition: "01"
+gruppe: "01"
+untergruppe: "01.01"
+frage: Nenne eine Stadt an der Mosel.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 01 Geografie Deutschlands - prosirena verzija.xlsx#01.01
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 6
+frage_quelle: Nenne eine Stadt an der Mosel.
+antworten:
+  - { code: 01.01.06_001, name: Trier, aliase: [], pv_monat: 23085, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.06_002, name: Koblenz, aliase: [], pv_monat: 16995, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.06_003, name: Cochem, aliase: [], pv_monat: 9975, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.06_004, name: Bernkastel-Kues, aliase: [ Bernkastel ], pv_monat: 6765, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.06_005, name: Traben-Trarbach, aliase: [], pv_monat: 4995, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.01.06_006, name: Zell (Mosel), aliase: [ Zell ], pv_monat: 2055, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.06_007, name: Konz, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.06_011, name: Kröv, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.06_024, name: Winningen, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.06_008, name: Schweich, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.06_018, name: Treis-Karden, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.06_023, name: Kobern-Gondorf, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.06_013, name: Bullay, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.06_010, name: Piesport, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.01.06_022, name: Löf, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.06_009, name: Neumagen-Dhron, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.06_016, name: Ediger-Eller, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.06_015, name: Bremm, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.06_012, name: Enkirch, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.06_019, name: Klotten, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.06_021, name: Hatzenport, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.06_020, name: Müden (Mosel), aliase: [ Mueden ], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.06_014, name: Alf, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, pv_excel: 10400, status: Aktivno }
+  - { code: 01.01.06_017, name: Beilstein, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, pv_excel: 9200, status: Aktivno }
+  - { code: 01.01.06_025, name: Perl, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.01.06_026, name: Palzem, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.01.06_027, name: Nittel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.01.06_028, name: Wellen (Mosel), aliase: [ Wellen ], pv_monat: null, status: Aktivno }
+  - { code: 01.01.06_029, name: Wasserbilligerbrück, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.01.06_030, name: Longuich, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.01.06_031, name: Mehring (Mosel), aliase: [ Mehring ], pv_monat: null, status: Aktivno }
+  - { code: 01.01.06_032, name: Leiwen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.01.06_033, name: Trittenheim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.01.06_034, name: Klüsserath, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.01.06_035, name: Minheim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.01.06_036, name: Wintrich, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.01.06_037, name: Brauneberg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.01.06_038, name: Mülheim (Mosel), aliase: [ Mülheim ], pv_monat: null, status: Aktivno }
+  - { code: 01.01.06_039, name: Zeltingen-Rachtig, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.01.06_040, name: Ürzig, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.01.06_041, name: Erden, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.01.06_042, name: Kinheim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.01.06_043, name: Reil, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.01.06_044, name: Pünderich, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.01.06_045, name: Briedel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.01.06_046, name: Senheim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.01.06_047, name: Mesenich, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.01.06_048, name: Ellenz-Poltersdorf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.01.06_049, name: Ernst (Mosel), aliase: [ Ernst ], pv_monat: null, status: Aktivno }
+  - { code: 01.01.06_050, name: Pommern (Mosel), aliase: [ Pommern ], pv_monat: null, status: Aktivno }
+  - { code: 01.01.06_051, name: Moselkern, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.01.06_052, name: Brodenbach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.01.06_053, name: Alken (Untermosel), aliase: [ Alken ], pv_monat: null, status: Aktivno }
+  - { code: 01.01.06_054, name: Niederfell, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.01.06_055, name: Dieblich, aliase: [], pv_monat: null, status: Aktivno }

@@ -1,0 +1,66 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 22.01.03
+edition: "01"
+gruppe: "22"
+untergruppe: "22.01"
+frage: Nenne ein Gas aus der Luft oder dem Periodensystem.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 22 Wissenschaft, Forschung & Entdeckungen - prosirena verzija.xlsx#22.01
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne ein Gas aus der Luft oder dem Periodensystem.
+antworten:
+  - { code: 22.01.03_001, name: Sauerstoff, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.03_002, name: Stickstoff, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.03_003, name: Argon, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.03_004, name: Kohlendioxid, aliase: [ CO2, Kohlenstoffdioxid ], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.03_005, name: Wasserdampf, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.03_006, name: Neon, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.03_007, name: Helium, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.03_008, name: Krypton, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.03_009, name: Xenon, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.03_010, name: Wasserstoff, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.03_011, name: Ozon, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.03_012, name: Methan, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.03_013, name: Distickstoffmonoxid, aliase: [ Lachgas, N2O ], pv_monat: 2773, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 22.01.03_014, name: Kohlenmonoxid, aliase: [ CO ], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.03_015, name: Schwefeldioxid, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.03_016, name: Ammoniak, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.03_017, name: Chlor, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.03_018, name: Fluor, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.03_019, name: Radon, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.03_020, name: Ethan, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.03_021, name: Propan, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.03_022, name: Butan, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.03_023, name: Acetylen, aliase: [ Ethin ], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.03_024, name: Stickstoffdioxid, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.03_025, name: Schwefelwasserstoff, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 22.01.03_026, name: Stickstoffmonoxid, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.03_027, name: Chlorwasserstoff, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.03_028, name: Fluorwasserstoff, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.03_029, name: Schwefelhexafluorid, aliase: [ SF6 ], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.03_030, name: Ethen, aliase: [ Ethylen ], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.03_031, name: Propen, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.03_032, name: Erdgas, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.03_033, name: Biogas, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.03_034, name: Knallgas, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.03_035, name: Phosgen, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.03_036, name: Sarin, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.03_037, name: Blausäure, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.03_038, name: Oganesson, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.03_039, name: Deuterium, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 22.01.03_040, name: Tritium, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }

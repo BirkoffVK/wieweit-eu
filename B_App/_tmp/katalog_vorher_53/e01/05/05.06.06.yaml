@@ -1,0 +1,86 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 05.06.06
+edition: "01"
+gruppe: "05"
+untergruppe: "05.06"
+frage: Was macht man am Flughafen alles vor dem Abflug?
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 05 Urlaub & Reisen - prosirena verzija.xlsx#05.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 7
+frage_quelle: Was macht man am Flughafen alles vor dem Abflug?
+antworten:
+  - { code: 05.06.06_020, name: Aussteigen, aliase: [], artikel: Aussteiger, pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.06_019, name: Landung, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.06_004, name: Check-in, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.06_005, name: Online-Check-in, aliase: [], artikel: Check-in, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.06_002, name: Parken, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.06.06_012, name: Boarding, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.06_007, name: Sicherheitskontrolle, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.06_024, name: Einreise, aliase: [], artikel: Grenzkontrolle, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.06_016, name: Sicherheitsunterweisung, aliase: [], artikel: Unterweisung, pv_monat: 150, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.06.06_008, name: Passkontrolle, aliase: [], artikel: Ausweiskontrolle, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.06_009, name: Zollkontrolle, aliase: [ Zoll ], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.06_022, name: Gepäckausgabe, aliase: [ Gepackausgabe, Gepäck abholen, Gepack abholen ], artikel: Gepäckförderanlage, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.06_003, name: Gepäckaufgabe, aliase: [ Gepackaufgabe ], artikel: Gepäckabfertigung, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.06_029, name: Umsteigen, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.06_001, name: Anreise zum Flughafen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.06_006, name: Bordkarte vorzeigen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.06_010, name: Gepäckkontrolle, aliase: [ Gepackkontrolle ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.06_011, name: Warten am Gate, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.06_013, name: Einsteigen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.06_014, name: Sitzplatz einnehmen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.06_015, name: Handgepäck verstauen, aliase: [ Handgepack verstauen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.06_017, name: Start, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.06.06_018, name: Flug, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.06.06_021, name: Transfer, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.06.06_023, name: Gepäck abholen, aliase: [ Gepack abholen ], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 05.06.06_025, name: Zoll, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 05.06.06_026, name: Flughafen verlassen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.06_027, name: Terminalwechsel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.06_028, name: Gatewechsel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.06_030, name: Anschlussflug, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.06_031, name: Koffer wiegen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.06_032, name: Gepäckband suchen, aliase: [ Gepackband suchen ], pv_monat: null, status: Aktivno }
+  - { code: 05.06.06_033, name: Anzeigetafel prüfen, aliase: [ Anzeigetafel prufen ], pv_monat: null, status: Aktivno }
+  - { code: 05.06.06_034, name: Gate suchen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.06_035, name: Ausweiskontrolle, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.06_036, name: Körperscanner, aliase: [ Korperscanner ], pv_monat: null, status: Aktivno }
+  - { code: 05.06.06_037, name: Flüssigkeiten auspacken, aliase: [ Flussigkeiten auspacken ], pv_monat: null, status: Aktivno }
+  - { code: 05.06.06_038, name: Schuhe ausziehen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.06_039, name: Duty-Free-Shopping, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.06_040, name: Lounge-Besuch, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.06_041, name: Essen gehen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.06_042, name: Kaffee trinken, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.06_043, name: Aufruf zum Boarding, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.06_044, name: Busfahrt zum Flugzeug, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.06_045, name: Fluggastbrücke betreten, aliase: [ Fluggastbrucke betreten ], pv_monat: null, status: Aktivno }
+  - { code: 05.06.06_046, name: Anschnallen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.06_047, name: Rollen zur Startbahn, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.06_048, name: Tisch hochklappen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.06_049, name: Flugmodus einschalten, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.06_050, name: Bordverpflegung, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.06_051, name: Landeanflug, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.06_052, name: Ausrollen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.06_053, name: Gepäckband warten, aliase: [ Gepackband warten ], pv_monat: null, status: Aktivno }
+  - { code: 05.06.06_054, name: Koffer suchen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.06_055, name: Mietwagen abholen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.06_056, name: Taxi nehmen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.06_057, name: Shuttlebus nehmen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.06_058, name: Zug nehmen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.06_059, name: Geld wechseln, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.06_060, name: SIM-Karte kaufen, aliase: [], pv_monat: null, status: Aktivno }

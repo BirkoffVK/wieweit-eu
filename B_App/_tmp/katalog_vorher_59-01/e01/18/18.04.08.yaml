@@ -1,0 +1,73 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 18.04.08
+edition: "01"
+gruppe: "18"
+untergruppe: "18.04"
+frage: Nenne einen Spitznamen einer Fußball-Nationalmannschaft.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 18 Fußball – Vereine, Stadien & Legenden - prosirena verzija.xlsx#18.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 7
+frage_quelle: Nenne einen Spitznamen einer Fußball-Nationalmannschaft.
+antworten:
+  - { code: 18.04.08_024, name: DFB-Elf, aliase: [], artikel: Deutsche Fußballnationalmannschaft, pv_monat: 19710, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.04.08_035, name: Pharaonen, aliase: [], artikel: Pharao, pv_monat: 4110, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.04.08_002, name: Squadra Azzurra, aliase: [ Azzurri ], artikel: Italienische Fußballnationalmannschaft, pv_monat: 2985, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.04.08_001, name: Seleção, aliase: [], artikel: Brasilianische Fußballnationalmannschaft, pv_monat: 2655, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.04.08_008, name: Albiceleste, aliase: [], artikel: Argentinische Fußballnationalmannschaft, pv_monat: 2400, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.04.08_009, name: La Celeste, aliase: [], artikel: Uruguayische Fußballnationalmannschaft, pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.04.08_012, name: Danish Dynamite, aliase: [], artikel: Dänische Fußballnationalmannschaft, pv_monat: 675, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 18.04.08_020, name: Socceroos, aliase: [], artikel: Australische Fußballnationalmannschaft, pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.04.08_027, name: Los Cafeteros, aliase: [], artikel: Kolumbianische Fußballnationalmannschaft, pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.04.08_007, name: Three Lions, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.04.08_033, name: Bafana Bafana, aliase: [], artikel: Südafrikanische Fußballnationalmannschaft, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.04.08_039, name: Tartan Army, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.04.08_043, name: All Whites, aliase: [], artikel: Neuseeländische Fußballnationalmannschaft, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.04.08_003, name: Die Mannschaft, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.04.08_042, name: Sbornaja, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.04.08_004, name: Les Bleus, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 18.04.08_005, name: La Roja, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 18.04.08_006, name: Oranje, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 18.04.08_010, name: A Seleção das Quinas, aliase: [ Selecao das Quinas ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.04.08_011, name: Vatreni, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.04.08_013, name: Super Eagles, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 18.04.08_014, name: Black Stars, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.04.08_015, name: Indomitable Lions, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.04.08_016, name: Atlaslöwen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 18.04.08_017, name: Samurai Blue, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.04.08_018, name: Taeguk Warriors, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.04.08_019, name: El Tri, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.04.08_021, name: Nati, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 18.04.08_022, name: Rote Teufel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 18.04.08_023, name: Azzurri, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 18.04.08_025, name: ÖFB-Team, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.04.08_026, name: La Albirroja, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.04.08_028, name: La Tricolor, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.04.08_029, name: La Vinotinto, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.04.08_030, name: La Blanquirroja, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.04.08_031, name: Reggae Boyz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.04.08_032, name: Los Ticos, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.04.08_034, name: Les Éléphants, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.04.08_036, name: Wüstenfüchse, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.04.08_037, name: Adler von Karthago, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.04.08_038, name: Löwen von Teranga, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.04.08_040, name: Boys in Green, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.04.08_041, name: Blågult, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.04.08_044, name: Team Melli, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.04.08_045, name: Green Falcons, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.04.08_046, name: Orlovi, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.04.08_047, name: Biało-Czerwoni, aliase: [ Bialo-Czerwoni ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }

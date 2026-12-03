@@ -1,0 +1,96 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 15.01.07
+edition: "01"
+gruppe: "15"
+untergruppe: "15.01"
+frage: Nenne eine Prüfungs- oder Leistungsart in der Schule.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 15 Schule, Spiele & Kindheit - prosirena verzija.xlsx#15.01
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne eine Prüfungs- oder Leistungsart in der Schule.
+antworten:
+  - { code: 15.01.07_003, name: Test, aliase: [], pv_monat: 9300, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.07_010, name: Abiturprüfung, aliase: [], artikel: Abitur, pv_monat: 4545, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.07_062, name: Matura, aliase: [], pv_monat: 3600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.07_015, name: Portfolio, aliase: [], pv_monat: 2115, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.07_031, name: Kolloquium, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.07_027, name: Stegreifaufgabe, aliase: [], artikel: Stegreif, pv_monat: 735, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 15.01.07_058, name: Extemporale, aliase: [], artikel: Stegreif, pv_monat: 735, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.07_050, name: Erörterung, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.07_029, name: GFS, aliase: [ Gleichwertige Feststellung von Schülerleistungen ], artikel: Gleichwertige Feststellung von Schülerleistungen, pv_monat: 540, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 15.01.07_051, name: Interpretation, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.07_035, name: Zentralabitur, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.07_043, name: Hausaufgaben, aliase: [], artikel: Hausaufgabe, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.07_052, name: Zusammenfassung, aliase: [], artikel: Inhaltsangabe, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.07_057, name: Prüfung, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.07_001, name: Klassenarbeit, aliase: [], artikel: Schriftlicher Leistungsnachweis in der Schule, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.07_047, name: Werkstück, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.07_017, name: Diktat, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 15.01.07_025, name: Facharbeit, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.07_061, name: Probearbeit, aliase: [], artikel: Personalbeschaffung, pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.07_013, name: Projektarbeit, aliase: [], artikel: Projektunterricht, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.07_063, name: Seminararbeit, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.07_034, name: Lernstandserhebung, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.07_060, name: Lernkontrolle, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.07_068, name: Sprachprüfung, aliase: [], artikel: Sprachdiplom, pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.07_033, name: Vergleichsarbeit, aliase: [ VERA ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.07_040, name: Lesetagebuch, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.07_053, name: Partnerarbeit, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.07_054, name: Einzelarbeit, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.01.07_064, name: Aufnahmeprüfung, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.01.07_002, name: Klausur, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.01.07_004, name: Vokabeltest, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.01.07_005, name: Referat, aliase: [ Präsentation, Vortrag ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.01.07_006, name: Präsentation, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 15.01.07_007, name: Mündliche Prüfung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.01.07_008, name: Schriftliche Prüfung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.01.07_009, name: Abschlussprüfung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.01.07_011, name: Mittlere-Reife-Prüfung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.01.07_012, name: Hausarbeit, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.01.07_014, name: Gruppenarbeit, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.01.07_016, name: Lernzielkontrolle, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.01.07_018, name: Aufsatz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.01.07_019, name: Leseprüfung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.01.07_020, name: Praktische Prüfung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.01.07_021, name: Sportprüfung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.01.07_022, name: Mitarbeit, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.01.07_023, name: Unterrichtsbeitrag, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.01.07_024, name: Protokoll, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.01.07_026, name: Kurztest, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.01.07_028, name: Schulaufgabe, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.01.07_030, name: Präsentationsprüfung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.01.07_032, name: Nachprüfung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.01.07_036, name: Fachabiturprüfung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.01.07_037, name: Hauptschulprüfung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.01.07_038, name: Realschulprüfung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.01.07_039, name: Praktikumsbericht, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.01.07_041, name: Buchvorstellung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.01.07_042, name: Gedichtvortrag, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.01.07_044, name: Heftführung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.01.07_045, name: Mappenführung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.01.07_046, name: Laborbericht, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.01.07_048, name: Hörverstehen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.01.07_049, name: Leseverstehen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.01.07_055, name: Rechentest, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.01.07_056, name: Abfrage, aliase: [ Mündliche Abfrage ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.01.07_059, name: Leistungskontrolle, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.01.07_065, name: Zwischenprüfung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.01.07_066, name: Mathearbeit, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 15.01.07_067, name: Lesetest, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 15.01.07_069, name: Vokabelabfrage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 15.01.07_070, name: Rechtschreibtest, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

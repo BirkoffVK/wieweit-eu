@@ -1,0 +1,100 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 05.03.05
+edition: "01"
+gruppe: "05"
+untergruppe: "05.03"
+frage: Was gehört zu einer Campingküche oder zum Grillen unterwegs?
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 05 Urlaub & Reisen - prosirena verzija.xlsx#05.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 8
+frage_quelle: Was gehört zu einer Campingküche oder zum Grillen unterwegs?
+antworten:
+  - { code: 05.03.05_032, name: Pfeffer, aliase: [], pv_monat: 5310, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.05_034, name: Espressokocher, aliase: [], artikel: Espressokanne, pv_monat: 4875, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.03.05_008, name: Streichhölzer, aliase: [ Streichholzer ], artikel: Streichholz, pv_monat: 2250, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.05_014, name: Besteck, aliase: [], artikel: Essbesteck, pv_monat: 1905, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.05_005, name: Holzkohle, aliase: [], pv_monat: 1575, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.05_030, name: Gewürze, aliase: [ Gewurze ], artikel: Gewürz, pv_monat: 1425, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.05_007, name: Feuerzeug, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.05_021, name: Thermosflasche, aliase: [], artikel: Isolierkanne, pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.05_029, name: Alufolie, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.05_003, name: Gasflasche, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.05_006, name: Grillanzünder, aliase: [ Grillanzunder ], artikel: Grillen, pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.05_010, name: Pfanne, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.05_022, name: Trinkflasche, aliase: [], artikel: Flasche, pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.05_019, name: Korkenzieher, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.05_012, name: Teller, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.05_017, name: Dosenöffner, aliase: [ Dosenoffner ], pv_monat: 300, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.03.05_025, name: Spülmittel, aliase: [ Spulmittel ], artikel: Geschirrspülmittel, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.05_013, name: Schüssel, aliase: [ Schussel ], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.05_018, name: Flaschenöffner, aliase: [ Flaschenoffner ], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.05_009, name: Topf, aliase: [], artikel: Kochtopf, pv_monat: 255, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.05_011, name: Wasserkessel, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.05_001, name: Campingkocher, aliase: [], artikel: Gaskocher, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.05_002, name: Gaskocher, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.05_016, name: Schneidebrett, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.05_027, name: Geschirrtuch, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.05_020, name: Kühlbox, aliase: [ Kuhlbox ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.05_028, name: Grillzange, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.05_004, name: Grill, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.03.05_015, name: Campingmesser, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.05_023, name: Wasserkanister, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.05_024, name: Spülschüssel, aliase: [ Spulschussel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.05_026, name: Schwamm, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.03.05_031, name: Salz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.03.05_033, name: Kaffeekocher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.05_035, name: Gaskartusche, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.05_036, name: Spirituskocher, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.05_037, name: Benzinkocher, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.05_038, name: Grillrost, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.05_039, name: Grillbriketts, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.05_040, name: Grillhandschuhe, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.05_041, name: Grillbürste, aliase: [ Grillburste ], pv_monat: null, status: Aktivno }
+  - { code: 05.03.05_042, name: Grillschale, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.05_043, name: Windschutz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.05_044, name: Klapptisch, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.05_045, name: Faltschrank, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.05_046, name: Tasse, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.05_047, name: Becher, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.05_048, name: Weinglas, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.05_049, name: Kochlöffel, aliase: [ Kochloffel ], pv_monat: null, status: Aktivno }
+  - { code: 05.03.05_050, name: Pfannenwender, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.05_051, name: Schöpfkelle, aliase: [ Schopfkelle ], pv_monat: null, status: Aktivno }
+  - { code: 05.03.05_052, name: Sieb, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.05_053, name: Salatschüssel, aliase: [ Salatschussel ], pv_monat: null, status: Aktivno }
+  - { code: 05.03.05_054, name: Frischhaltedose, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.05_055, name: Vorratsdose, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.05_056, name: Öl, aliase: [ Ol ], pv_monat: null, status: Aktivno }
+  - { code: 05.03.05_057, name: Essig, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.05_058, name: Ketchup, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.05_059, name: Senf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.05_060, name: Kaffeefilter, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.05_061, name: French Press, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.05_062, name: Teebeutel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.05_063, name: Zucker, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.05_064, name: Küchenrolle, aliase: [ Kuchenrolle ], pv_monat: null, status: Aktivno }
+  - { code: 05.03.05_065, name: Müllbeutel, aliase: [ Mullbeutel ], pv_monat: null, status: Aktivno }
+  - { code: 05.03.05_066, name: Lappen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.05_067, name: Handbürste, aliase: [ Handburste ], pv_monat: null, status: Aktivno }
+  - { code: 05.03.05_068, name: Kühlakkus, aliase: [ Kuhlakkus ], pv_monat: null, status: Aktivno }
+  - { code: 05.03.05_069, name: Faltschüssel, aliase: [ Faltschussel ], pv_monat: null, status: Aktivno }
+  - { code: 05.03.05_070, name: Faltkanister, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.05_071, name: Feuerstahl, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.05_072, name: Dutch Oven, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.05_073, name: Dreibein, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.03.05_074, name: Stockbrotspieß, aliase: [], pv_monat: null, status: Aktivno }

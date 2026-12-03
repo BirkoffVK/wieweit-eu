@@ -1,0 +1,154 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 01.04.12
+edition: "01"
+gruppe: "01"
+untergruppe: "01.04"
+frage: Nenne eine Weinregion.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 01 Geografie Deutschlands - prosirena verzija.xlsx#01.04
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 5
+frage_quelle: Nenne eine Weinregion.
+entstanden:
+  aus: 01.04.02
+  prolaz: p1
+antworten:
+  - { code: 01.04.12_099, name: Wien, aliase: [], pv_monat: 43755, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_092, name: Madeira, aliase: [], pv_monat: 31725, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_001, name: Sachsen, aliase: [ Sächsisches Elbland ], pv_monat: 27720, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.12_002, name: Bodensee, aliase: [], pv_monat: 27675, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.12_045, name: Südtirol, aliase: [], pv_monat: 26820, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_052, name: Kalifornien, aliase: [], pv_monat: 20715, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_078, name: Sizilien, aliase: [], pv_monat: 15165, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_003, name: Mosel, aliase: [ Mosel-Saar-Ruwer ], pv_monat: 13050, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.12_054, name: Steiermark, aliase: [], pv_monat: 12780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_046, name: Elsass, aliase: [], pv_monat: 11940, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_053, name: Burgenland, aliase: [], pv_monat: 10965, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_079, name: Apulien, aliase: [], pv_monat: 10530, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_038, name: Toskana, aliase: [], pv_monat: 10230, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_043, name: Piemont, aliase: [], pv_monat: 9540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_108, name: Istrien, aliase: [], pv_monat: 9270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_031, name: Maindreieck, aliase: [], artikel: Main, pv_monat: 7590, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.12_081, name: Trentino, aliase: [], pv_monat: 6870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_097, name: Neusiedler See, aliase: [], pv_monat: 6855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_124, name: Meißen, aliase: [], pv_monat: 6765, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_039, name: Burgund, aliase: [], pv_monat: 6720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_080, name: Abruzzen, aliase: [], pv_monat: 6705, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_037, name: Bordeaux, aliase: [], pv_monat: 6420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_056, name: Veneto, aliase: [], artikel: Venetien, pv_monat: 6240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_105, name: Balaton, aliase: [ Plattensee ], pv_monat: 6195, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_050, name: Rhône, aliase: [ Rhonetal ], artikel: Rhone, pv_monat: 5640, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_004, name: Württemberg, aliase: [], pv_monat: 4740, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.12_047, name: Wachau, aliase: [], pv_monat: 4335, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_005, name: Kraichgau, aliase: [], pv_monat: 4005, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.12_049, name: Loire, aliase: [], pv_monat: 3975, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_006, name: Rheinhessen, aliase: [], pv_monat: 3915, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.12_066, name: Provence, aliase: [], pv_monat: 3600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_040, name: Champagne, aliase: [], pv_monat: 3495, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_088, name: Navarra, aliase: [], pv_monat: 3315, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_048, name: Douro, aliase: [], artikel: Duero, pv_monat: 3300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_007, name: Markgräflerland, aliase: [], pv_monat: 2865, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.12_077, name: Friaul, aliase: [], pv_monat: 2790, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_085, name: Jerez, aliase: [], artikel: Jerez de la Frontera, pv_monat: 2595, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_019, name: Breisgau, aliase: [], pv_monat: 2355, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.12_033, name: Saar, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.12_060, name: Beaujolais, aliase: [], pv_monat: 2085, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_074, name: Franciacorta, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_028, name: Südliche Weinstraße, aliase: [], artikel: Landkreis Südliche Weinstraße, pv_monat: 1965, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.12_089, name: Alentejo, aliase: [], pv_monat: 1860, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_008, name: Mittelrhein, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.12_009, name: Rheingau, aliase: [], pv_monat: 1770, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.12_093, name: Weinviertel, aliase: [], pv_monat: 1740, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_110, name: Stellenbosch, aliase: [], pv_monat: 1620, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_032, name: Steigerwald, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.12_090, name: Vinho Verde, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_082, name: Ribera del Duero, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_055, name: Languedoc, aliase: [], pv_monat: 1335, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_121, name: Deutsche Weinstraße, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_010, name: Ahr, aliase: [ Ahrtal ], pv_monat: 1275, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.04.12_072, name: Montepulciano, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_063, name: Médoc, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_064, name: Saint-Émilion, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_111, name: Franschhoek, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_070, name: Langhe, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_068, name: Châteauneuf-du-Pape, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_011, name: Ortenau, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.12_022, name: Tauberfranken, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.12_061, name: Chablis, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_094, name: Kamptal, aliase: [], artikel: Kamp (Fluss), pv_monat: 615, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_069, name: Roussillon, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_071, name: Montalcino, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_098, name: Südsteiermark, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_023, name: Remstal, aliase: [], pv_monat: 525, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.12_067, name: Sancerre, aliase: [], pv_monat: 525, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_107, name: Kachetien, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_012, name: Hessische Bergstraße, aliase: [ Bergstraße ], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.12_034, name: Ruwer, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.12_112, name: Paarl, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_025, name: Zabergäu, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.12_101, name: Lavaux, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_020, name: Tuniberg, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.12_075, name: Soave, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_042, name: Napa Valley, aliase: [ Napa ], artikel: Napa County, pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_057, name: Tokaj, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_109, name: Sonoma, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_087, name: Rías Baixas, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_102, name: Bündner Herrschaft, aliase: [], artikel: Kreis Maienfeld, pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_059, name: Barossa Valley, aliase: [ Barossa ], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_036, name: Mittelmosel, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.12_021, name: Badische Bergstraße, aliase: [], pv_monat: 135, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.12_084, name: Penedès, aliase: [], pv_monat: 135, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_030, name: Wonnegau, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.12_035, name: Terrassenmosel, aliase: [], artikel: Untermosel, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.12_065, name: Sauternes, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_103, name: Villány, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_122, name: Untermosel, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_096, name: Thermenregion, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_027, name: Mittelhaardt, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.12_113, name: Hunter Valley, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_123, name: Obermosel, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_117, name: Central Otago, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_120, name: Colchagua, aliase: [], artikel: Provinz Colchagua, pv_monat: 0, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_013, name: Pfalz, aliase: [], pv_monat: 9000, pv_quelle: claude, pv_hinweis: mehrdeutig, pv_excel: 44000, status: Aktivno }
+  - { code: 01.04.12_014, name: Franken, aliase: [], pv_monat: 12000, pv_quelle: claude, pv_hinweis: mehrdeutig, pv_excel: 43000, status: Aktivno }
+  - { code: 01.04.12_015, name: Baden, aliase: [], pv_monat: 9000, pv_quelle: claude, pv_hinweis: mehrdeutig, pv_excel: 41000, status: Aktivno }
+  - { code: 01.04.12_016, name: Nahe, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, pv_excel: 26000, status: Aktivno }
+  - { code: 01.04.12_017, name: Saale-Unstrut, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, pv_excel: 21000, status: Aktivno, jackpot: true }
+  - { code: 01.04.12_018, name: Kaiserstuhl, aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, pv_excel: 18000, status: Aktivno }
+  - { code: 01.04.12_024, name: Stromberg, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 01.04.12_026, name: Kocher-Jagst-Tauber, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 01.04.12_029, name: Rheinterrasse, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 01.04.12_041, name: Rioja, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_044, name: Chianti, aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_051, name: Mendoza, aliase: [], pv_monat: 2400, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_058, name: Marlborough, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_062, name: Côte d'Or, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_073, name: Valpolicella, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_076, name: Bardolino, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_083, name: Priorat, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_086, name: La Mancha, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_091, name: Dão, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_095, name: Kremstal, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_100, name: Wallis, aliase: [], pv_monat: 9000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_104, name: Eger, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_106, name: Santorini, aliase: [], pv_monat: 9000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_114, name: Margaret River, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_115, name: Yarra Valley, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_116, name: McLaren Vale, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_118, name: Hawke's Bay, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_119, name: Maipo-Tal, aliase: [ Maipo Valley ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 01.04.12_125, name: Württembergisch Unterland, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

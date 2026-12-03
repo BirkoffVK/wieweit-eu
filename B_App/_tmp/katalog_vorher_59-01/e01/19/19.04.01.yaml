@@ -1,0 +1,73 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 19.04.01
+edition: "01"
+gruppe: "19"
+untergruppe: "19.04"
+frage: Nenne eine Disziplin der Leichtathletik.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 19 Sportarten, Olympia & Wettkämpfe - prosirena verzija.xlsx#19.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne eine Disziplin der Leichtathletik.
+antworten:
+  - { code: 19.04.01_001, name: 100-Meter-Lauf, aliase: [], pv_monat: 2880, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.01_009, name: Halbmarathon, aliase: [], pv_monat: 2700, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.01_025, name: Zehnkampf, aliase: [], pv_monat: 2640, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.01_042, name: Ultramarathon, aliase: [], pv_monat: 2550, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.01_018, name: Hochsprung, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.01_017, name: Weitsprung, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.01_021, name: Kugelstoßen, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.01_020, name: Stabhochsprung, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.01_026, name: Siebenkampf, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.01_035, name: Crosslauf, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.01_006, name: 5000-Meter-Lauf, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.01_023, name: Speerwurf, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.01_003, name: 400-Meter-Lauf, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.01_022, name: Diskuswurf, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.01_007, name: 10.000-Meter-Lauf, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.01_027, name: Gehen, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 19.04.01_004, name: 800-Meter-Lauf, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.01_019, name: Dreisprung, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.01_024, name: Hammerwurf, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.01_038, name: Staffellauf, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.01_039, name: Sprint, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.01_041, name: Langstreckenlauf, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.01_002, name: 200-Meter-Lauf, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.01_010, name: Hürdenlauf, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.01_014, name: 3000-Meter-Hindernislauf, aliase: [], artikel: Hindernislauf, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.01_045, name: Hindernislauf, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.04.01_005, name: 1500-Meter-Lauf, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.01_015, name: 4-mal-100-Meter-Staffel, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.01_047, name: Mehrkampf, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 19.04.01_032, name: 3000-Meter-Lauf, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.01_040, name: Mittelstreckenlauf, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.01_033, name: 50-Kilometer-Gehen, aliase: [], artikel: 50-km-Gehen, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.01_036, name: Berglauf, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.01_044, name: Schlagballwurf, aliase: [], artikel: Ballwurf, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.01_016, name: 4-mal-400-Meter-Staffel, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.01_028, name: 20-Kilometer-Gehen, aliase: [], artikel: 20-km-Gehen, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.01_030, name: 60-Meter-Lauf, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.01_037, name: Straßenlauf, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 19.04.01_008, name: Marathon, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.04.01_011, name: 110-Meter-Hürden, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.04.01_012, name: 100-Meter-Hürden, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.04.01_013, name: 400-Meter-Hürden, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.04.01_029, name: 35-Kilometer-Gehen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 19.04.01_031, name: 60-Meter-Hürden, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 19.04.01_034, name: Fünfkampf, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.04.01_043, name: Mixed-Staffel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 19.04.01_046, name: Staffel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

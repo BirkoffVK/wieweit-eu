@@ -1,0 +1,134 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 06.05.09
+edition: "01"
+gruppe: "06"
+untergruppe: "06.05"
+frage: Nenne ein Teil eines Fensters oder einer Tür.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 06 Handwerk, Bau & Renovierung - prosirena verzija.xlsx#06.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne ein Teil eines Fensters oder einer Tür.
+antworten:
+  - { code: 06.05.09_088, name: Glas, aliase: [], pv_monat: 4470, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.09_011, name: Scharnier, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_001, name: Fensterrahmen, aliase: [], artikel: Fenster, pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_002, name: Fensterflügel, aliase: [ Fensterflugel ], artikel: Fenster, pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_022, name: Fenstersprosse, aliase: [], artikel: Fenster, pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_064, name: Unterlicht, aliase: [], artikel: Fenster, pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_061, name: Fensterlaibung, aliase: [], artikel: Laibung, pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_076, name: Schlüssel, aliase: [ Schlussel ], pv_monat: 1065, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_030, name: Türzarge, aliase: [ Turzarge ], artikel: Zarge, pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_096, name: Zarge, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.09_005, name: Isolierglas, aliase: [], artikel: Mehrscheiben-Isolierglas, pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_006, name: Dreifachverglasung, aliase: [], artikel: Mehrscheiben-Isolierglas, pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_019, name: Rollladen, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_020, name: Rollladenkasten, aliase: [], artikel: Rollladen, pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_072, name: Raffstore, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_051, name: Paniktürverschluss, aliase: [ Panikturverschluss ], artikel: Panikschloss, pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_034, name: Türgriff, aliase: [ Turklinke, Klinke, Turgriff ], artikel: Tür, pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_104, name: Jalousie, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.09_024, name: Flügelprofil, aliase: [ Flugelprofil ], artikel: Profil (Strömungslehre), pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_003, name: Fensterscheibe, aliase: [], artikel: Flachglas, pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_036, name: Türschloss, aliase: [ Turschloss ], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_037, name: Schließzylinder, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_092, name: Dichtung, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.09_073, name: Fensterladen, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_074, name: Klappladen, aliase: [], artikel: Fensterladen, pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_032, name: Türdrücker, aliase: [ Turdrucker ], artikel: Türklinke, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_033, name: Türklinke, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_044, name: Türfalle, aliase: [ Turfalle ], artikel: Türklinke, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_016, name: Fensterbank, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_015, name: Fensterfalz, aliase: [], artikel: Falz (Verbindungstechnik), pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_039, name: Türband, aliase: [ Turband ], artikel: Band (Beschlag), pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_063, name: Oberlicht, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_012, name: Fensterbeschlag, aliase: [], artikel: Beschlag, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_057, name: Wetterschenkel, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_091, name: Beschlag, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.09_093, name: Fensterbrett, aliase: [], artikel: Fensterbank, pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.09_028, name: Türblatt, aliase: [ Turblatt ], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_038, name: Schließblech, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_043, name: Türschließer, aliase: [ Turschliesser ], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_031, name: Türschwelle, aliase: [ Turschwelle ], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_047, name: Stulp, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_097, name: Türflügel, aliase: [], artikel: Türblatt, pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.09_035, name: Türknauf, aliase: [ Turknauf ], artikel: Knauf, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_041, name: Türspion, aliase: [ Turspion ], pv_monat: 180, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 06.05.09_068, name: Sicherheitsglas, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_075, name: Türriegel, aliase: [ Turriegel ], artikel: Riegel (Beschlag), pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_090, name: Scheibe, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.09_100, name: Knauf, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.09_056, name: Pfosten, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_045, name: Türangel, aliase: [ Turangel ], artikel: Kloben (Verbindungselement), pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_084, name: Türklopfer, aliase: [ Turklopfer ], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_029, name: Türrahmen, aliase: [ Turrahmen ], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_052, name: Blendrahmen, aliase: [], artikel: Türrahmen, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_077, name: Schlüsselloch, aliase: [ Schlusselloch ], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_085, name: Briefschlitz, aliase: [], artikel: Hausbriefkasten, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_008, name: Fenstergriff, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_009, name: Fensterolive, aliase: [], artikel: Fenstergriff, pv_monat: 60, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 06.05.09_042, name: Türstopper, aliase: [ Turstopper ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_069, name: Fliegengitter, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_080, name: Türkette, aliase: [ Turkette ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_049, name: Bodendichtung, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.05.09_107, name: Türschild, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.05.09_004, name: Verglasung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.05.09_007, name: Fensterdichtung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.09_010, name: Fensterband, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.05.09_013, name: Dreh-Kipp-Beschlag, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.09_014, name: Fensterschere, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.09_017, name: Innenfensterbank, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.09_018, name: Außenfensterbank, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.09_021, name: Rollladenschiene, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.09_023, name: Sprosse, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.05.09_025, name: Rahmenprofil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.09_026, name: Glasleiste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.09_027, name: Fensteranschlag, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.09_040, name: Türdichtung, aliase: [ Turdichtung ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.09_046, name: Drückergarnitur, aliase: [ Druckergarnitur ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.09_048, name: Türfüllung, aliase: [ Turfullung ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.09_050, name: Dichtungslippe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.09_053, name: Flügelrahmen, aliase: [ Flugelrahmen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.09_054, name: Setzholz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.05.09_055, name: Kämpfer, aliase: [ Kampfer ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.05.09_058, name: Regenschiene, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.09_059, name: Entwässerungsschlitz, aliase: [ Entwasserungsschlitz ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.09_060, name: Abdeckkappe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.09_062, name: Fenstersturz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.05.09_065, name: Seitenteil, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.09_066, name: Zweifachverglasung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.09_067, name: Schallschutzglas, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.09_070, name: Insektenschutz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.05.09_071, name: Plissee, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.05.09_078, name: Rosette, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.05.09_079, name: Langschild, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 06.05.09_081, name: Querriegel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.09_082, name: Mehrfachverriegelung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.09_083, name: Absenkdichtung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.05.09_086, name: Griff, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.05.09_087, name: Schloss, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.05.09_089, name: Rahmen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.05.09_094, name: Sims, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.05.09_095, name: Flügel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.05.09_098, name: Schwelle, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.05.09_099, name: Riegel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.05.09_101, name: Spion, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.05.09_102, name: Rollo, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.05.09_103, name: Laden, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.05.09_105, name: Fensterkreuz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.05.09_106, name: Türstock, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.05.09_108, name: Zylinder, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

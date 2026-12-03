@@ -20,58 +20,63 @@ freigabe: true
 status_katalog: Spremno
 quelle: 10 Auto, Technik & Elektronik - prosirena verzija.xlsx#10.03
 stand: 2026-11-27
-pv_zeitraum: null
+pv_zeitraum: 60 dana do 2026-12-02
 leichtigkeit: 9
 frage_quelle: Nenne eine Antriebsart beim Auto.
 antworten:
-  - { code: 10.03.06_001, name: Benzinantrieb, aliase: [ Ottomotor, Benziner ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_002, name: Dieselantrieb, aliase: [ Dieselmotor, Diesel ], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_003, name: Elektroantrieb, aliase: [ Elektromotor, Elektro, E-Antrieb ], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_004, name: Hybridantrieb, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_005, name: Plug-in-Hybrid, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_006, name: Mild-Hybrid, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_007, name: Vollhybrid, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_008, name: Wasserstoffantrieb, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang, jackpot: true }
-  - { code: 10.03.06_009, name: Brennstoffzellenantrieb, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_010, name: Autogasantrieb, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_011, name: Erdgasantrieb, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_012, name: Bioethanolantrieb, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_013, name: Biodieselantrieb, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_014, name: Allradantrieb, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_015, name: Frontantrieb, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_016, name: Heckantrieb, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_017, name: Ottomotor, aliase: [], pv_monat: 1254, status: Neaktivno, pv_quelle: rang }
-  - { code: 10.03.06_018, name: Dieselmotor, aliase: [], pv_monat: 1028, status: Neaktivno, pv_quelle: rang }
-  - { code: 10.03.06_019, name: Elektromotor, aliase: [], pv_monat: 843, status: Neaktivno, pv_quelle: rang }
-  - { code: 10.03.06_020, name: Range-Extender-Antrieb, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_021, name: Reihensechszylinder, aliase: [], pv_monat: 567, status: Neaktivno, pv_quelle: rang }
-  - { code: 10.03.06_022, name: Wankelmotor, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang, jackpot: true }
-  - { code: 10.03.06_023, name: Verbrennungsmotor, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_024, name: Verbrenner, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_025, name: Viertaktmotor, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_026, name: Zweitaktmotor, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_027, name: Saugmotor, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_028, name: Turbomotor, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_029, name: Kompressormotor, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_030, name: Bi-Turbo, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_031, name: LPG-Antrieb, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_032, name: CNG-Antrieb, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_033, name: Flüssiggasantrieb, aliase: [ Flussiggasantrieb ], pv_monat: 52, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_034, name: Biogas-Antrieb, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_035, name: E-Fuel-Antrieb, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_036, name: Solarantrieb, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_037, name: Dampfantrieb, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_038, name: Gasturbinenantrieb, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_039, name: Vorderradantrieb, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_040, name: Hinterradantrieb, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_041, name: Vierradantrieb, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_042, name: Permanenter Allradantrieb, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_043, name: Zuschaltbarer Allradantrieb, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_044, name: Radnabenantrieb, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_045, name: Einzelradantrieb, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_046, name: Zweimotorantrieb, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_047, name: Serieller Hybrid, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_048, name: Paralleler Hybrid, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_049, name: Mikro-Hybrid, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_050, name: Wasserstoffverbrenner, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
-  - { code: 10.03.06_051, name: Holzvergaser, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 10.03.06_001, name: Benzinantrieb, aliase: [ Ottomotor, Benziner ], artikel: Ottomotor, pv_monat: 11985, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 10.03.06_017, name: Ottomotor, aliase: [], pv_monat: 11985, pv_quelle: wiki, status: Neaktivno }
+  - { code: 10.03.06_053, name: Wasserstoff, aliase: [], pv_monat: 10905, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.03.06_002, name: Dieselantrieb, aliase: [ Dieselmotor, Diesel ], artikel: Dieselmotor, pv_monat: 7890, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 10.03.06_018, name: Dieselmotor, aliase: [], pv_monat: 7890, pv_quelle: wiki, status: Neaktivno }
+  - { code: 10.03.06_022, name: Wankelmotor, aliase: [], pv_monat: 5760, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 10.03.06_028, name: Turbomotor, aliase: [], artikel: Turbolader, pv_monat: 5460, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.03.06_030, name: Bi-Turbo, aliase: [], artikel: Turbolader, pv_monat: 5460, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.03.06_019, name: Elektromotor, aliase: [], pv_monat: 5070, pv_quelle: wiki, status: Neaktivno }
+  - { code: 10.03.06_005, name: Plug-in-Hybrid, aliase: [], pv_monat: 4350, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.03.06_026, name: Zweitaktmotor, aliase: [], pv_monat: 3570, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.03.06_038, name: Gasturbinenantrieb, aliase: [], artikel: Turbinen-Strahltriebwerk, pv_monat: 3480, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.03.06_054, name: Erdgas, aliase: [], pv_monat: 3330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.03.06_009, name: Brennstoffzellenantrieb, aliase: [], artikel: Brennstoffzelle, pv_monat: 2970, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.03.06_023, name: Verbrennungsmotor, aliase: [], pv_monat: 2940, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.03.06_024, name: Verbrenner, aliase: [], artikel: Verbrennungsmotor, pv_monat: 2940, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.03.06_006, name: Mild-Hybrid, aliase: [], artikel: Hybridelektrokraftfahrzeug, pv_monat: 2925, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.03.06_007, name: Vollhybrid, aliase: [], artikel: Hybridelektrokraftfahrzeug, pv_monat: 2925, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.03.06_047, name: Serieller Hybrid, aliase: [], artikel: Hybridelektrokraftfahrzeug, pv_monat: 2925, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.03.06_048, name: Paralleler Hybrid, aliase: [], artikel: Hybridelektrokraftfahrzeug, pv_monat: 2925, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.03.06_025, name: Viertaktmotor, aliase: [], pv_monat: 2295, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.03.06_052, name: Hybrid, aliase: [], pv_monat: 2145, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.03.06_014, name: Allradantrieb, aliase: [], pv_monat: 1545, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.03.06_041, name: Vierradantrieb, aliase: [], artikel: Allradantrieb, pv_monat: 1545, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.03.06_042, name: Permanenter Allradantrieb, aliase: [], artikel: Allradantrieb, pv_monat: 1545, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.03.06_004, name: Hybridantrieb, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.03.06_021, name: Reihensechszylinder, aliase: [], artikel: Reihenmotor, pv_monat: 1200, pv_quelle: wiki, status: Neaktivno }
+  - { code: 10.03.06_055, name: Autogas, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.03.06_027, name: Saugmotor, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.03.06_011, name: Erdgasantrieb, aliase: [], artikel: Erdgasfahrzeug, pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.03.06_040, name: Hinterradantrieb, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.03.06_008, name: Wasserstoffantrieb, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 10.03.06_015, name: Frontantrieb, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.03.06_039, name: Vorderradantrieb, aliase: [], artikel: Frontantrieb, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.03.06_016, name: Heckantrieb, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.03.06_003, name: Elektroantrieb, aliase: [ Elektromotor, Elektro, E-Antrieb ], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.03.06_036, name: Solarantrieb, aliase: [], artikel: Solarfahrzeug, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.03.06_044, name: Radnabenantrieb, aliase: [], artikel: Nabenantrieb, pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.03.06_045, name: Einzelradantrieb, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.03.06_010, name: Autogasantrieb, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.03.06_012, name: Bioethanolantrieb, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.03.06_013, name: Biodieselantrieb, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.03.06_020, name: Range-Extender-Antrieb, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.03.06_029, name: Kompressormotor, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.03.06_031, name: LPG-Antrieb, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.03.06_032, name: CNG-Antrieb, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.03.06_033, name: Flüssiggasantrieb, aliase: [ Flussiggasantrieb ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.03.06_034, name: Biogas-Antrieb, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.03.06_035, name: E-Fuel-Antrieb, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.03.06_037, name: Dampfantrieb, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.03.06_043, name: Zuschaltbarer Allradantrieb, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.03.06_046, name: Zweimotorantrieb, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.03.06_049, name: Mikro-Hybrid, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.03.06_050, name: Wasserstoffverbrenner, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.03.06_051, name: Holzvergaser, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.03.06_056, name: Allrad, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

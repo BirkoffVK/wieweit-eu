@@ -1,0 +1,69 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 24.01.10
+edition: "01"
+gruppe: "24"
+untergruppe: "24.01"
+frage: Nenne einen wichtigen Literaturpreis im deutschsprachigen Raum.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-05
+    spiel: de
+    tag: 20
+status_katalog: Spremno
+quelle: 24 Sprache, Literatur & Redewendungen - prosirena verzija.xlsx#24.01
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 5
+frage_quelle: Nenne einen wichtigen Literaturpreis im deutschsprachigen Raum.
+antworten:
+  - { code: 24.01.10_001, name: Georg-Büchner-Preis, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 24.01.10_002, name: Deutscher Buchpreis, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 24.01.10_003, name: Ingeborg-Bachmann-Preis, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 24.01.10_004, name: Friedenspreis des Deutschen Buchhandels, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 24.01.10_005, name: Leipziger Buchpreis, aliase: [ Leipziger Buchpreis zur Europäischen Verständigung ], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 24.01.10_006, name: Preis der Leipziger Buchmesse, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 24.01.10_007, name: Heinrich-Heine-Preis, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 24.01.10_008, name: Kleist-Preis, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 24.01.10_009, name: Hölderlin-Preis, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 24.01.10_010, name: Literaturpreis der Konrad-Adenauer-Stiftung, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 24.01.10_011, name: Schweizer Buchpreis, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 24.01.10_012, name: Österreichischer Buchpreis, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 24.01.10_013, name: Berliner Literaturpreis, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 24.01.10_014, name: Bremer Literaturpreis, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 24.01.10_015, name: Adelbert-von-Chamisso-Preis, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 24.01.10_016, name: Deutscher Jugendliteraturpreis, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 24.01.10_017, name: Wilhelm-Raabe-Literaturpreis, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 24.01.10_018, name: Peter-Huchel-Preis, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 24.01.10_019, name: Erich-Fried-Preis, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 24.01.10_020, name: Hermann-Hesse-Preis, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 24.01.10_021, name: Rauriser Literaturpreis, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 24.01.10_022, name: Joseph-Breitbach-Preis, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 24.01.10_023, name: Alfred-Döblin-Preis, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 24.01.10_024, name: Uwe-Johnson-Preis, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 24.01.10_025, name: Thomas-Mann-Preis, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 24.01.10_026, name: Nelly-Sachs-Preis, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 24.01.10_027, name: Literaturpreis Ruhr, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 24.01.10_028, name: Goethepreis, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 24.01.10_029, name: Schiller-Gedächtnispreis, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 24.01.10_030, name: Heinrich-Böll-Preis, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 24.01.10_031, name: Lessing-Preis, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 24.01.10_032, name: Gottfried-Keller-Preis, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 24.01.10_033, name: Schweizer Literaturpreis, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 24.01.10_034, name: Österreichischer Staatspreis für Europäische Literatur, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 24.01.10_035, name: Deutscher Krimipreis, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 24.01.10_036, name: Friedrich-Glauser-Preis, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 24.01.10_037, name: aspekte-Literaturpreis, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 24.01.10_038, name: Klopstock-Preis, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 24.01.10_039, name: Eichendorff-Literaturpreis, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }

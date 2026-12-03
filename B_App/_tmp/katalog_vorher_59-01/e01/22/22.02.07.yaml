@@ -1,0 +1,73 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 22.02.07
+edition: "01"
+gruppe: "22"
+untergruppe: "22.02"
+frage: Nenne eine Raumfahrtagentur oder ein privates Raumfahrtunternehmen.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 22 Wissenschaft, Forschung & Entdeckungen - prosirena verzija.xlsx#22.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 7
+frage_quelle: Nenne eine Raumfahrtagentur oder ein privates Raumfahrtunternehmen.
+antworten:
+  - { code: 22.02.07_014, name: SpaceX, aliase: [], pv_monat: 9075, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.02.07_022, name: Boeing, aliase: [], pv_monat: 6480, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.02.07_001, name: NASA, aliase: [], pv_monat: 4770, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.02.07_033, name: Lockheed Martin, aliase: [], pv_monat: 4140, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.02.07_032, name: Isar Aerospace, aliase: [], pv_monat: 4080, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.02.07_002, name: ESA, aliase: [], artikel: Europäische Weltraumorganisation, pv_monat: 3270, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.02.07_028, name: OHB, aliase: [], pv_monat: 3225, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.02.07_029, name: Airbus Defence and Space, aliase: [], pv_monat: 2760, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.02.07_015, name: Blue Origin, aliase: [], pv_monat: 2520, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.02.07_021, name: Northrop Grumman, aliase: [], pv_monat: 2010, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.02.07_042, name: The Exploration Company, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.02.07_016, name: Rocket Lab, aliase: [], pv_monat: 1545, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.02.07_035, name: ArianeGroup, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.02.07_031, name: Rocket Factory Augsburg, aliase: [], pv_monat: 915, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 22.02.07_018, name: Virgin Galactic, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.02.07_007, name: Roskosmos, aliase: [ Roscosmos ], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.02.07_017, name: Arianespace, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.02.07_041, name: HyImpulse, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.02.07_019, name: Firefly Aerospace, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.02.07_037, name: Planet Labs, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.02.07_020, name: United Launch Alliance, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.02.07_036, name: Thales Alenia Space, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.02.07_034, name: Axiom Space, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.02.07_009, name: CNES, aliase: [], artikel: Centre national d’études spatiales, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.02.07_038, name: Maxar Technologies, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.02.07_027, name: Intuitive Machines, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.02.07_030, name: PLD Space, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 22.02.07_005, name: ISRO, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.02.07_006, name: CNSA, aliase: [], artikel: Nationale Raumfahrtbehörde Chinas, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.02.07_024, name: Relativity Space, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.02.07_011, name: UK Space Agency, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.02.07_026, name: Astrobotic, aliase: [], artikel: Astrobotic Technology, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.02.07_025, name: ISpace, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.02.07_043, name: Australian Space Agency, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.02.07_047, name: POLSA, aliase: [], artikel: Polnische Weltraumagentur, pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.02.07_003, name: DLR, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.02.07_004, name: JAXA, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.02.07_008, name: CSA, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.02.07_010, name: ASI, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.02.07_012, name: KARI, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 22.02.07_013, name: AEB, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.02.07_023, name: Sierra Space, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 22.02.07_039, name: Vast, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.02.07_040, name: Stoke Space, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 22.02.07_044, name: UAE Space Agency, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 22.02.07_045, name: CONAE, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.02.07_046, name: SUPARCO, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }

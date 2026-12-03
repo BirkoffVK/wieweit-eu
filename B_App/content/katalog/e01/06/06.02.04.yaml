@@ -20,15 +20,22 @@ freigabe: true
 status_katalog: Spremno
 quelle: 06 Handwerk, Bau & Renovierung - prosirena verzija.xlsx#06.02
 stand: 2026-11-27
-pv_zeitraum: 60 dana do 2026-11-19
+pv_zeitraum: 60 dana do 2026-12-02
 leichtigkeit: 5
 frage_quelle: Nenne eine Maschine in einer Holzwerkstatt oder Schreinerei.
 antworten:
   - { code: 06.02.04_024, name: Drehmaschine, aliase: [], pv_monat: 1755, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.04_063, name: Kompressor, aliase: [], artikel: Verdichter, pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.04_081, name: Elektrohobel, aliase: [], artikel: Hobel, pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
   - { code: 06.02.04_001, name: Tischkreissäge, aliase: [ Tischkreissage ], artikel: Kreissäge, pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.04_065, name: Tauchsäge, aliase: [ Tauchsage ], artikel: Kreissäge, pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.04_066, name: Handkreissäge, aliase: [ Handkreissage ], artikel: Kreissäge, pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.04_072, name: Kreissäge, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.02.04_075, name: Säge, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
   - { code: 06.02.04_006, name: Dekupiersäge, aliase: [ Dekupiersage ], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
   - { code: 06.02.04_012, name: Fräsmaschine, aliase: [ Frasmaschine ], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
   - { code: 06.02.04_013, name: Tischfräse, aliase: [ Tischfrase ], artikel: Fräsmaschine, pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.04_074, name: Bohrmaschine, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno, neu: p1 }
   - { code: 06.02.04_004, name: Kappsäge, aliase: [ Kappsage ], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
   - { code: 06.02.04_014, name: Oberfräse, aliase: [ Oberfrase ], pv_monat: 405, pv_quelle: wiki, status: Aktivno }
   - { code: 06.02.04_007, name: Stichsäge, aliase: [ Stichsage ], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
@@ -36,62 +43,67 @@ antworten:
   - { code: 06.02.04_025, name: Holzdrehbank, aliase: [], artikel: Drehbank, pv_monat: 360, pv_quelle: wiki, status: Aktivno }
   - { code: 06.02.04_002, name: Formatkreissäge, aliase: [ Formatkreissage ], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
   - { code: 06.02.04_008, name: Abrichthobelmaschine, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.04_078, name: Abrichte, aliase: [], artikel: Abrichthobelmaschine, pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
   - { code: 06.02.04_003, name: Bandsäge, aliase: [ Bandsage ], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.04_082, name: Schwingschleifer, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.02.04_083, name: Exzenterschleifer, aliase: [], artikel: Schwingschleifer, pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
   - { code: 06.02.04_005, name: Gehrungssäge, aliase: [ Gehrungssage ], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
   - { code: 06.02.04_009, name: Dickenhobelmaschine, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
   - { code: 06.02.04_020, name: Ständerbohrmaschine, aliase: [ Standerbohrmaschine ], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
   - { code: 06.02.04_039, name: Holzspalter, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 06.02.04_064, name: Druckluftnagler, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Aktivno }
   - { code: 06.02.04_033, name: Brikettierpresse, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
   - { code: 06.02.04_011, name: Hobelmaschine, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
   - { code: 06.02.04_021, name: Säulenbohrmaschine, aliase: [ Saulenbohrmaschine ], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
   - { code: 06.02.04_026, name: Schleifmaschine, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
   - { code: 06.02.04_041, name: Kettenstemmer, aliase: [], artikel: Kettenfräse, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.04_057, name: Spritzwand, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
   - { code: 06.02.04_019, name: Langlochbohrmaschine, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
   - { code: 06.02.04_031, name: Absauganlage, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
   - { code: 06.02.04_037, name: Plattensäge, aliase: [ Plattensage ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.04_050, name: Lamellofräse, aliase: [ Lamellofrase ], artikel: Nutfräse, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.04_076, name: Schleifer, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 06.02.04_077, name: Bandschleifer, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
   - { code: 06.02.04_017, name: Kantenanleimmaschine, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
   - { code: 06.02.04_027, name: Bandschleifmaschine, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
   - { code: 06.02.04_029, name: Breitbandschleifmaschine, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
   - { code: 06.02.04_034, name: Furnierpresse, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.04_056, name: Lackierkabine, aliase: [], artikel: Spritzkabine, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.04_071, name: Hackmaschine, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
   - { code: 06.02.04_028, name: Kantenschleifmaschine, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
-  - { code: 06.02.04_010, name: Abricht-Dickenhobelmaschine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.02.04_015, name: CNC-Fräse, aliase: [ CNC-Frase ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.02.04_016, name: CNC-Bearbeitungszentrum, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.02.04_018, name: Dübelbohrmaschine, aliase: [ Dubelbohrmaschine ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.02.04_022, name: Bandbohrmaschine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.02.04_030, name: Tellerschleifer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.02.04_032, name: Späneabsauganlage, aliase: [ Spaneabsauganlage ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.02.04_035, name: Rahmenpresse, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.02.04_036, name: Heizpresse, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.02.04_038, name: Vertikalplattensäge, aliase: [ Vertikalplattensage ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.02.04_040, name: Schärfmaschine, aliase: [ Scharfmaschine ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.02.04_042, name: Zapfenschneidmaschine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.02.04_043, name: Mehrspindelbohrmaschine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.02.04_044, name: Vakuumpresse, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 06.02.04_045, name: Vierseithobel, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.02.04_046, name: Kehlmaschine, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.02.04_047, name: Astlochbohrmaschine, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.02.04_048, name: Reihenlochbohrmaschine, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.02.04_049, name: Topfbandbohrmaschine, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.02.04_050, name: Lamellofräse, aliase: [ Lamellofrase ], pv_monat: null, status: Aktivno }
-  - { code: 06.02.04_051, name: Domino-Fräse, aliase: [ Domino-Frase ], pv_monat: null, status: Aktivno }
-  - { code: 06.02.04_052, name: Kantenfräse, aliase: [ Kantenfrase ], pv_monat: null, status: Aktivno }
-  - { code: 06.02.04_053, name: Zylinderschleifmaschine, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.02.04_054, name: Spindelschleifmaschine, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.02.04_055, name: Langbandschleifmaschine, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.02.04_056, name: Lackierkabine, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.02.04_057, name: Spritzwand, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.02.04_058, name: Furnierschere, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.02.04_059, name: Furnierfügemaschine, aliase: [ Furnierfugemaschine ], pv_monat: null, status: Aktivno }
-  - { code: 06.02.04_060, name: Verleimpresse, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.02.04_061, name: Korpuspresse, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.02.04_062, name: Kaltpresse, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.02.04_063, name: Kompressor, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.02.04_064, name: Druckluftnagler, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 06.02.04_065, name: Tauchsäge, aliase: [ Tauchsage ], pv_monat: null, status: Aktivno }
-  - { code: 06.02.04_066, name: Handkreissäge, aliase: [ Handkreissage ], pv_monat: null, status: Aktivno }
-  - { code: 06.02.04_067, name: Unterflurzugsäge, aliase: [ Unterflurzugsage ], pv_monat: null, status: Aktivno }
-  - { code: 06.02.04_068, name: Radialarmsäge, aliase: [ Radialarmsage ], pv_monat: null, status: Aktivno }
-  - { code: 06.02.04_069, name: Schwenkspindelfräse, aliase: [ Schwenkspindelfrase ], pv_monat: null, status: Aktivno }
-  - { code: 06.02.04_070, name: Kopierfräse, aliase: [ Kopierfrase ], pv_monat: null, status: Aktivno }
-  - { code: 06.02.04_071, name: Hackmaschine, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 06.02.04_055, name: Langbandschleifmaschine, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 06.02.04_010, name: Abricht-Dickenhobelmaschine, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.04_015, name: CNC-Fräse, aliase: [ CNC-Frase ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.04_016, name: CNC-Bearbeitungszentrum, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.04_018, name: Dübelbohrmaschine, aliase: [ Dubelbohrmaschine ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.04_022, name: Bandbohrmaschine, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.04_030, name: Tellerschleifer, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.04_032, name: Späneabsauganlage, aliase: [ Spaneabsauganlage ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.04_035, name: Rahmenpresse, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.04_036, name: Heizpresse, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.04_038, name: Vertikalplattensäge, aliase: [ Vertikalplattensage ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.04_040, name: Schärfmaschine, aliase: [ Scharfmaschine ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.04_042, name: Zapfenschneidmaschine, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.04_043, name: Mehrspindelbohrmaschine, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.04_044, name: Vakuumpresse, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.04_045, name: Vierseithobel, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.04_046, name: Kehlmaschine, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.04_047, name: Astlochbohrmaschine, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.04_048, name: Reihenlochbohrmaschine, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.04_049, name: Topfbandbohrmaschine, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.04_051, name: Domino-Fräse, aliase: [ Domino-Frase ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.04_052, name: Kantenfräse, aliase: [ Kantenfrase ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.04_053, name: Zylinderschleifmaschine, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.04_054, name: Spindelschleifmaschine, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.04_058, name: Furnierschere, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.04_059, name: Furnierfügemaschine, aliase: [ Furnierfugemaschine ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.04_060, name: Verleimpresse, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.04_061, name: Korpuspresse, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.04_062, name: Kaltpresse, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.04_067, name: Unterflurzugsäge, aliase: [ Unterflurzugsage ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.04_068, name: Radialarmsäge, aliase: [ Radialarmsage ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.04_069, name: Schwenkspindelfräse, aliase: [ Schwenkspindelfrase ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.04_070, name: Kopierfräse, aliase: [ Kopierfrase ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 06.02.04_073, name: Fräse, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 06.02.04_079, name: Dickenhobel, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 06.02.04_080, name: Absaugung, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

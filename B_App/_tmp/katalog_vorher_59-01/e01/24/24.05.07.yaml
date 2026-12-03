@@ -1,0 +1,71 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 24.05.07
+edition: "01"
+gruppe: "24"
+untergruppe: "24.05"
+frage: Nenne eine tote oder klassische Sprache der Geschichte.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 24 Sprache, Literatur & Redewendungen - prosirena verzija.xlsx#24.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 7
+frage_quelle: Nenne eine tote oder klassische Sprache der Geschichte.
+antworten:
+  - { code: 24.05.07_001, name: Latein, aliase: [], pv_monat: 15525, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.05.07_002, name: Altgriechisch, aliase: [], artikel: Altgriechische Sprache, pv_monat: 9300, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.05.07_016, name: Althebräisch, aliase: [], artikel: Hebräische Sprache, pv_monat: 5850, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.05.07_012, name: Sanskrit, aliase: [], pv_monat: 5385, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.05.07_006, name: Althochdeutsch, aliase: [], artikel: Althochdeutsche Sprache, pv_monat: 2940, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.05.07_007, name: Mittelhochdeutsch, aliase: [], artikel: Mittelhochdeutsche Sprache, pv_monat: 2505, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.05.07_027, name: Altiranisch, aliase: [], artikel: Iranische Sprachen, pv_monat: 1860, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.05.07_005, name: Akkadisch, aliase: [], artikel: Akkadische Sprache, pv_monat: 1770, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.05.07_042, name: Polabisch, aliase: [], artikel: Polabische Sprache, pv_monat: 1650, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.05.07_009, name: Altnordisch, aliase: [], artikel: Altnordische Sprache, pv_monat: 1635, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.05.07_010, name: Altenglisch, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.05.07_029, name: Altpreußisch, aliase: [], artikel: Altpreußische Sprache, pv_monat: 1425, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.05.07_017, name: Koptisch, aliase: [], artikel: Koptische Sprache, pv_monat: 1395, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.05.07_030, name: Altsächsisch, aliase: [], artikel: Altsächsische Sprache, pv_monat: 855, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.05.07_011, name: Altkirchenslawisch, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.05.07_023, name: Elamisch, aliase: [], artikel: Elamische Sprache, pv_monat: 600, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 24.05.07_021, name: Tocharisch, aliase: [], artikel: Tocharische Sprachen, pv_monat: 570, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 24.05.07_022, name: Pali, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.05.07_043, name: Avestisch, aliase: [], artikel: Avestische Sprache, pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.05.07_032, name: Altprovenzalisch, aliase: [], artikel: Provenzalische Sprache, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.05.07_038, name: Altfranzösisch, aliase: [], artikel: Altfranzösische Sprache, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.05.07_039, name: Mittelenglisch, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.05.07_024, name: Ugaritisch, aliase: [], artikel: Ugaritische Sprache, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.05.07_033, name: Alttürkisch, aliase: [], artikel: Alttürkische Sprache, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.05.07_026, name: Mittelpersisch, aliase: [], artikel: Mittelpersische Sprache, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.05.07_025, name: Klassisches Chinesisch, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.05.07_045, name: Prakrit, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.05.07_020, name: Altirisch, aliase: [], artikel: Altirische Sprache, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 24.05.07_003, name: Altägyptisch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.05.07_004, name: Sumerisch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.05.07_008, name: Gotisch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.05.07_013, name: Vedisches Sanskrit, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.05.07_014, name: Hethitisch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.05.07_015, name: Aramäisch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.05.07_018, name: Etruskisch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.05.07_019, name: Phönizisch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.05.07_028, name: Altpersisch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.05.07_031, name: Dalmatinisch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 24.05.07_034, name: Babylonisch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.05.07_035, name: Assyrisch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.05.07_036, name: Punisch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.05.07_037, name: Gallisch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.05.07_040, name: Kornisch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.05.07_041, name: Manx, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 24.05.07_044, name: Klassisches Arabisch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }

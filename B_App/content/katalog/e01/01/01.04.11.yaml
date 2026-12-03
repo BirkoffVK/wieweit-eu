@@ -1,0 +1,355 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 01.04.11
+edition: "01"
+gruppe: "01"
+untergruppe: "01.04"
+frage: Nenne eine bekannte Landschaft oder Region in Europa.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 01 Geografie Deutschlands - prosirena verzija.xlsx#01.04
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne eine bekannte Landschaft oder Region in Europa.
+entstanden:
+  aus: 01.04.01
+  prolaz: p1
+antworten:
+  - { code: 01.04.11_251, name: Madeira, aliase: [], pv_monat: 31725, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_001, name: Bodenseeregion, aliase: [ Bodensee ], artikel: Bodensee, pv_monat: 27675, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_299, name: Schlesien, aliase: [], pv_monat: 26940, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_119, name: Südtirol, aliase: [], pv_monat: 26820, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_267, name: Kanaren, aliase: [], artikel: Kanarische Inseln, pv_monat: 23850, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_304, name: Siebenbürgen, aliase: [ Transsilvanien ], pv_monat: 20370, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_132, name: Schottland, aliase: [], pv_monat: 19245, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_326, name: Ostpreußen, aliase: [], pv_monat: 18960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_265, name: Mallorca, aliase: [], pv_monat: 17130, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_002, name: Sauerland, aliase: [], pv_monat: 16980, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_252, name: Azoren, aliase: [], pv_monat: 16650, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_003, name: Ruhrgebiet, aliase: [ Ruhrpott ], pv_monat: 16515, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_129, name: Sizilien, aliase: [], pv_monat: 15165, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_241, name: Wales, aliase: [], pv_monat: 14895, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_212, name: Sardinien, aliase: [], pv_monat: 14595, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_004, name: Allgäu, aliase: [], pv_monat: 14490, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_005, name: Schwarzwald, aliase: [ Black Forest ], pv_monat: 14250, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_311, name: Kreta, aliase: [], pv_monat: 14100, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_222, name: Korsika, aliase: [], pv_monat: 13785, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_297, name: Böhmen, aliase: [], pv_monat: 13680, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_268, name: Alpen, aliase: [], pv_monat: 13380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_006, name: Eifel, aliase: [], pv_monat: 13320, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_131, name: Steiermark, aliase: [], pv_monat: 12780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_218, name: Dolomiten, aliase: [], pv_monat: 12360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_122, name: Andalusien, aliase: [], pv_monat: 12030, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_126, name: Elsass, aliase: [], pv_monat: 11940, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_115, name: Usedom, aliase: [], pv_monat: 11310, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_007, name: Erzgebirge, aliase: [], pv_monat: 11250, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_270, name: Karpaten, aliase: [], pv_monat: 10980, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_274, name: Burgenland, aliase: [], pv_monat: 10965, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_128, name: Lombardei, aliase: [], pv_monat: 10800, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_211, name: Kalabrien, aliase: [], pv_monat: 10665, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_210, name: Apulien, aliase: [], pv_monat: 10530, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_116, name: Toskana, aliase: [], pv_monat: 10230, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_008, name: Westerwald, aliase: [], pv_monat: 10140, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_247, name: Nordirland, aliase: [], pv_monat: 9930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_069, name: Oberpfalz, aliase: [], pv_monat: 9750, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_120, name: Bretagne, aliase: [], pv_monat: 9750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_009, name: Ostfriesland, aliase: [], pv_monat: 9675, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_046, name: Schwäbische Alb, aliase: [], pv_monat: 9570, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_127, name: Piemont, aliase: [], pv_monat: 9540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_275, name: Vorarlberg, aliase: [], pv_monat: 9540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_290, name: Graubünden, aliase: [], artikel: Kanton Graubünden, pv_monat: 9405, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_130, name: Kärnten, aliase: [], pv_monat: 9330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_308, name: Istrien, aliase: [], pv_monat: 9270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_123, name: Katalonien, aliase: [], pv_monat: 9225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_010, name: Oberbayern, aliase: [], pv_monat: 9060, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_011, name: Sächsische Schweiz, aliase: [], pv_monat: 9060, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_201, name: Sylt, aliase: [], pv_monat: 9015, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_012, name: Lausitz, aliase: [ Oberlausitz, Niederlausitz ], pv_monat: 8850, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_114, name: Rügen, aliase: [], pv_monat: 8835, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_013, name: Odenwald, aliase: [], pv_monat: 8760, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_051, name: Teutoburger Wald, aliase: [], pv_monat: 8685, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_244, name: Cotswolds, aliase: [], pv_monat: 8535, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_049, name: Rhön, aliase: [], pv_monat: 8475, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_254, name: Baskenland, aliase: [], pv_monat: 8415, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_323, name: Skandinavien, aliase: [], pv_monat: 8325, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_253, name: Galicien, aliase: [], pv_monat: 8310, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_266, name: Balearen, aliase: [], artikel: Balearische Inseln, pv_monat: 8265, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_014, name: Hunsrück, aliase: [], pv_monat: 8250, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_057, name: Kurpfalz, aliase: [], pv_monat: 8055, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_118, name: Tirol, aliase: [], pv_monat: 7785, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_015, name: Schwaben, aliase: [], pv_monat: 7770, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_121, name: Normandie, aliase: [], pv_monat: 7695, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_301, name: Riesengebirge, aliase: [], pv_monat: 7635, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_048, name: Spessart, aliase: [], pv_monat: 7605, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_292, name: Tessin, aliase: [], artikel: Kanton Tessin, pv_monat: 7560, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_237, name: Ardennen, aliase: [], pv_monat: 7530, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_271, name: Apenninen, aliase: [], artikel: Apennin, pv_monat: 7290, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_300, name: Masuren, aliase: [], pv_monat: 7170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_298, name: Mähren, aliase: [], pv_monat: 7095, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_235, name: Flandern, aliase: [], pv_monat: 7050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_216, name: Trentino, aliase: [], pv_monat: 6870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_225, name: Lothringen, aliase: [], pv_monat: 6870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_068, name: Niederbayern, aliase: [], pv_monat: 6840, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_316, name: Lofoten, aliase: [], pv_monat: 6825, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_016, name: Taunus, aliase: [], pv_monat: 6780, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_208, name: Emilia-Romagna, aliase: [], pv_monat: 6780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_125, name: Burgund, aliase: [], pv_monat: 6720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_213, name: Abruzzen, aliase: [], pv_monat: 6705, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_202, name: Fehmarn, aliase: [], pv_monat: 6675, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_242, name: Cornwall, aliase: [], pv_monat: 6645, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_096, name: Westfalen, aliase: [], pv_monat: 6630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_095, name: Nördlinger Ries, aliase: [ Ries ], pv_monat: 6540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_269, name: Pyrenäen, aliase: [], pv_monat: 6495, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_196, name: Pommern, aliase: [], pv_monat: 6480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_317, name: Jütland, aliase: [], pv_monat: 6435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_017, name: Bayerischer Wald, aliase: [], pv_monat: 6390, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_018, name: Vogtland, aliase: [], pv_monat: 6375, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_307, name: Dalmatien, aliase: [], pv_monat: 6315, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_214, name: Latium, aliase: [], pv_monat: 6285, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_206, name: Venetien, aliase: [], pv_monat: 6240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_249, name: Algarve, aliase: [], pv_monat: 6240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_072, name: Altes Land, aliase: [], pv_monat: 6195, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_019, name: Bergisches Land, aliase: [], pv_monat: 6090, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_020, name: Wendland, aliase: [], pv_monat: 6090, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_064, name: Fichtelgebirge, aliase: [], pv_monat: 6000, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_205, name: Ligurien, aliase: [], pv_monat: 5970, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_124, name: Lappland, aliase: [], pv_monat: 5955, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_305, name: Banat, aliase: [], pv_monat: 5925, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_021, name: Altmark, aliase: [], pv_monat: 5775, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_310, name: Peloponnes, aliase: [], pv_monat: 5760, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_081, name: Kyffhäuser, aliase: [], pv_monat: 5700, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_219, name: Cinque Terre, aliase: [], pv_monat: 5670, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_215, name: Marken, aliase: [], pv_monat: 5535, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_284, name: Kleinwalsertal, aliase: [], pv_monat: 5505, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_220, name: Amalfiküste, aliase: [], pv_monat: 5475, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_223, name: Côte d'Azur, aliase: [], artikel: Côte d’Azur, pv_monat: 5460, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_054, name: Rheinland, aliase: [], pv_monat: 5445, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_107, name: Oberfranken, aliase: [], pv_monat: 5445, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_204, name: Umbrien, aliase: [], pv_monat: 5265, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_303, name: Hohe Tatra, aliase: [], pv_monat: 5250, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_022, name: Pfälzerwald, aliase: [], pv_monat: 5235, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_209, name: Kampanien, aliase: [], pv_monat: 5220, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_306, name: Bukowina, aliase: [], pv_monat: 5205, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_158, name: Halligen, aliase: [], artikel: Hallig, pv_monat: 5175, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_177, name: Karwendel, aliase: [], pv_monat: 5130, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_109, name: Unterfranken, aliase: [], pv_monat: 5070, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_108, name: Mittelfranken, aliase: [], pv_monat: 4995, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_236, name: Wallonie, aliase: [], artikel: Wallonische Region, pv_monat: 4845, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_023, name: Lüneburger Heide, aliase: [], pv_monat: 4785, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_238, name: Holland, aliase: [], pv_monat: 4770, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_217, name: Aostatal, aliase: [], pv_monat: 4680, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_324, name: Baltikum, aliase: [], pv_monat: 4650, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_279, name: Waldviertel, aliase: [], pv_monat: 4620, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_315, name: Karelien, aliase: [], pv_monat: 4500, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_258, name: Asturien, aliase: [], pv_monat: 4485, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_256, name: Aragonien, aliase: [], pv_monat: 4380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_273, name: Wachau, aliase: [], pv_monat: 4335, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_024, name: Spreewald, aliase: [], pv_monat: 4260, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.04.11_074, name: Ostwestfalen-Lippe, aliase: [], pv_monat: 4215, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_231, name: Savoyen, aliase: [], pv_monat: 4200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_199, name: Saaletal, aliase: [], artikel: Saale, pv_monat: 4155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_025, name: Münsterland, aliase: [], pv_monat: 4110, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_272, name: Salzkammergut, aliase: [], pv_monat: 3900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_322, name: Kurische Nehrung, aliase: [], pv_monat: 3780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_026, name: Uckermark, aliase: [], pv_monat: 3765, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_027, name: Fränkische Schweiz, aliase: [], pv_monat: 3675, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_062, name: Oberschwaben, aliase: [], pv_monat: 3645, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_113, name: Rothaargebirge, aliase: [], pv_monat: 3615, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_240, name: Zeeland, aliase: [], artikel: Provinz Zeeland, pv_monat: 3615, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_055, name: Rheinhessen, aliase: [], pv_monat: 3600, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_117, name: Provence, aliase: [], pv_monat: 3600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_058, name: Kraichgau, aliase: [], pv_monat: 3555, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_084, name: Elbsandsteingebirge, aliase: [], pv_monat: 3555, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_291, name: Engadin, aliase: [], pv_monat: 3510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_143, name: Siebengebirge, aliase: [], pv_monat: 3495, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_226, name: Champagne, aliase: [], pv_monat: 3495, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_260, name: Extremadura, aliase: [], pv_monat: 3435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_257, name: Navarra, aliase: [], pv_monat: 3315, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_259, name: Kantabrien, aliase: [], pv_monat: 3300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_246, name: Highlands, aliase: [ Schottische Highlands ], pv_monat: 3270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_028, name: Thüringer Wald, aliase: [], pv_monat: 3240, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_321, name: Gotland, aliase: [], pv_monat: 3240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_029, name: Siegerland, aliase: [], pv_monat: 3210, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_302, name: Böhmerwald, aliase: [], pv_monat: 3195, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_287, name: Vinschgau, aliase: [], pv_monat: 3135, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_320, name: Småland, aliase: [], pv_monat: 3060, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_194, name: Mecklenburg, aliase: [], pv_monat: 2985, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_089, name: Oderbruch, aliase: [], pv_monat: 2835, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_060, name: Markgräflerland, aliase: [], pv_monat: 2805, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_207, name: Friaul, aliase: [], pv_monat: 2790, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_050, name: Vogelsberg, aliase: [], pv_monat: 2745, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_141, name: Vulkaneifel, aliase: [], pv_monat: 2745, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_193, name: Ostholstein, aliase: [], artikel: Kreis Ostholstein, pv_monat: 2730, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_234, name: Aquitanien, aliase: [], pv_monat: 2730, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_230, name: Auvergne, aliase: [], pv_monat: 2700, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_312, name: Chalkidiki, aliase: [], pv_monat: 2655, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_142, name: Hohes Venn, aliase: [], pv_monat: 2625, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_282, name: Montafon, aliase: [], pv_monat: 2625, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_243, name: Yorkshire, aliase: [], pv_monat: 2580, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_077, name: Ahrtal, aliase: [], pv_monat: 2565, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_286, name: Pustertal, aliase: [], pv_monat: 2565, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_228, name: Périgord, aliase: [], pv_monat: 2520, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_309, name: Slawonien, aliase: [], pv_monat: 2445, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_281, name: Mühlviertel, aliase: [], pv_monat: 2400, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_059, name: Breisgau, aliase: [], pv_monat: 2355, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_030, name: Chiemgau, aliase: [], pv_monat: 2340, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_203, name: Hiddensee, aliase: [], pv_monat: 2310, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_229, name: Camargue, aliase: [], pv_monat: 2310, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_264, name: Costa del Sol, aliase: [], pv_monat: 2310, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_175, name: Tölzer Land, aliase: [], artikel: Landkreis Bad Tölz-Wolfratshausen, pv_monat: 2280, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_052, name: Weserbergland, aliase: [], pv_monat: 2265, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_160, name: Holstein, aliase: [], pv_monat: 2235, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_082, name: Eichsfeld, aliase: [], pv_monat: 2220, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_110, name: Allgäuer Alpen, aliase: [], pv_monat: 2220, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_172, name: Selfkant, aliase: [], pv_monat: 2205, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_067, name: Hallertau, aliase: [], pv_monat: 2190, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_255, name: Kastilien, aliase: [], pv_monat: 2190, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_276, name: Zillertal, aliase: [], pv_monat: 2190, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_091, name: Darß, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_195, name: Vorpommern, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_285, name: Stubaital, aliase: [], pv_monat: 2145, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_318, name: Schonen, aliase: [], pv_monat: 2040, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_031, name: Dithmarschen, aliase: [], pv_monat: 1920, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_156, name: Schorfheide, aliase: [], pv_monat: 1905, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_167, name: Wiehengebirge, aliase: [], pv_monat: 1890, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_250, name: Alentejo, aliase: [], pv_monat: 1860, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_314, name: Puszta, aliase: [], pv_monat: 1860, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_245, name: Lake District, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_262, name: Costa Brava, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_263, name: Costa Blanca, aliase: [], pv_monat: 1785, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_032, name: Rheingau, aliase: [], pv_monat: 1770, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_097, name: Ostwestfalen, aliase: [], pv_monat: 1770, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_033, name: Fläming, aliase: [], pv_monat: 1740, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_280, name: Weinviertel, aliase: [], pv_monat: 1740, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_101, name: Deister, aliase: [], pv_monat: 1680, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_283, name: Bregenzerwald, aliase: [], pv_monat: 1680, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_047, name: Fränkische Alb, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_144, name: Mittelrheintal, aliase: [ Mittelrhein ], artikel: Mittelrhein, pv_monat: 1635, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_034, name: Hegau, aliase: [], pv_monat: 1620, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_093, name: Alpenvorland, aliase: [], pv_monat: 1620, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_066, name: Steigerwald, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_277, name: Ötztal, aliase: [], pv_monat: 1560, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_105, name: Wetterau, aliase: [], pv_monat: 1530, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_035, name: Prignitz, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_278, name: Pinzgau, aliase: [], artikel: Bezirk Zell am See, pv_monat: 1500, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_063, name: Hohenlohe, aliase: [], pv_monat: 1485, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_036, name: Emsland, aliase: [], pv_monat: 1455, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_037, name: Havelland, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_104, name: Oberrhein, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_038, name: Mecklenburgische Seenplatte, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_085, name: Zittauer Gebirge, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_100, name: Solling, aliase: [], pv_monat: 1395, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_293, name: Berner Oberland, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_233, name: Languedoc, aliase: [], pv_monat: 1335, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_294, name: Emmental, aliase: [], pv_monat: 1335, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_070, name: Nordfriesland, aliase: [], pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_154, name: Lausitzer Seenland, aliase: [], pv_monat: 1275, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_133, name: Frankenwald, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_248, name: Connemara, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_288, name: Gröden, aliase: [ Grödnertal ], pv_monat: 1230, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_227, name: Dordogne, aliase: [], pv_monat: 1215, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_039, name: Altmühltal, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_183, name: Oldenburger Münsterland, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_103, name: Bergstraße, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_112, name: Nordschwarzwald, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_086, name: Magdeburger Börde, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_176, name: Rupertiwinkel, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_088, name: Barnim, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_185, name: Teufelsmoor, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_151, name: Thüringer Schiefergebirge, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_169, name: Senne, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_092, name: Bayerische Alpen, aliase: [], pv_monat: 945, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_197, name: Hochschwarzwald, aliase: [], pv_monat: 945, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_319, name: Dalarna, aliase: [], pv_monat: 945, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_040, name: Angeln, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_071, name: Holsteinische Schweiz, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_111, name: Werdenfelser Land, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_065, name: Oberpfälzer Wald, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_139, name: Hotzenwald, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_170, name: Lippe, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_041, name: Berchtesgadener Land, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_137, name: Schönbuch, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_190, name: Eiderstedt, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_174, name: Pfaffenwinkel, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_164, name: Grafschaft Bentheim, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_188, name: Rheiderland, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_073, name: Wattenmeer, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_106, name: Mainfranken, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_168, name: Eggegebirge, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_165, name: Tecklenburger Land, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_061, name: Ortenau, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_145, name: Kellerwald, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_149, name: Hainich, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_083, name: Südharz, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_147, name: Reinhardswald, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_159, name: Vierlande, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_232, name: Loiretal, aliase: [ Loire ], artikel: Tal der Loire, pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_094, name: Fränkisches Seenland, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_140, name: Hessisches Ried, aliase: [ Ried ], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_153, name: Leipziger Neuseenland, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_179, name: Gäuboden, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_098, name: Mansfelder Land, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_180, name: Grabfeld, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_136, name: Schwäbischer Wald, aliase: [], artikel: Schwäbisch-Fränkische Waldberge, pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_163, name: Drömling, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_173, name: Fünfseenland, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_155, name: Märkische Schweiz, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_166, name: Osnabrücker Land, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_157, name: Fischland, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_134, name: Haßberge, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_171, name: Soester Börde, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_182, name: Ammerland, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_189, name: Kehdingen, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_295, name: Appenzellerland, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_042, name: Moseltal, aliase: [ Mosel ], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_099, name: Dübener Heide, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_192, name: Schwansen, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_181, name: Hochsauerland, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_078, name: Lahntal, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_090, name: Schlaubetal, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_102, name: Oberbergisches Land, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_080, name: Saargau, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_187, name: Wesermarsch, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_087, name: Ruppiner Land, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_161, name: Schaumburger Land, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_152, name: Thüringer Holzland, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_146, name: Waldecker Land, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_075, name: Paderborner Land, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.04.11_043, name: Harz, aliase: [], pv_monat: 15000, pv_quelle: claude, pv_hinweis: mehrdeutig, pv_excel: 78000, status: Aktivno }
+  - { code: 01.04.11_044, name: Franken, aliase: [], pv_monat: 12000, pv_quelle: claude, pv_hinweis: mehrdeutig, pv_excel: 66000, status: Aktivno }
+  - { code: 01.04.11_045, name: Kaiserstuhl, aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, pv_excel: 32000, status: Aktivno, jackpot: true }
+  - { code: 01.04.11_053, name: Niederrhein, aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 01.04.11_056, name: Pfalz, aliase: [], pv_monat: 9000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 01.04.11_076, name: Wittgenstein, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 01.04.11_079, name: Nahetal, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 01.04.11_135, name: Taubertal, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_138, name: Baar, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_148, name: Schwalm, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_150, name: Saale-Unstrut, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_162, name: Elm, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_178, name: Rottal, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_184, name: Artland, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_186, name: Elbtalaue, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_191, name: Probstei, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_198, name: Kinzigtal, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_200, name: Werratal, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_221, name: Chianti, aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_224, name: Riviera, aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_239, name: Friesland, aliase: [], pv_monat: 6000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_261, name: La Mancha, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_289, name: Wallis, aliase: [], pv_monat: 9000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_296, name: Jura, aliase: [], pv_monat: 6000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_313, name: Thrakien, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.04.11_325, name: Balkan, aliase: [], pv_monat: 9000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

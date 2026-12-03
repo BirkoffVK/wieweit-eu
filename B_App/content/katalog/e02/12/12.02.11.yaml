@@ -1,0 +1,116 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 12.02.11
+edition: "02"
+gruppe: "12"
+untergruppe: "12.02"
+frage: Nenne eine traditionelle Tracht oder Nationalkleidung.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: pruefen
+freigabe: false
+status_katalog: Spremno
+quelle: 12 Kleidung, Schuhe & Mode - prosirena verzija.xlsx#12.02
+stand: 2026-12-03
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne eine traditionelle Tracht oder Nationalkleidung.
+entstanden:
+  aus: 12.02.10
+  prolaz: s54
+  edition_aus: "01"
+antworten:
+  - { code: 12.02.11_001, name: Bollenhut, aliase: [], pv_monat: 2190, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 12.02.11_002, name: Dirndl, aliase: [], pv_monat: 1695, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.11_003, name: Trachtenhut, aliase: [], artikel: Hut, pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.11_004, name: Lodenmantel, aliase: [], artikel: Mantel, pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.11_005, name: Mieder, aliase: [], pv_monat: 1275, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.11_006, name: Lederhose, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.11_007, name: Krachlederne, aliase: [], artikel: Lederhose, pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.11_008, name: Bayerische Tracht, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.11_009, name: Gamsbart, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 12.02.11_010, name: Trachtenjanker, aliase: [], artikel: Janker, pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.11_011, name: Janker, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.11_012, name: Trachtenjacke, aliase: [], artikel: Janker, pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.11_013, name: Miesbacher Tracht, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.11_014, name: Gilet, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.11_015, name: Tirolerhut, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.11_016, name: Kniebundhose, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.11_017, name: Steireranzug, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.11_018, name: Schwälmer Tracht, aliase: [ Schwalmer Tracht ], pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.11_019, name: Sorbische Tracht, aliase: [], artikel: Sorbische Trachten, pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.11_020, name: Seppelhut, aliase: [], artikel: Seppel, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.11_021, name: Hosenträger, aliase: [ Hosentrager ], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.11_022, name: Schürze, aliase: [ Schurze ], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.11_023, name: Werdenfelser Tracht, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.11_024, name: Friesentracht, aliase: [], artikel: Trachten der Inseln Föhr und Amrum und der Halligen, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.11_025, name: Loferl, aliase: [], artikel: Stutzen (Kleidung), pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.11_026, name: Vierländer Tracht, aliase: [ Vierlander Tracht ], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.02.11_027, name: Trachtenweste, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.11_028, name: Trachtenhemd, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.11_029, name: Trachtenschuhe, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.11_030, name: Haferlschuhe, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.11_031, name: Trachtenrock, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.11_032, name: Trachtenbluse, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.11_033, name: Trachtentuch, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.11_034, name: Trachtenstrümpfe, aliase: [ Trachtenstrumpfe ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.11_035, name: Wadlstrümpfe, aliase: [ Wadlstrumpfe ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.11_036, name: Trachtengürtel, aliase: [ Trachtengurtel ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.11_037, name: Schwarzwälder Tracht, aliase: [ Schwarzwalder Tracht ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.11_038, name: Tiroler Tracht, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.11_039, name: Appenzeller Tracht, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.11_040, name: Charivari, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.02.11_041, name: Trachtenhosenträger, aliase: [ Trachtenhosentrager ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.11_042, name: Lodenjanker, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.11_043, name: Lodenjacke, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.11_044, name: Trachtenanzug, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.11_045, name: Strickjanker, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.11_046, name: Dirndlbluse, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.11_047, name: Dirndlschürze, aliase: [ Dirndlschurze ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.11_048, name: Kropfkette, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.11_049, name: Trachtenschmuck, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.11_050, name: Schützenhut, aliase: [ Schutzenhut ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.11_051, name: Goldhaube, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.02.11_052, name: Linzer Goldhaube, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.11_053, name: Spreewälder Tracht, aliase: [ Spreewalder Tracht ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.11_054, name: Föhrer Tracht, aliase: [ Fohrer Tracht ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.11_055, name: Allgäuer Tracht, aliase: [ Allgauer Tracht ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.11_056, name: Salzburger Tracht, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.11_057, name: Steirische Tracht, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.11_058, name: Vorarlberger Tracht, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.11_059, name: Berner Tracht, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.11_060, name: Zürcher Tracht, aliase: [ Zurcher Tracht ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.11_061, name: Walliser Tracht, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.11_062, name: Bündner Tracht, aliase: [ Bundner Tracht ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.02.11_063, name: Kimono, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 12.02.11_064, name: Sari, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 12.02.11_065, name: Kilt, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 12.02.11_066, name: Hanbok, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 12.02.11_067, name: Qipao, aliase: [ Cheongsam ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 12.02.11_068, name: Poncho, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 12.02.11_069, name: Flamencokleid, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 12.02.11_070, name: Dashiki, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 12.02.11_071, name: Kaftan, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 12.02.11_072, name: Sarong, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 12.02.11_073, name: Fustanella, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 12.02.11_074, name: Ao Dai, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 12.02.11_075, name: Deel, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 12.02.11_076, name: Dischdascha, aliase: [ Thawb, Dishdasha ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 12.02.11_077, name: Abaya, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 12.02.11_078, name: Djellaba, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 12.02.11_079, name: Kebaya, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 12.02.11_080, name: Barong Tagalog, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 12.02.11_081, name: Huipil, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 12.02.11_082, name: Kente, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 12.02.11_083, name: Boubou, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 12.02.11_084, name: Sarafan, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 12.02.11_085, name: Wyschywanka, aliase: [ Vyshyvanka ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 12.02.11_086, name: Gho, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }

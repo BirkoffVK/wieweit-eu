@@ -1,0 +1,77 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 19.03.10
+edition: "01"
+gruppe: "19"
+untergruppe: "19.03"
+frage: Nenne ein Gerät für das Heimtraining zu Hause.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 19 Sportarten, Olympia & Wettkämpfe - prosirena verzija.xlsx#19.03
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Nenne ein Gerät für das Heimtraining zu Hause.
+antworten:
+  - { code: 19.03.10_001, name: Yogamatte, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_002, name: Gymnastikmatte, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_003, name: Kurzhantel, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_004, name: Langhantel, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_005, name: Kettlebell, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_006, name: Widerstandsband, aliase: [ Theraband, Fitnessband ], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_007, name: Theraband, aliase: [], pv_monat: 9120, status: Neaktivno, pv_quelle: rang }
+  - { code: 19.03.10_008, name: Springseil, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_009, name: Klimmzugstange, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_010, name: Liegestützgriff, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_011, name: Gymnastikball, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_012, name: Medizinball, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_013, name: Hometrainer, aliase: [ Heimtrainer ], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_014, name: Ergometer, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_015, name: Laufband, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_016, name: Rudergerät, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_017, name: Crosstrainer, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_018, name: Stepper, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_019, name: Bauchtrainer, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_020, name: Balance-Board, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_021, name: Balance-Kissen, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_022, name: Hantelbank, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_023, name: Sandsack, aliase: [], pv_monat: 381, status: Neaktivno, pv_quelle: rang, jackpot: true }
+  - { code: 19.03.10_024, name: Boxsack, aliase: [ Sandsack ], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_025, name: TRX-Band, aliase: [], pv_monat: 256, status: Neaktivno, pv_quelle: rang }
+  - { code: 19.03.10_026, name: Schlingentrainer, aliase: [ TRX-Band, TRX ], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_027, name: Pilatesring, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 19.03.10_028, name: Faszienrolle, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_029, name: Stepbrett, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_030, name: Expander, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_031, name: Kraftstation, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_032, name: Walking Pad, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_033, name: Spinning-Bike, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_034, name: Rollentrainer, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_035, name: Minitrampolin, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_036, name: Hula-Hoop-Reifen, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_037, name: Bauchroller, aliase: [ AB-Roller ], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_038, name: Dip-Barren, aliase: [ Parallettes ], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_039, name: Gewichtsweste, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_040, name: Gewichtsmanschette, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_041, name: Handtrainer, aliase: [ Fingerhantel ], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_042, name: Yogablock, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_043, name: Yogagurt, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_044, name: Faszienball, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_045, name: Vibrationsplatte, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_046, name: Sprossenwand, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_047, name: Turnringe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_048, name: Mini-Band, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_049, name: Slamball, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_050, name: Bulgarian Bag, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 19.03.10_051, name: Massagepistole, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

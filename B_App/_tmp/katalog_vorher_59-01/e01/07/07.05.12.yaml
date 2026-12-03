@@ -1,0 +1,154 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 07.05.12
+edition: "01"
+gruppe: "07"
+untergruppe: "07.05"
+frage: Nenne einen Gegenstand, den man im Büro auf dem Schreibtisch findet.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 07 Berufe & Arbeitswelt - prosirena verzija.xlsx#07.05
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne einen Gegenstand, den man im Büro auf dem Schreibtisch findet.
+entstanden:
+  aus: 07.05.10
+  prolaz: p1
+antworten:
+  - { code: 07.05.12_124, name: Kaffee, aliase: [], pv_monat: 12315, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_123, name: Tee, aliase: [], pv_monat: 7080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_037, name: Smartphone, aliase: [], pv_monat: 5805, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_001, name: Computer, aliase: [ PC, Rechner ], pv_monat: 5685, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_104, name: Schokolade, aliase: [], pv_monat: 4695, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_100, name: Uhr, aliase: [], pv_monat: 4200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_036, name: Handy, aliase: [], artikel: Mobiltelefon, pv_monat: 4110, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_027, name: Taschenrechner, aliase: [], pv_monat: 3975, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_040, name: Wasserglas, aliase: [], pv_monat: 3450, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_013, name: Papier, aliase: [], pv_monat: 3225, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_070, name: Brille, aliase: [], pv_monat: 2865, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_043, name: Bleistift, aliase: [], pv_monat: 2820, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_005, name: Kugelschreiber, aliase: [ Kuli ], pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_071, name: Pflanze, aliase: [], pv_monat: 2145, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_111, name: Buch, aliase: [], pv_monat: 2040, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_019, name: Kalender, aliase: [], pv_monat: 1950, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_101, name: Obst, aliase: [], pv_monat: 1860, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_009, name: Tastatur, aliase: [], pv_monat: 1845, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_004, name: Telefon, aliase: [], pv_monat: 1785, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_087, name: Tablet, aliase: [], artikel: Tabletcomputer, pv_monat: 1665, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_051, name: Tesafilm, aliase: [], artikel: Tesa, pv_monat: 1515, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_092, name: Mikrofon, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_103, name: Kekse, aliase: [], artikel: Keks, pv_monat: 1380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_002, name: Laptop, aliase: [ Notebook ], artikel: Notebook, pv_monat: 1365, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_112, name: Zeitung, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_023, name: Briefumschlag, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_114, name: Briefmarken, aliase: [], artikel: Briefmarke, pv_monat: 1125, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_030, name: USB-Stick, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_108, name: Schlüssel, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_074, name: Kabel, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_090, name: Lautsprecher, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_105, name: Süßigkeiten, aliase: [], artikel: Süßware, pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_076, name: Bildschirm, aliase: [], pv_monat: 915, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_091, name: Kopfhörer, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_015, name: Tacker, aliase: [ Hefter ], artikel: Heftklammer, pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_016, name: Heftklammer, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_052, name: Klebeband, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_038, name: Kaffeetasse, aliase: [], artikel: Tasse, pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_039, name: Tasse, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_099, name: Ventilator, aliase: [ Tischventilator ], pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_107, name: Desinfektionsmittel, aliase: [], artikel: Desinfektion, pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_049, name: Schere, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_048, name: Lineal, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_022, name: Büroklammer, aliase: [ Buroklammer ], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_109, name: Geldbeutel, aliase: [ Geldbörse, Portemonnaie ], pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_046, name: Radiergummi, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_118, name: Brief, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_029, name: Webcam, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_018, name: Kopierer, aliase: [], artikel: Fotokopie, pv_monat: 570, pv_quelle: wiki, status: Neaktivno }
+  - { code: 07.05.12_012, name: Aktenordner, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_096, name: Reißzwecke, aliase: [ Pinnnadel ], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_113, name: Wörterbuch, aliase: [], pv_monat: 525, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_014, name: Locher, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_041, name: Wasserflasche, aliase: [], artikel: Flasche, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_024, name: Post-it, aliase: [ Haftnotiz, Klebezettel ], artikel: Klebezettel, pv_monat: 480, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 07.05.12_110, name: Mitarbeiterausweis, aliase: [], artikel: Ausweis, pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_120, name: Druckbleistift, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_031, name: Beamer, aliase: [], artikel: Videoprojektor, pv_monat: 450, pv_quelle: wiki, status: Neaktivno }
+  - { code: 07.05.12_066, name: Enthefter, aliase: [], artikel: Klammerentferner, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_053, name: Tipp-Ex, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_021, name: Textmarker, aliase: [], artikel: Filzstift, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_044, name: Fineliner, aliase: [], artikel: Filzstift, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_119, name: Filzstift, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_073, name: Steckdosenleiste, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_034, name: Dockingstation, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_025, name: Headset, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_072, name: Bilderrahmen, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_081, name: Becher, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_069, name: Handcreme, aliase: [], artikel: Hautcreme, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_122, name: Stressball, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_065, name: Stempelkissen, aliase: [], artikel: Stempel (Papier), pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_095, name: Gummiband, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_008, name: Bürostuhl, aliase: [ Burostuhl ], pv_monat: 180, pv_quelle: wiki, status: Neaktivno }
+  - { code: 07.05.12_050, name: Klebestift, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_060, name: Klarsichtfolie, aliase: [], artikel: Kunststofffolie, pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_061, name: Prospekthülle, aliase: [ Prospekthulle ], artikel: Klarsichthülle, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_077, name: Notizbuch, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_059, name: Schnellhefter, aliase: [], pv_monat: 135, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_007, name: Schreibtisch, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Neaktivno }
+  - { code: 07.05.12_083, name: Zettel, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_032, name: Dokumentenscanner, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_033, name: Mauspad, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_067, name: Brieföffner, aliase: [ Briefoffner ], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_084, name: Mappe, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_097, name: Terminplaner, aliase: [], artikel: Organizer, pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_117, name: Dokumente, aliase: [ Unterlagen ], artikel: Unterlagen, pv_monat: 90, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_054, name: Korrekturroller, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_106, name: Untersetzer, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_064, name: Visitenkarten, aliase: [], pv_monat: 45, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_006, name: Notizblock, aliase: [], artikel: Notizzettel, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_026, name: Schreibtischlampe, aliase: [], artikel: Schreibtischleuchte, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_045, name: Füller, aliase: [ Fuller ], artikel: Fuller, pv_monat: 30, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 07.05.12_063, name: Schreibtischunterlage, aliase: [], artikel: Schreibunterlage, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.05.12_078, name: Notizzettel, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_098, name: Namensschild, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_003, name: Drucker, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.05.12_010, name: Maus, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.05.12_011, name: Monitor, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.05.12_017, name: Scanner, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.05.12_020, name: Whiteboard, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 07.05.12_028, name: Stempel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 07.05.12_035, name: Ladekabel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.12_042, name: Thermosbecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.12_047, name: Spitzer, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.05.12_055, name: Stiftehalter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.12_056, name: Zettelbox, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.12_057, name: Briefablage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.12_058, name: Dokumentenablage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.12_062, name: Tischkalender, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.12_068, name: Taschentücher, aliase: [ Taschentucher ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.05.12_075, name: Stift, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_079, name: Schreibblock, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_080, name: Tischlampe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_082, name: Kaffeebecher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_085, name: Ordner, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_086, name: Akten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_088, name: Monitorständer, aliase: [ Bildschirmständer ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_089, name: Laptopständer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_093, name: Handyhalterung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_094, name: Schreibtischorganizer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_102, name: Apfel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_115, name: Formulare, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_116, name: Rechnungen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_121, name: Karteikarten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 07.05.12_125, name: Snacks, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

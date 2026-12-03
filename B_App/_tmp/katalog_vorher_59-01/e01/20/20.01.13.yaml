@@ -1,0 +1,85 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 20.01.13
+edition: "01"
+gruppe: "20"
+untergruppe: "20.01"
+frage: Nenne ein Nagetier.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 20 Tiere & Tierwelt - prosirena verzija.xlsx#20.01
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne ein Nagetier.
+entstanden:
+  aus: 20.01.03
+  prolaz: p1
+antworten:
+  - { code: 20.01.13_037, name: Capybara, aliase: [ Wasserschwein ], pv_monat: 33330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.13_018, name: Nutria, aliase: [], pv_monat: 25245, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 20.01.13_004, name: Siebenschläfer, aliase: [], pv_monat: 18690, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.13_052, name: Nacktmull, aliase: [], pv_monat: 14850, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.13_002, name: Biber, aliase: [], pv_monat: 11700, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.13_012, name: Bisamratte, aliase: [], pv_monat: 8385, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.13_001, name: Eichhörnchen, aliase: [], pv_monat: 8370, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.13_035, name: Meerschweinchen, aliase: [], pv_monat: 6465, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.13_013, name: Wanderratte, aliase: [], pv_monat: 6285, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.13_005, name: Haselmaus, aliase: [], pv_monat: 5235, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.13_009, name: Hausmaus, aliase: [], pv_monat: 4800, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.13_034, name: Hamster, aliase: [], pv_monat: 4740, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.13_042, name: Zwerghamster, aliase: [], artikel: Hamster, pv_monat: 4740, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.13_006, name: Gartenschläfer, aliase: [], pv_monat: 3585, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.13_022, name: Brandmaus, aliase: [], pv_monat: 3450, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.13_038, name: Stachelschwein, aliase: [], artikel: Stachelschweine, pv_monat: 3330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.13_014, name: Hausratte, aliase: [], pv_monat: 2640, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.13_003, name: Feldhamster, aliase: [], pv_monat: 2580, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.13_011, name: Rötelmaus, aliase: [], pv_monat: 2475, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.13_007, name: Waldmaus, aliase: [], pv_monat: 2310, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.13_047, name: Grauhörnchen, aliase: [], pv_monat: 2310, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.13_020, name: Ziesel, aliase: [], pv_monat: 2280, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 20.01.13_054, name: Hörnchen, aliase: [], pv_monat: 2220, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.13_048, name: Flughörnchen, aliase: [], artikel: Gleithörnchen, pv_monat: 2145, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.13_049, name: Aguti, aliase: [], artikel: Agutis, pv_monat: 2100, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.13_043, name: Präriehund, aliase: [], artikel: Präriehunde, pv_monat: 2085, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.13_010, name: Feldmaus, aliase: [], pv_monat: 2070, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.13_008, name: Gelbhalsmaus, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.13_041, name: Goldhamster, aliase: [], pv_monat: 1770, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.13_019, name: Alpenmurmeltier, aliase: [ Murmeltier ], pv_monat: 1275, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.13_016, name: Schermaus, aliase: [], artikel: Ostschermaus, pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.13_030, name: Wasserratte, aliase: [ Ostschermaus ], artikel: Ostschermaus, pv_monat: 1050, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 20.01.13_039, name: Rennmaus, aliase: [], artikel: Rennmäuse, pv_monat: 1020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.13_017, name: Zwergmaus, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.13_055, name: Erdhörnchen, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.13_025, name: Baumschläfer, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.13_031, name: Burunduk, aliase: [ Streifenhörnchen ], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.13_021, name: Feldspitzmaus, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Neaktivno }
+  - { code: 20.01.13_056, name: Kängururatte, aliase: [], artikel: Kängururatten, pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.13_040, name: Degu, aliase: [], artikel: Strauchratten, pv_monat: 345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.13_046, name: Wüstenrennmaus, aliase: [], artikel: Rennratten, pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.13_023, name: Erdmaus, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.13_051, name: Springhase, aliase: [], artikel: Springhasen, pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.13_053, name: Stachelmaus, aliase: [], artikel: Stachelmäuse, pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.01.13_026, name: Birkenmaus, aliase: [], artikel: Birkenmäuse, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.13_024, name: Schneemaus, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.13_027, name: Ährenmaus, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.13_028, name: Kurzohrmaus, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.13_029, name: Sumpfmaus, aliase: [], artikel: Nordische Wühlmaus, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.01.13_015, name: Wühlmaus, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.01.13_032, name: Ratte, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.01.13_033, name: Maus, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.01.13_036, name: Chinchilla, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.13_044, name: Lemming, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.13_045, name: Springmaus, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.01.13_050, name: Mara, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

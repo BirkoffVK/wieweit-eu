@@ -1,0 +1,156 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 23.06.11
+edition: "01"
+gruppe: "23"
+untergruppe: "23.06"
+frage: Nenne eine Stadt in der ehemaligen DDR.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 23 Politik & Geschichte - prosirena verzija.xlsx#23.06
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 6
+frage_quelle: Nenne eine Stadt in der ehemaligen DDR.
+entstanden:
+  aus: 23.06.09
+  prolaz: p1
+antworten:
+  - { code: 23.06.11_005, name: Berlin, aliase: [], pv_monat: 85395, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.11_001, name: Leipzig, aliase: [], pv_monat: 32340, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.11_002, name: Dresden, aliase: [], pv_monat: 28200, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.11_003, name: Halle (Saale), aliase: [], pv_monat: 23235, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.11_004, name: Magdeburg, aliase: [], pv_monat: 23220, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.11_045, name: Quedlinburg, aliase: [], pv_monat: 22110, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_007, name: Karl-Marx-Stadt, aliase: [], artikel: Chemnitz, pv_monat: 20640, pv_quelle: wiki, status: Neaktivno }
+  - { code: 23.06.11_008, name: Chemnitz, aliase: [ Karl-Marx-Stadt ], pv_monat: 20640, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.11_010, name: Erfurt, aliase: [], pv_monat: 18405, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.11_013, name: Schwerin, aliase: [], pv_monat: 15885, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.11_015, name: Potsdam, aliase: [], pv_monat: 15810, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.11_009, name: Rostock, aliase: [], pv_monat: 15525, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.11_011, name: Jena, aliase: [], pv_monat: 14820, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.11_025, name: Görlitz, aliase: [], pv_monat: 14295, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.11_022, name: Wismar, aliase: [], pv_monat: 14040, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.11_018, name: Cottbus, aliase: [], pv_monat: 13980, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.11_019, name: Weimar, aliase: [], pv_monat: 13920, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.11_030, name: Eisenach, aliase: [], pv_monat: 13305, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.11_021, name: Stralsund, aliase: [], pv_monat: 12555, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.11_014, name: Greifswald, aliase: [], pv_monat: 12165, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 23.06.11_034, name: Wittenberg, aliase: [], artikel: Lutherstadt Wittenberg, pv_monat: 11175, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.11_044, name: Wernigerode, aliase: [], pv_monat: 10935, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_023, name: Frankfurt (Oder), aliase: [ Frankfurt ], pv_monat: 9915, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.11_006, name: Plauen, aliase: [], pv_monat: 9210, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 23.06.11_029, name: Suhl, aliase: [], pv_monat: 9075, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.11_016, name: Zwickau, aliase: [], pv_monat: 9030, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.11_026, name: Bautzen, aliase: [], pv_monat: 9030, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.11_032, name: Nordhausen, aliase: [], pv_monat: 8760, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.11_012, name: Gera, aliase: [], pv_monat: 8580, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.11_024, name: Brandenburg an der Havel, aliase: [], pv_monat: 8580, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.11_031, name: Gotha, aliase: [], pv_monat: 8325, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.11_047, name: Merseburg, aliase: [], pv_monat: 8205, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_033, name: Halberstadt, aliase: [], pv_monat: 8070, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.11_027, name: Freiberg, aliase: [], pv_monat: 7815, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.11_036, name: Eisenhüttenstadt, aliase: [], pv_monat: 7695, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_020, name: Neubrandenburg, aliase: [], pv_monat: 7230, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.11_017, name: Dessau, aliase: [], pv_monat: 7080, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.11_042, name: Stendal, aliase: [], pv_monat: 6900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_028, name: Meiningen, aliase: [], pv_monat: 6825, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.11_070, name: Meißen, aliase: [], pv_monat: 6765, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_095, name: Neuruppin, aliase: [], pv_monat: 6705, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_035, name: Altenburg, aliase: [], pv_monat: 6615, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.11_071, name: Pirna, aliase: [], pv_monat: 6390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_114, name: Güstrow, aliase: [], pv_monat: 6345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_040, name: Eberswalde, aliase: [], pv_monat: 6060, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_082, name: Annaberg-Buchholz, aliase: [], pv_monat: 5745, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_101, name: Königs Wusterhausen, aliase: [], pv_monat: 5625, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_066, name: Schmalkalden, aliase: [], pv_monat: 5490, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_050, name: Eisleben, aliase: [ Lutherstadt Eisleben ], artikel: Lutherstadt Eisleben, pv_monat: 5460, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_043, name: Salzwedel, aliase: [], pv_monat: 5430, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_037, name: Hoyerswerda, aliase: [], pv_monat: 5415, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_051, name: Köthen, aliase: [], artikel: Köthen (Anhalt), pv_monat: 5400, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_094, name: Oranienburg, aliase: [], pv_monat: 5355, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_088, name: Zittau, aliase: [], pv_monat: 5340, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_057, name: Ilmenau, aliase: [], pv_monat: 5190, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_048, name: Weißenfels, aliase: [], pv_monat: 5130, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_119, name: Anklam, aliase: [], pv_monat: 5100, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_116, name: Neustrelitz, aliase: [], pv_monat: 4995, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_058, name: Arnstadt, aliase: [], pv_monat: 4590, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_073, name: Riesa, aliase: [], pv_monat: 4590, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_100, name: Strausberg, aliase: [], pv_monat: 4590, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_041, name: Zeitz, aliase: [], pv_monat: 4575, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_109, name: Luckenwalde, aliase: [], pv_monat: 4530, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_053, name: Aschersleben, aliase: [], pv_monat: 4380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_121, name: Demmin, aliase: [], pv_monat: 4320, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_078, name: Torgau, aliase: [], pv_monat: 4305, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_052, name: Bernburg, aliase: [], artikel: Bernburg (Saale), pv_monat: 4230, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_069, name: Heiligenstadt, aliase: [ Heilbad Heiligenstadt ], artikel: Heilbad Heiligenstadt, pv_monat: 4215, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_117, name: Parchim, aliase: [], pv_monat: 4050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_049, name: Sangerhausen, aliase: [], pv_monat: 4035, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_118, name: Ludwigslust, aliase: [], pv_monat: 3975, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_061, name: Saalfeld, aliase: [], artikel: Saalfeld/Saale, pv_monat: 3900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_063, name: Greiz, aliase: [], pv_monat: 3900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_062, name: Rudolstadt, aliase: [], pv_monat: 3870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_106, name: Guben, aliase: [], pv_monat: 3855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_120, name: Pasewalk, aliase: [], pv_monat: 3855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_091, name: Weißwasser, aliase: [], artikel: Weißwasser/Oberlausitz, pv_monat: 3810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_124, name: Wolgast, aliase: [], pv_monat: 3810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_060, name: Sonneberg, aliase: [], pv_monat: 3720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_096, name: Prenzlau, aliase: [], pv_monat: 3720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_072, name: Radebeul, aliase: [], pv_monat: 3660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_087, name: Werdau, aliase: [], pv_monat: 3630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_064, name: Apolda, aliase: [], pv_monat: 3615, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_068, name: Bad Langensalza, aliase: [], pv_monat: 3570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_110, name: Jüterbog, aliase: [], pv_monat: 3570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_097, name: Templin, aliase: [], pv_monat: 3390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_076, name: Grimma, aliase: [], pv_monat: 3345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_104, name: Senftenberg, aliase: [], pv_monat: 3330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_039, name: Bitterfeld, aliase: [], pv_monat: 3225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_125, name: Ueckermünde, aliase: [], pv_monat: 3180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_112, name: Perleberg, aliase: [], pv_monat: 3075, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_098, name: Angermünde, aliase: [], pv_monat: 3000, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_127, name: Bad Doberan, aliase: [], pv_monat: 2955, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_079, name: Delitzsch, aliase: [], pv_monat: 2940, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_111, name: Rathenow, aliase: [], pv_monat: 2895, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_103, name: Lübbenau, aliase: [], artikel: Lübbenau/Spreewald, pv_monat: 2880, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_090, name: Kamenz, aliase: [], pv_monat: 2835, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_105, name: Spremberg, aliase: [], pv_monat: 2730, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_084, name: Glauchau, aliase: [], pv_monat: 2580, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_092, name: Marienberg, aliase: [], pv_monat: 2565, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_067, name: Hildburghausen, aliase: [], pv_monat: 2505, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_081, name: Oschatz, aliase: [], pv_monat: 2505, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_122, name: Bergen auf Rügen, aliase: [], pv_monat: 2475, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_074, name: Döbeln, aliase: [], pv_monat: 2430, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_089, name: Löbau, aliase: [], pv_monat: 2430, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_093, name: Mittweida, aliase: [], pv_monat: 2415, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_102, name: Lübben, aliase: [], artikel: Lübben (Spreewald), pv_monat: 2370, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_085, name: Crimmitschau, aliase: [], pv_monat: 2340, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_075, name: Freital, aliase: [], pv_monat: 2295, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_108, name: Finsterwalde, aliase: [], pv_monat: 2265, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_123, name: Sassnitz, aliase: [], pv_monat: 2175, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_077, name: Wurzen, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_065, name: Sömmerda, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_056, name: Leuna, aliase: [], pv_monat: 1995, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_126, name: Grevesmühlen, aliase: [], pv_monat: 1950, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_080, name: Eilenburg, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_055, name: Wolfen, aliase: [], pv_monat: 1035, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_107, name: Forst, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_059, name: Mühlhausen, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_038, name: Schwedt, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_046, name: Naumburg, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_054, name: Schönebeck, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_083, name: Aue, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_086, name: Reichenbach, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_099, name: Fürstenwalde, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_113, name: Bernau, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 23.06.11_115, name: Waren, aliase: [ Waren (Müritz) ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

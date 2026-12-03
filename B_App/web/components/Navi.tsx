@@ -6,12 +6,12 @@
 // Sprint 15 (odluka Kresimira 20. 11. 2026): privatne lige = „Freundesligen“; u navigaciji kratko „Freunde“ (prijedlog Claude,
 // potvrdio Kresimir – „Freundesligen“ je predugo za 5 stavki na 360 px); prikaz se i dalje zove „ligen“.
 import { SPIEL_ID } from "@/lib/liga";
-import { IconDuell, IconFreunde, IconHeute, IconMehr, IconReisen } from "./Icons";
+import { IconDuell, IconFreunde, IconHeute, IconLernen, IconMehr, IconReisen } from "./Icons";
 
 import { t, tn, type TextKey } from "@/lib/texte";
 // Test 24. 11. 2026: „erfolge“ = vlastita stranica Erfolge & Bahnpunkte (iz Fahrgasta)
-export type Ansicht = "heute" | "ligen" | "duell" | "karte" | "mehr" | "fahrgast" | "regeln" | "erfolge" | "statistik"; // 37-10: stranica Statistik (iz Fahrgasta)
-export const ANSICHTEN: Ansicht[] = ["heute", "ligen", "duell", "karte", "mehr", "fahrgast", "regeln", "erfolge", "statistik"];
+export type Ansicht = "heute" | "ligen" | "duell" | "karte" | "mehr" | "fahrgast" | "regeln" | "erfolge" | "statistik" | "lernen"; // 37-10: stranica Statistik (iz Fahrgasta); Sprint 52: Lernen
+export const ANSICHTEN: Ansicht[] = ["heute", "ligen", "duell", "karte", "mehr", "fahrgast", "regeln", "erfolge", "statistik", "lernen"];
 
 // lokalno (npm run mobil) nema Workera: NEXT_PUBLIC_WIEWEIT_REISEN_URL može pokazati npr. na `npx wrangler dev`
 export const REISEN_URL = process.env.NEXT_PUBLIC_WIEWEIT_REISEN_URL || "/de/reisen/";
@@ -21,12 +21,16 @@ export function reisenUrl(spielId: string = SPIEL_ID): string {
   return `${REISEN_URL.replace(/\/de\/reisen\/$/, "")}/de/regio/${spielId.slice("de-regio-".length)}/reisen/`;
 }
 
+// Sprint 52 (odluka Kresimira 1. 12. 2026): Lernen je dio glavne igre; NEXT_PUBLIC_WIEWEIT_LERNEN=0 ga skriva
+const LERNEN_IN_NAVI = process.env.NEXT_PUBLIC_WIEWEIT_LERNEN !== "0";
 // Sprint 29 (D1, odluka Kresimira 23. 11. 2026): „Duell“ u navigaciji umjesto „Karte“ (Karte je u Fahrgastu)
 const PUNKTE: ({ id: Ansicht; reisen?: undefined } | { id: "reisen"; reisen: true })[] = [
   { id: "heute" },
   { id: "ligen" },
   { id: "duell" },
   { id: "reisen", reisen: true },
+  // Sprint 52: Lernen u navigaciji (izravno i ?ansicht=lernen)
+  ...(LERNEN_IN_NAVI ? [{ id: "lernen" as Ansicht }] : []),
   // Odluka Kresimira 26. 11. 2026: „Mehr“ izlazi iz navigacije (sadržaj je u zaglavlju i na dnu Fahrgasta)
 ];
 // Sprint 31 (NAV-01): vlastite ikone umjesto emojija
@@ -35,6 +39,7 @@ const ANZEIGE: Record<string, { icon: React.ReactNode; name: TextKey }> = {
   ligen: { icon: <IconFreunde className="navi-icon" />, name: "navi.freunde" },
   duell: { icon: <IconDuell className="navi-icon" />, name: "navi.duell" },
   reisen: { icon: <IconReisen className="navi-icon" />, name: "navi.reisen" },
+  lernen: { icon: <IconLernen className="navi-icon" />, name: "navi.lernen" },
   mehr: { icon: <IconMehr className="navi-icon" />, name: "navi.mehr" },
 };
 

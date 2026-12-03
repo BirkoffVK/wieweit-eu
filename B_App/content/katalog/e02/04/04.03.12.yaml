@@ -1,0 +1,144 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 04.03.12
+edition: "02"
+gruppe: "04"
+untergruppe: "04.03"
+frage: Nenne eine Insel in Europa.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: pruefen
+freigabe: false
+status_katalog: Spremno
+quelle: 04 Seen, Berge & Natur - prosirena verzija.xlsx#04.03
+stand: 2026-12-03
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne eine Insel in Europa.
+entstanden:
+  aus: 04.03.11
+  prolaz: s54
+  edition_aus: "01"
+antworten:
+  - { code: 04.03.12_001, name: Helgoland, aliase: [], pv_monat: 28155, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.12_002, name: Usedom, aliase: [], pv_monat: 11310, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.03.12_003, name: Sylt, aliase: [], pv_monat: 10860, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.12_004, name: Norderney, aliase: [], pv_monat: 9915, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.12_005, name: Borkum, aliase: [], pv_monat: 9345, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.12_006, name: Rügen, aliase: [ Rugen ], pv_monat: 8835, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.03.12_007, name: Amrum, aliase: [], pv_monat: 8205, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.12_008, name: Föhr, aliase: [ Fohr ], pv_monat: 7050, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.12_009, name: Fehmarn, aliase: [], pv_monat: 6675, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.03.12_010, name: Juist, aliase: [], pv_monat: 6375, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.12_011, name: Langeoog, aliase: [], pv_monat: 5865, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.12_012, name: Wangerooge, aliase: [], pv_monat: 5760, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.12_013, name: Neuwerk, aliase: [], pv_monat: 4935, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 04.03.12_014, name: Spiekeroog, aliase: [], pv_monat: 4890, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.12_015, name: Riems, aliase: [], pv_monat: 4155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.03.12_016, name: Baltrum, aliase: [], pv_monat: 3435, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.12_017, name: Poel, aliase: [], pv_monat: 3420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.03.12_018, name: Mainau, aliase: [], pv_monat: 3315, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.03.12_019, name: Pfaueninsel, aliase: [], pv_monat: 3045, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.03.12_020, name: Hooge, aliase: [], pv_monat: 2370, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.12_021, name: Hiddensee, aliase: [], pv_monat: 2310, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.03.12_022, name: Fraueninsel, aliase: [ Frauenchiemsee ], pv_monat: 2280, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.03.12_023, name: Pellworm, aliase: [], pv_monat: 2175, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 04.03.12_024, name: Schwanenwerder, aliase: [], pv_monat: 2040, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.03.12_025, name: Greifswalder Oie, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.03.12_026, name: Mellum, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.12_027, name: Langeneß, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.12_028, name: Memmert, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.12_029, name: Herreninsel, aliase: [ Herrenchiemsee ], pv_monat: 1215, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.03.12_030, name: Gröde, aliase: [ Grode ], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.12_031, name: Nordstrand, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.12_032, name: Vilm, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.03.12_033, name: Alte Mellum, aliase: [], artikel: Mellum, pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.12_034, name: Scharhörn, aliase: [ Scharhorn ], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.12_035, name: Oland, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.12_036, name: Trischen, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.12_037, name: Nonnenwerth, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.03.12_038, name: Süderoog, aliase: [ Suderoog ], pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.12_039, name: Südfall, aliase: [ Sudfall ], pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.12_040, name: Roseninsel, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.03.12_041, name: Nordstrandischmoor, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.12_042, name: Hamburger Hallig, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.12_043, name: Minsener Oog, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.12_044, name: Dänholm, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.03.12_045, name: Nigehörn, aliase: [ Nigehorn ], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.12_046, name: Ummanz, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.03.12_047, name: Norderoog, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.12_048, name: Lütje Hörn, aliase: [ Lutje Horn ], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.12_049, name: Kachelotplate, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.12_050, name: Habel, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.12_051, name: Krautinsel, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 04.03.12_052, name: Süderoogsand, aliase: [ Suderoogsand ], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.12_053, name: Norderoogsand, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.12_054, name: Uthörn, aliase: [ Uthorn ], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.12_055, name: Blauort, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.12_056, name: Japsand, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.03.12_057, name: Düne (Helgoland), aliase: [ Dune (Helgoland), Düne, Dune ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 04.03.12_058, name: Tertius, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.03.12_059, name: Reichenau, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 04.03.12_060, name: Ruden, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 04.03.12_061, name: Lindau, aliase: [], pv_monat: 6000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 04.03.12_062, name: Museumsinsel, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 04.03.12_063, name: Wilhelmsburg, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 04.03.12_064, name: Mallorca, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_065, name: Sizilien, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_066, name: Sardinien, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_067, name: Korsika, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_068, name: Kreta, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_069, name: Island, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_070, name: Irland, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_071, name: Großbritannien, aliase: [ Grossbritannien ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_072, name: Zypern, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_073, name: Malta, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_074, name: Gotland, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_075, name: Bornholm, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_076, name: Krk, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_077, name: Rhodos, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_078, name: Madeira, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_079, name: Teneriffa, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_080, name: Texel, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_081, name: Ibiza, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_082, name: Menorca, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_083, name: Gran Canaria, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_084, name: Fuerteventura, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_085, name: Lanzarote, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_086, name: La Palma, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_087, name: Capri, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_088, name: Ischia, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_089, name: Elba, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_090, name: Korfu, aliase: [ Kerkyra ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_091, name: Santorin, aliase: [ Santorini ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_092, name: Mykonos, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_093, name: Lesbos, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_094, name: Naxos, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_095, name: Hvar, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_096, name: Brač, aliase: [ Brac ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_097, name: Rab, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_098, name: Cres, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_099, name: Pag, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_100, name: Korčula, aliase: [ Korcula ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_101, name: Jersey, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_102, name: Guernsey, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_103, name: Isle of Man, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_104, name: Isle of Wight, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_105, name: Skye, aliase: [ Isle of Skye ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_106, name: Färöer, aliase: [ Faroer, Färöer-Inseln ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_107, name: Spitzbergen, aliase: [ Svalbard ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_108, name: Lofoten, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_109, name: Öland, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_110, name: Seeland, aliase: [ Sjælland ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_111, name: Fünen, aliase: [ Fyn ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_112, name: Saaremaa, aliase: [ Ösel ], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_113, name: Gozo, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }
+  - { code: 04.03.12_114, name: Azoren, aliase: [], pv_monat: null, status: Aktivno, neu: s54 }

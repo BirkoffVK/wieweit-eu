@@ -1,0 +1,79 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 22.06.01
+edition: "01"
+gruppe: "22"
+untergruppe: "22.06"
+frage: Nenne eine geometrische Figur.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 22 Wissenschaft, Forschung & Entdeckungen - prosirena verzija.xlsx#22.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne eine geometrische Figur.
+antworten:
+  - { code: 22.06.01_024, name: Pentagramm, aliase: [], pv_monat: 6960, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 22.06.01_023, name: Stern, aliase: [], pv_monat: 5595, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.01_040, name: Pentagon, aliase: [], pv_monat: 4860, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.01_016, name: Ellipse, aliase: [], pv_monat: 4215, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.01_005, name: Raute, aliase: [], pv_monat: 3195, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.01_048, name: Rhombus, aliase: [], artikel: Raute, pv_monat: 3195, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.01_044, name: Kreissegment, aliase: [], pv_monat: 2940, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.01_051, name: Herzform, aliase: [], artikel: Herz (Symbol), pv_monat: 2925, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.01_027, name: Rechtwinkliges Dreieck, aliase: [], pv_monat: 2880, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.01_002, name: Dreieck, aliase: [], pv_monat: 2685, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.01_009, name: Sechseck, aliase: [], pv_monat: 2625, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.01_001, name: Kreis, aliase: [], pv_monat: 2595, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.01_028, name: Gleichschenkliges Dreieck, aliase: [], pv_monat: 2445, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.01_014, name: Vieleck, aliase: [ Polygon ], artikel: Polygon, pv_monat: 2400, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.01_015, name: Polygon, aliase: [], pv_monat: 2400, pv_quelle: wiki, status: Neaktivno }
+  - { code: 22.06.01_008, name: Fünfeck, aliase: [], pv_monat: 2145, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.01_006, name: Parallelogramm, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.01_026, name: Gleichseitiges Dreieck, aliase: [], pv_monat: 1770, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.01_033, name: Winkel, aliase: [], pv_monat: 1485, pv_quelle: wiki, status: Neaktivno }
+  - { code: 22.06.01_025, name: Drachenviereck, aliase: [ Deltoid ], pv_monat: 1380, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 22.06.01_029, name: Deltoid, aliase: [], artikel: Drachenviereck, pv_monat: 1380, pv_quelle: wiki, status: Neaktivno }
+  - { code: 22.06.01_004, name: Rechteck, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.01_011, name: Achteck, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.01_038, name: Viereck, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.01_003, name: Quadrat, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.01_043, name: Hexagramm, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.01_031, name: Gerade, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.01_037, name: Spirale, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.01_045, name: Kreisbogen, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.01_010, name: Siebeneck, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.01_017, name: Oval, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.01_020, name: Kreissektor, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.01_049, name: Sehnenviereck, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.01_039, name: Zwölfeck, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.01_013, name: Zehneck, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.01_022, name: Kreisring, aliase: [ Ring ], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.01_012, name: Neuneck, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.01_046, name: Spitzwinkliges Dreieck, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.01_047, name: Stumpfwinkliges Dreieck, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.01_018, name: Halbkreis, aliase: [], pv_monat: 105, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.06.01_052, name: Elfeck, aliase: [], pv_monat: 75, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.06.01_007, name: Trapez, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.01_019, name: Viertelkreis, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 22.06.01_021, name: Ring, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 22.06.01_030, name: Linie, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.01_032, name: Strecke, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.01_034, name: Punkt, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.01_035, name: Parabel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.01_036, name: Hyperbel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.01_041, name: Hexagon, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.01_042, name: Oktagon, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.01_050, name: Sichel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.06.01_053, name: Ungleichseitiges Dreieck, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

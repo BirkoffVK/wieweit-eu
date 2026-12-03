@@ -1,0 +1,106 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 17.01.08
+edition: "01"
+gruppe: "17"
+untergruppe: "17.01"
+frage: Nenne ein Gewürz oder eine Zutat für Glühwein und Weihnachtsbäckerei.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-05
+    spiel: de
+    tag: 20
+status_katalog: Spremno
+quelle: 17 Traditionen, Feste & Jahreszeiten - prosirena verzija.xlsx#17.01
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne ein Gewürz oder eine Zutat für Glühwein und Weihnachtsbäckerei.
+antworten:
+  - { code: 17.01.08_028, name: Marzipan, aliase: [], pv_monat: 7560, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_001, name: Zimt, aliase: [], pv_monat: 6885, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_035, name: Zimtstange, aliase: [], artikel: Zimt, pv_monat: 6885, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_041, name: Tonkabohne, aliase: [], artikel: Tonkabohnenbaum, pv_monat: 6855, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_006, name: Ingwer, aliase: [], pv_monat: 6840, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_008, name: Piment, aliase: [], pv_monat: 6555, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_049, name: Nougat, aliase: [], pv_monat: 6135, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_005, name: Muskatnuss, aliase: [], artikel: Muskatnussbaum, pv_monat: 5970, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_009, name: Koriander, aliase: [], artikel: Echter Koriander, pv_monat: 5730, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 17.01.08_012, name: Orangenschale, aliase: [], artikel: Orange (Frucht), pv_monat: 5370, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_022, name: Zucker, aliase: [], pv_monat: 5265, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_023, name: Brauner Zucker, aliase: [], artikel: Zucker, pv_monat: 5265, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_011, name: Pfeffer, aliase: [], pv_monat: 5205, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 17.01.08_056, name: Pottasche, aliase: [], artikel: Kaliumcarbonat, pv_monat: 4815, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_050, name: Schokolade, aliase: [ Kuvertüre ], pv_monat: 4695, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_043, name: Fenchel, aliase: [], pv_monat: 4605, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_066, name: Datteln, aliase: [], pv_monat: 4350, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.01.08_010, name: Anis, aliase: [], pv_monat: 4320, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_062, name: Amaretto, aliase: [], pv_monat: 4320, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_021, name: Honig, aliase: [], pv_monat: 4035, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_033, name: Backpulver, aliase: [], pv_monat: 4035, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_057, name: Hirschhornsalz, aliase: [], pv_monat: 3780, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_027, name: Rum, aliase: [], pv_monat: 3720, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_036, name: Vanilleschote, aliase: [], artikel: Vanille (Gewürz), pv_monat: 3705, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_015, name: Zitrone, aliase: [], pv_monat: 3660, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_042, name: Muskatblüte, aliase: [ Macis ], artikel: Macis, pv_monat: 3555, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_017, name: Rosinen, aliase: [], artikel: Rosine, pv_monat: 3525, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_068, name: Sultaninen, aliase: [], artikel: Rosine, pv_monat: 3525, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.01.08_052, name: Milch, aliase: [], pv_monat: 3510, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_030, name: Butter, aliase: [], pv_monat: 3315, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_031, name: Mehl, aliase: [], pv_monat: 3030, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_034, name: Lebkuchengewürz, aliase: [], pv_monat: 3030, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_040, name: Glühweingewürz, aliase: [], artikel: Lebkuchengewürz, pv_monat: 3030, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_073, name: Pfefferkuchengewürz, aliase: [], artikel: Lebkuchengewürz, pv_monat: 3030, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.01.08_048, name: Kokosraspel, aliase: [], artikel: Kokospalme, pv_monat: 2850, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_074, name: Mohn, aliase: [], pv_monat: 2850, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.01.08_029, name: Kakao, aliase: [], pv_monat: 2820, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_037, name: Vanillezucker, aliase: [], artikel: Vanillin, pv_monat: 2430, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_024, name: Kandiszucker, aliase: [], artikel: Kandis, pv_monat: 2415, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_003, name: Sternanis, aliase: [], artikel: Echter Sternanis, pv_monat: 2325, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_067, name: Feigen, aliase: [], pv_monat: 2265, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.01.08_059, name: Marmelade, aliase: [ Konfitüre ], pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_020, name: Walnüsse, aliase: [], pv_monat: 1950, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_045, name: Zitronat, aliase: [], pv_monat: 1695, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_051, name: Eier, aliase: [ Ei ], artikel: Ei, pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_047, name: Pistazien, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_025, name: Rotwein, aliase: [], pv_monat: 1035, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_044, name: Orangeat, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_060, name: Weißwein, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_061, name: Apfelsaft, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_038, name: Puderzucker, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_019, name: Haselnüsse, aliase: [], artikel: Haseln, pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_026, name: Traubensaft, aliase: [], artikel: Traubenmost, pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_070, name: Eigelb, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.01.08_069, name: Zuckerguss, aliase: [], artikel: Glasur (Küche), pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.01.08_063, name: Orangenlikör, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.01.08_075, name: Backaroma, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.01.08_076, name: Bittermandelaroma, aliase: [], artikel: Backaroma, pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.01.08_002, name: Nelke, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.01.08_004, name: Kardamom, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.01.08_007, name: Vanille, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.01.08_013, name: Zitronenschale, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.01.08_014, name: Orange, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.01.08_016, name: Apfel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.01.08_018, name: Mandeln, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.01.08_032, name: Hefe, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.01.08_039, name: Spekulatiusgewürz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.01.08_046, name: Cranberries, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.01.08_053, name: Sahne, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.01.08_054, name: Quark, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.01.08_055, name: Salz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.01.08_058, name: Natron, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.01.08_064, name: Zuckerhut, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.01.08_065, name: Nüsse, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 17.01.08_071, name: Eiweiß, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 17.01.08_072, name: Backoblaten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

@@ -20,7 +20,7 @@ freigabe: true
 status_katalog: Spremno
 quelle: 02 DACH-Nachbarn & Europa - prosirena verzija.xlsx#02.01
 stand: 2026-11-27
-pv_zeitraum: 60 dana do 2026-11-19
+pv_zeitraum: 60 dana do 2026-12-02
 leichtigkeit: 5
 frage_quelle: Nenne eine Stadt in Niederösterreich oder Oberösterreich.
 antworten:
@@ -29,6 +29,7 @@ antworten:
   - { code: 02.01.04_002, name: Sankt Pölten, aliase: [ Sankt Polten, St. Pölten, St. Polten ], artikel: St. Pölten, pv_monat: 6840, pv_quelle: wiki, status: Aktivno }
   - { code: 02.01.04_005, name: Wiener Neustadt, aliase: [], pv_monat: 6030, pv_quelle: wiki, status: Aktivno }
   - { code: 02.01.04_004, name: Steyr, aliase: [], pv_monat: 5850, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_081, name: Hallstatt, aliase: [], pv_monat: 5820, pv_quelle: wiki, status: Aktivno, neu: p1 }
   - { code: 02.01.04_006, name: Krems an der Donau, aliase: [ Krems ], pv_monat: 5340, pv_quelle: wiki, status: Aktivno }
   - { code: 02.01.04_018, name: Bad Ischl, aliase: [], pv_monat: 4155, pv_quelle: wiki, status: Aktivno }
   - { code: 02.01.04_008, name: Baden bei Wien, aliase: [], artikel: Baden (Niederösterreich), pv_monat: 3600, pv_quelle: wiki, status: Aktivno }
@@ -38,69 +39,74 @@ antworten:
   - { code: 02.01.04_009, name: Mödling, aliase: [ Modling ], pv_monat: 2820, pv_quelle: wiki, status: Aktivno }
   - { code: 02.01.04_017, name: Ried im Innkreis, aliase: [ Ried ], pv_monat: 2730, pv_quelle: wiki, status: Aktivno }
   - { code: 02.01.04_020, name: Tulln an der Donau, aliase: [ Tulln ], pv_monat: 2655, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_030, name: Schärding, aliase: [ Scharding ], pv_monat: 2460, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_082, name: Mondsee, aliase: [], pv_monat: 2430, pv_quelle: wiki, status: Aktivno, neu: p1 }
   - { code: 02.01.04_019, name: Melk, aliase: [], pv_monat: 2205, pv_quelle: wiki, status: Aktivno, jackpot: true }
   - { code: 02.01.04_015, name: Vöcklabruck, aliase: [ Vocklabruck ], pv_monat: 2175, pv_quelle: wiki, status: Aktivno }
   - { code: 02.01.04_013, name: Enns, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
   - { code: 02.01.04_024, name: Waidhofen an der Ybbs, aliase: [], pv_monat: 2010, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_031, name: Freistadt, aliase: [], pv_monat: 1905, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_052, name: Gmünd (Niederösterreich), aliase: [ Gmund (Niederosterreich), Gmünd, Gmund ], pv_monat: 1830, pv_quelle: wiki, status: Aktivno }
   - { code: 02.01.04_022, name: Schwechat, aliase: [], pv_monat: 1785, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.01.04_077, name: Dürnstein, aliase: [ Durnstein ], pv_monat: 1770, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_049, name: Hollabrunn, aliase: [], pv_monat: 1605, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_047, name: Neunkirchen (Niederösterreich), aliase: [ Neunkirchen (Niederosterreich), Neunkirchen ], pv_monat: 1530, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_055, name: Bruck an der Leitha, aliase: [], pv_monat: 1530, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_046, name: Korneuburg, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_051, name: Zwettl, aliase: [], artikel: Zwettl-Niederösterreich, pv_monat: 1470, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_061, name: Waidhofen an der Thaya, aliase: [], pv_monat: 1365, pv_quelle: wiki, status: Aktivno }
   - { code: 02.01.04_012, name: Leonding, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_067, name: Deutsch-Wagram, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_069, name: Purkersdorf, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_057, name: Ybbs an der Donau, aliase: [], pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_056, name: Hainburg an der Donau, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
   - { code: 02.01.04_021, name: Stockerau, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_063, name: Laa an der Thaya, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_059, name: Scheibbs, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_070, name: Traiskirchen, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_062, name: Retz, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_048, name: Bad Vöslau, aliase: [ Bad Voslau ], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_083, name: Mauthausen, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.01.04_060, name: Lilienfeld, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_029, name: Grieskirchen, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_054, name: Gänserndorf, aliase: [ Ganserndorf ], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_036, name: Attnang-Puchheim, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
   - { code: 02.01.04_023, name: Perg, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
-  - { code: 02.01.04_003, name: Wels, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
-  - { code: 02.01.04_011, name: Traun, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
-  - { code: 02.01.04_025, name: Ansfelden, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_026, name: Marchtrenk, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_027, name: Steyregg, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_028, name: Eferding, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_029, name: Grieskirchen, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_030, name: Schärding, aliase: [ Scharding ], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_031, name: Freistadt, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_032, name: Rohrbach-Berg, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_033, name: Kirchdorf an der Krems, aliase: [ Kirchdorf ], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_034, name: Bad Hall, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_035, name: Laakirchen, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_036, name: Attnang-Puchheim, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_037, name: Schwanenstadt, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_038, name: Altheim, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_039, name: Mattighofen, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_040, name: Gallneukirchen, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_041, name: Pregarten, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_042, name: Grein, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_043, name: Bad Leonfelden, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_044, name: Peuerbach, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_045, name: Ternitz, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_046, name: Korneuburg, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_047, name: Neunkirchen (Niederösterreich), aliase: [ Neunkirchen (Niederosterreich), Neunkirchen ], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_048, name: Bad Vöslau, aliase: [ Bad Voslau ], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_049, name: Hollabrunn, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_050, name: Mistelbach, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_051, name: Zwettl, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_052, name: Gmünd (Niederösterreich), aliase: [ Gmund (Niederosterreich), Gmünd, Gmund ], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_053, name: Horn, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_054, name: Gänserndorf, aliase: [ Ganserndorf ], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_055, name: Bruck an der Leitha, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_056, name: Hainburg an der Donau, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_057, name: Ybbs an der Donau, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_058, name: Pöchlarn, aliase: [ Pochlarn ], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_059, name: Scheibbs, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_060, name: Lilienfeld, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_061, name: Waidhofen an der Thaya, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_062, name: Retz, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_063, name: Laa an der Thaya, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_064, name: Poysdorf, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_065, name: Zistersdorf, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_066, name: Wolkersdorf im Weinviertel, aliase: [ Wolkersdorf ], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_067, name: Deutsch-Wagram, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_068, name: Gerasdorf bei Wien, aliase: [ Gerasdorf ], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_069, name: Purkersdorf, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_070, name: Traiskirchen, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_071, name: Ebreichsdorf, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_072, name: Berndorf, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_073, name: Gloggnitz, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_074, name: Herzogenburg, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_075, name: Traismauer, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_076, name: Langenlois, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_077, name: Dürnstein, aliase: [ Durnstein ], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_078, name: Eggenburg, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_079, name: Schrems, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 02.01.04_080, name: Weitra, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.01.04_043, name: Bad Leonfelden, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_033, name: Kirchdorf an der Krems, aliase: [ Kirchdorf ], pv_monat: 945, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_042, name: Grein, aliase: [], pv_monat: 945, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_025, name: Ansfelden, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_078, name: Eggenburg, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_028, name: Eferding, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_073, name: Gloggnitz, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_034, name: Bad Hall, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_071, name: Ebreichsdorf, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_080, name: Weitra, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_045, name: Ternitz, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_066, name: Wolkersdorf im Weinviertel, aliase: [ Wolkersdorf ], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_058, name: Pöchlarn, aliase: [ Pochlarn ], pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_035, name: Laakirchen, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_076, name: Langenlois, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_039, name: Mattighofen, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_068, name: Gerasdorf bei Wien, aliase: [ Gerasdorf ], pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_085, name: Vösendorf, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.01.04_040, name: Gallneukirchen, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_053, name: Horn, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_037, name: Schwanenstadt, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_064, name: Poysdorf, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_074, name: Herzogenburg, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_026, name: Marchtrenk, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_044, name: Peuerbach, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_032, name: Rohrbach-Berg, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_065, name: Zistersdorf, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_084, name: Zwentendorf, aliase: [ Zwentendorf an der Donau ], artikel: Zwentendorf an der Donau, pv_monat: 495, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 02.01.04_075, name: Traismauer, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_041, name: Pregarten, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_027, name: Steyregg, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.01.04_003, name: Wels, aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.01.04_011, name: Traun, aliase: [], pv_monat: 1200, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.01.04_038, name: Altheim, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.01.04_050, name: Mistelbach, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.01.04_072, name: Berndorf, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.01.04_079, name: Schrems, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.01.04_086, name: Sankt Florian, aliase: [ St. Florian ], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

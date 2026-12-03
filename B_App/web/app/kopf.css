@@ -23,6 +23,13 @@ html { scrollbar-gutter: stable; }
 /* okrugli gumbi zaglavlja – isti za <button> (igra) i <a> (Worker) */
 .thema { display: inline-flex; align-items: center; justify-content: center; padding: 0; background: var(--flaeche); border: 1px solid var(--linie); border-radius: 999px; width: 34px; height: 34px; cursor: pointer; font: inherit; font-size: var(--fs-m); color: var(--tinte); text-decoration: none; }
 .hilfe-knopf { font-weight: 700; color: var(--leise); }
+/* 45-03 (odluka Kresimira 1. 12. 2026): jezik sučelja – zastava + kratica („🇭🇷 HR ▾“) umjesto gumba teme; pravi <select> leži nevidljiv
+   preko pilule (izbornik i pristupačnost od preglednika). Ostaje vidljiv i na mobitelu (jezik se mijenja češće od teme). */
+.sprach-knopf { position: relative; display: inline-flex; align-items: center; height: 34px; padding: 0 10px; border: 1px solid var(--linie); border-radius: 999px; background: var(--flaeche); color: var(--tinte); font-size: var(--fs-s); font-weight: 600; cursor: pointer; flex: none; }
+.sprach-knopf .sprach-pfeil { color: var(--leise); font-size: var(--fs-xs); }
+.sprach-knopf select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+.sprach-knopf:focus-within { outline: 2px solid var(--radnja); outline-offset: 2px; }
+@media (pointer: coarse) { .sprach-knopf select { inset: -5px; width: calc(100% + 10px); height: calc(100% + 10px); } }
 .konto-knopf { position: relative; display: inline-flex; align-items: center; justify-content: center; padding: 0; flex: none; }
 .konto-knopf.an { border-color: #3FAD6A; }
 .konto-figur svg { display: block; color: var(--tinte); }

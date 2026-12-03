@@ -1,0 +1,84 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 12.06.03
+edition: "01"
+gruppe: "12"
+untergruppe: "12.06"
+frage: Nenne einen Schutzhelm für Sport oder Beruf.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 12 Kleidung, Schuhe & Mode - prosirena verzija.xlsx#12.06
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne einen Schutzhelm für Sport oder Beruf.
+antworten:
+  - { code: 12.06.03_001, name: Fahrradhelm, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_002, name: Motorradhelm, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_003, name: Bauhelm, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_004, name: Schutzhelm, aliase: [], pv_monat: 16541, status: Neaktivno, pv_quelle: rang }
+  - { code: 12.06.03_005, name: Skihelm, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_006, name: Snowboardhelm, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_007, name: Reithelm, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_008, name: Kletterhelm, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_009, name: Bergsteigerhelm, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_010, name: Feuerwehrhelm, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_011, name: Industrieschutzhelm, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_012, name: Schweißhelm, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_013, name: Forsthelm, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_014, name: Eishockeyhelm, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_015, name: American-Football-Helm, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 12.06.03_016, name: Rennhelm, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_017, name: Integralhelm, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_018, name: Klapphelm, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_019, name: Jethelm, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_020, name: Rugby-Kopfschutz, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_021, name: Höhlenhelm, aliase: [ Hohlenhelm ], pv_monat: 567, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 12.06.03_022, name: Baseballhelm, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_023, name: Kanuhelm, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_024, name: Skatehelm, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_025, name: Skaterhelm, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_026, name: BMX-Helm, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_027, name: Mountainbike-Helm, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_028, name: MTB-Helm, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_029, name: Fullface-Helm, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_030, name: Downhill-Helm, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_031, name: Rennradhelm, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_032, name: Zeitfahrhelm, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_033, name: Motocross-Helm, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_034, name: Crosshelm, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_035, name: Endurohelm, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_036, name: Mofahelm, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_037, name: Rollerhelm, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_038, name: Karthelm, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_039, name: Formel-1-Helm, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_040, name: Boxhelm, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_041, name: Kopfschutz Boxen, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_042, name: Fechtmaske, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_043, name: Crickethelm, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_044, name: Lacrosse-Helm, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_045, name: Wildwasserhelm, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_046, name: Kajakhelm, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_047, name: Kitesurf-Helm, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_048, name: Gleitschirmhelm, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_049, name: Fliegerhelm, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_050, name: Pilotenhelm, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_051, name: Astronautenhelm, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_052, name: Taucherhelm, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_053, name: Polizeihelm, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_054, name: Einsatzhelm, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_055, name: Gefechtshelm, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_056, name: Stahlhelm, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_057, name: Grubenhelm, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.06.03_058, name: Elektrikerhelm, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

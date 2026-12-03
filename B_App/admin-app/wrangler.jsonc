@@ -1,0 +1,12 @@
+{
+  // Sprint 45-04 (1. 12. 2026): admin na admin.wieweit.com – iza Cloudflare Accessa (Zero Trust, One-time PIN, policy „Kresimir").
+  // workers.dev i preview adrese su ISKLJUČENE: Access štiti samo admin.wieweit.com, a ne *.workers.dev.
+  // Bez "workers_dev": false svaki `wrangler deploy` ponovno uključi workers.dev – zato je to ovdje, a ne samo u dashboardu.
+  // Custom domena (i njezin DNS zapis) nastaje pri deployu iz "routes". Deploy: `npm run build` pa `npx wrangler@4 deploy` (u admin-app/).
+  "name": "wieweit-admin",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./out" },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "admin.wieweit.com", "custom_domain": true }]
+}

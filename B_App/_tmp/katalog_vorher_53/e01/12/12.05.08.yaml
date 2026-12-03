@@ -1,0 +1,87 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 12.05.08
+edition: "01"
+gruppe: "12"
+untergruppe: "12.05"
+frage: Nenne einen Gegenstand, den man fast immer in der Handtasche oder Jackentasche hat.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 12 Kleidung, Schuhe & Mode - prosirena verzija.xlsx#12.05
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Nenne einen Gegenstand, den man fast immer in der Handtasche oder Jackentasche hat.
+antworten:
+  - { code: 12.05.08_001, name: Schlüssel, aliase: [ Schlussel ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_002, name: Schlüsselbund, aliase: [ Schlusselbund ], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_003, name: Handy, aliase: [ Smartphone, Mobiltelefon ], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_004, name: Smartphone, aliase: [], pv_monat: 16541, status: Neaktivno, pv_quelle: rang }
+  - { code: 12.05.08_005, name: Geldbörse, aliase: [ Portemonnaie, Geldbeutel, Geldborse ], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_006, name: Portemonnaie, aliase: [], pv_monat: 11122, status: Neaktivno, pv_quelle: rang }
+  - { code: 12.05.08_007, name: Bargeld, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_008, name: EC-Karte, aliase: [ Girocard, Bankkarte ], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_009, name: Kreditkarte, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_010, name: Ausweis, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_011, name: Personalausweis, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_012, name: Führerschein, aliase: [ Fuhrerschein ], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_013, name: Taschentuch, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_014, name: Lippenpflegestift, aliase: [ Labello ], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_015, name: Kaugummi, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_016, name: Kopfhörer, aliase: [ Kopfhorer ], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_017, name: Brille, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_018, name: Sonnenbrille, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_019, name: Notizbuch, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_020, name: Kugelschreiber, aliase: [ Kuli ], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_021, name: Haargummi, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_022, name: Desinfektionsmittel, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 12.05.08_023, name: Handcreme, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_024, name: Fahrschein, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 12.05.08_025, name: Hausschlüssel, aliase: [ Hausschlussel ], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_026, name: Autoschlüssel, aliase: [ Autoschlussel ], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_027, name: Krankenkassenkarte, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_028, name: Gesundheitskarte, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_029, name: Münzen, aliase: [ Munzen ], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_030, name: Kleingeld, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_031, name: Geldscheine, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_032, name: Kassenbon, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_033, name: Einkaufszettel, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_034, name: Einkaufschip, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_035, name: Einkaufsbeutel, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_036, name: Stoffbeutel, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_037, name: Lippenstift, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_038, name: Spiegel, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_039, name: Taschenspiegel, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_040, name: Kamm, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_041, name: Haarbürste, aliase: [ Haarburste ], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_042, name: Parfüm, aliase: [ Parfum ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_043, name: Deo, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_044, name: Pflaster, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_045, name: Schmerztabletten, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_046, name: Bonbons, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_047, name: Pfefferminz, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_048, name: Traubenzucker, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_049, name: Müsliriegel, aliase: [ Musliriegel ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_050, name: Wasserflasche, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_051, name: Powerbank, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_052, name: Ladekabel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_053, name: USB-Stick, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_054, name: Feuerzeug, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_055, name: Zigaretten, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_056, name: Regenschirm, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_057, name: Knirps, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_058, name: Brillenputztuch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_059, name: Feuchttücher, aliase: [ Feuchttucher ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_060, name: Tampons, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.08_061, name: Binden, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

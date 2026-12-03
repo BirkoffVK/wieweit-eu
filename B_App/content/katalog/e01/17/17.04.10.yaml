@@ -20,21 +20,24 @@ freigabe: true
 status_katalog: Spremno
 quelle: 17 Traditionen, Feste & Jahreszeiten - prosirena verzija.xlsx#17.04
 stand: 2026-11-27
-pv_zeitraum: null
+pv_zeitraum: 60 dana do 2026-12-02
 leichtigkeit: 9
 frage_quelle: Nenne eine Schulferienzeit in Deutschland.
 kurzliste: true
 antworten:
-  - { code: 17.04.10_001, name: Sommerferien, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
-  - { code: 17.04.10_002, name: Herbstferien, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
-  - { code: 17.04.10_003, name: Weihnachtsferien, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
-  - { code: 17.04.10_004, name: Winterferien, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
-  - { code: 17.04.10_005, name: Osterferien, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
-  - { code: 17.04.10_006, name: Pfingstferien, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
-  - { code: 17.04.10_007, name: Frühjahrsferien, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
-  - { code: 17.04.10_008, name: Faschingsferien, aliase: [ Fastnachtsferien ], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
-  - { code: 17.04.10_009, name: Fastnachtsferien, aliase: [], pv_monat: 6132, status: Neaktivno, pv_quelle: rang }
-  - { code: 17.04.10_010, name: Sportferien, aliase: [], pv_monat: 5029, status: Neaktivno, pv_quelle: rang, jackpot: true }
-  - { code: 17.04.10_011, name: Halbjahresferien, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
-  - { code: 17.04.10_012, name: Maiferien, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang, jackpot: true }
-  - { code: 17.04.10_013, name: Zeugnisferien, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 17.04.10_001, name: Sommerferien, aliase: [], artikel: Schulferien, pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.10_002, name: Herbstferien, aliase: [], artikel: Schulferien, pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.10_003, name: Weihnachtsferien, aliase: [], artikel: Schulferien, pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.10_004, name: Winterferien, aliase: [], artikel: Schulferien, pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.10_005, name: Osterferien, aliase: [], artikel: Schulferien, pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.10_006, name: Pfingstferien, aliase: [], artikel: Schulferien, pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.10_007, name: Frühjahrsferien, aliase: [], artikel: Schulferien, pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.04.10_010, name: Sportferien, aliase: [], artikel: Schulferien, pv_monat: 1140, pv_quelle: wiki, status: Neaktivno, jackpot: true }
+  - { code: 17.04.10_016, name: Große Ferien, aliase: [], artikel: Schulferien, pv_monat: 1140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.04.10_008, name: Faschingsferien, aliase: [ Fastnachtsferien ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.04.10_009, name: Fastnachtsferien, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 17.04.10_011, name: Halbjahresferien, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.04.10_012, name: Maiferien, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 17.04.10_013, name: Zeugnisferien, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.04.10_014, name: Kartoffelferien, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 17.04.10_015, name: Karnevalsferien, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

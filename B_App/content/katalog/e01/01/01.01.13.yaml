@@ -1,0 +1,155 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 01.01.13
+edition: "01"
+gruppe: "01"
+untergruppe: "01.01"
+frage: Nenne eine Stadt an der Donau.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 01 Geografie Deutschlands - prosirena verzija.xlsx#01.01
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 7
+frage_quelle: Nenne eine Stadt an der Donau.
+entstanden:
+  aus: 01.01.03
+  prolaz: p1
+antworten:
+  - { code: 01.01.13_049, name: Wien, aliase: [], pv_monat: 43755, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_001, name: Regensburg, aliase: [], pv_monat: 25035, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_002, name: Ulm, aliase: [], pv_monat: 19215, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_050, name: Budapest, aliase: [], pv_monat: 14925, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_053, name: Linz, aliase: [], pv_monat: 14895, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_051, name: Bratislava, aliase: [ Pressburg ], pv_monat: 14850, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_003, name: Ingolstadt, aliase: [], pv_monat: 13515, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_004, name: Passau, aliase: [], pv_monat: 13275, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_052, name: Belgrad, aliase: [], pv_monat: 11055, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_005, name: Straubing, aliase: [], pv_monat: 6900, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_006, name: Donaueschingen, aliase: [], pv_monat: 6570, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.01.13_007, name: Günzburg, aliase: [], pv_monat: 6510, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_008, name: Deggendorf, aliase: [], pv_monat: 6255, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_009, name: Sigmaringen, aliase: [], pv_monat: 6225, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.01.13_010, name: Neu-Ulm, aliase: [], pv_monat: 5910, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_011, name: Tuttlingen, aliase: [], pv_monat: 5880, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_012, name: Neuburg an der Donau, aliase: [ Neuburg ], pv_monat: 5580, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_013, name: Donauwörth, aliase: [], pv_monat: 5325, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_054, name: Krems an der Donau, aliase: [ Krems ], pv_monat: 4965, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_014, name: Kelheim, aliase: [], pv_monat: 4380, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_055, name: Novi Sad, aliase: [], pv_monat: 3990, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_015, name: Ehingen (Donau), aliase: [ Ehingen ], pv_monat: 3975, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_016, name: Dillingen an der Donau, aliase: [ Dillingen ], pv_monat: 3660, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_086, name: Klosterneuburg, aliase: [], pv_monat: 3300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_060, name: Győr, aliase: [ Raab ], pv_monat: 3285, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_043, name: Abensberg, aliase: [], pv_monat: 3060, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_017, name: Riedlingen, aliase: [], pv_monat: 2445, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_018, name: Vilshofen an der Donau, aliase: [ Vilshofen ], pv_monat: 2340, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_078, name: Tulln an der Donau, aliase: [ Tulln ], pv_monat: 2280, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_019, name: Plattling, aliase: [], pv_monat: 1920, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_020, name: Lauingen (Donau), aliase: [ Lauingen ], pv_monat: 1890, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_058, name: Melk, aliase: [], pv_monat: 1875, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_056, name: Vukovar, aliase: [], pv_monat: 1845, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_083, name: Dürnstein, aliase: [], pv_monat: 1770, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_021, name: Neustadt an der Donau, aliase: [], pv_monat: 1605, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_059, name: Esztergom, aliase: [ Gran ], pv_monat: 1590, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_087, name: Korneuburg, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_077, name: Ybbs an der Donau, aliase: [ Ybbs ], pv_monat: 1305, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_044, name: Metten, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_079, name: Hainburg an der Donau, aliase: [ Hainburg ], pv_monat: 1290, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_098, name: Visegrád, aliase: [ Plintenburg ], pv_monat: 1260, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_034, name: Höchstädt an der Donau, aliase: [ Höchstädt ], pv_monat: 1245, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_022, name: Bad Abbach, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_023, name: Mengen, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_039, name: Neutraubling, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_037, name: Erbach (Donau), aliase: [ Erbach ], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_040, name: Wörth an der Donau, aliase: [ Wörth ], pv_monat: 1125, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_081, name: Mauthausen, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_024, name: Immendingen, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_025, name: Osterhofen, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_033, name: Gundelfingen an der Donau, aliase: [ Gundelfingen ], pv_monat: 1005, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_035, name: Leipheim, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_038, name: Beuron, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_026, name: Geisingen, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_080, name: Grein, aliase: [], pv_monat: 945, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_027, name: Vohburg an der Donau, aliase: [ Vohburg ], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_041, name: Donaustauf, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_045, name: Hengersberg, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_108, name: Galați, aliase: [ Galatz ], pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_082, name: Pöchlarn, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_046, name: Winzer, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_097, name: Szentendre, aliase: [ Sankt Andrä ], pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_028, name: Munderkingen, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_036, name: Elchingen, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_048, name: Untergriesbach, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_100, name: Mohács, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_029, name: Scheer, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_064, name: Gundremmingen, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_088, name: Mautern an der Donau, aliase: [ Mautern ], pv_monat: 555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_093, name: Komárno, aliase: [ Komorn ], pv_monat: 555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_030, name: Mühlheim an der Donau, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_124, name: Ismajil, aliase: [ Izmail ], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_042, name: Saal an der Donau, aliase: [ Saal ], pv_monat: 525, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_109, name: Brăila, aliase: [], pv_monat: 525, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_031, name: Fridingen an der Donau, aliase: [ Fridingen ], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_090, name: Ottensheim, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_104, name: Smederevo, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_085, name: Weißenkirchen in der Wachau, aliase: [ Weißenkirchen ], pv_monat: 495, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_065, name: Großmehring, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_076, name: Inzigkofen, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_091, name: Engelhartszell, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_095, name: Komárom, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_118, name: Widin, aliase: [ Vidin ], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_066, name: Sinzing, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_101, name: Baja, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_062, name: Windorf, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_110, name: Tulcea, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_089, name: Aschach an der Donau, aliase: [ Aschach ], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_067, name: Obermarchtal, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_061, name: Niederalteich, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_074, name: Blindheim, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_107, name: Apatin, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_063, name: Offingen, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_069, name: Pförring, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_115, name: Sulina, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_073, name: Marxheim, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_113, name: Drobeta-Turnu Severin, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_068, name: Sigmaringendorf, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_047, name: Obernzell, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.01.13_096, name: Vác, aliase: [ Waitzen ], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_072, name: Tegernheim, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_102, name: Dunaújváros, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_103, name: Ilok, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_111, name: Giurgiu, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_114, name: Orșova, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_075, name: Rottenacker, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_122, name: Silistra, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_094, name: Štúrovo, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_071, name: Stephansposching, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_099, name: Paks, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_105, name: Golubac, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_106, name: Kladovo, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_112, name: Calafat, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_116, name: Cernavodă, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_070, name: Mariaposching, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_120, name: Swischtow, aliase: [ Svishtov ], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_126, name: Kilija, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_117, name: Oltenița, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_123, name: Tutrakan, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_032, name: Bogen, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, pv_excel: 7100, status: Aktivno }
+  - { code: 01.01.13_057, name: Ruse, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_084, name: Spitz, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_092, name: Zwentendorf, aliase: [], pv_monat: 1200, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_119, name: Lom, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_121, name: Nikopol, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.01.13_125, name: Reni, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

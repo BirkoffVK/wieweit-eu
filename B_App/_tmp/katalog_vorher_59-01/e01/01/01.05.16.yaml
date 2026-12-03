@@ -1,0 +1,148 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 01.05.16
+edition: "01"
+gruppe: "01"
+untergruppe: "01.05"
+frage: Nenne einen bekannten Freizeitpark.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 01 Geografie Deutschlands - prosirena verzija.xlsx#01.05
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 7
+frage_quelle: Nenne einen bekannten Freizeitpark.
+entstanden:
+  aus: 01.05.07
+  prolaz: p1
+antworten:
+  - { code: 01.05.16_001, name: Europa-Park, aliase: [ Europapark ], pv_monat: 11955, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_002, name: Phantasialand, aliase: [ Phantasialand Brühl ], pv_monat: 8295, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_022, name: Günzburg, aliase: [], pv_monat: 6015, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_003, name: Heide Park Resort, aliase: [ Heide-Park ], pv_monat: 5475, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_021, name: Bottrop, aliase: [], pv_monat: 5025, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_020, name: Soltau, aliase: [], pv_monat: 4875, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_034, name: Tropical Islands, aliase: [], pv_monat: 4800, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_004, name: Movie Park Germany, aliase: [], pv_monat: 4230, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_005, name: Holiday Park, aliase: [], artikel: Plopsaland Deutschland, pv_monat: 4200, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_036, name: Karls Erlebnis-Dorf, aliase: [], artikel: Karls Tourismus, pv_monat: 3465, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_006, name: Hansa-Park, aliase: [ Hansapark ], pv_monat: 3000, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_007, name: Erlebnispark Tripsdrill, aliase: [ Tripsdrill ], pv_monat: 2925, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_052, name: Disneyland Paris, aliase: [ Disneyland ], pv_monat: 2790, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_025, name: Haßloch, aliase: [], pv_monat: 2490, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_069, name: Universal Studios, aliase: [], artikel: Universal Pictures, pv_monat: 2190, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_026, name: Zirndorf, aliase: [], pv_monat: 1920, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_053, name: Walt Disney World, aliase: [ Disney World ], artikel: Walt Disney World Resort, pv_monat: 1770, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_008, name: Belantis, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_029, name: Hodenhagen, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_009, name: Serengeti-Park, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_088, name: Dollywood, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_028, name: Geiselwind, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_054, name: Efteling, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_031, name: Bestwig, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_048, name: Wunderland Kalkar, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_023, name: Sierksdorf, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_030, name: Meckenbeuren, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_050, name: Weltvogelpark Walsrode, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_070, name: Energylandia, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_010, name: Freizeit-Land Geiselwind, aliase: [ Freizeitland Geiselwind ], pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_083, name: Epcot, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_085, name: SeaWorld, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_035, name: Filmpark Babelsberg, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_062, name: Parc Astérix, aliase: [ Asterix ], pv_monat: 660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_104, name: Chessington, aliase: [], artikel: Royal Borough of Kingston upon Thames, pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_011, name: Fort Fun Abenteuerland, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_024, name: Cleebronn, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_068, name: Six Flags, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_058, name: PortAventura, aliase: [ Port Aventura ], artikel: PortAventura World, pv_monat: 585, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_027, name: Reisbach, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_012, name: Taunus Wunderland, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_047, name: Irrland, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_060, name: Legoland Billund, aliase: [], artikel: Legoland Billund Resort, pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_064, name: Toverland, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_082, name: Magic Kingdom, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_045, name: Freizeitpark Plohn, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_067, name: Cedar Point, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_032, name: Skyline Park, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_033, name: Allgäu Skyline Park, aliase: [], artikel: Skyline Park, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_056, name: Liseberg, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_013, name: Bayern-Park, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_055, name: Gardaland, aliase: [], artikel: Gardaland Resort, pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_077, name: Fränkisches Wunderland, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_014, name: Ravensburger Spieleland, aliase: [ Spieleland Ravensburg ], pv_monat: 390, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.05.16_049, name: Jaderpark, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_079, name: Tokyo Disneyland, aliase: [ Tokio Disneyland ], artikel: Tokyo Disney Resort, pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_107, name: Puy du Fou, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_066, name: Alton Towers, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_084, name: Islands of Adventure, aliase: [], artikel: Universal Orlando Resort, pv_monat: 345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_078, name: Schloss Beck, aliase: [ Freizeitpark Schloss Beck ], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_081, name: Hongkong Disneyland, aliase: [ Hong Kong Disneyland ], artikel: Hong Kong Disneyland, pv_monat: 300, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_087, name: Knott's Berry Farm, aliase: [], artikel: Knott’s Berry Farm, pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_119, name: Lotte World, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_037, name: Rasti-Land, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_096, name: Familypark, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_086, name: Busch Gardens, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_094, name: Bakken, aliase: [ Dyrehavsbakken ], artikel: Dyrehavsbakken, pv_monat: 255, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_099, name: Slagharen, aliase: [ Attractiepark Slagharen ], artikel: Hardenberg (Overijssel), pv_monat: 255, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_038, name: Potts Park, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_042, name: Eifelpark, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_051, name: Panorama-Park Sauerland, aliase: [], artikel: Panorama-Park Sauerland Wildpark, pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_065, name: Bobbejaanland, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_072, name: Magic Park Verden, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_061, name: Futuroscope, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_076, name: Ketteler Hof, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_090, name: Gröna Lund, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_117, name: Ferrari World, aliase: [], artikel: Ferrari World (Themenpark), pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_039, name: Schwaben Park, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_040, name: Steinwasen-Park, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_097, name: Fantasiana, aliase: [], artikel: Fantasiana Erlebnispark, pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_103, name: Thorpe Park, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_075, name: Wild- und Freizeitpark Klotten, aliase: [ Klotten ], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_080, name: Shanghai Disneyland, aliase: [], artikel: Shanghai Disneyland Park, pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_092, name: Linnanmäki, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_098, name: Duinrell, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_043, name: Kurpfalz-Park, aliase: [], pv_monat: 105, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_115, name: Terra Mítica, aliase: [], pv_monat: 105, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_041, name: Tatzmania, aliase: [], artikel: Tatzmania Löffingen, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.16_071, name: Erse-Park, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_089, name: Kings Island, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_100, name: Hellendoorn, aliase: [ Avonturenpark Hellendoorn ], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_105, name: Blackpool Pleasure Beach, aliase: [ Pleasure Beach ], artikel: Pleasure Beach Resort, pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_106, name: Legoland Windsor, aliase: [], artikel: Legoland Windsor Resort, pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_108, name: Mirabilandia, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_063, name: Walibi, aliase: [], artikel: Walibi-Gruppe, pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_073, name: Freizeitpark Ruhpolding, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_095, name: Djurs Sommerland, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_102, name: Bellewaerde, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_114, name: Isla Mágica, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_118, name: Everland, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_116, name: Legendia, aliase: [], artikel: Legendia Śląskie Wesołe Miasteczko, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_093, name: Särkänniemi, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_015, name: LEGOLAND Deutschland Resort, aliase: [ Legoland Deutschland ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 01.05.16_016, name: Playmobil-FunPark, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 01.05.16_017, name: Schloss Thurn, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 01.05.16_018, name: Rust, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 01.05.16_019, name: Brühl, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 01.05.16_044, name: Lochmühle, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 01.05.16_046, name: Sonnenlandpark, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 01.05.16_057, name: Tivoli, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_059, name: Prater, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_074, name: Traumland, aliase: [ Traumland Bärenhöhle ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_091, name: Tusenfryd, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_101, name: Plopsaland, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_109, name: Movieland, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_110, name: Leolandia, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_111, name: Rainbow Magicland, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_112, name: Parque Warner, aliase: [ Warner Bros. Park ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 01.05.16_113, name: Ferrari Land, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

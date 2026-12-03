@@ -1,0 +1,46 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 10.04.03
+edition: "01"
+gruppe: "10"
+untergruppe: "10.04"
+frage: Was gehört zur gesetzlich vorgeschriebenen Sicherheitsausrüstung im Auto?
+grenzen: null
+bereich: null
+typ: null
+komplett: true
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 10 Auto, Technik & Elektronik - prosirena verzija.xlsx#10.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Was gehört zur gesetzlich vorgeschriebenen Sicherheitsausrüstung im Auto?
+antworten:
+  - { code: 10.04.03_018, name: Winterreifen, aliase: [], artikel: Autoreifen, pv_monat: 2280, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.03_005, name: Sicherheitsgurt, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.03_008, name: Feuerlöscher, aliase: [ Feuerloscher ], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.03_017, name: Parkscheibe, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.03_019, name: Tagfahrlicht, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.03_020, name: Alkoholtester, aliase: [ Atemalkoholtester ], artikel: Atemalkoholbestimmung, pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.04.03_006, name: Kindersitz, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.03_003, name: Verbandkasten, aliase: [ Erste-Hilfe-Kasten, Verbandskasten ], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.03_004, name: Erste-Hilfe-Kasten, aliase: [], artikel: Verbandkasten, pv_monat: 300, pv_quelle: wiki, status: Neaktivno }
+  - { code: 10.04.03_015, name: Schneeketten, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.03_007, name: Kopfstütze, aliase: [ Kopfstutze ], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.03_001, name: Warndreieck, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 10.04.03_012, name: Reserverad, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.03_002, name: Warnweste, aliase: [], pv_monat: 135, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 10.04.03_011, name: Abschleppseil, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.03_014, name: Unterlegkeil, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.03_016, name: Warnleuchte, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.03_013, name: Reifenpannenset, aliase: [], artikel: Pannenset, pv_monat: 45, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.04.03_009, name: Ersatzlampenset, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.04.03_010, name: Ersatzsicherungen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }

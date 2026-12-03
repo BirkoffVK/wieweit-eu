@@ -1,0 +1,112 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 08.06.05
+edition: "01"
+gruppe: "08"
+untergruppe: "08.06"
+frage: Nenne eine typische Konserve oder ein Glas aus dem Vorrat.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 08 Küche, Haushalt & Garten - prosirena verzija.xlsx#08.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne eine typische Konserve oder ein Glas aus dem Vorrat.
+antworten:
+  - { code: 08.06.05_080, name: Pilze, aliase: [], pv_monat: 10200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.06.05_084, name: Rote Bete, aliase: [], pv_monat: 7200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.06.05_085, name: Gulasch, aliase: [], pv_monat: 6585, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.06.05_072, name: Mais, aliase: [], pv_monat: 6510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.06.05_074, name: Thunfisch, aliase: [], artikel: Thunfische, pv_monat: 5760, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.06.05_054, name: Preiselbeeren, aliase: [], artikel: Preiselbeere, pv_monat: 5520, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.05_015, name: Sauerkraut, aliase: [], pv_monat: 5055, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.05_024, name: Ajvar, aliase: [], pv_monat: 4290, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.05_041, name: Chili con Carne, aliase: [], pv_monat: 4140, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.05_056, name: Honig, aliase: [], pv_monat: 4035, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.05_069, name: Kondensmilch, aliase: [], pv_monat: 3465, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.05_070, name: Gezuckerte Kondensmilch, aliase: [], artikel: Kondensmilch, pv_monat: 3465, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.05_049, name: Sardellen, aliase: [], pv_monat: 3345, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.05_044, name: Corned Beef, aliase: [], pv_monat: 3330, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.05_043, name: Wiener Würstchen, aliase: [ Wiener Wurstchen ], pv_monat: 3300, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.05_006, name: Sardinen, aliase: [], artikel: Sardine, pv_monat: 2970, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.05_030, name: Kokosmilch, aliase: [], artikel: Kokospalme, pv_monat: 2850, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.05_016, name: Rotkohl, aliase: [], pv_monat: 2580, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.05_023, name: Pesto, aliase: [], pv_monat: 2535, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.05_075, name: Rollmops, aliase: [], pv_monat: 2280, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.06.05_009, name: Marmelade, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.05_007, name: Gewürzgurken, aliase: [ Saure Gurken, Essiggurken, Gewurzgurken ], artikel: Gewürzgurke, pv_monat: 1815, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.05_077, name: Cornichons, aliase: [], artikel: Gewürzgurke, pv_monat: 1815, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.06.05_086, name: Suppe, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.06.05_058, name: Erdnussbutter, aliase: [], pv_monat: 1620, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.05_031, name: Kidneybohnen, aliase: [], artikel: Kidneybohne, pv_monat: 1590, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.05_053, name: Schattenmorellen, aliase: [], artikel: Schattenmorelle, pv_monat: 1590, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.05_068, name: Krautsalat, aliase: [], pv_monat: 1485, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.05_079, name: Kompott, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.06.05_039, name: Erbsensuppe, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.05_055, name: Pflaumenmus, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.05_065, name: Palmenherzen, aliase: [], artikel: Palmherz, pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.05_013, name: Tomatenmark, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.05_037, name: Gulaschsuppe, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.05_038, name: Linsensuppe, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.05_010, name: Apfelmus, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.05_078, name: Apfelkompott, aliase: [], artikel: Apfelmus, pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.06.05_081, name: Möhren, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.06.05_076, name: Mixed Pickles, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.06.05_033, name: Senfgurken, aliase: [], artikel: Senfgurke, pv_monat: 510, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 08.06.05_048, name: Ölsardinen, aliase: [ Olsardinen ], artikel: Ölsardine, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.05_040, name: Tomatensuppe, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.05_057, name: Nuss-Nougat-Creme, aliase: [], artikel: Nougatcreme, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.05_066, name: Selleriesalat, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.05_027, name: Bohnensalat, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.05_067, name: Karottensalat, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.05_001, name: Dosentomaten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.05_002, name: Erbsen aus der Dose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.05_003, name: Mais aus der Dose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.05_004, name: Bohnen aus der Dose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.05_005, name: Thunfischdose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.05_008, name: Gurkenglas, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.05_011, name: Kichererbsen aus der Dose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.05_012, name: Linsen aus der Dose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.05_014, name: Passierte Tomaten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.05_017, name: Champignons aus der Dose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.05_018, name: Ananas aus der Dose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.05_019, name: Pfirsiche aus der Dose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.05_020, name: Birnen aus der Dose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.05_021, name: Oliven, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.06.05_022, name: Kapern, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.06.05_025, name: Rote Bete im Glas, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.05_026, name: Spargel aus dem Glas, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.05_028, name: Kirschkompott, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 08.06.05_029, name: Gemüsemischung aus der Dose, aliase: [ Gemusemischung aus der Dose ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.05_032, name: Grüne Bohnen im Glas, aliase: [ Grune Bohnen im Glas ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.05_034, name: Ravioli aus der Dose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.05_035, name: Dosensuppe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.05_036, name: Eintopf aus der Dose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.05_042, name: Würstchen im Glas, aliase: [ Wurstchen im Glas ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.05_045, name: Leberwurst im Glas, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.05_046, name: Heringsfilet, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.05_047, name: Makrelenfilet, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.05_050, name: Mandarinen aus der Dose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.05_051, name: Aprikosen aus der Dose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.05_052, name: Obstsalat aus der Dose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.05_059, name: Silberzwiebeln, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.05_060, name: Peperoni, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.06.05_061, name: Jalapeños, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.05_062, name: Getrocknete Tomaten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.05_063, name: Artischockenherzen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.05_064, name: Bambussprossen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.05_071, name: Brühe im Glas, aliase: [ Bruhe im Glas ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.05_073, name: Erbsen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 08.06.05_082, name: Erbsen und Möhren, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 08.06.05_083, name: Sauerkirschen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

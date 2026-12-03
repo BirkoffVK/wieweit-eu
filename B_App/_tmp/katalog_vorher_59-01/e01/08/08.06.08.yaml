@@ -1,0 +1,104 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 08.06.08
+edition: "01"
+gruppe: "08"
+untergruppe: "08.06"
+frage: Nenne eine Reissorte oder Hülsenfrucht.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 08 Küche, Haushalt & Garten - prosirena verzija.xlsx#08.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne eine Reissorte oder Hülsenfrucht.
+antworten:
+  - { code: 08.06.08_062, name: Edamame, aliase: [], pv_monat: 12045, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.08_067, name: Lupinen, aliase: [], pv_monat: 8145, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.08_068, name: Süßlupinen, aliase: [ Susslupinen ], artikel: Lupinen, pv_monat: 8145, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.08_002, name: Jasminreis, aliase: [], artikel: Reis, pv_monat: 6135, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.08_009, name: Naturreis, aliase: [ Vollkornreis ], artikel: Reis, pv_monat: 6135, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.08_010, name: Vollkornreis, aliase: [], artikel: Reis, pv_monat: 6135, pv_quelle: wiki, status: Neaktivno }
+  - { code: 08.06.08_014, name: Schwarzer Reis, aliase: [], artikel: Reis, pv_monat: 6135, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.08_038, name: Duftreis, aliase: [], artikel: Reis, pv_monat: 6135, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.08_042, name: Mittelkornreis, aliase: [], artikel: Reis, pv_monat: 6135, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.08_073, name: Reis, aliase: [], pv_monat: 6135, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.06.08_017, name: Rote Linsen, aliase: [], artikel: Linse (Botanik), pv_monat: 5490, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.08_020, name: Belugalinsen, aliase: [], artikel: Linse (Botanik), pv_monat: 5490, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 08.06.08_028, name: Sojabohnen, aliase: [], artikel: Sojabohne, pv_monat: 4605, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.08_078, name: Soja, aliase: [], artikel: Sojabohne, pv_monat: 4605, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.06.08_054, name: Wachsbohnen, aliase: [], artikel: Gartenbohne, pv_monat: 3345, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.08_056, name: Käferbohnen, aliase: [ Kaferbohnen ], artikel: Feuerbohne, pv_monat: 2265, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.08_005, name: Milchreis, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.08_023, name: Kidneybohnen, aliase: [], artikel: Kidneybohne, pv_monat: 1590, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.08_013, name: Parboiled-Reis, aliase: [], artikel: Parboiling, pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.08_016, name: Linsen, aliase: [], pv_monat: 1215, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.08_044, name: Puffreis, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.08_011, name: Wildreis, aliase: [], artikel: Wasserreis, pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.08_037, name: Klebreis, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.08_022, name: Kichererbsen, aliase: [], artikel: Kichererbsen (Gattung), pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.08_070, name: Platterbsen, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.08_069, name: Erdnüsse, aliase: [ Erdnusse ], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.08_043, name: Bruchreis, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.06.08_001, name: Basmatireis, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_003, name: Langkornreis, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_004, name: Rundkornreis, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_006, name: Risottoreis, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_007, name: Arborioreis, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_008, name: Carnarolireis, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_012, name: Sushireis, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_015, name: Roter Reis, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_018, name: Grüne Linsen, aliase: [ Grune Linsen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_019, name: Braune Linsen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_021, name: Tellerlinsen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_024, name: Weiße Bohnen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_025, name: Schwarze Bohnen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_026, name: Pintobohnen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_027, name: Mungbohnen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_029, name: Adzukibohnen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_030, name: Erbsen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.06.08_031, name: Gelbe Erbsen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_032, name: Schälerbsen, aliase: [ Schalerbsen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_033, name: Limabohnen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_034, name: Dicke Bohnen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 08.06.08_035, name: Cannellinibohnen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_036, name: Borlottibohnen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_039, name: Paellareis, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_040, name: Bomba-Reis, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_041, name: Vialone-Reis, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_045, name: Puy-Linsen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_046, name: Berglinsen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_047, name: Gelbe Linsen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_048, name: Schwarze Linsen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_049, name: Alblinsen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_050, name: Pardinalinsen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_051, name: Grüne Bohnen, aliase: [ Grune Bohnen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_052, name: Buschbohnen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_053, name: Stangenbohnen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_055, name: Feuerbohnen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_057, name: Augenbohnen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_058, name: Schwarzaugenbohnen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_059, name: Ackerbohnen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_060, name: Saubohnen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_061, name: Favabohnen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_063, name: Zuckerschoten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_064, name: Kaiserschoten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_065, name: Markerbsen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_066, name: Grüne Erbsen, aliase: [ Grune Erbsen ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_071, name: Urdbohnen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.06.08_072, name: Bohnen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 08.06.08_074, name: Weißer Reis, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 08.06.08_075, name: Thai-Reis, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 08.06.08_076, name: Rote Bohnen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 08.06.08_077, name: Weißbohnen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

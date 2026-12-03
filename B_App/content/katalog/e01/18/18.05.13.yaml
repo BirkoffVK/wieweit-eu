@@ -1,0 +1,145 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 18.05.13
+edition: "01"
+gruppe: "18"
+untergruppe: "18.05"
+frage: Nenne einen deutschen Fußball-Weltmeister.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 18 Fußball – Vereine, Stadien & Legenden - prosirena verzija.xlsx#18.05
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne einen deutschen Fußball-Weltmeister.
+entstanden:
+  aus: 18.05.07
+  prolaz: p1
+antworten:
+  - { code: 18.05.13_001, name: Manuel Neuer, aliase: [], pv_monat: 36855, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.13_019, name: Christoph Kramer, aliase: [], pv_monat: 29625, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 18.05.13_031, name: Lothar Matthäus, aliase: [], pv_monat: 26415, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_013, name: Miroslav Klose, aliase: [], pv_monat: 18435, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.13_029, name: Franz Beckenbauer, aliase: [], pv_monat: 17475, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_012, name: Thomas Müller, aliase: [], pv_monat: 16965, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.13_056, name: Uli Hoeneß, aliase: [], pv_monat: 16695, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_009, name: Bastian Schweinsteiger, aliase: [], pv_monat: 14940, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.13_016, name: Lukas Podolski, aliase: [], pv_monat: 14325, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.13_036, name: Rudi Völler, aliase: [], pv_monat: 12390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_014, name: Mario Götze, aliase: [], pv_monat: 12285, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.13_002, name: Philipp Lahm, aliase: [], pv_monat: 11850, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.13_030, name: Gerd Müller, aliase: [], pv_monat: 11430, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_010, name: Toni Kroos, aliase: [], pv_monat: 11400, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.13_003, name: Mats Hummels, aliase: [], pv_monat: 10800, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.13_011, name: Mesut Özil, aliase: [], pv_monat: 10575, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.13_034, name: Andreas Brehme, aliase: [], pv_monat: 10560, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_060, name: Günter Netzer, aliase: [], pv_monat: 9195, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_032, name: Sepp Maier, aliase: [], pv_monat: 9075, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_004, name: Jérôme Boateng, aliase: [], pv_monat: 8640, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.13_035, name: Jürgen Klinsmann, aliase: [], pv_monat: 8385, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_033, name: Paul Breitner, aliase: [], pv_monat: 8100, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_017, name: Julian Draxler, aliase: [], pv_monat: 7905, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.13_076, name: Pierre Littbarski, aliase: [], pv_monat: 7665, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_091, name: Joachim Löw, aliase: [], pv_monat: 6945, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_061, name: Jupp Heynckes, aliase: [], pv_monat: 6795, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_053, name: Berti Vogts, aliase: [], pv_monat: 6495, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_006, name: Per Mertesacker, aliase: [], pv_monat: 5700, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.13_008, name: Sami Khedira, aliase: [], pv_monat: 5640, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.13_077, name: Thomas Häßler, aliase: [], pv_monat: 5130, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_083, name: Andreas Möller, aliase: [], pv_monat: 4935, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_024, name: Fritz Walter, aliase: [], pv_monat: 4725, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_015, name: André Schürrle, aliase: [], pv_monat: 4545, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.13_072, name: Jürgen Kohler, aliase: [], pv_monat: 4545, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_073, name: Klaus Augenthaler, aliase: [], pv_monat: 4350, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_018, name: Kevin Großkreutz, aliase: [], pv_monat: 4185, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.13_020, name: Matthias Ginter, aliase: [], pv_monat: 4185, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.13_023, name: Roman Weidenfeller, aliase: [], pv_monat: 3945, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.13_055, name: Rainer Bonhof, aliase: [], pv_monat: 3855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_089, name: Sepp Herberger, aliase: [], pv_monat: 3840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_071, name: Bodo Illgner, aliase: [], pv_monat: 3645, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_078, name: Karl-Heinz Riedle, aliase: [], pv_monat: 3570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_025, name: Helmut Rahn, aliase: [], pv_monat: 3450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_092, name: Birgit Prinz, aliase: [], pv_monat: 3420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_088, name: Andreas Köpke, aliase: [], pv_monat: 3360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_057, name: Wolfgang Overath, aliase: [], pv_monat: 3255, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_090, name: Helmut Schön, aliase: [], pv_monat: 3180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_081, name: Stefan Reuter, aliase: [], pv_monat: 3090, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_079, name: Olaf Thon, aliase: [], pv_monat: 2670, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_084, name: Frank Mill, aliase: [], pv_monat: 2595, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_007, name: Shkodran Mustafi, aliase: [], pv_monat: 2580, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.13_074, name: Guido Buchwald, aliase: [], pv_monat: 2505, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_005, name: Benedikt Höwedes, aliase: [], pv_monat: 2415, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.13_059, name: Jürgen Grabowski, aliase: [], pv_monat: 2385, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_022, name: Ron-Robert Zieler, aliase: [], pv_monat: 2370, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.05.13_065, name: Wolfgang Kleff, aliase: [], pv_monat: 2370, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_054, name: Hans-Georg Schwarzenbeck, aliase: [], artikel: Georg Schwarzenbeck, pv_monat: 2265, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_027, name: Max Morlock, aliase: [], pv_monat: 2235, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_075, name: Thomas Berthold, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_080, name: Uwe Bein, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_058, name: Bernd Hölzenbein, aliase: [], pv_monat: 1920, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_093, name: Nadine Angerer, aliase: [], pv_monat: 1875, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_026, name: Toni Turek, aliase: [], pv_monat: 1755, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_066, name: Norbert Nigbur, aliase: [], pv_monat: 1695, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_087, name: Raimond Aumann, aliase: [], pv_monat: 1695, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_063, name: Heinz Flohe, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_070, name: Jupp Kapellmann, aliase: [], pv_monat: 1455, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_021, name: Erik Durm, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 18.05.13_116, name: Silvia Neid, aliase: [], pv_monat: 1365, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_028, name: Horst Eckel, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_062, name: Horst-Dieter Höttges, aliase: [], pv_monat: 1215, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_068, name: Herbert Wimmer, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_100, name: Steffi Jones, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_112, name: Anja Mittag, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_082, name: Hans Pflügler, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_101, name: Nia Künzer, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_109, name: Fatmire Bajramaj, aliase: [ Lira Bajramaj, Fatmire Alushi ], artikel: Fatmire Alushi, pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_037, name: Ottmar Walter, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_067, name: Helmut Kremers, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_099, name: Kerstin Garefrekes, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_040, name: Werner Kohlmeyer, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_098, name: Ariane Hingst, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_086, name: Günter Hermann, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_039, name: Jupp Posipal, aliase: [], artikel: Josef Posipal, pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_106, name: Linda Bresonik, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_096, name: Renate Lingor, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_108, name: Simone Laudehr, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_038, name: Werner Liebrich, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_110, name: Melanie Behringer, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_094, name: Silke Rottenberg, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_069, name: Dieter Herzog, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_095, name: Bettina Wiegmann, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_103, name: Kerstin Stegemann, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_113, name: Babett Peter, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_046, name: Bernhard Klodt, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_115, name: Tina Theune, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_111, name: Annike Krahn, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_044, name: Heinrich Kwiatkowski, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_097, name: Maren Meinert, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_114, name: Sandra Smisek, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_048, name: Alfred Pfaff, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_104, name: Conny Pohlers, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_050, name: Fritz Laband, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_107, name: Sonja Fuss, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_047, name: Ulrich Biesinger, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_064, name: Bernd Cullmann, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_102, name: Sandra Minnert, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_043, name: Heinz Kubsch, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_049, name: Paul Mebus, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_051, name: Karl-Heinz Metzner, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_041, name: Karl Mai, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_042, name: Hans Schäfer, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_045, name: Richard Herrmann, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_052, name: Hans Bauer, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_085, name: Paul Steiner, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 18.05.13_105, name: Martina Müller, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

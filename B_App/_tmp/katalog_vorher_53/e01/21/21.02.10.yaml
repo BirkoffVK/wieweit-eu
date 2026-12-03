@@ -1,0 +1,84 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 21.02.10
+edition: "01"
+gruppe: "21"
+untergruppe: "21.02"
+frage: Nenne eine giftige Garten- oder Wildpflanze.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-22
+    spiel: de
+    tag: 37
+status_katalog: Spremno
+quelle: 21 Pflanzen, Blumen & Pilze - prosirena verzija.xlsx#21.02
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne eine giftige Garten- oder Wildpflanze.
+antworten:
+  - { code: 21.02.10_001, name: Maiglöckchen, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_002, name: Roter Fingerhut, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_003, name: Gelber Fingerhut, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_004, name: Eisenhut, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_005, name: Blauer Eisenhut, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_006, name: Herbstzeitlose, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_007, name: Tollkirsche, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_008, name: Schwarzer Nachtschatten, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_009, name: Engelstrompete, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_010, name: Stechapfel, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_011, name: Goldregen, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_012, name: Oleander, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_013, name: Eibe, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_014, name: Kirschlorbeer, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_015, name: Seidelbast, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_016, name: Pfaffenhütchen, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_017, name: Rizinus, aliase: [ Wunderbaum ], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_018, name: Wunderbaum, aliase: [], pv_monat: 1028, status: Neaktivno, pv_quelle: rang }
+  - { code: 21.02.10_019, name: Gefleckter Schierling, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_020, name: Wasserschierling, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_021, name: Christrose, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_022, name: Nieswurz, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_023, name: Adonisröschen, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_024, name: Rittersporn, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_025, name: Lupine, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_026, name: Aronstab, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_027, name: Hundspetersilie, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 21.02.10_028, name: Bilsenkraut, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_029, name: Jakobskreuzkraut, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_030, name: Schneebeere, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 21.02.10_031, name: Fingerhut, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_032, name: Riesen-Bärenklau, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_033, name: Thuja, aliase: [ Lebensbaum ], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_034, name: Buchsbaum, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_035, name: Efeu, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_036, name: Blauregen, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_037, name: Rhododendron, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_038, name: Azalee, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_039, name: Hortensie, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_040, name: Narzisse, aliase: [ Osterglocke ], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_041, name: Tulpe, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_042, name: Hyazinthe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_043, name: Krokus, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_044, name: Schneeglöckchen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_045, name: Buschwindröschen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_046, name: Hahnenfuß, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_047, name: Schöllkraut, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_048, name: Wolfsmilch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_049, name: Stechpalme, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_050, name: Liguster, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_051, name: Schlafmohn, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_052, name: Bittersüßer Nachtschatten, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_053, name: Einbeere, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 21.02.10_054, name: Alraune, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

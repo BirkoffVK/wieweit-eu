@@ -1,0 +1,103 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 12.03.04
+edition: "01"
+gruppe: "12"
+untergruppe: "12.03"
+frage: Nenne eine bekannte Schuhmarke oder Sportartikelmarke.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-13
+    spiel: de
+    tag: 28
+status_katalog: Spremno
+quelle: 12 Kleidung, Schuhe & Mode - prosirena verzija.xlsx#12.03
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Nenne eine bekannte Schuhmarke oder Sportartikelmarke.
+antworten:
+  - { code: 12.03.04_001, name: Nike, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_002, name: Adidas, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_003, name: Puma, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_004, name: Reebok, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_005, name: New Balance, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_006, name: Asics, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_007, name: Converse, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_008, name: Vans, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_009, name: Skechers, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_010, name: Birkenstock, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_011, name: Dr. Martens, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_012, name: Timberland, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_013, name: Lowa, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_014, name: Meindl, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_015, name: Salomon, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_016, name: Hoka, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_017, name: On, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 12.03.04_018, name: Ecco, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_019, name: Geox, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_020, name: Gabor, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_021, name: Rieker, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_022, name: Clarks, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_023, name: Crocs, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_024, name: UGG, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_025, name: Lacoste, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_026, name: Fila, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_027, name: Under Armour, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_028, name: Decathlon, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 12.03.04_029, name: Jack Wolfskin, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_030, name: Columbia, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_031, name: Merrell, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_032, name: Tamaris, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_033, name: Marco Tozzi, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_034, name: Caprice, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_035, name: Ara, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_036, name: Lloyd, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_037, name: Bugatti, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_038, name: Sioux, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_039, name: Waldläufer, aliase: [ Waldlaufer ], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_040, name: Paul Green, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_041, name: Högl, aliase: [ Hogl ], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_042, name: Legero, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_043, name: Superfit, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_044, name: Ricosta, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_045, name: Elefanten, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_046, name: Bama, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_047, name: Deichmann, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_048, name: Graceland, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_049, name: Victory, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_050, name: Brooks, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_051, name: Saucony, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_052, name: Mizuno, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_053, name: Diadora, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_054, name: Kappa, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_055, name: Umbro, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_056, name: Lotto, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_057, name: K-Swiss, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_058, name: Superga, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_059, name: Veja, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_060, name: Allbirds, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_061, name: Giesswein, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_062, name: Haflinger, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_063, name: Hanwag, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_064, name: La Sportiva, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_065, name: Scarpa, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_066, name: Mammut, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_067, name: Salewa, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_068, name: Vaude, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_069, name: Tommy Hilfiger, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_070, name: Steve Madden, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_071, name: Jimmy Choo, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_072, name: Christian Louboutin, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.03.04_073, name: Manolo Blahnik, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

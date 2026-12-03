@@ -1,0 +1,130 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 23.04.05
+edition: "01"
+gruppe: "23"
+untergruppe: "23.04"
+frage: Nenne einen berühmten Maler oder Bildhauer der Kunstgeschichte.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 23 Politik & Geschichte - prosirena verzija.xlsx#23.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne einen berühmten Maler oder Bildhauer der Kunstgeschichte.
+antworten:
+  - { code: 23.04.05_011, name: Frida Kahlo, aliase: [], pv_monat: 37740, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_006, name: Vincent van Gogh, aliase: [], pv_monat: 24825, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_001, name: Leonardo da Vinci, aliase: [], pv_monat: 24240, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_009, name: Pablo Picasso, aliase: [], pv_monat: 22170, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_012, name: Albrecht Dürer, aliase: [], pv_monat: 16710, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_002, name: Michelangelo, aliase: [], pv_monat: 15900, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_010, name: Salvador Dalí, aliase: [], pv_monat: 14985, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_007, name: Claude Monet, aliase: [], pv_monat: 13095, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_013, name: Caspar David Friedrich, aliase: [], pv_monat: 12900, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_043, name: Franz Marc, aliase: [], pv_monat: 12765, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_020, name: Andy Warhol, aliase: [], pv_monat: 12750, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_041, name: Gerhard Richter, aliase: [], pv_monat: 12375, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_014, name: Gustav Klimt, aliase: [], pv_monat: 12030, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_061, name: Banksy, aliase: [], pv_monat: 11880, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_040, name: Niki de Saint Phalle, aliase: [], pv_monat: 11235, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 23.04.05_042, name: Anselm Kiefer, aliase: [], pv_monat: 10440, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_017, name: Wassily Kandinsky, aliase: [], pv_monat: 10395, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_087, name: Yayoi Kusama, aliase: [], pv_monat: 10305, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_092, name: Max Liebermann, aliase: [], pv_monat: 10065, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_037, name: Käthe Kollwitz, aliase: [], pv_monat: 9750, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_062, name: Joseph Beuys, aliase: [], pv_monat: 8880, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_031, name: Caravaggio, aliase: [], artikel: Michelangelo Merisi da Caravaggio, pv_monat: 8850, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_052, name: Hieronymus Bosch, aliase: [], pv_monat: 8565, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_005, name: Rembrandt, aliase: [], artikel: Rembrandt van Rijn, pv_monat: 8475, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_016, name: Paul Klee, aliase: [], pv_monat: 8070, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_022, name: Edvard Munch, aliase: [], pv_monat: 7920, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_096, name: Paula Modersohn-Becker, aliase: [], pv_monat: 7650, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_077, name: Max Ernst, aliase: [], pv_monat: 7605, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_030, name: Jan Vermeer, aliase: [], pv_monat: 7575, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_060, name: Jean-Michel Basquiat, aliase: [], pv_monat: 7350, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_023, name: Henri Matisse, aliase: [], pv_monat: 7095, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_003, name: Raffael, aliase: [], pv_monat: 6915, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_029, name: Peter Paul Rubens, aliase: [], pv_monat: 6750, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_055, name: Marc Chagall, aliase: [], pv_monat: 6525, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_024, name: Paul Cézanne, aliase: [], pv_monat: 6420, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_015, name: Egon Schiele, aliase: [], pv_monat: 6345, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_059, name: Keith Haring, aliase: [], pv_monat: 6300, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_045, name: Ernst Ludwig Kirchner, aliase: [], pv_monat: 6045, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_046, name: Otto Dix, aliase: [], pv_monat: 5505, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_054, name: Paul Gauguin, aliase: [], pv_monat: 5490, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_044, name: August Macke, aliase: [], pv_monat: 5370, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_057, name: René Magritte, aliase: [], pv_monat: 5070, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_019, name: Jackson Pollock, aliase: [], pv_monat: 5055, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_093, name: Emil Nolde, aliase: [], pv_monat: 4860, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_036, name: Alberto Giacometti, aliase: [], pv_monat: 4650, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_080, name: Francis Bacon, aliase: [], pv_monat: 4635, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_027, name: Francisco Goya, aliase: [], artikel: Francisco de Goya, pv_monat: 4440, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_051, name: Tizian, aliase: [], pv_monat: 4365, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_099, name: Oskar Kokoschka, aliase: [], pv_monat: 4170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_072, name: Henri de Toulouse-Lautrec, aliase: [], pv_monat: 4155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_018, name: Piet Mondrian, aliase: [], pv_monat: 4080, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_004, name: Sandro Botticelli, aliase: [], pv_monat: 3960, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_056, name: Joan Miró, aliase: [], pv_monat: 3945, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_034, name: Gian Lorenzo Bernini, aliase: [], pv_monat: 3930, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_064, name: Giotto, aliase: [], artikel: Giotto di Bondone, pv_monat: 3840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_025, name: Pierre-Auguste Renoir, aliase: [], pv_monat: 3690, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_033, name: Auguste Rodin, aliase: [], pv_monat: 3585, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_008, name: Édouard Manet, aliase: [], pv_monat: 3570, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_065, name: Jan van Eyck, aliase: [], pv_monat: 3555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_094, name: Carl Spitzweg, aliase: [], pv_monat: 3525, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_047, name: Max Beckmann, aliase: [], pv_monat: 3255, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_082, name: Roy Lichtenstein, aliase: [], pv_monat: 3195, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_089, name: Ernst Barlach, aliase: [], pv_monat: 3090, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_083, name: Mark Rothko, aliase: [], pv_monat: 3030, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_079, name: Lucian Freud, aliase: [], pv_monat: 2970, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_050, name: Tilman Riemenschneider, aliase: [], pv_monat: 2910, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_091, name: Christo, aliase: [], artikel: Christo und Jeanne-Claude, pv_monat: 2895, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_058, name: Edward Hopper, aliase: [], pv_monat: 2880, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_102, name: Jean Tinguely, aliase: [], pv_monat: 2835, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_068, name: El Greco, aliase: [], pv_monat: 2790, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_075, name: Amedeo Modigliani, aliase: [], pv_monat: 2790, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_100, name: Alfons Mucha, aliase: [], pv_monat: 2730, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_021, name: Georgia O’Keeffe, aliase: [], pv_monat: 2595, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_038, name: Louise Bourgeois, aliase: [], pv_monat: 2580, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_081, name: David Hockney, aliase: [], pv_monat: 2400, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_070, name: Eugène Delacroix, aliase: [], pv_monat: 2355, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_026, name: Edgar Degas, aliase: [], pv_monat: 2340, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_069, name: Jacques-Louis David, aliase: [], pv_monat: 2310, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_097, name: George Grosz, aliase: [], pv_monat: 2250, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_098, name: Kurt Schwitters, aliase: [], pv_monat: 2250, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_028, name: Diego Velázquez, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_095, name: Adolph Menzel, aliase: [], artikel: Adolph von Menzel, pv_monat: 2115, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_085, name: Jeff Koons, aliase: [], pv_monat: 2040, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_078, name: Kasimir Malewitsch, aliase: [], artikel: Kasimir Sewerinowitsch Malewitsch, pv_monat: 2010, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_088, name: Ai Weiwei, aliase: [], pv_monat: 2010, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_104, name: Matthias Grünewald, aliase: [], pv_monat: 1890, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_086, name: Damien Hirst, aliase: [], pv_monat: 1695, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_071, name: Camille Pissarro, aliase: [], pv_monat: 1605, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_066, name: Anthonis van Dyck, aliase: [], pv_monat: 1575, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_090, name: Constantin Brâncuși, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_032, name: Donatello, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_076, name: Georges Braque, aliase: [], pv_monat: 1395, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_084, name: Willem de Kooning, aliase: [], pv_monat: 1335, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_074, name: Henri Rousseau, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_103, name: Anish Kapoor, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_035, name: Henry Moore, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.04.05_067, name: Frans Hals, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_101, name: Fernando Botero, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_073, name: Georges Seurat, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 23.04.05_039, name: Barbara Hepworth, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 23.04.05_048, name: Lucas Cranach, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.04.05_049, name: Hans Holbein, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.04.05_053, name: Pieter Bruegel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.04.05_063, name: Tintoretto, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

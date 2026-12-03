@@ -1,0 +1,120 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 01.05.17
+edition: "01"
+gruppe: "01"
+untergruppe: "01.05"
+frage: Nenne eine Stadt, die für ein großes Volksfest bekannt ist.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 01 Geografie Deutschlands - prosirena verzija.xlsx#01.05
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 7
+frage_quelle: Nenne eine Stadt, die für ein großes Volksfest bekannt ist.
+entstanden:
+  aus: 01.05.08
+  prolaz: p1
+antworten:
+  - { code: 01.05.17_054, name: Berlin, aliase: [], pv_monat: 85395, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_001, name: Hamburg, aliase: [], pv_monat: 52215, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_002, name: München, aliase: [], pv_monat: 51645, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_077, name: Wien, aliase: [], pv_monat: 43755, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.17_029, name: Frankfurt am Main, aliase: [ Frankfurt ], pv_monat: 39015, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_003, name: Nürnberg, aliase: [], pv_monat: 34800, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_027, name: Köln, aliase: [], pv_monat: 34410, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_053, name: Leipzig, aliase: [], pv_monat: 32340, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_004, name: Stuttgart, aliase: [], pv_monat: 29100, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_005, name: Hannover, aliase: [], pv_monat: 28935, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_006, name: Düsseldorf, aliase: [], pv_monat: 28875, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_052, name: Dresden, aliase: [], pv_monat: 28200, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_088, name: London, aliase: [], pv_monat: 27480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.17_007, name: Bremen, aliase: [], pv_monat: 25365, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_025, name: Münster, aliase: [], pv_monat: 25080, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_008, name: Regensburg, aliase: [], pv_monat: 25035, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_059, name: Mannheim, aliase: [], pv_monat: 24315, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.17_009, name: Augsburg, aliase: [], pv_monat: 23820, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_080, name: Zürich, aliase: [ Zurich ], pv_monat: 21540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.17_049, name: Lübeck, aliase: [], pv_monat: 21465, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_028, name: Mainz, aliase: [], pv_monat: 19845, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_065, name: Venedig, aliase: [], pv_monat: 19140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.17_045, name: Oldenburg (Oldenburg), aliase: [ Oldenburg ], artikel: Oldenburg (Oldb), pv_monat: 18990, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_026, name: Bonn, aliase: [], pv_monat: 18660, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_032, name: Bamberg, aliase: [], pv_monat: 18600, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_031, name: Würzburg, aliase: [], pv_monat: 18450, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_022, name: Ulm, aliase: [], pv_monat: 17640, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_069, name: Valencia, aliase: [], pv_monat: 17175, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.17_010, name: Rosenheim, aliase: [], pv_monat: 16275, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_061, name: Aschaffenburg, aliase: [], pv_monat: 16035, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.17_048, name: Rostock, aliase: [], pv_monat: 15525, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_019, name: Kiel, aliase: [], pv_monat: 14940, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_078, name: Linz, aliase: [], pv_monat: 14895, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.17_082, name: Bern, aliase: [], pv_monat: 14610, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.17_024, name: Paderborn, aliase: [], pv_monat: 14205, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_067, name: Basel, aliase: [], pv_monat: 14190, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.17_011, name: Erlangen, aliase: [], pv_monat: 13995, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_057, name: Weimar, aliase: [], pv_monat: 13920, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.17_030, name: Darmstadt, aliase: [], pv_monat: 13860, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_074, name: Speyer, aliase: [], pv_monat: 13410, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.17_073, name: Worms, aliase: [], pv_monat: 12855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.17_071, name: Heilbronn, aliase: [], pv_monat: 12555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.17_041, name: Ingolstadt, aliase: [], pv_monat: 12480, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_042, name: Kempten (Allgäu), aliase: [ Kempten ], pv_monat: 11910, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_036, name: Passau, aliase: [], pv_monat: 11745, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_043, name: Memmingen, aliase: [], pv_monat: 11595, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_068, name: Sevilla, aliase: [], pv_monat: 11340, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.17_012, name: Fürth, aliase: [], pv_monat: 10410, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.05.17_013, name: Landshut, aliase: [], pv_monat: 10215, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_081, name: Luzern, aliase: [], pv_monat: 10215, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.17_017, name: Soest, aliase: [], pv_monat: 9930, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_021, name: Ravensburg, aliase: [], pv_monat: 9660, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_044, name: Nördlingen, aliase: [], pv_monat: 9600, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_033, name: Bayreuth, aliase: [], pv_monat: 9570, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_075, name: Neustadt an der Weinstraße, aliase: [ Neustadt ], pv_monat: 9435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.17_034, name: Hof (Saale), aliase: [], pv_monat: 9375, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_058, name: Dinkelsbühl, aliase: [], pv_monat: 9315, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.17_047, name: Leer (Ostfriesland), aliase: [ Leer ], pv_monat: 8670, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_060, name: Schweinfurt, aliase: [], pv_monat: 8640, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.17_064, name: Rio de Janeiro, aliase: [ Rio ], pv_monat: 8460, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.17_023, name: Backnang, aliase: [], pv_monat: 8445, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_055, name: Neuss, aliase: [], pv_monat: 8325, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.17_062, name: Amberg, aliase: [], pv_monat: 7830, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.17_020, name: Biberach an der Riß, aliase: [ Biberach ], pv_monat: 7530, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_016, name: Herne, aliase: [], pv_monat: 7200, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_089, name: New Orleans, aliase: [], pv_monat: 7065, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.17_014, name: Straubing, aliase: [], pv_monat: 6900, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.05.17_072, name: Bad Hersfeld, aliase: [], pv_monat: 6750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.17_015, name: Crailsheim, aliase: [], pv_monat: 6555, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_063, name: Weiden in der Oberpfalz, aliase: [], pv_monat: 6555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.17_040, name: Freising, aliase: [], pv_monat: 6465, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_070, name: Düren, aliase: [], pv_monat: 6285, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.17_083, name: Nizza, aliase: [ Nice ], pv_monat: 6210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.17_079, name: Villach, aliase: [], pv_monat: 5985, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.17_035, name: Kulmbach, aliase: [], pv_monat: 5925, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_018, name: Bad Dürkheim, aliase: [], pv_monat: 5865, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_037, name: Deggendorf, aliase: [], pv_monat: 5775, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_076, name: Blumenau, aliase: [], pv_monat: 5550, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.17_050, name: Eisleben, aliase: [], artikel: Lutherstadt Eisleben, pv_monat: 5460, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_038, name: Dachau, aliase: [], pv_monat: 5205, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_046, name: Vechta, aliase: [], pv_monat: 4770, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_039, name: Erding, aliase: [], pv_monat: 4755, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_085, name: Siena, aliase: [], pv_monat: 4410, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.17_087, name: Santa Cruz de Tenerife, aliase: [], pv_monat: 4245, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.17_051, name: Rudolstadt, aliase: [], pv_monat: 3870, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.05.17_091, name: Calgary, aliase: [], pv_monat: 3630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.17_066, name: Pamplona, aliase: [], pv_monat: 3120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.17_056, name: Abensberg, aliase: [], pv_monat: 3060, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.17_090, name: Salvador da Bahia, aliase: [ Salvador ], artikel: Salvador (Bahia), pv_monat: 2625, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.17_084, name: Viareggio, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.05.17_086, name: Buñol, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }

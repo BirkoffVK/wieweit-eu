@@ -20,15 +20,21 @@ freigabe: true
 status_katalog: Spremno
 quelle: 05 Urlaub & Reisen - prosirena verzija.xlsx#05.02
 stand: 2026-11-27
-pv_zeitraum: 60 dana do 2026-11-19
+pv_zeitraum: 60 dana do 2026-12-02
 leichtigkeit: 9
 frage_quelle: Nenne eine bekannte Urlaubsregion in Deutschland.
 antworten:
+  - { code: 05.02.04_074, name: Bayern, aliase: [], pv_monat: 52470, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.02.04_083, name: Thüringen, aliase: [], pv_monat: 30645, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.02.04_075, name: Mecklenburg-Vorpommern, aliase: [], pv_monat: 28140, pv_quelle: wiki, status: Aktivno, neu: p1 }
   - { code: 05.02.04_004, name: Bodensee, aliase: [], pv_monat: 27675, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.04_076, name: Schleswig-Holstein, aliase: [], pv_monat: 27405, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.02.04_040, name: Helgoland, aliase: [], pv_monat: 27225, pv_quelle: wiki, status: Aktivno }
   - { code: 05.02.04_012, name: Sauerland, aliase: [], pv_monat: 16980, pv_quelle: wiki, status: Aktivno }
   - { code: 05.02.04_003, name: Allgäu, aliase: [ Allgau ], pv_monat: 14490, pv_quelle: wiki, status: Aktivno }
   - { code: 05.02.04_001, name: Schwarzwald, aliase: [], pv_monat: 14250, pv_quelle: wiki, status: Aktivno }
   - { code: 05.02.04_006, name: Nordsee, aliase: [], pv_monat: 13605, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.04_079, name: Alpen, aliase: [], pv_monat: 13380, pv_quelle: wiki, status: Aktivno, neu: p1 }
   - { code: 05.02.04_013, name: Eifel, aliase: [], pv_monat: 13320, pv_quelle: wiki, status: Aktivno }
   - { code: 05.02.04_014, name: Mosel, aliase: [], pv_monat: 13050, pv_quelle: wiki, status: Aktivno }
   - { code: 05.02.04_009, name: Usedom, aliase: [], pv_monat: 12780, pv_quelle: wiki, status: Aktivno }
@@ -36,64 +42,68 @@ antworten:
   - { code: 05.02.04_017, name: Erzgebirge, aliase: [], pv_monat: 11250, pv_quelle: wiki, status: Aktivno }
   - { code: 05.02.04_010, name: Sylt, aliase: [], pv_monat: 10860, pv_quelle: wiki, status: Aktivno }
   - { code: 05.02.04_030, name: Schwäbische Alb, aliase: [ Schwabische Alb ], pv_monat: 10185, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.04_058, name: Westerwald, aliase: [], pv_monat: 10140, pv_quelle: wiki, status: Aktivno }
   - { code: 05.02.04_008, name: Rügen, aliase: [ Rugen ], pv_monat: 9855, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.04_072, name: Garmisch-Partenkirchen, aliase: [], pv_monat: 9435, pv_quelle: wiki, status: Aktivno }
   - { code: 05.02.04_016, name: Sächsische Schweiz, aliase: [ Sachsische Schweiz ], pv_monat: 9060, pv_quelle: wiki, status: Aktivno }
   - { code: 05.02.04_029, name: Oberbayern, aliase: [], pv_monat: 9060, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.04_032, name: Ostfriesland, aliase: [], pv_monat: 8910, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.04_036, name: Norderney, aliase: [], pv_monat: 8910, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.04_066, name: Teutoburger Wald, aliase: [], pv_monat: 8685, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.04_054, name: Rhön, aliase: [ Rhon ], pv_monat: 8475, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.04_056, name: Odenwald, aliase: [], pv_monat: 8175, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.04_037, name: Borkum, aliase: [], pv_monat: 8160, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.04_059, name: Hunsrück, aliase: [ Hunsruck ], pv_monat: 7770, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.04_055, name: Spessart, aliase: [], pv_monat: 7605, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.04_034, name: Amrum, aliase: [], pv_monat: 7050, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.04_071, name: Starnberger See, aliase: [], pv_monat: 7050, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.04_041, name: Fehmarn, aliase: [], pv_monat: 6675, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.04_049, name: Vogtland, aliase: [], pv_monat: 6510, pv_quelle: wiki, status: Aktivno }
   - { code: 05.02.04_002, name: Bayerischer Wald, aliase: [], pv_monat: 6390, pv_quelle: wiki, status: Aktivno }
   - { code: 05.02.04_031, name: Fichtelgebirge, aliase: [], pv_monat: 6210, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.04_043, name: Altes Land, aliase: [], pv_monat: 6195, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.04_057, name: Taunus, aliase: [], pv_monat: 6015, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.04_064, name: Bergisches Land, aliase: [], pv_monat: 5925, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.04_035, name: Föhr, aliase: [ Fohr ], pv_monat: 5730, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.04_039, name: Juist, aliase: [], pv_monat: 5445, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.04_038, name: Langeoog, aliase: [], pv_monat: 4965, pv_quelle: wiki, status: Aktivno }
   - { code: 05.02.04_021, name: Lüneburger Heide, aliase: [ Luneburger Heide ], pv_monat: 4785, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.04_060, name: Pfälzerwald, aliase: [ Pfalzerwald ], pv_monat: 4740, pv_quelle: wiki, status: Aktivno }
   - { code: 05.02.04_019, name: Spreewald, aliase: [], pv_monat: 4260, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.02.04_077, name: Ostfriesische Inseln, aliase: [], pv_monat: 4230, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.02.04_065, name: Münsterland, aliase: [ Munsterland ], pv_monat: 3735, pv_quelle: wiki, status: Aktivno }
   - { code: 05.02.04_022, name: Fränkische Schweiz, aliase: [ Frankische Schweiz ], pv_monat: 3675, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.04_078, name: Nordfriesische Inseln, aliase: [], pv_monat: 3570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.02.04_082, name: Müritz, aliase: [], pv_monat: 3570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.02.04_081, name: Elbsandsteingebirge, aliase: [], pv_monat: 3555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.02.04_045, name: Uckermark, aliase: [], pv_monat: 3360, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.04_070, name: Tegernsee, aliase: [], pv_monat: 3300, pv_quelle: wiki, status: Aktivno }
   - { code: 05.02.04_018, name: Thüringer Wald, aliase: [ Thuringer Wald ], pv_monat: 3240, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.04_069, name: Markgräflerland, aliase: [ Markgraflerland ], pv_monat: 2805, pv_quelle: wiki, status: Aktivno }
   - { code: 05.02.04_028, name: Fischland-Darß-Zingst, aliase: [], pv_monat: 2640, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.04_063, name: Ahrtal, aliase: [], pv_monat: 2565, pv_quelle: wiki, status: Aktivno }
   - { code: 05.02.04_023, name: Chiemgau, aliase: [], pv_monat: 2340, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.04_042, name: Hiddensee, aliase: [], pv_monat: 2310, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.04_067, name: Weserbergland, aliase: [], pv_monat: 2265, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.04_062, name: Rheingau, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.04_053, name: Steigerwald, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno }
   - { code: 05.02.04_026, name: Emsland, aliase: [], pv_monat: 1455, pv_quelle: wiki, status: Aktivno }
   - { code: 05.02.04_020, name: Mecklenburgische Seenplatte, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.04_033, name: Nordfriesland, aliase: [], pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.04_046, name: Havelland, aliase: [], pv_monat: 1275, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.04_047, name: Lausitzer Seenland, aliase: [], pv_monat: 1275, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.04_050, name: Altmühltal, aliase: [ Altmuhltal ], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
   - { code: 05.02.04_005, name: Bayerische Alpen, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
   - { code: 05.02.04_027, name: Holsteinische Schweiz, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.02.04_073, name: Oberpfälzer Wald, aliase: [ Oberpfalzer Wald ], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
   - { code: 05.02.04_024, name: Berchtesgadener Land, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.04_044, name: Wattenmeer, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.04_048, name: Leipziger Neuseenland, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.02.04_051, name: Fränkisches Seenland, aliase: [ Frankisches Seenland ], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
   - { code: 05.02.04_025, name: Zugspitzregion, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
-  - { code: 05.02.04_011, name: Harz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
-  - { code: 05.02.04_015, name: Rheintal, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
-  - { code: 05.02.04_032, name: Ostfriesland, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_033, name: Nordfriesland, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_034, name: Amrum, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_035, name: Föhr, aliase: [ Fohr ], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_036, name: Norderney, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_037, name: Borkum, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_038, name: Langeoog, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_039, name: Juist, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_040, name: Helgoland, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_041, name: Fehmarn, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_042, name: Hiddensee, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_043, name: Altes Land, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_044, name: Wattenmeer, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_045, name: Uckermark, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_046, name: Havelland, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_047, name: Lausitzer Seenland, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_048, name: Leipziger Neuseenland, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_049, name: Vogtland, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_050, name: Altmühltal, aliase: [ Altmuhltal ], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_051, name: Fränkisches Seenland, aliase: [ Frankisches Seenland ], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_052, name: Franken, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_053, name: Steigerwald, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_054, name: Rhön, aliase: [ Rhon ], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_055, name: Spessart, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_056, name: Odenwald, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_057, name: Taunus, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_058, name: Westerwald, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_059, name: Hunsrück, aliase: [ Hunsruck ], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_060, name: Pfälzerwald, aliase: [ Pfalzerwald ], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_061, name: Weinstraße, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_062, name: Rheingau, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_063, name: Ahrtal, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_064, name: Bergisches Land, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_065, name: Münsterland, aliase: [ Munsterland ], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_066, name: Teutoburger Wald, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_067, name: Weserbergland, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_068, name: Kaiserstuhl, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_069, name: Markgräflerland, aliase: [ Markgraflerland ], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_070, name: Tegernsee, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_071, name: Starnberger See, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_072, name: Garmisch-Partenkirchen, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.02.04_073, name: Oberpfälzer Wald, aliase: [ Oberpfalzer Wald ], pv_monat: null, status: Aktivno }
+  - { code: 05.02.04_011, name: Harz, aliase: [], pv_monat: 15000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.02.04_015, name: Rheintal, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.02.04_052, name: Franken, aliase: [], pv_monat: 12000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.02.04_061, name: Weinstraße, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.02.04_068, name: Kaiserstuhl, aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.02.04_080, name: Pfalz, aliase: [], pv_monat: 9000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

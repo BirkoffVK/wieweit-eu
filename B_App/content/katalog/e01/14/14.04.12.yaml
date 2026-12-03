@@ -1,0 +1,155 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 14.04.12
+edition: "01"
+gruppe: "14"
+untergruppe: "14.04"
+frage: Nenne ein berühmtes Opernhaus oder Konzerthaus.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 14 Musik & Konzerte - prosirena verzija.xlsx#14.04
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 7
+frage_quelle: Nenne ein berühmtes Opernhaus oder Konzerthaus.
+entstanden:
+  aus: 14.04.04
+  prolaz: p1
+antworten:
+  - { code: 14.04.12_001, name: Elbphilharmonie Hamburg, aliase: [ Elphi, Elbphilharmonie ], artikel: Elbphilharmonie, pv_monat: 14325, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_072, name: Sydney Opera House, aliase: [], pv_monat: 4845, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_003, name: Semperoper Dresden, aliase: [ Semperoper ], artikel: Semperoper, pv_monat: 4470, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 14.04.12_008, name: Gewandhaus Leipzig, aliase: [], artikel: Gewandhaus (Leipzig), pv_monat: 3360, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_016, name: Wiener Staatsoper, aliase: [], pv_monat: 3225, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_073, name: Opéra Garnier, aliase: [ Pariser Oper ], pv_monat: 2805, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_002, name: Berliner Philharmonie, aliase: [], pv_monat: 2775, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_077, name: Arena di Verona, aliase: [], artikel: Arena von Verona, pv_monat: 2715, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_046, name: Oper Köln, aliase: [], pv_monat: 2655, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_070, name: Royal Albert Hall, aliase: [], pv_monat: 2595, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_004, name: Staatsoper Unter den Linden, aliase: [], pv_monat: 2310, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_005, name: Deutsche Oper Berlin, aliase: [], pv_monat: 1755, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_015, name: Musikverein Wien, aliase: [], artikel: Wiener Musikverein, pv_monat: 1725, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_067, name: Mailänder Scala, aliase: [ Scala, La Scala ], artikel: Teatro alla Scala, pv_monat: 1725, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_037, name: Alte Oper Frankfurt, aliase: [], artikel: Alte Oper, pv_monat: 1695, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_068, name: Metropolitan Opera, aliase: [ Met ], pv_monat: 1590, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_012, name: Konzerthaus Berlin, aliase: [], artikel: Schauspielhaus (Berlin), pv_monat: 1560, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_060, name: Theater an der Wien, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_011, name: Tonhalle Düsseldorf, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_071, name: Carnegie Hall, aliase: [], pv_monat: 1275, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_014, name: Staatsoper Hamburg, aliase: [], artikel: Hamburgische Staatsoper, pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_007, name: Bayerische Staatsoper, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_006, name: Komische Oper Berlin, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_057, name: Kulturpalast Dresden, aliase: [], artikel: Kulturpalast (Dresden), pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_124, name: Seebühne Bregenz, aliase: [], artikel: Bregenzer Festspiele, pv_monat: 1140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_035, name: Bayreuther Festspielhaus, aliase: [], artikel: Richard-Wagner-Festspielhaus, pv_monat: 1095, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_080, name: Barbican Centre, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_017, name: Wiener Konzerthaus, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_050, name: Staatstheater Nürnberg, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_119, name: Deutsches Nationaltheater Weimar, aliase: [], artikel: Deutsches Nationaltheater und Staatskapelle Weimar, pv_monat: 1020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_094, name: Oper Oslo, aliase: [], artikel: Opernhaus Oslo, pv_monat: 990, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_023, name: Mozarteum Salzburg, aliase: [], artikel: Mozarteum, pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_074, name: Bolschoi-Theater, aliase: [ Bolschoi ], pv_monat: 960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_075, name: La Fenice, aliase: [ Teatro La Fenice ], artikel: Teatro La Fenice, pv_monat: 960, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_098, name: Palau de la Música Catalana, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_010, name: Kölner Philharmonie, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_025, name: Opernhaus Zürich, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_051, name: Nationaltheater Mannheim, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_052, name: Staatstheater Wiesbaden, aliase: [], artikel: Hessisches Staatstheater Wiesbaden, pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_018, name: Volksoper Wien, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_039, name: Gasteig München, aliase: [ Isarphilharmonie ], artikel: Isarphilharmonie, pv_monat: 765, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 14.04.12_054, name: Staatstheater Karlsruhe, aliase: [], artikel: Badisches Staatstheater Karlsruhe, pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_042, name: Nationaltheater München, aliase: [], artikel: Nationaltheater (München), pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_034, name: Aalto-Theater Essen, aliase: [], artikel: Aalto-Theater, pv_monat: 735, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 14.04.12_009, name: Oper Frankfurt, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_033, name: Festspielhaus Baden-Baden, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_095, name: Oper Kopenhagen, aliase: [], artikel: Königliche Oper (Kopenhagen), pv_monat: 705, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_102, name: Kennedy Center, aliase: [], artikel: John F. Kennedy Center for the Performing Arts, pv_monat: 675, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_026, name: Kultur- und Kongresszentrum Luzern, aliase: [ KKL Luzern, KKL ], pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_047, name: Deutsche Oper am Rhein, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_053, name: Staatstheater Darmstadt, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_078, name: Opéra Bastille, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_043, name: Staatsoper Stuttgart, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_044, name: Liederhalle Stuttgart, aliase: [], artikel: Kultur- und Kongresszentrum Liederhalle, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_045, name: Oper Leipzig, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_110, name: Pierre Boulez Saal, aliase: [], artikel: Barenboim-Said-Akademie, pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_069, name: Royal Opera House, aliase: [ Covent Garden ], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_114, name: Staatstheater Mainz, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_101, name: Lincoln Center, aliase: [], pv_monat: 525, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_093, name: Mariinski-Theater, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_100, name: Walt Disney Concert Hall, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_105, name: Teatro Colón, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_115, name: Staatstheater Kassel, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_024, name: Tonhalle Zürich, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_076, name: Teatro San Carlo, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_091, name: Ungarische Staatsoper, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_064, name: Theater Basel, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_113, name: Oper Dortmund, aliase: [], artikel: Theater Dortmund, pv_monat: 435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_013, name: Konzerthaus Dortmund, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_079, name: Philharmonie de Paris, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_111, name: Musiktheater im Revier, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_020, name: Oper Graz, aliase: [], artikel: Opernhaus Graz, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_049, name: Staatsoper Hannover, aliase: [], artikel: Opernhaus (Hannover), pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_055, name: Theater Bremen, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_089, name: Ständetheater Prag, aliase: [ Ständetheater ], artikel: Ständetheater, pv_monat: 360, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_090, name: Staatsoper Prag, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_123, name: Felsenreitschule, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_061, name: Musiktheater Linz, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_048, name: Philharmonie Essen, aliase: [], artikel: Saalbau Essen, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_088, name: Nationaltheater Prag, aliase: [], artikel: Nationaltheater (Prag), pv_monat: 315, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_097, name: Gran Teatre del Liceu, aliase: [ Liceu ], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_112, name: Oper Bonn, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_116, name: Oper Chemnitz, aliase: [], artikel: Opernhaus Chemnitz, pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_117, name: Oper Halle, aliase: [], artikel: Opernhaus Halle, pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_118, name: Staatsoperette Dresden, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_027, name: Stadtcasino Basel, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_058, name: Anneliese Brost Musikforum Ruhr, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_065, name: Stadttheater Bern, aliase: [], artikel: Bühnen Bern, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_125, name: Theater St. Gallen, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_032, name: Konzerthaus Freiburg, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_063, name: Tiroler Landestheater Innsbruck, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_107, name: Opernhaus Guangzhou, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_031, name: Casino Bern, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_081, name: Royal Festival Hall, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_084, name: Glyndebourne, aliase: [], artikel: Glyndebourne Festival Opera, pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_086, name: La Monnaie, aliase: [], artikel: Brüsseler Opernhaus La Monnaie/De Munt, pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_096, name: Teatro Real, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_126, name: Luzerner Theater, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_030, name: Festspielhaus Bregenz, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 14.04.12_082, name: Wigmore Hall, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_106, name: Suntory Hall, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_109, name: Royal Opera House Muscat, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_122, name: Haus für Mozart, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_029, name: Grand Théâtre de Genève, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.04.12_121, name: Festspielhaus St. Pölten, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_083, name: London Coliseum, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_104, name: San Francisco Opera, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_108, name: Dubai Opera, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_019, name: Brucknerhaus Linz, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 14.04.12_021, name: Festspielhaus Salzburg, aliase: [ Großes Festspielhaus Salzburg ], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.04.12_022, name: Großes Festspielhaus Salzburg, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 14.04.12_028, name: Victoria Hall Genf, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 14.04.12_036, name: Markgräfliches Opernhaus Bayreuth, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 14.04.12_038, name: Laeiszhalle Hamburg, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 14.04.12_040, name: Herkulessaal München, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 14.04.12_041, name: Prinzregententheater München, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 14.04.12_056, name: Die Glocke Bremen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 14.04.12_059, name: Beethovenhalle Bonn, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 14.04.12_062, name: Stefaniensaal Graz, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 14.04.12_066, name: Gärtnerplatztheater München, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_085, name: Concertgebouw, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_087, name: Rudolfinum, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_092, name: Teatr Wielki, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_099, name: Palau de les Arts, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_103, name: Symphony Hall Boston, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 14.04.12_120, name: Meistersingerhalle Nürnberg, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

@@ -1,0 +1,87 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 20.02.04
+edition: "01"
+gruppe: "20"
+untergruppe: "20.02"
+frage: Nenne eine klassische Jagd- oder Hütehundrasse.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 20 Tiere & Tierwelt - prosirena verzija.xlsx#20.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne eine klassische Jagd- oder Hütehundrasse.
+antworten:
+  - { code: 20.02.04_008, name: Dackel, aliase: [ Teckel, Dachshund ], pv_monat: 12195, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_011, name: Labrador Retriever, aliase: [ Labrador ], pv_monat: 10500, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_016, name: Rhodesian Ridgeback, aliase: [], pv_monat: 9360, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_012, name: Golden Retriever, aliase: [], pv_monat: 9240, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_019, name: Deutscher Schäferhund, aliase: [ Schäferhund ], pv_monat: 8010, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_018, name: Australian Shepherd, aliase: [], pv_monat: 7995, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_020, name: Belgischer Schäferhund, aliase: [], pv_monat: 7305, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_017, name: Border Collie, aliase: [], pv_monat: 6975, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_060, name: Jack Russell Terrier, aliase: [], pv_monat: 5790, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.04_003, name: Weimaraner, aliase: [], pv_monat: 4875, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_021, name: Australian Cattle Dog, aliase: [], pv_monat: 4380, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_009, name: Basset Hound, aliase: [], pv_monat: 4005, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_057, name: Windhund, aliase: [], pv_monat: 3435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.04_013, name: Kleiner Münsterländer, aliase: [], pv_monat: 3240, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_038, name: Parson Russell Terrier, aliase: [], pv_monat: 3180, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_002, name: Deutsch Kurzhaar, aliase: [], pv_monat: 2910, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_036, name: Flat Coated Retriever, aliase: [], pv_monat: 2730, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_044, name: Beauceron, aliase: [], pv_monat: 2730, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_001, name: Deutsch Drahthaar, aliase: [], pv_monat: 2625, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_022, name: Shetland Sheepdog, aliase: [], pv_monat: 2580, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_010, name: Cocker Spaniel, aliase: [], pv_monat: 2535, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_056, name: Terrier, aliase: [], pv_monat: 2505, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.04_032, name: Bayerischer Gebirgsschweißhund, aliase: [], pv_monat: 2490, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_042, name: Australian Kelpie, aliase: [], pv_monat: 2370, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_037, name: Foxterrier, aliase: [], pv_monat: 2175, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_049, name: Weißer Schweizer Schäferhund, aliase: [], artikel: Berger Blanc Suisse, pv_monat: 2085, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_027, name: Briard, aliase: [], pv_monat: 2055, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_014, name: Großer Münsterländer, aliase: [], pv_monat: 1965, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_004, name: English Pointer, aliase: [], pv_monat: 1860, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_024, name: Altdeutscher Hütehund, aliase: [], artikel: Altdeutsche Hütehunde, pv_monat: 1860, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 20.02.04_029, name: Deutscher Jagdterrier, aliase: [], pv_monat: 1770, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_040, name: Bobtail, aliase: [ Old English Sheepdog ], pv_monat: 1740, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_030, name: Deutscher Wachtelhund, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_035, name: English Springer Spaniel, aliase: [], pv_monat: 1695, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_050, name: Holländischer Schäferhund, aliase: [], artikel: Hollandse Herdershond, pv_monat: 1635, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_026, name: Kuvasz, aliase: [], pv_monat: 1530, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_046, name: Mudi, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_041, name: Bearded Collie, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_031, name: Hannoverscher Schweißhund, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_005, name: English Setter, aliase: [], pv_monat: 1365, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_025, name: Puli, aliase: [], pv_monat: 1245, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 20.02.04_055, name: Retriever, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.04_033, name: Bracke, aliase: [ Deutsche Bracke ], artikel: Deutsche Bracke, pv_monat: 915, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 20.02.04_028, name: Deutsch Langhaar, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_048, name: Komondor, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_052, name: Spaniel, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.04_045, name: Berger des Pyrénées, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_034, name: Gordon Setter, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_053, name: Setter, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.02.04_051, name: Schapendoes, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.02.04_006, name: Irish Setter, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.04_007, name: Beagle, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.04_015, name: Magyar Vizsla, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.04_023, name: Collie, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.04_039, name: Bloodhound, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.04_043, name: Welsh Corgi, aliase: [ Corgi ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.04_047, name: Pumi, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.02.04_054, name: Pointer, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.04_058, name: Whippet, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.04_059, name: Greyhound, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 20.02.04_061, name: Münsterländer, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

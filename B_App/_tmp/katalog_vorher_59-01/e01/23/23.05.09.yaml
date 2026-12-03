@@ -1,0 +1,74 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 23.05.09
+edition: "01"
+gruppe: "23"
+untergruppe: "23.05"
+frage: Nenne ein Bauwerk der Römer in Deutschland oder Europa.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 23 Politik & Geschichte - prosirena verzija.xlsx#23.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne ein Bauwerk der Römer in Deutschland oder Europa.
+antworten:
+  - { code: 23.05.09_002, name: Kolosseum, aliase: [], pv_monat: 16545, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.09_037, name: Engelsburg, aliase: [], pv_monat: 9600, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.09_004, name: Forum Romanum, aliase: [], pv_monat: 6510, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.09_005, name: Circus Maximus, aliase: [], pv_monat: 5715, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.09_001, name: Porta Nigra, aliase: [], pv_monat: 5535, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.09_010, name: Hadrianswall, aliase: [], pv_monat: 5010, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.09_011, name: Pont du Gard, aliase: [], pv_monat: 3540, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.09_038, name: Via Appia, aliase: [], pv_monat: 2970, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.09_024, name: Caracalla-Thermen, aliase: [], pv_monat: 2835, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.09_013, name: Arena von Verona, aliase: [], pv_monat: 2715, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.09_048, name: Domus Aurea, aliase: [], pv_monat: 2565, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.09_025, name: Trajanssäule, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.09_027, name: Konstantinsbogen, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.09_016, name: Diokletianpalast, aliase: [], artikel: Diokletianspalast, pv_monat: 1770, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.09_003, name: Pantheon, aliase: [], pv_monat: 1485, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.09_028, name: Ara Pacis, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.09_026, name: Titusbogen, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.09_045, name: Herkulesturm, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.09_029, name: Diokletiansthermen, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.09_041, name: Antoninuswall, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.09_012, name: Aquädukt von Segovia, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.09_023, name: Maison Carrée, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.09_019, name: Römisches Theater Mainz, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.09_043, name: Igeler Säule, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.09_007, name: Barbarathermen, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 23.05.09_046, name: Brücke von Alcántara, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.09_006, name: Kaiserthermen Trier, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 23.05.09_008, name: Römische Brücke Trier, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 23.05.09_009, name: Limes, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.05.09_014, name: Arena von Nîmes, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 23.05.09_015, name: Amphitheater von Pula, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 23.05.09_017, name: Römerbrücke Regensburg, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 23.05.09_018, name: Porta Praetoria Regensburg, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 23.05.09_020, name: Römerstadt Carnuntum, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 23.05.09_021, name: Aquädukt von Köln, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 23.05.09_022, name: Römisches Theater Orange, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 23.05.09_030, name: Augsburger Römermauer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 23.05.09_031, name: Römisches Theater Augusta Raurica, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 23.05.09_032, name: Römerbrücke Salamanca, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 23.05.09_033, name: Römische Brücke Córdoba, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 23.05.09_034, name: Saalburg, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.05.09_035, name: Konstantinbasilika Trier, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 23.05.09_036, name: Amphitheater Trier, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 23.05.09_039, name: Arena von Arles, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 23.05.09_040, name: Römische Bäder Bath, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 23.05.09_042, name: Heidentor Carnuntum, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 23.05.09_044, name: Römerturm Köln, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 23.05.09_047, name: Römisches Theater Mérida, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }

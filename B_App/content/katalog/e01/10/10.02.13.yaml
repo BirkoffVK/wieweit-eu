@@ -1,0 +1,156 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 10.02.13
+edition: "01"
+gruppe: "10"
+untergruppe: "10.02"
+frage: Nenne eine bekannte Automarke.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 10 Auto, Technik & Elektronik - prosirena verzija.xlsx#10.02
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne eine bekannte Automarke.
+entstanden:
+  aus: 10.02.01
+  prolaz: p1
+antworten:
+  - { code: 10.02.13_003, name: BMW, aliase: [], pv_monat: 17025, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_016, name: Cupra, aliase: [], pv_monat: 16800, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_005, name: Opel, aliase: [], pv_monat: 14550, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_029, name: Jaguar, aliase: [], pv_monat: 14310, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_002, name: Mercedes-Benz, aliase: [ Mercedes, Benz ], pv_monat: 13890, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_091, name: Geely, aliase: [], pv_monat: 13770, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_024, name: Porsche, aliase: [], pv_monat: 12630, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_001, name: Volkswagen, aliase: [ VW ], pv_monat: 11355, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_034, name: Polestar, aliase: [], pv_monat: 11220, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_065, name: Xpeng, aliase: [], pv_monat: 11115, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_004, name: Audi, aliase: [], pv_monat: 11025, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_041, name: Ferrari, aliase: [], pv_monat: 10890, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 10.02.13_042, name: Lamborghini, aliase: [], pv_monat: 9765, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_070, name: Leapmotor, aliase: [], pv_monat: 9180, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_045, name: Bugatti, aliase: [], pv_monat: 8700, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_080, name: MAN, aliase: [], pv_monat: 8385, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_076, name: Wartburg, aliase: [], pv_monat: 8340, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_011, name: Renault, aliase: [], pv_monat: 8160, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_086, name: Wolga, aliase: [], pv_monat: 8070, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_008, name: Toyota, aliase: [], pv_monat: 7800, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_006, name: Ford, aliase: [], pv_monat: 7050, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_050, name: DS Automobiles, aliase: [], pv_monat: 6570, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_035, name: BYD, aliase: [], pv_monat: 5835, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 10.02.13_015, name: Seat, aliase: [], pv_monat: 5790, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_043, name: Aston Martin, aliase: [], pv_monat: 5730, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_031, name: Alfa Romeo, aliase: [], pv_monat: 5445, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_094, name: Zeekr, aliase: [], pv_monat: 5430, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_012, name: Peugeot, aliase: [], pv_monat: 5235, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_039, name: Maserati, aliase: [], pv_monat: 5220, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_018, name: Mazda, aliase: [], pv_monat: 5130, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_079, name: Iveco, aliase: [], pv_monat: 5025, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_040, name: Bentley, aliase: [], pv_monat: 4800, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_020, name: Honda, aliase: [], pv_monat: 4755, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_013, name: Citroën, aliase: [], pv_monat: 4695, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_019, name: Nissan, aliase: [], pv_monat: 4245, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_028, name: Land Rover, aliase: [], pv_monat: 4200, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_032, name: Subaru, aliase: [], pv_monat: 4185, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_120, name: Ineos, aliase: [], pv_monat: 4080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_048, name: Lancia, aliase: [], pv_monat: 4065, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_104, name: Borgward, aliase: [], pv_monat: 4005, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_090, name: Proton, aliase: [], pv_monat: 3960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_108, name: Goggomobil, aliase: [], pv_monat: 3960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_111, name: Austin, aliase: [], pv_monat: 3885, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_030, name: Lexus, aliase: [], pv_monat: 3825, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_053, name: Cadillac, aliase: [], pv_monat: 3795, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_106, name: DKW, aliase: [], pv_monat: 3765, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_107, name: Horch, aliase: [], pv_monat: 3465, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_082, name: Hummer, aliase: [], pv_monat: 3420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_052, name: Chevrolet, aliase: [], pv_monat: 3315, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_027, name: Jeep, aliase: [], pv_monat: 3300, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_072, name: VinFast, aliase: [], artikel: Vinfast, pv_monat: 3300, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_058, name: Saab, aliase: [], pv_monat: 3240, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_037, name: Chrysler, aliase: [], pv_monat: 3165, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_109, name: Simca, aliase: [], pv_monat: 3150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_021, name: Suzuki, aliase: [], pv_monat: 3135, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_038, name: Dodge, aliase: [], pv_monat: 2760, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_061, name: SsangYong, aliase: [], artikel: KG Mobility, pv_monat: 2700, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_049, name: Abarth, aliase: [], pv_monat: 2610, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_066, name: Lynk & Co, aliase: [], pv_monat: 2580, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_103, name: Rivian, aliase: [], pv_monat: 2565, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_057, name: Buick, aliase: [], pv_monat: 2505, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_085, name: Moskwitsch, aliase: [], pv_monat: 2355, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_060, name: Isuzu, aliase: [], pv_monat: 2280, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_116, name: Plymouth, aliase: [], pv_monat: 2055, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_022, name: Mitsubishi, aliase: [], pv_monat: 1905, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_097, name: Datsun, aliase: [], pv_monat: 1680, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_117, name: Oldsmobile, aliase: [], pv_monat: 1620, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_063, name: Infiniti, aliase: [], pv_monat: 1560, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_126, name: Togg, aliase: [], pv_monat: 1530, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_059, name: Daihatsu, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_098, name: Acura, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_088, name: Zastava, aliase: [ Yugo ], pv_monat: 1200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_009, name: Hyundai, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_123, name: TVR, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_115, name: Daewoo, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_093, name: Hongqi, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_071, name: Aiways, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.13_007, name: Skoda, aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.13_010, name: Kia, aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.13_014, name: Fiat, aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.13_017, name: Dacia, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.13_023, name: Mini, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.13_025, name: Volvo, aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.13_026, name: Tesla, aliase: [], pv_monat: 9000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.13_033, name: Smart, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.13_036, name: MG, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.13_044, name: Rolls-Royce, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.13_046, name: McLaren, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.13_047, name: Lotus, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.13_051, name: Alpine, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.13_054, name: Lincoln, aliase: [], pv_monat: 1200, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.13_055, name: GMC, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.13_056, name: RAM, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.13_062, name: Genesis, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.13_064, name: Nio, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.13_067, name: Ora, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.13_068, name: Wey, aliase: [], pv_monat: 150, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.13_069, name: GWM, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.13_073, name: Maxus, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.13_074, name: Lada, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.13_075, name: Trabant, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.13_077, name: Maybach, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.13_078, name: Alpina, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.13_081, name: Rover, aliase: [], pv_monat: 1200, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_083, name: Pontiac, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_084, name: Tata, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_087, name: UAZ, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_089, name: Tatra, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_092, name: Chery, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_095, name: Mahindra, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_096, name: Holden, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_099, name: Koenigsegg, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_100, name: Pagani, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_101, name: Rimac, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_102, name: Lucid, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_105, name: NSU, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_110, name: Talbot, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_112, name: Morris, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_113, name: Triumph, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_114, name: Vauxhall, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_118, name: Mercury, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_119, name: DeLorean, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_121, name: Morgan, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_122, name: Caterham, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_124, name: Wiesmann, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_125, name: Spyker, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 10.02.13_127, name: Fisker, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

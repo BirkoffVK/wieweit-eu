@@ -1,0 +1,75 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 02.05.08
+edition: "01"
+gruppe: "02"
+untergruppe: "02.05"
+frage: Nenne einen bekannten Vulkan in Europa.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 02 DACH-Nachbarn & Europa - prosirena verzija.xlsx#02.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 6
+frage_quelle: Nenne einen bekannten Vulkan in Europa.
+antworten:
+  - { code: 02.05.08_001, name: Ätna, aliase: [ Atna ], pv_monat: 14535, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.08_002, name: Vesuv, aliase: [], pv_monat: 13095, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.08_006, name: Teide, aliase: [], pv_monat: 10980, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.08_003, name: Stromboli, aliase: [], pv_monat: 7995, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.08_005, name: Santorin, aliase: [ Santorini, Thira ], pv_monat: 7470, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.05.08_009, name: Eyjafjallajökull, aliase: [ Eyjafjallajokull ], pv_monat: 2280, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.05.08_021, name: Nisyros, aliase: [], pv_monat: 2145, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.08_004, name: Vulcano, aliase: [], pv_monat: 1740, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.08_008, name: Katla, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.08_007, name: Hekla, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.08_016, name: Snæfellsjökull, aliase: [ Snaefellsjoekull, Snaefellsjokull ], pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.08_012, name: Krafla, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.08_010, name: Grímsvötn, aliase: [ Grimsvotn ], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.08_013, name: Askja, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.08_020, name: Nea Kameni, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.08_022, name: Methana, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.08_011, name: Bárðarbunga, aliase: [ Bardarbunga ], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.05.08_014, name: Fagradalsfjall, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.05.08_015, name: Laki, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.05.08_017, name: Beerenberg, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.05.08_018, name: Campi Flegrei, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.05.08_019, name: Monte Epomeo, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 02.05.08_023, name: Cumbre Vieja, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.08_024, name: Tajogaite, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.08_025, name: Timanfaya, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.08_026, name: Pico (Azoren), aliase: [ Pico ], pv_monat: null, status: Aktivno }
+  - { code: 02.05.08_027, name: Sete Cidades, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.08_028, name: Furnas, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.08_029, name: Capelinhos, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.08_030, name: Öræfajökull, aliase: [ Oeraefajoekull, Oraefajokull ], pv_monat: null, status: Aktivno }
+  - { code: 02.05.08_031, name: Hengill, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.08_032, name: Torfajökull, aliase: [ Torfajokull ], pv_monat: null, status: Aktivno }
+  - { code: 02.05.08_033, name: Eldfell, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.08_034, name: Surtsey, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.08_035, name: Viti, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.08_036, name: Monte Amiata, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.08_037, name: Monte Vulture, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.08_038, name: Roccamonfina, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.08_039, name: Pantelleria, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.08_040, name: Marsili, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.08_041, name: Milos, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.08_042, name: Puy de Dôme, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.08_043, name: Puy de Sancy, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.08_044, name: Plomb du Cantal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.08_045, name: Laacher See, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.08_046, name: Kaiserstuhl, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.08_047, name: Vogelsberg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.08_048, name: Hoher Meißner, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.05.08_049, name: Elbrus, aliase: [], pv_monat: null, status: Aktivno }

@@ -1,0 +1,91 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 07.01.02
+edition: "01"
+gruppe: "07"
+untergruppe: "07.01"
+frage: Nenne einen Beruf rund um den Innenausbau.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 07 Berufe & Arbeitswelt - prosirena verzija.xlsx#07.01
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 5
+frage_quelle: Nenne einen Beruf rund um den Innenausbau.
+antworten:
+  - { code: 07.01.02_006, name: Tischler, aliase: [ Schreiner, Schreinerin ], pv_monat: 1815, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.01.02_046, name: Bautischler, aliase: [], artikel: Tischler, pv_monat: 1815, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.01.02_009, name: Stuckateur, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.01.02_013, name: Innenarchitekt, aliase: [], artikel: Innenarchitektur, pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.01.02_003, name: Maler und Lackierer, aliase: [ Maler, Lackierer ], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.01.02_048, name: Restaurator, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.01.02_036, name: Elektroinstallateur, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.01.02_061, name: Elektriker, aliase: [], artikel: Elektroinstallateur, pv_monat: 555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.01.02_007, name: Elektroniker, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.01.02_008, name: "Anlagenmechaniker für Sanitär-, Heizungs- und Klimatechnik", aliase: [ Anlagenmechaniker fuer Sanitaer-, Heizungs- und Klimatechnik, SHK-Anlagenmechaniker, Klempner, Installateur, Heizungsbauer, Anlagenmechaniker fur Sanitar- ], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.01.02_010, name: Raumausstatter, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 07.01.02_057, name: Metallbauer, aliase: [], artikel: Metallbau, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.01.02_020, name: Ofen- und Luftheizungsbauer, aliase: [], artikel: Ofenbauer, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.01.02_041, name: Ofensetzer, aliase: [], artikel: Ofenbauer, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.01.02_021, name: Gebäudereiniger, aliase: [ Gebaudereiniger ], pv_monat: 240, pv_quelle: wiki, status: Neaktivno }
+  - { code: 07.01.02_058, name: Kunstschmied, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.01.02_002, name: Fliesenleger, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.01.02_012, name: Glaser, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.01.02_032, name: Polsterer, aliase: [], artikel: Polstern, pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.01.02_049, name: Vergolder, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.01.02_055, name: Bautechniker, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.01.02_014, name: Tapezierer, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.01.02_062, name: Sanitärinstallateur, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.01.02_001, name: Trockenbaumonteur, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.01.02_004, name: Bodenleger, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.01.02_011, name: Estrichleger, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 07.01.02_039, name: Kälteanlagenbauer, aliase: [ Kalteanlagenbauer ], artikel: Mechatroniker für Kältetechnik, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.01.02_050, name: Kirchenmaler, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.01.02_025, name: Ausbaufacharbeiter, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.01.02_056, name: Aufzugsmonteur, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.01.02_019, name: Fachkraft für Holz- und Bautenschutzarbeiten, aliase: [ Fachkraft fur Holz- und Bautenschutzarbeiten ], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.01.02_034, name: Lichtplaner, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.01.02_005, name: Parkettleger, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.02_015, name: Küchenmonteur, aliase: [ Kuchenmonteur ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.02_016, name: Schreiner, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 07.01.02_017, name: Möbelmonteur, aliase: [ Mobelmonteur ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.02_018, name: Putzer, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.01.02_022, name: Montagetischler, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.02_023, name: Akustikbauer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.02_024, name: Trockenbauer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.02_026, name: Treppenbauer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.02_027, name: Türenmonteur, aliase: [ Turenmonteur ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.02_028, name: Fenstermonteur, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.02_029, name: Rollladen- und Sonnenschutzmechatroniker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.02_030, name: Messebauer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.02_031, name: Ladenbauer, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.01.02_033, name: Dekorateur, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.01.02_035, name: Smart-Home-Techniker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.02_037, name: Lüftungsbauer, aliase: [ Luftungsbauer ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.02_038, name: Klimatechniker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.02_040, name: Kaminbauer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.02_042, name: Mosaikleger, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.02_043, name: Terrazzoleger, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.02_044, name: Natursteinleger, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.02_045, name: Fugenabdichter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.02_047, name: Möbeltischler, aliase: [ Mobeltischler ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.02_051, name: Brandschutztechniker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.02_052, name: Schallschutztechniker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.02_053, name: Dämmstoffmonteur, aliase: [ Dammstoffmonteur ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.02_054, name: Bauleiter Innenausbau, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.02_059, name: Schlosser, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.01.02_060, name: Bodenbeschichter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.01.02_063, name: Teppichleger, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 07.01.02_064, name: Innenausbauer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 07.01.02_065, name: Gipser, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

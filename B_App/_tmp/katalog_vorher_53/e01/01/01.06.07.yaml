@@ -1,0 +1,72 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 01.06.07
+edition: "01"
+gruppe: "01"
+untergruppe: "01.06"
+frage: Nenne eine Stadt im Rhein-Neckar-Dreieck.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 01 Geografie Deutschlands - prosirena verzija.xlsx#01.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 5
+frage_quelle: Nenne eine Stadt im Rhein-Neckar-Dreieck.
+antworten:
+  - { code: 01.06.07_001, name: Mannheim, aliase: [], pv_monat: 26820, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.06.07_002, name: Heidelberg, aliase: [], pv_monat: 23865, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.06.07_009, name: Worms, aliase: [], pv_monat: 14970, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.06.07_008, name: Speyer, aliase: [], pv_monat: 14385, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.06.07_003, name: Ludwigshafen am Rhein, aliase: [], pv_monat: 14265, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.06.07_005, name: Weinheim, aliase: [], pv_monat: 7290, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.06.07_007, name: Frankenthal (Pfalz), aliase: [], pv_monat: 3930, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.06.07_014, name: Walldorf (Baden), aliase: [], artikel: Walldorf, pv_monat: 3750, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.06.07_010, name: Ladenburg, aliase: [], pv_monat: 3495, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.06.07_006, name: Viernheim, aliase: [], pv_monat: 3240, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.06.07_004, name: Schwetzingen, aliase: [], pv_monat: 3225, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.06.07_011, name: Leimen (Baden), aliase: [], pv_monat: 2310, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.06.07_015, name: Neckargemünd, aliase: [], pv_monat: 1815, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.06.07_013, name: Hockenheim, aliase: [], pv_monat: 1755, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.06.07_016, name: Schifferstadt, aliase: [], pv_monat: 1560, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.06.07_012, name: Eppelheim, aliase: [], pv_monat: 1455, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.06.07_017, name: Neustadt an der Weinstraße, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.07_018, name: Landau in der Pfalz, aliase: [ Landau ], pv_monat: null, status: Aktivno }
+  - { code: 01.06.07_019, name: Bensheim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.07_020, name: Lampertheim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.07_021, name: Heppenheim (Bergstraße), aliase: [ Heppenheim ], pv_monat: null, status: Aktivno }
+  - { code: 01.06.07_022, name: Bürstadt, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.07_023, name: Lorsch, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.07_024, name: Sinsheim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.07_025, name: Wiesloch, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.07_026, name: Schriesheim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.07_027, name: Hemsbach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.07_028, name: Sandhausen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.07_029, name: Brühl (Baden), aliase: [ Brühl ], pv_monat: null, status: Aktivno }
+  - { code: 01.06.07_030, name: Ketsch, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.07_031, name: Plankstadt, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.07_032, name: Oftersheim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.07_033, name: Ilvesheim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.07_034, name: Edingen-Neckarhausen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.07_035, name: Dossenheim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.07_036, name: Bad Dürkheim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.07_037, name: Grünstadt, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.07_038, name: Germersheim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.07_039, name: Wörth am Rhein, aliase: [ Wörth ], pv_monat: null, status: Aktivno }
+  - { code: 01.06.07_040, name: Maxdorf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.07_041, name: Limburgerhof, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.07_042, name: Mutterstadt, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.07_043, name: Böhl-Iggelheim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.07_044, name: Mosbach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.07_045, name: Eberbach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.06.07_046, name: Buchen (Odenwald), aliase: [ Buchen ], pv_monat: null, status: Aktivno }

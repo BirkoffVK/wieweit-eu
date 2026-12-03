@@ -1,0 +1,152 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 21.01.12
+edition: "01"
+gruppe: "21"
+untergruppe: "21.01"
+frage: Nenne ein Produkt, das aus Holz oder Bäumen hergestellt wird.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 21 Pflanzen, Blumen & Pilze - prosirena verzija.xlsx#21.01
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne ein Produkt, das aus Holz oder Bäumen hergestellt wird.
+entstanden:
+  aus: 21.01.07
+  prolaz: p1
+antworten:
+  - { code: 21.01.12_050, name: Birkenzucker, aliase: [ Xylit ], artikel: Xylit, pv_monat: 7545, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_033, name: Zimt, aliase: [], pv_monat: 6885, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_096, name: Palette, aliase: [ Europalette ], artikel: Europalette, pv_monat: 6795, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_121, name: Muskatnuss, aliase: [], artikel: Muskatnussbaum, pv_monat: 5970, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_043, name: Viskose, aliase: [], artikel: Viskosefaser, pv_monat: 5910, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_091, name: Gitarre, aliase: [], pv_monat: 5685, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_047, name: Weihrauch, aliase: [], pv_monat: 5310, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_093, name: Klavier, aliase: [], pv_monat: 5265, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_122, name: Lorbeerblatt, aliase: [], artikel: Echter Lorbeer, pv_monat: 5130, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_057, name: Chinin, aliase: [], pv_monat: 4725, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_034, name: Gummi arabicum, aliase: [], pv_monat: 4635, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 21.01.12_120, name: Gewürznelke, aliase: [], artikel: Gewürznelkenbaum, pv_monat: 4620, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_012, name: Ahornsirup, aliase: [], pv_monat: 4065, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_092, name: Geige, aliase: [], artikel: Violine, pv_monat: 3990, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_051, name: Arganöl, aliase: [], pv_monat: 3825, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_004, name: Papier, aliase: [], pv_monat: 3225, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_029, name: Olivenöl, aliase: [], pv_monat: 3195, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_048, name: Myrrhe, aliase: [], pv_monat: 3165, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_123, name: Weidenrinde, aliase: [], artikel: Weiden (Gattung), pv_monat: 3135, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_044, name: Cellulose, aliase: [], pv_monat: 3075, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_010, name: Kautschuk, aliase: [ Naturgummi, Naturkautschuk ], artikel: Naturkautschuk, pv_monat: 3060, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_031, name: Palmöl, aliase: [], pv_monat: 3060, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_028, name: Früchte, aliase: [], artikel: Frucht, pv_monat: 3045, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_042, name: MDF-Platte, aliase: [], artikel: Mitteldichte Holzfaserplatte, pv_monat: 3030, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_046, name: Kolophonium, aliase: [], pv_monat: 2970, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_035, name: Tannine, aliase: [], pv_monat: 2955, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 21.01.12_075, name: Dachstuhl, aliase: [], pv_monat: 2880, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_060, name: Kokosnuss, aliase: [], artikel: Kokospalme, pv_monat: 2850, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_061, name: Kakao, aliase: [], pv_monat: 2820, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_080, name: Bleistift, aliase: [], pv_monat: 2820, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_001, name: Holz, aliase: [], pv_monat: 2640, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_063, name: Streichhölzer, aliase: [], artikel: Streichholz, pv_monat: 2370, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_032, name: Kakaobutter, aliase: [], pv_monat: 2280, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_045, name: Lignin, aliase: [], pv_monat: 2265, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_110, name: Buch, aliase: [], pv_monat: 2040, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_008, name: Harz, aliase: [ Baumharz ], artikel: Harz (Material), pv_monat: 1995, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 21.01.12_009, name: Baumharz, aliase: [], artikel: Harz (Material), pv_monat: 1995, pv_quelle: wiki, status: Neaktivno }
+  - { code: 21.01.12_024, name: OSB-Platte, aliase: [], artikel: Grobspanplatte, pv_monat: 1995, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_014, name: Terpentin, aliase: [], pv_monat: 1950, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_059, name: Obst, aliase: [], pv_monat: 1860, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_022, name: Sperrholz, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_021, name: Furnier, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_007, name: Kork, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_052, name: Sheabutter, aliase: [], artikel: Karitébaum, pv_monat: 1590, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_023, name: Spanplatte, aliase: [], pv_monat: 1560, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_030, name: Kokosöl, aliase: [], pv_monat: 1560, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_015, name: Holzkohle, aliase: [], pv_monat: 1530, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_036, name: Ätherische Öle, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_106, name: Bahnschwelle, aliase: [ Eisenbahnschwelle ], artikel: Schwelle (Bahn), pv_monat: 1335, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_117, name: Zellophan, aliase: [ Cellophan ], artikel: Cellulosehydrat, pv_monat: 1335, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_054, name: Teebaumöl, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_062, name: Toilettenpapier, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_112, name: Briefumschlag, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_013, name: Birkenwasser, aliase: [], artikel: Birkensaft, pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_105, name: Holzschuh, aliase: [ Clogs ], pv_monat: 990, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_116, name: Kaffeefilter, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_072, name: Tür, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_025, name: Parkett, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_084, name: Essstäbchen, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_003, name: Brennholz, aliase: [ Kaminholz ], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_006, name: Zellstoff, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_026, name: Kaminholz, aliase: [], artikel: Brennholz, pv_monat: 780, pv_quelle: wiki, status: Neaktivno }
+  - { code: 21.01.12_073, name: Treppe, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_070, name: Bett, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_037, name: Hackschnitzel, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_077, name: Blockhaus, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_099, name: Kanu, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_094, name: Fass, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_019, name: Rindenmulch, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_103, name: Sarg, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_041, name: Laminat, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_064, name: Möbel, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_098, name: Ruder, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_056, name: Birkenteer, aliase: [], artikel: Birkenpech, pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_097, name: Boot, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_115, name: Bierdeckel, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_107, name: Taschentuch, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_067, name: Tisch, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_079, name: Zaun, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_016, name: Pellets, aliase: [], artikel: Pellet, pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_053, name: Eukalyptusöl, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_113, name: Tapete, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_100, name: Schlitten, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_101, name: Besen, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_074, name: Holzdielen, aliase: [ Dielen ], artikel: Dielenboden, pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_069, name: Schrank, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_002, name: Bauholz, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_005, name: Pappe, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_109, name: Serviette, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_040, name: Balken, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_083, name: Zahnstocher, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_085, name: Wäscheklammer, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_087, name: Bilderrahmen, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_108, name: Küchenrolle, aliase: [ Küchenpapier ], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_119, name: Kokosfaser, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_017, name: Holzspäne, aliase: [], artikel: Holzspan, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_086, name: Kleiderbügel, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_118, name: Holzwolle, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_076, name: Holzhaus, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_089, name: Bauklötze, aliase: [], artikel: Baukasten, pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_095, name: Kiste, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_114, name: Eierkarton, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_078, name: Gartenhaus, aliase: [], pv_monat: 135, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_081, name: Kochlöffel, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_090, name: Schaukelpferd, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_018, name: Sägemehl, aliase: [], artikel: Holzmehl, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_082, name: Schneidebrett, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_088, name: Holzspielzeug, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_104, name: Wiege, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_066, name: Zeitungspapier, aliase: [], artikel: Zeitungsdruckpapier, pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_039, name: Bretter, aliase: [], artikel: Gusti Bretter, pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.12_011, name: Naturgummi, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 21.01.12_020, name: Holzfasern, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.01.12_027, name: Nüsse, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 21.01.12_038, name: Holzbriketts, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.01.12_049, name: Latex, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 21.01.12_055, name: Kiefernnadelöl, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.01.12_058, name: Pech, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 21.01.12_065, name: Karton, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_068, name: Stuhl, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_071, name: Regal, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_102, name: Leiter, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 21.01.12_111, name: Heft, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

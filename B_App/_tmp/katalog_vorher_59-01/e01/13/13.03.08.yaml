@@ -1,0 +1,128 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 13.03.08
+edition: "01"
+gruppe: "13"
+untergruppe: "13.03"
+frage: Nenne ein Element aus einer Quizshow.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-28
+    spiel: de
+    tag: 43
+status_katalog: Spremno
+quelle: 13 Fernsehen, Film & Serien - prosirena verzija.xlsx#13.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne ein Element aus einer Quizshow.
+antworten:
+  - { code: 13.03.08_010, name: Moderator, aliase: [], pv_monat: 3390, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.03.08_083, name: Zeit, aliase: [], pv_monat: 3330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.03.08_075, name: Geld, aliase: [], pv_monat: 3045, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.03.08_047, name: Notar, aliase: [], pv_monat: 2415, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.03.08_067, name: Zonk, aliase: [], artikel: Geh aufs Ganze!, pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.03.08_080, name: Mikrofon, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.03.08_086, name: Glocke, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.03.08_045, name: Jäger, aliase: [], pv_monat: 945, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.03.08_081, name: Kamera, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.03.08_020, name: Multiple Choice, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.03.08_071, name: Frage, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.03.08_082, name: Showmaster, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.03.08_066, name: Sanduhr, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.03.08_077, name: Team, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.03.08_001, name: Joker, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.03.08_094, name: Jingle, aliase: [], pv_monat: 525, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.03.08_049, name: Halbfinale, aliase: [], artikel: K.-o.-System, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.03.08_062, name: Bühnenbild, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.03.08_003, name: Publikumsjoker, aliase: [], artikel: Quizsendung, pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.03.08_064, name: Gong, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.03.08_073, name: Gewinn, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.03.08_033, name: Auswahlfrage, aliase: [], artikel: Screening, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.03.08_009, name: Kandidat, aliase: [], pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.03.08_018, name: Countdown, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.03.08_085, name: Hupe, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.03.08_055, name: Jackpot, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.03.08_093, name: Sessel, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.03.08_065, name: Stoppuhr, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.03.08_058, name: Trophäe, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.03.08_084, name: Klingel, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.03.08_024, name: Publikum, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.03.08_089, name: Zuschauer, aliase: [], artikel: Publikum, pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.03.08_048, name: Vorrunde, aliase: [], artikel: Turnierform, pv_monat: 225, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.03.08_006, name: Buzzer, aliase: [], artikel: Summer (Elektrik), pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.03.08_016, name: Preisgeld, aliase: [], artikel: Preis (Gewinn), pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.03.08_061, name: Titelmelodie, aliase: [], artikel: Titelmusik, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.03.08_030, name: Gewinnstufe, aliase: [], artikel: Gewinnbaum, pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.03.08_002, name: Telefonjoker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.03.08_004, name: Fünfzig-fünfzig-Joker, aliase: [ 50:50-Joker ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.03.08_005, name: Zusatzjoker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.03.08_007, name: Quizfrage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.03.08_008, name: Antwortmöglichkeit, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.03.08_011, name: Punktestand, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.03.08_012, name: Runde, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.03.08_013, name: Finalrunde, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.03.08_014, name: Gewinnsumme, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.03.08_015, name: Hauptgewinn, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.03.08_017, name: Zeitlimit, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.03.08_019, name: Risikofrage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.03.08_021, name: Stichfrage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 13.03.08_022, name: Punkte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.03.08_023, name: Quizpult, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 13.03.08_025, name: Quizkarte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.03.08_026, name: Antwortknopf, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.03.08_027, name: Wissensfrage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.03.08_028, name: Rangliste, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.03.08_029, name: Highscore, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.03.08_031, name: Sicherheitsstufe, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.03.08_032, name: Millionenfrage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.03.08_034, name: Schnellraterunde, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.03.08_035, name: Schätzfrage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.03.08_036, name: Bildfrage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.03.08_037, name: Musikfrage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.03.08_038, name: Videofrage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.03.08_039, name: Bonusfrage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.03.08_040, name: Kategorie, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.03.08_041, name: Themengebiet, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.03.08_042, name: Publikumsabstimmung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.03.08_043, name: Rateteam, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.03.08_044, name: Jury, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.03.08_046, name: Quizmaster, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.03.08_050, name: Stechen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.03.08_051, name: Ausschlussverfahren, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.03.08_052, name: Punktekonto, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.03.08_053, name: Punktabzug, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.03.08_054, name: Zeitbonus, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.03.08_056, name: Sachpreis, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.03.08_057, name: Pokal, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.03.08_059, name: Applaus, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.03.08_060, name: Einspieler, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.03.08_063, name: Monitor, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.03.08_068, name: Umschlag, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.03.08_069, name: Glücksrad, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.03.08_070, name: Ratewand, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.03.08_072, name: Antwort, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 13.03.08_074, name: Preis, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 13.03.08_076, name: Spieler, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 13.03.08_078, name: Finale, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 13.03.08_079, name: Studio, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 13.03.08_087, name: Lösung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 13.03.08_088, name: Bonus, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 13.03.08_090, name: Gegner, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 13.03.08_091, name: Sieger, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 13.03.08_092, name: Verlierer, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 13.03.08_095, name: Mitspieler, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 13.03.08_096, name: Zusatzfrage, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 13.03.08_097, name: Hocker, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 13.03.08_098, name: Stuhl, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

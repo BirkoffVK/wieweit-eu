@@ -1,0 +1,101 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 05.01.04
+edition: "01"
+gruppe: "05"
+untergruppe: "05.01"
+frage: Was nimmt man für einen Ski- oder Winterurlaub mit?
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 05 Urlaub & Reisen - prosirena verzija.xlsx#05.01
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 9
+frage_quelle: Was nimmt man für einen Ski- oder Winterurlaub mit?
+antworten:
+  - { code: 05.01.04_018, name: Pullover, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.04_003, name: Ski, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.04_031, name: Thermosflasche, aliase: [], artikel: Isolierkanne, pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.04_022, name: Rucksack, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.04_023, name: Snowboard, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.04_010, name: Schal, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.04_009, name: Mütze, aliase: [ Mutze ], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.04_025, name: Schlittschuhe, aliase: [], artikel: Schlittschuh, pv_monat: 465, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.04_008, name: Handschuhe, aliase: [], artikel: Handschuh, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.04_019, name: Handwärmer, aliase: [ Handwarmer ], pv_monat: 420, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.01.04_020, name: Sonnencreme, aliase: [], artikel: Sonnenschutzmittel, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.04_030, name: Lawinenverschüttetensuchgerät, aliase: [ Lawinenverschuttetensuchgerat, LVS, LVS-Gerät, LVS-Gerat, Lawinenpiepser ], pv_monat: 240, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.01.04_012, name: Funktionswäsche, aliase: [ Funktionswasche ], artikel: Funktionstextilie, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.04_007, name: Skibrille, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.04_002, name: Skihose, aliase: [], artikel: Skianzug, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.04_027, name: Schneeanzug, aliase: [], artikel: Skianzug, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.04_029, name: Skipass, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.04_001, name: Skijacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.01.04_004, name: Skistöcke, aliase: [ Skistocke ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.01.04_005, name: Skischuhe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.01.04_006, name: Skihelm, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.01.04_011, name: Thermounterwäsche, aliase: [ Thermounterwasche ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.01.04_013, name: Wollsocken, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.01.04_014, name: Winterschuhe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.01.04_015, name: Schneestiefel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.01.04_016, name: Winterjacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.01.04_017, name: Fleecejacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.01.04_021, name: Lippenpflege, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.01.04_024, name: Snowboardschuhe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.01.04_026, name: Schneeschuhe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.01.04_028, name: Sturmhaube, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.01.04_032, name: Skisocken, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_033, name: Fäustlinge, aliase: [ Faustlinge ], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_034, name: Unterziehhandschuhe, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_035, name: Halswärmer, aliase: [ Halswarmer ], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_036, name: Buff, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_037, name: Stirnband, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_038, name: Sonnenbrille, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_039, name: Rückenprotektor, aliase: [ Ruckenprotektor ], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_040, name: Protektorweste, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_041, name: Skitasche, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_042, name: Skischuhtasche, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_043, name: Dachbox, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_044, name: Schneeketten, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_045, name: Eiskratzer, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_046, name: Handfeger, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_047, name: Badekleidung, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_048, name: Bademantel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_049, name: Saunatuch, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_050, name: Hausschuhe, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_051, name: Jogginghose, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_052, name: Strickpullover, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_053, name: Daunenjacke, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_054, name: Weste, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_055, name: Softshelljacke, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_056, name: Gamaschen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_057, name: Fußwärmer, aliase: [ Fusswarmer ], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_058, name: Kälteschutzcreme, aliase: [ Kalteschutzcreme ], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_059, name: Taschentücher, aliase: [ Taschentucher ], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_060, name: Erste-Hilfe-Set, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_061, name: Schmerzgel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_062, name: Magnesium, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_063, name: Müsliriegel, aliase: [ Musliriegel ], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_064, name: Flachmann, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_065, name: Schlitten, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_066, name: Rodelschlitten, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_067, name: Langlaufski, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_068, name: Tourenski, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_069, name: Steigfelle, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_070, name: Lawinenschaufel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_071, name: Lawinensonde, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_072, name: Wachs, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_073, name: Skiwachs, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_074, name: Imprägnierspray, aliase: [ Impragnierspray ], pv_monat: null, status: Aktivno }
+  - { code: 05.01.04_075, name: Schuhtrockner, aliase: [], pv_monat: null, status: Aktivno }

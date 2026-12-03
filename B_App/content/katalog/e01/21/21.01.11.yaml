@@ -1,0 +1,89 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 21.01.11
+edition: "01"
+gruppe: "21"
+untergruppe: "21.01"
+frage: Nenne einen Obstbaum.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 21 Pflanzen, Blumen & Pilze - prosirena verzija.xlsx#21.01
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne einen Obstbaum.
+entstanden:
+  aus: 21.01.04
+  prolaz: p1
+antworten:
+  - { code: 21.01.11_033, name: Eberesche, aliase: [ Vogelbeerbaum ], artikel: Vogelbeere, pv_monat: 11790, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.11_050, name: Avocadobaum, aliase: [], artikel: Avocado, pv_monat: 11010, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.11_058, name: Cashewbaum, aliase: [], pv_monat: 10410, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.11_022, name: Granatapfelbaum, aliase: [], artikel: Granatapfel, pv_monat: 10260, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.11_031, name: Kornelkirsche, aliase: [], pv_monat: 10110, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.11_017, name: Maulbeerbaum, aliase: [], artikel: Maulbeeren, pv_monat: 9630, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.11_030, name: Speierling, aliase: [], pv_monat: 7335, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.11_060, name: Elsbeere, aliase: [], pv_monat: 7335, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.11_032, name: Felsenbirne, aliase: [], artikel: Felsenbirnen, pv_monat: 6480, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.11_023, name: Olivenbaum, aliase: [], pv_monat: 5700, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.11_041, name: Indianerbanane, aliase: [ Pawpaw ], artikel: Dreilappige Papau, pv_monat: 5670, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.11_016, name: Mandelbaum, aliase: [], pv_monat: 5475, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.11_025, name: Orangenbaum, aliase: [], artikel: Orange (Frucht), pv_monat: 5370, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.11_015, name: Haselnussbaum, aliase: [], artikel: Baum-Hasel, pv_monat: 4830, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.11_053, name: Papayabaum, aliase: [], artikel: Papaya, pv_monat: 4800, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.11_034, name: Holunderbaum, aliase: [ Holunder ], artikel: Holunder, pv_monat: 4620, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 21.01.11_049, name: Mangobaum, aliase: [], artikel: Mango, pv_monat: 4560, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.11_011, name: Aprikosenbaum, aliase: [], artikel: Aprikose, pv_monat: 3855, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.11_024, name: Zitronenbaum, aliase: [], artikel: Zitrone, pv_monat: 3660, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.11_046, name: Loquat, aliase: [ Wollmispel ], artikel: Japanische Wollmispel, pv_monat: 3600, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.11_055, name: Guavenbaum, aliase: [], artikel: Echte Guave, pv_monat: 3180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.11_051, name: Kokospalme, aliase: [], pv_monat: 2850, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.11_056, name: Brotfruchtbaum, aliase: [], pv_monat: 2640, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.11_054, name: Litschibaum, aliase: [], pv_monat: 2550, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.11_006, name: Pflaumenbaum, aliase: [], artikel: Prunus, pv_monat: 2235, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.11_014, name: Walnussbaum, aliase: [], artikel: Walnüsse, pv_monat: 1950, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.11_010, name: Pfirsichbaum, aliase: [], artikel: Pfirsich, pv_monat: 1845, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.11_052, name: Dattelpalme, aliase: [], artikel: Dattelpalmen, pv_monat: 1710, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.01.11_040, name: Kriechenpflaume, aliase: [], artikel: Kriechen-Pflaume, pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.01.11_001, name: Apfelbaum, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 21.01.11_002, name: Birnbaum, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 21.01.11_003, name: Kirschbaum, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 21.01.11_004, name: Süßkirschbaum, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.01.11_005, name: Sauerkirschbaum, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.01.11_007, name: Zwetschgenbaum, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.01.11_008, name: Mirabellenbaum, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.01.11_009, name: Reneklodenbaum, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.01.11_012, name: Quittenbaum, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 21.01.11_013, name: Feigenbaum, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 21.01.11_018, name: Mispelbaum, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 21.01.11_019, name: Esskastanienbaum, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.01.11_020, name: Nektarinenbaum, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.01.11_021, name: Kaki-Baum, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.01.11_026, name: Mandarinenbaum, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.01.11_027, name: Kumquatbaum, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.01.11_028, name: Bergamottebaum, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 21.01.11_029, name: Pistazienbaum, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.01.11_035, name: Nashi-Birnbaum, aliase: [ Nashibaum ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.01.11_036, name: Weinbergpfirsichbaum, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.01.11_037, name: Schattenmorellenbaum, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.01.11_038, name: Kirschpflaumenbaum, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.01.11_039, name: Zibartenbaum, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.01.11_042, name: Limettenbaum, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.01.11_043, name: Grapefruitbaum, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.01.11_044, name: Clementinenbaum, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.01.11_045, name: Pampelmusenbaum, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.01.11_047, name: Bitterorangenbaum, aliase: [ Pomeranzenbaum ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.01.11_048, name: Nussbaum, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 21.01.11_057, name: Pekannussbaum, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 21.01.11_059, name: Macadamiabaum, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

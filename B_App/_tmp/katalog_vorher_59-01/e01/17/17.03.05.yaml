@@ -1,0 +1,90 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 17.03.05
+edition: "01"
+gruppe: "17"
+untergruppe: "17.03"
+frage: Nenne ein typisches Gebäck oder Gericht für die Osterzeit.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 17 Traditionen, Feste & Jahreszeiten - prosirena verzija.xlsx#17.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne ein typisches Gebäck oder Gericht für die Osterzeit.
+antworten:
+  - { code: 17.03.05_037, name: Kren, aliase: [ Meerrettich ], artikel: Meerrettich, pv_monat: 6480, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 17.03.05_041, name: Maultaschen, aliase: [], artikel: Maultasche, pv_monat: 4920, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.05_026, name: Karpfen, aliase: [], pv_monat: 4875, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.05_034, name: Forelle, aliase: [], pv_monat: 3600, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.05_062, name: Gugelhupf, aliase: [], pv_monat: 2595, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.03.05_056, name: Schinken, aliase: [], pv_monat: 1890, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.03.05_048, name: Käsekuchen, aliase: [], pv_monat: 1860, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.05_001, name: Osterlamm, aliase: [], artikel: Agnus Dei, pv_monat: 1665, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.05_059, name: Kartoffelsalat, aliase: [], pv_monat: 1530, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.03.05_060, name: Kuchen, aliase: [], pv_monat: 1485, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.03.05_032, name: Spargel, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.05_057, name: Lamm, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.03.05_038, name: Senfeier, aliase: [], artikel: Eier mit Senfsauce, pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.05_024, name: Grüne Soße, aliase: [], artikel: Grüne Sauce, pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.05_020, name: Gekochte Eier, aliase: [], artikel: Gekochtes Ei, pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.05_049, name: Marmorkuchen, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.05_004, name: Hefezopf, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.05_005, name: Hefekranz, aliase: [], artikel: Hefezopf, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.05_011, name: Möhrenkuchen, aliase: [], artikel: Rüeblitorte, pv_monat: 420, pv_quelle: wiki, status: Neaktivno }
+  - { code: 17.03.05_012, name: Karottenkuchen, aliase: [ Möhrenkuchen, Rüblikuchen, Rüeblitorte ], artikel: Rüeblitorte, pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.05_016, name: Eierlikörkuchen, aliase: [], artikel: Rührkuchen, pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.05_061, name: Zitronenkuchen, aliase: [], artikel: Rührkuchen, pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 17.03.05_050, name: Reindling, aliase: [], artikel: Reinling, pv_monat: 255, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.05_021, name: Eiersalat, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.05_031, name: Kaninchenbraten, aliase: [], artikel: Kaninchenfleisch, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.05_029, name: Colomba pasquale, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.05_046, name: Rhabarberkuchen, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.05_047, name: Erdbeerkuchen, aliase: [], artikel: Erdbeertorte, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.05_053, name: Kulitsch, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.05_055, name: Tsoureki, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.05_008, name: Osterpinze, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.05_002, name: Osterbrot, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.05_003, name: Osterzopf, aliase: [], artikel: Osterbrot, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.05_007, name: Osterfladen, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.05_025, name: Fischgericht, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.05_028, name: Paska, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 17.03.05_027, name: Schinken im Brotteig, aliase: [], artikel: Schinken in Brotteig, pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 17.03.05_006, name: Osterkranz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.03.05_009, name: Osterstriezel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.03.05_010, name: Osterkuchen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.03.05_013, name: Rüblikuchen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 17.03.05_014, name: Osterkekse, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 17.03.05_015, name: Osterplätzchen, aliase: [ Osterkekse ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.03.05_017, name: Quarkhasen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.03.05_018, name: Osterhasengebäck, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.03.05_019, name: Osterbrunch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 17.03.05_022, name: Lammbraten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.03.05_023, name: Gründonnerstagssuppe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 17.03.05_030, name: Lammkeule, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.03.05_033, name: Spinat mit Ei, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.03.05_035, name: Lachs, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 17.03.05_036, name: Osterschinken, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.03.05_039, name: Bärlauchsuppe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.03.05_040, name: Bärlauchpesto, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.03.05_042, name: Osterbrioche, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.03.05_043, name: Hefehasen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.03.05_044, name: Osterküchlein, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.03.05_045, name: Eierlikörtorte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.03.05_051, name: Kärntner Reindling, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.03.05_052, name: Pinca, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.03.05_054, name: Hot Cross Buns, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 17.03.05_058, name: Fisch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 17.03.05_063, name: Zuckerlamm, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 17.03.05_064, name: Neunkräutersuppe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

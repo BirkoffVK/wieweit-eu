@@ -4,7 +4,11 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { AdminKontext, gemerktesSpiel, rpc, sb, spielMerken, type AdminIch, type AdminStand } from "@/lib/admin";
 import Shell from "./Shell";
-import { PSEUDO, spracheBereit, spracheSetzen, t, uiGespeichert, uiSpracheSetzen } from "@web/lib/texte";
+import { adminTexte, PSEUDO, spracheBereit, spracheSetzen, t, uiGespeichert, uiSpracheSetzen } from "@web/lib/texte";
+import deAdmin from "@web/texte-admin/de-DE.json";
+
+// 45-03j: tekstovi admina (admin.*) su odvojeni od igre – de-DE ugrađen, en-GB / hr-HR iz /daten/texte-admin/ (vorbereiten.mjs)
+adminTexte(deAdmin);
 
 type Phase =
   | { art: "laedt" }

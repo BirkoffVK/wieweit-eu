@@ -1,0 +1,97 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 05.01.02
+edition: "01"
+gruppe: "05"
+untergruppe: "05.01"
+frage: Was gehört unbedingt ins Handgepäck beim Fliegen?
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 05 Urlaub & Reisen - prosirena verzija.xlsx#05.01
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 9
+frage_quelle: Was gehört unbedingt ins Handgepäck beim Fliegen?
+antworten:
+  - { code: 05.01.02_005, name: Handy, aliase: [], artikel: Mobiltelefon, pv_monat: 4290, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.02_013, name: Brille, aliase: [], pv_monat: 3255, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.02_028, name: Kugelschreiber, aliase: [], pv_monat: 2265, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.01.02_016, name: Buch, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.02_010, name: Kreditkarte, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.02_018, name: Tablet, aliase: [], artikel: Tabletcomputer, pv_monat: 1650, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.02_012, name: Medikamente, aliase: [], artikel: Arzneimittel, pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.02_019, name: Laptop, aliase: [], artikel: Notebook, pv_monat: 1365, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.02_001, name: Reisepass, aliase: [], pv_monat: 1335, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.02_020, name: Schlüssel, aliase: [ Schlussel ], pv_monat: 1155, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.02_002, name: Personalausweis, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.02_011, name: Kopfhörer, aliase: [ Kopfhorer ], pv_monat: 945, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.02_014, name: Kontaktlinsen, aliase: [], artikel: Kontaktlinse, pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.02_009, name: Bargeld, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.02_026, name: Desinfektionsmittel, aliase: [], artikel: Desinfektion, pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.02_007, name: Powerbank, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.02_008, name: Geldbörse, aliase: [ Geldborse ], artikel: Geldbeutel, pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.02_031, name: Sonnenbrille, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.02_022, name: Wasserflasche, aliase: [], artikel: Flasche, pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.02_006, name: Ladegerät, aliase: [ Ladegerat ], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.02_004, name: Flugticket, aliase: [], artikel: Ticket (Luftfahrt), pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.02_003, name: Bordkarte, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.02_025, name: Ohrstöpsel, aliase: [ Ohrstopsel, Ohropax ], artikel: Ohrenstöpsel, pv_monat: 135, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.02_027, name: Feuchttücher, aliase: [ Feuchttucher ], artikel: Feuchttuch, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.02_024, name: Schlafmaske, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.02_023, name: Nackenkissen, aliase: [], artikel: Nackenhörnchen, pv_monat: 60, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.01.02_015, name: Taschentücher, aliase: [ Taschentucher ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.01.02_017, name: E-Reader, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.01.02_021, name: Snacks, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.01.02_029, name: Reisedokumente, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.01.02_030, name: Wertsachen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.01.02_032, name: Führerschein, aliase: [ Fuhrerschein ], pv_monat: null, status: Aktivno }
+  - { code: 05.01.02_033, name: Impfpass, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.02_034, name: Krankenversicherungskarte, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.02_035, name: Hotelbuchung, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.02_036, name: Visum, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.02_037, name: Kaugummi, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.02_038, name: Bonbons, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.02_039, name: Lippenbalsam, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.02_040, name: Handcreme, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.02_041, name: Zahnbürste, aliase: [ Zahnburste ], pv_monat: null, status: Aktivno }
+  - { code: 05.01.02_042, name: Zahnpasta, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.02_043, name: Deo-Roller, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.02_044, name: Parfümprobe, aliase: [ Parfumprobe ], pv_monat: null, status: Aktivno }
+  - { code: 05.01.02_045, name: Kulturbeutel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.02_046, name: Plastikbeutel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.02_047, name: Wechselkleidung, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.02_048, name: T-Shirt, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.02_049, name: Unterwäsche, aliase: [ Unterwasche ], pv_monat: null, status: Aktivno }
+  - { code: 05.01.02_050, name: Socken, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.02_051, name: Pullover, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.02_052, name: Schal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.02_053, name: Strickjacke, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.02_054, name: Kamera, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.02_055, name: Reiseadapter, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.02_056, name: USB-Kabel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.02_057, name: Smartwatch, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.02_058, name: Schmuck, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.02_059, name: Reiseführer, aliase: [ Reisefuhrer ], pv_monat: null, status: Aktivno }
+  - { code: 05.01.02_060, name: Zeitschrift, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.02_061, name: Notizbuch, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.02_062, name: Kartenspiel, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.02_063, name: Reiseapotheke, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.02_064, name: Nasenspray, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.02_065, name: Augentropfen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.02_066, name: Pflaster, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.02_067, name: Schmerztabletten, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.02_068, name: Kamm, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.02_069, name: Haargummi, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.01.02_070, name: Kofferanhänger, aliase: [ Kofferanhanger ], pv_monat: null, status: Aktivno }
+  - { code: 05.01.02_071, name: Geldgürtel, aliase: [ Geldgurtel ], pv_monat: null, status: Aktivno }

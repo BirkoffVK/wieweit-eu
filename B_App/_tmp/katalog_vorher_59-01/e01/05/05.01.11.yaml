@@ -1,0 +1,200 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 05.01.11
+edition: "01"
+gruppe: "05"
+untergruppe: "05.01"
+frage: Was packt man in den Koffer für eine Urlaubsreise?
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+status_katalog: Spremno
+quelle: 05 Urlaub & Reisen - prosirena verzija.xlsx#05.01
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Was packt man in den Koffer für eine Urlaubsreise?
+entstanden:
+  aus: 05.01.01
+  prolaz: p1
+antworten:
+  - { code: 05.01.11_001, name: Handy, aliase: [], artikel: Mobiltelefon, pv_monat: 4290, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_117, name: Uhr, aliase: [], pv_monat: 4200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_002, name: Bikini, aliase: [], pv_monat: 3300, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_038, name: Jeans, aliase: [], pv_monat: 3060, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_091, name: Geld, aliase: [], pv_monat: 3045, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_067, name: Brille, aliase: [], pv_monat: 2865, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_128, name: Seife, aliase: [], pv_monat: 2715, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_047, name: Parfüm, aliase: [ Parfum ], pv_monat: 2295, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_136, name: Taschenlampe, aliase: [], pv_monat: 2250, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_139, name: Kaugummi, aliase: [], pv_monat: 2250, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_124, name: Föhn, aliase: [ Fön, Haartrockner ], pv_monat: 2220, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_115, name: Krawatte, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_154, name: Kugelschreiber, aliase: [ Stift ], pv_monat: 2160, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_003, name: Buch, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_084, name: Kleidung, aliase: [], pv_monat: 1875, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_004, name: Unterwäsche, aliase: [ Unterwasche ], pv_monat: 1695, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_092, name: Tablet, aliase: [], artikel: Tabletcomputer, pv_monat: 1665, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_078, name: Kreditkarte, aliase: [], pv_monat: 1635, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_005, name: Medikamente, aliase: [], artikel: Arzneimittel, pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_006, name: Sneaker, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_093, name: Laptop, aliase: [], artikel: Notebook, pv_monat: 1365, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_066, name: Kartenspiel, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_007, name: Reisepass, aliase: [], pv_monat: 1335, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_008, name: Hut, aliase: [], pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_082, name: Führerschein, aliase: [ Fuhrerschein ], pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_009, name: Pullover, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.01.11_146, name: Wasserball, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_085, name: Schuhe, aliase: [], artikel: Schuh, pv_monat: 1185, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_010, name: Zahnpasta, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_088, name: Unterhose, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_087, name: Hose, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_171, name: Strumpfhose, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_011, name: Personalausweis, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_110, name: Strickjacke, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_155, name: Visum, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_081, name: Impfpass, aliase: [], artikel: Impfausweis, pv_monat: 1005, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_012, name: Zahnbürste, aliase: [ Zahnburste ], pv_monat: 945, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_065, name: Zeitschrift, aliase: [], pv_monat: 945, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_061, name: Kopfhörer, aliase: [ Kopfhorer ], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_079, name: Bargeld, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_151, name: Windeln, aliase: [], artikel: Windel, pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_161, name: Smartwatch, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_062, name: Kamera, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_102, name: Pyjama, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_068, name: Kontaktlinsen, aliase: [], artikel: Kontaktlinse, pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_113, name: Anzug, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_013, name: Schlafanzug, aliase: [], artikel: Pyjama, pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_040, name: Leggings, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_077, name: Desinfektionsmittel, aliase: [], artikel: Desinfektion, pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_116, name: Schmuck, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_152, name: Fernglas, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_050, name: Rasierer, aliase: [], artikel: Rasur, pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_056, name: Regenschirm, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_060, name: Powerbank, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_073, name: Waschmittel, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_140, name: Thermoskanne, aliase: [], artikel: Isolierkanne, pv_monat: 780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_149, name: Spielzeug, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_153, name: Tagebuch, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_109, name: Hoodie, aliase: [ Kapuzenpulli ], artikel: Kapuzenpullover, pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_035, name: Hemd, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_137, name: Taschenmesser, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_014, name: Shampoo, aliase: [], artikel: Haarwaschmittel, pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_041, name: Gürtel, aliase: [ Gurtel ], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_080, name: Geldbörse, aliase: [ Geldborse ], artikel: Geldbeutel, pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_100, name: Jacke, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_118, name: Schminke, aliase: [ Make-up ], pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_057, name: Rucksack, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_015, name: Sonnenbrille, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_016, name: Badehose, aliase: [], artikel: Badebekleidung, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_114, name: Abendkleid, aliase: [], artikel: Abendgarderobe, pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_017, name: Wasserflasche, aliase: [], artikel: Flasche, pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_018, name: Shorts, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_046, name: Deodorant, aliase: [ Deo ], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_097, name: Schal, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_098, name: Mütze, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_099, name: Handschuhe, aliase: [], artikel: Handschuh, pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_019, name: Flip-Flops, aliase: [], artikel: Flip-Flop, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_036, name: Bluse, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_150, name: Kuscheltier, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_162, name: Speicherkarte, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_164, name: Gummistiefel, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_020, name: Sonnencreme, aliase: [], artikel: Sonnenschutzmittel, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_037, name: Poloshirt, aliase: [], artikel: Polohemd, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_045, name: Kulturbeutel, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_021, name: Badeanzug, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_022, name: Ladegerät, aliase: [ Ladegerat ], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_049, name: Kamm, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_095, name: Sonnenmilch, aliase: [], artikel: Sonnenschutzmittel, pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_160, name: Steckdosenleiste, aliase: [ Mehrfachstecker ], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_023, name: Sandalen, aliase: [], artikel: Sandale, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_086, name: Kleid, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_096, name: Zahnseide, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_135, name: Fieberthermometer, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_024, name: Handtuch, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_106, name: Jogginghose, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_025, name: Duschgel, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_069, name: Ohropax, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_165, name: Neoprenanzug, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_121, name: Pinzette, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_059, name: Bauchtasche, aliase: [], artikel: Tasche, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_141, name: Schnorchel, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_156, name: Flugticket, aliase: [ Tickets ], artikel: Ticket (Luftfahrt), pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_044, name: Hausschuhe, aliase: [], artikel: Hausschuh, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_094, name: Haargummi, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_129, name: Rasierschaum, aliase: [], artikel: Rasiercreme, pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_158, name: EC-Karte, aliase: [ Bankkarte ], artikel: Bankkarte, pv_monat: 180, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_055, name: Regenjacke, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_107, name: Trainingsanzug, aliase: [], artikel: Sportanzug, pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_112, name: Unterhemd, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_122, name: Haarspray, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_076, name: Feuchttücher, aliase: [ Feuchttucher ], artikel: Feuchttuch, pv_monat: 135, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_048, name: Haarbürste, aliase: [ Haarburste ], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_063, name: Reiseadapter, aliase: [], artikel: Reisestecker, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_126, name: Bodylotion, aliase: [ Körperlotion ], artikel: Lotion, pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_143, name: Flossen, aliase: [ Schwimmflossen ], artikel: Schwimmflosse, pv_monat: 120, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_163, name: Ohrstöpsel, aliase: [], artikel: Ohrenstöpsel, pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_042, name: Badeschuhe, aliase: [], artikel: Badeschuh, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_105, name: Badelatschen, aliase: [], artikel: Badeschuh, pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_120, name: Nagelfeile, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_123, name: Haargel, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_145, name: Schwimmflügel, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_053, name: Mückenspray, aliase: [ Muckenspray ], artikel: Insektenschutz (Insektenabwehr), pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_070, name: Schlafmaske, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_119, name: Nagelschere, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_144, name: Luftmatratze, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_166, name: Skibrille, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_168, name: Skihose, aliase: [], artikel: Skianzug, pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_071, name: Nackenkissen, aliase: [], artikel: Nackenhörnchen, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.01.11_026, name: T-Shirts, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.01.11_027, name: Socken, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.01.11_028, name: Sommerkleid, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.01.11_029, name: Rock, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.01.11_030, name: Kappe, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.01.11_031, name: Strandtuch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.01.11_032, name: Reiseführer, aliase: [ Reisefuhrer ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 05.01.11_033, name: leichte Jacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.01.11_034, name: Top, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.01.11_039, name: Leinenhose, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.01.11_043, name: Wanderschuhe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.01.11_051, name: After-Sun-Lotion, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.01.11_052, name: Lippenpflege, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.01.11_054, name: Pflaster, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.01.11_058, name: Strandtasche, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.01.11_064, name: E-Reader, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.01.11_072, name: Wäschebeutel, aliase: [ Waschebeutel ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.01.11_074, name: Nähzeug, aliase: [ Nahzeug ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.01.11_075, name: Taschentücher, aliase: [ Taschentucher ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.01.11_083, name: Krankenversicherungskarte, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.01.11_089, name: BH, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_090, name: Ladekabel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_101, name: Winterjacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_103, name: Turnschuhe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_104, name: Sportschuhe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_108, name: Sportsachen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_111, name: Fleecejacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_125, name: Glätteisen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_127, name: Gesichtscreme, aliase: [ Creme ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_130, name: Tampons, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_131, name: Binden, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_132, name: Kondome, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_133, name: Reiseapotheke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_134, name: Kopfschmerztabletten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_138, name: Snacks, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_142, name: Taucherbrille, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_147, name: Sonnenhut, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_148, name: Strandmatte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_157, name: Reiseunterlagen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_159, name: Kofferschloss, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_167, name: Skihelm, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_169, name: Skijacke, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.01.11_170, name: Thermounterwäsche, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

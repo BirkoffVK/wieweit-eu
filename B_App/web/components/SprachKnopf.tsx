@@ -1,0 +1,73 @@
+"use client";
+// 45-03 (odluka Kresimira 1. 12. 2026): jezik sučelja u zaglavlju umjesto gumba teme – jezik se mijenja češće od teme.
+// Standardni pokazatelj: zastava + kratica jezika („🇭🇷 HR ▾“); kratica ga razlikuje od zastavica IGARA (SpielFlaggen).
+// Ispod je pravi <select> (nevidljiv) – izbornik i pristupačnost daje preglednik. Tema je u Fahrgastu (red ispod naslova).
+import { useEffect, useState } from "react";
+import { flagge } from "@/lib/liga";
+import { SERVER_AKTIV, profilLaden, sprachenEinstellen } from "@/lib/server";
+import { PSEUDO, aktuelleSprache, sprachGruppen, sprachKurz, sprachName, t, uiNeuMerken, uiSprache, uiSpracheSetzen } from "@/lib/texte";
+
+const BASISPFAD = process.env.NEXT_PUBLIC_WIEWEIT_BASEPATH ?? "";
+
+/** Jezici sučelja (de-DE + datoteke iz web/texte/, popis slaže build-data). */
+export function useSprachListe(): string[] {
+  const [liste, setListe] = useState<string[]>(["de-DE"]);
+  useEffect(() => {
+    fetch(`${BASISPFAD}/daten/texte/index.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => Array.isArray(j) && j.length && setListe(j))
+      .catch(() => {});
+  }, []);
+  return liste;
+}
+
+/** Novi jezik sučelja ("" = jezik igre): prvo u profil (inače bi ga useProfilSprachen pri učitavanju vratio), zatim ponovno učitavanje.
+ *  Ako spremanje ne uspije: oznaka uiNeu – igra ga upiše u profil pri sljedećem učitavanju (45-03c). */
+export async function spracheWaehlen(ui: string) {
+  if (SERVER_AKTIV) {
+    let gespeichert = false;
+    try {
+      const p = await profilLaden();
+      if (p) {
+        await sprachenEinstellen(ui || null, p.spiele ?? []);
+        gespeichert = true;
+      }
+    } catch {}
+    uiNeuMerken(!gespeichert);
+  }
+  uiSpracheSetzen(ui);
+}
+
+export default function SprachKnopf() {
+  const liste = useSprachListe();
+  const [laeuft, setLaeuft] = useState(false);
+  if (liste.length < 2) return null; // samo jedan jezik – nema izbora
+  const jetzt = uiSprache() === PSEUDO ? PSEUDO : aktuelleSprache();
+  return (
+    <label className="sprach-knopf" title={t("fahrgast.ui_sprache")}>
+      <span aria-hidden="true">
+        {jetzt === PSEUDO ? "[xx]" : `${flagge(jetzt)} ${sprachKurz(jetzt)}`} <span className="sprach-pfeil">▾</span>
+      </span>
+      <select
+        value={liste.includes(jetzt) ? jetzt : ""}
+        disabled={laeuft}
+        aria-label={t("fahrgast.ui_sprache")}
+        onChange={(e) => {
+          setLaeuft(true);
+          spracheWaehlen(e.target.value);
+        }}
+      >
+        {!liste.includes(jetzt) && <option value="">{jetzt}</option>}
+        {sprachGruppen(liste).map((g) => (
+          <optgroup key={g.titel} label={g.titel}>
+            {g.sprachen.map((s) => (
+              <option key={s} value={s}>
+                {flagge(s)} {sprachName(s)}
+              </option>
+            ))}
+          </optgroup>
+        ))}
+      </select>
+    </label>
+  );
+}

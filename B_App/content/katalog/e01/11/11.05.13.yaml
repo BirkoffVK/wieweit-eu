@@ -1,0 +1,197 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 11.05.13
+edition: "01"
+gruppe: "11"
+untergruppe: "11.05"
+frage: Nenne eine Krankheit.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 11 Gesundheit, Medizin & Körperpflege - prosirena verzija.xlsx#11.05
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne eine Krankheit.
+entstanden:
+  aus: 11.05.06
+  prolaz: p1
+antworten:
+  - { code: 11.05.13_090, name: Tuberkulose, aliase: [], pv_monat: 26370, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_134, name: Bipolare Störung, aliase: [], pv_monat: 24105, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_137, name: ADHS, aliase: [], artikel: Aufmerksamkeitsdefizit-/Hyperaktivitätsstörung, pv_monat: 21810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_103, name: Pest, aliase: [], pv_monat: 17610, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_133, name: Schizophrenie, aliase: [], pv_monat: 16335, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_070, name: Multiple Sklerose, aliase: [], pv_monat: 15360, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_104, name: Lepra, aliase: [], pv_monat: 14925, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_105, name: Syphilis, aliase: [], pv_monat: 14475, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_109, name: Gürtelrose, aliase: [], artikel: Herpes zoster, pv_monat: 13455, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_096, name: Typhus, aliase: [], pv_monat: 12675, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_110, name: Pfeiffersches Drüsenfieber, aliase: [], artikel: Pfeiffer-Drüsenfieber, pv_monat: 10815, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_091, name: Aids, aliase: [], artikel: AIDS, pv_monat: 10380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_150, name: Hand-Fuß-Mund-Krankheit, aliase: [], pv_monat: 10185, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_131, name: Zöliakie, aliase: [], pv_monat: 9765, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_113, name: Tollwut, aliase: [], pv_monat: 9285, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_106, name: Tripper, aliase: [ Gonorrhö ], artikel: Gonorrhoe, pv_monat: 9090, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_129, name: Morbus Crohn, aliase: [], pv_monat: 9075, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_100, name: Diphtherie, aliase: [], pv_monat: 9045, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_020, name: Depression, aliase: [], pv_monat: 8835, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_012, name: COPD, aliase: [], artikel: Chronisch obstruktive Lungenerkrankung, pv_monat: 8790, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_097, name: Pocken, aliase: [], pv_monat: 8625, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_063, name: Hämorrhoiden, aliase: [ Hamorrhoiden ], pv_monat: 8430, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_084, name: Masern, aliase: [], pv_monat: 8340, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_003, name: Diabetes mellitus, aliase: [ Diabetes, Zuckerkrankheit ], pv_monat: 8190, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_004, name: Typ-2-Diabetes, aliase: [], artikel: Diabetes mellitus, pv_monat: 8190, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_075, name: Altersdiabetes, aliase: [], artikel: Diabetes mellitus, pv_monat: 8190, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_143, name: Typ-1-Diabetes, aliase: [], artikel: Diabetes mellitus, pv_monat: 8190, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_071, name: Epilepsie, aliase: [], pv_monat: 7905, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_094, name: Leberzirrhose, aliase: [], pv_monat: 7875, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_051, name: Grüner Star, aliase: [ Gruner Star ], artikel: Glaukom, pv_monat: 7845, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_140, name: Mukoviszidose, aliase: [], pv_monat: 7665, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_005, name: Adipositas, aliase: [], pv_monat: 7485, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.05.13_089, name: Malaria, aliase: [], pv_monat: 7155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_148, name: Krätze, aliase: [], pv_monat: 7140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_101, name: Tetanus, aliase: [ Wundstarrkrampf ], pv_monat: 6840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_117, name: Hirnhautentzündung, aliase: [ Meningitis ], artikel: Meningitis, pv_monat: 6690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_123, name: Bauchspeicheldrüsenkrebs, aliase: [], pv_monat: 6690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_046, name: Gicht, aliase: [], pv_monat: 6390, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_086, name: Scharlach, aliase: [], pv_monat: 6375, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_098, name: Kinderlähmung, aliase: [ Polio ], artikel: Poliomyelitis, pv_monat: 6375, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_010, name: Schlaganfall, aliase: [], pv_monat: 6270, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_024, name: Alzheimer-Krankheit, aliase: [], pv_monat: 6180, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_157, name: Lungenembolie, aliase: [], pv_monat: 6105, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_120, name: Leukämie, aliase: [], pv_monat: 6060, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_055, name: Alkoholismus, aliase: [], artikel: Alkoholkrankheit, pv_monat: 5925, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_095, name: Cholera, aliase: [], pv_monat: 5820, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_050, name: Grauer Star, aliase: [], artikel: Katarakt (Medizin), pv_monat: 5760, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_130, name: Colitis ulcerosa, aliase: [], pv_monat: 5685, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_107, name: HIV, aliase: [], pv_monat: 5640, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_041, name: Herzinsuffizienz, aliase: [], pv_monat: 5625, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_042, name: Herzschwäche, aliase: [ Herzschwache ], artikel: Herzinsuffizienz, pv_monat: 5625, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_085, name: Windpocken, aliase: [], pv_monat: 5535, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_009, name: Herzinfarkt, aliase: [], pv_monat: 5250, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_045, name: Rheuma, aliase: [], pv_monat: 5205, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_162, name: Denguefieber, aliase: [ Dengue ], pv_monat: 5175, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_079, name: Lungenentzündung, aliase: [], pv_monat: 4845, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_088, name: Keuchhusten, aliase: [], pv_monat: 4815, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_016, name: Arthrose, aliase: [], pv_monat: 4755, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_066, name: Schuppenflechte, aliase: [], pv_monat: 4650, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_023, name: Demenz, aliase: [], pv_monat: 4620, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_015, name: Neurodermitis, aliase: [], artikel: Atopisches Ekzem, pv_monat: 4455, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_145, name: Rosazea, aliase: [], pv_monat: 4290, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_142, name: Blutarmut, aliase: [ Anämie ], artikel: Anämie, pv_monat: 4080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_074, name: Herzkrankheit, aliase: [], artikel: Herz, pv_monat: 3990, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_043, name: Vorhofflimmern, aliase: [], pv_monat: 3945, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_135, name: Magersucht, aliase: [], artikel: Anorexia nervosa, pv_monat: 3915, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_022, name: Migräne, aliase: [ Migrane ], pv_monat: 3840, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_047, name: Bandscheibenvorfall, aliase: [], pv_monat: 3825, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_065, name: Thrombose, aliase: [], pv_monat: 3540, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_156, name: Herzmuskelentzündung, aliase: [], artikel: Myokarditis, pv_monat: 3450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_038, name: Lungenkrebs, aliase: [], artikel: Bronchialkarzinom, pv_monat: 3420, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_039, name: Prostatakrebs, aliase: [], pv_monat: 3420, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_160, name: Pseudokrupp, aliase: [], pv_monat: 3390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_141, name: Bluterkrankheit, aliase: [ Hämophilie ], artikel: Hämophilie, pv_monat: 3330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_121, name: Lymphdrüsenkrebs, aliase: [ Lymphom ], artikel: Malignes Lymphom, pv_monat: 3300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_087, name: Mumps, aliase: [], pv_monat: 3195, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_001, name: Bluthochdruck, aliase: [ Hypertonie ], artikel: Arterielle Hypertonie, pv_monat: 3180, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_030, name: Schlafapnoe, aliase: [], artikel: Schlafapnoe-Syndrom, pv_monat: 3120, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 11.05.13_021, name: Angststörung, aliase: [ Angststorung ], pv_monat: 3075, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_007, name: Arteriosklerose, aliase: [], artikel: Atherosklerose, pv_monat: 3060, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_059, name: Gastritis, aliase: [], pv_monat: 3060, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_118, name: Nasennebenhöhlenentzündung, aliase: [ Sinusitis ], artikel: Sinusitis, pv_monat: 2925, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_037, name: Darmkrebs, aliase: [], artikel: Kolorektales Karzinom, pv_monat: 2895, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_017, name: Arthritis, aliase: [], pv_monat: 2850, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_092, name: Hepatitis, aliase: [], pv_monat: 2775, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_018, name: Osteoporose, aliase: [], pv_monat: 2760, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_153, name: Norovirus, aliase: [], pv_monat: 2760, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_036, name: Brustkrebs, aliase: [], pv_monat: 2670, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_112, name: FSME, aliase: [], artikel: Frühsommer-Meningoenzephalitis, pv_monat: 2670, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_076, name: Erkältung, aliase: [], pv_monat: 2580, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_093, name: Gelbsucht, aliase: [], artikel: Ikterus, pv_monat: 2550, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_163, name: Gelbfieber, aliase: [], pv_monat: 2505, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_011, name: Asthma, aliase: [], artikel: Asthma bronchiale, pv_monat: 2475, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_008, name: Koronare Herzkrankheit, aliase: [], pv_monat: 2445, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_048, name: Tinnitus, aliase: [], pv_monat: 2430, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_132, name: Laktoseintoleranz, aliase: [], pv_monat: 2370, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_159, name: Long Covid, aliase: [], artikel: Long COVID, pv_monat: 2370, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_025, name: Schilddrüsenunterfunktion, aliase: [ Schilddrusenunterfunktion ], artikel: Hypothyreose, pv_monat: 2355, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_057, name: Reizdarmsyndrom, aliase: [], pv_monat: 2340, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_034, name: Parodontitis, aliase: [], pv_monat: 2325, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_083, name: Magen-Darm-Grippe, aliase: [], artikel: Gastroenteritis, pv_monat: 2325, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_126, name: Gebärmutterhalskrebs, aliase: [], artikel: Zervixkarzinom, pv_monat: 2280, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_151, name: Ringelröteln, aliase: [], pv_monat: 2250, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_164, name: Legionärskrankheit, aliase: [ Legionellose ], artikel: Legionellose, pv_monat: 2190, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_027, name: Fettleber, aliase: [], pv_monat: 2175, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_080, name: Bronchitis, aliase: [], pv_monat: 2145, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_099, name: Röteln, aliase: [], pv_monat: 2145, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_167, name: Ischias, aliase: [], artikel: Ischialgie, pv_monat: 2085, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_026, name: Schilddrüsenüberfunktion, aliase: [ Schilddrusenuberfunktion ], artikel: Hyperthyreose, pv_monat: 1995, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_082, name: Mandelentzündung, aliase: [], artikel: Tonsillitis, pv_monat: 1995, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_062, name: Nierensteine, aliase: [], artikel: Nierenstein, pv_monat: 1875, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_061, name: Gallensteine, aliase: [], artikel: Gallenstein, pv_monat: 1860, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_053, name: Schlafstörungen, aliase: [ Schlafstorungen ], artikel: Schlafstörung, pv_monat: 1815, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_029, name: Refluxkrankheit, aliase: [], artikel: Refluxösophagitis, pv_monat: 1800, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_033, name: Karies, aliase: [], artikel: Zahnkaries, pv_monat: 1740, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 11.05.13_060, name: Sodbrennen, aliase: [], pv_monat: 1740, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_146, name: Fußpilz, aliase: [], pv_monat: 1740, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_144, name: Akne, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_111, name: Borreliose, aliase: [], pv_monat: 1695, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_115, name: Bindehautentzündung, aliase: [], artikel: Konjunktivitis, pv_monat: 1680, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_122, name: Magenkrebs, aliase: [], artikel: Magenkarzinom, pv_monat: 1680, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_044, name: Herzrhythmusstörungen, aliase: [ Herzrhythmusstorungen ], artikel: Herzrhythmusstörung, pv_monat: 1530, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_058, name: Magengeschwür, aliase: [ Magengeschwur ], pv_monat: 1485, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_136, name: Bulimie, aliase: [], artikel: Bulimia nervosa, pv_monat: 1440, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_040, name: Hautkrebs, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_125, name: Hirntumor, aliase: [], pv_monat: 1365, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_013, name: Allergie, aliase: [], pv_monat: 1335, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_032, name: Hypercholesterinämie, aliase: [ Hypercholesterinamie ], pv_monat: 1305, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.05.13_064, name: Krampfadern, aliase: [], artikel: Krampfader, pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_006, name: Übergewicht, aliase: [ Adipositas, Fettleibigkeit, Ubergewicht ], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_127, name: Hodenkrebs, aliase: [], pv_monat: 1215, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_054, name: Sucht, aliase: [], artikel: Abhängigkeit (Medizin), pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_147, name: Nagelpilz, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_119, name: Angina, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_002, name: Hypertonie, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Neaktivno }
+  - { code: 11.05.13_152, name: Dreitagefieber, aliase: [], artikel: Drei-Tage-Fieber, pv_monat: 1050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_161, name: Affenpocken, aliase: [ Mpox ], artikel: Mpox, pv_monat: 1050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_128, name: Schilddrüsenkrebs, aliase: [], pv_monat: 915, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_081, name: Blasenentzündung, aliase: [], artikel: Zystitis, pv_monat: 885, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_124, name: Leberkrebs, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_154, name: Rotavirus, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_166, name: Lebensmittelvergiftung, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_028, name: Chronische Nierenerkrankung, aliase: [], artikel: Chronisches Nierenversagen, pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_072, name: Kopfschmerzen, aliase: [], artikel: Kopfschmerz, pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_155, name: Blutvergiftung, aliase: [ Sepsis ], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_014, name: Heuschnupfen, aliase: [], artikel: Allergische Rhinitis, pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_073, name: Herz-Kreislauf-Erkrankung, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_165, name: Kropf, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_049, name: Schwerhörigkeit, aliase: [ Schwerhorigkeit ], artikel: Hörverlust, pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_019, name: Rückenschmerzen, aliase: [ Ruckenschmerzen ], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_114, name: Mittelohrentzündung, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_158, name: Nierenentzündung, aliase: [], artikel: Nephritis, pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_031, name: Fettstoffwechselstörung, aliase: [ Hypercholesterinämie, Hypercholesterinamie, Hohes Cholesterin, Fettstoffwechselstorung ], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_056, name: Nikotinabhängigkeit, aliase: [ Nikotinabhangigkeit ], artikel: Tabakabhängigkeit, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 11.05.13_149, name: Warzen, aliase: [], artikel: Warzen (Alfeld), pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_035, name: Krebs, aliase: [], pv_monat: 9000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.05.13_052, name: Burnout, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.05.13_067, name: Venenschwäche, aliase: [ Venenschwache ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 11.05.13_068, name: Inkontinenz, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.05.13_069, name: Parkinson, aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 11.05.13_077, name: Grippe, aliase: [], pv_monat: 6000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_078, name: Corona, aliase: [], pv_monat: 9000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_102, name: Ebola, aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_108, name: Herpes, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_116, name: Blinddarmentzündung, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_138, name: Lupus, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_139, name: ALS, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 11.05.13_168, name: Zika, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

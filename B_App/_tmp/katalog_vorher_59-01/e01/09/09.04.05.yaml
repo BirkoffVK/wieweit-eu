@@ -1,0 +1,77 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 09.04.05
+edition: "01"
+gruppe: "09"
+untergruppe: "09.04"
+frage: Nenne eine Kohlsorte.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 09 Essen, Trinken & Supermarkt - prosirena verzija.xlsx#09.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne eine Kohlsorte.
+antworten:
+  - { code: 09.04.05_011, name: Pak Choi, aliase: [], pv_monat: 10890, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.04.05_004, name: Grünkohl, aliase: [ Grunkohl ], pv_monat: 10410, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.04.05_022, name: Braunkohl, aliase: [], artikel: Grünkohl, pv_monat: 10410, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.04.05_023, name: Krauskohl, aliase: [], artikel: Grünkohl, pv_monat: 10410, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.04.05_034, name: Winterkohl, aliase: [], artikel: Grünkohl, pv_monat: 10410, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.04.05_005, name: Rosenkohl, aliase: [ Kohlsprossen ], pv_monat: 6705, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.04.05_007, name: Brokkoli, aliase: [], pv_monat: 5685, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.04.05_012, name: Schwarzkohl, aliase: [ Palmkohl ], artikel: Palmkohl, pv_monat: 5655, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.04.05_014, name: Palmkohl, aliase: [], pv_monat: 5655, pv_quelle: wiki, status: Neaktivno, jackpot: true }
+  - { code: 09.04.05_003, name: Wirsing, aliase: [ Savoyerkohl, Wirsingkohl ], pv_monat: 5355, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.04.05_020, name: Savoyerkohl, aliase: [], artikel: Wirsing, pv_monat: 5355, pv_quelle: wiki, status: Neaktivno }
+  - { code: 09.04.05_008, name: Kohlrabi, aliase: [], pv_monat: 5220, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.04.05_010, name: Spitzkohl, aliase: [], pv_monat: 4665, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.04.05_021, name: Filderkraut, aliase: [], artikel: Spitzkohl, pv_monat: 4665, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.04.05_006, name: Blumenkohl, aliase: [ Karfiol ], pv_monat: 4515, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.04.05_009, name: Chinakohl, aliase: [], pv_monat: 4155, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.04.05_016, name: Stängelkohl, aliase: [ Stangelkohl ], pv_monat: 3570, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.04.05_037, name: Cima di Rapa, aliase: [], artikel: Stängelkohl, pv_monat: 3570, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.04.05_001, name: Weißkohl, aliase: [ Weißkraut ], pv_monat: 2640, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.04.05_002, name: Rotkohl, aliase: [ Rotkohlkopf, Blaukraut, Rotkraut ], pv_monat: 2580, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.04.05_015, name: Rübstiel, aliase: [ Rubstiel ], pv_monat: 2325, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 09.04.05_044, name: Kalettes, aliase: [], artikel: Kohlröschen (Kreuzung), pv_monat: 2130, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.04.05_029, name: Blattkohl, aliase: [], pv_monat: 1680, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.04.05_025, name: Markstammkohl, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.04.05_026, name: Zierkohl, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.04.05_045, name: Tatsoi, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.04.05_028, name: Seekohl, aliase: [], artikel: Echter Meerkohl, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.04.05_027, name: Meerkohl, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.04.05_047, name: Komatsuna, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.04.05_030, name: Schnittkohl, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.04.05_013, name: Romanesco, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.04.05_017, name: Flower Sprouts, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.04.05_018, name: Sprossenkohl, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.04.05_019, name: Rotkohlkopf, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 09.04.05_024, name: Federkohl, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.04.05_031, name: Scheerkohl, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.04.05_032, name: Butterkohl, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.04.05_033, name: Frühlingskohl, aliase: [ Fruhlingskohl ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.04.05_035, name: Dauerkohl, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.04.05_036, name: Kappes, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.04.05_038, name: Brokkolini, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.04.05_039, name: Bimi, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.04.05_040, name: Wilder Brokkoli, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.04.05_041, name: Grüner Blumenkohl, aliase: [ Gruner Blumenkohl ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.04.05_042, name: Violetter Blumenkohl, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.04.05_043, name: Gelber Blumenkohl, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.04.05_046, name: Mizuna, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.04.05_048, name: Choy Sum, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.04.05_049, name: Gai Lan, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.04.05_050, name: Senfkohl, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.04.05_051, name: Cavolo Nero, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

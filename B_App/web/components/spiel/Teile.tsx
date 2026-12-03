@@ -5,7 +5,7 @@ import { Tipp } from "../Tipp";
 import { FahrzeugBild } from "../FahrzeugBild";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Karte, { type FelderZustand, type Kamera, type Strecke } from "../Karte";
-import ThemeSchalter from "../ThemeSchalter";
+import SprachKnopf from "../SprachKnopf";
 import KlangSchalter from "../KlangSchalter";
 import { HilfeKnopf, KontoKnopf } from "../Konto";
 import { Marke } from "../Teile";
@@ -19,7 +19,7 @@ import { SERVER_AKTIV, startseiteGesehen } from "@/lib/server";
 import { heuteDatum } from "@/lib/speicher";
 
 import { t, tx, tId } from "@/lib/texte";
-// zaglavlje igre dana: marka, navigacija, (km uživo), pomoć, račun, tema. Izbor lige je od 26. 11. na Heute (LigaLeiste).
+// zaglavlje igre dana: marka, navigacija, (km uživo), pomoć, račun, ton, jezik (45-03: umjesto teme). Izbor lige je od 26. 11. na Heute (LigaLeiste).
 // liga = false usred vožnje (pitanja): na mobitelu samo logo bez natpisa.
 export function SpielKopf({ nav, tagNr, extra, liga = true }: { nav: React.ReactNode; tagNr: number; extra?: React.ReactNode; liga?: boolean }) {
   return (
@@ -35,7 +35,7 @@ export function SpielKopf({ nav, tagNr, extra, liga = true }: { nav: React.React
         <HilfeKnopf />
         <KontoKnopf />
         <KlangSchalter />
-        <ThemeSchalter />
+        <SprachKnopf />
       </div>
     </header>
   );
@@ -61,7 +61,20 @@ export function KartenRahmen(props: {
   const { pfad, strecken, zustand, km, klein, kamera, setKamera, hier, schild, reichweite, ich, extra, mini, klasse } = props;
   return (
     <div className={["karte-rahmen", mini ? "mini-karte" : "", klasse ?? ""].join(" ").trim()}>
-      <Karte netz={D.netz} felder={D.felder} zustand={zustand} pfad={pfad} km={km} strecken={strecken} klein={klein} kamera={mini ? "folgt" : kamera} ich={ich} fuellen={mini} />
+      {/* 56-02 (odluka Kresimira 2. 12. 2026): „cijela trasa“ = kadar zumiran na trasu (kao dnevni trokut), ne cijela Njemačka */}
+      <Karte
+        netz={D.netz}
+        felder={D.felder}
+        zustand={zustand}
+        pfad={pfad}
+        km={km}
+        strecken={strecken}
+        klein={klein}
+        kamera={mini ? "folgt" : kamera === "ganz" ? "dreieck" : kamera}
+        dreieck={(strecken ?? []).map((s) => s.pfad)}
+        ich={ich}
+        fuellen={mini}
+      />
       {extra}
       <div className="k-ortsschild">
         <b>{hier}</b>

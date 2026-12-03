@@ -1,0 +1,90 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 15.01.10
+edition: "01"
+gruppe: "15"
+untergruppe: "15.01"
+frage: Nenne eine Person, die an einer Schule arbeitet oder dort aktiv ist.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 15 Schule, Spiele & Kindheit - prosirena verzija.xlsx#15.01
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Nenne eine Person, die an einer Schule arbeitet oder dort aktiv ist.
+antworten:
+  - { code: 15.01.10_001, name: Lehrer, aliase: [ Lehrerin, Lehrkraft ], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_002, name: Lehrerin, aliase: [], pv_monat: 24600, status: Neaktivno, pv_quelle: rang }
+  - { code: 15.01.10_003, name: Schüler, aliase: [ Schülerin ], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_004, name: Schülerin, aliase: [], pv_monat: 16541, status: Neaktivno, pv_quelle: rang }
+  - { code: 15.01.10_005, name: Schulleiter, aliase: [ Schulleiterin, Direktor, Direktorin ], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_006, name: Schulleiterin, aliase: [], pv_monat: 11122, status: Neaktivno, pv_quelle: rang }
+  - { code: 15.01.10_007, name: Sekretärin, aliase: [ Sekretär ], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_008, name: Sekretär, aliase: [], pv_monat: 7479, status: Neaktivno, pv_quelle: rang }
+  - { code: 15.01.10_009, name: Hausmeister, aliase: [ Hausmeisterin ], pv_monat: 6132, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 15.01.10_010, name: Hausmeisterin, aliase: [], pv_monat: 5029, status: Neaktivno, pv_quelle: rang }
+  - { code: 15.01.10_011, name: Schulsozialarbeiter, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_012, name: Schulpsychologe, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_013, name: Schulbegleiter, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_014, name: Referendar, aliase: [ Referendarin ], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_015, name: Referendarin, aliase: [], pv_monat: 1864, status: Neaktivno, pv_quelle: rang }
+  - { code: 15.01.10_016, name: Elternvertreter, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_017, name: Klassensprecher, aliase: [ Klassensprecherin ], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_018, name: Klassensprecherin, aliase: [], pv_monat: 1028, status: Neaktivno, pv_quelle: rang }
+  - { code: 15.01.10_019, name: Vertrauenslehrer, aliase: [ Vertrauenslehrerin ], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_020, name: Vertrauenslehrerin, aliase: [], pv_monat: 691, status: Neaktivno, pv_quelle: rang }
+  - { code: 15.01.10_021, name: Pädagogische Fachkraft, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_022, name: Erzieher, aliase: [ Erzieherin ], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_023, name: Erzieherin, aliase: [], pv_monat: 381, status: Neaktivno, pv_quelle: rang }
+  - { code: 15.01.10_024, name: Schulassistent, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_025, name: Bibliothekarin, aliase: [ Bibliothekar ], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_026, name: Bibliothekar, aliase: [], pv_monat: 210, status: Neaktivno, pv_quelle: rang }
+  - { code: 15.01.10_027, name: Küchenpersonal, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 15.01.10_028, name: Reinigungskraft, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_029, name: Vertretungslehrer, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_030, name: Praktikant, aliase: [ Praktikantin ], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_031, name: Praktikantin, aliase: [], pv_monat: 78, status: Neaktivno, pv_quelle: rang }
+  - { code: 15.01.10_032, name: Klassenlehrer, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_033, name: Fachlehrer, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_034, name: Sportlehrer, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_035, name: Musiklehrer, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_036, name: Kunstlehrer, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_037, name: Religionslehrer, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_038, name: Förderlehrer, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_039, name: Sonderpädagoge, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_040, name: Beratungslehrer, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_041, name: Verbindungslehrer, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_042, name: Oberstufenberater, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_043, name: Stufenleiter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_044, name: Abteilungsleiter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_045, name: Konrektor, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_046, name: Rektor, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_047, name: Schülersprecher, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_048, name: Kurssprecher, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_049, name: Stufensprecher, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_050, name: Elternbeirat, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_051, name: Mensamitarbeiter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_052, name: Kioskbetreiber, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_053, name: Schulbusfahrer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_054, name: Schülerlotse, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_055, name: Streitschlichter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_056, name: Schulsanitäter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_057, name: Pausenaufsicht, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_058, name: IT-Administrator, aliase: [ Systembetreuer ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_059, name: Integrationshelfer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_060, name: FSJler, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_061, name: Nachhilfelehrer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_062, name: AG-Leiter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_063, name: Schulpfarrer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.01.10_064, name: Lesepate, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

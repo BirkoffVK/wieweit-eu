@@ -1,0 +1,93 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 11.01.08
+edition: "01"
+gruppe: "11"
+untergruppe: "11.01"
+frage: Nenne ein Hilfsmittel zur Unterstützung beim Gehen oder Sehen.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-11-29
+    spiel: de
+    tag: 14
+status_katalog: Spremno
+quelle: 11 Gesundheit, Medizin & Körperpflege - prosirena verzija.xlsx#11.01
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Nenne ein Hilfsmittel zur Unterstützung beim Gehen oder Sehen.
+antworten:
+  - { code: 11.01.08_001, name: Brille, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_002, name: Lesebrille, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_003, name: Gleitsichtbrille, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_004, name: Fernbrille, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_005, name: Kontaktlinse, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_006, name: Hörgerät, aliase: [ Horgerat ], pv_monat: 11122, status: Neaktivno, pv_quelle: rang }
+  - { code: 11.01.08_007, name: Gehstock, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_008, name: Krücke, aliase: [ Krücken, Krucken, Unterarmgehstutze, Krucke ], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_009, name: Unterarmgehstütze, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_010, name: Rollator, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_011, name: Rollstuhl, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_012, name: Gehhilfe, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_013, name: Gehbock, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_014, name: Gehgestell, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_015, name: Vierpunktstock, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_016, name: Blindenstock, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_017, name: Langstock, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_018, name: Lupenbrille, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_019, name: Lupe, aliase: [ Vergrößerungsglas, Vergrosserungsglas ], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_020, name: Vergrößerungsglas, aliase: [ Vergrosserungsglas ], pv_monat: 691, status: Neaktivno, pv_quelle: rang }
+  - { code: 11.01.08_021, name: Bildschirmlesegerät, aliase: [ Bildschirmlesegerat ], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_022, name: Sehhilfe, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_023, name: Orthopädische Schuheinlage, aliase: [ Orthopadische Schuheinlage ], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_024, name: Orthopädischer Schuh, aliase: [ Orthopadischer Schuh ], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_025, name: Gehschiene, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_026, name: Beinprothese, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_027, name: Augenprothese, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_028, name: Taststock, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 11.01.08_029, name: Treppensteiger, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 11.01.08_030, name: Elektrorollstuhl, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_031, name: Mobilitätshilfe, aliase: [ Mobilitatshilfe ], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_032, name: Bifokalbrille, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_033, name: Arbeitsplatzbrille, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_034, name: Sonnenbrille mit Sehstärke, aliase: [ Sonnenbrille mit Sehstarke ], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_035, name: Sportbrille, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_036, name: Schwimmbrille mit Sehstärke, aliase: [ Schwimmbrille mit Sehstarke ], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_037, name: Monokel, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_038, name: Lorgnette, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_039, name: Prismenbrille, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_040, name: Kantenfilterbrille, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_041, name: Fernrohrbrille, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_042, name: Leselineal, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_043, name: Elektronische Lupe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_044, name: Blindenführhund, aliase: [ Blindenfuhrhund ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_045, name: Blindenarmbinde, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_046, name: Achselkrücke, aliase: [ Achselkrucke ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_047, name: Spazierstock, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_048, name: Wanderstock, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_049, name: Nordic-Walking-Stock, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_050, name: Faltstock, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_051, name: Stützstock, aliase: [ Stutzstock ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_052, name: Dreipunktstock, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_053, name: Gehwagen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_054, name: Deltarollator, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_055, name: Seniorenmobil, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_056, name: Elektromobil, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_057, name: Scooter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_058, name: Treppenlift, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_059, name: Orthese, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_060, name: Fußheberorthese, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_061, name: Kniebandage, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_062, name: Kompressionsstrumpf, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.01.08_063, name: Exoskelett, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

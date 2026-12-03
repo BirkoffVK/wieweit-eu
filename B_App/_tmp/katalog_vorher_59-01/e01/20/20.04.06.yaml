@@ -1,0 +1,80 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 20.04.06
+edition: "01"
+gruppe: "20"
+untergruppe: "20.04"
+frage: Nenne ein Reptil oder Kriechtier.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 20 Tiere & Tierwelt - prosirena verzija.xlsx#20.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne ein Reptil oder Kriechtier.
+antworten:
+  - { code: 20.04.06_012, name: Komodowaran, aliase: [], pv_monat: 13920, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.06_025, name: Kreuzotter, aliase: [], pv_monat: 8895, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.06_048, name: Salzwasserkrokodil, aliase: [], artikel: Leistenkrokodil, pv_monat: 7395, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.06_001, name: Krokodil, aliase: [], artikel: Krokodile, pv_monat: 7170, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.06_017, name: Blindschleiche, aliase: [], pv_monat: 6990, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.06_024, name: Ringelnatter, aliase: [], pv_monat: 6375, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.06_011, name: Waran, aliase: [ Warane ], artikel: Warane, pv_monat: 5445, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.06_005, name: Schildkröte, aliase: [], artikel: Schildkröten, pv_monat: 5340, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.06_018, name: Schlange, aliase: [], artikel: Schlangen, pv_monat: 5280, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.06_030, name: Schwarze Mamba, aliase: [ Mamba ], pv_monat: 4755, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.06_031, name: Königskobra, aliase: [], pv_monat: 4560, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.06_013, name: Gecko, aliase: [], artikel: Geckos, pv_monat: 4260, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.06_047, name: Nilkrokodil, aliase: [], pv_monat: 3450, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.06_036, name: Äskulapnatter, aliase: [], pv_monat: 3330, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.06_035, name: Kornnatter, aliase: [], pv_monat: 2955, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.06_023, name: Klapperschlange, aliase: [], artikel: Klapperschlangen, pv_monat: 2700, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.06_032, name: Königspython, aliase: [], pv_monat: 2625, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.06_007, name: Meeresschildkröte, aliase: [], artikel: Meeresschildkröten, pv_monat: 2400, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.06_014, name: Bartagame, aliase: [], artikel: Bartagamen, pv_monat: 2400, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.06_034, name: Boa constrictor, aliase: [], artikel: Abgottschlange, pv_monat: 2385, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.06_004, name: Gavial, aliase: [], artikel: Gangesgavial, pv_monat: 2280, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.06_016, name: Zauneidechse, aliase: [], pv_monat: 2205, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.06_009, name: Leguan, aliase: [], artikel: Leguane, pv_monat: 2145, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.06_033, name: Netzpython, aliase: [], pv_monat: 2055, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.06_015, name: Eidechse, aliase: [], artikel: Echte Eidechsen, pv_monat: 2040, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.06_049, name: Galapagos-Riesenschildkröte, aliase: [ Riesenschildkröte ], artikel: Galapagos-Riesenschildkröten, pv_monat: 2025, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.06_038, name: Puffotter, aliase: [], pv_monat: 1935, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.06_050, name: Lederschildkröte, aliase: [], pv_monat: 1920, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.06_046, name: Gila-Krustenechse, aliase: [], pv_monat: 1905, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.06_037, name: Taipan, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.06_053, name: Echse, aliase: [], artikel: Echsen, pv_monat: 1650, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.04.06_051, name: Schnappschildkröte, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.06_029, name: Tuatara, aliase: [ Brückenechse ], artikel: Brückenechse, pv_monat: 1425, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 20.04.06_010, name: Grüner Leguan, aliase: [], pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.06_040, name: Leopardgecko, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.06_041, name: Mauereidechse, aliase: [], pv_monat: 1215, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.06_043, name: Meerechse, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.06_028, name: Skink, aliase: [], artikel: Skinke, pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.06_006, name: Landschildkröte, aliase: [], artikel: Landschildkröten, pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.06_044, name: Agamen, aliase: [ Agame ], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.06_052, name: Sumpfschildkröte, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.06_002, name: Alligator, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.04.06_003, name: Kaiman, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.04.06_008, name: Chamäleon, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.04.06_019, name: Python, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.04.06_020, name: Boa, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.04.06_021, name: Kobra, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.04.06_022, name: Viper, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.04.06_026, name: Anakonda, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.04.06_027, name: Basilisk, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 20.04.06_039, name: Seeschlange, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.04.06_042, name: Smaragdeidechse, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.04.06_045, name: Kragenagame, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 20.04.06_054, name: Natter, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

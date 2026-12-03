@@ -1,0 +1,212 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 05.04.17
+edition: "01"
+gruppe: "05"
+untergruppe: "05.04"
+frage: Nenne ein UNESCO-Weltkulturerbe.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 05 Urlaub & Reisen - prosirena verzija.xlsx#05.04
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 6
+frage_quelle: Nenne ein UNESCO-Weltkulturerbe.
+entstanden:
+  aus: 05.04.09
+  prolaz: p1
+antworten:
+  - { code: 05.04.17_066, name: Sagrada Família, aliase: [], pv_monat: 32565, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_001, name: Kölner Dom, aliase: [ Kolner Dom, Dom zu Köln, Dom zu Koln ], pv_monat: 21900, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.17_081, name: Hagia Sophia, aliase: [], pv_monat: 20145, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_070, name: Venedig, aliase: [], pv_monat: 19140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_071, name: Pompeji, aliase: [], pv_monat: 18585, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_110, name: Vatikanstadt, aliase: [], pv_monat: 18420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_065, name: Freiheitsstatue, aliase: [], pv_monat: 18105, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_057, name: Taj Mahal, aliase: [], pv_monat: 17715, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_074, name: Schloss Neuschwanstein, aliase: [], pv_monat: 16665, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_062, name: Kolosseum, aliase: [], pv_monat: 16545, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_161, name: Babylon, aliase: [], pv_monat: 16110, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_059, name: Chinesische Mauer, aliase: [], pv_monat: 15915, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_166, name: Troja, aliase: [], pv_monat: 15090, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_056, name: Pyramiden von Gizeh, aliase: [], pv_monat: 14670, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_058, name: Machu Picchu, aliase: [], pv_monat: 14505, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_147, name: Rapa Nui, aliase: [ Osterinsel ], artikel: Osterinsel, pv_monat: 13485, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_063, name: Alhambra, aliase: [], pv_monat: 12945, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_067, name: Stonehenge, aliase: [], pv_monat: 12570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_064, name: Schloss Versailles, aliase: [], pv_monat: 12390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_085, name: Schloss Schönbrunn, aliase: [], pv_monat: 10890, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_044, name: Baden-Baden, aliase: [], pv_monat: 10650, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.17_046, name: Bad Kissingen, aliase: [], pv_monat: 9540, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.17_002, name: Wartburg, aliase: [], pv_monat: 9495, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.17_099, name: Auschwitz-Birkenau, aliase: [ Auschwitz ], artikel: KZ Auschwitz-Birkenau, pv_monat: 9345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_003, name: Speyerer Dom, aliase: [], pv_monat: 8220, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.17_060, name: Angkor Wat, aliase: [], pv_monat: 7950, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_068, name: Verbotene Stadt, aliase: [], pv_monat: 7770, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_004, name: Aachener Dom, aliase: [], pv_monat: 6945, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.17_124, name: Tower of London, aliase: [], pv_monat: 6795, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_172, name: Kyoto, aliase: [], artikel: Kyōto, pv_monat: 6765, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_168, name: Terrakotta-Armee, aliase: [], artikel: Mausoleum Qin Shihuangdis, pv_monat: 6570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_052, name: Schloss Sanssouci, aliase: [], pv_monat: 6300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_116, name: Matera, aliase: [], pv_monat: 6285, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_165, name: Ephesos, aliase: [], pv_monat: 6285, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_154, name: Timbuktu, aliase: [], pv_monat: 5940, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_089, name: Hallstatt, aliase: [], pv_monat: 5820, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_113, name: Cinque Terre, aliase: [], pv_monat: 5670, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_053, name: Porta Nigra, aliase: [], pv_monat: 5535, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_114, name: Amalfiküste, aliase: [], pv_monat: 5475, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_149, name: Nazca-Linien, aliase: [], pv_monat: 5355, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_005, name: Zeche Zollverein, aliase: [], pv_monat: 5100, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.17_096, name: Český Krumlov, aliase: [ Krumau ], pv_monat: 5070, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_119, name: Santiago de Compostela, aliase: [], pv_monat: 4995, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_072, name: Chichén Itzá, aliase: [], pv_monat: 4965, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_157, name: Sydney Opera House, aliase: [], pv_monat: 4845, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_082, name: Moskauer Kreml, aliase: [ Kreml ], pv_monat: 4830, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_045, name: Bad Ems, aliase: [], pv_monat: 4755, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.17_006, name: Würzburger Residenz, aliase: [ Wurzburger Residenz ], pv_monat: 4620, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.17_007, name: Museumsinsel Berlin, aliase: [], artikel: Museumsinsel (Berlin), pv_monat: 4590, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.17_108, name: Carcassonne, aliase: [], pv_monat: 4560, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_148, name: Cusco, aliase: [], pv_monat: 4440, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_129, name: Meteora, aliase: [], pv_monat: 4395, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_040, name: Kloster Corvey, aliase: [], artikel: Corvey, pv_monat: 4380, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.17_088, name: Wachau, aliase: [], pv_monat: 4335, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_125, name: Westminster Palace, aliase: [], artikel: Palace of Westminster, pv_monat: 4170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_075, name: Schloss Linderhof, aliase: [], pv_monat: 4005, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_151, name: Luxor, aliase: [ Theben ], pv_monat: 3990, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_145, name: Teotihuacán, aliase: [], pv_monat: 3855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_008, name: Völklinger Hütte, aliase: [ Volklinger Hutte ], pv_monat: 3810, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.04.17_167, name: Pergamon, aliase: [], pv_monat: 3600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_106, name: Pont du Gard, aliase: [], pv_monat: 3540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_130, name: Delphi, aliase: [], pv_monat: 3495, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_127, name: Bath, aliase: [], pv_monat: 3345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_158, name: Persepolis, aliase: [], pv_monat: 3315, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_121, name: Park Güell, aliase: [], pv_monat: 3255, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_122, name: Torre de Belém, aliase: [], pv_monat: 3240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_093, name: Rhätische Bahn, aliase: [], pv_monat: 3120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_134, name: Kotor, aliase: [], pv_monat: 2925, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_051, name: Herrnhut, aliase: [], pv_monat: 2910, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.17_054, name: Trierer Dom, aliase: [], pv_monat: 2895, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_077, name: Weissenhofsiedlung, aliase: [], artikel: Weißenhofsiedlung, pv_monat: 2880, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_090, name: Semmeringbahn, aliase: [], pv_monat: 2760, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_042, name: Naumburger Dom, aliase: [], pv_monat: 2730, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.17_160, name: Palmyra, aliase: [], pv_monat: 2580, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_039, name: Bergpark Wilhelmshöhe, aliase: [ Bergpark Wilhelmshohe ], pv_monat: 2505, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.17_173, name: Burg Himeji, aliase: [], pv_monat: 2400, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_105, name: Kathedrale von Chartres, aliase: [], pv_monat: 2355, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_009, name: Kloster Maulbronn, aliase: [], pv_monat: 2250, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.17_123, name: Sintra, aliase: [], pv_monat: 2250, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_010, name: Kloster Lorsch, aliase: [], pv_monat: 2235, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.17_073, name: Borobudur, aliase: [], pv_monat: 2235, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_032, name: Schlösser Augustusburg und Falkenlust in Brühl, aliase: [ Schlosser Augustusburg und Falkenlust in Bruhl ], artikel: Schlösser Augustusburg und Falkenlust, pv_monat: 2220, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.17_150, name: Abu Simbel, aliase: [], pv_monat: 2130, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_055, name: Akropolis, aliase: [], pv_monat: 2010, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_033, name: Klosterinsel Reichenau, aliase: [], artikel: Reichenau (Insel), pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.17_115, name: Trulli von Alberobello, aliase: [], artikel: Alberobello, pv_monat: 1860, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_135, name: Brücke von Mostar, aliase: [], artikel: Stari most, pv_monat: 1740, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_132, name: Mystras, aliase: [], pv_monat: 1680, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_156, name: Robben Island, aliase: [], pv_monat: 1680, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_011, name: Hildesheimer Dom, aliase: [], pv_monat: 1635, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.17_169, name: Potala-Palast, aliase: [], pv_monat: 1635, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_128, name: Kathedrale von Canterbury, aliase: [], pv_monat: 1485, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_037, name: Muskauer Park, aliase: [], artikel: Fürst-Pückler-Park Bad Muskau, pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.17_146, name: Tikal, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_100, name: Salzbergwerk Wieliczka, aliase: [], pv_monat: 1335, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_171, name: Himmelstempel, aliase: [], pv_monat: 1215, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_175, name: Itsukushima-Schrein, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_035, name: Dessau-Wörlitzer Gartenreich, aliase: [ Dessau-Worlitzer Gartenreich ], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.17_012, name: Mathildenhöhe Darmstadt, aliase: [ Mathildenhohe Darmstadt ], artikel: Mathildenhöhe, pv_monat: 1095, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.17_080, name: Michaeliskirche Hildesheim, aliase: [], artikel: Michaeliskirche (Hildesheim), pv_monat: 1035, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_163, name: Göreme, aliase: [ Kappadokien ], pv_monat: 945, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_139, name: Suomenlinna, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_137, name: Rila-Kloster, aliase: [], artikel: Kloster Rila, pv_monat: 855, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_162, name: Altstadt von Jerusalem, aliase: [], artikel: Jerusalemer Altstadt, pv_monat: 840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_155, name: Felsenkirchen von Lalibela, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_013, name: Oberes Mittelrheintal, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.17_038, name: Siedlungen der Berliner Moderne, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.17_079, name: Niedergermanischer Limes, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_107, name: Loiretal, aliase: [], artikel: Tal der Loire, pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_014, name: Prähistorische Pfahlbauten um die Alpen, aliase: [ Prahistorische Pfahlbauten um die Alpen ], pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.17_117, name: Aquädukt von Segovia, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_091, name: Altstadt von Bern, aliase: [], artikel: Berner Altstadt, pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_050, name: Höhlen und Eiszeitkunst der Schwäbischen Alb, aliase: [ Hohlen und Eiszeitkunst der Schwabischen Alb ], pv_monat: 465, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.17_103, name: Amsterdamer Grachtengürtel, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_178, name: Bagan, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_179, name: Hampi, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_078, name: Donaulimes, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_094, name: Lavaux, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_143, name: Independence Hall, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_049, name: Residenzensemble Schwerin, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.17_015, name: Altstadt von Bamberg, aliase: [], artikel: Altstadt (Bamberg), pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.17_016, name: Schlösser und Parks von Potsdam und Berlin, aliase: [ Schlosser und Parks von Potsdam und Berlin ], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.17_183, name: Bamiyan, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_043, name: Montanregion Erzgebirge, aliase: [], artikel: Montanregion Erzgebirge/Krušnohoří, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.17_034, name: Klassisches Weimar, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.17_069, name: Altstadt von Dubrovnik, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_142, name: Altstadt von Vilnius, aliase: [], artikel: Altstadt Vilnius, pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_181, name: Khajuraho, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_182, name: Kathmandutal, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_086, name: Altstadt von Salzburg, aliase: [], artikel: Salzburger Altstadt (links), pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_092, name: Stiftsbezirk St. Gallen, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_098, name: Altstadt von Krakau, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_048, name: Jüdisch-Mittelalterliches Erbe in Erfurt, aliase: [ Judisch-Mittelalterliches Erbe in Erfurt ], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.04.17_017, name: Altstadt von Regensburg, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.17_018, name: Altstadt von Lübeck, aliase: [ Altstadt von Lubeck ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.17_019, name: Altstadt von Quedlinburg, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.17_020, name: Altstadt von Stralsund, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.17_021, name: Altstadt von Wismar, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.17_022, name: Bauhaus-Stätten in Weimar Dessau und Bernau, aliase: [ Bauhaus-Statten in Weimar Dessau und Bernau ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.17_023, name: Wallfahrtskirche Wies, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.17_024, name: Bremer Rathaus und Roland, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.17_025, name: Römische Baudenkmäler Trier, aliase: [ Romische Baudenkmaler Trier ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.17_026, name: Fagus-Werk Alfeld, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 05.04.17_027, name: Markgräfliches Opernhaus Bayreuth, aliase: [ Markgrafliches Opernhaus Bayreuth ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.17_028, name: Gedenkstätten der Lutherreformation, aliase: [ Gedenkstatten der Lutherreformation ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.17_029, name: Wassermanagement-System Augsburg, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.17_030, name: Speicherstadt und Kontorhausviertel Hamburg, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.17_031, name: Grenzen des Römischen Reiches Limes, aliase: [ Grenzen des Romischen Reiches Limes ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.17_036, name: Bergwerk Rammelsberg und Altstadt von Goslar, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.17_041, name: Haithabu und Danewerk, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.17_047, name: SchUM-Stätten Speyer Worms und Mainz, aliase: [ SchUM-Statten Speyer Worms und Mainz ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.04.17_061, name: Petra, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_076, name: Schloss Herrenchiemsee, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_083, name: Mont-Saint-Michel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_084, name: Seineufer Paris, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_087, name: Historisches Zentrum Wien, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_095, name: Historisches Zentrum Prag, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_097, name: Budapest Donauufer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_101, name: Altstadt von Warschau, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_102, name: Altstadt von Brügge, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_104, name: Windmühlen von Kinderdijk, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_109, name: Papstpalast Avignon, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_111, name: Altstadt von Florenz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_112, name: Piazza dei Miracoli Pisa, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_118, name: Mezquita von Córdoba, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_120, name: Altstadt von Toledo, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_126, name: Edinburgh Alt- und Neustadt, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_131, name: Olympia, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_133, name: Altstadt von Rhodos, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_136, name: Diokletianpalast Split, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_138, name: Bryggen Bergen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_140, name: Altstadt von Tallinn, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_141, name: Altstadt von Riga, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_144, name: Mesa Verde, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_152, name: Medina von Fès, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_153, name: Medina von Marrakesch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_159, name: Meidan-e Emam Isfahan, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_164, name: Altstadt von Istanbul, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_170, name: Sommerpalast Peking, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_174, name: Friedensdenkmal Hiroshima, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_176, name: Fuji, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_177, name: Ayutthaya, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.04.17_180, name: Rotes Fort, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

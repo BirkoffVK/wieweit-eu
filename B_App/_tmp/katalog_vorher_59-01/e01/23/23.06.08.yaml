@@ -1,0 +1,63 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 23.06.08
+edition: "01"
+gruppe: "23"
+untergruppe: "23.06"
+frage: Nenne eine ehemalige Währung in Europa vor der Einführung des Euro.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 23 Politik & Geschichte - prosirena verzija.xlsx#23.06
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+entfernt:
+  - code: 23.06.08_025
+    name: Finnische Markka
+frage_quelle: Nenne eine ehemalige Währung in Europa vor der Einführung des Euro.
+antworten:
+  - { code: 23.06.08_001, name: Deutsche Mark, aliase: [ D-Mark, DM ], pv_monat: 6240, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.08_026, name: Reichsmark, aliase: [], pv_monat: 4125, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.08_002, name: Österreichischer Schilling, aliase: [ Schilling ], pv_monat: 3945, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.08_024, name: Ostdeutsche Mark, aliase: [ DDR-Mark, Mark der DDR ], artikel: Mark (DDR), pv_monat: 3945, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 23.06.08_034, name: Goldmark, aliase: [], artikel: Mark (1871), pv_monat: 2805, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.08_028, name: Taler, aliase: [], pv_monat: 2220, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.08_003, name: Französischer Franc, aliase: [], pv_monat: 2040, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.08_004, name: Italienische Lira, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.08_035, name: Rentenmark, aliase: [], pv_monat: 1605, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.08_007, name: Griechische Drachme, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.08_009, name: Niederländischer Gulden, aliase: [ Gulden ], pv_monat: 1125, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.08_020, name: Kroatische Kuna, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.08_005, name: Spanische Peseta, aliase: [], artikel: Peseta, pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.08_021, name: Bulgarischer Lew, aliase: [], artikel: Lew (Währung), pv_monat: 945, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.08_023, name: Jugoslawischer Dinar, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.08_012, name: Finnische Mark, aliase: [ Finnische Markka, Markka ], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.08_006, name: Portugiesischer Escudo, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.08_008, name: Belgischer Franc, aliase: [], artikel: Belgischer Franken, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.08_027, name: Tschechoslowakische Krone, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.08_022, name: Sowjetischer Rubel, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.08_013, name: Slowenischer Tolar, aliase: [], artikel: Tolar, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.08_011, name: Irisches Pfund, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.08_031, name: Vatikanische Lira, aliase: [], pv_monat: 255, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.08_010, name: Luxemburgischer Franc, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.08_015, name: Estnische Krone, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.08_016, name: Lettischer Lats, aliase: [], artikel: Lats, pv_monat: 240, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 23.06.08_018, name: Maltesische Lira, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 23.06.08_017, name: Litauischer Litas, aliase: [], artikel: Litas, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.08_033, name: Monegassischer Franc, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.06.08_014, name: Slowakische Krone, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.06.08_019, name: Zyprisches Pfund, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 23.06.08_029, name: Kreuzer, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.06.08_030, name: ECU, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 23.06.08_032, name: San-Marinesische Lira, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }

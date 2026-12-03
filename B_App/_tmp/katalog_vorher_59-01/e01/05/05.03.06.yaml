@@ -1,0 +1,130 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 05.03.06
+edition: "01"
+gruppe: "05"
+untergruppe: "05.03"
+frage: Nenne eine beliebte Campingregion in Deutschland oder Europa.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 05 Urlaub & Reisen - prosirena verzija.xlsx#05.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 7
+frage_quelle: Nenne eine beliebte Campingregion in Deutschland oder Europa.
+antworten:
+  - { code: 05.03.06_092, name: Österreich, aliase: [], pv_monat: 78000, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.03.06_081, name: Schweiz, aliase: [], pv_monat: 73890, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_089, name: Frankreich, aliase: [], pv_monat: 58665, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.03.06_093, name: Bayern, aliase: [], pv_monat: 52470, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.03.06_088, name: Italien, aliase: [], pv_monat: 47520, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.03.06_090, name: Spanien, aliase: [], pv_monat: 40695, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.03.06_060, name: Niederlande, aliase: [], pv_monat: 39270, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_057, name: Norwegen, aliase: [], pv_monat: 34290, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_018, name: Kroatien, aliase: [], pv_monat: 33660, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_052, name: Dänemark, aliase: [ Danemark ], pv_monat: 31740, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_064, name: Belgien, aliase: [], pv_monat: 31650, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_055, name: Schweden, aliase: [], pv_monat: 31575, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_023, name: Südtirol, aliase: [ Sudtirol ], pv_monat: 28815, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_091, name: Portugal, aliase: [], pv_monat: 28230, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.03.06_094, name: Mecklenburg-Vorpommern, aliase: [], pv_monat: 28140, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.03.06_001, name: Bodensee, aliase: [], pv_monat: 27675, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_087, name: Irland, aliase: [], pv_monat: 27135, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_079, name: Slowenien, aliase: [], pv_monat: 25080, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_034, name: Sardinien, aliase: [], pv_monat: 23895, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_086, name: Schottland, aliase: [], pv_monat: 19245, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_002, name: Gardasee, aliase: [], pv_monat: 17565, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_033, name: Korsika, aliase: [], pv_monat: 17265, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_015, name: Sauerland, aliase: [], pv_monat: 16980, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_073, name: Sizilien, aliase: [], pv_monat: 15165, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_010, name: Allgäu, aliase: [ Allgau ], pv_monat: 14490, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_008, name: Schwarzwald, aliase: [], pv_monat: 14250, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_006, name: Nordsee, aliase: [], pv_monat: 13605, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_022, name: Toskana, aliase: [], pv_monat: 13515, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_013, name: Eifel, aliase: [], pv_monat: 13320, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_019, name: Istrien, aliase: [], pv_monat: 13170, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_012, name: Mosel, aliase: [], pv_monat: 13050, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_005, name: Ostsee, aliase: [], pv_monat: 12105, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_076, name: Andalusien, aliase: [], pv_monat: 12030, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_066, name: Elsass, aliase: [], pv_monat: 11940, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_003, name: Lago Maggiore, aliase: [], pv_monat: 11805, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_036, name: Usedom, aliase: [], pv_monat: 11310, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_029, name: Bretagne, aliase: [], pv_monat: 11220, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_025, name: Kärnten, aliase: [ Karnten ], pv_monat: 9945, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_085, name: Graubünden, aliase: [ Graubunden ], artikel: Kanton Graubünden, pv_monat: 9405, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_038, name: Sylt, aliase: [], pv_monat: 9015, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_050, name: Ostfriesland, aliase: [], pv_monat: 8910, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_044, name: Oberbayern, aliase: [], pv_monat: 8895, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_035, name: Rügen, aliase: [ Rugen ], pv_monat: 8835, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_024, name: Tirol, aliase: [], pv_monat: 8610, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_030, name: Normandie, aliase: [], pv_monat: 8415, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_074, name: Elba, aliase: [], pv_monat: 8070, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_048, name: Hunsrück, aliase: [ Hunsruck ], pv_monat: 7770, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_020, name: Dalmatien, aliase: [], pv_monat: 7665, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_082, name: Tessin, aliase: [], artikel: Kanton Tessin, pv_monat: 7560, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_065, name: Ardennen, aliase: [], pv_monat: 7530, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_004, name: Comer See, aliase: [], pv_monat: 7515, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_059, name: Lofoten, aliase: [], pv_monat: 6825, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_041, name: Sächsische Schweiz, aliase: [ Sachsische Schweiz ], pv_monat: 6810, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_037, name: Fehmarn, aliase: [], pv_monat: 6675, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_070, name: Pyrenäen, aliase: [ Pyrenaen ], pv_monat: 6495, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_053, name: Jütland, aliase: [ Jutland ], pv_monat: 6435, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_009, name: Bayerischer Wald, aliase: [], pv_monat: 6390, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_072, name: Venetien, aliase: [], pv_monat: 6240, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_075, name: Algarve, aliase: [], pv_monat: 6240, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_077, name: Balaton, aliase: [], pv_monat: 6195, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_078, name: Plattensee, aliase: [], artikel: Balaton, pv_monat: 6195, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_099, name: Ligurien, aliase: [], pv_monat: 5970, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.03.06_067, name: Côte d'Azur, aliase: [], artikel: Côte d’Azur, pv_monat: 5460, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_011, name: Chiemsee, aliase: [], pv_monat: 5295, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_016, name: Lüneburger Heide, aliase: [ Luneburger Heide ], pv_monat: 4785, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_047, name: Pfälzerwald, aliase: [ Pfalzerwald ], pv_monat: 4740, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_063, name: Texel, aliase: [], pv_monat: 4605, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_054, name: Bornholm, aliase: [], pv_monat: 4455, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_071, name: Adria, aliase: [], artikel: Adriatisches Meer, pv_monat: 4440, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_027, name: Provence, aliase: [], pv_monat: 4365, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_026, name: Salzkammergut, aliase: [], pv_monat: 4095, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_103, name: Zadar, aliase: [], pv_monat: 3870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.03.06_104, name: Pula, aliase: [], pv_monat: 3780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.03.06_017, name: Fränkische Schweiz, aliase: [ Frankische Schweiz ], pv_monat: 3675, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_061, name: Zeeland, aliase: [], artikel: Provinz Zeeland, pv_monat: 3615, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_096, name: Müritz, aliase: [], pv_monat: 3570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.03.06_040, name: Spreewald, aliase: [], pv_monat: 3555, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_042, name: Thüringer Wald, aliase: [ Thuringer Wald ], pv_monat: 3165, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_056, name: Småland, aliase: [], pv_monat: 3060, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_095, name: Wörthersee, aliase: [], pv_monat: 2925, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.03.06_102, name: Rimini, aliase: [], pv_monat: 2535, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.03.06_032, name: Costa Brava, aliase: [], pv_monat: 2400, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_098, name: Camargue, aliase: [], pv_monat: 2310, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.03.06_049, name: Weserbergland, aliase: [], pv_monat: 2265, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_062, name: Nordholland, aliase: [], artikel: Provinz Noord-Holland, pv_monat: 2055, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_039, name: Fischland-Darß-Zingst, aliase: [], pv_monat: 2025, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_007, name: Mecklenburgische Seenplatte, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.03.06_028, name: Ardèche, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.03.06_083, name: Berner Oberland, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_069, name: Languedoc, aliase: [], pv_monat: 1335, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_051, name: Nordfriesland, aliase: [], pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_021, name: Kvarner Bucht, aliase: [], artikel: Kvarner-Bucht, pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_097, name: Dordogne, aliase: [], pv_monat: 1215, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.03.06_101, name: Lido di Jesolo, aliase: [], artikel: Jesolo, pv_monat: 1185, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.03.06_043, name: Altmühltal, aliase: [ Altmuhltal ], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_045, name: Berchtesgadener Land, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_068, name: Loiretal, aliase: [], artikel: Tal der Loire, pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_080, name: Sočatal, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.03.06_014, name: Harz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.03.06_031, name: Atlantikküste, aliase: [ Atlantikkuste ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.06_046, name: Rheintal, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.03.06_058, name: Fjordnorwegen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.03.06_084, name: Wallis, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.03.06_100, name: Salzburger Land, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

@@ -1,0 +1,81 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 01.03.13
+edition: "01"
+gruppe: "01"
+untergruppe: "01.03"
+frage: Nenne eine Stadt, die auf „-hausen“ endet.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 01 Geografie Deutschlands - prosirena verzija.xlsx#01.03
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 5
+frage_quelle: Nenne eine Stadt, die auf „-hausen“ endet.
+entstanden:
+  aus: 01.03.05
+  prolaz: p1
+antworten:
+  - { code: 01.03.13_001, name: Oberhausen, aliase: [], pv_monat: 9915, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.13_002, name: Nordhausen, aliase: [], pv_monat: 9255, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.13_003, name: Recklinghausen, aliase: [], pv_monat: 8580, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.13_011, name: Burghausen, aliase: [], pv_monat: 7170, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.13_015, name: Gelnhausen, aliase: [], pv_monat: 7065, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.13_010, name: Wolfratshausen, aliase: [], pv_monat: 6075, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.13_009, name: Bad Oeynhausen, aliase: [], pv_monat: 6060, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.13_049, name: Schaffhausen, aliase: [], pv_monat: 5865, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.13_017, name: Königs Wusterhausen, aliase: [], pv_monat: 5625, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.13_008, name: Mühlhausen/Thüringen, aliase: [ Mühlhausen ], pv_monat: 5550, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.13_046, name: Münchhausen, aliase: [], artikel: Hieronymus Carl Friedrich von Münchhausen, pv_monat: 4725, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.13_051, name: Mülhausen, aliase: [ Mulhouse ], pv_monat: 4680, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.13_014, name: Sangerhausen, aliase: [], pv_monat: 4035, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.13_004, name: Lüdinghausen, aliase: [], pv_monat: 3540, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.13_005, name: Witzenhausen, aliase: [], pv_monat: 3375, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.03.13_012, name: Gunzenhausen, aliase: [], pv_monat: 3165, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.13_021, name: Wildeshausen, aliase: [], pv_monat: 2940, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.13_006, name: Sondershausen, aliase: [], pv_monat: 2835, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.03.13_019, name: Bad Frankenhausen/Kyffhäuser, aliase: [ Bad Frankenhausen ], pv_monat: 2730, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.13_029, name: Schrobenhausen, aliase: [], pv_monat: 2565, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.13_013, name: Hildburghausen, aliase: [], pv_monat: 2505, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.13_048, name: Schönhausen (Elbe), aliase: [], pv_monat: 2400, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.13_023, name: Ochsenhausen, aliase: [], pv_monat: 1920, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.13_018, name: Obertshausen, aliase: [], pv_monat: 1680, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.13_036, name: Höhr-Grenzhausen, aliase: [], pv_monat: 1455, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.13_045, name: Zuffenhausen, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.13_031, name: Oerlinghausen, aliase: [], pv_monat: 1305, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.13_007, name: Waltershausen, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.13_033, name: Rockenhausen, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.13_024, name: Bruchhausen-Vilsen, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.13_034, name: Seehausen (Altmark), aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.13_038, name: Niedernhausen, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.13_050, name: Neuhausen am Rheinfall, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.13_030, name: Ichenhausen, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.13_025, name: Neuhausen auf den Fildern, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.13_037, name: Emmelshausen, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.13_042, name: Odelzhausen, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.13_039, name: Petershausen, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.13_032, name: Immenhausen, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.13_035, name: Wusterhausen/Dosse, aliase: [ Wusterhausen ], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.13_026, name: Allershausen, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.13_044, name: Mainhausen, aliase: [], pv_monat: 525, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.13_043, name: Pfeffenhausen, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.13_040, name: Haimhausen, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.13_022, name: Eschershausen, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.13_047, name: Gieboldehausen, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.13_041, name: Hebertshausen, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.13_027, name: Fahrenzhausen, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.13_016, name: Babenhausen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 01.03.13_020, name: Thannhausen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 01.03.13_028, name: Rheinhausen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.03.13_052, name: Steinhausen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

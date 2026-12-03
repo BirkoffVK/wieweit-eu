@@ -1,0 +1,101 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 09.06.03
+edition: "01"
+gruppe: "09"
+untergruppe: "09.06"
+frage: Nenne eine Eissorte in der Eisdiele.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 09 Essen, Trinken & Supermarkt - prosirena verzija.xlsx#09.06
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Nenne eine Eissorte in der Eisdiele.
+antworten:
+  - { code: 09.06.03_001, name: Vanille, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_002, name: Schokolade, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_003, name: Erdbeere, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_004, name: Stracciatella, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_005, name: Pistazie, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_006, name: Haselnuss, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_007, name: Zitrone, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_008, name: Joghurt, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_009, name: Mango, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_010, name: Himbeere, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_011, name: Banane, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_012, name: Kokos, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_013, name: Karamell, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_014, name: Cookies, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_015, name: Tiramisu, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_016, name: Amarena, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_017, name: Waldmeister, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 09.06.03_018, name: Melone, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_019, name: Wassermelone, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_020, name: Blaubeere, aliase: [ Heidelbeere ], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_021, name: Walnuss, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_022, name: Nougat, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_023, name: Mokka, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_024, name: Espresso, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_025, name: Raffaello, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_026, name: Malaga, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 09.06.03_027, name: After Eight, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_028, name: Zabaione, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_029, name: Quark, aliase: [ Topfen ], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_030, name: Maracuja, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_031, name: Pfirsich, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_032, name: Schlumpf, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_033, name: Engelblau, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_034, name: Bubblegum, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_035, name: Kaugummi, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_036, name: Kinder Bueno, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_037, name: Kinder Schokolade, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_038, name: Ferrero Rocher, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_039, name: Nutella, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_040, name: Snickers, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_041, name: Oreo, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_042, name: Cookie Dough, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_043, name: Salted Caramel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_044, name: Gesalzenes Karamell, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_045, name: Fior di Latte, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_046, name: Milcheis, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_047, name: Sahne, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_048, name: Buttermilch-Zitrone, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_049, name: Joghurt-Kirsch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_050, name: Joghurt-Waldfrucht, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_051, name: Waldfrucht, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_052, name: Kirsche, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_053, name: Sauerkirsche, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_054, name: Brombeere, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_055, name: Johannisbeere, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_056, name: Grüner Apfel, aliase: [ Gruner Apfel ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_057, name: Apfel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_058, name: Birne, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_059, name: Kiwi, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_060, name: Ananas, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_061, name: Orange, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_062, name: Blutorange, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_063, name: Grapefruit, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_064, name: Limette, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_065, name: Minze, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_066, name: Pfefferminze, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_067, name: Zimt, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_068, name: Lebkuchen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_069, name: Spekulatius, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_070, name: Mohn, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_071, name: Eierlikör, aliase: [ Eierlikor ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_072, name: Panna Cotta, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_073, name: Cheesecake, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_074, name: Kaffee, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 09.06.03_075, name: Cappuccino, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

@@ -1,0 +1,114 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 01.03.12
+edition: "01"
+gruppe: "01"
+untergruppe: "01.03"
+frage: Nenne eine Stadt, die auf „-stadt“ endet.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 01 Geografie Deutschlands - prosirena verzija.xlsx#01.03
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 6
+frage_quelle: Nenne eine Stadt, die auf „-stadt“ endet.
+entstanden:
+  aus: 01.03.03
+  prolaz: p1
+antworten:
+  - { code: 01.03.12_001, name: Darmstadt, aliase: [], pv_monat: 15015, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_002, name: Ingolstadt, aliase: [], pv_monat: 13515, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_020, name: Neustadt an der Weinstraße, aliase: [], pv_monat: 9435, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_003, name: Halberstadt, aliase: [], pv_monat: 8220, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_043, name: Eisenhüttenstadt, aliase: [], pv_monat: 7695, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_064, name: Kapstadt, aliase: [], pv_monat: 7605, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.12_004, name: Lippstadt, aliase: [], pv_monat: 6960, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.03.12_085, name: Hermannstadt, aliase: [], pv_monat: 6435, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.12_005, name: Freudenstadt, aliase: [], pv_monat: 6420, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.03.12_062, name: Wiener Neustadt, aliase: [], pv_monat: 5880, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.12_021, name: Neustadt am Rübenberge, aliase: [], pv_monat: 5490, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_063, name: Eisenstadt, aliase: [], pv_monat: 4800, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.12_006, name: Arnstadt, aliase: [], pv_monat: 4620, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_065, name: Duderstadt, aliase: [], pv_monat: 4275, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.12_028, name: Bad Neustadt an der Saale, aliase: [ Bad Neustadt ], pv_monat: 4260, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_038, name: Heilbad Heiligenstadt, aliase: [ Heiligenstadt ], pv_monat: 4215, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_019, name: Friedrichstadt, aliase: [], pv_monat: 3990, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_039, name: Rudolstadt, aliase: [], pv_monat: 3870, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_015, name: Filderstadt, aliase: [], pv_monat: 3690, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_023, name: Neustadt an der Aisch, aliase: [], pv_monat: 3690, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_040, name: Albstadt, aliase: [], pv_monat: 3675, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_036, name: Seligenstadt, aliase: [], pv_monat: 3435, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_007, name: Michelstadt, aliase: [], pv_monat: 3345, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_067, name: Immenstadt im Allgäu, aliase: [ Immenstadt ], pv_monat: 3225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.12_018, name: Glückstadt, aliase: [], pv_monat: 3165, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_022, name: Neustadt in Holstein, aliase: [], pv_monat: 3030, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_008, name: Karlstadt, aliase: [], pv_monat: 3000, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_031, name: Grünstadt, aliase: [], pv_monat: 2745, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_017, name: Erftstadt, aliase: [], pv_monat: 2580, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_009, name: Groß-Umstadt, aliase: [], pv_monat: 2445, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_069, name: Johanngeorgenstadt, aliase: [], pv_monat: 2415, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.12_059, name: Mellrichstadt, aliase: [], pv_monat: 2355, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.12_029, name: Titisee-Neustadt, aliase: [], pv_monat: 2205, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_082, name: Freistadt, aliase: [], pv_monat: 1905, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.12_042, name: Schwalmstadt, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_010, name: Pfungstadt, aliase: [], pv_monat: 1755, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_071, name: Weinstadt, aliase: [], pv_monat: 1605, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.12_011, name: Weiterstadt, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_030, name: Bergneustadt, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_033, name: Höchstadt an der Aisch, aliase: [ Höchstadt ], pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_081, name: Stockstadt am Main, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.12_016, name: Lennestadt, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_032, name: Schifferstadt, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_024, name: Neustadt an der Donau, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_035, name: Hallstadt, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_049, name: Weißenstadt, aliase: [], artikel: Bad Weißenstadt, pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_066, name: Ebermannstadt, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.12_026, name: Neustadt bei Coburg, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_050, name: Neustadt an der Waldnaab, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_083, name: Radstadt, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.12_060, name: Münnerstadt, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.12_025, name: Neustadt an der Orla, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_074, name: Mutterstadt, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.12_056, name: Neustadt-Glewe, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_012, name: Neustadt (Dosse), aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_037, name: Bürstadt, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_013, name: Riedstadt, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_048, name: Ludwigsstadt, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_034, name: Burgkunstadt, aliase: [], pv_monat: 945, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_027, name: Neustadt in Sachsen, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_078, name: Großwallstadt, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.12_047, name: Freystadt, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_072, name: Neuenstadt am Kocher, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.12_061, name: Dornstadt, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.12_076, name: Giebelstadt, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.12_051, name: Prichsenstadt, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_014, name: Neustadt (Hessen), aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_073, name: Plankstadt, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.12_041, name: Florstadt, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_055, name: Diemelstadt, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_052, name: Waibstadt, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_068, name: Ummerstadt, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.12_070, name: Jöhstadt, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.12_080, name: Stockstadt am Rhein, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.12_075, name: Veringenstadt, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.12_054, name: Bernstadt auf dem Eigen, aliase: [], artikel: Bernstadt a. d. Eigen, pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_079, name: Kleinwallstadt, aliase: [], pv_monat: 345, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.12_053, name: Liebstadt, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_045, name: Neustadt am Main, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_077, name: Fuchsstadt, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.12_046, name: Neustadt am Rennsteig, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_044, name: Neustadt am Kulm, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.12_057, name: Altenstadt, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.03.12_058, name: Burgstadt, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.03.12_084, name: Kronstadt, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

@@ -7,7 +7,7 @@
 // u igri mijenja adresu bez ponovnog učitavanja. Kasnije: /liga/<kod> (privatna liga), /duell/<kod> (dvoboj).
 // Rückfahrt je izbačen (odluka 20. 11. 2026); stari kod: B_App/web/_tmp/Spiel-vor-refaktoringa-2026-11-20.tsx.txt.
 import { useCallback, useEffect, useRef, useState } from "react";
-import { DUELL_EVENT, SERVER_AKTIV, duellDran, gruppeDran, duellLinkAnnehmen, meinStatus, onlineMelden, profilLaden, zusammenfuehren, type AboStatus } from "@/lib/server";
+import { DUELL_EVENT, SERVER_AKTIV, duellDran, gruppeDran, duellLinkAnnehmen, meinStatus, onlineMelden, profilLaden, sprachenEinstellen, zusammenfuehren, type AboStatus } from "@/lib/server";
 import { D, REGIO, SPIEL_ID } from "@/lib/spieldaten";
 import { LIGA_EVENT, ligaAusUrl, ligaInfo, ligaLaden, ligaSetzen, meineSpieleSetzen, regioOffen, startMerken, type Liga } from "@/lib/liga";
 import { ABO_EVENT } from "@/lib/abo";
@@ -20,6 +20,7 @@ import { StatistikAnsicht } from "./Statistik";
 import { Fuss, Kopf, Marke, TestTag } from "./Teile";
 import { KarteAnsicht, RegelnAnsicht } from "./Ansichten";
 import { LigenAnsicht } from "./Ligen";
+import { LernenAnsicht } from "./Lernen";
 import { ANSICHT_EVENT, KontoHinweis, anmeldeHinweis, bereichZeigen, hinweisMerken } from "./Konto";
 import Partie from "./spiel/Partie";
 import { DUELL_OEFFNEN, type DuellOeffnen } from "./Duell";
@@ -28,7 +29,7 @@ import { ProslavaHost } from "./Proslava";
 import { PfadKontext, type PfadSchritt } from "./Pfad";
 
 // Test 24. 11. 2026: glavne stranice (donja navigacija) i imena u putu „‹ Mehr › Fahrgast“
-const OBEN: Ansicht[] = ["heute", "ligen", "duell"]; // 26. 11. 2026: bez „Mehr“
+const OBEN: Ansicht[] = ["heute", "ligen", "duell", "lernen"]; // 26. 11. 2026: bez „Mehr“; Sprint 52: Lernen
 const PFAD_NAME: Record<Ansicht, TextKey> = {
   heute: "navi.heute",
   ligen: "navi.freunde",
@@ -39,12 +40,13 @@ const PFAD_NAME: Record<Ansicht, TextKey> = {
   karte: "pfad.deine_karte",
   erfolge: "pfad.erfolge",
   statistik: "pfad.statistik",
+  lernen: "lernen.titel",
 };
 // stranica otvorena izravno (adresa, Reisen, e-pošta): karta i Erfolge su pod Fahrgast (26. 11. 2026: „Mehr“ više nema)
 const standardPfad = (a: Ansicht): Ansicht[] => (a === "karte" || a === "erfolge" || a === "statistik" ? ["fahrgast"] : []);
 import { HEUTE_EVENT, TAG_EVENT, heutigerTag, tagWunschNehmen, useTestmodus } from "./spiel/allgemein";
 
-import { PSEUDO, spracheBereit, t, uiGespeichert, uiSpracheSetzen, type TextKey } from "@/lib/texte";
+import { PSEUDO, spracheBereit, t, uiGespeichert, uiNeu, uiNeuMerken, uiSpracheSetzen, type TextKey } from "@/lib/texte";
 import { versionBeiWechsel, versionStarten } from "@/lib/version";
 const text = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
@@ -62,8 +64,18 @@ function useProfilSprachen() {
       .then((p) => {
         if (!p) return;
         meineSpieleSetzen(p.spiele);
+        const lokal = uiGespeichert();
+        if (lokal === PSEUDO) return;
         const ui = p.ui_sprache ?? "";
-        if (uiGespeichert() !== PSEUDO && ui !== uiGespeichert()) uiSpracheSetzen(ui);
+        // 45-03c: izbor s javnih stranica (ili neuspjelo spremanje) – vrijedi preglednik, i ide u profil
+        if (uiNeu()) {
+          if (ui === lokal) return uiNeuMerken(false);
+          sprachenEinstellen(lokal || null, p.spiele ?? [])
+            .then(() => uiNeuMerken(false))
+            .catch(() => {});
+          return;
+        }
+        if (ui !== lokal) uiSpracheSetzen(ui);
       })
       .catch(() => {});
   }, []);
@@ -422,6 +434,8 @@ function SpielAnsicht() {
       {(ansicht === "fahrgast" || ansicht === "mehr") && <FahrgastAnsicht nav={nav} tagNr={tagNr} wechsleTag={wechsleTag} />}
       {ansicht === "erfolge" && <ErfolgeAnsicht nav={nav} />}
       {ansicht === "statistik" && <StatistikAnsicht nav={nav} />}
+      {/* Sprint 52: mod učenja jezika (prototip) */}
+      {ansicht === "lernen" && <LernenAnsicht nav={nav} />}
     </PfadKontext.Provider>
   );
 }

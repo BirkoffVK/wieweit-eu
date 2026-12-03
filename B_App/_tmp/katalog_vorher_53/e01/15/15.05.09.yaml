@@ -1,0 +1,92 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 15.05.09
+edition: "01"
+gruppe: "15"
+untergruppe: "15.05"
+frage: Nenne ein typisches Mittagessen in der Schulmensa.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 15 Schule, Spiele & Kindheit - prosirena verzija.xlsx#15.05
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Nenne ein typisches Mittagessen in der Schulmensa.
+antworten:
+  - { code: 15.05.09_001, name: Spaghetti Bolognese, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_002, name: Nudeln mit Tomatensoße, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_003, name: Pizza, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_004, name: Kartoffelpüree, aliase: [ Kartoffelbrei ], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_005, name: Pommes frites, aliase: [ Pommes, Fritten ], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_006, name: Schnitzel, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_007, name: Fischstäbchen, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_008, name: Reis mit Gemüse, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_009, name: Gemüsesuppe, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_010, name: Linsensuppe, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_011, name: Nudelauflauf, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_012, name: Lasagne, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_013, name: Gemüselasagne, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_014, name: Käsespätzle, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_015, name: Maultaschen, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 15.05.09_016, name: Kartoffelgratin, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_017, name: Pfannkuchen, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_018, name: Milchreis, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_019, name: Grießbrei, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_020, name: Hähnchen mit Reis, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_021, name: Currywurst, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_022, name: Falafel, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_023, name: Gemüsepfanne, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_024, name: Eintopf, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_025, name: Chili sin Carne, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 15.05.09_026, name: Salat, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_027, name: Pellkartoffeln, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_028, name: Kartoffelsalat, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_029, name: Frikadellen, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_030, name: Spinat mit Kartoffeln, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_031, name: Gemüsecurry, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_032, name: Tortellini, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_033, name: Ravioli, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_034, name: Gnocchi, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_035, name: Geschnetzeltes, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_036, name: Gulasch, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_037, name: Königsberger Klopse, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_038, name: Hackbraten, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_039, name: Bratwurst, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_040, name: Bockwurst, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_041, name: Fischfilet, aliase: [ Backfisch ], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_042, name: Chicken Nuggets, aliase: [ Hähnchennuggets ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_043, name: Burger, aliase: [ Hamburger ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_044, name: Veggie-Burger, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_045, name: Hotdog, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_046, name: Flammkuchen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_047, name: Kaiserschmarrn, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_048, name: Germknödel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_049, name: Dampfnudeln, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_050, name: Kartoffelpuffer, aliase: [ Reibekuchen ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_051, name: Rührei, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_052, name: Bratkartoffeln, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_053, name: Ofenkartoffeln, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_054, name: Kartoffelsuppe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_055, name: Tomatensuppe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_056, name: Kürbissuppe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_057, name: Erbsensuppe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_058, name: Hühnersuppe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_059, name: Chili con Carne, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_060, name: Couscous, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_061, name: Nudelsalat, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_062, name: Risotto, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_063, name: Ratatouille, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_064, name: Gefüllte Paprika, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_065, name: Makkaroni, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.09_066, name: Spaghetti Napoli, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

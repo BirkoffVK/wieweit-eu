@@ -1,0 +1,75 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 23.05.01
+edition: "01"
+gruppe: "23"
+untergruppe: "23.05"
+frage: Nenne eine antike Hochkultur der Menschheitsgeschichte.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 23 Politik & Geschichte - prosirena verzija.xlsx#23.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne eine antike Hochkultur der Menschheitsgeschichte.
+antworten:
+  - { code: 23.05.01_001, name: Römisches Reich, aliase: [], pv_monat: 29400, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_038, name: Byzantinisches Reich, aliase: [], pv_monat: 24480, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_015, name: Karthago, aliase: [], pv_monat: 14160, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_034, name: Mesopotamien, aliase: [], pv_monat: 13215, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_014, name: Etrusker, aliase: [], pv_monat: 8925, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_002, name: Altes Ägypten, aliase: [], pv_monat: 8160, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_024, name: Inka, aliase: [], pv_monat: 7500, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_003, name: Antikes Griechenland, aliase: [], pv_monat: 6900, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_009, name: Phönizier, aliase: [], pv_monat: 6645, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_023, name: Azteken, aliase: [], pv_monat: 6000, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_008, name: Hethiter, aliase: [], pv_monat: 5700, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_010, name: Perserreich, aliase: [ Achämenidenreich ], pv_monat: 5475, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_049, name: Skythen, aliase: [], pv_monat: 5265, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_012, name: Minoische Kultur, aliase: [], pv_monat: 5145, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_037, name: Sassanidenreich, aliase: [], pv_monat: 4905, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_011, name: Achämenidenreich, aliase: [], pv_monat: 4380, pv_quelle: wiki, status: Neaktivno }
+  - { code: 23.05.01_027, name: Teotihuacán, aliase: [], pv_monat: 3855, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_022, name: Maya, aliase: [], pv_monat: 3765, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_004, name: Sumerer, aliase: [], pv_monat: 3750, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_019, name: Chinesisches Kaiserreich, aliase: [], artikel: Kaiserreich China, pv_monat: 3690, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_028, name: Nubien, aliase: [], pv_monat: 3660, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_036, name: Partherreich, aliase: [], pv_monat: 3345, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_013, name: Mykenische Kultur, aliase: [], pv_monat: 3300, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_017, name: Indus-Kultur, aliase: [ Harappa-Kultur ], pv_monat: 2580, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_018, name: Harappa-Kultur, aliase: [], artikel: Indus-Kultur, pv_monat: 2580, pv_quelle: wiki, status: Neaktivno }
+  - { code: 23.05.01_035, name: Nabatäer, aliase: [], pv_monat: 1995, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_039, name: Han-Dynastie, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_041, name: Khmer-Reich, aliase: [], artikel: Angkor, pv_monat: 1635, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_040, name: Qin-Dynastie, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_030, name: Reich von Aksum, aliase: [], artikel: Aksumitisches Reich, pv_monat: 1410, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 23.05.01_005, name: Akkader, aliase: [], artikel: Akkad, pv_monat: 1365, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_025, name: Olmeken, aliase: [], pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_048, name: Phryger, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_007, name: Assyrer, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_020, name: Shang-Dynastie, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_046, name: Urartu, aliase: [], artikel: Urartäisches Reich, pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_021, name: Zhou-Dynastie, aliase: [], pv_monat: 855, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_042, name: Tolteken, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_031, name: Maurya-Reich, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_006, name: Babylonier, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_044, name: Moche-Kultur, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_043, name: Nazca-Kultur, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_032, name: Gupta-Reich, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_047, name: Lydier, aliase: [], artikel: Lyder, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_016, name: Keltische Kultur, aliase: [], artikel: Keltike, pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 23.05.01_026, name: Zapotekische Kultur, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 23.05.01_029, name: Königreich Kusch, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 23.05.01_033, name: Makedonisches Reich, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 23.05.01_045, name: Elam, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }

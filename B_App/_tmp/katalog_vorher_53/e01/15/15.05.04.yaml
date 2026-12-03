@@ -1,0 +1,74 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 15.05.04
+edition: "01"
+gruppe: "15"
+untergruppe: "15.05"
+frage: Nenne ein typisches Getränk in der Trinkflasche für die Schule.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 15 Schule, Spiele & Kindheit - prosirena verzija.xlsx#15.05
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Nenne ein typisches Getränk in der Trinkflasche für die Schule.
+antworten:
+  - { code: 15.05.04_001, name: Wasser, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_002, name: Mineralwasser, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_003, name: Leitungswasser, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_004, name: Stilles Wasser, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_005, name: Sprudelwasser, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_006, name: Apfelschorle, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_007, name: Fruchtsaft, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_008, name: Apfelsaft, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_009, name: Orangensaft, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_010, name: Traubensaft, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_011, name: Multivitaminsaft, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_012, name: Tee, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_013, name: Kräutertee, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_014, name: Früchtetee, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_015, name: Eistee, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_016, name: Milch, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_017, name: Kakao, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_018, name: Zitronenwasser, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 15.05.04_019, name: Verdünnter Saft, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_020, name: Johannisbeerschorle, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_021, name: Traubenschorle, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 15.05.04_022, name: Medium-Wasser, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_023, name: Saftschorle, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_024, name: Orangenschorle, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_025, name: Kirschschorle, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_026, name: Maracujaschorle, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_027, name: Rhabarberschorle, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_028, name: Holunderschorle, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_029, name: Birnensaft, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_030, name: Kirschsaft, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_031, name: Ananassaft, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_032, name: Mangosaft, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_033, name: Pfirsichsaft, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_034, name: Karottensaft, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_035, name: Pfefferminztee, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_036, name: Kamillentee, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_037, name: Hagebuttentee, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_038, name: Rooibostee, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_039, name: Grüner Tee, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_040, name: Schwarzer Tee, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_041, name: Limonade, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_042, name: Cola, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_043, name: Spezi, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_044, name: Buttermilch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_045, name: Trinkjoghurt, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_046, name: Smoothie, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_047, name: Hafermilch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 15.05.04_048, name: Gurkenwasser, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

@@ -1,0 +1,128 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 02.02.02
+edition: "01"
+gruppe: "02"
+untergruppe: "02.02"
+frage: Nenne eine bekannte Stadt in der Schweiz.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 02 DACH-Nachbarn & Europa - prosirena verzija.xlsx#02.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 8
+frage_quelle: Nenne eine bekannte Stadt in der Schweiz.
+antworten:
+  - { code: 02.02.02_001, name: Zürich, aliase: [ Zurich ], pv_monat: 21885, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.02_004, name: Bern, aliase: [], pv_monat: 15570, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.02_003, name: Basel, aliase: [], pv_monat: 15060, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.02_006, name: Luzern, aliase: [], pv_monat: 10995, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.02_002, name: Genf, aliase: [ Genève ], pv_monat: 9900, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.02_008, name: Winterthur, aliase: [], pv_monat: 7080, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.02_009, name: Lugano, aliase: [], pv_monat: 6690, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.02_012, name: Chur, aliase: [], pv_monat: 6630, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.02_013, name: Schaffhausen, aliase: [], pv_monat: 6630, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.02_005, name: Lausanne, aliase: [], pv_monat: 6165, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.02_026, name: Davos, aliase: [], pv_monat: 5190, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.02.02_010, name: Biel/Bienne, aliase: [ Biel, Bienne ], pv_monat: 4590, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.02_019, name: Solothurn, aliase: [], pv_monat: 4560, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.02_022, name: Aarau, aliase: [], pv_monat: 4020, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.02_028, name: Baden AG, aliase: [ Baden ], pv_monat: 3945, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.02_011, name: Thun, aliase: [], pv_monat: 3930, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.02_020, name: Bellinzona, aliase: [], pv_monat: 3270, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.02_018, name: Locarno, aliase: [], pv_monat: 3165, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.02_027, name: Interlaken, aliase: [], pv_monat: 2895, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.02_023, name: Frauenfeld, aliase: [], pv_monat: 2865, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.02_016, name: Montreux, aliase: [], pv_monat: 2550, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.02.02_024, name: Rapperswil-Jona, aliase: [], pv_monat: 2340, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.02_021, name: Sitten, aliase: [ Sion ], pv_monat: 2250, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.02_025, name: Uster, aliase: [], pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.02.02_007, name: Sankt Gallen, aliase: [ St. Gallen ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.02.02_014, name: Fribourg, aliase: [ Freiburg im Üechtland, Freiburg im Uechtland, Freiburg ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.02.02_015, name: Neuenburg, aliase: [ Neuchâtel ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.02.02_017, name: Zug, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.02.02_029, name: Köniz, aliase: [ Koniz ], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_030, name: La Chaux-de-Fonds, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_031, name: Vernier, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_032, name: Yverdon-les-Bains, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_033, name: Dübendorf, aliase: [ Dubendorf ], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_034, name: Kriens, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_035, name: Dietikon, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_036, name: Emmen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_037, name: Meyrin, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_038, name: Bulle, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_039, name: Kreuzlingen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_040, name: Wetzikon, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_041, name: Wil SG, aliase: [ Wil ], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_042, name: Baar, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_043, name: Riehen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_044, name: Carouge, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_045, name: Wädenswil, aliase: [ Wadenswil ], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_046, name: Allschwil, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_047, name: Renens, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_048, name: Horgen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_049, name: Nyon, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_050, name: Vevey, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_051, name: Kloten, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_052, name: Bülach, aliase: [ Bulach ], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_053, name: Gossau SG, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_054, name: Wettingen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_055, name: Olten, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_056, name: Schlieren, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_057, name: Volketswil, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_058, name: Opfikon, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_059, name: Adliswil, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_060, name: Thalwil, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_061, name: Regensdorf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_062, name: Grenchen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_063, name: Burgdorf BE, aliase: [ Burgdorf ], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_064, name: Langenthal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_065, name: Steffisburg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_066, name: Spiez, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_067, name: Liestal, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_068, name: Muttenz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_069, name: Pratteln, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_070, name: Binningen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_071, name: Rheinfelden AG, aliase: [ Rheinfelden ], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_072, name: Brugg AG, aliase: [ Brugg ], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_073, name: Wohlen AG, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_074, name: Zofingen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_075, name: Lenzburg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_076, name: Arbon, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_077, name: Amriswil, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_078, name: Weinfelden, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_079, name: Romanshorn, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_080, name: Rorschach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_081, name: Buchs SG, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_082, name: Altstätten, aliase: [ Altstatten ], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_083, name: Herisau, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_084, name: Appenzell, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_085, name: Glarus, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_086, name: Altdorf UR, aliase: [ Altdorf ], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_087, name: Schwyz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_088, name: Küssnacht SZ, aliase: [ Kussnacht SZ, Küssnacht, Kussnacht ], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_089, name: Sarnen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_090, name: Stans, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_091, name: Sierre, aliase: [ Siders ], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_092, name: Martigny, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_093, name: Monthey, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_094, name: Brig-Glis, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_095, name: Visp, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_096, name: Zermatt, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_097, name: Sankt Moritz, aliase: [ St. Moritz ], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_098, name: Delémont, aliase: [ Delsberg ], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_099, name: Morges, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_100, name: Mendrisio, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_101, name: Chiasso, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 02.02.02_102, name: Ascona, aliase: [], pv_monat: null, status: Aktivno }

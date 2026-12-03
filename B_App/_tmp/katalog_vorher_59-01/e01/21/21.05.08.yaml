@@ -1,0 +1,72 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 21.05.08
+edition: "01"
+gruppe: "21"
+untergruppe: "21.05"
+frage: Nenne einen Teil einer Getreidepflanze.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 21 Pflanzen, Blumen & Pilze - prosirena verzija.xlsx#21.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne einen Teil einer Getreidepflanze.
+antworten:
+  - { code: 21.05.08_014, name: Blattspreite, aliase: [], artikel: Blatt (Pflanze), pv_monat: 2100, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.08_036, name: Kleie, aliase: [ Fruchtschale ], pv_monat: 1620, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.08_029, name: Blüte, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.08_019, name: Stängel, aliase: [], artikel: Sprossachse, pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.08_006, name: Granne, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.08_042, name: Pollen, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.08_038, name: Stroh, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.08_001, name: Ähre, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.08_041, name: Staubblatt, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.08_033, name: Endosperm, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Neaktivno }
+  - { code: 21.05.08_007, name: Spelze, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.08_008, name: Hüllspelze, aliase: [], artikel: Spelze, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.08_009, name: Deckspelze, aliase: [], artikel: Spelze, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.08_010, name: Vorspelze, aliase: [], artikel: Spelze, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.08_011, name: Rispe, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.08_043, name: Fruchtknoten, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.08_027, name: Keimblatt, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.08_046, name: Spreu, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 21.05.08_015, name: Blattscheide, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.08_034, name: Ährchen, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.08_037, name: Samenschale, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.08_031, name: Aleuronschicht, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 21.05.08_021, name: Wurzelhaar, aliase: [], artikel: Rhizodermis, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.08_028, name: Fruchtstand, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.08_016, name: Blatthäutchen, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 21.05.08_040, name: Blattöhrchen, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.08_032, name: Mehlkörper, aliase: [ Endosperm ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 21.05.08_002, name: Halm, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 21.05.08_003, name: Korn, aliase: [ Getreidekorn, Körner ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 21.05.08_004, name: Getreidekorn, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 21.05.08_005, name: Körner, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 21.05.08_012, name: Kolben, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 21.05.08_013, name: Blatt, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 21.05.08_017, name: Knoten, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 21.05.08_018, name: Internodium, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 21.05.08_020, name: Wurzel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 21.05.08_022, name: Bestockungstrieb, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.05.08_023, name: Trieb, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 21.05.08_024, name: Keimling, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 21.05.08_025, name: Keim, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 21.05.08_026, name: Keimwurzel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.05.08_030, name: Samen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 21.05.08_035, name: Fahnenblatt, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.05.08_039, name: Stoppel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 21.05.08_044, name: Kronwurzel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 21.05.08_045, name: Schildchen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }

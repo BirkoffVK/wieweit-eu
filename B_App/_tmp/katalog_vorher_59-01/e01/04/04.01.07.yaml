@@ -1,0 +1,86 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 04.01.07
+edition: "01"
+gruppe: "04"
+untergruppe: "04.01"
+frage: Nenne eine Stadt oder einen Ort direkt am Bodensee.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 04 Seen, Berge & Natur - prosirena verzija.xlsx#04.01
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 6
+frage_quelle: Nenne eine Stadt oder einen Ort direkt am Bodensee.
+antworten:
+  - { code: 04.01.07_001, name: Konstanz, aliase: [], pv_monat: 15315, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_024, name: Bregenz, aliase: [], pv_monat: 9465, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_002, name: Friedrichshafen, aliase: [], pv_monat: 8655, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_003, name: Lindau (Bodensee), aliase: [ Lindau ], pv_monat: 8580, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_004, name: Überlingen, aliase: [ Uberlingen ], pv_monat: 7590, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_006, name: Radolfzell am Bodensee, aliase: [], pv_monat: 4650, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_005, name: Meersburg, aliase: [], pv_monat: 3405, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 04.01.07_020, name: Kreuzlingen, aliase: [], pv_monat: 2610, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_023, name: Stein am Rhein, aliase: [], pv_monat: 2265, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_011, name: Bodman-Ludwigshafen, aliase: [], pv_monat: 2175, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_018, name: Rorschach, aliase: [], pv_monat: 1680, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_016, name: Wasserburg (Bodensee), aliase: [ Wasserburg ], pv_monat: 1560, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_019, name: Arbon, aliase: [], pv_monat: 1530, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_017, name: Romanshorn, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_008, name: Immenstaad am Bodensee, aliase: [], pv_monat: 1365, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_022, name: Ermatingen, aliase: [], pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_014, name: Kressbronn am Bodensee, aliase: [], pv_monat: 1245, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_013, name: Allensbach, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_015, name: Langenargen, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_007, name: Uhldingen-Mühlhofen, aliase: [ Uhldingen-Muhlhofen ], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_025, name: Hard (Vorarlberg), aliase: [ Hard ], artikel: Hard, pv_monat: 720, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 04.01.07_028, name: Gaienhofen, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_038, name: Unteruhldingen, aliase: [], artikel: Uhldingen-Mühlhofen, pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_009, name: Hagnau am Bodensee, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_052, name: Münsterlingen, aliase: [ Munsterlingen ], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_021, name: Steckborn, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_027, name: Höchst (Vorarlberg), aliase: [ Hochst (Vorarlberg), Höchst, Hochst ], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_029, name: Öhningen, aliase: [ Ohningen ], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_031, name: Nonnenhorn, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_026, name: Lochau, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_010, name: Sipplingen, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_054, name: Gottlieben, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_055, name: Tägerwilen, aliase: [ Tagerwilen ], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_032, name: Moos (am Bodensee), aliase: [ Moos ], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_030, name: Eriskirch, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_047, name: Egnach, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_041, name: Fußach, aliase: [], pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_039, name: Birnau, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_053, name: Bottighofen, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_045, name: Horn TG, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_033, name: Stetten (Bodenseekreis), aliase: [ Stetten ], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_042, name: Gaißau, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_060, name: Eschenz, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_048, name: Uttwil, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_050, name: Güttingen, aliase: [ Guttingen ], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_059, name: Mammern, aliase: [], pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_046, name: Steinach SG, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_049, name: Kesswil, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_051, name: Altnau, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_035, name: Fischbach (Friedrichshafen), aliase: [ Fischbach ], pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_037, name: Dingelsdorf, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_040, name: Nußdorf (Überlingen), aliase: [ Nussdorf (Uberlingen), Nußdorf ], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_057, name: Mannenbach, aliase: [], artikel: Mannenbach-Salenstein, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_056, name: Triboltingen, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_034, name: Kippenhausen, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 04.01.07_012, name: Reichenau (Gemeinde), aliase: [ Reichenau ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 04.01.07_036, name: Wallhausen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.01.07_043, name: Altenrhein, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.01.07_044, name: Staad, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 04.01.07_058, name: Berlingen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }

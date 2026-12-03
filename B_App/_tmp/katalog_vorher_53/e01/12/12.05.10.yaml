@@ -1,0 +1,98 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 12.05.10
+edition: "01"
+gruppe: "12"
+untergruppe: "12.05"
+frage: Nenne eine bekannte Luxus- oder Uhrenmarke.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 12 Kleidung, Schuhe & Mode - prosirena verzija.xlsx#12.05
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne eine bekannte Luxus- oder Uhrenmarke.
+antworten:
+  - { code: 12.05.10_001, name: Rolex, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_002, name: Omega, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_003, name: Patek Philippe, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_004, name: Audemars Piguet, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_005, name: Cartier, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_006, name: Breitling, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_007, name: TAG Heuer, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_008, name: IWC, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_009, name: Tissot, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_010, name: Longines, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_011, name: Jaeger-LeCoultre, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_012, name: Panerai, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_013, name: Hublot, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_014, name: Vacheron Constantin, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_015, name: Chopard, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_016, name: Piaget, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_017, name: Bulgari, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_018, name: Tudor, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_019, name: Montblanc, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_020, name: Gucci, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_021, name: Louis Vuitton, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_022, name: Hermès, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_023, name: Prada, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_024, name: Chanel, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_025, name: Dior, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_026, name: Burberry, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_027, name: Versace, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_028, name: Armani, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_029, name: Rado, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_030, name: Glashütte Original, aliase: [ Glashutte Original ], pv_monat: 95, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 12.05.10_031, name: A. Lange & Söhne, aliase: [ A. Lange & Sohne ], pv_monat: 78, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 12.05.10_032, name: Seiko, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_033, name: Grand Seiko, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_034, name: Citizen, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_035, name: Casio, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_036, name: G-Shock, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_037, name: Swatch, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_038, name: Certina, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_039, name: Hamilton, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_040, name: Mido, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_041, name: Oris, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_042, name: Zenith, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_043, name: Blancpain, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_044, name: Breguet, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_045, name: Ulysse Nardin, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_046, name: Richard Mille, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_047, name: Franck Muller, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_048, name: Girard-Perregaux, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_049, name: Baume & Mercier, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_050, name: Maurice Lacroix, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_051, name: Frederique Constant, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_052, name: Nomos Glashütte, aliase: [ Nomos Glashutte ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_053, name: Junghans, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_054, name: Sinn, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_055, name: Tutima, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_056, name: Mühle-Glashütte, aliase: [ Muhle-Glashutte ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_057, name: Laco, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_058, name: Stowa, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_059, name: Fossil, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_060, name: Michael Kors, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_061, name: Fendi, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_062, name: Balenciaga, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_063, name: Saint Laurent, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_064, name: Givenchy, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_065, name: Valentino, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_066, name: Dolce & Gabbana, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_067, name: Bottega Veneta, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_068, name: Celine, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_069, name: Loewe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_070, name: Tiffany & Co., aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_071, name: Van Cleef & Arpels, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.05.10_072, name: Swarovski, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

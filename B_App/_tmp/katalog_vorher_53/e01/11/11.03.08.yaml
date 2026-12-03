@@ -1,0 +1,88 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 11.03.08
+edition: "01"
+gruppe: "11"
+untergruppe: "11.03"
+frage: Nenne eine bekannte Kinderkrankheit.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 11 Gesundheit, Medizin & Körperpflege - prosirena verzija.xlsx#11.03
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Nenne eine bekannte Kinderkrankheit.
+antworten:
+  - { code: 11.03.08_001, name: Masern, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_002, name: Mumps, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_003, name: Röteln, aliase: [ Roteln ], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_004, name: Windpocken, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_005, name: Scharlach, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_006, name: Keuchhusten, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_007, name: Ringelröteln, aliase: [ Ringelroteln ], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_008, name: Dreitagefieber, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 11.03.08_009, name: Hand-Fuß-Mund-Krankheit, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_010, name: Pfeiffersches Drüsenfieber, aliase: [ Pfeiffersches Drusenfieber ], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_011, name: Rotavirus-Infektion, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_012, name: Norovirus-Infektion, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_013, name: RSV-Infektion, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_014, name: Krupphusten, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_015, name: Pseudokrupp, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_016, name: Mittelohrentzündung, aliase: [ Mittelohrentzundung ], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_017, name: Bindehautentzündung, aliase: [ Bindehautentzundung ], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_018, name: Mandelentzündung, aliase: [ Mandelentzundung ], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_019, name: Bronchitis, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_020, name: Grippe, aliase: [ Influenza ], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_021, name: Influenza, aliase: [], pv_monat: 567, status: Neaktivno, pv_quelle: rang }
+  - { code: 11.03.08_022, name: Erkältung, aliase: [ Erkaltung ], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_023, name: Läusebefall, aliase: [ Lausebefall ], pv_monat: 381, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 11.03.08_024, name: Krätze, aliase: [ Kratze ], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_025, name: Kinderlähmung, aliase: [ Poliomyelitis, Polio, Kinderlahmung ], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_026, name: Poliomyelitis, aliase: [], pv_monat: 210, status: Neaktivno, pv_quelle: rang }
+  - { code: 11.03.08_027, name: Diphtherie, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_028, name: Tetanus, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_029, name: Hepatitis A, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_030, name: Hepatitis B, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_031, name: Meningitis, aliase: [], pv_monat: 78, status: Neaktivno, pv_quelle: rang }
+  - { code: 11.03.08_032, name: Hirnhautentzündung, aliase: [ Meningitis, Hirnhautentzundung ], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_033, name: Magen-Darm-Grippe, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_034, name: Brechdurchfall, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_035, name: Durchfall, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_036, name: Fieberkrampf, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_037, name: Lungenentzündung, aliase: [ Lungenentzundung ], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_038, name: Kehlkopfentzündung, aliase: [ Kehlkopfentzundung ], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_039, name: Rachenentzündung, aliase: [ Rachenentzundung ], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_040, name: Nasennebenhöhlenentzündung, aliase: [ Nasennebenhohlenentzundung ], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_041, name: Neurodermitis, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_042, name: Milchschorf, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_043, name: Windeldermatitis, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_044, name: Soor, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_045, name: Mundsoor, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_046, name: Mundfäule, aliase: [ Mundfaule ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_047, name: Dellwarzen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_048, name: Dornwarzen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_049, name: Borkenflechte, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_050, name: Impetigo, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_051, name: Wurmbefall, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_052, name: Madenwürmer, aliase: [ Madenwurmer ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_053, name: Kopfläuse, aliase: [ Kopflause ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_054, name: Asthma, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_055, name: Heuschnupfen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_056, name: Zöliakie, aliase: [ Zoliakie ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_057, name: Rachitis, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_058, name: Kawasaki-Syndrom, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_059, name: Pocken, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_060, name: Blinddarmentzündung, aliase: [ Blinddarmentzundung ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_061, name: Harnwegsinfekt, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 11.03.08_062, name: Blasenentzündung, aliase: [ Blasenentzundung ], pv_monat: 10, status: Aktivno, pv_quelle: rang }

@@ -1,0 +1,93 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 07.06.02
+edition: "01"
+gruppe: "07"
+untergruppe: "07.06"
+frage: Nenne einen Beruf beim Fernsehen, Radio oder Film.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 07 Berufe & Arbeitswelt - prosirena verzija.xlsx#07.06
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 8
+frage_quelle: Nenne einen Beruf beim Fernsehen, Radio oder Film.
+antworten:
+  - { code: 07.06.02_001, name: Moderator, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_002, name: Redakteur, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_003, name: Journalist, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_004, name: Kameramann, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_005, name: Regisseur, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_006, name: Produzent, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_007, name: Tontechniker, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_008, name: Tonmeister, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_009, name: Cutter, aliase: [ Videoeditor, Filmeditor ], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_010, name: Videoeditor, aliase: [], pv_monat: 5029, status: Neaktivno, pv_quelle: rang }
+  - { code: 07.06.02_011, name: Sprecher, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_012, name: Nachrichtensprecher, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_013, name: Fernsehmoderator, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_014, name: Radiomoderator, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_015, name: Aufnahmeleiter, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_016, name: Lichttechniker, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_017, name: Maskenbildner, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_018, name: Drehbuchautor, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_019, name: Bildmischer, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 07.06.02_020, name: Produktionsassistent, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_021, name: Tonassistent, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_022, name: Requisiteur, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 07.06.02_023, name: Setdesigner, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_024, name: Schauspieler, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_025, name: Statist, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_026, name: Komparse, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_027, name: Stuntman, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_028, name: Synchronsprecher, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_029, name: Off-Sprecher, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_030, name: Wettermoderator, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_031, name: Sportmoderator, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_032, name: Kommentator, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_033, name: Reporter, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_034, name: Korrespondent, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_035, name: Auslandskorrespondent, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_036, name: Chefredakteur, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_037, name: Intendant, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_038, name: Programmdirektor, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_039, name: Redaktionsleiter, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_040, name: Regieassistent, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_041, name: Kameraassistent, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_042, name: Steadicam-Operator, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_043, name: Drohnenpilot, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_044, name: Tonangler, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_045, name: Boom-Operator, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_046, name: Beleuchter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_047, name: Oberbeleuchter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_048, name: Bühnenbildner, aliase: [ Buhnenbildner ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_049, name: Szenenbildner, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_050, name: Kostümbildner, aliase: [ Kostumbildner ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_051, name: Garderobier, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_052, name: Visagist, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_053, name: Hairstylist, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_054, name: Casting-Director, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_055, name: Location-Scout, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_056, name: Produktionsleiter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_057, name: Herstellungsleiter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_058, name: Filmkomponist, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_059, name: Sound-Designer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_060, name: Geräuschemacher, aliase: [ Gerauschemacher ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_061, name: VFX-Artist, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_062, name: Colorist, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_063, name: Script-Supervisor, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_064, name: Kabelträger, aliase: [ Kabeltrager ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_065, name: Studiotechniker, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_066, name: Sendetechniker, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.06.02_067, name: Mediengestalter Bild und Ton, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

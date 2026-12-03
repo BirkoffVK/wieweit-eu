@@ -1,0 +1,108 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 16.01.06
+edition: "01"
+gruppe: "16"
+untergruppe: "16.01"
+frage: Nenne eine App zum Lernen, für Sport oder Gesundheit.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-26
+    spiel: de
+    tag: 41
+status_katalog: Spremno
+quelle: 16 Digitales, Internet & Gaming - prosirena verzija.xlsx#16.01
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+entfernt:
+  - code: 16.01.06_038
+    name: AOK Ident
+  - code: 16.01.06_040
+    name: Lieferando
+frage_quelle: Nenne eine App zum Lernen, für Sport oder Gesundheit.
+antworten:
+  - { code: 16.01.06_001, name: Duolingo, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_002, name: Babbel, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_003, name: Busuu, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_004, name: Memrise, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_005, name: Anki, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_006, name: Quizlet, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_007, name: Khan Academy, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_008, name: Coursera, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_009, name: Udemy, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_010, name: LinkedIn Learning, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_011, name: StudySmarter, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_012, name: ANTON, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_013, name: simpleclub, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 16.01.06_014, name: Photomath, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_015, name: GeoGebra, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_016, name: DeepL, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_017, name: Google Übersetzer, aliase: [ Google Translate ], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_018, name: Strava, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_019, name: Komoot, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_020, name: adidas Running, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_021, name: Nike Run Club, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_022, name: Fitbit, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_023, name: Garmin Connect, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_024, name: Samsung Health, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_025, name: Apple Health, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_026, name: Google Fit, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_027, name: MyFitnessPal, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_028, name: YAZIO, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_029, name: Freeletics, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_030, name: Seven, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_031, name: Headspace, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_032, name: Calm, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_033, name: Medito, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_034, name: Sleep Cycle, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 16.01.06_035, name: Ada, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_036, name: Doctolib, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_037, name: TK-App, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_039, name: Jameda, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_041, name: Blinkist, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_042, name: Kahoot!, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_043, name: Sofatutor, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_044, name: Rosetta Stone, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_045, name: Mondly, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_046, name: Tandem, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_047, name: HelloTalk, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_048, name: Yousician, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_049, name: Simply Piano, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_050, name: Skillshare, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_051, name: Brilliant, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_052, name: edX, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_053, name: Nike Training Club, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_054, name: Peloton, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_055, name: Zwift, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_056, name: Runtastic, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_057, name: Polar Flow, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_058, name: Suunto, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_059, name: Whoop, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_060, name: Oura, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_061, name: FDDB, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_062, name: Lifesum, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_063, name: WeightWatchers, aliase: [ WW ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_064, name: Flo, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_065, name: Clue, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_066, name: 7Mind, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_067, name: Insight Timer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_068, name: Down Dog, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_069, name: Asana Rebel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_070, name: Urban Sports Club, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_071, name: E-Rezept, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_072, name: TeleClinic, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_073, name: Barmer-App, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_074, name: DAK-App, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.06_075, name: NINA, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

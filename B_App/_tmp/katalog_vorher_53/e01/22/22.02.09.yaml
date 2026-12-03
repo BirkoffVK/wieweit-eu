@@ -1,0 +1,73 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 22.02.09
+edition: "01"
+gruppe: "22"
+untergruppe: "22.02"
+frage: Nenne eine Mondphase oder ein Himmelsereignis.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 22 Wissenschaft, Forschung & Entdeckungen - prosirena verzija.xlsx#22.02
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne eine Mondphase oder ein Himmelsereignis.
+antworten:
+  - { code: 22.02.09_001, name: Neumond, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_002, name: Zunehmender Mond, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_003, name: Erstes Viertel, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_004, name: Halbmond, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_005, name: Vollmond, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_006, name: Abnehmender Mond, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_007, name: Letztes Viertel, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_008, name: Mondsichel, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_009, name: Mondfinsternis, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_010, name: Sonnenfinsternis, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_011, name: Totale Sonnenfinsternis, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_012, name: Partielle Sonnenfinsternis, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_013, name: Ringförmige Sonnenfinsternis, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_014, name: Supermond, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_015, name: Blutmond, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_016, name: Blaumond, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 22.02.09_017, name: Sternschnuppe, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_018, name: Meteorstrom, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_019, name: Perseiden, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_020, name: Leoniden, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_021, name: Polarlicht, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_022, name: Kometenerscheinung, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_023, name: Planetenkonjunktion, aliase: [], pv_monat: 381, status: Neaktivno, pv_quelle: rang }
+  - { code: 22.02.09_024, name: Planetentransit, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_025, name: Venustransit, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_026, name: Merkurtransit, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_027, name: Sonnenwende, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_028, name: Tagundnachtgleiche, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_029, name: Bedeckung, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 22.02.09_030, name: Opposition, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_031, name: Konjunktion, aliase: [ Planetenkonjunktion ], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_032, name: Totale Mondfinsternis, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_033, name: Partielle Mondfinsternis, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_034, name: Geminiden, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_035, name: Orioniden, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_036, name: Supernova, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_037, name: Sonnensturm, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_038, name: Sonnenaufgang, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_039, name: Sonnenuntergang, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_040, name: Mondaufgang, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_041, name: Monduntergang, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_042, name: Sommersonnenwende, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_043, name: Wintersonnenwende, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_044, name: Nordlicht, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_045, name: Südlicht, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_046, name: Meteoritenfall, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 22.02.09_047, name: Komet, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

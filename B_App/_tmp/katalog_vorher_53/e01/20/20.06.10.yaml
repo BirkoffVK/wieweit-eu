@@ -1,0 +1,78 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 20.06.10
+edition: "01"
+gruppe: "20"
+untergruppe: "20.06"
+frage: Nenne ein Produkt, das direkt von Nutztieren stammt.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 20 Tiere & Tierwelt - prosirena verzija.xlsx#20.06
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Nenne ein Produkt, das direkt von Nutztieren stammt.
+antworten:
+  - { code: 20.06.10_001, name: Milch, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_002, name: Kuhmilch, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_003, name: Ziegenmilch, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_004, name: Schafmilch, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_005, name: Wolle, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_006, name: Schafwolle, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_007, name: Alpakawolle, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_008, name: Angorawolle, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_009, name: Honig, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_010, name: Bienenwachs, aliase: [ Wachs ], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_011, name: Eier, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_012, name: Hühnerei, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_013, name: Entenei, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_014, name: Gänseei, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_015, name: Federn, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_016, name: Daunen, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_017, name: Leder, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_018, name: Rinderhaut, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_019, name: Schaffell, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_020, name: Fleisch, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_021, name: Rindfleisch, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_022, name: Schweinefleisch, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_023, name: Hühnerfleisch, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_024, name: Lammfleisch, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_025, name: Ziegenfleisch, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_026, name: Ziegenhaar, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_027, name: Borsten, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 20.06.10_028, name: Gelée royale, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_029, name: Propolis, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_030, name: Seide, aliase: [ Rohseide ], pv_monat: 95, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 20.06.10_031, name: Rohseide, aliase: [], pv_monat: 78, status: Neaktivno, pv_quelle: rang }
+  - { code: 20.06.10_032, name: Wachs, aliase: [], pv_monat: 64, status: Neaktivno, pv_quelle: rang }
+  - { code: 20.06.10_033, name: Stutenmilch, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_034, name: Büffelmilch, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_035, name: Kamelmilch, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_036, name: Wachtelei, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_037, name: Straußenei, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_038, name: Kaschmir, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_039, name: Mohair, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_040, name: Merinowolle, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_041, name: Rosshaar, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_042, name: Putenfleisch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_043, name: Entenfleisch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_044, name: Gänsefleisch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_045, name: Kalbfleisch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_046, name: Schmalz, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_047, name: Talg, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_048, name: Lanolin, aliase: [ Wollwachs ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_049, name: Mist, aliase: [ Stallmist ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_050, name: Gülle, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_051, name: Horn, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.06.10_052, name: Knochen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

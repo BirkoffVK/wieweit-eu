@@ -1260,3 +1260,10 @@ export async function startseiteGesehen(spiel: string, geraet: "mobil" | "deskto
 export type SponsorDaten = { frei_hinweis: boolean; kontakt_url: string | null; buchungen: SponsorBuchung[] };
 export const sponsorenLaden = (spiel: string) => rpc<SponsorDaten>("sponsoren", { p_spiel: spiel });
 export const sponsorKlickMelden = (id: string) => rpc<null>("sponsor_klick", { p_id: id });
+
+// Sprint 52 (odluka Kresimira 2. 12. 2026): sadržaj „Lernen“ iz baze (lern_version / lern_struktur / lern_paket) – čitanje bez sesije
+export async function lernRpc<T>(name: "lern_version" | "lern_struktur" | "lern_paket", args?: Record<string, unknown>): Promise<T> {
+  const { data, error } = await sb().rpc(name, args);
+  if (error) throw new Error(error.message);
+  return data as T;
+}

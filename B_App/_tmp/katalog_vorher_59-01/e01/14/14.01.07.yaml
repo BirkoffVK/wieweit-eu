@@ -1,0 +1,112 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 14.01.07
+edition: "01"
+gruppe: "14"
+untergruppe: "14.01"
+frage: Nenne einen berühmten Musiker oder eine Band aus Österreich.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-11-30
+    spiel: de
+    tag: 15
+status_katalog: Spremno
+quelle: 14 Musik & Konzerte - prosirena verzija.xlsx#14.01
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 7
+frage_quelle: Nenne einen berühmten Musiker oder eine Band aus Österreich.
+antworten:
+  - { code: 14.01.07_076, name: Wolfgang Amadeus Mozart, aliase: [ Mozart ], pv_monat: 39075, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.07_001, name: Falco, aliase: [], pv_monat: 34245, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_002, name: Udo Jürgens, aliase: [], pv_monat: 23025, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_040, name: Peter Alexander, aliase: [], pv_monat: 16125, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_080, name: Gustav Mahler, aliase: [], pv_monat: 14955, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.07_078, name: Franz Schubert, aliase: [ Schubert ], pv_monat: 13230, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.07_007, name: Andreas Gabalier, aliase: [], pv_monat: 12495, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_077, name: Joseph Haydn, aliase: [ Haydn ], pv_monat: 11550, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.07_012, name: Erste Allgemeine Verunsicherung, aliase: [ EAV ], pv_monat: 10275, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_005, name: Georg Danzer, aliase: [], pv_monat: 9000, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_006, name: Hubert von Goisern, aliase: [], pv_monat: 8850, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_082, name: Herbert von Karajan, aliase: [], pv_monat: 8490, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.07_016, name: Conchita Wurst, aliase: [], pv_monat: 7935, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 14.01.07_017, name: DJ Ötzi, aliase: [], pv_monat: 7740, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_004, name: Wolfgang Ambros, aliase: [], pv_monat: 7500, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_024, name: RAF Camora, aliase: [], pv_monat: 7095, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_003, name: Rainhard Fendrich, aliase: [], pv_monat: 6900, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_031, name: Granada, aliase: [], pv_monat: 6705, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_081, name: Anton Bruckner, aliase: [], pv_monat: 5910, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.01.07_051, name: S.T.S., aliase: [], pv_monat: 5670, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_043, name: Melissa Naschenweng, aliase: [], pv_monat: 5610, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_042, name: Andy Borg, aliase: [], pv_monat: 5355, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_049, name: Ludwig Hirsch, aliase: [], pv_monat: 5325, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_074, name: Money Boy, aliase: [], pv_monat: 5235, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_041, name: Hansi Hinterseer, aliase: [], pv_monat: 5190, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_011, name: Seiler und Speer, aliase: [], pv_monat: 4635, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_008, name: Christina Stürmer, aliase: [], pv_monat: 4620, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_059, name: Bibiza, aliase: [], pv_monat: 4260, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_026, name: Voodoo Jürgens, aliase: [], pv_monat: 4245, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_015, name: Parov Stelar, aliase: [], pv_monat: 4080, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_046, name: Zillertaler Schürzenjäger, aliase: [ Schürzenjäger ], artikel: Schürzenjäger (Band), pv_monat: 3885, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_027, name: Soap&Skin, aliase: [ Anja Plaschg ], pv_monat: 2595, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_035, name: Anja Plaschg, aliase: [ Soap&Skin ], artikel: Soap&Skin, pv_monat: 2595, pv_quelle: wiki, status: Neaktivno }
+  - { code: 14.01.07_048, name: Ostbahn-Kurti, aliase: [ Willi Resetarits ], artikel: Kurt Ostbahn, pv_monat: 2490, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_039, name: Fritz Wunderlich, aliase: [], pv_monat: 2415, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_036, name: Yung Hurn, aliase: [], pv_monat: 2190, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_022, name: Pizzera & Jaus, aliase: [], pv_monat: 1890, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_053, name: Drahdiwaberl, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_018, name: Nik P., aliase: [], pv_monat: 1785, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_045, name: Chris Steger, aliase: [], pv_monat: 1770, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_023, name: Josh., aliase: [], pv_monat: 1605, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_055, name: Russkaja, aliase: [], pv_monat: 1530, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_044, name: Nockis, aliase: [ Nockalm Quintett ], artikel: Nockalm Quintett, pv_monat: 1425, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_057, name: Der Nino aus Wien, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_028, name: Folkshilfe, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_050, name: Stefanie Werger, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_067, name: Thorsteinn Einarsson, aliase: [], pv_monat: 1125, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_068, name: Ina Regen, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_037, name: Kruder & Dorfmeister, aliase: [], pv_monat: 1035, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_021, name: Die Seer, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_070, name: Cari Cari, aliase: [], pv_monat: 945, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_060, name: Eli Preiss, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_069, name: My Ugly Clementine, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_047, name: Klostertaler, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_034, name: Anna F., aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_014, name: Klangkarussell, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_066, name: Julian le Play, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_061, name: Verifiziert, aliase: [], pv_monat: 525, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_052, name: Minisex, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_056, name: Attwenger, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_009, name: Bilderbuch, aliase: [], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_071, name: HVOB, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_073, name: Trackshittaz, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_054, name: Alkbottle, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_065, name: Cesár Sampson, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_038, name: Camo & Krooked, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_072, name: Leyya, aliase: [], pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_030, name: Edmund, aliase: [], pv_monat: 135, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_062, name: Teya & Salena, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.01.07_010, name: Wanda, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.01.07_013, name: Opus, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 14.01.07_019, name: Peter Cornelius, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.01.07_020, name: STS, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.01.07_025, name: Dame, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.01.07_029, name: Lou Asril, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 14.01.07_032, name: Lemo, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.01.07_033, name: Mathea, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.01.07_058, name: Ernst Molden, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.01.07_063, name: Kaleen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.01.07_064, name: JJ, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.01.07_075, name: Yung Kafa & Kücük Efendi, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 14.01.07_079, name: Johann Strauss, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

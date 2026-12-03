@@ -211,7 +211,7 @@ export function FahrscheinZeile({ st, laden }: { st: FahrscheineStand | null; la
   }
 
   return (
-    <div className="fs-zeile">
+    <div className="kasten fs-zeile">
       <div className="fs-oben">
         {/* Fahrgast kompakt (Kresimir 27. 11. 2026, 11:26): jedna riječ „Fahrscheine“, dva broja s ikonama, jedan ⓘ – 2 retka manje na mobitelu */}
         <span className="fs-zahl">

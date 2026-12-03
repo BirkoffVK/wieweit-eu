@@ -1,0 +1,94 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 03.02.03
+edition: "01"
+gruppe: "03"
+untergruppe: "03.02"
+frage: Nenne eine Zugart bei der Bahn oder im Nahverkehr.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 03 Verkehr, Bahn & Autobahn - prosirena verzija.xlsx#03.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 7
+frage_quelle: Nenne eine Zugart bei der Bahn oder im Nahverkehr.
+antworten:
+  - { code: 03.02.03_014, name: Intercity-Express, aliase: [], pv_monat: 10440, pv_quelle: wiki, status: Neaktivno }
+  - { code: 03.02.03_009, name: TGV, aliase: [], pv_monat: 6390, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.03_067, name: Orient-Express, aliase: [], pv_monat: 5175, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.02.03_028, name: U-Bahn, aliase: [], pv_monat: 4635, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.03_029, name: Straßenbahn, aliase: [], pv_monat: 4500, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.03_006, name: S-Bahn, aliase: [], pv_monat: 3960, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.03_008, name: FlixTrain, aliase: [], artikel: Flixtrain, pv_monat: 3855, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.03_058, name: Zahnradbahn, aliase: [], pv_monat: 2460, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.03_021, name: Metronom, aliase: [], pv_monat: 2010, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.03_049, name: RRX, aliase: [], artikel: Rhein-Ruhr-Express, pv_monat: 1980, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.03_011, name: Nightjet, aliase: [], artikel: ÖBB Nightjet, pv_monat: 1965, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 03.02.03_030, name: Stadtbahn, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.03_064, name: Hochgeschwindigkeitszug, aliase: [], pv_monat: 1800, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.02.03_055, name: Italo, aliase: [], pv_monat: 1740, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.03_054, name: Frecciarossa, aliase: [], artikel: Le Frecce, pv_monat: 1650, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.03_034, name: Schnellzug, aliase: [], pv_monat: 1560, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.03_016, name: Eurocity, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Neaktivno }
+  - { code: 03.02.03_032, name: ICE Sprinter, aliase: [], pv_monat: 1335, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.03_025, name: Hessische Landesbahn, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.03_040, name: Güterzug, aliase: [ Guterzug ], pv_monat: 1095, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.03_066, name: Pendolino, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.02.03_018, name: Regionalbahn, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Neaktivno }
+  - { code: 03.02.03_017, name: Regional-Express, aliase: [], artikel: Regionalexpress, pv_monat: 990, pv_quelle: wiki, status: Neaktivno }
+  - { code: 03.02.03_004, name: RE, aliase: [ Regional-Express ], artikel: Regionalexpress, pv_monat: 960, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 03.02.03_005, name: RB, aliase: [ Regionalbahn ], artikel: Regionalbahn, pv_monat: 945, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 03.02.03_015, name: Intercity, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Neaktivno }
+  - { code: 03.02.03_053, name: Thalys, aliase: [], artikel: Eurostar Continental Route Services, pv_monat: 885, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.03_031, name: Regional-Stadtbahn, aliase: [], artikel: Verknüpfung zwischen Straßenbahn und Eisenbahn, pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.03_024, name: Bayerische Regiobahn, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.03_035, name: Eilzug, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.03_036, name: Nachtzug, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.03_037, name: Schlafwagenzug, aliase: [], artikel: Nachtzug, pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.03_060, name: Hochbahn, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.03_012, name: EuroNight, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.03_046, name: Flughafen-Express, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.03_047, name: FEX, aliase: [], artikel: Flughafen-Express, pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.03_039, name: Sonderzug, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.03_023, name: Oberpfalzbahn, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.03_041, name: Personenzug, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.03_052, name: RegioExpress, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.03_019, name: Regio-S-Bahn, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.03_026, name: Harz-Elbe-Express, aliase: [], artikel: Transdev Sachsen-Anhalt, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.02.03_062, name: Regionalzug, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 03.02.03_001, name: ICE, aliase: [ Intercity-Express ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.02.03_002, name: IC, aliase: [ Intercity ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.02.03_003, name: EC, aliase: [ Eurocity ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.02.03_007, name: IRE, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.02.03_010, name: Railjet, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.02.03_013, name: Eurostar, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.02.03_020, name: Trilex, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.02.03_022, name: Alex, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 03.02.03_027, name: RER, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.02.03_033, name: D-Zug, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.02.03_038, name: Autozug, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.02.03_042, name: Bummelzug, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.02.03_043, name: Dampfzug, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.02.03_044, name: Museumszug, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.02.03_045, name: Pendlerzug, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 03.02.03_048, name: MEX, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.02.03_050, name: TER, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.02.03_051, name: InterRegio, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.02.03_056, name: AVE, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.02.03_057, name: Westbahn, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.02.03_059, name: Schwebebahn, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.02.03_061, name: Metro, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.02.03_063, name: Fernzug, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 03.02.03_065, name: Dieselzug, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 03.02.03_068, name: Bimmelbahn, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

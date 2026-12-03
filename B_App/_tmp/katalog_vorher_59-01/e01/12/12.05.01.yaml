@@ -1,0 +1,96 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 12.05.01
+edition: "01"
+gruppe: "12"
+untergruppe: "12.05"
+frage: Nenne ein Accessoire, das man am Körper oder an der Kleidung trägt.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-30
+    spiel: de
+    tag: 45
+status_katalog: Spremno
+quelle: 12 Kleidung, Schuhe & Mode - prosirena verzija.xlsx#12.05
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne ein Accessoire, das man am Körper oder an der Kleidung trägt.
+antworten:
+  - { code: 12.05.01_038, name: Piercing, aliase: [], pv_monat: 4200, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_063, name: Uhr, aliase: [], pv_monat: 4200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.05.01_008, name: Brille, aliase: [], pv_monat: 2865, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_014, name: Krawatte, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_006, name: Hut, aliase: [], pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_044, name: Bandana, aliase: [], pv_monat: 1290, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_001, name: Armbanduhr, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_027, name: Kopftuch, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_034, name: Smartwatch, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_033, name: Taschenuhr, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_031, name: Basecap, aliase: [], artikel: Baseballcap, pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_053, name: Regenschirm, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_002, name: Gürtel, aliase: [ Gurtel ], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_037, name: Anhänger, aliase: [ Anhanger ], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_051, name: Geldbörse, aliase: [ Geldborse ], artikel: Geldbeutel, pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_018, name: Rucksack, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_012, name: Ohrringe, aliase: [], artikel: Ohrring, pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_039, name: Ohrstecker, aliase: [], artikel: Ohrring, pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_007, name: Sonnenbrille, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_003, name: Schal, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_005, name: Mütze, aliase: [ Mutze ], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_024, name: Handschuhe, aliase: [], artikel: Handschuh, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_013, name: Brosche, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_004, name: Tuch, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_055, name: Spazierstock, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_016, name: Einstecktuch, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_054, name: Fächer, aliase: [ Facher ], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_032, name: Beanie, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_023, name: Manschettenknöpfe, aliase: [ Manschettenknopfe ], artikel: Manschettenknopf, pv_monat: 330, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 12.05.01_065, name: Kette, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.05.01_028, name: Hosenträger, aliase: [ Hosentrager ], pv_monat: 300, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 12.05.01_017, name: Handtasche, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_046, name: Gürtelschnalle, aliase: [ Gurtelschnalle ], artikel: Schnalle, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_057, name: Pulswärmer, aliase: [ Pulswarmer ], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_062, name: Abzeichen, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_022, name: Anstecknadel, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_026, name: Halstuch, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_045, name: Krawattennadel, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_049, name: Bauchtasche, aliase: [], artikel: Tasche, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_064, name: Tasche, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 12.05.01_058, name: Stulpen, aliase: [], artikel: Stulpe, pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_021, name: Haargummi, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_042, name: Haarband, aliase: [], artikel: Haargummi, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_043, name: Scrunchie, aliase: [], artikel: Haargummi, pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_009, name: Halskette, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_010, name: Armband, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_025, name: Stirnband, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_035, name: Armreif, aliase: [], artikel: Armband, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_041, name: Haarreif, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_052, name: Schlüsselanhänger, aliase: [ Schlusselanhanger ], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_020, name: Haarspange, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_019, name: Haarschmuck, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_029, name: Fußkettchen, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 12.05.01_011, name: Ring, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.05.01_015, name: Fliege, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.05.01_030, name: Kappe, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.05.01_036, name: Collier, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.05.01_040, name: Creolen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.05.01_047, name: Umhängetasche, aliase: [ Umhangetasche ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.05.01_048, name: Gürteltasche, aliase: [ Gurteltasche ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.05.01_050, name: Clutch, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.05.01_056, name: Stola, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.05.01_059, name: Schweißband, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.05.01_060, name: Brillenkette, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 12.05.01_061, name: Pin, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 12.05.01_066, name: Schlips, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

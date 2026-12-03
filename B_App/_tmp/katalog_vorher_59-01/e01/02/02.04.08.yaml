@@ -1,0 +1,91 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 02.04.08
+edition: "01"
+gruppe: "02"
+untergruppe: "02.04"
+frage: Nenne eine Insel im Atlantik, die zu Europa gehört.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 02 DACH-Nachbarn & Europa - prosirena verzija.xlsx#02.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 7
+frage_quelle: Nenne eine Insel im Atlantik, die zu Europa gehört.
+antworten:
+  - { code: 02.04.08_009, name: Madeira, aliase: [], pv_monat: 32280, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_021, name: Irland, aliase: [], pv_monat: 29445, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_020, name: Island, aliase: [], pv_monat: 29040, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_001, name: Teneriffa, aliase: [], pv_monat: 17385, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_032, name: Färöer, aliase: [ Faroer ], pv_monat: 17085, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_024, name: Isle of Man, aliase: [], pv_monat: 15990, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 02.04.08_004, name: Fuerteventura, aliase: [], pv_monat: 11640, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_002, name: Gran Canaria, aliase: [], pv_monat: 11235, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_003, name: Lanzarote, aliase: [], pv_monat: 8535, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_005, name: La Palma, aliase: [], pv_monat: 7365, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_025, name: Jersey, aliase: [], pv_monat: 7305, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_053, name: Lofoten, aliase: [], pv_monat: 6825, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_006, name: La Gomera, aliase: [], pv_monat: 5280, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_026, name: Guernsey, aliase: [], pv_monat: 4470, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_027, name: Shetland, aliase: [], artikel: Shetlandinseln, pv_monat: 4410, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_051, name: Jan Mayen, aliase: [], pv_monat: 4185, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_007, name: El Hierro, aliase: [], pv_monat: 3930, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_028, name: Orkney, aliase: [], pv_monat: 3735, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_029, name: Hebriden, aliase: [], pv_monat: 3540, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_023, name: Isle of Wight, aliase: [], pv_monat: 3465, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_047, name: Scilly-Inseln, aliase: [], pv_monat: 3165, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_011, name: São Miguel, aliase: [], pv_monat: 2355, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_057, name: Île de Ré, aliase: [], pv_monat: 2265, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_031, name: Skye, aliase: [], pv_monat: 2220, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_010, name: Porto Santo, aliase: [], pv_monat: 2175, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_008, name: La Graciosa, aliase: [], pv_monat: 1905, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_036, name: Anglesey, aliase: [], pv_monat: 1740, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_045, name: Sark, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_060, name: Ouessant, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_039, name: Islay, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_064, name: Skellig Michael, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 02.04.08_044, name: Alderney, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_030, name: Lewis and Harris, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_056, name: Île d'Oléron, aliase: [], artikel: Île d’Oléron, pv_monat: 945, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_063, name: Surtsey, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_058, name: Belle-Île, aliase: [], pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_049, name: Aran-Inseln, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_018, name: Corvo, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_061, name: Île d'Yeu, aliase: [], artikel: Île d’Yeu, pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_013, name: Faial, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_055, name: Senja, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_040, name: Jura (Schottland), aliase: [ Jura ], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_062, name: Heimaey, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_048, name: Achill Island, aliase: [], artikel: Acaill, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_035, name: Vágar, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_050, name: Valentia Island, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_054, name: Hinnøya, aliase: [ Hinnoya ], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_033, name: Streymoy, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_034, name: Eysturoy, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 02.04.08_012, name: Terceira, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.04.08_014, name: Pico, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.04.08_015, name: São Jorge, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.04.08_016, name: Graciosa, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.04.08_017, name: Flores, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.04.08_019, name: Santa Maria, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.04.08_022, name: Großbritannien, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 02.04.08_037, name: Arran, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.04.08_038, name: Mull, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.04.08_041, name: Bute, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.04.08_042, name: Iona, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.04.08_043, name: Barra, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.04.08_046, name: Herm, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.04.08_052, name: Spitzbergen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.04.08_059, name: Noirmoutier, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 02.04.08_065, name: St. Kilda, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

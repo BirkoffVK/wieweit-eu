@@ -1,0 +1,84 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 07.01.04
+edition: "01"
+gruppe: "07"
+untergruppe: "07.01"
+frage: Nenne einen Beruf im Tief-, Straßen- oder Kanalbau.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 07 Berufe & Arbeitswelt - prosirena verzija.xlsx#07.01
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 5
+frage_quelle: Nenne einen Beruf im Tief-, Straßen- oder Kanalbau.
+antworten:
+  - { code: 07.01.04_001, name: Straßenbauer, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_002, name: Tiefbaufacharbeiter, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_003, name: Kanalbauer, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_004, name: Rohrleitungsbauer, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_005, name: Brunnenbauer, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_006, name: Gleisbauer, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 07.01.04_007, name: Asphaltbauer, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_008, name: Baugeräteführer, aliase: [ Baugeratefuhrer ], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_009, name: Baggerführer, aliase: [ Baggerfuhrer ], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_010, name: Vermessungstechniker, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_011, name: Spezialtiefbauer, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_012, name: Bauingenieur, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_013, name: Bauleiter, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_014, name: Betonbauer, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_015, name: Beton- und Stahlbetonbauer, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_016, name: Rammgeräteführer, aliase: [ Rammgeratefuhrer ], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_017, name: Tunnelbauer, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 07.01.04_018, name: Straßenwärter, aliase: [ Strassenwarter ], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_019, name: Baumaschinenführer, aliase: [ Baumaschinenfuhrer ], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_020, name: Kanalinspekteur, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_021, name: Wasserbauer, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_022, name: Kabeltiefbauer, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_023, name: Pflasterer, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_024, name: Steinmetz, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_025, name: Erdbauer, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_026, name: Tiefbauer, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_027, name: Rohrnetzmonteur, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_028, name: Rohrreiniger, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_029, name: Kanalsanierer, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_030, name: Schachtmeister, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_031, name: Polier Tiefbau, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_032, name: Vorarbeiter Tiefbau, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_033, name: Walzenfahrer, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_034, name: Radladerfahrer, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_035, name: Planierraupenfahrer, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_036, name: Asphaltfertigerfahrer, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_037, name: Graderfahrer, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_038, name: Muldenkipperfahrer, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_039, name: Lkw-Fahrer, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_040, name: Sprengmeister, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_041, name: Bohrgeräteführer, aliase: [ Bohrgeratefuhrer ], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_042, name: Horizontalbohrer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_043, name: Brunnenbohrer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_044, name: Geotechniker, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_045, name: Bodenmechaniker, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_046, name: Verkehrsingenieur, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_047, name: Brückenbauer, aliase: [ Bruckenbauer ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_048, name: Deichbauer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_049, name: Hafenbauer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_050, name: Glasfasermonteur, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_051, name: Kabelzieher, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_052, name: Vermessungsingenieur, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_053, name: Baustoffprüfer, aliase: [ Baustoffprufer ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_054, name: Asphaltmischmeister, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_055, name: Leitplankenmonteur, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_056, name: Markierer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_057, name: Fahrbahnmarkierer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 07.01.04_058, name: Tiefbauhelfer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

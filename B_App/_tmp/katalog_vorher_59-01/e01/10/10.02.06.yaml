@@ -1,0 +1,71 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 10.02.06
+edition: "01"
+gruppe: "10"
+untergruppe: "10.02"
+frage: Nenne eine japanische oder koreanische Automarke.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 10 Auto, Technik & Elektronik - prosirena verzija.xlsx#10.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne eine japanische oder koreanische Automarke.
+antworten:
+  - { code: 10.02.06_026, name: Prince, aliase: [], pv_monat: 22785, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.06_001, name: Toyota, aliase: [], pv_monat: 7800, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.06_004, name: Mazda, aliase: [], pv_monat: 5130, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.06_002, name: Honda, aliase: [], pv_monat: 4755, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.06_003, name: Nissan, aliase: [], pv_monat: 4245, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.06_007, name: Subaru, aliase: [], pv_monat: 4185, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.06_008, name: Lexus, aliase: [], pv_monat: 3825, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.06_006, name: Suzuki, aliase: [], pv_monat: 3135, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.06_017, name: SsangYong, aliase: [ KGM, KG Mobility ], artikel: KG Mobility, pv_monat: 2700, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.06_012, name: Isuzu, aliase: [], pv_monat: 2280, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.06_005, name: Mitsubishi, aliase: [], pv_monat: 1905, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.06_020, name: Datsun, aliase: [], pv_monat: 1680, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 10.02.06_009, name: Infiniti, aliase: [], pv_monat: 1560, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.06_011, name: Daihatsu, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.06_010, name: Acura, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.06_014, name: Hyundai, aliase: [], pv_monat: 1185, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.06_019, name: Daewoo, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.06_025, name: Mitsubishi Fuso, aliase: [], artikel: Mitsubishi Fuso Truck and Bus Corporation, pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.06_037, name: Samsung Motors, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.06_038, name: Renault Korea, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.06_027, name: Eunos, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.06_031, name: Nismo, aliase: [], artikel: Nissan Motorsports International, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.06_023, name: UD Trucks, aliase: [], artikel: UD Trucks Corporation, pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.06_028, name: Autozam, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.06_039, name: GM Korea, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.06_040, name: Asia Motors, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.06_042, name: Oullim Motors, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.02.06_013, name: Mitsuoka, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 10.02.06_015, name: Kia, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.06_016, name: Genesis, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.06_018, name: KGM, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 10.02.06_021, name: Scion, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.06_022, name: Hino, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.06_024, name: Fuso, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.06_029, name: Efini, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.02.06_030, name: Autech, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.06_032, name: Tommykaira, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.02.06_033, name: Dome, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.06_034, name: Aspark, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.02.06_035, name: Yamaha, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.06_036, name: Kawasaki, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 10.02.06_041, name: Proto Motors, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.02.06_043, name: Edison Motors, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.02.06_044, name: Tata Daewoo, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.02.06_045, name: Zyle Daewoo, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }

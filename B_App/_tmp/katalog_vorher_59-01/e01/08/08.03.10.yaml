@@ -1,0 +1,113 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 08.03.10
+edition: "01"
+gruppe: "08"
+untergruppe: "08.03"
+frage: Nenne ein Problem oder einen Schädling im Garten.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 08 Küche, Haushalt & Garten - prosirena verzija.xlsx#08.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne ein Problem oder einen Schädling im Garten.
+antworten:
+  - { code: 08.03.10_059, name: Waschbär, aliase: [ Waschbar ], pv_monat: 20565, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_058, name: Marder, aliase: [], pv_monat: 17115, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_086, name: Katzen, aliase: [], pv_monat: 10590, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.03.10_084, name: Wildschwein, aliase: [], pv_monat: 10380, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.03.10_083, name: Reh, aliase: [], pv_monat: 10320, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.03.10_076, name: Pilz, aliase: [], artikel: Pilze, pv_monat: 10200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.03.10_017, name: Trauermücke, aliase: [ Trauermucke ], artikel: Trauermücken, pv_monat: 5340, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_075, name: Insekten, aliase: [], pv_monat: 5190, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.03.10_014, name: Engerling, aliase: [], pv_monat: 4875, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_045, name: Eichenprozessionsspinner, aliase: [], artikel: Eichen-Prozessionsspinner, pv_monat: 4170, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_004, name: Ameise, aliase: [], artikel: Ameisen, pv_monat: 4110, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_057, name: Kaninchen, aliase: [], pv_monat: 3600, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_051, name: Wespe, aliase: [], artikel: Echte Wespen, pv_monat: 3525, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_046, name: Borkenkäfer, aliase: [ Borkenkafer ], pv_monat: 3420, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_037, name: Zikade, aliase: [], artikel: Zikaden, pv_monat: 3375, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_065, name: Giersch, aliase: [], pv_monat: 3330, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_053, name: Zecke, aliase: [], artikel: Zecken, pv_monat: 3300, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_067, name: Brennnessel, aliase: [], artikel: Brennnesseln, pv_monat: 3285, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_074, name: Käfer, aliase: [], pv_monat: 2655, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.03.10_047, name: Maikäfer, aliase: [ Maikafer ], pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_055, name: Feldmaus, aliase: [], pv_monat: 2070, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_022, name: Kartoffelkäfer, aliase: [ Kartoffelkafer ], pv_monat: 2040, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_085, name: Algen, aliase: [], artikel: Alge, pv_monat: 1710, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.03.10_008, name: Buchsbaumzünsler, aliase: [ Buchsbaumzunsler ], pv_monat: 1500, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 08.03.10_034, name: Wolllaus, aliase: [], artikel: Schmierläuse, pv_monat: 1455, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_035, name: Schmierlaus, aliase: [], artikel: Schmierläuse, pv_monat: 1455, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_024, name: Schildlaus, aliase: [], artikel: Schildläuse, pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_003, name: Blattlaus, aliase: [], artikel: Blattläuse, pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_069, name: Klee, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_002, name: Nacktschnecke, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_009, name: Mehltau, aliase: [], pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_062, name: Feuerbrand, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_023, name: Dickmaulrüssler, aliase: [ Dickmaulrussler ], pv_monat: 1140, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 08.03.10_041, name: Apfelwickler, aliase: [], pv_monat: 1095, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_026, name: Drahtwurm, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_063, name: Krautfäule, aliase: [ Krautfaule ], artikel: Phytophthora infestans, pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_071, name: Sturmschaden, aliase: [], artikel: Sturm, pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_070, name: Hagelschaden, aliase: [], artikel: Hagel, pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_080, name: Hagel, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.03.10_078, name: Dürre, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.03.10_012, name: Unkraut, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_015, name: Spinnmilbe, aliase: [], artikel: Spinnmilben, pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_021, name: Braunfäule, aliase: [ Braunfaule ], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_079, name: Frost, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.03.10_050, name: Ohrwurm, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_032, name: Sonnenbrand, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_020, name: Rostpilz, aliase: [], artikel: Rostpilze, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_043, name: Miniermotte, aliase: [], artikel: Miniermotten, pv_monat: 375, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_077, name: Fäulnis, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.03.10_073, name: Chlorose, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_044, name: Gespinstmotte, aliase: [], artikel: Gespinst- und Knospenmotten, pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_027, name: Wurzelfäule, aliase: [ Wurzelfaule ], artikel: Holzfäule, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_060, name: Sternrußtau, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_049, name: Lilienhähnchen, aliase: [ Lilienhahnchen ], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_081, name: Hitze, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 08.03.10_040, name: Kirschfruchtfliege, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_061, name: Kräuselkrankheit, aliase: [ Krauselkrankheit ], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_072, name: Nährstoffmangel, aliase: [ Nahrstoffmangel ], artikel: Pflanzenernährung, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_029, name: Trockenheit, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_010, name: Blattfleckenkrankheit, aliase: [], artikel: Blattfleckenkrankheit bei Mais, pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 08.03.10_001, name: Schnecke, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.03.10_005, name: Maulwurf, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.03.10_006, name: Wühlmaus, aliase: [ Wuhlmaus ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.03.10_007, name: Raupe, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.03.10_011, name: Schimmel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.03.10_013, name: Moos, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.03.10_016, name: Weiße Fliege, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.03.10_018, name: Schneckenfraß, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.10_019, name: Pilzbefall, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.10_025, name: Thrips, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.03.10_028, name: Rasenfilz, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.10_030, name: Staunässe, aliase: [ Staunasse ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.10_031, name: Frostschaden, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.03.10_033, name: Vogelfraß, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.10_036, name: Blutlaus, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 08.03.10_038, name: Wanze, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.03.10_039, name: Stinkwanze, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.03.10_042, name: Kohlweißling, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.03.10_048, name: Junikäfer, aliase: [ Junikafer ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.03.10_052, name: Mücke, aliase: [ Mucke ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.03.10_054, name: Maus, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.03.10_056, name: Ratte, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.03.10_064, name: Grauschimmel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.03.10_066, name: Löwenzahn, aliase: [ Lowenzahn ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.03.10_068, name: Quecke, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 08.03.10_082, name: Hase, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 08.03.10_087, name: Fliege, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

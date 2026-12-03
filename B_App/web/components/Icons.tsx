@@ -12,6 +12,15 @@ export function IconHeute({ className }: P) {
     </svg>
   );
 }
+// Sprint 52: Lernen – otvorena knjiga sa žutim straničnikom
+export function IconLernen({ className }: P) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+      <path fill="currentColor" d="M2 5.2C4.8 4 8 4 11 5.6V20c-3-1.6-6.2-1.6-9-.4V5.2Zm11 .4C16 4 19.2 4 22 5.2v14.4c-2.8-1.2-6-1.2-9 .4V5.6Z" />
+      <path fill={A} d="M16 4.6h3v7l-1.5-1.2L16 11.6v-7Z" />
+    </svg>
+  );
+}
 export function IconFreunde({ className }: P) {
   return (
     <svg className={className} viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">

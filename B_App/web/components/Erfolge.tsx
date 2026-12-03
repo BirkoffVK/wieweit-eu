@@ -33,7 +33,7 @@ import {
   type SpielerInfo,
 } from "@/lib/server";
 
-import { t, tx, fmtDatum, fmtZahl, tId, type TextKey } from "@/lib/texte";
+import { t, tn, tx, fmtDatum, fmtZahl, tId, type TextKey } from "@/lib/texte";
 const text = (e: unknown) => (e instanceof Error ? e.message : String(e));
 const zahl = (n: number) => fmtZahl(Math.round(n));
 const spielName = (s: string) => (s === "global" ? "" : ligaName(ligaInfo(s)) || s);
@@ -168,6 +168,8 @@ export function ErfolgeTeil({ karte = false }: { karte?: boolean }) {
     if (!karte) tabWunsch = null;
   }, [karte]);
   const [filter, setFilter] = useState<"alle" | "erreicht" | "offen">("alle");
+  // 56-05 (odluka Kresimira 3. 12. 2026): kod „Alle“ po grupi osvojeni + jedan sljedeći, ostali iza „+ N weitere“
+  const [offeneGruppen, setOffeneGruppen] = useState<Set<string>>(new Set());
   const [meldung, setMeldung] = useState<string | null>(null);
   const [laeuft, setLaeuft] = useState(false);
   const laden = useCallback(
@@ -318,7 +320,7 @@ export function ErfolgeTeil({ karte = false }: { karte?: boolean }) {
 
       {tab === "erfolge" && (
         <>
-          <div className="erf-filter">
+          <div className="chips erf-filter">
             {(["alle", "erreicht", "offen"] as const).map((k) => (
               <button key={k} className={filter === k ? "an" : ""} aria-pressed={filter === k} onClick={() => setFilter(k)}>
                 {t(k === "alle" ? "erfolge.filter_alle" : k === "erreicht" ? "erfolge.filter_erreicht" : "erfolge.filter_offen")}
@@ -329,17 +331,28 @@ export function ErfolgeTeil({ karte = false }: { karte?: boolean }) {
           {GRUPPEN.map((g) => {
             const liste = sichtbar.filter((e) => e.gruppe === g);
             if (!liste.length) return null;
+            const naechster = liste.find((e) => e.stufe === 0);
+            const kurz = filter === "alle" && !offeneGruppen.has(g);
+            const zeigen = kurz ? liste.filter((e) => e.stufe > 0 || e === naechster) : liste;
+            const rest = liste.length - zeigen.length;
             return (
               <div key={g} className={`erfolg-gruppe erf-g-${g}`}>
-                <h4>
+                <h2 className="abschnitt-titel">
                   {tId("erfolg_gruppe.", g, g)}
-                  <span className="leise klein"> {liste.filter((e) => e.stufe > 0).length} / {liste.length}</span>
-                </h4>
+                  <span className="leise klein">
+                    {liste.filter((e) => e.stufe > 0).length} / {liste.length}
+                  </span>
+                </h2>
                 <ul className="erf-liste">
-                  {liste.map((e) => (
+                  {zeigen.map((e) => (
                     <ErfolgKarte key={`${e.id}@${e.spiel}`} e={e} gewaehlt={f.abzeichen.includes(`${e.id}@${e.spiel}`)} onTippen={() => abzeichen(e)} />
                   ))}
                 </ul>
+                {rest > 0 && (
+                  <button type="button" className="link-knopf erf-weitere" onClick={() => setOffeneGruppen((alt) => new Set(alt).add(g))}>
+                    {tn("erfolge.weitere", rest)}
+                  </button>
+                )}
               </div>
             );
           })}
@@ -352,7 +365,7 @@ export function ErfolgeTeil({ karte = false }: { karte?: boolean }) {
 
       {tab === "bahnpunkte" && (
         <div className="erf-bp">
-          <div className="erf-guthaben">
+          <div className="kasten erf-guthaben">
             <img src="/ikonen/bahnpunkte.webp" alt="" width={44} height={44} />
             <span>
               <span className="leise klein">{t("erfolge.guthaben")}</span>
@@ -605,7 +618,7 @@ export function LigaMonatTabelle({ liga }: { liga: string }) {
   const jetzt = new Date().toISOString().slice(0, 7);
   return (
     <>
-      <div className="liga-tage">
+      <div className="chips liga-tage">
         <button onClick={() => setMonat(monatPlus(mt.monat, -1))} aria-label={t("erfolge.frueherer_monat")}>
           ‹
         </button>

@@ -1,0 +1,97 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 18.05.04
+edition: "01"
+gruppe: "18"
+untergruppe: "18.05"
+frage: Nenne einen weltberühmten internationalen Fußballstar.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 18 Fußball – Vereine, Stadien & Legenden - prosirena verzija.xlsx#18.05
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Nenne einen weltberühmten internationalen Fußballstar.
+antworten:
+  - { code: 18.05.04_001, name: Pelé, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_002, name: Diego Maradona, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_003, name: Lionel Messi, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_004, name: Cristiano Ronaldo, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_005, name: Kylian Mbappé, aliase: [ Mbappe ], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_006, name: Neymar, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_007, name: Zinédine Zidane, aliase: [ Zidane ], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_008, name: Ronaldo Nazário, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_009, name: Ronaldinho, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_010, name: David Beckham, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_011, name: Zlatan Ibrahimović, aliase: [ Ibrahimovic ], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_012, name: Robert Lewandowski, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_013, name: Karim Benzema, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_014, name: Luka Modrić, aliase: [ Modric ], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_015, name: Erling Haaland, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_016, name: Mohamed Salah, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_017, name: Harry Kane, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_018, name: Johan Cruyff, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_019, name: Alfredo Di Stéfano, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_020, name: Ferenc Puskás, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 18.05.04_021, name: Michel Platini, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_022, name: George Best, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 18.05.04_023, name: Thierry Henry, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_024, name: Andrés Iniesta, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_025, name: Xavi Hernández, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_026, name: Sergio Ramos, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_027, name: Paolo Maldini, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_028, name: Gianluigi Buffon, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_029, name: Roberto Baggio, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_030, name: Kaká, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_031, name: Luis Suárez, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_032, name: Marco van Basten, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_033, name: Ruud Gullit, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_034, name: Frank Rijkaard, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_035, name: Dennis Bergkamp, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_036, name: Luís Figo, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_037, name: Eusébio, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_038, name: Roberto Carlos, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_039, name: Cafu, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_040, name: Rivaldo, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_041, name: Romário, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_042, name: Zico, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_043, name: Garrincha, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_044, name: Gabriel Batistuta, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_045, name: Ángel Di María, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_046, name: Andrea Pirlo, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_047, name: Francesco Totti, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_048, name: Alessandro Del Piero, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_049, name: Fabio Cannavaro, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_050, name: Franco Baresi, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_051, name: Iker Casillas, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_052, name: Raúl, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_053, name: Carles Puyol, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_054, name: Rodri, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_055, name: Lamine Yamal, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_056, name: Vinícius Júnior, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_057, name: Jude Bellingham, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_058, name: Kevin De Bruyne, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_059, name: Eden Hazard, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_060, name: Didier Drogba, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_061, name: Samuel Eto'o, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_062, name: George Weah, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_063, name: Sadio Mané, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_064, name: Wayne Rooney, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_065, name: Steven Gerrard, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_066, name: Frank Lampard, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_067, name: Bobby Charlton, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_068, name: Gareth Bale, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_069, name: Lew Jaschin, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_070, name: Andrij Schewtschenko, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 18.05.04_071, name: Son Heung-min, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

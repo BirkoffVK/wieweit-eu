@@ -13,9 +13,13 @@ const OSNOVA = "de-DE"; // svi ključevi; ostali jezici samo ono što imaju (rez
 // 44-01 (odluka Kresimira 28. 11. 2026: jezik sučelja ≠ igra): svi jezici iz web/texte/ idu u admin; jezik sučelja admina bira se
 // u adresi `?sprache=hr-HR` / `?sprache=xx` (pseudo-jezik: svaki tekst u [zagradama]) / `?sprache=` (natrag na osnovu) i pamti se
 // u pregledniku. Izbor u zaglavlju i po admin računu: Sprint 44-06.
+// 45-03j (odluka Kresimira 1. 12. 2026): ključevi admin.* su u web/texte-admin/<jezik>.json; admin dobiva samo jezike koji tamo
+// postoje (de-DE, en-GB, hr-HR), a za svaki spaja tekstove igre (server.*, fahrzeug.*, …) i admina.
+const lies = (f) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : {});
 export function adminTexteJs() {
   const dir = path.join(WEB, "texte");
-  const alle = JSON.parse(fs.readFileSync(path.join(dir, `${OSNOVA}.json`), "utf8"));
+  const adir = path.join(WEB, "texte-admin");
+  const alle = { ...lies(path.join(dir, `${OSNOVA}.json`)), ...lies(path.join(adir, `${OSNOVA}.json`)) };
   // prefiksi + svaki ključ koji admin koristi iz drugih područja (npr. konto.anmelden, allgemein.weiter)
   const ADMIN = path.resolve(WEB, "../admin");
   const benutzt = new Set();
@@ -25,13 +29,13 @@ export function adminTexteJs() {
   const admin = (k) => benutzt.has(k) || PRAEFIXE.some((p) => k.startsWith(p));
   const texte = { [OSNOVA]: Object.fromEntries(Object.entries(alle).filter(([k]) => admin(k))) };
   const basis = { "de-AT": OSNOVA, "de-CH": OSNOVA };
-  for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".json") && f !== `${OSNOVA}.json`).sort()) {
+  for (const f of fs.readdirSync(adir).filter((f) => f.endsWith(".json") && f !== `${OSNOVA}.json`).sort()) {
     const s = f.slice(0, -5);
-    const { _basis, ...j } = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
+    const { _basis, ...j } = { ...lies(path.join(dir, f)), ...lies(path.join(adir, f)) };
     if (typeof _basis === "string") basis[s] = _basis;
     texte[s] = Object.fromEntries(Object.entries(j).filter(([k]) => admin(k)));
   }
-  return `// AUTOMATSKI GENERIRANO (npm run texte:admin u B_App/web) iz web/texte/*.json – ne uređivati ovdje.
+  return `// AUTOMATSKI GENERIRANO (npm run texte:admin u B_App/web) iz web/texte/*.json i web/texte-admin/*.json – ne uređivati ovdje.
 // Sprint 37: tekstovi admina. T("admin.ključ", { ime }) ; Tn(ključ, broj) ; elementi s data-t, data-t-title, data-t-placeholder,
 // data-t-aria-label, data-t-alt dobivaju tekst pri učitavanju (textAnwenden).
 // 44-01: jezik sučelja admina – ?sprache=<jezik> | ?sprache=xx (pseudo) | ?sprache= (osnova); pamti se u pregledniku.
@@ -81,6 +85,11 @@ textAnwenden();
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  // 45-04 (1. 12. 2026): stari admin premješten u _tmp/admin_stari_45-04 (nova admin-app čita web/texte-admin/ sama) – bez mape nema što pisati
+  if (!fs.existsSync(path.dirname(ZIEL))) {
+    console.log("stari admin (B_App/admin) je u _tmp – texte:admin više ne treba, preskačem");
+    process.exit(0);
+  }
   fs.writeFileSync(ZIEL, adminTexteJs());
   console.log("admin/texte.js zapisan");
 }

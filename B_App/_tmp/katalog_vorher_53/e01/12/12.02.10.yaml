@@ -1,0 +1,92 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 12.02.10
+edition: "01"
+gruppe: "12"
+untergruppe: "12.02"
+frage: Nenne eine traditionelle Tracht aus dem DACH-Raum.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-23
+    spiel: de
+    tag: 38
+status_katalog: Spremno
+quelle: 12 Kleidung, Schuhe & Mode - prosirena verzija.xlsx#12.02
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne eine traditionelle Tracht aus dem DACH-Raum.
+antworten:
+  - { code: 12.02.10_001, name: Dirndl, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_002, name: Lederhose, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_003, name: Trachtenjanker, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_004, name: Trachtenweste, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_005, name: Trachtenhemd, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_006, name: Trachtenschuhe, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_007, name: Haferlschuhe, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_008, name: Trachtenhut, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_009, name: Gamsbart, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 12.02.10_010, name: Kniebundhose, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_011, name: Lodenmantel, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_012, name: Trachtenrock, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_013, name: Trachtenbluse, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_014, name: Mieder, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_015, name: Schürze, aliase: [ Schurze ], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_016, name: Trachtentuch, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_017, name: Trachtenstrümpfe, aliase: [ Trachtenstrumpfe ], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_018, name: Wadlstrümpfe, aliase: [ Wadlstrumpfe ], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_019, name: Trachtengürtel, aliase: [ Trachtengurtel ], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_020, name: Gilet, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_021, name: Bollenhut, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 12.02.10_022, name: Schwarzwälder Tracht, aliase: [ Schwarzwalder Tracht ], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_023, name: Bayerische Tracht, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_024, name: Tiroler Tracht, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_025, name: Appenzeller Tracht, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_026, name: Loferl, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_027, name: Charivari, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_028, name: Hosenträger, aliase: [ Hosentrager ], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_029, name: Trachtenhosenträger, aliase: [ Trachtenhosentrager ], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_030, name: Janker, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_031, name: Lodenjanker, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_032, name: Lodenjacke, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_033, name: Steireranzug, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_034, name: Trachtenanzug, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_035, name: Trachtenjacke, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_036, name: Strickjanker, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_037, name: Dirndlbluse, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_038, name: Dirndlschürze, aliase: [ Dirndlschurze ], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_039, name: Kropfkette, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_040, name: Trachtenschmuck, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_041, name: Seppelhut, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_042, name: Tirolerhut, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_043, name: Schützenhut, aliase: [ Schutzenhut ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_044, name: Goldhaube, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_045, name: Linzer Goldhaube, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_046, name: Schwälmer Tracht, aliase: [ Schwalmer Tracht ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_047, name: Spreewälder Tracht, aliase: [ Spreewalder Tracht ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_048, name: Sorbische Tracht, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_049, name: Friesentracht, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_050, name: Föhrer Tracht, aliase: [ Fohrer Tracht ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_051, name: Vierländer Tracht, aliase: [ Vierlander Tracht ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_052, name: Allgäuer Tracht, aliase: [ Allgauer Tracht ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_053, name: Miesbacher Tracht, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_054, name: Werdenfelser Tracht, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_055, name: Salzburger Tracht, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_056, name: Steirische Tracht, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_057, name: Vorarlberger Tracht, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_058, name: Berner Tracht, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_059, name: Zürcher Tracht, aliase: [ Zurcher Tracht ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_060, name: Walliser Tracht, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_061, name: Bündner Tracht, aliase: [ Bundner Tracht ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 12.02.10_062, name: Krachlederne, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

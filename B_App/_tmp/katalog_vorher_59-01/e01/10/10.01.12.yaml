@@ -1,0 +1,115 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 10.01.12
+edition: "01"
+gruppe: "10"
+untergruppe: "10.01"
+frage: Nenne einen Schalter, Hebel oder Knopf im Auto.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 10 Auto, Technik & Elektronik - prosirena verzija.xlsx#10.01
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 7
+frage_quelle: Nenne einen Schalter, Hebel oder Knopf im Auto.
+entstanden:
+  aus: 10.01.03
+  prolaz: p1
+antworten:
+  - { code: 10.01.12_077, name: Differenzialsperre, aliase: [], artikel: Sperrdifferential, pv_monat: 960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.12_020, name: Gangwahlhebel, aliase: [], artikel: Wählhebel, pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.12_064, name: Schalthebel, aliase: [ Schaltknüppel ], artikel: Wählhebel, pv_monat: 570, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 10.01.12_014, name: Temperaturregler, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.12_085, name: Scheibenwischer, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.12_086, name: Warnblinker, aliase: [], artikel: Fahrtrichtungsanzeiger, pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.12_066, name: Hupe, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.12_023, name: Elektrische Parkbremse, aliase: [], artikel: Elektrische Feststellbremse, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.12_031, name: Lichtschalter, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.12_035, name: Leuchtweitenregulierung, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.12_070, name: Türöffner, aliase: [ Türgriff ], pv_monat: 285, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.12_056, name: Touchpad, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.12_067, name: Lichthupe, aliase: [], artikel: Fernlicht, pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.12_081, name: Zigarettenanzünder, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.12_058, name: Menütaste, aliase: [ Menutaste ], artikel: Menü-Taste, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.12_069, name: Zündschloss, aliase: [ Zündschlüssel ], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.12_065, name: Handbremse, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.12_078, name: Niveauregulierung, aliase: [], pv_monat: 105, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.12_001, name: Lautstärkeregler, aliase: [ Lautstarkeregler ], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.12_021, name: Schaltwippe, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 10.01.12_082, name: Lenkstockhebel, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.12_003, name: Blinkerhebel, aliase: [], artikel: Lenkstockschalter, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 10.01.12_074, name: Notrufknopf, aliase: [ SOS-Taste, eCall-Taste ], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 10.01.12_002, name: Hupentaste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_004, name: Scheibenwischerhebel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_005, name: Tempomat-Taste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_006, name: Sprachsteuerungstaste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_007, name: Telefon-Taste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_008, name: Multifunktionstaste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_009, name: Lenkradheizungstaste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 10.01.12_010, name: Fahrmodus-Schalter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_011, name: Warnblinkschalter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_012, name: Start-Stopp-Knopf, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_013, name: Klimaregler, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_015, name: Gebläseregler, aliase: [ Geblaseregler ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_016, name: Sitzheizungsschalter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_017, name: Navigationstaste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_018, name: Radiotaste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_019, name: Medienwahltaste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_022, name: Handbremshebel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_024, name: Fensterheberschalter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_025, name: Spiegelverstellung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_026, name: Zentralverriegelungstaste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_027, name: Parkassistent-Taste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_028, name: ESP-Taste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_029, name: Heckscheibenheizungstaste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_030, name: Umlufttaste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_032, name: Fernlichthebel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_033, name: Nebelscheinwerferschalter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_034, name: Nebelschlussleuchtenschalter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_036, name: Scheinwerferhöhenverstellung, aliase: [ Scheinwerferhohenverstellung ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_037, name: Instrumentenbeleuchtungsregler, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_038, name: Frontscheibenheizungstaste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_039, name: AC-Taste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_040, name: Klimaanlagen-Taste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_041, name: Auto-Hold-Taste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_042, name: Bergabfahrhilfe-Taste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_043, name: Start-Stopp-Automatik-Taste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_044, name: Eco-Taste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_045, name: Sport-Taste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_046, name: Sitzbelüftungsschalter, aliase: [ Sitzbeluftungsschalter ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_047, name: Massagesitz-Taste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_048, name: Schiebedachschalter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_049, name: Verdeckschalter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_050, name: Heckklappenschalter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_051, name: Tankdeckelentriegelung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_052, name: Motorhaubenentriegelung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_053, name: Kindersicherungstaste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_054, name: Spiegelanklapptaste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_055, name: Dreh-Drück-Steller, aliase: [ Dreh-Druck-Steller ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_057, name: Bordcomputer-Taste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_059, name: Stummschalttaste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_060, name: Mute-Taste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_061, name: Titel-vor-Taste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_062, name: Abstandstaste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_063, name: Geschwindigkeitsbegrenzer-Taste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 10.01.12_068, name: Sitzverstellung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 10.01.12_071, name: Lenkradverstellung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 10.01.12_072, name: Gurthöhenverstellung, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 10.01.12_073, name: Innenlichtschalter, aliase: [ Innenleuchtenschalter ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 10.01.12_075, name: Spurhalteassistent-Taste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 10.01.12_076, name: Allradschalter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 10.01.12_079, name: Heckscheibenwischer-Schalter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 10.01.12_080, name: Kamera-Taste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 10.01.12_083, name: Memory-Taste, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 10.01.12_084, name: Blinker, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

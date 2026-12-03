@@ -1,0 +1,91 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 20.01.10
+edition: "01"
+gruppe: "20"
+untergruppe: "20.01"
+frage: Nenne einen Begriff aus der Jägersprache oder Wildtierkunde.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 20 Tiere & Tierwelt - prosirena verzija.xlsx#20.01
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 8
+frage_quelle: Nenne einen Begriff aus der Jägersprache oder Wildtierkunde.
+antworten:
+  - { code: 20.01.10_001, name: Geweih, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_002, name: Gehörn, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_003, name: Fährte, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_004, name: Spur, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_005, name: Losung, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_006, name: Wildwechsel, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_007, name: Äsung, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_008, name: Brunft, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_009, name: Balz, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_010, name: Rudel, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_011, name: Rotte, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_012, name: Sprung, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_013, name: Bau, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_014, name: Horst, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_015, name: Ansitz, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_016, name: Hochsitz, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_017, name: Revier, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_018, name: Pirsch, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_019, name: Fang, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_020, name: Beute, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_021, name: Raubwild, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_022, name: Schalenwild, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_023, name: Federwild, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_024, name: Niederwild, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_025, name: Hochwild, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_026, name: Trophäe, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_027, name: Waidmannsheil, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 20.01.10_028, name: Waidgerechtigkeit, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_029, name: Wildkamera, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_030, name: Kitz, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_031, name: Frischling, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_032, name: Keiler, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_033, name: Bache, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_034, name: Hirschkuh, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_035, name: Alttier, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_036, name: Schmalreh, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 20.01.10_037, name: Bock, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_038, name: Ricke, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_039, name: Jungtier, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_040, name: Setzzeit, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_041, name: Schonzeit, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_042, name: Drückjagd, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_043, name: Treibjagd, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_044, name: Nachsuche, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_045, name: Jagdschein, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_046, name: Jagdhorn, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_047, name: Jagdhund, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_048, name: Kanzel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_049, name: Kirrung, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_050, name: Salzlecke, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_051, name: Suhle, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_052, name: Lauscher, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_053, name: Lichter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_054, name: Läufe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_055, name: Spiegel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_056, name: Schweiß, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_057, name: Decke, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_058, name: Schwarte, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_059, name: Balg, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_060, name: Überläufer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_061, name: Spießer, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_062, name: Zwölfender, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_063, name: Hege, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_064, name: Strecke, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.01.10_065, name: Horrido, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

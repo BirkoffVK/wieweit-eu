@@ -1,0 +1,117 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 14.02.07
+edition: "01"
+gruppe: "14"
+untergruppe: "14.02"
+frage: Nenne einen Begriff aus der Musiktheorie und Notenschrift.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 14 Musik & Konzerte - prosirena verzija.xlsx#14.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne einen Begriff aus der Musiktheorie und Notenschrift.
+antworten:
+  - { code: 14.02.07_054, name: Quintenzirkel, aliase: [], pv_monat: 11685, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_080, name: Piano, aliase: [], artikel: Klavier, pv_monat: 5265, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_020, name: Notenschlüssel, aliase: [], pv_monat: 5130, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_021, name: Violinschlüssel, aliase: [], artikel: Notenschlüssel, pv_monat: 5130, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_022, name: Bassschlüssel, aliase: [], artikel: Notenschlüssel, pv_monat: 5130, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_007, name: Tonleiter, aliase: [], pv_monat: 3315, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_072, name: Kammerton, aliase: [], pv_monat: 2880, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_068, name: Pentatonik, aliase: [], pv_monat: 2625, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_032, name: B, aliase: [], pv_monat: 2550, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 14.02.07_017, name: Sekunde, aliase: [], pv_monat: 2505, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_049, name: Kontrapunkt, aliase: [], pv_monat: 2400, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_024, name: Notenwert, aliase: [], pv_monat: 2340, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_026, name: Halbe Note, aliase: [], artikel: Notenwert, pv_monat: 2340, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_027, name: Viertelnote, aliase: [], artikel: Notenwert, pv_monat: 2340, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_028, name: Achtelnote, aliase: [], artikel: Notenwert, pv_monat: 2340, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_029, name: Sechzehntelnote, aliase: [], artikel: Notenwert, pv_monat: 2340, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_040, name: Triole, aliase: [ Triolen ], artikel: Notenwert, pv_monat: 2340, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 14.02.07_051, name: Ganze Note, aliase: [], artikel: Notenwert, pv_monat: 2340, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_013, name: Oktave, aliase: [], pv_monat: 2250, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_047, name: Generalbass, aliase: [], pv_monat: 2250, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_002, name: Taktart, aliase: [], artikel: Takt (Musik), pv_monat: 1740, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_009, name: Moll, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_034, name: Tonart, aliase: [], pv_monat: 1530, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_090, name: Lautstärke, aliase: [], pv_monat: 1485, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.07_010, name: Akkord, aliase: [], pv_monat: 1470, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_053, name: Tritonus, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_078, name: Decrescendo, aliase: [], artikel: Dynamik (Musik), pv_monat: 1275, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_046, name: Partitur, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_050, name: Arpeggio, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_091, name: Notenkopf, aliase: [], artikel: Note (Musik), pv_monat: 1200, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.07_055, name: Notenlinie, aliase: [], artikel: Notensystem (Musik), pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_014, name: Quinte, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_008, name: Dur, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_067, name: Septakkord, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_069, name: Chromatik, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_011, name: Dreiklang, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_081, name: Polyphonie, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_089, name: Klangfarbe, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.07_041, name: Tremolo, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_088, name: Tonhöhe, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 14.02.07_075, name: Triller, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_044, name: Staccato, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_074, name: Glissando, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_064, name: Tonika, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_070, name: Halbton, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_042, name: Vibrato, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_006, name: Harmonie, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_015, name: Quarte, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_065, name: Dominante, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_043, name: Legato, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_083, name: Dissonanz, aliase: [], artikel: Konsonanz und Dissonanz, pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_084, name: Konsonanz, aliase: [], artikel: Konsonanz und Dissonanz, pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_066, name: Subdominante, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_045, name: Fermate, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_005, name: Melodie, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_033, name: Auflösungszeichen, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_076, name: Pizzicato, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_019, name: Prime, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_018, name: Septime, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_025, name: Pause, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_052, name: Sexte, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_086, name: Grundton, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_063, name: Auftakt, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_085, name: Leitton, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_060, name: Haltebogen, aliase: [], pv_monat: 195, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_061, name: Bindebogen, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_071, name: Ganzton, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_058, name: Taktstrich, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_057, name: Hilfslinie, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 14.02.07_001, name: Takt, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.02.07_003, name: Rhythmus, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.02.07_004, name: Tempo, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.02.07_012, name: Intervall, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.02.07_016, name: Terz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.02.07_023, name: Note, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.02.07_030, name: Vorzeichen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.02.07_031, name: Kreuz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.02.07_035, name: Modulation, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.02.07_036, name: Kadenz, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.02.07_037, name: Dynamik, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.02.07_038, name: Artikulation, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.02.07_039, name: Synkope, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.02.07_048, name: Kanon, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, jackpot: true }
+  - { code: 14.02.07_056, name: Notensystem, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.02.07_059, name: Wiederholungszeichen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.02.07_062, name: Punktierung, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.02.07_073, name: Transposition, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.02.07_077, name: Crescendo, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.02.07_079, name: Forte, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.02.07_082, name: Homophonie, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 14.02.07_087, name: Ton, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

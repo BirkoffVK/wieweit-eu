@@ -1,0 +1,78 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 07.03.08
+edition: "01"
+gruppe: "07"
+untergruppe: "07.03"
+frage: Nenne einen Handwerksberuf rund um Glas, Keramik oder Stein.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-17
+    spiel: de
+    tag: 32
+status_katalog: Spremno
+quelle: 07 Berufe & Arbeitswelt - prosirena verzija.xlsx#07.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 6
+frage_quelle: Nenne einen Handwerksberuf rund um Glas, Keramik oder Stein.
+antworten:
+  - { code: 07.03.08_045, name: Stuckateur, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.03.08_014, name: Bildhauer, aliase: [], artikel: Bildhauerei, pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.03.08_006, name: Steinmetz, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.03.08_011, name: Glasmaler, aliase: [], artikel: Glasmalerei, pv_monat: 735, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.03.08_042, name: Gemmologe, aliase: [], artikel: Gemmologie, pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.03.08_004, name: Töpfer, aliase: [ Topfer ], artikel: Töpferei, pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.03.08_046, name: Maurer, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.03.08_040, name: Restaurator, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.03.08_002, name: Glasbläser, aliase: [ Glasblaser ], pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.03.08_017, name: Ofensetzer, aliase: [], artikel: Ofenbauer, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.03.08_026, name: Augenoptiker, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.03.08_008, name: Fliesenleger, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.03.08_047, name: Plattenleger, aliase: [], artikel: Fliesenleger, pv_monat: 225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.03.08_001, name: Glaser, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.03.08_020, name: Glasschneider, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.03.08_021, name: Glasmacher, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.03.08_007, name: Steinbildhauer, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.03.08_048, name: Steinhauer, aliase: [], pv_monat: 135, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 07.03.08_005, name: Keramiker, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.03.08_037, name: Pflasterer, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.03.08_013, name: Edelsteinschleifer, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 07.03.08_041, name: Diamantschleifer, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.03.08_010, name: Porzellanmaler, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 07.03.08_019, name: Glasschleifer, aliase: [], artikel: Glasschleiferei, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.03.08_027, name: Feinoptiker, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.03.08_003, name: Glasapparatebauer, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.03.08_012, name: Glasveredler, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.03.08_022, name: Kunstglaser, aliase: [], artikel: Glasveredler, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.03.08_015, name: Naturwerksteinmechaniker, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.03.08_028, name: Verfahrensmechaniker Glastechnik, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.03.08_031, name: Figurenkeramformer, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 07.03.08_009, name: Mosaikleger, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.03.08_016, name: Glasgraveur, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.03.08_018, name: Töpfermeister, aliase: [ Topfermeister ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.03.08_023, name: Bleiglaser, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.03.08_024, name: Autoglaser, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.03.08_025, name: Bauglaser, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.03.08_029, name: Porzellanmacher, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.03.08_030, name: Industriekeramiker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.03.08_032, name: Keramikmaler, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.03.08_033, name: Kachelofenbauer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.03.08_034, name: Hafner, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.03.08_035, name: Ziegler, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.03.08_036, name: Terrazzoleger, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.03.08_038, name: Steinsetzer, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 07.03.08_039, name: Grabmalgestalter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.03.08_043, name: Bernsteinschleifer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 07.03.08_044, name: Emailleur, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }

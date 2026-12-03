@@ -20,21 +20,26 @@ freigabe: true
 status_katalog: Spremno
 quelle: 20 Tiere & Tierwelt - prosirena verzija.xlsx#20.04
 stand: 2026-11-27
-pv_zeitraum: null
+pv_zeitraum: 60 dana do 2026-12-02
 leichtigkeit: 8
 frage_quelle: Nenne eine Bärenart auf der Welt.
 kurzliste: true
 antworten:
-  - { code: 20.04.07_001, name: Braunbär, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
-  - { code: 20.04.07_002, name: Eisbär, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
-  - { code: 20.04.07_003, name: Großer Panda, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
-  - { code: 20.04.07_004, name: Kleiner Panda, aliase: [], pv_monat: 16541, status: Neaktivno, pv_quelle: rang }
-  - { code: 20.04.07_005, name: Schwarzbär, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
-  - { code: 20.04.07_006, name: Amerikanischer Schwarzbär, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
-  - { code: 20.04.07_007, name: Asiatischer Schwarzbär, aliase: [ Kragenbär ], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
-  - { code: 20.04.07_008, name: Brillenbär, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
-  - { code: 20.04.07_009, name: Lippenbär, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang, jackpot: true }
-  - { code: 20.04.07_010, name: Malaienbär, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
-  - { code: 20.04.07_011, name: Kragenbär, aliase: [], pv_monat: 4123, status: Neaktivno, pv_quelle: rang }
-  - { code: 20.04.07_012, name: Grizzlybär, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
-  - { code: 20.04.07_013, name: Kodiakbär, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 20.04.07_002, name: Eisbär, aliase: [], pv_monat: 10410, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.07_014, name: Polarbär, aliase: [], artikel: Eisbär, pv_monat: 10410, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.04.07_003, name: Großer Panda, aliase: [], pv_monat: 9360, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.07_001, name: Braunbär, aliase: [], pv_monat: 8220, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.07_018, name: Kamtschatkabär, aliase: [], artikel: Braunbär, pv_monat: 8220, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.04.07_012, name: Grizzlybär, aliase: [], pv_monat: 6000, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.07_016, name: Grizzly, aliase: [], artikel: Grizzlybär, pv_monat: 6000, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.04.07_004, name: Kleiner Panda, aliase: [], artikel: Kleine Pandas, pv_monat: 5835, pv_quelle: wiki, status: Neaktivno }
+  - { code: 20.04.07_013, name: Kodiakbär, aliase: [], pv_monat: 5460, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 20.04.07_006, name: Amerikanischer Schwarzbär, aliase: [], pv_monat: 3000, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.07_009, name: Lippenbär, aliase: [], pv_monat: 3000, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 20.04.07_007, name: Asiatischer Schwarzbär, aliase: [ Kragenbär ], artikel: Kragenbär, pv_monat: 2430, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.07_011, name: Kragenbär, aliase: [], pv_monat: 2430, pv_quelle: wiki, status: Neaktivno }
+  - { code: 20.04.07_010, name: Malaienbär, aliase: [], pv_monat: 1875, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.07_017, name: Sonnenbär, aliase: [], artikel: Malaienbär, pv_monat: 1875, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 20.04.07_008, name: Brillenbär, aliase: [], pv_monat: 1620, pv_quelle: wiki, status: Aktivno }
+  - { code: 20.04.07_005, name: Schwarzbär, aliase: [], pv_monat: 3000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 20.04.07_015, name: Panda, aliase: [], pv_monat: 6000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

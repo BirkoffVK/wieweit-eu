@@ -1,0 +1,110 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 15.04.02
+edition: "01"
+gruppe: "15"
+untergruppe: "15.04"
+frage: Nenne ein Spielzeug oder Spielgerät für draußen und den Garten.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 15 Schule, Spiele & Kindheit - prosirena verzija.xlsx#15.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne ein Spielzeug oder Spielgerät für draußen und den Garten.
+antworten:
+  - { code: 15.04.02_003, name: Fußball, aliase: [], pv_monat: 14205, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_075, name: Basketball, aliase: [], pv_monat: 5775, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.04.02_076, name: Volleyball, aliase: [], pv_monat: 4305, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.04.02_020, name: Fahrrad, aliase: [], pv_monat: 3270, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_080, name: Badminton, aliase: [], pv_monat: 3045, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.04.02_062, name: Tischtennisplatte, aliase: [], artikel: Tischtennis, pv_monat: 2700, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_081, name: Pétanque, aliase: [], pv_monat: 2490, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.04.02_042, name: Boccia, aliase: [], pv_monat: 1635, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_030, name: Bumerang, aliase: [], pv_monat: 1605, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 15.04.02_082, name: Bagger, aliase: [], pv_monat: 1560, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.04.02_012, name: Drachen, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_043, name: Kubb, aliase: [ Wikingerschach ], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_048, name: Wasserball, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_044, name: Krocket, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_023, name: Bobbycar, aliase: [ Bobby-Car ], artikel: Bobby-Car, pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_065, name: Klemmbaustein, aliase: [], pv_monat: 1035, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_051, name: Skateboard, aliase: [], pv_monat: 885, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_027, name: Slackline, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 15.04.02_067, name: Murmeln, aliase: [], artikel: Murmelspiel, pv_monat: 795, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_049, name: Swimmingpool, aliase: [ Pool ], artikel: Schwimmbecken, pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_018, name: Dreirad, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_040, name: Federball, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_002, name: Ball, aliase: [], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_061, name: Basketballkorb, aliase: [], artikel: Korb (Basketball), pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_028, name: Tischtennisschläger, aliase: [], pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_011, name: Frisbee, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_060, name: Fußballtor, aliase: [], artikel: Tor (Fußball), pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_069, name: Schaufel, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.04.02_021, name: Rollschuhe, aliase: [], artikel: Rollschuh, pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_032, name: Straßenmalkreide, aliase: [ Kreide, Straßenkreide ], artikel: Tafelkreide, pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_026, name: Gummitwist, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_054, name: Einrad, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_001, name: Springseil, aliase: [], artikel: Seilspringen, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_008, name: Trampolin, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_066, name: Flummi, aliase: [], artikel: Gummiball, pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_078, name: Zelt, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.04.02_010, name: Seifenblasen, aliase: [], artikel: Seifenblase, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_022, name: Inlineskates, aliase: [], artikel: Inlineskate, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_052, name: Waveboard, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_015, name: Hula-Hoop-Reifen, aliase: [], artikel: Reifen (Spielzeug), pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_024, name: Wasserrutsche, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_077, name: Hula-Hoop, aliase: [], artikel: Reifen (Spielzeug), pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.04.02_006, name: Schaukel, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_059, name: Baumhaus, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_068, name: Eimer, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.04.02_016, name: Gartenschlauch, aliase: [], artikel: Schlauch, pv_monat: 210, pv_quelle: wiki, status: Neaktivno }
+  - { code: 15.04.02_083, name: Schwimmnudel, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.04.02_057, name: Wippe, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_029, name: Badmintonschläger, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_038, name: Gießkanne, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_007, name: Rutsche, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_005, name: Sandkasten, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_046, name: Dosenwerfen, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_070, name: Hüpfburg, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.04.02_071, name: Schwimmflügel, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.04.02_084, name: Rasensprenger, aliase: [], artikel: Sprinkler (Beregnung), pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.04.02_056, name: Klettergerüst, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_009, name: Wasserpistole, aliase: [], pv_monat: 45, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_013, name: Hüpfball, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_025, name: Planschbecken, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_072, name: Schwimmring, aliase: [], artikel: Schwimmreifen, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.04.02_004, name: Sandspielzeug, aliase: [], artikel: Sandförmchen, pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_035, name: Sandförmchen, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_036, name: Sandmühle, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.02_014, name: Stelzen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.04.02_017, name: Kinderroller, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.04.02_019, name: Laufrad, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.04.02_031, name: Kreide, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 15.04.02_033, name: Sandeimer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.04.02_034, name: Sandschaufel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.04.02_037, name: Kinderschubkarre, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.04.02_039, name: Spielzeugbagger, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.04.02_041, name: Diabolo, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.04.02_045, name: Ringwurfspiel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.04.02_047, name: Wasserbomben, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.04.02_050, name: Kettcar, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.04.02_053, name: Longboard, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.04.02_055, name: Spielhaus, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.04.02_058, name: Nestschaukel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.04.02_063, name: Matschküche, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.04.02_064, name: Wasserspielbahn, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.04.02_073, name: Roller, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.04.02_074, name: Scooter, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.04.02_079, name: Wasserspielzeug, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

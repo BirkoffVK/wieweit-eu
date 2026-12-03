@@ -1,0 +1,116 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 15.04.07
+edition: "01"
+gruppe: "15"
+untergruppe: "15.04"
+frage: Nenne ein Material zum Basteln mit Kindern.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 15 Schule, Spiele & Kindheit - prosirena verzija.xlsx#15.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne ein Material zum Basteln mit Kindern.
+antworten:
+  - { code: 15.04.07_057, name: Eicheln, aliase: [], artikel: Eichen, pv_monat: 10815, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.07_030, name: Kastanien, aliase: [], pv_monat: 5775, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 15.04.07_053, name: Styropor, aliase: [], artikel: Polystyrol, pv_monat: 4725, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.07_075, name: Gips, aliase: [], pv_monat: 3660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.04.07_060, name: Muscheln, aliase: [], pv_monat: 3240, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.07_068, name: Papier, aliase: [], pv_monat: 3225, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.04.07_074, name: Sand, aliase: [], pv_monat: 1830, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.04.07_081, name: Wachs, aliase: [], pv_monat: 1680, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.04.07_085, name: Kronkorken, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.04.07_012, name: Wolle, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.07_028, name: Filz, aliase: [], pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.07_090, name: Pappmaché, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.04.07_059, name: Tannenzapfen, aliase: [], artikel: Zapfen (Botanik), pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.07_087, name: Kaffeefilter, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.04.07_001, name: Knete, aliase: [], artikel: Knetmasse, pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.07_045, name: Klebeband, aliase: [ Kreppband ], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.07_004, name: Schere, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.07_038, name: Alufolie, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.07_056, name: Schnur, aliase: [ Bindfaden ], artikel: Zwirn, pv_monat: 720, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 15.04.07_073, name: Stroh, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.04.07_076, name: Fimo, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.04.07_078, name: Kleister, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.04.07_013, name: Garn, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.07_027, name: Moosgummi, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.07_047, name: Heißkleber, aliase: [], artikel: Schmelzklebstoff, pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.07_041, name: Pailletten, aliase: [], artikel: Paillette, pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.07_024, name: Salzteig, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.07_089, name: Leim, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.04.07_055, name: Basteldraht, aliase: [ Draht ], artikel: Draht, pv_monat: 450, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 15.04.07_031, name: Korken, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.07_072, name: Faden, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.04.07_025, name: Krepppapier, aliase: [], artikel: Papiersorte, pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.07_036, name: Wellpappe, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.07_054, name: Watte, aliase: [ Wattebällchen ], pv_monat: 390, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.07_016, name: Glitzer, aliase: [], artikel: Glitter, pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.07_026, name: Transparentpapier, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.07_079, name: Konfetti, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.04.07_011, name: Pappe, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.07_015, name: Bügelperlen, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.07_009, name: Buntstifte, aliase: [], artikel: Buntstift, pv_monat: 315, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.07_048, name: Pinsel, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.07_002, name: Tonpapier, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.07_066, name: Zahnstocher, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.07_018, name: Pfeifenreiniger, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.07_034, name: Seidenpapier, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.07_052, name: Sticker, aliase: [ Aufkleber ], artikel: Aufkleber, pv_monat: 180, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 15.04.07_046, name: Klebestift, aliase: [], pv_monat: 165, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.07_033, name: Buntpapier, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.07_020, name: Wackelaugen, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 15.04.07_023, name: Modelliermasse, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.07_065, name: Pappteller, aliase: [], artikel: Einweggeschirr, pv_monat: 75, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.07_069, name: Zeitungspapier, aliase: [], artikel: Zeitungsdruckpapier, pv_monat: 60, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 15.04.07_061, name: Steine, aliase: [], pv_monat: 45, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.07_007, name: Fingerfarben, aliase: [], artikel: Fingerfarbe, pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.07_042, name: Glitzerkleber, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.07_039, name: Stoffreste, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 15.04.07_003, name: Bastelpapier, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.04.07_005, name: Kleber, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.04.07_006, name: Wasserfarben, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.04.07_008, name: Filzstifte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.04.07_010, name: Bastelkarton, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.04.07_014, name: Perlen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.04.07_017, name: Federn, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.04.07_019, name: Pompons, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.04.07_021, name: Holzstäbchen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.04.07_022, name: Eisstiele, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.04.07_029, name: Naturmaterialien, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.04.07_032, name: Papprollen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.04.07_035, name: Origamipapier, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.04.07_037, name: Fotokarton, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.04.07_040, name: Knöpfe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.04.07_043, name: Strasssteine, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.04.07_044, name: Washi Tape, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.04.07_049, name: Acrylfarben, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.04.07_050, name: Wachsmalstifte, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.04.07_051, name: Stempel, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.04.07_058, name: Blätter, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 15.04.07_062, name: Eierkartons, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.04.07_063, name: Wäscheklammern, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.04.07_064, name: Luftballons, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.04.07_067, name: Strohhalme, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 15.04.07_070, name: Servietten, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 15.04.07_071, name: Stoff, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.04.07_077, name: Ton, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.04.07_080, name: Fensterfarben, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 15.04.07_082, name: Zweige, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 15.04.07_083, name: Moos, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.04.07_084, name: Joghurtbecher, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 15.04.07_086, name: Holzperlen, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 15.04.07_088, name: Bast, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

@@ -1,0 +1,80 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 20.04.10
+edition: "01"
+gruppe: "20"
+untergruppe: "20.04"
+frage: Nenne ein ausgestorbenes Tier oder einen Dinosaurier.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 20 Tiere & Tierwelt - prosirena verzija.xlsx#20.04
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Nenne ein ausgestorbenes Tier oder einen Dinosaurier.
+antworten:
+  - { code: 20.04.10_001, name: Mammut, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_002, name: Wollhaarmammut, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_003, name: Säbelzahnkatze, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_004, name: Dodo, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_005, name: Tyrannosaurus rex, aliase: [ T-Rex ], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_006, name: Triceratops, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_007, name: Stegosaurus, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_008, name: Brachiosaurus, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_009, name: Diplodocus, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_010, name: Velociraptor, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_011, name: Allosaurus, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_012, name: Spinosaurus, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_013, name: Ankylosaurus, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_014, name: Iguanodon, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_015, name: Parasaurolophus, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_016, name: Apatosaurus, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_017, name: Pteranodon, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_018, name: Ichthyosaurus, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_019, name: Plesiosaurus, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_020, name: Mosasaurus, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_021, name: Wollnashorn, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_022, name: Riesenhirsch, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_023, name: Auerochse, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_024, name: Quagga, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 20.04.10_025, name: Beutelwolf, aliase: [ Tasmanischer Tiger ], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_026, name: Riesenalk, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_027, name: Stellers Seekuh, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 20.04.10_028, name: Moa, aliase: [ Moas ], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_029, name: Archaeopteryx, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_030, name: Deinonychus, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_031, name: Giganotosaurus, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_032, name: Carnotaurus, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_033, name: Brontosaurus, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_034, name: Argentinosaurus, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_035, name: Dilophosaurus, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_036, name: Pachycephalosaurus, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_037, name: Compsognathus, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_038, name: Gallimimus, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_039, name: Baryonyx, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_040, name: Therizinosaurus, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_041, name: Quetzalcoatlus, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_042, name: Pterodactylus, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_043, name: Megalodon, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_044, name: Trilobit, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_045, name: Ammonit, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_046, name: Höhlenbär, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_047, name: Höhlenlöwe, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_048, name: Riesenfaultier, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_049, name: Mastodon, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_050, name: Wandertaube, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_051, name: Tarpan, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_052, name: Elefantenvogel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_053, name: Terrorvogel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 20.04.10_054, name: Chinesischer Flussdelfin, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

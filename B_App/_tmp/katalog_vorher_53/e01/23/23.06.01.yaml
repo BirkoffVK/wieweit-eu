@@ -1,0 +1,87 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 23.06.01
+edition: "01"
+gruppe: "23"
+untergruppe: "23.06"
+frage: Nenne einen Begriff rund um die Berliner Mauer und die deutsche Teilung.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 23 Politik & Geschichte - prosirena verzija.xlsx#23.06
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 9
+frage_quelle: Nenne einen Begriff rund um die Berliner Mauer und die deutsche Teilung.
+antworten:
+  - { code: 23.06.01_001, name: Berliner Mauer, aliase: [], pv_monat: 30000, status: Neaktivno, pv_quelle: rang }
+  - { code: 23.06.01_002, name: Mauerfall, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_003, name: Deutsche Teilung, aliase: [], pv_monat: 20172, status: Neaktivno, pv_quelle: rang }
+  - { code: 23.06.01_004, name: DDR, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_005, name: BRD, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_006, name: Innerdeutsche Grenze, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_007, name: Eiserner Vorhang, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_008, name: Grenzübergang, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_009, name: Grenzkontrolle, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_010, name: Grenzanlage, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_011, name: Grenzzaun, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_012, name: Grenzstreifen, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_013, name: Todesstreifen, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_014, name: Stacheldraht, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_015, name: Wachturm, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_016, name: Grenzsoldat, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_017, name: Fluchttunnel, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_018, name: Mauerspecht, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 23.06.01_019, name: Maueropfer, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_020, name: Republikflucht, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_021, name: Schießbefehl, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_022, name: Checkpoint Charlie, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_023, name: Bornholmer Straße, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_024, name: Tränenpalast, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 23.06.01_025, name: Stasi, aliase: [ MfS, Ministerium für Staatssicherheit ], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_026, name: MfS, aliase: [], pv_monat: 210, status: Neaktivno, pv_quelle: rang }
+  - { code: 23.06.01_027, name: Volkspolizei, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_028, name: SED, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_029, name: Ost-Berlin, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_030, name: West-Berlin, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_031, name: Viermächteabkommen, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_032, name: Berlin-Blockade, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_033, name: Luftbrücke, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_034, name: Wiedervereinigung, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_035, name: Montagsdemonstration, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_036, name: Friedliche Revolution, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_037, name: Grenzöffnung, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_038, name: Reisefreiheit, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_039, name: Mauerbau, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_040, name: 13. August 1961, aliase: [], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_041, name: 9. November 1989, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_042, name: Mauerdenkmal, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_043, name: Bernauer Straße, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_044, name: Brandenburger Tor, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_045, name: Zwei-plus-Vier-Vertrag, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_046, name: East Side Gallery, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_047, name: Antifaschistischer Schutzwall, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_048, name: Sektorengrenze, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_049, name: Transitstrecke, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_050, name: Begrüßungsgeld, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_051, name: Zwangsumtausch, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_052, name: Ausreiseantrag, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_053, name: Selbstschussanlage, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_054, name: Panzersperre, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_055, name: Glienicker Brücke, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_056, name: Alliierte, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_057, name: Besatzungszone, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_058, name: Kalter Krieg, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_059, name: 3. Oktober 1990, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_060, name: Günter Schabowski, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 23.06.01_061, name: Ich bin ein Berliner, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

@@ -1,0 +1,101 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 01.02.08
+edition: "01"
+gruppe: "01"
+untergruppe: "01.02"
+frage: Nenne eine Stadt in Brandenburg oder Mecklenburg-Vorpommern.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: false
+veroeffentlicht:
+  - datum: 2026-12-28
+    spiel: de
+    tag: 43
+status_katalog: Spremno
+quelle: 01 Geografie Deutschlands - prosirena verzija.xlsx#01.02
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 7
+frage_quelle: Nenne eine Stadt in Brandenburg oder Mecklenburg-Vorpommern.
+antworten:
+  - { code: 01.02.08_016, name: Schwerin, aliase: [], pv_monat: 18975, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.08_001, name: Potsdam, aliase: [], pv_monat: 17670, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.08_015, name: Rostock, aliase: [], pv_monat: 16890, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.08_020, name: Wismar, aliase: [], pv_monat: 15690, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.08_018, name: Stralsund, aliase: [], pv_monat: 14535, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.08_002, name: Cottbus, aliase: [], pv_monat: 14520, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.08_019, name: Greifswald, aliase: [], pv_monat: 13050, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.08_004, name: Frankfurt (Oder), aliase: [], pv_monat: 10365, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.08_003, name: Brandenburg an der Havel, aliase: [], pv_monat: 9015, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.08_017, name: Neubrandenburg, aliase: [], pv_monat: 7860, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.08_011, name: Neuruppin, aliase: [], pv_monat: 7260, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.08_021, name: Güstrow, aliase: [], pv_monat: 6975, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.08_008, name: Eberswalde, aliase: [], pv_monat: 6585, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.02.08_009, name: Königs Wusterhausen, aliase: [], pv_monat: 5985, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.08_005, name: Oranienburg, aliase: [], pv_monat: 5790, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.08_024, name: Anklam, aliase: [], pv_monat: 5715, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.08_014, name: Strausberg, aliase: [], pv_monat: 4710, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.08_025, name: Pasewalk, aliase: [], pv_monat: 4620, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.08_007, name: Bernau bei Berlin, aliase: [], pv_monat: 4395, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.08_013, name: Schwedt/Oder, aliase: [], pv_monat: 4320, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.08_023, name: Parchim, aliase: [], pv_monat: 4290, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.08_022, name: Waren (Müritz), aliase: [], pv_monat: 4230, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.02.08_012, name: Fürstenwalde/Spree, aliase: [], pv_monat: 3960, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.08_006, name: Falkensee, aliase: [], pv_monat: 3630, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.08_010, name: Rathenow, aliase: [], pv_monat: 3255, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.08_026, name: Ribnitz-Damgarten, aliase: [], pv_monat: 2430, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.02.08_027, name: Hennigsdorf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_028, name: Ludwigsfelde, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_029, name: Teltow, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_030, name: Werder (Havel), aliase: [ Werder ], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_031, name: Hohen Neuendorf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_032, name: Senftenberg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_033, name: Eisenhüttenstadt, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_034, name: Spremberg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_035, name: Luckenwalde, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_036, name: Forst (Lausitz), aliase: [ Forst ], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_037, name: Guben, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_038, name: Lübbenau/Spreewald, aliase: [ Lübbenau ], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_039, name: Lübben (Spreewald), aliase: [ Lübben ], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_040, name: Wittenberge, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_041, name: Prenzlau, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_042, name: Nauen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_043, name: Zossen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_044, name: Finsterwalde, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_045, name: Perleberg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_046, name: Templin, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_047, name: Angermünde, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_048, name: Erkner, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_049, name: Zehdenick, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_050, name: Beeskow, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_051, name: Bad Belzig, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_052, name: Jüterbog, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_053, name: Neustrelitz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_054, name: Bergen auf Rügen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_055, name: Bad Doberan, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_056, name: Hagenow, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_057, name: Ludwigslust, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_058, name: Wolgast, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_059, name: Demmin, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_060, name: Torgelow, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_061, name: Ueckermünde, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_062, name: Sassnitz, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_063, name: Kühlungsborn, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_064, name: Boizenburg/Elbe, aliase: [ Boizenburg ], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_065, name: Grimmen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_066, name: Grevesmühlen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_067, name: Malchin, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_068, name: Teterow, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_069, name: Barth, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_070, name: Röbel/Müritz, aliase: [ Röbel ], pv_monat: null, status: Aktivno }
+  - { code: 01.02.08_071, name: Crivitz, aliase: [], pv_monat: null, status: Aktivno }

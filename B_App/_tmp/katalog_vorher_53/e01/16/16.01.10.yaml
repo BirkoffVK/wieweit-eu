@@ -1,0 +1,86 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 16.01.10
+edition: "01"
+gruppe: "16"
+untergruppe: "16.01"
+frage: Nenne ein Bauteil eines Smartphones.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 16 Digitales, Internet & Gaming - prosirena verzija.xlsx#16.01
+stand: 2026-11-27
+pv_zeitraum: null
+leichtigkeit: 10
+frage_quelle: Nenne ein Bauteil eines Smartphones.
+antworten:
+  - { code: 16.01.10_001, name: Akku, aliase: [], pv_monat: 30000, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_002, name: Display, aliase: [], pv_monat: 24600, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_003, name: Kamera, aliase: [], pv_monat: 20172, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_004, name: Frontkamera, aliase: [], pv_monat: 16541, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_005, name: Hauptkamera, aliase: [], pv_monat: 13564, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_006, name: Prozessor, aliase: [], pv_monat: 11122, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_007, name: Arbeitsspeicher, aliase: [], pv_monat: 9120, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_008, name: Flash-Speicher, aliase: [], pv_monat: 7479, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_009, name: SIM-Karte, aliase: [], pv_monat: 6132, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_010, name: eSIM, aliase: [], pv_monat: 5029, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_011, name: Lautsprecher, aliase: [], pv_monat: 4123, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_012, name: Mikrofon, aliase: [], pv_monat: 3381, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_013, name: USB-C-Anschluss, aliase: [], pv_monat: 2773, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_014, name: Ladebuchse, aliase: [], pv_monat: 2274, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_015, name: Kopfhörerbuchse, aliase: [], pv_monat: 1864, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_016, name: Vibrationsmotor, aliase: [], pv_monat: 1529, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_017, name: GPS-Chip, aliase: [], pv_monat: 1254, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_018, name: WLAN-Modul, aliase: [], pv_monat: 1028, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_019, name: Bluetooth-Modul, aliase: [], pv_monat: 843, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_020, name: Mobilfunkmodem, aliase: [], pv_monat: 691, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_021, name: NFC-Chip, aliase: [], pv_monat: 567, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_022, name: Fingerabdrucksensor, aliase: [], pv_monat: 465, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_023, name: Gesichtserkennungssensor, aliase: [], pv_monat: 381, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_024, name: Helligkeitssensor, aliase: [], pv_monat: 312, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_025, name: Näherungssensor, aliase: [], pv_monat: 256, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_026, name: Beschleunigungssensor, aliase: [], pv_monat: 210, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_027, name: Gyroskop, aliase: [], pv_monat: 172, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_028, name: Magnetometer, aliase: [], pv_monat: 141, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_029, name: Barometer, aliase: [], pv_monat: 116, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 16.01.10_030, name: Touchscreen, aliase: [], pv_monat: 95, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_031, name: Gehäuse, aliase: [], pv_monat: 78, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_032, name: Seitentaste, aliase: [], pv_monat: 64, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_033, name: Lautstärketaste, aliase: [], pv_monat: 52, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_034, name: Blitz, aliase: [], pv_monat: 43, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_035, name: Antennen, aliase: [], pv_monat: 35, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_036, name: Kühlkörper, aliase: [], pv_monat: 29, status: Aktivno, pv_quelle: rang, jackpot: true }
+  - { code: 16.01.10_037, name: Hauptplatine, aliase: [], pv_monat: 24, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_038, name: Kameralinse, aliase: [], pv_monat: 19, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_039, name: Ladespule, aliase: [], pv_monat: 16, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_040, name: SIM-Kartenfach, aliase: [ SIM-Slot ], pv_monat: 13, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_041, name: MicroSD-Slot, aliase: [], pv_monat: 11, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_042, name: Hörmuschel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_043, name: Power-Taste, aliase: [ Ein-/Ausschalter ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_044, name: Stummschalter, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_045, name: Rahmen, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_046, name: Rückseite, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_047, name: Displayglas, aliase: [ Gorilla Glass ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_048, name: OLED-Panel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_049, name: Grafikchip, aliase: [ GPU ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_050, name: Bildsensor, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_051, name: Weitwinkelkamera, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_052, name: Telekamera, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_053, name: LiDAR-Scanner, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_054, name: Infrarotsensor, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_055, name: Ultrabreitband-Chip, aliase: [ UWB-Chip ], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_056, name: Scharnier, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_057, name: Flexkabel, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_058, name: Dichtung, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_059, name: Wärmeleitpaste, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }
+  - { code: 16.01.10_060, name: Lightning-Anschluss, aliase: [], pv_monat: 10, status: Aktivno, pv_quelle: rang }

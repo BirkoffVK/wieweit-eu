@@ -20,81 +20,94 @@ freigabe: true
 status_katalog: Spremno
 quelle: 05 Urlaub & Reisen - prosirena verzija.xlsx#05.06
 stand: 2026-11-27
-pv_zeitraum: 60 dana do 2026-11-19
+pv_zeitraum: 60 dana do 2026-12-02
 leichtigkeit: 8
 frage_quelle: Nenne einen Beruf im Hotel- oder Tourismusgewerbe.
 antworten:
+  - { code: 05.06.09_065, name: Pilot, aliase: [], pv_monat: 1605, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.09_051, name: Souschef, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno }
   - { code: 05.06.09_007, name: Concierge, aliase: [], pv_monat: 1575, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.09_081, name: Taxifahrer, aliase: [], artikel: Taxi, pv_monat: 1545, pv_quelle: wiki, status: Aktivno, neu: p1 }
   - { code: 05.06.09_023, name: Sommelier, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.06.09_066, name: Kapitän, aliase: [ Kapitan ], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.09_075, name: Hotelier, aliase: [], artikel: Hotel, pv_monat: 1335, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.06.09_048, name: Barista, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
   - { code: 05.06.09_030, name: Flugbegleiter, aliase: [ Flugbegleiterin ], pv_monat: 1185, pv_quelle: wiki, status: Aktivno }
   - { code: 05.06.09_031, name: Flugbegleiterin, aliase: [], artikel: Flugbegleiter, pv_monat: 1185, pv_quelle: wiki, status: Neaktivno }
   - { code: 05.06.09_014, name: Koch, aliase: [ Köchin, Kochin ], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
   - { code: 05.06.09_015, name: Köchin, aliase: [ Kochin ], artikel: Koch, pv_monat: 1170, pv_quelle: wiki, status: Neaktivno }
   - { code: 05.06.09_016, name: Küchenchef, aliase: [ Kuchenchef ], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.09_055, name: Kosmetiker, aliase: [], artikel: Kosmetik, pv_monat: 765, pv_quelle: wiki, status: Aktivno }
   - { code: 05.06.09_010, name: Kellner, aliase: [ Kellnerin ], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
   - { code: 05.06.09_011, name: Kellnerin, aliase: [], artikel: Kellner, pv_monat: 630, pv_quelle: wiki, status: Neaktivno }
+  - { code: 05.06.09_046, name: Oberkellner, aliase: [], artikel: Kellner, pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.09_087, name: Co-Pilot, aliase: [], artikel: Erster Offizier (Luftfahrt), pv_monat: 585, pv_quelle: wiki, status: Aktivno, neu: p1 }
   - { code: 05.06.09_024, name: Barkeeper, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.09_043, name: Hausmeister, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.09_050, name: Patissier, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
   - { code: 05.06.09_008, name: Portier, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
   - { code: 05.06.09_035, name: Masseur, aliase: [], artikel: Masseur und medizinischer Bademeister, pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.09_082, name: Gastronom, aliase: [], artikel: Gastwirt, pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.06.09_084, name: Gastwirt, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.06.09_061, name: Bergführer, aliase: [ Bergfuhrer ], pv_monat: 315, pv_quelle: wiki, status: Aktivno }
   - { code: 05.06.09_012, name: Restaurantfachmann, aliase: [ Restaurantfachfrau ], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
   - { code: 05.06.09_013, name: Restaurantfachfrau, aliase: [], artikel: Restaurantfachmann, pv_monat: 270, pv_quelle: wiki, status: Neaktivno }
   - { code: 05.06.09_018, name: Zimmermädchen, aliase: [ Zimmermadchen ], artikel: Gastgewerbe, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
   - { code: 05.06.09_020, name: Housekeeper, aliase: [], artikel: Gastgewerbe, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
   - { code: 05.06.09_021, name: Hausdame, aliase: [], artikel: Gastgewerbe, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.09_057, name: Fitnesstrainer, aliase: [], artikel: Fitnesstraining, pv_monat: 270, pv_quelle: wiki, status: Aktivno }
   - { code: 05.06.09_001, name: Hotelfachmann, aliase: [ Hotelfachfrau ], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
   - { code: 05.06.09_002, name: Hotelfachfrau, aliase: [], artikel: Hotelfachmann, pv_monat: 210, pv_quelle: wiki, status: Neaktivno }
   - { code: 05.06.09_022, name: Reinigungskraft, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
   - { code: 05.06.09_025, name: Animateur, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 05.06.09_059, name: Stadtführer, aliase: [ Stadtfuhrer ], artikel: Fremdenführer, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.09_060, name: Gästeführer, aliase: [ Gastefuhrer ], artikel: Fremdenführer, pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.09_076, name: Fremdenführer, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.06.09_078, name: Rettungsschwimmer, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
   - { code: 05.06.09_005, name: Rezeptionist, aliase: [ Rezeptionistin ], artikel: Rezeption (Betreuung), pv_monat: 180, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.09_041, name: Kofferträger, aliase: [ Koffertrager ], pv_monat: 180, pv_quelle: wiki, status: Aktivno }
   - { code: 05.06.09_017, name: Küchenhilfe, aliase: [ Kuchenhilfe ], pv_monat: 165, pv_quelle: wiki, status: Aktivno }
   - { code: 05.06.09_026, name: Reiseleiter, aliase: [ Reiseleiterin ], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
   - { code: 05.06.09_009, name: Nachtportier, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
   - { code: 05.06.09_032, name: Reiseverkehrskaufmann, aliase: [ Reiseverkehrskauffrau ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
   - { code: 05.06.09_033, name: Reiseverkehrskauffrau, aliase: [], artikel: Reiseverkehrskaufmann, pv_monat: 60, pv_quelle: wiki, status: Neaktivno }
+  - { code: 05.06.09_037, name: Hotelkaufmann, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.09_044, name: Haustechniker, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.09_063, name: Tauchlehrer, aliase: [], artikel: Tauchausbildung, pv_monat: 60, pv_quelle: wiki, status: Aktivno }
   - { code: 05.06.09_028, name: Tourismuskaufmann, aliase: [ Tourismuskauffrau ], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
   - { code: 05.06.09_029, name: Tourismuskauffrau, aliase: [], artikel: Tourismuskaufmann, pv_monat: 30, pv_quelle: wiki, status: Neaktivno }
-  - { code: 05.06.09_003, name: Hotelmanager, aliase: [ Hotelmanagerin ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 05.06.09_004, name: Hotelmanagerin, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
-  - { code: 05.06.09_006, name: Rezeptionistin, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
-  - { code: 05.06.09_019, name: Roomboy, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 05.06.09_027, name: Reiseleiterin, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Neaktivno }
-  - { code: 05.06.09_034, name: Gästebetreuer, aliase: [ Gastebetreuer ], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
-  - { code: 05.06.09_036, name: Hoteldirektor, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.06.09_037, name: Hotelkaufmann, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.06.09_038, name: Empfangschef, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.06.09_039, name: Empfangsmitarbeiter, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.06.09_040, name: Page, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.06.09_041, name: Kofferträger, aliase: [ Koffertrager ], pv_monat: null, status: Aktivno }
-  - { code: 05.06.09_042, name: Bellboy, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.06.09_043, name: Hausmeister, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.06.09_044, name: Haustechniker, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.06.09_045, name: Restaurantleiter, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.06.09_046, name: Oberkellner, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.06.09_047, name: Servicekraft, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.06.09_048, name: Barista, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.06.09_049, name: Spüler, aliase: [ Spuler ], pv_monat: null, status: Aktivno }
-  - { code: 05.06.09_050, name: Patissier, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.06.09_051, name: Souschef, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.06.09_052, name: Eventmanager, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.06.09_053, name: Bankettleiter, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.06.09_054, name: Wellness-Therapeut, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.06.09_055, name: Kosmetiker, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.06.09_056, name: Bademeister, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.06.09_057, name: Fitnesstrainer, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.06.09_058, name: Kinderbetreuer, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.06.09_059, name: Stadtführer, aliase: [ Stadtfuhrer ], pv_monat: null, status: Aktivno }
-  - { code: 05.06.09_060, name: Gästeführer, aliase: [ Gastefuhrer ], pv_monat: null, status: Aktivno }
-  - { code: 05.06.09_061, name: Bergführer, aliase: [ Bergfuhrer ], pv_monat: null, status: Aktivno }
-  - { code: 05.06.09_062, name: Skilehrer, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.06.09_063, name: Tauchlehrer, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.06.09_064, name: Busfahrer, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.06.09_065, name: Pilot, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.06.09_066, name: Kapitän, aliase: [ Kapitan ], pv_monat: null, status: Aktivno }
-  - { code: 05.06.09_067, name: Kreuzfahrtdirektor, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.06.09_068, name: Reisebüromitarbeiter, aliase: [ Reiseburomitarbeiter ], pv_monat: null, status: Aktivno }
-  - { code: 05.06.09_069, name: Reiseberater, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.06.09_070, name: Flughafenmitarbeiter, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.06.09_071, name: Check-in-Mitarbeiter, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.06.09_072, name: Sicherheitsmitarbeiter, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.06.09_073, name: Zollbeamter, aliase: [], pv_monat: null, status: Aktivno }
-  - { code: 05.06.09_074, name: Campingplatzwart, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 05.06.09_062, name: Skilehrer, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.09_086, name: Tourismusmanager, aliase: [], artikel: Tourismusmanagement, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 05.06.09_047, name: Servicekraft, aliase: [], artikel: Assistent für Ernährung und Versorgung, pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.09_069, name: Reiseberater, aliase: [], pv_monat: 0, pv_quelle: wiki, status: Aktivno }
+  - { code: 05.06.09_003, name: Hotelmanager, aliase: [ Hotelmanagerin ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.09_004, name: Hotelmanagerin, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 05.06.09_006, name: Rezeptionistin, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 05.06.09_019, name: Roomboy, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.09_027, name: Reiseleiterin, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Neaktivno }
+  - { code: 05.06.09_034, name: Gästebetreuer, aliase: [ Gastebetreuer ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.09_036, name: Hoteldirektor, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.09_038, name: Empfangschef, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.09_039, name: Empfangsmitarbeiter, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.09_040, name: Page, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.06.09_042, name: Bellboy, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.09_045, name: Restaurantleiter, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.09_049, name: Spüler, aliase: [ Spuler ], pv_monat: 150, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.06.09_052, name: Eventmanager, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.09_053, name: Bankettleiter, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.09_054, name: Wellness-Therapeut, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.09_056, name: Bademeister, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.06.09_058, name: Kinderbetreuer, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.09_064, name: Busfahrer, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 05.06.09_067, name: Kreuzfahrtdirektor, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.09_068, name: Reisebüromitarbeiter, aliase: [ Reiseburomitarbeiter ], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.09_070, name: Flughafenmitarbeiter, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.09_071, name: Check-in-Mitarbeiter, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.09_072, name: Sicherheitsmitarbeiter, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.09_073, name: Zollbeamter, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.09_074, name: Campingplatzwart, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 05.06.09_077, name: Tourguide, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 05.06.09_079, name: Stewardess, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.06.09_080, name: Steward, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.06.09_083, name: Wirt, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 05.06.09_085, name: Wanderführer, aliase: [], pv_monat: 300, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

@@ -1,0 +1,86 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 22.01.10
+edition: "01"
+gruppe: "22"
+untergruppe: "22.01"
+frage: Nenne eine bekannte chemische Verbindung im Alltag.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 22 Wissenschaft, Forschung & Entdeckungen - prosirena verzija.xlsx#22.01
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne eine bekannte chemische Verbindung im Alltag.
+antworten:
+  - { code: 22.01.10_006, name: Ethanol, aliase: [], pv_monat: 13140, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_011, name: Natron, aliase: [ Natriumhydrogencarbonat ], artikel: Natriumhydrogencarbonat, pv_monat: 10350, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 22.01.10_042, name: Glycerin, aliase: [], pv_monat: 10200, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_001, name: Wasser, aliase: [ H2O ], pv_monat: 10155, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_009, name: Ammoniak, aliase: [], pv_monat: 9765, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_005, name: Glucose, aliase: [], pv_monat: 9690, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_010, name: Wasserstoffperoxid, aliase: [], pv_monat: 9690, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_060, name: Traubenzucker, aliase: [], artikel: Glucose, pv_monat: 9690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.01.10_044, name: Isopropanol, aliase: [], artikel: 2-Propanol, pv_monat: 9045, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_022, name: Aceton, aliase: [], pv_monat: 8880, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_047, name: Ibuprofen, aliase: [], pv_monat: 8775, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_046, name: Paracetamol, aliase: [], pv_monat: 8295, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_007, name: Essigsäure, aliase: [], pv_monat: 8265, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_003, name: Kohlendioxid, aliase: [ CO2, Kohlenstoffdioxid ], artikel: Kohlenstoffdioxid, pv_monat: 7935, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_045, name: Acetylsalicylsäure, aliase: [ Aspirin ], pv_monat: 7560, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_034, name: Koffein, aliase: [], artikel: Coffein, pv_monat: 7410, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_008, name: Zitronensäure, aliase: [], artikel: Citronensäure, pv_monat: 7245, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_025, name: Schwefelsäure, aliase: [], pv_monat: 7065, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_043, name: Methanol, aliase: [], pv_monat: 6930, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_002, name: Kochsalz, aliase: [ Natriumchlorid, NaCl, Salz ], artikel: Natriumchlorid, pv_monat: 6585, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 22.01.10_036, name: Saccharose, aliase: [], pv_monat: 6525, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_027, name: Harnstoff, aliase: [], pv_monat: 6495, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 22.01.10_030, name: Vitamin C, aliase: [], artikel: Ascorbinsäure, pv_monat: 6300, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_024, name: Salzsäure, aliase: [], pv_monat: 5730, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_039, name: Soda, aliase: [ Natriumcarbonat ], artikel: Natriumcarbonat, pv_monat: 5685, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 22.01.10_026, name: Natriumhydroxid, aliase: [], pv_monat: 5610, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_023, name: Kohlenmonoxid, aliase: [ CO ], artikel: Kohlenstoffmonoxid, pv_monat: 5430, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_004, name: Zucker, aliase: [], pv_monat: 5265, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_013, name: Calciumcarbonat, aliase: [], pv_monat: 4860, pv_quelle: wiki, status: Neaktivno }
+  - { code: 22.01.10_014, name: Kalk, aliase: [ Calciumcarbonat, Kalziumkarbonat ], artikel: Calciumcarbonat, pv_monat: 4860, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 22.01.10_019, name: Methan, aliase: [], pv_monat: 4740, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_053, name: Hämoglobin, aliase: [], pv_monat: 4440, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_056, name: Teflon, aliase: [], artikel: Polytetrafluorethylen, pv_monat: 4365, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_041, name: Phosphorsäure, aliase: [], pv_monat: 4290, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_032, name: Ozon, aliase: [], pv_monat: 4275, pv_quelle: wiki, status: Neaktivno }
+  - { code: 22.01.10_055, name: PVC, aliase: [], artikel: Polyvinylchlorid, pv_monat: 4245, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_054, name: Polyethylen, aliase: [], pv_monat: 4050, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_012, name: Backpulver, aliase: [], pv_monat: 4035, pv_quelle: wiki, status: Neaktivno }
+  - { code: 22.01.10_048, name: Nikotin, aliase: [], artikel: Nicotin, pv_monat: 3975, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_031, name: Milchsäure, aliase: [], pv_monat: 3945, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_040, name: Kohlensäure, aliase: [], pv_monat: 3810, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_015, name: Gips, aliase: [], pv_monat: 3660, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_051, name: Capsaicin, aliase: [], pv_monat: 3555, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_037, name: Fructose, aliase: [ Fruchtzucker ], pv_monat: 3480, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_028, name: Stärke, aliase: [], pv_monat: 3315, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_020, name: Propan, aliase: [], pv_monat: 3255, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_038, name: Lactose, aliase: [ Milchzucker ], pv_monat: 3120, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_029, name: Cellulose, aliase: [], pv_monat: 3075, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_018, name: Siliciumdioxid, aliase: [], pv_monat: 2835, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_052, name: Chlorophyll, aliase: [], artikel: Chlorophylle, pv_monat: 2730, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_059, name: Essig, aliase: [], pv_monat: 2730, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 22.01.10_033, name: Natriumhypochlorit, aliase: [], pv_monat: 2520, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_049, name: Vanillin, aliase: [], pv_monat: 2430, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_050, name: Menthol, aliase: [], pv_monat: 2220, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_035, name: Theobromin, aliase: [], pv_monat: 2010, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 22.01.10_021, name: Butan, aliase: [], pv_monat: 1920, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_016, name: Rost, aliase: [ Eisenoxid ], pv_monat: 1830, pv_quelle: wiki, status: Aktivno }
+  - { code: 22.01.10_017, name: Eisenoxid, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Neaktivno }
+  - { code: 22.01.10_057, name: Nylon, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 22.01.10_058, name: Alkohol, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

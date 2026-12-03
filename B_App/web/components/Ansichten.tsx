@@ -15,6 +15,7 @@ import { ANSICHT_EVENT } from "./Konto";
 import { PROSLAVA_TEST } from "./Proslava";
 import { heutigerTagFuer, speicherKeyFuer, useTestmodus } from "./spiel/allgemein";
 import { PfadZeile } from "./Pfad";
+import { Kachel } from "./ui/Kachel";
 
 import { t, tn, tx, fmtZahl, PSEUDO, uiSprache, uiSpracheSetzen } from "@/lib/texte";
 function useErgebnisse(): TagesErgebnis[] {
@@ -62,7 +63,7 @@ export function KarteAnsicht({ nav }: { nav: React.ReactNode }) {
           </span>
         </div>
         {!liste.length && <p className="leise">{t("karte.noch_keine_fahrt")}</p>}
-        <h3 className="abstand">{t("karte.nach_bundesland")}</h3>
+        <h2 className="abschnitt-titel">{t("karte.nach_bundesland")}</h2>
         <ul className="land-liste">
           {laender.map((l) => (
             <li key={l.name}>
@@ -150,30 +151,15 @@ export function StatistikTeil() {
   const meister = liste.filter((e) => e.rueck?.meister).length;
   return (
     <>
-      <h3 className="abstand">{t("stat.deine_bilanz")}</h3>
-      <div className="stat-kacheln">
-        <div>
-          <b>{n}</b>
-          <span>{t("stat.tage")}</span>
-        </div>
-        <div>
-          <b>{streak(liste)}</b>
-          <span>{t("stat.serie_kurz")}</span>
-        </div>
-        <div>
-          <b>{prozText(schnitt)}</b>
-          <span>{t("stat.schnitt_tag")}</span>
-        </div>
-        <div>
-          <b>{prozText(best)}</b>
-          <span>{t("stat.bester_tag")}</span>
-        </div>
-        <div>
-          <b>{meister}</b>
-          <span>{t("stat.meister")}</span>
-        </div>
+      <h2 className="abschnitt-titel">{t("stat.deine_bilanz")}</h2>
+      <div className="kacheln breit">
+        <Kachel wert={n} text={t("stat.tage")} />
+        <Kachel wert={streak(liste)} text={t("stat.serie_kurz")} />
+        <Kachel wert={prozText(schnitt)} text={t("stat.schnitt_tag")} />
+        <Kachel wert={prozText(best)} text={t("stat.bester_tag")} />
+        <Kachel wert={meister} text={t("stat.meister")} />
       </div>
-      <h3 className="abstand">{t("stat.deine_fahrten")}</h3>
+      <h2 className="abschnitt-titel">{t("stat.deine_fahrten")}</h2>
       <FahrtenListe liste={liste} />
     </>
   );
@@ -301,7 +287,7 @@ export function MehrTeil({ tagNr, wechsleTag }: { tagNr: number; wechsleTag: (n:
         {/* Sprint 15 (E2): razvojni alati samo u Testmodusu – jedan prekidač (TESTMODUS) prije objave uklanja sve */}
         {TESTMODUS && (
           <>
-            <h3 className="abstand">{t("test.titel")}</h3>
+            <h2 className="abschnitt-titel">{t("test.titel")}</h2>
             <TestTag tagNr={tagNr} wechsleTag={wechsleTag} />
             {/* 27. 11. 2026 (zahtjev Kresimira): proslavu pokrenuti prisilno – najviša dosegnuta razina, baza se ne mijenja */}
             {SERVER_AKTIV && (

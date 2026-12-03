@@ -1,0 +1,96 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 13.04.03
+edition: "01"
+gruppe: "13"
+untergruppe: "13.04"
+frage: Nenne einen Beruf am Filmset.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 13 Fernsehen, Film & Serien - prosirena verzija.xlsx#13.04
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 9
+frage_quelle: Nenne einen Beruf am Filmset.
+antworten:
+  - { code: 13.04.03_002, name: Schauspieler, aliase: [], pv_monat: 25860, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_049, name: Synchronsprecher, aliase: [], pv_monat: 4485, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_001, name: Regisseur, aliase: [], pv_monat: 4185, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_006, name: Drehbuchautor, aliase: [], pv_monat: 3855, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_013, name: Filmkomponist, aliase: [], pv_monat: 2715, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_003, name: Kameramann, aliase: [ Kamerafrau, Kameraperson ], pv_monat: 2370, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_004, name: Kamerafrau, aliase: [], artikel: Kameramann, pv_monat: 2370, pv_quelle: wiki, status: Neaktivno }
+  - { code: 13.04.03_014, name: Cutter, aliase: [ Filmeditor, Schnittmeister ], artikel: Filmeditor, pv_monat: 2100, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 13.04.03_015, name: Filmeditor, aliase: [], pv_monat: 2100, pv_quelle: wiki, status: Neaktivno }
+  - { code: 13.04.03_060, name: Intimitätskoordinator, aliase: [], pv_monat: 1245, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_044, name: Friseur, aliase: [ Hairstylist ], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_022, name: Komparse, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Neaktivno }
+  - { code: 13.04.03_010, name: Stuntman, aliase: [ Stuntfrau, Stuntwoman ], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_011, name: Stuntfrau, aliase: [], artikel: Stuntman, pv_monat: 810, pv_quelle: wiki, status: Neaktivno }
+  - { code: 13.04.03_067, name: Stuntdouble, aliase: [], artikel: Stuntman, pv_monat: 810, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.04.03_023, name: Choreograf, aliase: [], artikel: Choreografie, pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_008, name: Maskenbildner, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_016, name: Szenenbildner, aliase: [], artikel: Szenenbild, pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_051, name: Filmarchitekt, aliase: [], artikel: Szenenbild, pv_monat: 540, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_057, name: Lichtdouble, aliase: [ Double ], artikel: Double (Film), pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_058, name: Körperdouble, aliase: [], artikel: Double (Film), pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_053, name: Bühnenbildner, aliase: [], artikel: Bühnenbild, pv_monat: 495, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_061, name: Catering, aliase: [ Set-Catering ], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_043, name: Visagist, aliase: [], pv_monat: 465, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_021, name: Statist, aliase: [ Komparse ], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_050, name: Synchronregisseur, aliase: [], artikel: Dialogregie, pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_009, name: Kostümbildner, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_012, name: Beleuchter, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_026, name: Tonmeister, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_033, name: Oberbeleuchter, aliase: [ Gaffer ], artikel: Beleuchter, pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_019, name: Regieassistent, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_048, name: Geräuschemacher, aliase: [ Foley Artist ], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_007, name: Tontechniker, aliase: [], pv_monat: 225, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_030, name: Kameraassistent, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_036, name: Script Supervisor, aliase: [ Continuity ], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_047, name: Sounddesigner, aliase: [], artikel: Tongestaltung, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_055, name: Pyrotechniker, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_056, name: Tiertrainer, aliase: [], artikel: Dressur, pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_068, name: Scriptgirl, aliase: [], artikel: Script Supervisor, pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.04.03_017, name: Requisiteur, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_028, name: Location-Scout, aliase: [], artikel: Locationscout, pv_monat: 120, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 13.04.03_045, name: Standfotograf, aliase: [], pv_monat: 120, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_066, name: Lichttechniker, aliase: [], artikel: Lichttechnik, pv_monat: 105, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.04.03_040, name: Set-Runner, aliase: [ Runner ], pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_064, name: Drohnenpilot, aliase: [], artikel: Fernpilot, pv_monat: 90, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_062, name: Fahrer, aliase: [ Set-Fahrer ], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_031, name: Tonassistent, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_046, name: Colorist, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_063, name: Kabelhilfe, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_070, name: Kabelträger, aliase: [], artikel: Kabelhilfe, pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 13.04.03_029, name: Stuntkoordinator, aliase: [], artikel: Stunt Coordinator, pv_monat: 15, pv_quelle: wiki, status: Aktivno }
+  - { code: 13.04.03_005, name: Produzent, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.04.03_018, name: Aufnahmeleiter, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.04.03_020, name: Castingdirektor, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.04.03_024, name: VFX-Artist, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.04.03_025, name: Spezialeffekttechniker, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.04.03_027, name: Dolly-Grip, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, jackpot: true }
+  - { code: 13.04.03_032, name: Tonangler, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.04.03_034, name: Best Boy, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.04.03_035, name: Kamerabühne, aliase: [ Grip ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.04.03_037, name: Produktionsleiter, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.04.03_038, name: Herstellungsleiter, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.04.03_039, name: Produktionsassistent, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.04.03_041, name: Set-Aufnahmeleiter, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.04.03_042, name: Garderobier, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.04.03_052, name: Kulissenbauer, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.04.03_054, name: Ausstatter, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 13.04.03_059, name: Schauspielcoach, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 13.04.03_065, name: Make-up-Artist, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 13.04.03_069, name: Kostümdesigner, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

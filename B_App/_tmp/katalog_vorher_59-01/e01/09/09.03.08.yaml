@@ -1,0 +1,107 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 09.03.08
+edition: "01"
+gruppe: "09"
+untergruppe: "09.03"
+frage: Nenne ein bekanntes Dessert oder eine Süßspeise.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 09 Essen, Trinken & Supermarkt - prosirena verzija.xlsx#09.03
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 10
+frage_quelle: Nenne ein bekanntes Dessert oder eine Süßspeise.
+antworten:
+  - { code: 09.03.08_040, name: Arme Ritter, aliase: [], pv_monat: 7815, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_022, name: Zabaglione, aliase: [], pv_monat: 7770, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_009, name: Kaiserschmarrn, aliase: [], pv_monat: 6390, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_067, name: Halva, aliase: [], pv_monat: 5685, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_066, name: Baklava, aliase: [], pv_monat: 5580, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_001, name: Tiramisu, aliase: [], pv_monat: 5340, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_044, name: Palatschinken, aliase: [], pv_monat: 5325, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_065, name: Churros, aliase: [], artikel: Churro, pv_monat: 5295, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_048, name: Tartufo, aliase: [], artikel: Tartufo di Pizzo, pv_monat: 4830, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_045, name: Salzburger Nockerl, aliase: [], artikel: Salzburger Nockerln, pv_monat: 4800, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_026, name: Germknödel, aliase: [ Germknodel ], pv_monat: 4530, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_041, name: Dampfnudeln, aliase: [], artikel: Dampfnudel, pv_monat: 4485, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_027, name: Buchteln, aliase: [], pv_monat: 4470, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_002, name: Panna cotta, aliase: [], pv_monat: 4200, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_050, name: Cannoli, aliase: [], artikel: Cannolo, pv_monat: 4080, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_071, name: Pavlova, aliase: [], pv_monat: 4005, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_005, name: Crème brûlée, aliase: [], pv_monat: 3600, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_058, name: Tarte Tatin, aliase: [], pv_monat: 3555, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_012, name: Bayerische Creme, aliase: [], pv_monat: 3465, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_059, name: Éclair, aliase: [], artikel: Eclair (Gebäck), pv_monat: 3435, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_079, name: Crema Catalana, aliase: [], artikel: Crema catalana, pv_monat: 3255, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.08_060, name: Macarons, aliase: [], artikel: Macaron, pv_monat: 3195, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_018, name: Schwarzwälder Kirschtorte, aliase: [ Schwarzwalder Kirschtorte ], pv_monat: 3060, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_028, name: Affogato, aliase: [], artikel: Affogato al caffè, pv_monat: 3015, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 09.03.08_014, name: Pfannkuchen, aliase: [], pv_monat: 2880, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_020, name: Schokoladenfondue, aliase: [], artikel: Fondue, pv_monat: 2535, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_075, name: Eisbecher, aliase: [], artikel: Speiseeis, pv_monat: 2505, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.08_061, name: Mille-feuille, aliase: [], pv_monat: 2280, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_017, name: Käsekuchen, aliase: [ Kasekuchen ], pv_monat: 1860, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_068, name: Cheesecake, aliase: [], artikel: Käsekuchen, pv_monat: 1860, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_049, name: Cassata, aliase: [], pv_monat: 1845, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_007, name: Milchreis, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_054, name: Soufflé, aliase: [], pv_monat: 1725, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_003, name: Eis, aliase: [], pv_monat: 1680, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_011, name: Rote Grütze, aliase: [ Rote Grutze ], pv_monat: 1665, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 09.03.08_064, name: Flan, aliase: [], pv_monat: 1665, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_006, name: Pudding, aliase: [], pv_monat: 1590, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_029, name: Schokoladenpudding, aliase: [], artikel: Pudding, pv_monat: 1590, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_030, name: Vanillepudding, aliase: [], artikel: Pudding, pv_monat: 1590, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_074, name: Schokopudding, aliase: [], artikel: Pudding, pv_monat: 1590, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.08_034, name: Wackelpudding, aliase: [], artikel: Götterspeise (Süßspeise), pv_monat: 1410, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_053, name: Parfait, aliase: [], pv_monat: 1335, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_019, name: Sorbet, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_023, name: Profiteroles, aliase: [], artikel: Windbeutel, pv_monat: 1320, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_015, name: Crêpes, aliase: [], artikel: Crêpe, pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_032, name: Herrencreme, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_036, name: Kompott, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_008, name: Apfelstrudel, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_013, name: Waffeln, aliase: [], artikel: Waffel, pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_025, name: Grießbrei, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_004, name: Schokoladenmousse, aliase: [ Mousse au Chocolat, Schokomousse ], artikel: Mousse au Chocolat, pv_monat: 900, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 09.03.08_024, name: Mousse au Chocolat, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Neaktivno }
+  - { code: 09.03.08_033, name: Welfenspeise, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_070, name: Muffin, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_042, name: Marillenknödel, aliase: [ Marillenknodel ], pv_monat: 855, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_046, name: Mohr im Hemd, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_052, name: Semifreddo, aliase: [], artikel: Halbgefrorenes, pv_monat: 555, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_047, name: Topfenstrudel, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_069, name: Cupcake, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_038, name: Apfelküchle, aliase: [ Apfelkuchle ], pv_monat: 435, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_037, name: Bratapfel, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_081, name: Schokoladenkuchen, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.08_043, name: Topfenknödel, aliase: [ Topfenknodel ], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_080, name: Mousse, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.08_010, name: Obstsalat, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_073, name: Quarkspeise, aliase: [], pv_monat: 90, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.08_021, name: Vanilleeis, aliase: [], pv_monat: 60, pv_quelle: wiki, status: Aktivno }
+  - { code: 09.03.08_077, name: Schokoladeneis, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 09.03.08_016, name: Brownie, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.03.08_031, name: Grießflammeri, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.08_035, name: Götterspeise, aliase: [ Gotterspeise ], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 09.03.08_039, name: Apfelringe, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.08_051, name: Zuppa Inglese, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.08_055, name: Schokosoufflé, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.08_056, name: Lava Cake, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.08_057, name: Fondant au Chocolat, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.08_062, name: Île Flottante, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.08_063, name: Crème Caramel, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.08_072, name: Banoffee Pie, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 09.03.08_076, name: Erdbeeren mit Sahne, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 09.03.08_078, name: Karamellpudding, aliase: [], pv_monat: null, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

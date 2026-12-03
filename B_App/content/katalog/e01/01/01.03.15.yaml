@@ -1,0 +1,133 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 01.03.15
+edition: "01"
+gruppe: "01"
+untergruppe: "01.03"
+frage: Nenne eine Stadt, die mit „Neu-“ oder „Alt-“ beginnt.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 01 Geografie Deutschlands - prosirena verzija.xlsx#01.03
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 6
+frage_quelle: Nenne eine Stadt, die mit „Neu-“ oder „Alt-“ beginnt.
+entstanden:
+  aus: 01.03.07
+  prolaz: p1
+antworten:
+  - { code: 01.03.15_001, name: Neustadt an der Weinstraße, aliase: [], pv_monat: 10920, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_002, name: Neuss, aliase: [], pv_monat: 8910, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_003, name: Neubrandenburg, aliase: [], pv_monat: 7860, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_004, name: Neuwied, aliase: [], pv_monat: 7755, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_005, name: Neuruppin, aliase: [], pv_monat: 7260, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_006, name: Neumünster, aliase: [], pv_monat: 7095, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_007, name: Altenburg, aliase: [], pv_monat: 6960, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_021, name: Neumarkt in der Oberpfalz, aliase: [ Neumarkt ], pv_monat: 6090, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_008, name: Neu-Ulm, aliase: [], pv_monat: 5910, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.03.15_063, name: Neu-Delhi, aliase: [ New Delhi ], pv_monat: 5700, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_009, name: Neustrelitz, aliase: [], pv_monat: 5685, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_024, name: Neustadt am Rübenberge, aliase: [], pv_monat: 5490, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_010, name: Altötting, aliase: [], pv_monat: 5100, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 01.03.15_011, name: Neunkirchen (Saar), aliase: [], pv_monat: 4980, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_023, name: Neuburg an der Donau, aliase: [ Neuburg ], pv_monat: 4875, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_012, name: Neustadt an der Aisch, aliase: [], pv_monat: 3810, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_013, name: Neustadt in Holstein, aliase: [], pv_monat: 3480, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_104, name: Neuilly-sur-Seine, aliase: [], pv_monat: 3195, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_022, name: Neu-Isenburg, aliase: [], pv_monat: 3105, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_014, name: Altena, aliase: [], pv_monat: 2895, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_015, name: Neukirchen-Vluyn, aliase: [], pv_monat: 2385, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_046, name: Altenberg (Erzgebirge), aliase: [ Altenberg ], pv_monat: 2130, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_016, name: Altenkirchen (Westerwald), aliase: [], pv_monat: 2025, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_048, name: Altdorf bei Nürnberg, aliase: [ Altdorf ], pv_monat: 1890, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_098, name: Altaussee, aliase: [], pv_monat: 1770, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_053, name: Neuendettelsau, aliase: [], pv_monat: 1680, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_079, name: Neuharlingersiel, aliase: [], pv_monat: 1680, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_017, name: Neustadt an der Donau, aliase: [], pv_monat: 1605, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_031, name: Neuenbürg, aliase: [], pv_monat: 1515, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_030, name: Neuenburg am Rhein, aliase: [ Neuenburg ], pv_monat: 1455, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_060, name: Altomünster, aliase: [], pv_monat: 1455, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_059, name: Altenbeken, aliase: [], pv_monat: 1440, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_036, name: Neuhaus am Rennweg, aliase: [ Neuhaus ], pv_monat: 1425, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_054, name: Neufahrn bei Freising, aliase: [], pv_monat: 1425, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_061, name: Altenau, aliase: [], pv_monat: 1410, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_040, name: Neunburg vorm Wald, aliase: [], pv_monat: 1380, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_070, name: Neunkirchen-Seelscheid, aliase: [], pv_monat: 1365, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_051, name: Neu Wulmstorf, aliase: [], pv_monat: 1320, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_018, name: Altentreptow, aliase: [], pv_monat: 1305, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_083, name: Neukirchen beim Heiligen Blut, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_072, name: Neubiberg, aliase: [], pv_monat: 1245, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_025, name: Neustadt bei Coburg, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_047, name: Altensteig, aliase: [], pv_monat: 1230, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_044, name: Neutraubling, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_057, name: Neustadt an der Waldnaab, aliase: [], pv_monat: 1170, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_019, name: Neustadt an der Orla, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_020, name: Altlandsberg, aliase: [], pv_monat: 1110, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_050, name: Altusried, aliase: [], pv_monat: 1080, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_067, name: Neuenhagen bei Berlin, aliase: [ Neuenhagen ], pv_monat: 1065, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_096, name: Neusiedl am See, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_103, name: Altstätten, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_045, name: Neu-Anspach, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_029, name: Neustadt-Glewe, aliase: [], pv_monat: 1005, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_035, name: Neuenhaus, aliase: [], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_038, name: Neukirchen (Knüll), aliase: [ Neukirchen ], pv_monat: 990, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_101, name: Neustift im Stubaital, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_082, name: Neuzelle, aliase: [], pv_monat: 960, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_026, name: Neustadt in Sachsen, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_093, name: Altshausen, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_102, name: Neuhausen am Rheinfall, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_081, name: Neuhardenberg, aliase: [], pv_monat: 900, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_028, name: Neustadt (Dosse), aliase: [], pv_monat: 885, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_033, name: Neuenstadt am Kocher, aliase: [ Neuenstadt ], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_071, name: Neuhausen auf den Fildern, aliase: [ Neuhausen ], pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_052, name: Neubukow, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_090, name: Altrip, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_032, name: Neuenrade, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_041, name: Neuötting, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_042, name: Neusäß, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_097, name: Neulengbach, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_099, name: Altenmarkt im Pongau, aliase: [], pv_monat: 780, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_100, name: Altmünster, aliase: [], pv_monat: 735, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_039, name: Neumarkt-Sankt Veit, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_085, name: Altdöbern, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_049, name: Altenkunstadt, aliase: [], pv_monat: 630, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_027, name: Neustadt (Hessen), aliase: [ Neustadt ], pv_monat: 615, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_087, name: Altmannstein, aliase: [], pv_monat: 600, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_086, name: Altenmarkt an der Alz, aliase: [], pv_monat: 585, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_058, name: Altenholz, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_068, name: Neukloster, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_084, name: Neuhaus am Inn, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_089, name: Altlußheim, aliase: [], pv_monat: 510, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_075, name: Neumagen-Dhron, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_043, name: Neusalza-Spremberg, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_088, name: Altenahr, aliase: [], pv_monat: 450, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_078, name: Neulußheim, aliase: [], pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_073, name: Neugersdorf, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_074, name: Neukieritzsch, aliase: [], pv_monat: 390, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_076, name: Neuerburg, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_094, name: Altbach, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_095, name: Altefähr, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_037, name: Neukalen, aliase: [], pv_monat: 330, pv_quelle: wiki, status: Aktivno }
+  - { code: 01.03.15_056, name: Neustadt am Main, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_092, name: Altenglan, aliase: [], pv_monat: 180, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_080, name: Neu Darchau, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_034, name: Neuenstein, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 01.03.15_055, name: Neuried, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_062, name: Altenstadt, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_064, name: Altona, aliase: [], pv_monat: 9000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_065, name: Neuchâtel, aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_066, name: Neukölln, aliase: [], pv_monat: 15000, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_069, name: Neuenkirchen, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_077, name: Neuhofen, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 01.03.15_091, name: Altheim, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }

@@ -1,0 +1,100 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 03.01.02
+edition: "01"
+gruppe: "03"
+untergruppe: "03.01"
+frage: Nenne eine Stadt entlang der Autobahn A8.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 03 Verkehr, Bahn & Autobahn - prosirena verzija.xlsx#03.01
+stand: 2026-11-27
+pv_zeitraum: 60 dana do 2026-11-19
+leichtigkeit: 6
+frage_quelle: Nenne eine Stadt entlang der Autobahn A8.
+antworten:
+  - { code: 03.01.02_009, name: München, aliase: [ Munchen ], pv_monat: 51645, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.02_003, name: Stuttgart, aliase: [], pv_monat: 29100, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.02_008, name: Augsburg, aliase: [], pv_monat: 23820, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.02_001, name: Karlsruhe, aliase: [], pv_monat: 22065, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.02_013, name: Salzburg, aliase: [], pv_monat: 20205, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 03.01.02_007, name: Ulm, aliase: [], pv_monat: 19215, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.02_010, name: Rosenheim, aliase: [], pv_monat: 16275, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.02_002, name: Pforzheim, aliase: [], pv_monat: 9645, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.02_004, name: Esslingen am Neckar, aliase: [ Esslingen ], pv_monat: 8610, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.02_012, name: Bad Reichenhall, aliase: [], pv_monat: 7665, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.02_015, name: Pirmasens, aliase: [], pv_monat: 7245, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.02_011, name: Traunstein, aliase: [], pv_monat: 6660, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.02_021, name: Günzburg, aliase: [ Gunzburg ], pv_monat: 6510, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.02_005, name: Göppingen, aliase: [ Goppingen ], pv_monat: 6120, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.02_017, name: Saarlouis, aliase: [], pv_monat: 6075, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 03.01.02_014, name: Zweibrücken, aliase: [ Zweibrucken ], pv_monat: 4455, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.02_019, name: Leonberg, aliase: [], pv_monat: 4230, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.02_020, name: Kirchheim unter Teck, aliase: [], pv_monat: 4230, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.02_006, name: Geislingen an der Steige, aliase: [ Geislingen ], pv_monat: 3660, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.02_018, name: Merzig, aliase: [], pv_monat: 2985, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.02_022, name: Burgau, aliase: [], pv_monat: 1200, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.02_023, name: Dasing, aliase: [], pv_monat: 645, pv_quelle: wiki, status: Aktivno }
+  - { code: 03.01.02_016, name: Neunkirchen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.01.02_024, name: Holzkirchen, aliase: [], pv_monat: null, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 03.01.02_025, name: Perl, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_026, name: Dillingen/Saar, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_027, name: Saarwellingen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_028, name: Heusweiler, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_029, name: Friedrichsthal (Saar), aliase: [ Friedrichsthal ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_030, name: Spiesen-Elversberg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_031, name: Homburg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_032, name: Contwig, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_033, name: Ettlingen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_034, name: Karlsbad, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_035, name: Heimsheim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_036, name: Rutesheim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_037, name: Sindelfingen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_038, name: Böblingen, aliase: [ Boblingen ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_039, name: Leinfelden-Echterdingen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_040, name: Filderstadt, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_041, name: Ostfildern, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_042, name: Wendlingen am Neckar, aliase: [ Wendlingen ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_043, name: Weilheim an der Teck, aliase: [ Weilheim ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_044, name: Gruibingen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_045, name: Merklingen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_046, name: Dornstadt, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_047, name: Elchingen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_048, name: Leipheim, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_049, name: Jettingen-Scheppach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_050, name: Zusmarshausen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_051, name: Neusäß, aliase: [ Neusass ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_052, name: Gersthofen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_053, name: Friedberg (Bayern), aliase: [ Friedberg ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_054, name: Adelzhausen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_055, name: Odelzhausen, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_056, name: Sulzemoos, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_057, name: Dachau, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_058, name: Fürstenfeldbruck, aliase: [ Furstenfeldbruck ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_059, name: Unterhaching, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_060, name: Ottobrunn, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_061, name: Sauerlach, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_062, name: Weyarn, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_063, name: Irschenberg, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_064, name: Bad Aibling, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_065, name: Kolbermoor, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_066, name: Prien am Chiemsee, aliase: [ Prien ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_067, name: Bernau am Chiemsee, aliase: [ Bernau ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_068, name: Übersee, aliase: [ Ubersee ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_069, name: Bergen (Chiemgau), aliase: [ Bergen ], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_070, name: Siegsdorf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_071, name: Teisendorf, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_072, name: Anger, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_073, name: Piding, aliase: [], pv_monat: null, status: Aktivno }
+  - { code: 03.01.02_074, name: Freilassing, aliase: [], pv_monat: null, status: Aktivno }

@@ -1,0 +1,142 @@
+# Wie weit? – pitanje iz kataloga (Sprint 09). Uređuje se u editoru; ponovni uvoz ne pregazi uređeno.
+# edition = izdanje (set pitanja). status: entwurf | pruefen | bereit | verlaengern | inaktiv.
+# U plan dana idu samo „bereit“ s freigabe: true. Pri objavi (supabase:tage) se dopisuje veroeffentlicht (datum, igra,
+# dan – ostaje zauvijek) i freigabe postaje false; za ponovnu objavu freigabe se ručno vraća na true.
+# pv_monat = posjećenost (pv_quelle: wiki = de.wikipedia, rang = privremena procjena iz ranga); artikel = članak.
+# Rijetkost se ne sprema: računa se iz pv_monat pri buildu.
+
+code: 18.03.11
+edition: "01"
+gruppe: "18"
+untergruppe: "18.03"
+frage: Nenne ein berühmtes Fußballstadion.
+grenzen: null
+bereich: null
+typ: null
+komplett: null
+modus: null
+status: bereit
+freigabe: true
+status_katalog: Spremno
+quelle: 18 Fußball – Vereine, Stadien & Legenden - prosirena verzija.xlsx#18.03
+stand: 2026-12-01
+pv_zeitraum: 60 dana do 2026-12-02
+leichtigkeit: 8
+frage_quelle: Nenne ein berühmtes Fußballstadion.
+entstanden:
+  aus: 18.03.03
+  prolaz: p1
+antworten:
+  - { code: 18.03.11_067, name: Allianz Arena, aliase: [], pv_monat: 9555, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_069, name: Olympiastadion Berlin, aliase: [], pv_monat: 7080, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_004, name: San Siro, aliase: [ Stadio Giuseppe Meazza, Giuseppe-Meazza-Stadion ], artikel: Giuseppe-Meazza-Stadion, pv_monat: 6255, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_005, name: Stadio Giuseppe Meazza, aliase: [], artikel: Giuseppe-Meazza-Stadion, pv_monat: 6255, pv_quelle: wiki, status: Neaktivno }
+  - { code: 18.03.11_068, name: Signal Iduna Park, aliase: [ Westfalenstadion ], pv_monat: 5595, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_002, name: Camp Nou, aliase: [], pv_monat: 5310, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_076, name: MHPArena, aliase: [ Neckarstadion ], pv_monat: 4860, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_003, name: Santiago-Bernabéu-Stadion, aliase: [ Santiago Bernabeu, Bernabeu ], artikel: Bernabéu (Stadion), pv_monat: 4350, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_072, name: Volksparkstadion, aliase: [], pv_monat: 4110, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_087, name: Olympiastadion München, aliase: [], pv_monat: 3915, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_092, name: Grünwalder Stadion, aliase: [], artikel: Städtisches Stadion an der Grünwalder Straße, pv_monat: 3750, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_081, name: Merkur Spiel-Arena, aliase: [], pv_monat: 3585, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_071, name: Veltins-Arena, aliase: [ Arena AufSchalke ], pv_monat: 3570, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_045, name: Ernst-Happel-Stadion, aliase: [], pv_monat: 3255, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_075, name: Deutsche Bank Park, aliase: [ Waldstadion ], pv_monat: 3240, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_082, name: Max-Morlock-Stadion, aliase: [ Frankenstadion ], pv_monat: 2685, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_073, name: Weserstadion, aliase: [], pv_monat: 2625, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_070, name: Maracanã, aliase: [], pv_monat: 2550, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_074, name: RheinEnergieStadion, aliase: [ Müngersdorfer Stadion ], artikel: Rheinenergiestadion, pv_monat: 2445, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_080, name: Fritz-Walter-Stadion, aliase: [ Betzenberg ], pv_monat: 2310, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_085, name: Stadion An der Alten Försterei, aliase: [ Alte Försterei ], pv_monat: 2250, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_083, name: Niedersachsenstadion, aliase: [], artikel: Heinz-von-Heiden-Arena, pv_monat: 2175, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_031, name: Tottenham Hotspur Stadium, aliase: [], pv_monat: 2160, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_091, name: Rudolf-Harbig-Stadion, aliase: [], pv_monat: 2115, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_006, name: Old Trafford, aliase: [], pv_monat: 2040, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_011, name: Stade de France, aliase: [], pv_monat: 1890, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_077, name: Borussia-Park, aliase: [], pv_monat: 1890, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_095, name: Estadio Azteca, aliase: [ Aztekenstadion ], artikel: Aztekenstadion, pv_monat: 1800, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_007, name: Anfield, aliase: [], pv_monat: 1755, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_088, name: Ruhrstadion, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_089, name: Wildparkstadion, aliase: [], pv_monat: 1710, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_012, name: Parc des Princes, aliase: [], pv_monat: 1680, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_102, name: MetLife Stadium, aliase: [], pv_monat: 1650, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_084, name: Millerntor-Stadion, aliase: [], pv_monat: 1620, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_078, name: BayArena, aliase: [], pv_monat: 1560, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_008, name: Emirates Stadium, aliase: [], pv_monat: 1545, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_096, name: La Bombonera, aliase: [ Bombonera ], pv_monat: 1515, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_014, name: Johan-Cruyff-Arena, aliase: [], pv_monat: 1500, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_097, name: Estadio Monumental, aliase: [ El Monumental ], artikel: Estadio Monumental Antonio Vespucio Liberti, pv_monat: 1470, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_033, name: Villa Park, aliase: [], pv_monat: 1350, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_041, name: Allianz Stadium Turin, aliase: [ Juventus Stadium ], artikel: Juventus Stadium, pv_monat: 1335, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 18.03.11_035, name: London Stadium, aliase: [], artikel: Olympiastadion London, pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_046, name: St. Jakob-Park, aliase: [], pv_monat: 1260, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_105, name: Letzigrund, aliase: [], pv_monat: 1245, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_027, name: Estadio Mestalla, aliase: [ Mestalla ], pv_monat: 1215, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_090, name: Ostseestadion, aliase: [], pv_monat: 1155, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_056, name: Tüpraş Stadyumu, aliase: [], pv_monat: 1140, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_053, name: Atatürk-Olympiastadion, aliase: [], pv_monat: 1065, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_022, name: Hampden Park, aliase: [], pv_monat: 1050, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_020, name: Stadio Diego Armando Maradona, aliase: [], pv_monat: 1035, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_093, name: Schüco-Arena, aliase: [ Alm ], artikel: SchücoArena, pv_monat: 1035, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_024, name: Stadion Rajko Mitić, aliase: [], pv_monat: 1020, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 18.03.11_064, name: Principality Stadium, aliase: [ Millennium Stadium ], artikel: Millennium Stadium, pv_monat: 1020, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_016, name: Estádio da Luz, aliase: [], pv_monat: 975, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_030, name: Estadio Benito Villamarín, aliase: [], pv_monat: 945, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_060, name: König-Baudouin-Stadion, aliase: [], pv_monat: 930, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_049, name: Strawberry Arena, aliase: [ Friends Arena ], pv_monat: 870, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_086, name: Volkswagen Arena, aliase: [], pv_monat: 870, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_038, name: Stade Pierre-Mauroy, aliase: [], pv_monat: 840, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_052, name: Puskás Aréna, aliase: [], pv_monat: 825, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_061, name: Aviva Stadium, aliase: [], pv_monat: 810, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_013, name: Stade Vélodrome, aliase: [], pv_monat: 765, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_015, name: De Kuip, aliase: [], pv_monat: 750, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_043, name: Stadio Luigi Ferraris, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_058, name: Olympiastadion Athen, aliase: [], pv_monat: 720, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_107, name: Stadio delle Alpi, aliase: [], pv_monat: 705, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_025, name: Stadion Maksimir, aliase: [], pv_monat: 690, pv_quelle: wiki, status: Aktivno, jackpot: true }
+  - { code: 18.03.11_032, name: St. James' Park, aliase: [], artikel: St. James’ Park, pv_monat: 690, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_034, name: Goodison Park, aliase: [], pv_monat: 675, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_021, name: Celtic Park, aliase: [], pv_monat: 660, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_063, name: Olympiastadion Luschniki, aliase: [ Luschniki-Stadion ], pv_monat: 600, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_017, name: Estádio do Dragão, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_023, name: Ibrox Stadium, aliase: [], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_062, name: Stadion Poljud, aliase: [ Poljud ], pv_monat: 570, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_109, name: White Hart Lane, aliase: [], pv_monat: 540, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_037, name: Groupama Stadium, aliase: [], pv_monat: 525, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_065, name: Stade Louis II, aliase: [], pv_monat: 495, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_044, name: Philips Stadion, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_057, name: Karaiskakis-Stadion, aliase: [], pv_monat: 480, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_099, name: Soccer City, aliase: [ FNB Stadium ], artikel: FNB-Stadion, pv_monat: 420, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_059, name: Olympiastadion Kiew, aliase: [], pv_monat: 405, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_051, name: Nationalstadion Warschau, aliase: [], pv_monat: 360, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_104, name: Mineirão, aliase: [], artikel: Estádio Governador Magalhães Pinto, pv_monat: 330, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_036, name: Elland Road, aliase: [], pv_monat: 300, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_050, name: Ullevaal-Stadion, aliase: [], pv_monat: 285, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_039, name: Stade Bollaert-Delelis, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_066, name: King Power Stadium, aliase: [], pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_113, name: Schlesisches Stadion, aliase: [], artikel: Stadion Śląski, pv_monat: 270, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_040, name: Stade Geoffroy-Guichard, aliase: [], pv_monat: 240, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_048, name: Parken, aliase: [], pv_monat: 210, pv_quelle: wiki, status: Aktivno }
+  - { code: 18.03.11_100, name: Lusail-Stadion, aliase: [], pv_monat: 150, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_112, name: Vicente Calderón, aliase: [], pv_monat: 30, pv_quelle: wiki, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_026, name: Estadio Metropolitano, aliase: [ Metropolitano ], artikel: Metropolitano, pv_monat: 0, pv_quelle: wiki, pv_hinweis: alias, status: Aktivno }
+  - { code: 18.03.11_001, name: Wembley-Stadion, aliase: [], pv_monat: 4500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 18.03.11_009, name: Etihad Stadium, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 18.03.11_010, name: Stamford Bridge, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 18.03.11_018, name: Estádio José Alvalade, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 18.03.11_019, name: Stadio Olimpico Rom, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.03.11_028, name: Estadio Ramón Sánchez-Pizjuán, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.03.11_029, name: San Mamés, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 18.03.11_042, name: Stadio Artemio Franchi, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 18.03.11_047, name: Wankdorfstadion, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno }
+  - { code: 18.03.11_054, name: RAMS Park, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.03.11_055, name: Ülker Stadyumu, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno }
+  - { code: 18.03.11_079, name: Red Bull Arena, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_094, name: Tivoli, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_098, name: Estadio Centenario, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_101, name: Rose Bowl, aliase: [], pv_monat: 1500, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_103, name: Morumbi, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_106, name: Red Bull Arena Salzburg, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_108, name: Highbury, aliase: [], pv_monat: 600, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_110, name: Hillsborough, aliase: [], pv_monat: 900, pv_quelle: claude, pv_hinweis: mehrdeutig, status: Aktivno, neu: p1 }
+  - { code: 18.03.11_111, name: Riazor, aliase: [], pv_monat: 1, pv_quelle: keine, pv_hinweis: fehlt, status: Aktivno, neu: p1 }

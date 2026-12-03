@@ -330,7 +330,7 @@ export function KontoBox({ kompakt = false, titel = false }: { kompakt?: boolean
     return (
       <>
         {kopf(t("konto.konto"))}
-        <div className="konto-box">
+        <div className="kasten konto-box">
           {fertig && <p className="konto-ok">{fertig}</p>}
           <p>
             {tx("konto.angemeldet_als", { email: <b key="e">{konto.email}</b> })}
@@ -345,7 +345,7 @@ export function KontoBox({ kompakt = false, titel = false }: { kompakt?: boolean
 
   if (!offen)
     return (
-      <div className="konto-box kompakt">
+      <div className="kasten konto-box kompakt">
         {/* Sprint 25 (tekst, pravilo 1.7): jedan gumb govori oboje */}
         <button className="knopf" onClick={() => setOffen(true)}>
           {t("konto.fahrten_sichern")}
@@ -356,7 +356,7 @@ export function KontoBox({ kompakt = false, titel = false }: { kompakt?: boolean
   return (
     <>
     {kopf(fertig ? t("konto.konto") : t("konto.anmelden"))}
-    <div className="konto-box">
+    <div className="kasten konto-box">
       {fertig && <p className="konto-ok">{fertig}</p>}
       {!fertig && !art && googleMoeglich() && (
         <>
